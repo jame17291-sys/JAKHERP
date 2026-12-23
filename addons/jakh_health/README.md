@@ -3,9 +3,27 @@
 A read-only check of how a company is set up in JAKH: access, approvals, accounting, master data and
 projects. It never changes a business record, uses no AI, and sends nothing outside JAKH.
 
-**This version is the engine (tickets HC-01 and HC-02). It ships no checks and no screen yet**: asking for a
-run answers "No health checks are installed yet", and the monthly schedule does nothing. Checks come with
-HC-03 to HC-06, comparison and accepted risks with HC-07, and the screen, PDF and Excel with HC-08.
+HC-03 and HC-04 ship the access and approval checks below. Accounting, master data, projects,
+comparison, accepted risks and the reporting screens are later tickets.
+
+| Code | Finding |
+| --- | --- |
+| A1 | The company has no active Construction Director. |
+| A2 | The company exceeds the active system administrator limit (default 3). |
+| A3 | An active internal user last signed in more than 90 days ago by default. |
+| A4 | An active internal user has no sign-in history. |
+| A5 | An active portal user also holds a JAKH role that grants internal access. |
+| A6 | An auditor has an additional group whose ACL grants create, write or delete access. |
+| A7 | A system administrator, Construction Director or Finance user can access multiple companies. Review the assignment. |
+| B1 | An active company rule has no steps. |
+| B2 | An active company rule allows submitters to approve. |
+| B3 | A pending request has nobody eligible to decide its current step, including escalation and delegation. |
+| B4 | A pending request's step deadline is earlier than today in Dubai. |
+| B5 | The amount and project scope of a later rule is fully covered by an earlier rule for the same document type. |
+| B6 | A current delegation has an ineligible stand-in, or the stand-in cannot read the document type or give a required final approval in the company. |
+
+Administrators can change `jakh_health.a2.most` and `jakh_health.a3.days` in system parameters.
+Auditor role conflicts are based on assigned ACLs. A write guard or record rule may still prevent a particular write.
 
 ## What is here
 

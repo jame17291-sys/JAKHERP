@@ -328,7 +328,7 @@ class ApprovalDelegation(models.Model):
 
     # Final approval rights -------------------------------------------------------------------------------
 
-    def _jakh_named_steps(self):
+    def _jakh_named_steps(self, company=None):
         """{document model: steps} of the active approval rules, in the away person's companies, whose steps
         name the away person (a group they are in, the people listed, or the project's manager when they manage
         a project). Approval rules are readable by every internal user (approval_rule_reader); they are read with
@@ -338,8 +338,12 @@ class ApprovalDelegation(models.Model):
         found = {}
         if not away:
             return found
-        manages = bool(self.env['project.project'].sudo().search_count([('user_id', '=', away.id)], limit=1))
-        for rule in self.env['jakh.approval.rule'].sudo().search([('company_id', 'in', away.company_ids.ids)]):
+        project_domain = [('user_id', '=', away.id)]
+        if company is not None:
+            project_domain.append(('company_id', '=', company.id))
+        manages = bool(self.env['project.project'].sudo().search_count(project_domain, limit=1))
+        companies = away.company_ids if company is None else away.company_ids & company
+        for rule in self.env['jakh.approval.rule'].sudo().search([('company_id', 'in', companies.ids)]):
             if rule.document_model not in self.env:
                 continue
             for step in rule.step_ids:
