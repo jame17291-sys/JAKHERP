@@ -79,7 +79,7 @@ class Window(unittest.TestCase):
 
 
 class ModulePlan(unittest.TestCase):
-    def test_main_installs_the_new_addons_and_recruitment_and_upgrades_the_rest(self):
+    def test_main_installs_the_assistant_and_recruitment_and_upgrades_the_rest(self):
         addons = source_addons()
         new = {'jakh_assistant', 'jakh_health'}
         self.assertLessEqual(new, set(addons))
