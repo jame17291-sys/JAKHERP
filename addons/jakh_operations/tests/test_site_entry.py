@@ -1,5 +1,4 @@
 """Phone site entry: site receipts, snags and diary photos; fresh synthetic DB only."""
-import base64
 from datetime import timedelta
 from unittest.mock import patch
 
@@ -10,9 +9,9 @@ from odoo.tests.common import new_test_user
 
 from . import test_access_roles as roles
 
-PNG = base64.b64encode(bytes.fromhex(
+PNG = bytes.fromhex(
     '89504e470d0a1a0a0000000d4948445200000001000000010806000000'
-    '1f15c4890000000d49444154789c6360000002000154a24f5d0000000049454e44ae426082'))
+    '1f15c4890000000d49444154789c6360000002000154a24f5d0000000049454e44ae426082')
 DENIED = (AccessError, UserError, ValidationError)
 
 
@@ -66,8 +65,10 @@ class TestSiteEntry(TransactionCase):
         cls.quality = cls._employee('quality_hse')
 
     def photo(self, user, model, record):
-        return self.env['ir.attachment'].with_user(user).create({
-            'name': 'site-photo.png', 'datas': PNG, 'mimetype': 'image/png', 'res_model': model, 'res_id': record.id})
+        attachment = self.env['ir.attachment'].with_user(user).create({
+            'name': 'site-photo.png', 'raw': PNG, 'mimetype': 'image/png', 'res_model': model, 'res_id': record.id})
+        self.assertEqual(bytes(attachment.raw), PNG)
+        return attachment
 
     def released_order(self, quantity=4):
         category = self.env['product.category'].create({'name': 'Synthetic site receipt category',

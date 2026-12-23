@@ -12,7 +12,6 @@ records that prove them (the site store, a guarantee, the team, from a direct or
 marked with their evidence by the team they name (Quality / HSE included), and evidence is locked once marked. The
 set-up checklist's "Mobilise" step follows contract activation, projects from before plans keep 100% set-up progress,
 and only a Director's button marks a project as needing no plan. The clock is frozen on 2 November 2026."""
-import base64
 import importlib.util
 from datetime import date
 
@@ -93,8 +92,10 @@ class TestMobilisation(TransactionCase):
         return plan
 
     def evidence(self, task, user, name='QA evidence.pdf'):
-        return self.env['ir.attachment'].with_user(user).create({'name': name, 'datas': base64.b64encode(b'QA evidence'),
+        attachment = self.env['ir.attachment'].with_user(user).create({'name': name, 'raw': b'QA evidence',
                                                                  'res_model': task._name, 'res_id': task.id})
+        self.assertEqual(bytes(attachment.raw), b'QA evidence')
+        return attachment
 
     def route(self, record):
         return self.env['jakh.approval.request'].sudo().search([('res_model', '=', record._name), ('res_id', '=', record.id)],
@@ -402,7 +403,7 @@ class TestMobilisation(TransactionCase):
         with self.assertRaisesRegex(UserError, 'Attach the evidence'), self.cr.savepoint():
             insurance.with_user(self.finance).action_mark_done()
         policy = self.env['ir.attachment'].with_user(self.finance).create({
-            'name': 'QA policy.pdf', 'datas': base64.b64encode(b'QA policy schedule'), 'res_model': insurance._name, 'res_id': insurance.id})
+            'name': 'QA policy.pdf', 'raw': b'QA policy schedule', 'res_model': insurance._name, 'res_id': insurance.id})
         insurance.with_user(self.finance).write({'attachment_ids': [Command.link(policy.id)], 'note': 'QA all-risks policy'})
         insurance.with_user(self.finance).action_mark_done()
         self.assertEqual((insurance.state, insurance.effective_state, insurance.done_by), ('done', 'done', self.finance))
@@ -416,7 +417,7 @@ class TestMobilisation(TransactionCase):
         permit = tasks['site_permit']
         self.assertTrue(permit.verify_with_authority)
         scan = self.env['ir.attachment'].with_user(self.pm).create({
-            'name': 'QA permit.pdf', 'datas': base64.b64encode(b'QA permit'), 'res_model': permit._name, 'res_id': permit.id})
+            'name': 'QA permit.pdf', 'raw': b'QA permit', 'res_model': permit._name, 'res_id': permit.id})
         permit.with_user(self.pm).write({'attachment_ids': [Command.link(scan.id)]})
         with self.assertRaisesRegex(UserError, 'reference'), self.cr.savepoint():
             permit.with_user(self.pm).action_mark_done()
