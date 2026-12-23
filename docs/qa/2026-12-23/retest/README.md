@@ -13,9 +13,9 @@ The original run is preserved. Focused fixes were tested on `b4b7a56e` and searc
 | [All restricted forms and dialogs](forms.md) | 24 forms and 11 dialogs PASS | 24 forms and 11 dialogs PASS |
 | Filter and grouping execution | 2,764 PASS | 2,764 PASS |
 | Button handler or action-view checks | 337/955 PASS | 338/955 PASS |
-| Browser button outcomes | 258/955 PASS | 258/955 PASS |
+| Browser button outcomes | 271/955 PASS | 271/955 PASS |
 
-**258 of 955 unique controls passed browser checks in both languages. 697 still need at least one language checked.** The server and click counts overlap. OPEN means no completed check, including cases without a matching record. HIDDEN means the sampled record did not expose the control. REVIEW identifies a response that still needs a business-specific check. A successful click verifies the indicated outcome only. Roles, validation, audit entries and reversals need separate evidence before release.
+**271 of 955 unique controls passed browser checks in both languages. 684 still need at least one language checked.** The server and click counts overlap. OPEN means no completed check, including cases without a matching record. HIDDEN means the sampled record did not expose the control. REVIEW identifies a response that still needs a business-specific check. A successful click verifies the indicated outcome only. Roles, validation, audit entries and reversals need separate evidence before release.
 
 - Filter results by model and action — [1](filters-1.md) · [2](filters-2.md) · [3](filters-3.md) · [4](filters-4.md) · [5](filters-5.md) · [6](filters-6.md) · [7](filters-7.md)
 - Button results by model, control and language — [1](buttons-1.md) · [2](buttons-2.md) · [3](buttons-3.md)
@@ -44,8 +44,10 @@ The original run is preserved. Focused fixes were tested on `b4b7a56e` and searc
 9. Verify guarantee status and inspection decisions with synthetic records and attachments. Exercise revisions, forecasts, variations, progress and schedule updates. Use an open project after confirming the closed project rejects updates. No bank instructions were issued.
 10. Check file size, PDF header and end marker, XLSX workbook entry and CSV line breaks. Open the approved snapshot pack tab and download both files. Confirm pivots open in pivot view. These checks do not reconcile report values.
 
+11. Select an approved WIP row and verify the exported workbook and PDF. Open the ten Excel list dialogs and the month-end dialog. Check the group or snapshot field and LTR or RTL direction. No files were imported in this step.
+
 ## Automated checks
 
-[Candidate CI for `0332bfb3`](https://github.com/jame17291-sys/JAKHERP/actions/runs/51404661075) covers the validation and maintenance changes.
+[Candidate CI for `0332bfb3`](https://github.com/jame17291-sys/JAKHERP/actions/runs/51404661075) was superseded by a checklist push. Use the current PR checks for the release decision.
 
 The first eight [GitHub checks](https://github.com/jame17291-sys/JAKHERP/actions/runs/51400388136) passed on `2b1e3927`. The portable suite ran 1,603 tests with 14 skips and no failures before the final filter-label change. All 42 frontend scripts passed. The focused native language and workspace run passed all nine checks, including the new English–Arabic–English CRM domain regression. See [GitHub checks](https://github.com/jame17291-sys/JAKHERP/pull/53/checks) for CI status. No deployment was attempted.

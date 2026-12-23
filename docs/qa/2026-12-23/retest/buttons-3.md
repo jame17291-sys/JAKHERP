@@ -33,10 +33,10 @@ Server checks and actual browser clicks are separate. PASS destination means the
 | jakh.supplier.submission / object / action_apply_quote | OPEN | OPEN | OPEN | OPEN |
 | jakh.supplier.submission / object / action_prepare_bill | OPEN | OPEN | OPEN | OPEN |
 | jakh.supplier.submission / object / action_reject | REVIEW UserError | REVIEW UserError | OPEN | OPEN |
-| jakh.tender.clarification / action / 860 | PASS target view | PASS target view | OPEN | OPEN |
+| jakh.tender.clarification / action / 860 | PASS target view | PASS target view | PASS | PASS |
 | jakh.training.assignment / object / action_start_assessment | OPEN | OPEN | OPEN | OPEN |
 | jakh.unbilled.report.line / object / action_open_certificate | OPEN no row | OPEN no row | OPEN | OPEN |
-| jakh.wbs / action / 860 | PASS target view | PASS target view | OPEN | OPEN |
+| jakh.wbs / action / 860 | PASS target view | PASS target view | PASS | PASS |
 | jakh.wbs / object / action_release | REVIEW return | REVIEW return | OPEN | OPEN |
 | jakh.wbs.budget.line / object / action_open_material_plans | PASS destination | PASS destination | OPEN | OPEN |
 | jakh.wip.policy / object / action_approve | OPEN no row | OPEN no row | OPEN | OPEN |

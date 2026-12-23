@@ -8,14 +8,14 @@ Server checks and actual browser clicks are separate. PASS destination means the
 | --- | --- | --- | --- | --- |
 | jakh.cost.snapshot / object / action_prepare_wip_draft | OPEN | OPEN | OPEN | OPEN |
 | jakh.cost.snapshot / object / action_print_pdf | OPEN | OPEN | PASS | PASS |
-| jakh.cost.snapshot / object / action_print_wip_pdf | OPEN | OPEN | OPEN | OPEN |
+| jakh.cost.snapshot / object / action_print_wip_pdf | OPEN | OPEN | PASS | PASS |
 | jakh.cost.snapshot / object / action_refresh | REVIEW return | REVIEW return | PASS | PASS |
 | jakh.crm.import / object / action_import | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.crm.import / object / action_preview | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.data.quality.issue / object / action_open_record | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.demobilisation.line / object / action_charge_to_project | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.demobilisation.line / object / action_open | OPEN no row | OPEN no row | OPEN | OPEN |
-| jakh.discipline / action / 860 | PASS target view | PASS target view | OPEN | OPEN |
+| jakh.discipline / action / 860 | PASS target view | PASS target view | PASS | PASS |
 | jakh.document.renewal / object / action_cancel | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.document.renewal / object / action_done | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.document.revision / object / action_approve | REVIEW ValidationError | REVIEW ValidationError | PASS | PASS |
@@ -51,7 +51,7 @@ Server checks and actual browser clicks are separate. PASS destination means the
 | jakh.equipment.transfer / object / action_return_to_draft | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.equipment.transfer / object / action_submit | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.equipment.whereabouts / object / action_open_equipment | PASS destination | PASS destination | PASS | PASS |
-| jakh.estimate / action / 860 | PASS target view | PASS target view | OPEN | OPEN |
+| jakh.estimate / action / 860 | PASS target view | PASS target view | PASS | PASS |
 | jakh.estimate / object / action_approve | REVIEW UserError | REVIEW UserError | OPEN | OPEN |
 | jakh.estimate / object / action_boq_intake | REVIEW UserError | REVIEW UserError | OPEN | OPEN |
 | jakh.estimate / object / action_handover | PASS destination | PASS destination | OPEN | OPEN |
@@ -194,7 +194,7 @@ Server checks and actual browser clicks are separate. PASS destination means the
 | jakh.project.cashflow.report / object / action_export_xlsx | REVIEW return | REVIEW return | PASS | PASS |
 | jakh.project.cashflow.report / object / action_generate | PASS destination | PASS destination | OPEN | OPEN |
 | jakh.project.cashflow.report / object / action_print_pdf | REVIEW return | REVIEW return | PASS | PASS |
-| jakh.project.contract / action / 860 | PASS target view | PASS target view | OPEN | OPEN |
+| jakh.project.contract / action / 860 | PASS target view | PASS target view | PASS | PASS |
 | jakh.project.contract / object / action_activate | REVIEW UserError | REVIEW UserError | OPEN | OPEN |
 | jakh.project.contract / object / action_current_boq | PASS destination | PASS destination | PASS | PASS |
 | jakh.project.contract / object / action_jakh_process_estimate | PASS destination | PASS destination | PASS | PASS |
@@ -229,7 +229,7 @@ Server checks and actual browser clicks are separate. PASS destination means the
 | jakh.project.forecast / object / action_approve | REVIEW return | REVIEW return | PASS | PASS |
 | jakh.project.forecast / object / action_reject | REVIEW UserError | REVIEW UserError | PASS | PASS |
 | jakh.project.forecast / object / action_submit | REVIEW UserError | REVIEW UserError | PASS | PASS |
-| jakh.project.location / action / 860 | PASS target view | PASS target view | OPEN | OPEN |
+| jakh.project.location / action / 860 | PASS target view | PASS target view | PASS | PASS |
 | jakh.project.onboarding / object / action_apply_team | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.project.onboarding / object / action_mobilisation_not_needed | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.project.onboarding / object / action_step_activate | OPEN no row | OPEN no row | OPEN | OPEN |
@@ -254,7 +254,7 @@ Server checks and actual browser clicks are separate. PASS destination means the
 | jakh.project.variation / object / action_price | OPEN | OPEN | PASS | PASS |
 | jakh.project.variation / object / action_reject | REVIEW UserError | REVIEW UserError | PASS | PASS |
 | jakh.project.variation / object / action_submit | REVIEW UserError | REVIEW UserError | PASS | PASS |
-| jakh.purchase.request / action / 860 | PASS target view | PASS target view | OPEN | OPEN |
+| jakh.purchase.request / action / 860 | PASS target view | PASS target view | PASS | PASS |
 | jakh.purchase.request / object / action_approve | REVIEW UserError | REVIEW UserError | PASS | PASS |
 | jakh.purchase.request / object / action_cancel | REVIEW UserError | REVIEW UserError | PASS | PASS |
 | jakh.purchase.request / object / action_jakh_process_materials | PASS destination | PASS destination | PASS | PASS |

@@ -285,7 +285,7 @@ Server checks and actual browser clicks are separate. PASS destination means the
 | jakh.boq.source.document / object / action_extract_text | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.cashflow.policy / object / action_approve | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.cashflow.policy / object / action_retire | OPEN no row | OPEN no row | OPEN | OPEN |
-| jakh.change.event / action / 860 | PASS target view | PASS target view | OPEN | OPEN |
+| jakh.change.event / action / 860 | PASS target view | PASS target view | PASS | PASS |
 | jakh.change.event / object / action_client_approved | OPEN no row | OPEN no row | PASS | PASS |
 | jakh.change.event / object / action_client_rejected | OPEN no row | OPEN no row | PASS | PASS |
 | jakh.change.event / object / action_close | OPEN no row | OPEN no row | PASS | PASS |
@@ -296,7 +296,7 @@ Server checks and actual browser clicks are separate. PASS destination means the
 | jakh.change.event / object / action_priced | OPEN no row | OPEN no row | PASS | PASS |
 | jakh.change.event / object / action_reopen | OPEN no row | OPEN no row | PASS | PASS |
 | jakh.change.event / object / action_submit_to_client | OPEN no row | OPEN no row | PASS | PASS |
-| jakh.claim / action / 860 | PASS target view | PASS target view | OPEN | OPEN |
+| jakh.claim / action / 860 | PASS target view | PASS target view | PASS | PASS |
 | jakh.construction.report / object / action_export_xlsx | REVIEW return | REVIEW return | PASS | PASS |
 | jakh.construction.report / object / action_generate | PASS destination | PASS destination | OPEN | OPEN |
 | jakh.construction.report / object / action_open_detail | PASS destination | PASS destination | PASS | PASS |
@@ -316,12 +316,12 @@ Server checks and actual browser clicks are separate. PASS destination means the
 | jakh.cost.allocation / object / action_compute | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.cost.allocation / object / action_post | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.cost.allocation / object / action_reverse | OPEN no row | OPEN no row | OPEN | OPEN |
-| jakh.cost.code / action / 860 | PASS target view | PASS target view | OPEN | OPEN |
-| jakh.cost.snapshot / action / 965 | PASS target view | PASS target view | OPEN | OPEN |
+| jakh.cost.code / action / 860 | PASS target view | PASS target view | PASS | PASS |
+| jakh.cost.snapshot / action / 965 | PASS target view | PASS target view | PASS | PASS |
 | jakh.cost.snapshot / object / action_approve | PASS state change | PASS state change | PASS | PASS |
 | jakh.cost.snapshot / object / action_download_pack_pdf | OPEN | OPEN | PASS | PASS |
 | jakh.cost.snapshot / object / action_download_pack_xlsx | OPEN | OPEN | PASS | PASS |
-| jakh.cost.snapshot / object / action_export_wip_xlsx | OPEN | OPEN | OPEN | OPEN |
+| jakh.cost.snapshot / object / action_export_wip_xlsx | OPEN | OPEN | PASS | PASS |
 | jakh.cost.snapshot / object / action_export_xlsx | OPEN | OPEN | PASS | PASS |
 | jakh.cost.snapshot / object / action_open_type_movement | PASS destination | PASS destination | PASS | PASS |
 | jakh.cost.snapshot / object / action_open_wbs_movement | PASS destination | PASS destination | PASS | PASS |
