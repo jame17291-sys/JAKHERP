@@ -99,6 +99,12 @@ class BusinessViews(models.AbstractModel):
                 fallback = _ARABIC_SEARCH_LABELS.get(node.get('string'))
                 if fallback and self._name in fallback[1]:
                     node.set('string', fallback[0])
+        if view_type == 'form' and self._name == 'maintenance.request' and self.env.lang == 'ar_001':
+            labels = {('user_ids', 'Assignees'): 'المكلّفون', ('schedule_date', 'Planned Date'): 'التاريخ المخطط'}
+            for node in arch.iter('field'):
+                label = labels.get((node.get('name'), node.get('string')))
+                if label:
+                    node.set('string', label)
         # Native sample="1" invents visible names/amounts when a query is empty.
         # This applies equally to fresh customers, filtered queues and the demo:
         # real demo fixtures live in the database and need no placeholder rows.

@@ -51,7 +51,7 @@ class TestJakhArabic(TransactionCase):
     def test_native_frontend_catalog_contains_dashboard_and_sidebar(self):
         for module, messages in {
             'jakh_core': ('Business & project overview', 'Open contributing records',
-                          'Dashboard could not be loaded.'),
+                          'Dashboard could not be loaded.', 'Missing required fields', 'No messages yet.'),
             'jakh_branding': ('Contracting & construction', 'Close navigation', 'Expand navigation'),
         }.items():
             if module not in self.env['ir.module.module']._installed():

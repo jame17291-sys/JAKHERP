@@ -8506,3 +8506,15 @@ msgstr "أنشطتي"
 #: model:ir.ui.menu,name:jakh_core.menu_data_centre
 msgid "Implementation & data centre"
 msgstr "مركز التهيئة والبيانات"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/web/static/src/model/relational_model/record.js:753
+msgid "Missing required fields"
+msgstr "يرجى إكمال الحقول المطلوبة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/thread.xml:61
+msgid "No messages yet."
+msgstr "لا توجد رسائل بعد."
