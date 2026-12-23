@@ -89,6 +89,16 @@ class AssistantAsk(models.AbstractModel):
             ('user_id', '=', user.id), ('role', '=', 'user'), ('create_date', '>=', self._today_start())])
 
     @api.model
+    def _guided_used_today(self, user):
+        # Pending requests reserve a slot to prevent concurrent submissions exceeding five.
+        # Older completed replies retain the Gemini model but not the guided marker.
+        replies = self.env['jakh.assistant.message'].sudo().search([
+            ('user_id', '=', user.id), ('role', '=', 'assistant'),
+            ('state', 'in', ['done', 'running']), ('create_date', '>=', self._today_start())])
+        return sum(1 for reply in replies if (reply.content_json or {}).get('guided')
+                   or (reply.content_json or {}).get('model') == demo.MODEL)
+
+    @api.model
     def _month_cost(self, company):
         start = fields.Datetime.now().replace(day=1, hour=0, minute=0, second=0, microsecond=0)
         total = 0.0
@@ -130,7 +140,7 @@ class AssistantAsk(models.AbstractModel):
         if reason == 'provider_off' and self._demo_key():
             if user.sudo().jakh_assistant_consent_version != demo.VERSION:
                 return 'consent', 'guided'
-            if self._questions_today(user) >= demo.LIMIT:
+            if self._guided_used_today(user) >= demo.LIMIT:
                 return 'limit', 'guided'
             return 'ready', 'guided'
         if reason == 'provider_off':
@@ -160,7 +170,7 @@ class AssistantAsk(models.AbstractModel):
         if reason == 'guided':
             lang = 'ar' if (self.env.lang or '').startswith('ar') else 'en'
             limit = ('بلغت الحد اليومي للأسئلة. حاول غداً.' if lang == 'ar' else
-                     'You have used all five demo questions. Try again tomorrow.')
+                     'You have reached the daily demo limit. Try again tomorrow.')
             return {'mode': mode, 'reason': reason, 'text': limit if mode == 'limit' else '',
                     'samples': demo.QUESTIONS[lang], 'hint': demo.NOTICE[lang],
                     'disclosure': {'version': demo.VERSION, 'text': demo.NOTICE[lang]} if mode == 'consent' else None}
@@ -226,7 +236,7 @@ class AssistantAsk(models.AbstractModel):
                 raise UserError(self.env._('Choose a demo question.'))
             # A concurrent submission under repeatable read must retry with a fresh count.
             self.env.cr.execute('UPDATE res_users SET write_date = write_date WHERE id = %s', [self.env.uid])
-            if self._questions_today(self.env.user) >= demo.LIMIT:
+            if self._guided_used_today(self.env.user) >= demo.LIMIT:
                 raise UserError(self.ui_state()['text'])
             context = {'screen': 'Guided demo'}
         else:
@@ -410,6 +420,7 @@ class AssistantAsk(models.AbstractModel):
         if outcome.model == demo.MODEL and notice:
             notice = OUTCOME_TEXTS['failed']
         content = {
+            'guided': outcome.model == demo.MODEL,
             'language': language, 'segments': segments if outcome.status in ('done', 'cut_off') else [],
             'sources': sources, 'panel': answer_lib.panel(outcome.panel, allowed) if outcome.status == 'done' else None,
             'steps': steps, 'status': outcome.status, 'error_code': outcome.error_code,
@@ -419,6 +430,13 @@ class AssistantAsk(models.AbstractModel):
             'facts': list(facts) if outcome.status == 'done' else [],
             'job_offer': self._job_offer(outcome.job_offer) if outcome.status == 'done' else None,
         }
+        if outcome.model == demo.MODEL and notice:
+            if outcome.error_code == 'rate_limited':
+                content['notice'] = ('بلغ العرض التجريبي حدّ استخدام Gemini. حاول لاحقاً.' if language == 'ar' else
+                                     'The demo reached its Gemini usage limit. Try again later.')
+            else:
+                content['notice'] = ('لم تصل إجابة كاملة من Gemini. حاول مجدداً بعد قليل.' if language == 'ar' else
+                                     'Gemini did not return a complete answer. Try again shortly.')
         reply.write({'state': outcome.status, 'content_json': content, 'citations_json': sources,
                      'partial_text': answer_lib.answer_text(segments) if segments else '', 'activity': False,
                      'tokens_in': tokens_in, 'tokens_out': tokens_out, 'cost_usd': cost})

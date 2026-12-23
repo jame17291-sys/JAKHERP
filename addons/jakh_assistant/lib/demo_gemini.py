@@ -1,6 +1,7 @@
 """Opt-in guided demo. No ERP context, history, arbitrary text or tools cross this boundary."""
 import http.client
 import json
+import time
 from pathlib import Path
 
 
@@ -56,6 +57,14 @@ def generate(secret, language, question):
     prompt = ('Answer this fictional construction example in %s in under 100 words. Show calculations '
               'when relevant. Do not claim access to records or actions. Plain text only.\n%s' %
               ('Arabic' if language == 'ar' else 'English', choices[choices.index(question)]))
+    for attempt in range(2):
+        text, error = _request(secret, prompt)
+        if attempt or error not in ('timeout', 'transport', 'temporary', 'incomplete'):
+            return text, error
+        time.sleep(1)
+
+
+def _request(secret, prompt):
     connection = http.client.HTTPSConnection(HOST, timeout=25)
     try:
         body = {'contents': [{'parts': [{'text': prompt}]}], 'generationConfig': {'maxOutputTokens': 1024}}
@@ -63,13 +72,21 @@ def generate(secret, language, question):
                            headers={'x-goog-api-key': secret, 'Content-Type': 'application/json'})
         response = connection.getresponse()
         if response.status != 200:
+            if response.status in (500, 502, 503, 504):
+                return '', 'temporary'
             return '', 'rate_limited' if response.status == 429 else 'connection'
         candidate = json.loads(response.read(65536))['candidates'][0]
+        if candidate.get('finishReason') == 'MAX_TOKENS':
+            return '', 'incomplete'
         if candidate.get('finishReason') == 'STOP':
             text = ''.join(p.get('text', '') for p in candidate['content']['parts'] if not p.get('thought'))
             if text.strip():
                 return text.strip(), ''
-    except (http.client.HTTPException, OSError, KeyError, ValueError, IndexError, TypeError, AttributeError):
+    except TimeoutError:
+        return '', 'timeout'
+    except (http.client.HTTPException, OSError):
+        return '', 'transport'
+    except (KeyError, ValueError, IndexError, TypeError, AttributeError):
         pass  # Never log the request, headers or response body.
     finally:
         connection.close()

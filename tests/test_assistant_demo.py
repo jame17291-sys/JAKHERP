@@ -48,11 +48,30 @@ class GuidedDemo(unittest.TestCase):
             self.assertEqual(demo.generate(None, language, question), ('', 'invalid_sample'))
         post.assert_not_called()
 
+    @patch.object(demo.time, 'sleep')
     @patch.object(demo.http.client, 'HTTPSConnection')
-    def test_no_fallback_or_redirect(self, post):
+    def test_one_retry(self, post, sleep):
+        connection = post.return_value
+        reply = connection.getresponse.return_value
+        reply.status = 200
+        reply.read.return_value = json.dumps({'candidates': [{'finishReason': 'STOP',
+            'content': {'parts': [{'text': '76,000'}]}}]}).encode()
+        connection.request.side_effect = [TimeoutError(), None]
+        self.assertEqual(demo.generate('fixture', 'ar', demo.QUESTIONS['ar'][1]), ('76,000', ''))
+        self.assertEqual(post.call_count, 2)
+        sleep.assert_called_once_with(1)
+        connection.request.side_effect = OSError()
+        self.assertEqual(demo.generate('fixture', 'en', demo.QUESTIONS['en'][1]), ('', 'transport'))
+        self.assertEqual(post.call_count, 4)
+
+    @patch.object(demo.time, 'sleep')
+    @patch.object(demo.http.client, 'HTTPSConnection')
+    def test_no_fallback_or_redirect(self, post, sleep):
         for code in (429, 302, 500, 200):
             post.return_value.getresponse.return_value.status = code
             post.return_value.getresponse.return_value.read.return_value = json.dumps({'candidates': []})
-            self.assertEqual(demo.generate('fixture', 'en', demo.QUESTIONS['en'][0]),
-                             ('', 'rate_limited' if code == 429 else 'connection'))
-        self.assertEqual(post.call_count, 4)
+            before = post.call_count
+            expected = {429: 'rate_limited', 500: 'temporary'}.get(code, 'connection')
+            self.assertEqual(demo.generate('fixture', 'en', demo.QUESTIONS['en'][0]), ('', expected))
+            self.assertEqual(post.call_count - before, 2 if code == 500 else 1)
+        sleep.assert_called_once_with(1)
