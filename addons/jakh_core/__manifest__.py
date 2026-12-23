@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Construction Foundation',
-    'version': '20.0.2.36.12',
+    'version': '20.0.2.36.13',
     'category': 'Construction',
     'summary': 'Unified contracting ERP, typed WBS and cost codes, shared module navigation',
     'author': 'JAKH',

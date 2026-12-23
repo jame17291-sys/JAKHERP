@@ -1,0 +1,7 @@
+<odoo>
+    <template id="kiosk_language" inherit_id="hr_attendance.public_kiosk_mode">
+        <xpath expr="//t[@t-call='web.layout']" position="attributes">
+            <attribute name="html_data">{'lang': kiosk_backend_info['lang'], 'dir': 'rtl' if kiosk_backend_info['lang'].startswith('ar') else 'ltr'}</attribute>
+        </xpath>
+    </template>
+</odoo>
