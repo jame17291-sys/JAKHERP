@@ -13,9 +13,9 @@ The original run is preserved. Focused fixes were tested on `b4b7a56e` and searc
 | [All restricted forms and dialogs](forms.md) | 24 forms and 11 dialogs PASS | 24 forms and 11 dialogs PASS |
 | Filter and grouping execution | 2,764 PASS | 2,764 PASS |
 | Button handler or action-view checks | 337/955 PASS | 338/955 PASS |
-| Browser button outcomes | 271/955 PASS | 271/955 PASS |
+| Browser button outcomes | 363/955 PASS | 362/955 PASS |
 
-**271 of 955 unique controls passed browser checks in both languages. 684 still need at least one language checked.** The server and click counts overlap. OPEN means no completed check, including cases without a matching record. HIDDEN means the sampled record did not expose the control. REVIEW identifies a response that still needs a business-specific check. A successful click verifies the indicated outcome only. Roles, validation, audit entries and reversals need separate evidence before release.
+**362 of 955 unique controls passed browser checks in both languages. 593 still need at least one language checked.** The server and click counts overlap. OPEN means no completed check, including cases without a matching record. HIDDEN means the sampled record did not expose the control. REVIEW identifies a response that still needs a business-specific check. A successful click verifies the indicated outcome only. Roles, validation, audit entries and reversals need separate evidence before release.
 
 - Filter results by model and action — [1](filters-1.md) · [2](filters-2.md) · [3](filters-3.md) · [4](filters-4.md) · [5](filters-5.md) · [6](filters-6.md) · [7](filters-7.md)
 - Button results by model, control and language — [1](buttons-1.md) · [2](buttons-2.md) · [3](buttons-3.md)
@@ -29,6 +29,38 @@ The original run is preserved. Focused fixes were tested on `b4b7a56e` and searc
 - [x] **QA-05** All 20 missing existing-record screens opened in each language. The fixtures included connected construction records, a supplier submission followed by revocation, training, history and synthetic scheduler rows. Some read-only records were populated directly through the isolated ORM. Opening a record does not prove its entire parent workflow.
 - [ ] **QA-06** Complete the remaining button cases. Hidden controls require matching roles, records or workflow states. A rejection or unverified modal stays open. Real external sends, payments, account changes and third-party connections were excluded.
 - [ ] **QA-07** Broader role, responsive, accessibility, print, export and non-menu coverage is still incomplete. Keep release blocked until required evidence passes.
+
+## Follow-up on the 684 unfinished controls
+
+Each language was checked against the action inventory. A matching form was sampled with up to four records and the available notebook tabs. Controls embedded in other views require their own navigation. Visibility is recorded separately from execution. The same button can be available under more than one menu.
+
+| Current browser result | English | العربية |
+| --- | --- | --- |
+| HIDDEN | 281 | 281 |
+| OPEN fixture | 190 | 190 |
+| OPEN other view | 66 | 66 |
+| OPEN visible | 45 | 46 |
+| PASS | 92 | 91 |
+| REVIEW hire dates | 1 | 1 |
+| REVIEW setup | 1 | 1 |
+| REVIEW state | 3 | 3 |
+| REVIEW target | 5 | 5 |
+
+OPEN fixture needs an eligible record. OPEN other view needs a list, nested line, wizard or other entry point. OPEN visible needs an outcome check. HIDDEN needs different data, role or state. REVIEW and ERROR require investigation and are excluded from passes. The prior 271 completed controls remain in the full tables.
+
+### Confirmed defect and retest
+
+- [x] **QA-08** Owner payment certificates, subcontract payment certificates and subcontract cash documents offered payment on settled records. The native wizard refused because the balance was zero. Show the action only for a posted move with a nonzero residual, subject to the finance role and document state.
+- [x] Confirmed the three controls were hidden, then temporarily unreconciled one matched synthetic journal pair per document. In English and Arabic the buttons opened the amount and journal fields with no payment submitted. Reconciled each original pair again, verified all three residuals were zero and rechecked all six hidden states.
+- [x] The two native accounting suites passed all 13 tests with draft, outstanding and settled assertions. No accounting permission or posting rule changed.
+
+### Additional workflow evidence
+
+- Estimates moved through review, return, resubmission, approval and handover. Rate approval and retirement passed. The assigned project manager rejected separate equipment requests. Approval remains open because the request stayed submitted after the first decision.
+- Separate synthetic supplier and subcontract submissions were accepted and rejected with review notes. The temporary supplier membership was revoked. Some application fixtures were created directly using the isolated ORM. The accepted state alone does not prove the quantities or downstream accounting.
+- Both employment contract PDF options produced PDFs. The project export parsed as Microsoft Project XML with tasks and WBS codes. RFQ composition opened without delivery. Stock transfer locking was toggled and restored. Account and access wizards were opened without confirming account changes.
+- The WIP adjustment requires an approved policy. The closed account and cash approval tests met reconciliation and advance-limit checks. Valid positive fixtures remain outstanding. The quotation action opened document setup. No message was sent.
+- An initial service-worker console warning occurred with browser registration blocked by the harness. The browser was rerun with registration allowed for the message composer and transfer checks. The project burndown action passed with keyboard activation. These cases do not establish cross-browser or full accessibility coverage.
 
 ## Reproduction and scope
 
@@ -47,6 +79,8 @@ The original run is preserved. Focused fixes were tested on `b4b7a56e` and searc
 11. Select an approved WIP row and verify the exported workbook and PDF. Open the ten Excel list dialogs and the month-end dialog. Check the group or snapshot field and LTR or RTL direction. No files were imported in this step.
 
 ## Automated checks
+
+All eight [checks on the preceding revision](https://github.com/jame17291-sys/JAKHERP/actions/runs/51407165304) passed before the payment fix. The latest PR checks apply to the revised code.
 
 [Candidate CI for `0332bfb3`](https://github.com/jame17291-sys/JAKHERP/actions/runs/51404661075) was superseded by a checklist push. Use the current PR checks for the release decision.
 
