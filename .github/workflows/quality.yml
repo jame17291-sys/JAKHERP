@@ -431,7 +431,7 @@ jobs:
           modules = ','.join(json.loads(Path('deploy/runtime-modules.json').read_text())['installedModules'])
           subprocess.run([sys.executable, '-B', 'scripts/native_staging.py', 'install', '--root', 'work/ci', '--customer', 'a', '--modules', modules], check=True)
           PY
-          python -B scripts/native_staging.py test --root work/ci --customer a --modules jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer,jakh_resources,jakh_portal,jakh_mcp,jakh_meeting,jakh_ai
+          python -B scripts/native_staging.py test --root work/ci --customer a --modules jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer,jakh_resources,jakh_portal,jakh_mcp,jakh_meeting,jakh_ai,jakh_assistant
       - name: Show failing native tests (error records only, synthetic secrets redacted)
         if: failure()
         run: |
