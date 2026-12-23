@@ -238,8 +238,22 @@ def browser_loader_source(content):
     return marker + bridge + content[len(marker):]
 
 
+def configure_pdf_preview(pdfjs):
+    """Keep form rendering without requesting a missing PDF scripting sandbox."""
+    if (pdfjs / 'build/pdf.sandbox.js').is_file():
+        return
+    viewer = pdfjs / 'web/viewer.js'
+    viewer.write_text(replace_exact(
+        viewer.read_text(),
+        'scriptingManager: AppOptions.get("enableScripting") && pdfScriptingManager,',
+        'scriptingManager: null, // No PDF scripting sandbox in this distribution.',
+        1, 'PDF preview without the optional scripting sandbox',
+    ))
+
+
 def reviewed_overlays(package):
     """Small explicit contracts that cannot be inferred from dotted names."""
+    configure_pdf_preview(package / 'addons/web/static/lib/pdfjs')
     menu_service = package / 'addons/web/static/src/webclient/menus/menu_service.js'
     menu_service.write_text(replace_exact(
         menu_service.read_text(),
