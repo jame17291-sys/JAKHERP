@@ -109,7 +109,7 @@ class TestSettingsTemplates(unittest.TestCase):
     def test_stylesheet_is_in_the_backend_bundle_after_the_interior_standard(self):
         manifest = ast.literal_eval((BRANDING / '__manifest__.py').read_text())
         backend = manifest['assets']['web.assets_backend']
-        self.assertEqual(manifest['version'], '20.0.1.22.5')
+        self.assertEqual(manifest['version'], '20.0.1.22.6')
         self.assertLess(backend.index('jakh_branding/static/src/interior.scss'),
                         backend.index('jakh_branding/static/src/settings_page.scss'))
         # Comments may quote the owner; nothing the stylesheet draws names the vendor.

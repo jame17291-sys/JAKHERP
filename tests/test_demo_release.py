@@ -79,6 +79,23 @@ class Window(unittest.TestCase):
 
 
 class ModulePlan(unittest.TestCase):
+    def test_bilingual_upgrade_from_recorded_december_23_demo(self):
+        # The controller schedules upgrades by version, including for XML and catalogs.
+        previous = {
+            'jakh_assistant': '20.0.4.0.3', 'jakh_branding': '20.0.1.22.5',
+            'jakh_core': '20.0.2.36.12', 'jakh_operations': '20.0.6.29.8',
+            'jakh_resources': '20.0.1.53.0',
+        }
+        addons = source_addons()
+        installed = {dep: '20.0.1.0' for details in addons.values() for dep in details['depends']}
+        installed.update({key: value['version'] for key, value in addons.items()})
+        installed.update(previous)
+        plan = tool.module_plan(installed, addons, set(installed))
+        self.assertEqual(set(plan['upgrades']), set(previous))
+        self.assertEqual(plan['installs'], [])
+        for old, new in plan['upgrades'].values():
+            self.assertGreater(tuple(map(int, new.split('.'))), tuple(map(int, old.split('.'))))
+
     def test_main_installs_the_assistant_and_recruitment_and_upgrades_the_rest(self):
         addons = source_addons()
         self.assertIn('jakh_assistant', addons)
