@@ -155,6 +155,27 @@ class AskCase(AssistantCase):
         self.assertEqual(payload['state'], 'cut_off')
         self.assertIn('cut off', payload['notice'])
 
+    def test_guided_admin_is_demo_only(self):
+        params = self.env['ir.config_parameter'].sudo()
+        params.set_str(ai_access.PROVIDER, 'off')
+        ask = self.ask_model(self.admin)
+        with patch.object(ask_module.demo, 'key', return_value='fixture') as key:
+            self.assertEqual(ask.ui_state()['mode'], 'setup')
+            key.assert_not_called()
+            params.set_bool(DEMONSTRATION_PARAMETER, True)
+            params.set_bool(DEMO_ACCOUNTS_PARAMETER, True)
+            self.assertEqual(self.ask_model(self.plain).ui_state()['mode'], 'off')
+            self.assertEqual(ai_access.entitlement(self.env, self.admin), (False, 'demo_access_required'))
+            state = ask.ui_state()
+            self.assertEqual(state['mode'], 'consent')
+            self.assertEqual(len(state['samples']), 5)
+            ask.accept_disclosure(state['disclosure']['version'])
+            self.assertEqual(ask.ui_state()['mode'], 'ready')
+            with self.assertRaises(UserError):
+                ask.ask('private text')
+            key.return_value = None
+            self.assertEqual(ask.ui_state()['mode'], 'setup')
+
     def test_guided_demo_requires_own_notice_and_stops_after_five(self):
         ask = self.ask_model(self.manager)
         self.env['ir.config_parameter'].sudo().set_str(ai_access.PROVIDER, 'off')

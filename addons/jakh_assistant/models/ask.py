@@ -109,7 +109,12 @@ class AssistantAsk(models.AbstractModel):
 
     @api.model
     def _demo_key(self):
-        if ai_access.entitlement(self.env, self.env.user) == (True, 'demo'):
+        # Only guided Ask uses this exception. AI Review and MCP keep their own access rules.
+        user = self.env.user
+        access = ai_access.entitlement(self.env, user)
+        if access == (True, 'demo') or (
+                access == (False, 'demo_access_required') and user.has_group('base.group_system')
+                and not user.sudo().jakh_demo_lead):
             return demo.key(self.env.cr.dbname)
         return None
 
