@@ -2,7 +2,7 @@
 
 [Retest summary](README.md) · [Original checklist](../README.md)
 
-Server checks and actual browser clicks are separate. PASS destination means the method returned a window and the target view compiled. PASS target view means a referenced window could be loaded. PASS state change means a rollback-only call changed state. PASS in a click column requires a visible click with a verified destination, edit dialog or persisted transaction outcome. HIDDEN means unavailable on sampled records. OPEN, REVIEW and ERROR remain unresolved, including validation refusals or a browser timeout. No result here certifies every side effect or reversal.
+Server checks and actual browser clicks are separate. PASS destination means the method returned a window and the target view compiled. PASS target view means a referenced window could be loaded. PASS state change means a rollback-only call changed state. PASS in a click column requires a visible click with a verified destination, edit dialog, checked download or persisted transaction outcome. HIDDEN means unavailable on sampled records. OPEN, REVIEW and ERROR remain unresolved, including validation refusals or a browser timeout. No result here certifies every side effect or reversal.
 
 | Model / kind / control | Server EN | Server AR | Click EN | Click AR |
 | --- | --- | --- | --- | --- |
@@ -256,25 +256,25 @@ Server checks and actual browser clicks are separate. PASS destination means the
 | jakh.assistant.proposal / object / action_undo | OPEN | OPEN | OPEN | OPEN |
 | jakh.assistant.proposal / object / action_undo_anyway | OPEN | OPEN | OPEN | OPEN |
 | jakh.assurance.case / object / action_apply_portal_inspection | OPEN | OPEN | OPEN | OPEN |
-| jakh.assurance.case / object / action_cancel | REVIEW ValidationError | REVIEW ValidationError | OPEN | OPEN |
-| jakh.assurance.case / object / action_close | REVIEW ValidationError | REVIEW ValidationError | OPEN | OPEN |
+| jakh.assurance.case / object / action_cancel | REVIEW ValidationError | REVIEW ValidationError | PASS | PASS |
+| jakh.assurance.case / object / action_close | REVIEW ValidationError | REVIEW ValidationError | PASS | PASS |
 | jakh.assurance.case / object / action_print_mir | REVIEW UserError | REVIEW UserError | OPEN | OPEN |
 | jakh.assurance.case / object / action_print_wir | REVIEW UserError | REVIEW UserError | OPEN | OPEN |
 | jakh.assurance.case / object / action_record_response | PASS destination | PASS destination | OPEN | OPEN |
 | jakh.assurance.case / object / action_request_portal_inspection | REVIEW UserError | REVIEW UserError | OPEN | OPEN |
 | jakh.assurance.case / object / action_request_verification | OPEN | OPEN | OPEN | OPEN |
-| jakh.assurance.case / object / action_resolve | REVIEW ValidationError | REVIEW ValidationError | OPEN | OPEN |
+| jakh.assurance.case / object / action_resolve | REVIEW ValidationError | REVIEW ValidationError | PASS | PASS |
 | jakh.assurance.case / object / action_resubmit_portal_inspection | OPEN | OPEN | OPEN | OPEN |
-| jakh.assurance.case / object / action_start | REVIEW ValidationError | REVIEW ValidationError | OPEN | OPEN |
-| jakh.assurance.case / object / action_submit | REVIEW ValidationError | REVIEW ValidationError | OPEN | OPEN |
+| jakh.assurance.case / object / action_start | REVIEW ValidationError | REVIEW ValidationError | PASS | PASS |
+| jakh.assurance.case / object / action_submit | REVIEW ValidationError | REVIEW ValidationError | PASS | PASS |
 | jakh.attendance.booking / object / action_book | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.ball.in.court / object / action_open | OPEN no row | OPEN no row | OPEN | OPEN |
-| jakh.bank.guarantee / object / action_activate | OPEN no row | OPEN no row | OPEN | OPEN |
-| jakh.bank.guarantee / object / action_cancel | OPEN no row | OPEN no row | OPEN | OPEN |
-| jakh.bank.guarantee / object / action_claimed | OPEN no row | OPEN no row | OPEN | OPEN |
-| jakh.bank.guarantee / object / action_release | OPEN no row | OPEN no row | OPEN | OPEN |
+| jakh.bank.guarantee / object / action_activate | OPEN no row | OPEN no row | PASS | PASS |
+| jakh.bank.guarantee / object / action_cancel | OPEN no row | OPEN no row | PASS | PASS |
+| jakh.bank.guarantee / object / action_claimed | OPEN no row | OPEN no row | PASS | PASS |
+| jakh.bank.guarantee / object / action_release | OPEN no row | OPEN no row | PASS | PASS |
 | jakh.boq.import.batch / object / action_commit | OPEN | OPEN | OPEN | OPEN |
-| jakh.boq.import.batch / object / action_download_template | REVIEW return | REVIEW return | OPEN | OPEN |
+| jakh.boq.import.batch / object / action_download_template | REVIEW return | REVIEW return | PASS | PASS |
 | jakh.boq.import.batch / object / action_jakh_process_estimate | PASS destination | PASS destination | PASS | PASS |
 | jakh.boq.import.batch / object / action_preview | REVIEW UserError | REVIEW UserError | OPEN | OPEN |
 | jakh.boq.import.batch / object / action_reset | PASS destination | PASS destination | OPEN | OPEN |
@@ -297,11 +297,11 @@ Server checks and actual browser clicks are separate. PASS destination means the
 | jakh.change.event / object / action_reopen | OPEN no row | OPEN no row | PASS | PASS |
 | jakh.change.event / object / action_submit_to_client | OPEN no row | OPEN no row | PASS | PASS |
 | jakh.claim / action / 860 | PASS target view | PASS target view | OPEN | OPEN |
-| jakh.construction.report / object / action_export_xlsx | REVIEW return | REVIEW return | OPEN | OPEN |
+| jakh.construction.report / object / action_export_xlsx | REVIEW return | REVIEW return | PASS | PASS |
 | jakh.construction.report / object / action_generate | PASS destination | PASS destination | OPEN | OPEN |
 | jakh.construction.report / object / action_open_detail | PASS destination | PASS destination | PASS | PASS |
 | jakh.construction.report / object / action_open_receipts | PASS destination | PASS destination | PASS | PASS |
-| jakh.construction.report / object / action_print_pdf | REVIEW return | REVIEW return | OPEN | OPEN |
+| jakh.construction.report / object / action_print_pdf | REVIEW return | REVIEW return | PASS | PASS |
 | jakh.construction.report.line / object / action_open_sources | PASS destination | PASS destination | OPEN | OPEN |
 | jakh.contract.boq.revision / object / action_approve | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.contract.boq.revision / object / action_reject | OPEN no row | OPEN no row | OPEN | OPEN |
@@ -318,11 +318,11 @@ Server checks and actual browser clicks are separate. PASS destination means the
 | jakh.cost.allocation / object / action_reverse | OPEN no row | OPEN no row | OPEN | OPEN |
 | jakh.cost.code / action / 860 | PASS target view | PASS target view | OPEN | OPEN |
 | jakh.cost.snapshot / action / 965 | PASS target view | PASS target view | OPEN | OPEN |
-| jakh.cost.snapshot / object / action_approve | PASS state change | PASS state change | OPEN | OPEN |
-| jakh.cost.snapshot / object / action_download_pack_pdf | OPEN | OPEN | OPEN | OPEN |
-| jakh.cost.snapshot / object / action_download_pack_xlsx | OPEN | OPEN | OPEN | OPEN |
+| jakh.cost.snapshot / object / action_approve | PASS state change | PASS state change | PASS | PASS |
+| jakh.cost.snapshot / object / action_download_pack_pdf | OPEN | OPEN | PASS | PASS |
+| jakh.cost.snapshot / object / action_download_pack_xlsx | OPEN | OPEN | PASS | PASS |
 | jakh.cost.snapshot / object / action_export_wip_xlsx | OPEN | OPEN | OPEN | OPEN |
-| jakh.cost.snapshot / object / action_export_xlsx | OPEN | OPEN | OPEN | OPEN |
+| jakh.cost.snapshot / object / action_export_xlsx | OPEN | OPEN | PASS | PASS |
 | jakh.cost.snapshot / object / action_open_type_movement | PASS destination | PASS destination | PASS | PASS |
 | jakh.cost.snapshot / object / action_open_wbs_movement | PASS destination | PASS destination | PASS | PASS |
-| jakh.cost.snapshot / object / action_prepare_pack | OPEN | OPEN | OPEN | OPEN |
+| jakh.cost.snapshot / object / action_prepare_pack | OPEN | OPEN | PASS | PASS |
