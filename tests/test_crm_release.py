@@ -169,7 +169,7 @@ class CrmReleaseTool(unittest.TestCase):
         result = subprocess.run([node, '--input-type=module', '-e', script], cwd=ROOT, capture_output=True, text=True, timeout=60)
         self.assertEqual(result.returncode, 0, result.stderr)
         for record in json.loads(result.stdout):
-            record['host'] = 'jakh-sample-vm (project jakh-sample, us-central1-a)'
+            record['host'] = 'jakh-sample-vm (project jakh-sample, sample-zone)'
             records.validate(record, record['name'])
 
     def test_the_backup_timer_runs_the_installed_copy(self):

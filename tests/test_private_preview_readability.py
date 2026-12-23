@@ -1,4 +1,5 @@
 """Private-copy update must reject live mounts and unsafe recovery archives."""
+from pinned_server import checked_hostname
 import copy
 import importlib.util
 import io
@@ -116,7 +117,7 @@ class TestCheckpointRollback(unittest.TestCase):
                     if args[:3]==['docker','image','inspect']:return subprocess.CompletedProcess(args,1,'','')
                     failed=failure=='startup' and args[:3]==['docker','exec',M.guard.APP]
                     return subprocess.CompletedProcess(args,1 if failed else 0,b'',b'')
-                with patch.object(M.os,'getuid',return_value=0),patch.object(M.socket,'gethostname',return_value='instance-20261015-185136'), \
+                with patch.object(M.os,'getuid',return_value=0),patch.object(M.socket,'gethostname',return_value=checked_hostname(M)), \
                      patch.object(M.guard,'private_receipt',return_value=(root,work)),patch.object(M,'inspect',side_effect=fake_inspect), \
                      patch.object(M,'command',side_effect=fake_command),patch.object(M.subprocess,'run',side_effect=fake_run), \
                      patch.object(M.shutil,'disk_usage',return_value=SimpleNamespace(free=5*1024**3)),patch.object(M.time,'sleep'),patch('builtins.print'):

@@ -270,13 +270,23 @@ def run(*args, timeout=30, stdin=None, data=None, stdout=None):
         stderr = result.stderr.decode(errors='replace')
         hints = [item for item in ('permission denied', 'already exists', 'not found', 'not permitted',
                  'database is being accessed', 'no space', 'read-only', 'does not exist', 'lock timeout',
-                 'PreconditionException') if item.lower() in stderr.lower()]
+                 'PreconditionException', 'out of shared memory', 'max_locks_per_transaction', 'out of memory') if item.lower() in stderr.lower()]
         raise Hold('%s %s exit %s' % (args[0], args[1], result.returncode) + (' (%s)' % ', '.join(hints) if hints else ''))
     return result.stdout.decode(errors='replace').strip() if result.stdout is not None else ''
 
 
 def dc(*args, **kwargs):
     return run(*DCLI, *args, **kwargs)
+
+
+def restore(container, user, database, owner, dump):
+    """A custom-format dump into a new, empty database, the way the nightly reset restores. Not in one
+    transaction: that holds a lock per table and index until the end, and on 22 December the upgraded
+    demo (new apps, more tables) ran out of PostgreSQL's lock table (max_locks_per_transaction) on the
+    live server. The new database is checked after the restore, so it need not be all or nothing."""
+    with dump.open('rb') as stream:
+        dc('exec', '-i', container, 'pg_restore', '--exit-on-error', '--no-owner', '--no-acl', '--role=' + owner,
+           '-U', user, '-d', database, stdin=stream, timeout=600)
 
 
 def inspect(kind, ref):
@@ -477,6 +487,23 @@ def attachments(query, folder):
     return result
 
 
+GUIDED_HOST = Path('/etc/jakh-assistant-demo/runtime')
+GUIDED_TARGET = '/run/control/guided-demo'
+
+
+def validate_mounts(mounts):
+    base = set(mounts) - {GUIDED_TARGET}
+    require(base == LIVE_MOUNTS, 'Unexpected mount layout')
+    if GUIDED_TARGET in mounts:
+        item = mounts[GUIDED_TARGET]
+        require(item['Type'] == 'bind' and not item['RW'] and item['Source'] == str(GUIDED_HOST),
+                'Unexpected guided demo mount')
+    if GUIDED_HOST.exists() or GUIDED_TARGET in mounts:
+        info = GUIDED_HOST.lstat()
+        require(stat.S_ISREG(info.st_mode) and info.st_uid == 0 and info.st_gid == 101
+                and stat.S_IMODE(info.st_mode) == 0o440, 'Check guided demo file permissions')
+
+
 def copy_mount(mount, replacement=None):
     destination, kind = mount['Destination'], mount['Type']
     require(kind in ('bind', 'volume'), 'Unsupported mount type')
@@ -616,7 +643,7 @@ def observe(own_unit=None):
     require(pg['State']['Running'], 'PostgreSQL not running')
     administrator = next(v.split('=', 1)[1] for v in pg['Config']['Env'] if v.startswith('POSTGRES_USER='))
     mounts = {m['Destination']: m for m in live['Mounts']}
-    require(set(mounts) == LIVE_MOUNTS, 'The live ERP has an unexpected mount layout')
+    validate_mounts(mounts)
     volume = mounts['/var/lib/jakh-odoo']
     require(volume['Type'] == 'volume' and volume['RW'] and volume['Name'] == rc['data_volume'], 'Data volume differs')
     facts_path = Path(mounts['/run/control/facts.json']['Source'])
@@ -733,9 +760,9 @@ def upgrade_copy(ctx, pair, work, image, plan, addons, run_name, suffix='', befo
     store = checked_extract(pair / 'filestore.tar', files, database)
     scratch = dc('create', '--pull=never', '--name', scratch_name, '--label', 'jakh.release=' + run_name,
                  '--network', 'none', '--read-only', '--user', '999:999', '--cap-drop', 'ALL',
-                 '--security-opt', 'no-new-privileges', '--memory', '2g', '--tmpfs', '/tmp:rw,size=32m,mode=1777',
+                 '--security-opt', 'no-new-privileges', '--memory', '3g', '--tmpfs', '/tmp:rw,size=32m,mode=1777',
                  '--tmpfs', '/var/run/postgresql:rw,mode=0700,uid=999,gid=999',
-                 '--tmpfs', '/var/lib/postgresql/data:rw,size=1550m,mode=0700,uid=999,gid=999',
+                 '--tmpfs', '/var/lib/postgresql/data:rw,size=2400m,mode=0700,uid=999,gid=999',
                  '--mount', 'type=bind,src=%s,dst=/copy-socket' % socket_dir,
                  '--env', 'POSTGRES_HOST_AUTH_METHOD=trust', '--env', 'POSTGRES_INITDB_ARGS=--auth-local=trust',
                  '--env', 'POSTGRES_USER=postgres', '--log-driver', 'none', ctx['pg']['Image'], 'postgres',
@@ -757,9 +784,7 @@ def upgrade_copy(ctx, pair, work, image, plan, addons, run_name, suffix='', befo
         password = secrets.token_urlsafe(48)
         SQL(scratch, 'postgres', 'postgres', "CREATE ROLE %s LOGIN NOINHERIT PASSWORD '%s';" % (owner, password))
         SQL(scratch, 'postgres', 'postgres', 'CREATE DATABASE %s OWNER %s TEMPLATE template0;' % (database, owner))
-        with (pair / 'database.dump').open('rb') as dump:
-            dc('exec', '-i', scratch, 'pg_restore', '--exit-on-error', '--single-transaction', '--no-owner', '--no-acl',
-               '--role=' + owner, '-U', 'postgres', '-d', database, stdin=dump, timeout=300)
+        restore(scratch, 'postgres', database, owner, pair / 'database.dump')
         query = query_readonly(scratch, 'postgres', database)
         states = module_states(query)
         initial = {name: version for name, (version, state) in states.items()}
@@ -816,6 +841,15 @@ def upgrade_copy(ctx, pair, work, image, plan, addons, run_name, suffix='', befo
                 'The upgrade changed or lost stored attachments')
         dump = work / 'upgraded.dump'
         stream_file((*DCLI, 'exec', scratch, 'pg_dump', '-Fc', '-U', 'postgres', database), dump, 300)
+        # The switch-over restores this dump into the live server: do it here first, with the same
+        # command and PostgreSQL's default limits, and compare.
+        reload = database + '_reload'
+        SQL(scratch, 'postgres', 'postgres', 'CREATE DATABASE %s OWNER %s TEMPLATE template0;' % (reload, owner))
+        restore(scratch, 'postgres', reload, owner, dump)
+        reloaded = query_readonly(scratch, 'postgres', reload)
+        require(table_facts(reloaded) == facts and installed_versions(reloaded) == versions
+                and account_facts(reloaded) == account_facts(query), 'The upgraded dump does not restore the same')
+        SQL(scratch, 'postgres', 'postgres', 'DROP DATABASE %s;' % reload)
         log('PASS upgraded on the copy: %d upgraded, %d installed, accounts and attachments unchanged'
             % (len(plan['upgrades']), len(set(versions) - set(initial))))
         return dump, store, versions, {'tables': facts, 'accounts': accounts, 'attachments': stored, 'modules': initial}
@@ -918,7 +952,9 @@ def prepare_candidate(app, image, network, replacements, facts_sha, name, run_na
         if isinstance(value, int) and value > 0:
             args += [option, str(value / 1_000_000_000) if field == 'NanoCpus' else str(value)]
     mounts = {m['Destination']: m for m in app['Mounts']}
-    require(set(mounts) == LIVE_MOUNTS, 'Unexpected mount layout')
+    validate_mounts(mounts)
+    if GUIDED_HOST.exists() and GUIDED_TARGET not in mounts:
+        args += ['--mount', 'type=bind,src=%s,dst=%s,readonly' % (GUIDED_HOST, GUIDED_TARGET)]
     for destination, mount in mounts.items():
         require(mount['RW'] == (destination == '/var/lib/jakh-odoo'), 'Unexpected writable mount')
         args += copy_mount(mount, replacements.get(destination))
@@ -1168,9 +1204,7 @@ def cutover(args):
         SQL(db, administrator, 'postgres', 'CREATE DATABASE %s OWNER %s TEMPLATE template0;' % (n['new_db'], owner))
         state['new_oid'] = session_oid(db, administrator, n['new_db'])
         require(state['new_oid'].isdigit() and state['new_oid'] != oid, 'New database identity invalid')
-        with dump.open('rb') as stream:
-            dc('exec', '-i', db, 'pg_restore', '--exit-on-error', '--single-transaction', '--no-owner', '--no-acl',
-               '--role=' + owner, '-U', administrator, '-d', n['new_db'], stdin=stream, timeout=300)
+        restore(db, administrator, n['new_db'], owner, dump)
         new_query = query_readonly(db, administrator, n['new_db'])
         require(json.loads(new_query(shape)) == original_shape, 'New database encoding or locale differs')
         with (fresh / 'database.dump').open('rb') as saved:
@@ -1182,8 +1216,8 @@ def cutover(args):
             inside = '/tmp/jakh-demo-release-%s-acl.toc' % args.run
             dc('cp', work / 'original-acl.toc', db + ':' + inside)
             with (fresh / 'database.dump').open('rb') as saved:
-                dc('exec', '-i', db, 'pg_restore', '--exit-on-error', '--single-transaction', '--use-list', inside,
-                   '-U', administrator, '-d', n['new_db'], stdin=saved, timeout=60)
+                dc('exec', '-i', db, 'pg_restore', '--exit-on-error', '--use-list', inside,
+                   '-U', administrator, '-d', n['new_db'], stdin=saved, timeout=120)
         new_modules = set(versions) - set(initial_modules)
         require(table_facts(new_query) == tables and installed_versions(new_query) == versions
                 and accounts_ok(accounts, account_facts(new_query), records_of_modules(new_query, 'res.users', new_modules),

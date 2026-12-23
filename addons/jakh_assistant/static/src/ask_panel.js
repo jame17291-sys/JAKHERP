@@ -92,7 +92,7 @@ export class JakhAskPanel extends Component {
         this.state.open = true;
         this.state.error = "";
         this.state.ui = await this.orm.call("jakh.assistant.ask", "ui_state", []);
-        if (question) {
+        if (question && !this.state.ui.samples) {
             this.state.question = question;
             if (this.state.ui.mode === "ready") {
                 await this.submit();
@@ -132,7 +132,7 @@ export class JakhAskPanel extends Component {
 
     async acceptDisclosure() {
         this.state.ui = await this.orm.call("jakh.assistant.ask", "accept_disclosure", [this.state.ui.disclosure.version]);
-        if (this.state.question && this.state.ui.mode === "ready") {
+        if (!this.state.ui.samples && this.state.question && this.state.ui.mode === "ready") {
             await this.submit();
         }
     }
@@ -145,7 +145,7 @@ export class JakhAskPanel extends Component {
         this.state.busy = true;
         this.state.error = "";
         try {
-            const screen = await currentScreen(this.action);
+            const screen = this.state.ui.samples ? null : await currentScreen(this.action);
             const result = await this.orm.call("jakh.assistant.ask", "ask", [question], {
                 conversation_id: this.state.conversationId || false, screen,
             });
@@ -154,6 +154,9 @@ export class JakhAskPanel extends Component {
             this.state.turns.push({ role: "assistant", message_id: result.message_id, finished: false, text: "", activity: "" });
             this.state.question = "";
             this.schedulePoll();
+            if (this.state.ui.samples) {
+                this.state.ui = await this.orm.call("jakh.assistant.ask", "ui_state", []);
+            }
         } catch (error) {
             this.state.error = error?.data?.message || error?.message || _t("The question could not be sent.");
         } finally {

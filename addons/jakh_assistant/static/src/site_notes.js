@@ -1,11 +1,12 @@
 /** @odoo-module **/
 
-import { Component, onWillStart, onWillUnmount, proxy } from "@odoo/owl";
+import { Component, onWillStart, onWillUnmount, proxy, useProps } from "@odoo/owl";
 import { browser } from "@web/core/browser/browser";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 
 /** Site notes (JA-48, JA-93, JA-51): the foreman's screen, made for a phone.
  *
@@ -71,7 +72,7 @@ function newUid() {
 
 export class JakhSiteNotes extends Component {
     static template = "jakh_assistant.SiteNotes";
-    static props = ["*"];
+    props = useProps(standardActionServiceProps);
 
     setup() {
         this.orm = useService("orm");

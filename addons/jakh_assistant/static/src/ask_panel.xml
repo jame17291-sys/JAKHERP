@@ -33,7 +33,7 @@
           <button type="button" class="btn btn-primary btn-sm" t-on-click="() => this.acceptDisclosure()">I understand</button>
         </section>
         <p t-elif="ui.mode and ui.mode !== 'ready'" class="jakh-ask-note" dir="auto" t-out="ui.text or 'Ask is not available to you.'"/>
-        <p t-if="ui.mode === 'ready' and !this.state.turns.length" class="text-muted" dir="auto">
+        <p t-if="ui.mode === 'ready' and !ui.samples and !this.state.turns.length" class="text-muted" dir="auto">
           Ask about your projects, costs, cash, payments and documents. Answers use only what you can open, and every number links to where it came from.
         </p>
 
@@ -107,7 +107,13 @@
         </t>
         <div t-if="this.state.error" class="alert alert-danger py-2 px-3" role="alert" dir="auto" t-out="this.state.error"/>
       </div>
-      <footer t-if="ui.mode === 'ready'" class="jakh-ask-foot">
+      <div t-if="ui.mode === 'ready' and ui.samples" class="p-3 overflow-auto border-top">
+        <p class="small" dir="auto" t-out="ui.hint"/>
+        <button t-foreach="ui.samples" t-as="sample" t-key="sample" type="button"
+                class="btn btn-outline-primary btn-sm w-100 mb-1" dir="auto"
+                t-att-disabled="this.state.busy or this.running" t-on-click="() => this.submit(sample)" t-out="sample"/>
+      </div>
+      <footer t-elif="ui.mode === 'ready'" class="jakh-ask-foot">
         <textarea class="form-control" rows="2" dir="auto" maxlength="2000" t-model.proxy="this.state.question"
                   placeholder="Ask a question" aria-label="Your question" t-on-keydown="(ev) => this.onInputKeydown(ev)"/>
         <button type="button" class="btn btn-primary" t-att-disabled="this.state.busy or this.running or !this.state.question.trim()"

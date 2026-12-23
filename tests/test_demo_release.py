@@ -205,7 +205,7 @@ class Files(unittest.TestCase):
         for path in self.files:
             text = path.read_text()
             for pattern in (r'instance-\d{8}', r'project-[0-9a-f]{8}', r'jakh-erp-backups-\d+', r'us-central1',
-                            r'\b(?:10|34|35|172\.(?:1[6-9]|2\d|3[01])|192\.168)(?:\.\d{1,3}){2,3}\b', r'jame17291@'):
+                            r'\b(?:10|34|35|172\.(?:1[6-9]|2\d|3[01])|192\.168)(?:\.\d{1,3}){2,3}\b', r'compute ssh [A-Za-z0-9._-]+@'):
                 self.assertIsNone(re.search(pattern, text), '%s names %s' % (path.name, pattern))
 
     def test_preview_helpers_compile_and_pin_only_a_valid_script(self):
@@ -265,6 +265,46 @@ class SharedFolders(unittest.TestCase):
         self.assertIn("if args.command in ('check', 'rehearse', 'cutover'):\n", main)
         self.assertLess(main.index("('check', 'rehearse', 'cutover')"), main.index('os.umask(0o077)'))
         self.assertNotIn('.mkdir(mode=0o755)', text)
+
+
+class GuidedMount(unittest.TestCase):
+    def test_only_read_only_fixed_source_is_allowed(self):
+        mounts = dict.fromkeys(tool.LIVE_MOUNTS)
+        tool.validate_mounts(mounts)
+        for bad in ({'Type': 'bind', 'Source': '/other', 'RW': False},
+                    {'Type': 'bind', 'Source': str(tool.GUIDED_HOST), 'RW': True}):
+            with self.assertRaises(tool.Hold):
+                tool.validate_mounts({**mounts, tool.GUIDED_TARGET: bad})
+        with self.assertRaises(tool.Hold):
+            tool.validate_mounts({**mounts, '/unexpected': {}})
+
+
+class Restores(unittest.TestCase):
+    def test_no_restore_holds_every_table_lock_in_one_transaction(self):
+        text = (RELEASE / 'demo_release.py').read_text()
+        self.assertNotIn('--single-transaction', text)
+        self.assertEqual(text.count("'pg_restore', '--exit-on-error', '--no-owner'"), 1)
+
+    def test_the_rehearsal_restores_the_upgraded_dump_as_the_switch_over_will(self):
+        text = (RELEASE / 'demo_release.py').read_text()
+        upgrade = text[text.index('def upgrade_copy('):text.index('def rehearse(')]
+        self.assertLess(upgrade.index("'pg_dump', '-Fc'"), upgrade.index("restore(scratch, 'postgres', reload, owner, dump)"))
+        cutover = text[text.index('def cutover('):]
+        self.assertIn("restore(db, administrator, n['new_db'], owner, dump)", cutover)
+
+    def test_the_lock_table_error_is_named(self):
+        def fake(*args, **kwargs):
+            return subprocess.CompletedProcess(args, 1, b'', b'ERROR:  out of shared memory\nHINT:  You might '
+                                               b'need to increase max_locks_per_transaction.')
+        original = tool.subprocess.run
+        tool.subprocess.run = fake
+        try:
+            with self.assertRaises(tool.Hold) as caught:
+                tool.run('docker', 'exec', 'x')
+        finally:
+            tool.subprocess.run = original
+        self.assertIn('out of shared memory', str(caught.exception))
+        self.assertNotIn('ERROR', str(caught.exception))
 
 
 if __name__ == '__main__':

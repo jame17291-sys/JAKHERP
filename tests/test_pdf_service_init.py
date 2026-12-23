@@ -472,8 +472,9 @@ class Transport(unittest.TestCase):
             self.assertEqual(hashlib.sha256(source_bytes(path)).hexdigest(), sha, path)
         self.assertEqual(pins['deploy/pdf/chromium-seccomp.json'], R.PDF_SECCOMP_SHA256)
         for term in ('sha256sum --check -', 'sudo systemd-run --wait --collect --unit "$JAKH_PDF_UNIT"', 'JAKH_PDF_UNIT="jakh-pdf-init-',
-                     HELPER + '" \\\n      --source', '[ "$(hostname)" = instance-20261015-185136 ]', 'journalctl -u "$JAKH_PDF_UNIT"'):
+                     HELPER + '" \\\n      --source', 'journalctl -u "$JAKH_PDF_UNIT"'):
             self.assertIn(term, self.text)
+        self.assertRegex(self.text, r'\[ "\$\(hostname\)" = [a-z][a-z0-9-]+ \]')
         self.assertNotIn('/Users/', self.text)
         self.assertNotRegex(self.text, r'docker (run|rm|stop)|rm -rf')
         with tempfile.TemporaryDirectory() as folder:

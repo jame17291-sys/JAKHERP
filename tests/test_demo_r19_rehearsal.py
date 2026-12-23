@@ -1,4 +1,5 @@
 """R19 rehearsal plans may mutate only an owned, disconnected backup copy."""
+from pinned_server import checked_hostname
 import ast
 import importlib.util
 import json
@@ -59,7 +60,7 @@ class R19Rehearsal(unittest.TestCase):
             old = root / ('upgrade-' + M.PREVIOUS_FAILURE + '.private.log')
             old.write_text("groups_satisfying\nKeyError: 'jakh_material_request_id'\nstock_move_views.xml:4")
             with patch.object(M.os, 'getuid', return_value=0), patch.object(M.os, 'umask'), \
-                 patch.object(M.socket, 'gethostname', return_value='instance-20261015-185136'), \
+                 patch.object(M.socket, 'gethostname', return_value=checked_hostname(M)), \
                  patch.object(M, 'load_base', return_value=base), patch.object(M.pwd, 'getpwnam', return_value=SimpleNamespace(pw_dir=temp)), \
                  patch.object(M.Path, 'lstat', return_value=SimpleNamespace(st_uid=0, st_mode=0o100600, st_size=100)), \
                  patch.object(M.shutil, 'disk_usage', return_value=SimpleNamespace(free=4*1024**3)), \

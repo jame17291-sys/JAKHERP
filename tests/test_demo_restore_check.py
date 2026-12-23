@@ -1,4 +1,5 @@
 """Recovery must never target the live ERP or delete unrelated Docker objects."""
+from pinned_server import checked_hostname
 import hashlib
 import importlib.util
 import io
@@ -90,7 +91,7 @@ class RestoreCheck(unittest.TestCase):
 
     def test_unknown_snapshot_is_rejected_before_docker(self):
         with patch.object(M.os, 'getuid', return_value=0), \
-             patch.object(M.socket, 'gethostname', return_value='instance-20261015-185136'), \
+             patch.object(M.socket, 'gethostname', return_value=checked_hostname(M)), \
              patch.object(M, 'command') as run:
             with self.assertRaisesRegex(RuntimeError, 'Unknown backup snapshot'):
                 M.main('unreviewed-backup')
@@ -216,7 +217,7 @@ class RestoreCheck(unittest.TestCase):
                     raise M.CommandFailure(args[:3], b'private diagnostic')
                 return ''
             with patch.object(M, 'ROOT', root), patch.object(M.os, 'getuid', return_value=0), \
-                 patch.object(M.socket, 'gethostname', return_value='instance-20261015-185136'), \
+                 patch.object(M.socket, 'gethostname', return_value=checked_hostname(M)), \
                  patch.object(M, 'check_archives', return_value=root / 'backup'), \
                  patch.object(M.shutil, 'disk_usage', return_value=type('Disk', (), {'free': 3 * 1024**3})()), \
                  patch.object(M, 'restore_files', return_value=330), \

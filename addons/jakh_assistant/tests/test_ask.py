@@ -155,6 +155,56 @@ class AskCase(AssistantCase):
         self.assertEqual(payload['state'], 'cut_off')
         self.assertIn('cut off', payload['notice'])
 
+    def test_guided_admin_is_demo_only(self):
+        params = self.env['ir.config_parameter'].sudo()
+        params.set_str(ai_access.PROVIDER, 'off')
+        ask = self.ask_model(self.admin)
+        with patch.object(ask_module.demo, 'key', return_value='fixture') as key:
+            self.assertEqual(ask.ui_state()['mode'], 'setup')
+            key.assert_not_called()
+            params.set_bool(DEMONSTRATION_PARAMETER, True)
+            params.set_bool(DEMO_ACCOUNTS_PARAMETER, True)
+            self.assertEqual(self.ask_model(self.plain).ui_state()['mode'], 'off')
+            self.assertEqual(ai_access.entitlement(self.env, self.admin), (False, 'demo_access_required'))
+            state = ask.ui_state()
+            self.assertEqual(state['mode'], 'consent')
+            self.assertEqual(len(state['samples']), 5)
+            ask.accept_disclosure(state['disclosure']['version'])
+            self.assertEqual(ask.ui_state()['mode'], 'ready')
+            with self.assertRaises(UserError):
+                ask.ask('private text')
+            key.return_value = None
+            self.assertEqual(ask.ui_state()['mode'], 'setup')
+
+    def test_guided_demo_requires_own_notice_and_stops_after_five(self):
+        ask = self.ask_model(self.manager)
+        self.env['ir.config_parameter'].sudo().set_str(ai_access.PROVIDER, 'off')
+        with patch.object(ask_module.demo, 'key', return_value='fixture'), patch.object(
+                ask_module.demo, 'generate', return_value=('15%', '')) as generate:
+            self.assertEqual(ask.ui_state()['mode'], 'setup')  # subscriber
+            with patch.object(ai_access, 'entitlement', return_value=(True, 'demo')), patch.object(
+                    type(ask), '_start', side_effect=ask._answer):
+                state = ask.ui_state()
+                self.assertEqual(state['mode'], 'consent')
+                ask.accept_disclosure(state['disclosure']['version'])
+                with self.assertRaises(UserError):
+                    ask.ask('private text')
+                generate.assert_not_called()
+                for error in ('timeout', 'transport', 'rate_limited', 'temporary', 'incomplete', 'connection'):
+                    generate.return_value = ('', error)
+                    result = ask.ask(state['samples'][0])
+                    self.assertEqual(ask.poll(result['message_id'])['state'], 'failed')
+                    self.assertEqual(ask._guided_used_today(self.manager), 0)
+                    self.assertEqual(ask.ui_state()['mode'], 'ready')
+                generate.return_value = ('15%', '')
+                for sample in state['samples']:
+                    result = ask.ask(sample, screen={'name': 'private'})
+                    self.assertEqual(ask.poll(result['message_id'])['text'], '15%')
+                self.assertEqual(ask.ui_state()['mode'], 'limit')
+                with self.assertRaises(UserError):
+                    ask.ask(state['samples'][0])
+                self.assertEqual(generate.call_count, 11)
+
     def test_question_201_is_refused(self):
         with patch.object(ask_module, 'DAILY_QUESTIONS', 1):
             self.run_ask(self.manager, [message([{'type': 'text', 'text': 'Fine.'}])])

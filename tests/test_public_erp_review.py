@@ -1,4 +1,5 @@
 """Systemic-review release keeps the existing recovery and identity boundaries."""
+from pinned_server import checked_hostname
 import ast
 import importlib.util
 import hashlib
@@ -94,7 +95,7 @@ print('Native addon translation and actual bilingual acceptance loop passed')
                 self.assertEqual(arguments, ['docker', 'inspect', M.PARENT_APP])
                 return real_popen([sys.executable, '-c', 'print(\'[ {"State":{"Running":true}} ]\')'], **kwargs)
             with patch.object(M.U.os, 'getuid', return_value=0), \
-                 patch.object(M.U.socket, 'gethostname', return_value='instance-20261015-185136'), \
+                 patch.object(M.U.socket, 'gethostname', return_value=checked_hostname(M.U)), \
                  patch.object(M.U.pwd, 'getpwnam', return_value=SimpleNamespace(pw_dir=str(home))), \
                  patch.object(M.U.fcntl, 'flock'), patch('builtins.open', side_effect=local_open), \
                  patch.object(M.U.P, 'exists', return_value=False), \

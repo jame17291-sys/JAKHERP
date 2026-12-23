@@ -508,7 +508,7 @@ msgstr "حسابات داخلية لم تسجل الدخول من قبل"
 #. odoo-python
 #: code:addons/jakh_health/models/access_checks.py:0
 msgid "Portal accounts with internal JAKH roles"
-msgstr "حسابات بوابة لها أدوار داخلية في جاخ"
+msgstr "حسابات بوابة لها أدوار داخلية في JAKH"
 
 #. module: jakh_health
 #. odoo-python

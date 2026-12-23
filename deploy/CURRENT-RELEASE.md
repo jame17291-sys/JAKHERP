@@ -14,7 +14,35 @@ number, public and private addresses and SSH logins in these records are now pla
 substitute them before running a command. Earlier commits still contain the old values.
 Release scripts, tests and two hash-checked evidence files keep them unchanged.
 
-# 22 December 2026 — Demo ERP from `main` at `6d3fb631`: first release-tool attempt ROLLED BACK (live demo unchanged)
+**Server configuration — 22 December 2026:** the current release tooling no longer names the
+server. The owner keeps it in one private file in Cloud Shell, `~/.jakh-demo-release/server.env`
+(`chmod 600`, never committed; the tracked example is `deploy/release/server.env.example.sh`):
+
+```
+JAKH_DEMO_VM=<account>@<instance>
+JAKH_DEMO_ZONE=<zone>
+JAKH_DEMO_PROJECT=<project>
+```
+
+- `deploy/release/run_demo_release.sh` already read it (PRs #40 and #41).
+- Every `RUNBOOK.md` that `scripts/make_release_package.py` writes now reads it first and stops
+  with a message if it is missing, empty or malformed. It passes the instance name to the
+  controller as `JAKH_DEMO_INSTANCE` (`systemd-run --setenv`). The generated `erp-rollout.py`
+  (from `scripts/release_templates/erp-rollout.py.txt`) runs only as root on a machine of that
+  name, so no generated or committed release file names the server.
+- `deploy/tenants/demo.json` names its host by the label `jakh-demo-server`. The tenant tools only
+  compare that label between records.
+- Tests use synthetic names. Tests of historical scripts read the name from the script under
+  test (`tests/pinned_server.py`).
+
+Intentionally retained with the real values, because they already ran and their SHA-256 is pinned
+in READMEs, manifests or other scripts: `deploy/cleanup/*`, the earlier `deploy/release/run_*.sh`
+and the Python helpers they ship, `handover/**/release-controls/*` and other handover scripts,
+the copy under `tests/fixtures/r29/`, and the evidence files
+`handover/server-cleanup-2026-11-14/release-recovery-inventory.json` and `live-result.json`.
+Rewriting Git history is not allowed, so earlier commits keep the values too.
+
+# 22 December 2026 — Demo ERP from `main`: two release-tool attempts ROLLED BACK by the tool (live demo unchanged)
 
 The first run of the new release tool (`deploy/release/run_demo_release.sh`, PRs #40 and #41), owner-run
 from Cloud Shell with the owner's go-ahead. The live demo is still `main` at `c7d6f177` (17 December).
@@ -33,6 +61,17 @@ from Cloud Shell with the owner's go-ahead. The live demo is still `main` at `c7
 - Cause: the switch-over sets a 077 file-creation mask, the rehearsal did not, so the socket folder was created
   root-only and the upgrade (UID 101) was refused. Fixed by setting those folders' modes explicitly and running
   check and rehearse under the same mask. The attempt's stopped containers and folder stay on the server.
+- Second attempt from `94bbc440` (PR #42), image `sha256:f438dddfc70e8007ac0a43c1bdcb55e0a0d608bfc7b4a8a67c288b201665e7a5`:
+  check READY, `rehearse 1` passed under the release mask, `start` at about 10:25 UTC. The live copy upgraded
+  (12 upgraded, 5 installed, accounts and attachments unchanged); restoring the upgraded dump into the live
+  PostgreSQL then failed and the tool rolled back by itself at 10:30 UTC (sign-in page 200 afterwards).
+  A restore of that dump into a throwaway networkless PostgreSQL with default settings reproduced it:
+  `out of shared memory`, hint `max_locks_per_transaction`. The restore ran in one transaction, which holds
+  a lock per table and index; the new apps took the upgraded database past the default lock table.
+  The rehearsal never did that restore. Fixed by restoring without one transaction (as the nightly reset
+  and backup check already do) and by restoring the upgraded dump in the rehearsal too, on default limits.
+  An empty `jakh_next_261222_94bbc44_r1` database is left on the live PostgreSQL by this attempt, beside
+  `jakh_next_c7_*` and `jakh_before_c7_pf11` from the 17 December attempts; none is in use.
 
 # 17 December 2026 — Demo ERP from `main` at `c7d6f177` LIVE (recorded 21 December 2026)
 
@@ -3385,3 +3424,7 @@ This supersedes the pending rollout status below. The output explicitly leaves
 browser acceptance and business-button execution incomplete. No demo enrichment
 was applied. The next demo-readiness work uses a separate new synthetic rehearsal
 and must preserve existing owner practice and financial history. Do not rerun R29.
+
+## 23 December 2026 — Guided Assistant reliability
+
+Demo release `cfd351fd` (PR #50) upgraded `jakh_assistant` to `20.0.4.0.3`. The public login responded successfully. Both live provider checks returned the expected retention and payable amounts. Failed attempts left counted usage unchanged in the private preview. See the [Assistant checklist](../.github/pull_request_template.md).
