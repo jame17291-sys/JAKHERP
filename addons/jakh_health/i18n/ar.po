@@ -479,3 +479,81 @@ msgstr "في الانتظار"
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__check_name
 msgid "What it checks"
 msgstr "ما الذي يفحصه"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/access_checks.py:0
+msgid "No active Construction Director"
+msgstr "لا يوجد مدير إنشاءات نشط"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/access_checks.py:0
+msgid "Too many system administrators"
+msgstr "عدد مسؤولي النظام يتجاوز الحد المسموح"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/access_checks.py:0
+msgid "Dormant internal accounts"
+msgstr "حسابات داخلية خاملة"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/access_checks.py:0
+msgid "Internal accounts that have never signed in"
+msgstr "حسابات داخلية لم تسجل الدخول من قبل"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/access_checks.py:0
+msgid "Portal accounts with internal JAKH roles"
+msgstr "حسابات بوابة لها أدوار داخلية في جاخ"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/access_checks.py:0
+msgid "Auditors with additional write roles"
+msgstr "مدققون لديهم أدوار إضافية تمنح صلاحيات الكتابة"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/access_checks.py:0
+msgid "Privileged users with multi-company access"
+msgstr "مستخدمون ذوو صلاحيات مرتفعة في عدة شركات"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/approval_checks.py:0
+msgid "Active rules without steps"
+msgstr "قواعد نشطة بلا خطوات"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/approval_checks.py:0
+msgid "Rules permitting submitter approval"
+msgstr "قواعد تسمح لمقدم الطلب بالموافقة عليه"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/approval_checks.py:0
+msgid "Pending requests without eligible approvers"
+msgstr "طلبات معلقة بلا معتمدين مؤهلين"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/approval_checks.py:0
+msgid "Overdue pending approvals"
+msgstr "موافقات معلقة تجاوزت موعدها"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/approval_checks.py:0
+msgid "Approval rules shadowed by earlier rules"
+msgstr "قواعد موافقة تحجبها قواعد سابقة"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/approval_checks.py:0
+msgid "Active delegations with ineligible stand-ins"
+msgstr "تفويضات نشطة لبدلاء غير مؤهلين"
