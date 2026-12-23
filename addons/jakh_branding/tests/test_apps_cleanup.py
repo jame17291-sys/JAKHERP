@@ -52,3 +52,36 @@ class AppsPageCleanupTests(TransactionCase):
         form = self.arch('form')
         self.assertNotIn('name="description_html"', form)
         self.assertIn('name="author"', form)
+
+    def test_unavailable_shortcuts_and_replacements_in_both_languages(self):
+        # Resolve action IDs in this database. The numbers in the inventory are fixture-specific.
+        provider = self.env.ref('stock.ir_module_module_action_delivery_provider_modules')
+        resources = self.env.ref('resource.resource_resource_action_from_calendar')
+        materials = self.env.ref('resource.action_resource_material_from_calendar')
+        for lang in ('en_US', 'ar_001'):
+            with self.subTest(lang=lang):
+                def view(model, kind='form'):
+                    return etree.fromstring(self.env[model].with_context(lang=lang).get_view(view_type=kind)['arch'])
+
+                def hidden(arch, name):
+                    buttons = arch.xpath('//button[@name=$name]', name=str(name))
+                    self.assertTrue(buttons, name)
+                    for button in buttons:
+                        self.assertTrue(any(node.get('invisible') in ('1', 'True')
+                                            for node in (button, *button.iterancestors())), name)
+
+                hidden(view('crm.lead'), 'iap_enrich')
+                settings = view('res.config.settings')
+                hidden(settings, provider.id)
+                hidden(settings, 'iap.iap_account_action')
+                self.assertTrue(settings.xpath("//button[@name='action_view_delivery_methods']"))
+                calendar = view('resource.calendar')
+                hidden(calendar, resources.id)
+                self.assertTrue(calendar.xpath("//button[@name='action_view_employees']"))
+                self.assertTrue(calendar.xpath('//button[@name=$name]', name=str(materials.id)))
+                purchase = view('purchase.order')
+                self.assertTrue(purchase.xpath("//button[@name='action_view_picking']"))
+                self.assertEqual(purchase.xpath("//button[@name='action_receive']/@invisible"), ['not show_receive_button'])
+                self.assertFalse(self.env['purchase.order'].with_context(lang=lang).new({'state': 'purchase'}).show_receive_button)
+                self.assertFalse(view('purchase.order', 'list').xpath(
+                    "//button[@name='action_receive' and not(@invisible='1' or @invisible='True')]"))

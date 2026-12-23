@@ -90,6 +90,13 @@ class TestNativeRtlLayout(unittest.TestCase):
         self.assertEqual(tile['padding-inline'], ('18px 40px', False))
         self.assertNotIn('padding', tile, 'Physical padding would be mirrored in addition to logical padding')
 
+    def test_fullscreen_hint_stays_within_the_viewport_in_both_directions(self):
+        selector = 'body.o_web_client.jakh-sidebar-enabled .o_fullscreen_indication'
+        for rules in (self.source_rules, self.rtl_rules):
+            hint = self.declarations(rules['sidebar'], selector)
+            self.assertEqual(hint['inset-inline'], ('0', False))
+            self.assertEqual(hint['width'], ('auto', False))
+
     def test_mobile_drawer_transform_flips_once_and_open_position_stays_zero(self):
         media = ('(max-width: 767px)',)
         for selector in ('.jakh_sidebar', '.jakh_sidebar.is-collapsed'):
