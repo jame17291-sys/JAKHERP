@@ -3,8 +3,8 @@
 A read-only check of how a company is set up in JAKH: access, approvals, accounting, master data and
 projects. It never changes a business record, uses no AI, and sends nothing outside JAKH.
 
-HC-03 and HC-04 ship the access and approval checks below. Accounting, master data, projects,
-comparison, accepted risks and the reporting screens are later tickets.
+HC-03 through HC-06 cover access, approvals, accounting, master data and projects.
+Comparison, accepted risks and the reporting screens are later tickets.
 
 | Code | Finding |
 | --- | --- |
@@ -21,6 +21,24 @@ comparison, accepted risks and the reporting screens are later tickets.
 | B4 | A pending request's step deadline is earlier than today in Dubai. |
 | B5 | The amount and project scope of a later rule is fully covered by an earlier rule for the same document type. |
 | B6 | A current delegation has an ineligible stand-in, or the stand-in cannot read the document type or give a required final approval in the company. |
+| C1 | No active sales journal. |
+| C2 | No active purchase journal. |
+| C3 | No active bank or cash journal. |
+| C4 | An active sales, purchase, bank or cash journal lacks an active default account. |
+| D1 | A customer or supplier has neither phone nor email on the main contact. |
+| D2 | A customer or supplier lacks a country on the main contact. |
+| D3 | A product variant offered for sale or purchase lacks an internal reference. |
+| E1 | A project has no manager, or the manager is inactive, external or outside the company. |
+| E2 | A project has reached its start date without any non-summary work packages. |
+| E3 | A project has reached its start date with work packages but none released. |
+
+HC-05 covers accounting setup. HC-06 covers master data and project setup. These findings prompt review.
+They do not change records, certify accounts or block transactions. The checks use active records owned by
+the company. Shared contacts and products are excluded. A positive customer or supplier rank identifies
+a trading contact. Project templates and the configured internal timesheet project are excluded.
+Projects with no start date or a future start date are outside E2 and E3. Dates use Dubai time.
+The new checks keep up to 200 record references per rule in ID order and count all matching records.
+They do not copy contact details or monetary values into the findings.
 
 Administrators can change `jakh_health.a2.most` and `jakh_health.a3.days` in system parameters.
 Auditor role conflicts are based on assigned ACLs. A write guard or record rule may still prevent a particular write.

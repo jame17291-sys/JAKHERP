@@ -26,9 +26,10 @@ Addon `jakh_health` (`addons/jakh_health/README.md`):
 - **Built (HC-01, HC-02):** the four tables with their access rules, the check registry, the queue, the
   20-second limit, read-only execution, recovery after a stopped worker, the monthly schedule.
 - **Built (HC-03, HC-04):** seven company access checks and six approval checks.
-- **Not built:** accounting, master data and project checks (HC-05 and HC-06), comparison and accepted risks (HC-07), the screen,
+- **Built (HC-05, HC-06):** four accounting setup checks, three master data checks and three project checks.
+- **Not built:** comparison and accepted risks (HC-07), the screen,
   PDF, Excel and catalogue entry (HC-08), demo samples (HC-09), an optional AI summary (HC-10).
-- Not on the demo and not in any built image. The first customer image, not built yet, will include it.
+- See `deploy/CURRENT-RELEASE.md` for the demo revision. Customer acceptance is tracked separately.
 
 ## AI review on every screen (asked 31 October 2026; historical `ai-review` work)
 

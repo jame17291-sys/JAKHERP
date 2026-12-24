@@ -557,3 +557,63 @@ msgstr "قواعد موافقة تحجبها قواعد سابقة"
 #: code:addons/jakh_health/models/approval_checks.py:0
 msgid "Active delegations with ineligible stand-ins"
 msgstr "تفويضات نشطة لبدلاء غير مؤهلين"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/business_checks.py:0
+msgid "No active sales journal"
+msgstr "لا توجد يومية مبيعات نشطة"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/business_checks.py:0
+msgid "No active purchase journal"
+msgstr "لا توجد يومية مشتريات نشطة"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/business_checks.py:0
+msgid "No active bank or cash journal"
+msgstr "لا توجد يومية بنك أو نقدية نشطة"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/business_checks.py:0
+msgid "Journals with a missing or inactive default account"
+msgstr "يوميات حسابها الافتراضي مفقود أو غير نشط"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/business_checks.py:0
+msgid "Customers and suppliers without a phone number or email"
+msgstr "عملاء وموردون بلا رقم هاتف ولا بريد إلكتروني"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/business_checks.py:0
+msgid "Customers and suppliers without a country"
+msgstr "عملاء وموردون بلا بلد محدد"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/business_checks.py:0
+msgid "Product variants without an internal reference"
+msgstr "متغيرات منتجات بلا مرجع داخلي"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/business_checks.py:0
+msgid "Projects without an active internal manager in the company"
+msgstr "مشاريع بلا مدير داخلي نشط في الشركة"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/business_checks.py:0
+msgid "Started projects without work packages"
+msgstr "مشاريع بدأت بلا حزم عمل"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/business_checks.py:0
+msgid "Started projects with only draft work packages"
+msgstr "مشاريع بدأت وجميع حزم عملها مسودات"

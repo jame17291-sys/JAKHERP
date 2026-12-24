@@ -204,3 +204,97 @@ class TestHealthCompanyChecks(TransactionCase):
         row.date_from = today - timedelta(days=1)
         row.date_to = today - timedelta(days=1)
         self.assert_check('B6')
+
+    def test_journal_gaps_and_defaults_are_company_local(self):
+        journals = self.env['account.journal']
+        journals.search([('company_id', '=', self.company.id)]).write({'active': False})
+        for code, kind, account_type in [('C1', 'sale', 'income'), ('C2', 'purchase', 'expense'),
+                                         ('C3', 'cash', 'asset_cash')]:
+            self.assert_check(code, self.company)
+            account = self.env['account.account'].create({
+                'name': 'QA ' + kind, 'code': 'HC0' + code, 'account_type': account_type,
+                'company_ids': [Command.set(self.company.ids)]})
+            journal = journals.create({'name': 'QA ' + kind, 'code': 'HC' + code, 'type': kind,
+                                       'company_id': self.company.id, 'default_account_id': account.id})
+            self.assert_check(code)
+            self.assert_check('C4')
+            if kind == 'sale':
+                journal.default_account_id = False
+                self.assert_check('C4', journal)
+                journal.active = False
+                self.assert_check('C4')
+                self.assert_check(code, self.company)
+                journal.write({'active': True, 'default_account_id': account.id})
+
+    def test_contacts_skip_unranked_archived_shared_and_other_company(self):
+        partners = self.env['res.partner']
+        for company in (False, self.other_company.id):
+            partners.create({'name': 'QA elsewhere', 'company_id': company, 'customer_rank': 1})
+        partner = partners.create({'name': 'QA contact', 'company_id': self.company.id})
+        self.assert_check('D1')
+        self.assert_check('D2')
+        partner.supplier_rank = 1
+        self.assert_check('D1', partner)
+        self.assert_check('D2', partner)
+        partner.write({'phone': '00000000', 'country_id': self.env.ref('base.ae').id})
+        self.assert_check('D1')
+        self.assert_check('D2')
+        partner.write({'phone': False, 'email': 'qa@example.invalid'})
+        self.assert_check('D1')
+        partner.write({'active': False, 'email': False, 'country_id': False})
+        self.assert_check('D1')
+        self.assert_check('D2')
+
+    def test_variant_reference(self):
+        product = self.env['product.product'].create({'name': 'QA supply', 'company_id': self.company.id})
+        self.assert_check('D3', product)
+        product.default_code = 'QA-HC-06'
+        self.assert_check('D3')
+        product.write({'default_code': False, 'active': False})
+        self.assert_check('D3')
+
+    def test_started_project_manager_and_budget_release(self):
+        today = fields.Date.to_date(fields.Datetime.now() + timedelta(hours=4))
+        projects = self.env['project.project']
+        for extra in ({'company_id': self.other_company.id}, {'active': False}, {'is_template': True}):
+            projects.create({'name': 'QA excluded', 'company_id': self.company.id, 'user_id': False,
+                             'date_start': today, **extra})
+        project = projects.create({'name': 'QA delivery', 'company_id': self.company.id, 'user_id': False,
+                                   'date_start': today + timedelta(days=1), 'date': today + timedelta(days=30)})
+        self.assert_check('E1', project)
+        self.assert_check('E2')
+        project.user_id = self.user('hc-project-manager', 'jakh_core.group_manager')
+        self.assert_check('E1')
+        project.date_start = today
+        self.assert_check('E2', project)
+        self.assert_check('E3')
+        work = self.env['jakh.wbs']
+        work.create({'name': 'QA heading', 'code': 'H', 'project_id': project.id, 'jakh_is_summary': True})
+        self.assert_check('E2', project)
+        package = work.create({'name': 'QA delivery', 'code': 'L', 'project_id': project.id, 'budget_amount': 100})
+        self.assert_check('E2')
+        self.assert_check('E3', project)
+        package.with_user(project.user_id).action_release()
+        self.assert_check('E3')
+
+    def test_capped_contacts_keep_total_and_stable_order(self):
+        records = self.env['res.partner'].create([
+            {'name': 'QA account %s' % index, 'customer_rank': 1, 'company_id': self.company.id}
+            for index in range(R.MAX_ITEMS + 1)])
+        checks = self.env['jakh.health.check']
+        self.env.flush_all()
+        answer = checks._run_one('D1', self.company, {})
+        self.assertEqual(answer['total'], len(records))
+        self.assertEqual([item['res_id'] for item in answer['items']], records.ids[:R.MAX_ITEMS])
+
+    def test_business_finding_names_in_both_languages(self):
+        self.env['res.lang']._activate_lang('ar_001')
+        checks = self.env['jakh.health.check']._checks()
+        codes = [code for code in checks if checks[code].area in ('accounting', 'master_data', 'projects')]
+        self.assertTrue(codes)
+        for lang in ('en_US', 'ar_001'):
+            model = self.env['jakh.health.result'].with_context(lang=lang)
+            names = [model.new({'check_code': code}).check_name for code in codes]
+            self.assertEqual(len(set(names)), len(codes))
+            for name in names:
+                self.assertRegex(name, '[ء-ي]' if lang == 'ar_001' else '[A-Za-z]')
