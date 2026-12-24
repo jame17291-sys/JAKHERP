@@ -78,7 +78,11 @@ class TestLabourTrueUp(PayrollCase):
         self.assertIn('16.0 hours of 3 attendances are ready to book.', booking.summary)
         self.assertIn('8.0 hours are not validated yet.', booking.summary)
         self.assertIn('8.0 hours have no work package', booking.summary)
-        booking.action_book()
+        action = booking.action_book()
+        self.assertEqual(action['tag'], 'display_notification')
+        self.assertEqual(action['params']['type'], 'success')
+        self.assertEqual(action['params']['next']['type'], 'ir.actions.act_window_close')
+        self.assertFalse(day_one.jakh_timesheet_id.with_user(self.officer).has_access('read'))
         for attendance, hours, wbs, on in ((day_one, 9, self.wbs[0], day(3)), (overtime, 2, self.wbs[0], day(3)),
                                            (blockwork, 5, self.wbs[1], day(4))):
             line = attendance.jakh_timesheet_id
@@ -97,9 +101,13 @@ class TestLabourTrueUp(PayrollCase):
         blockwork.with_context(skip_time_rules=True).write({'check_out': blockwork.check_out + timedelta(hours=1)})
         self.assertEqual(line.unit_amount, 6)
         draft.with_context(skip_time_rules=True).write({'state': 'validated'})
-        self.env['jakh.attendance.booking'].with_user(self.officer).create({
+        # An officer who can also review all timesheets keeps the drill-down.
+        self.officer.write({'group_ids': [Command.link(self.env.ref('hr_timesheet.group_hr_timesheet_approver').id)]})
+        action = self.env['jakh.attendance.booking'].with_user(self.officer).create({
             'company_id': self.company.id, 'date_to': day(10)}).action_book()
         draft_line = draft.jakh_timesheet_id
+        self.assertEqual(action['res_model'], 'account.analytic.line')
+        self.assertEqual(action['domain'], [('id', 'in', draft_line.ids)])
         draft.with_context(skip_time_rules=True).write({'state': 'refused'})
         self.assertFalse(draft_line.exists())
         self.assertFalse(draft.jakh_timesheet_id)

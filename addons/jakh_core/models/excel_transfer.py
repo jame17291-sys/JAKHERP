@@ -343,6 +343,10 @@ class ExcelTransfer(models.TransientModel):
         if column.kind == 'many2one':
             if not value:
                 return ''
+            # A study can be visible while its CRM opportunity is restricted.
+            # Blank optional links retain their value on reimport.
+            if value._name == 'crm.lead' and not value.has_access('read'):
+                return ''
             text = self._link_text(column, value)
             # A header named like another exported header is written as #ID, so its lines find it.
             if value._name in records:

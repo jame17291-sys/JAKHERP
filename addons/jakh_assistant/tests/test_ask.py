@@ -271,3 +271,31 @@ class AskCase(AssistantCase):
         with self.assertRaises(AccessError):
             answer.with_user(self.admin).write({'partial_text': 'Changed.'})
         Monitor._cron_monitor()          # runs without error
+
+    def test_guided_pending_slots_are_personal_and_reset_at_dubai_midnight(self):
+        from datetime import datetime, timezone
+
+        self.env['ir.config_parameter'].sudo().set_str(ai_access.PROVIDER, 'off')
+        with patch.object(ask_module.demo, 'key', return_value='fixture'), patch.object(
+                ai_access, 'entitlement', return_value=(True, 'demo')), patch.object(
+                type(self.ask_model(self.manager)), '_start'), patch.object(ask_module.demo, 'generate') as provider:
+            for user, lang in ((self.manager, 'en_US'), (self.plain, 'ar_001')):
+                ask = self.ask_model(user).with_context(lang=lang)
+                state = ask.ui_state()
+                ask.accept_disclosure(state['disclosure']['version'])
+                self.assertEqual(ask._guided_used_today(user), 0)
+                pending = [ask.ask(sample)['message_id'] for sample in state['samples']]
+                self.assertEqual(ask._guided_used_today(user), 5)
+                with self.assertRaises(UserError):
+                    ask.ask(state['samples'][0])
+                provider.return_value = ('', 'timeout')
+                ask._answer(pending[0])
+                self.assertEqual(ask._guided_used_today(user), 4)
+                self.assertEqual(ask.ui_state()['mode'], 'ready')
+                boundary = ask._today_start() + timedelta(days=1)
+                self.assertEqual(boundary.hour, 20)
+                with patch.object(ask_module, 'datetime', wraps=datetime) as clock:
+                    clock.now.return_value = (boundary - timedelta(seconds=1)).replace(tzinfo=timezone.utc)
+                    self.assertEqual(ask._guided_used_today(user), 4)
+                    clock.now.return_value = boundary.replace(tzinfo=timezone.utc)
+                    self.assertEqual(ask._guided_used_today(user), 0)

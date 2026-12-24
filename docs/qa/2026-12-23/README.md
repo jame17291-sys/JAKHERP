@@ -1,5 +1,7 @@
 # JAKH ERP bilingual regression checklist
 
+**[Latest retest and remaining release blockers](retest/README.md)** · The tables below preserve the original baseline.
+
 **23 December 2026 · [Source 470d3769](https://github.com/jame17291-sys/JAKHERP/commit/470d3769) · Open findings**
 
 All 16 application groups and all 459 actionable entries in the synthetic administrator menu were exercised in English and Arabic. The other 123 entries are folders. This is a desktop regression run. Individual business actions, record states and role combinations remain open where no direct test is recorded.

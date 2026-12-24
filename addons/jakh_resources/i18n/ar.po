@@ -18969,6 +18969,12 @@ msgstr "لا يوجد حضور معتمد له حزمة عمل بانتظار ا
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/attendance_timesheet.py:0
+msgid "Attendance booked successfully."
+msgstr "تم ترحيل الحضور بنجاح."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/attendance_timesheet.py:0
 msgid "Booked attendance"
 msgstr "الحضور المرحّل"
 

@@ -39,7 +39,11 @@ class TestJakhResources(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # Keep company-wide totals and routing independent of pre-existing demo records.
+        company = cls.env['res.company'].create({'name': 'QA ' + cls.__name__, 'currency_id': cls.env.company.currency_id.id})
+        cls.env = cls.env(context=dict(cls.env.context, allowed_company_ids=company.ids))
         cls.company = cls.env.company
+        cls.env['maintenance.team'].create({'name': 'QA Plant', 'company_id': cls.company.id})
         context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
         cls.administrator = new_test_user(cls.env, login='qa.resources.administrator', groups='base.group_system',
             context=context, company_id=cls.company.id, company_ids=[Command.set(cls.company.ids)])

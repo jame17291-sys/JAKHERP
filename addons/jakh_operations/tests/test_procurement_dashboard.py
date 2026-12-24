@@ -13,6 +13,9 @@ class TestProcurementDashboard(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # Keep company-wide totals and routing independent of pre-existing demo records.
+        company = cls.env['res.company'].create({'name': 'QA ' + cls.__name__, 'currency_id': cls.env.company.currency_id.id})
+        cls.env = cls.env(context=dict(cls.env.context, allowed_company_ids=company.ids))
         cls.company = cls.env.company
         context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
         cls.buyer = new_test_user(cls.env, login='qa.d7.buyer', groups='jakh_core.group_procurement', context=context)

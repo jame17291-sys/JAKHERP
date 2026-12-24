@@ -296,6 +296,8 @@ class AssistantActionTools(models.AbstractModel):
             raise ToolRefused(self.env._('%s already has that value.', field.string))
         payload = {'record': Proposal._ref(record), 'field': name, 'field_label': field.string, 'before': before,
                    'after': after, 'summary': tool_input['reason']}
+        if field.translate:
+            payload['field_lang'] = record.env.lang or 'en_US'
         if self.env.context.get('jakh_assistant_needs_approval'):
             proposal = Proposal._propose('data_change', payload, self.env.user)
             text = self.env._('Your company asks for approval before data fixes. Proposal %(id)s is waiting for your '

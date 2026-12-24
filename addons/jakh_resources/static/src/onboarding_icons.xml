@@ -1,0 +1,12 @@
+<templates xml:space="preserve">
+    <!-- Optional applications absent from the shipped runtime have no static icon. -->
+    <t t-inherit="hr.OnboardingHelperBlocks" t-inherit-mode="extension">
+        <xpath expr="//OnboardingIconCard[contains(@iconPath, '/hr_referral/')]" position="replace"/>
+        <xpath expr="//OnboardingIconCard[contains(@iconPath, '/ai/')]" position="replace"/>
+        <xpath expr="//OnboardingIconCard[contains(@iconPath, '/hr_payroll/')]" position="replace"/>
+        <xpath expr="//OnboardingIconCard[contains(@iconPath, '/sign/')]" position="replace"/>
+        <xpath expr="//OnboardingIconCard[contains(@iconPath, '/planning/')]" position="replace"/>
+        <xpath expr="//OnboardingIconCard[contains(@iconPath, '/documents/')]" position="replace"/>
+        <xpath expr="//OnboardingIconCard[contains(@iconPath, '/hr_appraisal/')]" position="replace"/>
+    </t>
+</templates>

@@ -14,6 +14,9 @@ class TestPurchaseDashboardDays(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # Keep company-wide totals and routing independent of pre-existing demo records.
+        company = cls.env['res.company'].create({'name': 'QA ' + cls.__name__, 'currency_id': cls.env.company.currency_id.id})
+        cls.env = cls.env(context=dict(cls.env.context, allowed_company_ids=company.ids))
         cls.vendor = cls.env['res.partner'].create({'name': 'QA fictional block supplier'})
         cls.product = cls.env['product.product'].create({'name': 'QA hollow block 200 mm', 'type': 'consu'})
 

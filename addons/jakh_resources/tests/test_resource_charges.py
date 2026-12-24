@@ -21,6 +21,7 @@ from dateutil.relativedelta import relativedelta
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.service.model import call_kw
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
@@ -161,7 +162,7 @@ class TestResourceCharges(TransactionCase):
         booking = self.book(self.crane, dubai(date(2026, 9, 16)), dubai(date(2026, 10, 31)))
         self.assertEqual((booking.rate_basis, booking.planned_quantity), ('month', 1.4677))
         # The monthly run (and the plant team's button) charges the months that have ended, except the final one.
-        self.prepare()
+        call_kw(self.Charges.with_user(self.plant), 'action_jakh_prepare_charges', [[]], {})
         charge = booking.charge_ids
         self.assertEqual((len(charge), charge.period_start, charge.period_end, charge.quantity, charge.amount),
                          (1, date(2026, 9, 16), date(2026, 9, 30), 0.5, 15500))

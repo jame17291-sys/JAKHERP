@@ -99,6 +99,27 @@ class TestForkInputIntegrity(unittest.TestCase):
             self.assertFalse((source / 'new-child').exists())
 
 
+class TestPdfPreview(unittest.TestCase):
+    def test_only_disable_scripting_when_the_sandbox_is_absent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            pdfjs = Path(directory)
+            viewer = pdfjs / 'web/viewer.js'
+            sandbox = pdfjs / 'build/pdf.sandbox.js'
+            viewer.parent.mkdir()
+            sandbox.parent.mkdir()
+            original = 'scriptingManager: AppOptions.get("enableScripting") && pdfScriptingManager,'
+            viewer.write_text(original)
+            sandbox.touch()
+            fork.configure_pdf_preview(pdfjs)
+            self.assertEqual(viewer.read_text(), original)
+            sandbox.unlink()
+            fork.configure_pdf_preview(pdfjs)
+            self.assertIn('scriptingManager: null,', viewer.read_text())
+            viewer.write_text('changed upstream implementation')
+            with self.assertRaisesRegex(ValueError, 'PDF preview'):
+                fork.configure_pdf_preview(pdfjs)
+
+
 class TestNamespaceTransformation(unittest.TestCase):
     def test_actual_root_prefixes_only_and_provider_urls_comments_docs_are_preserved(self):
         source = b'''# Copyright upstream; documented odoo.tools remains verbatim.

@@ -247,6 +247,13 @@ class ContractCashDocument(models.Model):
 class AccountMoveContractCash(models.Model):
     _inherit = 'account.move'
 
+    jakh_payment_due = fields.Boolean(compute='_compute_jakh_payment_due', groups=FINANCIAL)
+
+    @api.depends('state', 'amount_residual', 'currency_id')
+    def _compute_jakh_payment_due(self):
+        for move in self:
+            move.jakh_payment_due = move.state == 'posted' and not move.currency_id.is_zero(move.amount_residual)
+
     jakh_cash_document_id = fields.Many2one('jakh.contract.cash.document', string='Advance or retention release', readonly=True, copy=False, check_company=True)
     _unique_contract_cash = models.Constraint('UNIQUE(jakh_cash_document_id)', 'A contract cash document can have only one native invoice.')
 
@@ -597,6 +604,8 @@ class ProjectFinalAccount(models.Model):
 
 class CertificatePaymentNavigation(models.Model):
     _inherit = 'jakh.payment.certificate'
+
+    jakh_payment_due = fields.Boolean(related='invoice_id.jakh_payment_due', groups=FINANCIAL)
 
     state = fields.Selection(selection_add=[('cancelled', 'Reversed / cancelled')], ondelete={'cancelled': 'set default'})
 

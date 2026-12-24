@@ -16,6 +16,9 @@ body.o_web_client.jakh-sidebar-enabled {
     min-width: 0;
     > .o_action_manager { min-width: 0; }
     > .o_navbar { flex: 0 0 auto; }
+    // Anchor the native fullscreen hint to the viewport. Its static position
+    // otherwise adds the sidebar padding to an already full-width overlay.
+    .o_fullscreen_indication { inset-inline: 0; width: auto; }
     .o_main_navbar {
         background: #fff !important;
         color: var(--jakh-ink);

@@ -264,3 +264,28 @@ class ActionToolsCase(CommercialFixtures):
             [('source', 'in', ('documents', 'project_mailbox'))])
         documents.write({'enabled': False})
         self.assertIn('search_documents', self.env['jakh.assistant.gateway'].with_user(self.manager)._disabled_tools())
+
+
+@tagged('post_install', '-at_install', 'jakh')
+class TestTranslatedCorrections(CommercialFixtures):
+    def test_fix_and_undo_keep_the_proposed_translation_across_language_switches(self):
+        if not self.env['res.lang']._lang_get('ar_001'):
+            self.env['res.lang']._activate_lang('ar_001')
+        names = {'en_US': 'QA Assistant Villa 12', 'ar_001': 'فيلا الاختبار ١٢'}
+        self.project.with_context(lang='ar_001').name = names['ar_001']
+        for source, review, replacement in [('en_US', 'ar_001', 'QA Villa A'), ('ar_001', 'en_US', 'فيلا الاختبار أ')]:
+            with self.subTest(source=source):
+                tool = {'record': self.rec('project', self.project), 'field': 'name',
+                        'new_value': replacement, 'reason': 'Correct the villa name'}
+                result = self.gateway(self.manager).with_context(lang=source)._run('ask', 'fix_field', tool, 'toolu_test')
+                self.assertFalse(result.get('is_error'), result)
+                proposal = self.env['jakh.assistant.proposal'].search([], order='id desc', limit=1)
+                self.assertEqual(proposal.payload_json['field_lang'], source)
+                reviewer = proposal.with_user(self.manager).with_context(lang=review)
+                reviewer.action_approve()
+                self.assertEqual(self.project.with_context(lang=source).name, replacement)
+                self.assertEqual(self.project.with_context(lang=review).name, names[review])
+                reviewer.action_undo()
+                self.assertEqual(proposal.status, 'undone')
+                for lang, original in names.items():
+                    self.assertEqual(self.project.with_context(lang=lang).name, original)

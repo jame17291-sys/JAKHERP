@@ -1,4 +1,5 @@
 import io
+import re
 from types import SimpleNamespace
 from unittest.mock import patch
 from urllib.parse import urlencode
@@ -184,7 +185,9 @@ class TestJakhOfflinePdf(HttpCase):
         invoice = orders[0]._create_invoices()
         invoice.action_post()
         data, _format = printer._render_qweb_pdf('account.account_invoices', invoice.ids)
-        self.assertIn(invoice.name, PdfReader(io.BytesIO(data), strict=False).pages[0].extract_text())
+        # PDF text extraction may insert spaces between adjacent glyph runs at slashes.
+        text = PdfReader(io.BytesIO(data), strict=False).pages[0].extract_text()
+        self.assertRegex(re.sub(r'[ \t]*/[ \t]*', '/', text), rf'(?<!\w){re.escape(invoice.name)}(?!\w)')
 
     def test_phone_preview_scrolls_the_line_table_instead_of_breaking_words(self):
         order = self.env['sale.order'].create({'partner_id': self.env['res.partner'].create({'name': 'Synthetic preview'}).id})

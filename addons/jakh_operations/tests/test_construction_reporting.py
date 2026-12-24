@@ -411,7 +411,9 @@ class TestConstructionReporting(TransactionCase):
         html, _format = self.env['ir.actions.report'].with_user(self.manager)._render_qweb_html(
             'jakh_operations.report_financial_control', financial.ids)
         self.assertIn(b'Financial statements', html, 'The PDF carries the report name')
-        self.assertEqual(sum(financial.line_ids.mapped('balance')), 0)
+        # Summing posted floats can leave sub-cent noise in a populated ledger.
+        balance = sum(financial.line_ids.mapped('balance'))
+        self.assertTrue(financial.company_id.currency_id.is_zero(balance), balance)
         with self.assertRaises(AccessError):
             self.env['report.jakh_operations.financial_control_document'].with_user(self.technical)._get_report_values(financial.ids)
 

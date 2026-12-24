@@ -339,7 +339,7 @@ class ResourceCharge(models.Model):
 
     # Running it.
 
-    @api.model
+    # List header buttons pass a recordset even when no rows are selected.
     def action_jakh_prepare_charges(self):
         """Prepare the internal hire charges of every month that has ended, for the bookings the caller may
         read (decision 3: plant, project managers, Finance and Directors; no new rights)."""

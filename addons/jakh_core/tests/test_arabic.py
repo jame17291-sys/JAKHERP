@@ -51,7 +51,7 @@ class TestJakhArabic(TransactionCase):
     def test_native_frontend_catalog_contains_dashboard_and_sidebar(self):
         for module, messages in {
             'jakh_core': ('Business & project overview', 'Open contributing records',
-                          'Dashboard could not be loaded.'),
+                          'Dashboard could not be loaded.', 'Missing required fields', 'No messages yet.'),
             'jakh_branding': ('Contracting & construction', 'Close navigation', 'Expand navigation'),
         }.items():
             if module not in self.env['ir.module.module']._installed():
@@ -88,3 +88,19 @@ class TestJakhArabic(TransactionCase):
                 self.assertTrue(english.exception.args[0].startswith(
                     'You do not have enough rights to access the field "is_in_call" on Contact (res.partner). '
                     'Please contact your system administrator.\n\nOperation: read'), english.exception.args[0])
+
+    def test_opportunity_search_preserves_domain_and_english_after_arabic(self):
+        from lxml import etree
+
+        view_id = self.env.ref('crm.view_crm_case_opportunities_filter').id
+
+        def assigned_filter(lang):
+            model = self.env['crm.lead'].with_context(lang=lang)
+            arch = model.get_view(view_id=view_id, view_type='search')['arch']
+            return etree.fromstring(arch.encode()).xpath("//filter[@name='assigned_to_me']")[0]
+
+        english = assigned_filter('en_US')
+        arabic = assigned_filter('ar_001')
+        self.assertArabic(arabic.get('string'))
+        self.assertEqual(arabic.get('domain'), english.get('domain'))
+        self.assertEqual(assigned_filter('en_US').get('string'), 'My Opportunities')

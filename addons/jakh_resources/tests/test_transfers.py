@@ -23,6 +23,7 @@ from freezegun import freeze_time
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.service.model import call_kw
 from odoo.tests import Form, TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
@@ -474,7 +475,7 @@ class TestTransfers(TransactionCase):
         Writedown = self.env['jakh.returnable.writedown']
         with self.assertRaises(AccessError), self.cr.savepoint():
             Writedown.with_user(self.plant).search([])
-        action = Writedown.with_user(self.finance).action_jakh_prepare()
+        action = call_kw(Writedown.with_user(self.finance), 'action_jakh_prepare', [[]], {})
         writedown = Writedown.browse(action['res_id'])
         line = writedown.line_ids.filtered(lambda row: row.product_id == self.tube)
         self.assertEqual((line.quantity, line.unit_cost_before, line.unit_cost_after, line.amount, line.months_before), (100, 50, 45, 500, 0))

@@ -50,7 +50,7 @@ class TestExcelOperations(TransactionCase):
         self.assertEqual(contract.line_ids.mapped('wbs_id'), self.wbs, 'the WBS code was found in the contract project')
         # Once active, its BOQ no longer changes from Excel; unchanged rows still pass.
         contract.sudo()._transition(state='active')
-        again = self.transfer('contracts')
+        again = self.transfer('contracts', record_ids=contract.ids)
         book = download(again)
         upload(again, book)
         again.action_preview()

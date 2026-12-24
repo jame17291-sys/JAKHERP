@@ -19,7 +19,8 @@
     <button name="action_submit" type="object" string="Submit certificate" class="btn-primary" invisible="state != 'draft'"/>
     <button name="action_approve" type="object" string="Approve certificate" class="btn-primary" invisible="state != 'submitted'"/>
     <button name="action_create_bill" type="object" string="Create supplier bill" class="btn-primary" invisible="state != 'approved'"/>
-    <button name="action_register_payment" type="object" string="Register payment" invisible="state != 'billed'"/>
+    <field name="jakh_payment_due" invisible="1" groups="jakh_core.group_manager,jakh_core.group_finance"/>
+    <button name="action_register_payment" type="object" string="Register payment" invisible="state != 'billed' or not jakh_payment_due" groups="jakh_core.group_manager,jakh_core.group_finance"/>
     <button name="action_cancel" type="object" string="Cancel certificate" invisible="state == 'cancelled'"/>
     <field name="state" widget="statusbar"/>
   </header><sheet><group><group><field name="name" readonly="state != 'draft'"/><field name="agreement_id" readonly="state != 'draft'" domain="[('state','=','active')]"/><field name="service_entry_id" readonly="state != 'draft'" domain="[('purchase_order_id','=',purchase_order_id),('state','=','approved')]"/><field name="purchase_order_id"/><field name="project_id"/><field name="wbs_id"/><field name="company_id"/></group><group><field name="date" readonly="state != 'draft'"/><field name="available_quantity"/><field name="quantity"/><field name="currency_id" invisible="1"/><field name="gross_amount"/><field name="retention_amount"/><field name="recovery_amount"/><field name="net_before_tax"/><field name="approved_by"/><field name="invoice_id"/></group></group></sheet><chatter/></form></field></record>
@@ -30,7 +31,8 @@
     <button name="action_submit" type="object" string="Submit cash request" class="btn-primary" invisible="state != 'draft'"/>
     <button name="action_approve" type="object" string="Approve cash request" class="btn-primary" invisible="state != 'submitted'"/>
     <button name="action_create_bill" type="object" string="Create supplier bill" class="btn-primary" invisible="state != 'approved'"/>
-    <button name="action_register_payment" type="object" string="Register payment" invisible="state != 'billed'"/>
+    <field name="jakh_payment_due" invisible="1" groups="jakh_core.group_manager,jakh_core.group_finance"/>
+    <button name="action_register_payment" type="object" string="Register payment" invisible="state != 'billed' or not jakh_payment_due" groups="jakh_core.group_manager,jakh_core.group_finance"/>
     <button name="action_cancel" type="object" string="Cancel cash request" invisible="state == 'cancelled'"/>
     <field name="state" widget="statusbar"/>
   </header><sheet><group><group><field name="name" readonly="state != 'draft'"/><field name="agreement_id" readonly="state != 'draft'" domain="[('state','=','active')]"/><field name="purchase_order_id"/><field name="project_id"/><field name="wbs_id"/><field name="company_id"/></group><group><field name="document_type" readonly="state != 'draft'"/><field name="date" readonly="state != 'draft'"/><field name="currency_id" invisible="1"/><field name="amount" readonly="state != 'draft'"/><field name="approved_by"/><field name="invoice_id"/></group></group><group><field name="reason" readonly="state != 'draft'"/></group></sheet><chatter/></form></field></record>

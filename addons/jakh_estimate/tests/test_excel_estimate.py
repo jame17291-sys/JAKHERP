@@ -60,3 +60,25 @@ class TestExcelTenderStudies(TransactionCase):
         third.action_preview()
         self.assertIn('This record is no longer a draft', third.result)
         self.assertEqual([row[1] for row in rows(book['Tender studies']) if row[0] == study.id], [study.name])
+
+    def test_hidden_opportunity_is_omitted_and_preserved_on_import(self):
+        lead = self.env['crm.lead'].create({
+            'name': 'QA private opportunity', 'type': 'opportunity', 'user_id': self.env.user.id,
+        })
+        study = self.env['jakh.estimate'].with_user(self.estimator).create({
+            'title': 'QA restricted link', 'partner_id': self.customer.id,
+            'estimator_id': self.estimator.id, 'opportunity_id': lead.id,
+        })
+        self.assertFalse(lead.with_user(self.estimator).has_access('read'))
+        for lang in ('en_US', 'ar_001'):
+            with self.subTest(lang=lang):
+                transfer = self.transfer(record_ids=study.ids).with_context(lang=lang)
+                book = download(transfer)
+                sheet = book.worksheets[-1]
+                self.assertEqual(sheet['A3'].value, study.id)
+                self.assertIsNone(sheet['E3'].value)
+                sheet['C3'] = 'QA restricted link ' + lang
+                upload(transfer, book)
+                preview_and_import(transfer)
+                self.assertEqual(study.title, 'QA restricted link ' + lang)
+                self.assertEqual(study.opportunity_id, lead)

@@ -10,6 +10,16 @@ class ModuleIcon(models.Model):
 
     jakh_icon_url = fields.Char(string='JAKH icon', compute='_compute_jakh_icon_url')
 
+    @api.model
+    def _get_view(self, view_id=None, view_type='form', **options):
+        # Delivery uses these nodes to build its provider views. Remove them
+        # only after inheritance so the Apps catalogue stays read-only.
+        arch, view = super()._get_view(view_id, view_type, **options)
+        if view_type in ('kanban', 'list', 'form'):
+            for button in arch.xpath("//button[@name='button_immediate_install' or @name='button_immediate_install_app']"):
+                button.getparent().remove(button)
+        return arch, view
+
     @api.depends('name')
     def _compute_jakh_icon_url(self):
         for module in self:

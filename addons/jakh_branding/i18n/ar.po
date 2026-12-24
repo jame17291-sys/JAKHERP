@@ -8498,3 +8498,9 @@ msgstr "الجدول الزمني اليومي"
 #: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__working_hours_mode__schedule_week
 msgid "the weekly schedule"
 msgstr "الجدول الزمني الأسبوعي"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/web/static/src/webclient/settings_form_view/settings_confirmation_dialog.xml:0
+msgid "Stay Here"
+msgstr "البقاء هنا"
