@@ -3428,3 +3428,11 @@ and must preserve existing owner practice and financial history. Do not rerun R2
 ## 23 December 2026 — Guided Assistant reliability
 
 Demo release `cfd351fd` (PR #50) upgraded `jakh_assistant` to `20.0.4.0.3`. The public login responded successfully. Both live provider checks returned the expected retention and payable amounts. Failed attempts left counted usage unchanged in the private preview. See the [Assistant checklist](../.github/pull_request_template.md).
+
+## 24 December 2026 — English and Arabic demo release
+
+The demo went live on main commit `e837c890` from [PR #53](https://github.com/jame17291-sys/JAKHERP/pull/53). [All eight CI jobs passed](https://github.com/jame17291-sys/JAKHERP/actions/runs/51532476598). The later Health Check merge is outside this release.
+
+The release upgraded Assistant, Branding, Core, Operations and Resources with no new modules. A fresh restore check passed. The first cutover attempt stopped at the memory check before maintenance. After memory recovered the same checks passed. The controller verified the fresh data copy against rehearsal and committed after the private preview. The previous database, filestore and container remain available for rollback.
+
+[Verification](https://github.com/jame17291-sys/JAKHERP/pull/53#issuecomment-8026616682) covered English app tiles, Arabic right-to-left layout, the uncached compressed script and a clear error console. The live revision, installed versions, gateway and reset pointer matched. Public health and both sign-in languages passed. The five approved exclusions remain outside the 950 positive outcomes. Claude remains disabled and a real Claude call was excluded for this demo only.
