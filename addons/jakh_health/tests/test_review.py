@@ -66,7 +66,7 @@ class TestReview(HealthCase):
             self.assertEqual('C1' in {row[0] for row in rows}, user != self.admin)
             with ZipFile(BytesIO(report._xlsx())) as book:
                 self.assertEqual(b'rightToLeft="1"' in book.read('xl/worksheets/sheet1.xml'),
-                                 report.env.lang.startswith('ar'))
+                                 (report.env.lang or 'en_US').startswith('ar'))
                 self.assertNotIn(b'stable_key', book.read('xl/sharedStrings.xml'))
             html, _ = report.env['ir.actions.report']._render_qweb_html('jakh_health.health_pdf', run.ids)
             self.assertEqual(b'>C1<' in html, user != self.admin)

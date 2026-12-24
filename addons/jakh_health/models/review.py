@@ -16,7 +16,7 @@ class Run(models.Model):
     _inherit = 'jakh.health.run'
 
     @api.model
-    def action_start(self):
+    def action_request_run(self):
         return dict(type='ir.actions.act_window', res_model=self._name, views=[(False, 'form')],
                     res_id=self.request_run()['run_id'])
 
@@ -45,7 +45,7 @@ class Run(models.Model):
         with xlsxwriter.Workbook(buffer, {'in_memory': True, 'strings_to_formulas': False,
                                           'strings_to_urls': False}) as book:
             sheet = book.add_worksheet()
-            if self.env.lang.startswith('ar'):
+            if (self.env.lang or 'en_US').startswith('ar'):
                 sheet.right_to_left()
             header = book.add_format({'bold': True, 'bg_color': '#096963', 'font_color': 'white'})
             body = book.add_format({'text_wrap': True, 'valign': 'top'})

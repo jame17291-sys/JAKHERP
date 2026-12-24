@@ -3,7 +3,7 @@
     <field name="name">health.runs</field><field name="model">jakh.health.run</field>
     <field name="arch" type="xml">
       <list create="0" edit="0" delete="0">
-        <header><button name="action_start" type="object" display="always" string="Start check" class="btn-primary" groups="jakh_core.group_manager,base.group_system"/></header>
+        <header><button name="action_request_run" type="object" display="always" string="Start check" class="btn-primary" groups="jakh_core.group_manager,base.group_system"/></header>
         <field name="company_id"/><field name="create_date"/><field name="origin"/><field name="requested_by_id"/>
         <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state == 'failed'"/>
         <field name="finished_at"/>
@@ -78,7 +78,7 @@
   <template id="health_pdf">
     <t t-call="web.html_container">
       <t t-foreach="docs" t-as="doc">
-        <div class="article" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id" t-att-dir="'rtl' if doc.env.lang.startswith('ar') else 'ltr'">
+        <div class="article" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id" t-att-dir="'rtl' if (doc.env.lang or 'en_US').startswith('ar') else 'ltr'">
           <div class="page">
             <h2>Health Check</h2>
             <h3 t-out="doc.company_id.name"/><p t-out="doc.display_name"/>
