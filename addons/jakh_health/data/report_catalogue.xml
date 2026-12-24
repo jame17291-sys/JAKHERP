@@ -1,0 +1,10 @@
+<odoo>
+  <record id="report_z10" model="jakh.report.catalogue">
+    <field name="code">Z10</field><field name="name">Health Check</field><field name="section">system</field>
+    <field name="audience">Directors, auditors and administrators</field>
+    <field name="purpose">Compare company checks and review accepted risks.</field>
+    <field name="home_menu_id" ref="menu_health"/><field name="display">list,form</field>
+    <field name="exports">pdf,xlsx</field><field name="level">company</field>
+    <field name="frequency">monthly</field><field name="plan_status">build</field>
+  </record>
+</odoo>

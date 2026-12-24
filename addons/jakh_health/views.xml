@@ -1,0 +1,98 @@
+<odoo>
+  <record id="runs" model="ir.ui.view">
+    <field name="name">health.runs</field><field name="model">jakh.health.run</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <header><button name="action_request_run" type="object" display="always" string="Start check" class="btn-primary" groups="jakh_core.group_manager,base.group_system"/></header>
+        <field name="company_id"/><field name="create_date"/><field name="origin"/><field name="requested_by_id"/>
+        <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state == 'failed'"/>
+        <field name="finished_at"/>
+      </list>
+    </field>
+  </record>
+  <record id="run" model="ir.ui.view">
+    <field name="name">health.run</field><field name="model">jakh.health.run</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0">
+        <header>
+          <button type="object" name="action_pdf" string="PDF" invisible="state != 'done'" class="btn-primary"/>
+          <button type="object" name="action_excel" string="Excel" invisible="state != 'done'"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <h1><field name="company_id" options="{'no_open': True}"/></h1>
+          <group><field name="started_at"/><field name="finished_at"/><field name="stop_reason" invisible="not stop_reason"/></group>
+          <p>Open a check to review findings. Cleared compares complete lists with the previous finished run. A dash means comparison is unavailable.</p>
+          <field name="result_ids" nolabel="1">
+            <list decoration-danger="result == 'could_not_check'" decoration-warning="result == 'problems'">
+              <field name="check_code"/><field name="area"/><field name="check_name"/><field name="result"/>
+              <field name="severity"/><field name="total"/><field name="cleared"/>
+            </list>
+            <form>
+              <h2><field name="check_name"/></h2>
+              <group><field name="result"/><field name="reason" invisible="not reason"/><field name="total"/><field name="cleared"/></group>
+              <p>Up to 200 records are shown. Current risk decisions do not reduce the total.</p>
+              <field name="item_ids" nolabel="1">
+                <list>
+                  <field name="record_label"/><field name="severity"/><field name="change"/><field name="risk_status"/>
+                  <button name="action_accept" type="object" string="Accept risk" groups="jakh_core.group_manager"/>
+                </list>
+              </field>
+            </form>
+          </field>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="wizard" model="ir.ui.view">
+    <field name="name">health.accept</field><field name="model">jakh.health.risk.wizard</field>
+    <field name="arch" type="xml">
+      <form><group><field name="item_id" readonly="1" force_save="1" options="{'no_open': True}"/>
+        <field name="reason"/><field name="date_until"/></group>
+        <footer><button name="action_confirm" type="object" string="Accept risk" class="btn-primary"/>
+          <button special="cancel" string="Cancel"/></footer>
+      </form>
+    </field>
+  </record>
+  <record id="risks" model="ir.ui.view">
+    <field name="name">health.risks</field><field name="model">jakh.health.acceptance</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="company_id"/><field name="check_code"/><field name="area"/><field name="accepted_by_id"/>
+        <field name="accepted_at"/><field name="date_until"/><field name="reason"/>
+      </list>
+    </field>
+  </record>
+  <record id="action_health" model="ir.actions.act_window">
+    <field name="name">Health Check</field><field name="res_model">jakh.health.run</field><field name="view_mode">list,form</field>
+  </record>
+  <record id="action_risks" model="ir.actions.act_window">
+    <field name="name">Accepted risks</field><field name="res_model">jakh.health.acceptance</field><field name="view_mode">list</field>
+  </record>
+  <menuitem id="menu_health" parent="jakh_core.menu_reports_audit" action="action_health" sequence="80" groups="jakh_core.group_manager,jakh_core.group_auditor,base.group_system"/>
+  <menuitem id="menu_risks" parent="jakh_core.menu_reports_audit" action="action_risks" sequence="81" groups="jakh_core.group_manager,jakh_core.group_auditor,base.group_system"/>
+  <record id="print_health" model="ir.actions.report">
+    <field name="name">Health Check</field><field name="model">jakh.health.run</field>
+    <field name="report_type">qweb-pdf</field><field name="report_name">jakh_health.health_pdf</field>
+  </record>
+  <template id="health_pdf">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="doc">
+        <div class="article" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id" t-att-dir="'rtl' if (doc.env.lang or 'en_US').startswith('ar') else 'ltr'">
+          <div class="page">
+            <h2>Health Check</h2>
+            <h3 t-out="doc.company_id.name"/><p t-out="doc.display_name"/>
+            <p>Up to 200 records are shown. Current risk decisions do not reduce the total.</p>
+            <table style="width:100%;font-size:10px;table-layout:fixed">
+              <t t-foreach="list(doc._rows())" t-as="row">
+                <tr t-att-style="'background:#096963;color:white' if row_first else 'break-inside:avoid'">
+                  <td t-foreach="row" t-as="cell" style="padding:3px;overflow-wrap:anywhere;border-bottom:1px solid #ccc" t-out="cell"/>
+                </tr>
+              </t>
+            </table>
+          </div>
+        </div>
+      </t>
+    </t>
+  </template>
+</odoo>

@@ -95,7 +95,7 @@ class HealthItem(models.Model):
 
 
 class HealthAcceptance(models.Model):
-    """A known risk a company accepts until a date. Accepting arrives with ticket HC-07; the table is here."""
+    """A known risk a company accepts until a date."""
     _name = 'jakh.health.acceptance'
     _description = 'Health check accepted risk'
     _order = 'date_until, id'
