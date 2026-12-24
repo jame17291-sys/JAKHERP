@@ -3450,3 +3450,11 @@ The release passed the backup and restore checks, the fresh-copy checks and offs
 The demo controller committed [PR #56](https://github.com/jame17291-sys/JAKHERP/pull/56) at `12d96abd147843462a8d98f7d509bbfbf89e02c3`. [All eight CI jobs](https://github.com/jame17291-sys/JAKHERP/actions/runs/51563652769) passed, including 1,347 native tests. Only jakh_health upgraded to 20.0.1.2.0. [English and Arabic tests](https://github.com/jame17291-sys/JAKHERP/pull/56#issuecomment-8028923922) covered the ten new accounting, master data and project checks.
 
 [Deployment verification](https://github.com/jame17291-sys/JAKHERP/pull/56#issuecomment-8030481776) confirmed the signed-in Projects preview in both languages and public health and bilingual sign-in pages. Installed versions matched rehearsal. The reset pointer matched the receipt and the nightly timer was active. The prior database, app and filestore were retained and fresh backup hashes verified. Claude remained off and the five unavailable controls stayed excluded.
+
+## 24 December 2026 · HC-07 and HC-08
+
+The demo controller committed [PR #58](https://github.com/jame17291-sys/JAKHERP/pull/58) at `260ce9c76daf6dc3fd1db6af24ecae469ae1fc79`. [All eight final CI jobs](https://github.com/jame17291-sys/JAKHERP/actions/runs/51580878558) passed. Only jakh_health upgraded to 20.0.1.3.0. [Isolated tests](https://github.com/jame17291-sys/JAKHERP/pull/58#issuecomment-8031676090) covered comparisons, risk decisions, the Start check action and PDF and Excel in English and Arabic.
+
+The first attempt rolled back on preview timeout before public exposure. The second rehearsal passed and the signed-in preview showed English tiles, Arabic RTL, the expected uncached gzip script and no red console errors. The installed versions, bilingual Z10 catalogue, public health, desktop and mobile sign-in, nightly timer, reset pointer and rollback copies were verified. Claude remained off and five unavailable controls stayed excluded.
+
+[Deployment verification](https://github.com/jame17291-sys/JAKHERP/pull/58#issuecomment-8034472627)
