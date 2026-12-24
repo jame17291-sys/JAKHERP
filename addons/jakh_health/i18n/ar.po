@@ -1,0 +1,559 @@
+# Arabic translation of the JAKH Health Check.
+# Original component license and copyright notices remain in the source distribution.
+msgid ""
+msgstr ""
+"Project-Id-Version: JAKH ERP 2.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: jakh_health
+#: model:ir.model.constraint,message:jakh_health.constraint_jakh_health_run_one_active
+msgid "A health check of this company is already waiting or running."
+msgstr "يوجد فحص سلامة لهذه الشركة في الانتظار أو قيد التشغيل."
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/run.py:0
+msgid ""
+"A health check of this company was just started. Try again in a moment."
+msgstr "بدأ للتو فحص سلامة لهذه الشركة. حاول مرة أخرى بعد لحظات."
+
+#. module: jakh_health
+#: model:ir.module.module,summary:base.module_jakh_health
+msgid ""
+"A read-only check of how a company is set up in JAKH: access, approvals, "
+"accounting, master data and projects. This version is the engine: the queue,"
+" the results and the rules every check follows"
+msgstr ""
+"فحص للقراءة فقط لإعداد الشركة في JAKH: الصلاحيات والاعتمادات والمحاسبة "
+"والبيانات الأساسية والمشاريع. هذا الإصدار هو المحرك: قائمة الانتظار والنتائج"
+" والقواعد التي يتبعها كل فحص"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/result.py:0
+msgid "A record you cannot open"
+msgstr "سجل لا يمكنك فتحه"
+
+#. module: jakh_health
+#: model:ir.model.constraint,message:jakh_health.constraint_jakh_health_item_once
+msgid "A result flags a record once."
+msgstr "تُدرج النتيجة كل سجل مرة واحدة."
+
+#. module: jakh_health
+#: model:ir.model.constraint,message:jakh_health.constraint_jakh_health_result_once
+msgid "A run holds one result per check."
+msgstr "لكل فحص نتيجة واحدة في عملية التشغيل."
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__accepted_by_id
+msgid "Accepted by"
+msgstr "قبِله"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__accepted_at
+msgid "Accepted on"
+msgstr "تاريخ القبول"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__date_until
+msgid "Accepted until"
+msgstr "مقبول حتى"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_acceptance__area__access
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__area__access
+msgid "Access"
+msgstr "الصلاحيات"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_acceptance__area__accounting
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__area__accounting
+msgid "Accounting"
+msgstr "المحاسبة"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_run__stop_reason__internal
+msgid "An unexpected error"
+msgstr "خطأ غير متوقع"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__app_version
+msgid "Application version"
+msgstr "إصدار التطبيق"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_acceptance__area__approvals
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__area__approvals
+msgid "Approvals"
+msgstr "الاعتمادات"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__area
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__area
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__area
+msgid "Area"
+msgstr "المجال"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__requested_by_id
+msgid "Asked by"
+msgstr "طلبه"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_run__origin__manual
+msgid "Asked for"
+msgstr "بناءً على طلب"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__check_code
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__check_code
+msgid "Check"
+msgstr "الفحص"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__plan
+msgid "Checks and thresholds"
+msgstr "الفحوص وحدودها"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__company_id
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__company_id
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__company_id
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__result__could_not_check
+msgid "Could not check"
+msgstr "تعذّر الفحص"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__reason
+msgid "Could not check because"
+msgstr "سبب تعذّر الفحص"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__create_uid
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__create_uid
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__create_uid
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__create_date
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__create_date
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__create_date
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_item__severity__critical
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__severity__critical
+msgid "Critical"
+msgstr "حرج"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__display_name
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_check__display_name
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__display_name
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__display_name
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__duration_ms
+msgid "Duration (ms)"
+msgstr "المدة (مللي ثانية)"
+
+#. module: jakh_health
+#: model:ir.model.fields,help:jakh_health.field_jakh_health_item__area
+#: model:ir.model.fields,help:jakh_health.field_jakh_health_result__area
+msgid "Empty when the check is no longer installed."
+msgstr "فارغ عندما لا يعود الفحص مثبتاً."
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__facts
+msgid "Facts"
+msgstr "الوقائع"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__facts_key
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__facts_key
+msgid "Facts Key"
+msgstr "مفتاح الوقائع"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__finished_at
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_run__state__done
+msgid "Finished"
+msgstr "انتهى"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__item_ids
+msgid "Flagged records"
+msgstr "السجلات المرصودة"
+
+#. module: jakh_health
+#: model:ir.model,name:jakh_health.model_jakh_health_acceptance
+msgid "Health check accepted risk"
+msgstr "خطر مقبول في فحص السلامة"
+
+#. module: jakh_health
+#: model:ir.model,name:jakh_health.model_jakh_health_item
+msgid "Health check flagged record"
+msgstr "سجل مرصود في فحص السلامة"
+
+#. module: jakh_health
+#: model:ir.model,name:jakh_health.model_jakh_health_result
+msgid "Health check result"
+msgstr "نتيجة فحص السلامة"
+
+#. module: jakh_health
+#: model:ir.model,name:jakh_health.model_jakh_health_run
+msgid "Health check run"
+msgstr "عملية فحص السلامة"
+
+#. module: jakh_health
+#: model:ir.model,name:jakh_health.model_jakh_health_check
+msgid "Health checks"
+msgstr "فحوص السلامة"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_item__severity__high
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__severity__high
+msgid "High"
+msgstr "مرتفع"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__id
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_check__id
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__id
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__id
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: jakh_health
+#: model:ir.module.module,shortdesc:base.module_jakh_health
+msgid "JAKH Health Check"
+msgstr "فحص السلامة من JAKH"
+
+#. module: jakh_health
+#: model:ir.actions.server,name:jakh_health.cron_monthly_ir_actions_server
+msgid "JAKH Health Check: monthly runs and clean-up"
+msgstr "فحص السلامة من JAKH: التشغيل الشهري والتنظيف"
+
+#. module: jakh_health
+#: model:ir.actions.server,name:jakh_health.cron_runner_ir_actions_server
+msgid "JAKH Health Check: runner"
+msgstr "فحص السلامة من JAKH: المشغّل"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__write_uid
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__write_uid
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__write_uid
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__write_date
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__write_date
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__write_date
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__saved_at
+msgid "Last saved"
+msgstr "آخر حفظ"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_item__severity__low
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__severity__low
+msgid "Low"
+msgstr "منخفض"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_acceptance__area__master_data
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__area__master_data
+msgid "Master data"
+msgstr "البيانات الأساسية"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_item__severity__medium
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__severity__medium
+msgid "Medium"
+msgstr "متوسط"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_run__origin__schedule
+msgid "Monthly schedule"
+msgstr "الجدول الشهري"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/run.py:0
+msgid "No health checks are installed yet."
+msgstr "لا توجد فحوص سلامة مثبتة بعد."
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__result__not_applicable
+msgid "Not applicable"
+msgstr "لا ينطبق"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/run.py:0
+msgid ""
+"Only a Construction Director or a system administrator can start a health "
+"check."
+msgstr "لا يمكن بدء فحص السلامة إلا لمدير الإنشاءات أو مسؤول النظام."
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__result__passed
+msgid "Passed"
+msgstr "ناجح"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__result__problems
+msgid "Problems found"
+msgstr "وُجدت مشكلات"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_acceptance__area__projects
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__area__projects
+msgid "Projects"
+msgstr "المشاريع"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__record_label
+msgid "Record"
+msgstr "السجل"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__res_id
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__res_id
+msgid "Record ID"
+msgstr "معرّف السجل"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__res_model
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__res_model
+msgid "Record type"
+msgstr "نوع السجل"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__total
+msgid "Records flagged"
+msgstr "عدد السجلات المرصودة"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__restarts
+msgid "Restarts"
+msgstr "مرات إعادة البدء"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__result_id
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__result
+msgid "Result"
+msgstr "النتيجة"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__result_ids
+msgid "Results"
+msgstr "النتائج"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__run_id
+msgid "Run"
+msgstr "عملية التشغيل"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_run__state__running
+msgid "Running"
+msgstr "قيد التشغيل"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__severity
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__severity
+msgid "Severity"
+msgstr "درجة الخطورة"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__stable_key
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__stable_key
+msgid "Stable Key"
+msgstr "المفتاح الثابت"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__started_at
+msgid "Started"
+msgstr "بدأ"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__origin
+msgid "Started by"
+msgstr "طريقة البدء"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__state
+msgid "Status"
+msgstr "الحالة"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_run__state__failed
+msgid "Stopped"
+msgstr "توقف"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__stop_reason
+msgid "Stopped because"
+msgstr "سبب التوقف"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__reason__failed
+msgid "The check failed"
+msgstr "فشل الفحص"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__reason__removed
+msgid "The check is no longer installed"
+msgstr "لم يعد الفحص مثبتاً"
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__reason__time_limit
+msgid "The check took too long"
+msgstr "استغرق الفحص وقتاً أطول من المسموح"
+
+#. module: jakh_health
+#: model:ir.model.fields,help:jakh_health.field_jakh_health_run__plan
+msgid "The checks of this run in order, with the thresholds used."
+msgstr "فحوص هذه العملية بالترتيب، مع الحدود المستخدمة."
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_run__stop_reason__restarts
+msgid "The server stopped three times during the run"
+msgstr "توقف الخادم ثلاث مرات أثناء التشغيل"
+
+#. module: jakh_health
+#: model:ir.model.fields,help:jakh_health.field_jakh_health_result__total
+msgid "The true number, also when only the first 200 are kept."
+msgstr "العدد الفعلي، حتى عند الاحتفاظ بأول 200 سجل فقط."
+
+#. module: jakh_health
+#: model:ir.model.fields,help:jakh_health.field_jakh_health_result__severity
+msgid "The worst severity among the records flagged."
+msgstr "أعلى درجة خطورة بين السجلات المرصودة."
+
+#. module: jakh_health
+#: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_run__state__queued
+msgid "Waiting"
+msgstr "في الانتظار"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__check_name
+msgid "What it checks"
+msgstr "ما الذي يفحصه"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/access_checks.py:0
+msgid "No active Construction Director"
+msgstr "لا يوجد مدير إنشاءات نشط"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/access_checks.py:0
+msgid "Too many system administrators"
+msgstr "عدد مسؤولي النظام يتجاوز الحد المسموح"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/access_checks.py:0
+msgid "Dormant internal accounts"
+msgstr "حسابات داخلية خاملة"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/access_checks.py:0
+msgid "Internal accounts that have never signed in"
+msgstr "حسابات داخلية لم تسجل الدخول من قبل"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/access_checks.py:0
+msgid "Portal accounts with internal JAKH roles"
+msgstr "حسابات بوابة لها أدوار داخلية في JAKH"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/access_checks.py:0
+msgid "Auditors with additional write roles"
+msgstr "مدققون لديهم أدوار إضافية تمنح صلاحيات الكتابة"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/access_checks.py:0
+msgid "Privileged users with multi-company access"
+msgstr "مستخدمون ذوو صلاحيات مرتفعة في عدة شركات"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/approval_checks.py:0
+msgid "Active rules without steps"
+msgstr "قواعد نشطة بلا خطوات"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/approval_checks.py:0
+msgid "Rules permitting submitter approval"
+msgstr "قواعد تسمح لمقدم الطلب بالموافقة عليه"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/approval_checks.py:0
+msgid "Pending requests without eligible approvers"
+msgstr "طلبات معلقة بلا معتمدين مؤهلين"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/approval_checks.py:0
+msgid "Overdue pending approvals"
+msgstr "موافقات معلقة تجاوزت موعدها"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/approval_checks.py:0
+msgid "Approval rules shadowed by earlier rules"
+msgstr "قواعد موافقة تحجبها قواعد سابقة"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/approval_checks.py:0
+msgid "Active delegations with ineligible stand-ins"
+msgstr "تفويضات نشطة لبدلاء غير مؤهلين"

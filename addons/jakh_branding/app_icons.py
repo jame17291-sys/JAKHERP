@@ -18,6 +18,7 @@ MODULE_ICONS = {
     'jakh_core': 'home',                # My Work
     'jakh_designer': 'design_services',  # Studio
     'jakh_estimate': 'calculate',       # Tender & Estimating
+    'jakh_health': 'stethoscope',       # Health Check
     'jakh_mcp': 'link',                 # AI connections
     'jakh_meeting': 'videocam',
     'jakh_migration': 'database',

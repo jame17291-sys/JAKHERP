@@ -98,14 +98,15 @@ class ModulePlan(unittest.TestCase):
 
     def test_main_installs_the_assistant_and_recruitment_and_upgrades_the_rest(self):
         addons = source_addons()
-        self.assertIn('jakh_assistant', addons)
+        new = {'jakh_assistant', 'jakh_health'}
+        self.assertLessEqual(new, set(addons))
         dependencies = {dep for details in addons.values() for dep in details['depends']} - set(addons)
         installed = {dep: '20.0.1.0' for dep in dependencies - {'hr_recruitment'}}
-        installed.update({name: '20.0.1.0.0' for name in addons if name != 'jakh_assistant'})
+        installed.update({name: '20.0.1.0.0' for name in addons if name not in new})
         included = sorted(set(installed) | set(addons) | {'hr_recruitment'})
         plan = tool.module_plan(installed, addons, included)
-        self.assertEqual(plan['installs'], ['jakh_assistant', 'hr_recruitment'])
-        self.assertEqual(set(plan['upgrades']), set(addons) - {'jakh_assistant'})
+        self.assertEqual(plan['installs'], ['jakh_assistant', 'jakh_health', 'hr_recruitment'])
+        self.assertEqual(set(plan['upgrades']), set(addons) - new)
         self.assertEqual(plan['upgrades']['jakh_core'], ['20.0.1.0.0', addons['jakh_core']['version']])
 
     def test_missing_stale_and_empty_plans_are_refused(self):
