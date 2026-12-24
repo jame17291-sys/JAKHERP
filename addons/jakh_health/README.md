@@ -4,7 +4,23 @@ A read-only check of how a company is set up in JAKH: access, approvals, account
 projects. It never changes a business record, uses no AI, and sends nothing outside JAKH.
 
 HC-03 through HC-06 cover access, approvals, accounting, master data and projects.
-Comparison, accepted risks and the reporting screens are later tickets.
+## Review a run (HC-07 and HC-08)
+
+Open Reports → System and governance → Health Check (Z10). A Construction Director or system
+administrator can start a run for the current company. Refresh after the queue finishes. Select
+a result for the retained findings. PDF and Excel use the reader's current access, with no
+amounts, raw facts or internal matching keys. Each check counts all findings, including accepted risks.
+
+Comparison uses the previous finished run for the same company and check. Stable keys identify
+records, and facts keys distinguish changed findings. When a prior list is incomplete, an unseen
+record has no reliable baseline. Cleared counts require two complete, comparable lists. A dash
+means unknown. Failed and inapplicable checks never imply resolution.
+
+Only a Construction Director with write access can accept a finding from the latest completed run
+of the current company. Give a reason and an inclusive end date in Dubai. The latest decision
+applies only to matching facts while unexpired. Risk status reflects current decisions, even on
+older runs. Review the history under Reports → Audit & data quality → Accepted risks. The audit
+event identifies the decision and actor. The business record stays unchanged.
 
 | Code | Finding |
 | --- | --- |

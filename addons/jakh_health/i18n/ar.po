@@ -60,6 +60,7 @@ msgstr "تاريخ القبول"
 
 #. module: jakh_health
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__date_until
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_risk_wizard__date_until
 msgid "Accepted until"
 msgstr "مقبول حتى"
 
@@ -114,8 +115,10 @@ msgid "Asked for"
 msgstr "بناءً على طلب"
 
 #. module: jakh_health
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__check_code
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__check_code
+#: code:addons/jakh_health/models/review.py:0
 msgid "Check"
 msgstr "الفحص"
 
@@ -125,10 +128,12 @@ msgid "Checks and thresholds"
 msgstr "الفحوص وحدودها"
 
 #. module: jakh_health
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__company_id
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__company_id
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__company_id
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__company_id
+#: code:addons/jakh_health/models/review.py:0
 msgid "Company"
 msgstr "الشركة"
 
@@ -347,11 +352,14 @@ msgstr "المشاريع"
 
 #. module: jakh_health
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__reason
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_risk_wizard__reason
 msgid "Reason"
 msgstr "السبب"
 
 #. module: jakh_health
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__record_label
+#: code:addons/jakh_health/models/review.py:0
 msgid "Record"
 msgstr "السجل"
 
@@ -368,7 +376,9 @@ msgid "Record type"
 msgstr "نوع السجل"
 
 #. module: jakh_health
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__total
+#: code:addons/jakh_health/models/review.py:0
 msgid "Records flagged"
 msgstr "عدد السجلات المرصودة"
 
@@ -378,8 +388,10 @@ msgid "Restarts"
 msgstr "مرات إعادة البدء"
 
 #. module: jakh_health
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__result_id
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__result
+#: code:addons/jakh_health/models/review.py:0
 msgid "Result"
 msgstr "النتيجة"
 
@@ -399,8 +411,10 @@ msgid "Running"
 msgstr "قيد التشغيل"
 
 #. module: jakh_health
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__severity
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__severity
+#: code:addons/jakh_health/models/review.py:0
 msgid "Severity"
 msgstr "درجة الخطورة"
 
@@ -476,7 +490,9 @@ msgid "Waiting"
 msgstr "في الانتظار"
 
 #. module: jakh_health
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__check_name
+#: code:addons/jakh_health/models/review.py:0
 msgid "What it checks"
 msgstr "ما الذي يفحصه"
 
@@ -617,3 +633,179 @@ msgstr "مشاريع بدأت بلا حزم عمل"
 #: code:addons/jakh_health/models/business_checks.py:0
 msgid "Started projects with only draft work packages"
 msgstr "مشاريع بدأت وجميع حزم عملها مسودات"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__cleared
+msgid "Cleared"
+msgstr "تمت المعالجة"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__change
+msgid "Change"
+msgstr "التغيير"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__risk_status
+msgid "Risk status"
+msgstr "حالة المخاطر"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+msgid "Select a finished run."
+msgstr "اختر فحصاً مكتملاً."
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+msgid "No baseline"
+msgstr "لا توجد مقارنة"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+msgid "Unchanged"
+msgstr "دون تغيير"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+msgid "Changed"
+msgstr "تغيّر"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+msgid "New"
+msgstr "جديد"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+msgid "Open"
+msgstr "مفتوح"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+msgid "Facts changed"
+msgstr "تغيّرت المعطيات"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+msgid "Expired"
+msgstr "منتهي الصلاحية"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+msgid "Accepted until %s"
+msgstr "مقبول حتى %s"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_health.wizard
+#: model_terms:ir.ui.view,arch_db:jakh_health.run
+#: model:ir.model,name:jakh_health.model_jakh_health_risk_wizard
+msgid "Accept risk"
+msgstr "قبول المخاطرة"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+msgid "Only a Construction Director can accept a risk."
+msgstr "يمكن لمدير الإنشاءات فقط قبول المخاطر."
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+msgid "Select a finding from the latest finished run of the current company."
+msgstr "اختر ملاحظة من آخر فحص مكتمل للشركة الحالية."
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+msgid "Enter a reason and an end date of today or later."
+msgstr "أدخل السبب وتاريخ انتهاء لا يسبق اليوم."
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/review.py:0
+msgid "This risk is already accepted."
+msgstr "هذه المخاطرة مقبولة بالفعل."
+
+#. module: jakh_health
+#: model_terms:ir.ui.view,arch_db:jakh_health.runs
+msgid "Start check"
+msgstr "بدء الفحص"
+
+#. module: jakh_health
+#: model_terms:ir.ui.view,arch_db:jakh_health.wizard
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: jakh_health
+#: model_terms:ir.ui.view,arch_db:jakh_health.run
+msgid "PDF"
+msgstr "PDF"
+
+#. module: jakh_health
+#: model_terms:ir.ui.view,arch_db:jakh_health.run
+msgid "Excel"
+msgstr "إكسل"
+
+#. module: jakh_health
+#: model_terms:ir.ui.view,arch_db:jakh_health.run
+msgid ""
+"Open a check to review findings. Cleared compares complete lists with the "
+"previous finished run. A dash means comparison is unavailable."
+msgstr ""
+"افتح الفحص لمراجعة الملاحظات. يبيّن عدد الملاحظات المعالجة الفرق بين القوائم"
+" المكتملة والفحص المكتمل السابق. تعني الشرطة أن المقارنة غير متاحة."
+
+#. module: jakh_health
+#: model_terms:ir.ui.view,arch_db:jakh_health.run
+#: model_terms:ir.ui.view,arch_db:jakh_health.health_pdf
+msgid ""
+"Up to 200 records are shown. Current risk decisions do not reduce the total."
+msgstr ""
+"يُعرض ما يصل إلى ٢٠٠ سجل لكل فحص. لا تُنقص قرارات قبول المخاطر الحالية العدد"
+" الإجمالي."
+
+#. module: jakh_health
+#: model_terms:ir.ui.view,arch_db:jakh_health.health_pdf
+#: model:ir.actions.act_window,name:jakh_health.action_health
+#: model:ir.ui.menu,name:jakh_health.menu_health
+#: model:ir.actions.report,name:jakh_health.print_health
+#: model:jakh.report.catalogue,name:jakh_health.report_z10
+msgid "Health Check"
+msgstr "فحص السلامة"
+
+#. module: jakh_health
+#: model:ir.actions.act_window,name:jakh_health.action_risks
+#: model:ir.ui.menu,name:jakh_health.menu_risks
+msgid "Accepted risks"
+msgstr "المخاطر المقبولة"
+
+#. module: jakh_health
+#: model:jakh.report.catalogue,purpose:jakh_health.report_z10
+msgid "Compare company checks and review accepted risks."
+msgstr "قارن فحوص الشركة وراجع المخاطر المقبولة."
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_risk_wizard__item_id
+msgid "Item"
+msgstr "الملاحظة"
+
+#. module: jakh_health
+#: model:jakh.report.catalogue,audience:jakh_health.report_z10
+msgid "Directors, auditors and administrators"
+msgstr "المديرون والمدققون ومسؤولو النظام"

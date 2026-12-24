@@ -15,3 +15,4 @@ acceptance_company,Health check accepted risk company rule,jakh.health.acceptanc
 acceptance_manager,Health check accepted risk for Construction Directors,jakh.health.acceptance,jakh_core.group_manager,r,
 acceptance_auditor,Health check accepted risk for auditors,jakh.health.acceptance,jakh_core.group_auditor,r,
 acceptance_admin,Health check accepted risk for administrators,jakh.health.acceptance,base.group_system,r,"[('area', 'in', ('access', 'approvals'))]"
+risk_wizard,Accept a finding,jakh.health.risk.wizard,jakh_core.group_manager,crud,
