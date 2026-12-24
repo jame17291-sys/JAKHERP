@@ -5,6 +5,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 from odoo.exceptions import AccessError, UserError
+from odoo.service.model import call_kw
 from odoo.tests import tagged
 
 from ..models import review
@@ -70,6 +71,16 @@ class TestReview(HealthCase):
                 self.assertNotIn(b'stable_key', book.read('xl/sharedStrings.xml'))
             html, _ = report.env['ir.actions.report']._render_qweb_html('jakh_health.health_pdf', run.ids)
             self.assertEqual(b'>C1<' in html, user != self.admin)
+
+    def test_start_from_list(self):
+        runs = self.env['jakh.health.run'].with_user(self.manager)
+        action = call_kw(runs, 'action_request_run', [[]], {})
+        queued = runs.browse(action['res_id'])
+        self.assertEqual(queued.state, 'queued')
+        self.assertEqual(queued.company_id, self.company)
+        self.assertEqual(call_kw(runs, 'action_request_run', [queued.ids], {})['res_id'], queued.id)
+        with self.assertRaises(AccessError):
+            call_kw(runs.with_user(self.auditor), 'action_request_run', [[]], {})
 
     def test_catalogue(self):
         for user in (self.manager, self.plain, self.admin, self.auditor):

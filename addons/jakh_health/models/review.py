@@ -15,7 +15,6 @@ def today():
 class Run(models.Model):
     _inherit = 'jakh.health.run'
 
-    @api.model
     def action_request_run(self):
         return dict(type='ir.actions.act_window', res_model=self._name, views=[(False, 'form')],
                     res_id=self.request_run()['run_id'])
