@@ -3436,3 +3436,11 @@ The demo went live on main commit `e837c890` from [PR #53](https://github.com/ja
 The release upgraded Assistant, Branding, Core, Operations and Resources with no new modules. A fresh restore check passed. The first cutover attempt stopped at the memory check before maintenance. After memory recovered the same checks passed. The controller verified the fresh data copy against rehearsal and committed after the private preview. The previous database, filestore and container remain available for rollback.
 
 [Verification](https://github.com/jame17291-sys/JAKHERP/pull/53#issuecomment-8026616682) covered English app tiles, Arabic right-to-left layout, the uncached compressed script and a clear error console. The live revision, installed versions, gateway and reset pointer matched. Public health and both sign-in languages passed. The five approved exclusions remain outside the 950 positive outcomes. Claude remains disabled and a real Claude call was excluded for this demo only.
+
+## 24 December 2026 — HR Phase 1 verification and Health Check installation
+
+The demo controller committed main revision `ffc3d6a0`. [All eight CI jobs](https://github.com/jame17291-sys/JAKHERP/actions/runs/51546774840) passed, including 1,339 native tests. HR Phase 1 was already in the previous release. The rehearsal installed only [Health Check](https://github.com/jame17291-sys/JAKHERP/pull/46) with no existing module upgrades. HC-03 and HC-04 cover access and approvals. Reporting screens are outside these tickets.
+
+[Isolated bilingual tests](https://github.com/jame17291-sys/JAKHERP/pull/46#issuecomment-8027379891) covered HR and Health Check, including the six-month payroll scenario. [Boundary checks](https://github.com/jame17291-sys/JAKHERP/pull/46#issuecomment-8026887220) verified the configurable defaults of three administrators and 90 days. The five disabled controls remain excluded. Claude stays disabled.
+
+The release passed the backup and restore checks, the fresh-copy checks and offsite registration. The signed-in preview showed English app tiles, Arabic right-to-left layout after reload and People & HR in both languages. The uncached gzip script matched the controller and the console showed zero red errors. Public health and both desktop and mobile sign-in pages passed in English and Arabic.
