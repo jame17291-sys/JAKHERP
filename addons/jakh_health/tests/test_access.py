@@ -91,6 +91,20 @@ class TestHealthAccess(HealthCase):
             run = self.run_now()
         item, no_record = run.sudo().result_ids.item_ids
         self.assertEqual(item.with_user(self.manager).record_label, event.with_user(self.manager).display_name)
-        self.assertEqual(item.with_user(self.admin).record_label, 'A record you cannot open')
+        self.env['res.lang']._activate_lang('ar_001')
+        for lang, label in (('en_US', 'A record you cannot open'), ('ar_001', 'سجل لا يمكنك فتحه')):
+            self.assertEqual(item.with_user(self.admin).with_context(lang=lang).record_label, label)
         self.assertEqual(item.with_user(self.manager).record_label, event.with_user(self.manager).display_name, 'No name kept from another reader')
         self.assertFalse(no_record.with_user(self.manager).record_label)
+
+    def test_business_areas_require_director_or_auditor(self):
+        rows = self.rows(self.company, self.manager)
+        for area in ('accounting', 'master_data', 'projects'):
+            rows['jakh.health.result'].area = area
+            rows['jakh.health.acceptance'].area = area
+            self.env.flush_all()
+            for model in TABLES[1:]:
+                for user in (self.admin, self.finance, self.plain):
+                    self.assertFalse(rows[model].with_user(user).has_access('read'), (area, model))
+                for user in (self.manager, self.auditor):
+                    self.assertTrue(rows[model].with_user(user).has_access('read'), (area, model))

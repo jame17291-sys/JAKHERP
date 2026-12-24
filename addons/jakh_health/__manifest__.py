@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Health Check',
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.2.0',
     'category': 'Construction',
     'summary': 'A read-only check of how a company is set up in JAKH: access, approvals, accounting, master data and '
                'projects, with access and approval checks',

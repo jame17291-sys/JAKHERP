@@ -174,9 +174,11 @@ class TestHealthEngine(HealthCase):
 
     def test_no_checks_installed_is_said_plainly_and_never_shown_as_good(self):
         Run = self.env['jakh.health.run'].with_company(self.company)
+        self.env['res.lang']._activate_lang('ar_001')
         with self.checks():
-            with self.assertRaisesRegex(UserError, 'No health checks are installed'):
-                Run.with_user(self.manager).request_run()
+            for lang, message in (('en_US', 'No health checks are installed'), ('ar_001', 'لا توجد فحوص سلامة مثبتة')):
+                with self.assertRaisesRegex(UserError, message):
+                    Run.with_user(self.manager).with_context(lang=lang).request_run()
             Run._cron_monthly()
         self.assertFalse(Run.sudo().search([('company_id', '=', self.company.id)]))
 
@@ -247,3 +249,12 @@ class TestHealthEngine(HealthCase):
         Checks = self.env['jakh.health.check']
         for code, check in Checks._checks().items():
             self.assertTrue(callable(getattr(Checks, check.method, None)), code)
+
+    def test_all_shipped_checks_finish_through_the_queue(self):
+        run = self.run_now()
+        results = self.results(run)
+        self.assertEqual(run.state, 'done')
+        self.assertEqual(set(results), set(self.env['jakh.health.check']._checks()))
+        self.assertEqual(set(run.sudo().result_ids.mapped('area')), set(R.AREAS))
+        for code, result in results.items():
+            self.assertNotEqual(result.result, R.COULD_NOT_CHECK, (code, result.reason))
