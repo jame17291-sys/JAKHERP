@@ -3444,3 +3444,9 @@ The demo controller committed main revision `ffc3d6a0`. [All eight CI jobs](http
 [Isolated bilingual tests](https://github.com/jame17291-sys/JAKHERP/pull/46#issuecomment-8027379891) covered HR and Health Check, including the six-month payroll scenario. [Boundary checks](https://github.com/jame17291-sys/JAKHERP/pull/46#issuecomment-8026887220) verified the configurable defaults of three administrators and 90 days. The five disabled controls remain excluded. Claude stays disabled.
 
 The release passed the backup and restore checks, the fresh-copy checks and offsite registration. The signed-in preview showed English app tiles, Arabic right-to-left layout after reload and People & HR in both languages. The uncached gzip script matched the controller and the console showed zero red errors. Public health and both desktop and mobile sign-in pages passed in English and Arabic.
+
+## 24 December 2026 · HC-05 and HC-06
+
+The demo controller committed [PR #56](https://github.com/jame17291-sys/JAKHERP/pull/56) at `12d96abd147843462a8d98f7d509bbfbf89e02c3`. [All eight CI jobs](https://github.com/jame17291-sys/JAKHERP/actions/runs/51563652769) passed, including 1,347 native tests. Only jakh_health upgraded to 20.0.1.2.0. [English and Arabic tests](https://github.com/jame17291-sys/JAKHERP/pull/56#issuecomment-8028923922) covered the ten new accounting, master data and project checks.
+
+[Deployment verification](https://github.com/jame17291-sys/JAKHERP/pull/56#issuecomment-8030481776) confirmed the signed-in Projects preview in both languages and public health and bilingual sign-in pages. Installed versions matched rehearsal. The reset pointer matched the receipt and the nightly timer was active. The prior database, app and filestore were retained and fresh backup hashes verified. Claude remained off and the five unavailable controls stayed excluded.
