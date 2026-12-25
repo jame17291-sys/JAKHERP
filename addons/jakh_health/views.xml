@@ -3,7 +3,10 @@
     <field name="name">health.runs</field><field name="model">jakh.health.run</field>
     <field name="arch" type="xml">
       <list create="0" edit="0" delete="0">
-        <header><button name="action_request_run" type="object" display="always" string="Start check" class="btn-primary" groups="jakh_core.group_manager,base.group_system"/></header>
+        <header>
+          <button name="action_request_run" type="object" display="always" string="Start check" class="btn-primary" groups="jakh_core.group_manager,base.group_system"/>
+          <button name="action_review_guide" type="object" display="always" string="Review guide"/>
+        </header>
         <field name="company_id"/><field name="create_date"/><field name="origin"/><field name="requested_by_id"/>
         <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state == 'failed'"/>
         <field name="finished_at"/>
@@ -22,6 +25,11 @@
         <sheet>
           <h1><field name="company_id" options="{'no_open': True}"/></h1>
           <group><field name="started_at"/><field name="finished_at"/><field name="stop_reason" invisible="not stop_reason"/></group>
+          <div invisible="state != 'done'" class="alert alert-info">
+            <strong>Summary of visible checks</strong>
+            <div><field name="summary_text" nolabel="1"/></div>
+            <small>Computed locally. A record can appear in several checks. Accepted risks still count.</small>
+          </div>
           <p>Open a check to review findings. Cleared compares complete lists with the previous finished run. A dash means comparison is unavailable.</p>
           <field name="result_ids" nolabel="1">
             <list decoration-danger="result == 'could_not_check'" decoration-warning="result == 'problems'">
@@ -41,6 +49,22 @@
             </form>
           </field>
         </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="review_help" model="jakh.health.guide">
+    <field name="name">Review guide</field>
+  </record>
+  <record id="guide" model="ir.ui.view">
+    <field name="name">health.guide</field><field name="model">jakh.health.guide</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0">
+        <h3>Reading a Health Check</h3>
+        <p>Open a finished run and review checks that could not finish first. Then open high and critical findings.</p>
+        <p>Compare with the previous finished run. A dash means the lists cannot be compared reliably.</p>
+        <p>The summary uses only checks you can see. Where available, AI Review can explain the totals on request.</p>
+        <field name="examples" nolabel="1" widget="html" invisible="not examples"/>
+        <footer><button special="cancel" string="Close" class="btn-primary"/></footer>
       </form>
     </field>
   </record>

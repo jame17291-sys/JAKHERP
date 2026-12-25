@@ -16,3 +16,6 @@ acceptance_manager,Health check accepted risk for Construction Directors,jakh.he
 acceptance_auditor,Health check accepted risk for auditors,jakh.health.acceptance,jakh_core.group_auditor,r,
 acceptance_admin,Health check accepted risk for administrators,jakh.health.acceptance,base.group_system,r,"[('area', 'in', ('access', 'approvals'))]"
 risk_wizard,Accept a finding,jakh.health.risk.wizard,jakh_core.group_manager,crud,
+guide_manager,Health guide for directors,jakh.health.guide,jakh_core.group_manager,r,
+guide_admin,Health guide for administrators,jakh.health.guide,base.group_system,r,
+guide_auditor,Health guide for auditors,jakh.health.guide,jakh_core.group_auditor,r,

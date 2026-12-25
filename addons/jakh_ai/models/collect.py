@@ -462,6 +462,10 @@ class AiCollector(models.AbstractModel):
         clean['facets'] = clean_facets(screen.get('facets'))
         clean['raw_domain'] = screen.get('domain') or []
         clean['order_by'] = screen.get('order_by') if isinstance(screen.get('order_by'), list) else []
+        # Explicit aggregate-only exception. Never allow health records through the generic field collector.
+        if model == 'jakh.health.run' and view_type == 'form' and hasattr(self.env[model], '_visible_totals'):
+            clean.update(family='generic', title=self.env['ir.model']._get(model).name, facets=[], raw_domain=[],
+                         action_id=False, action_xmlid='', selected_ids=[], order_by=[])
         return clean
 
     @api.model
@@ -721,6 +725,21 @@ class AiCollector(models.AbstractModel):
                                 active_test=True)
         pack = Pack(env.env, env.env.context['jakh_ai_catalogs'])
         family = screen['family']
+        if screen.get('model') == 'jakh.health.run':
+            # Validate again inside the collection savepoint. No company name, browser text,
+            # user, record reference, reason, key or stored facts enter the evidence pack.
+            run = env.env['jakh.health.run'].search([
+                ('id', '=', screen.get('res_id') or 0), ('company_id', '=', screen['company_ids'][0]),
+                ('state', '=', 'done')], limit=1)
+            if not run or screen.get('view_type') != 'form':
+                raise Refused('record_refused', env.env._('This record cannot be reviewed.'))
+            lines = []
+            for label, count in run._visible_totals():
+                evidence = pack.add_fact(label, str(count), raw=count)
+                lines.append({'id': evidence, 'label': label, 'value': str(count)})
+            return {'pack': pack.as_dict(), 'index': pack.index, 'sent_index': sent_index(pack), 'checks': [],
+                    'glance': {'kind': 'form', 'lines': lines}, 'hidden': [], 'names': {},
+                    'counts': {'records': 1, 'checked': 1}, 'family': family, 'title': {'text': screen['title']}}
         ctx = C.Context(fields.Date.context_today(env), working_day=env._jakh_ai_working_day())
         if screen['kind'] == 'client':
             results, glance = env._jakh_ai_collect_client(screen, pack, ctx)

@@ -1,9 +1,28 @@
 # JAKH Health Check
 
 A read-only check of how a company is set up in JAKH: access, approvals, accounting, master data and
-projects. It never changes a business record, uses no AI, and sends nothing outside JAKH.
+projects. Running a check never changes a business record, uses AI or sends data outside JAKH.
 
 HC-03 through HC-06 cover access, approvals, accounting, master data and projects.
+## Review guide and summaries (HC-09 and HC-10)
+
+Open Reports → System and governance → Health Check → Review guide. The read-only guide is
+available even before the first run. With only the designated sales-demo company selected, it
+also shows fictional findings for access, approvals, accounting, master data and projects.
+System administrators without director or auditor rights see the first two areas only.
+The examples are generated on screen. They never enter a run, comparison, decision or export.
+Both the demonstration flag and the matching sales-demo manifest are required.
+
+A finished run shows six totals computed locally from results the viewer may read. High or critical
+checks are a subset of checks with findings. Counts include accepted risks and records can appear
+under more than one check. Incomplete checks and inapplicable checks have separate counts.
+
+Where AI Review is available, use it on a finished run to request an explanation. Only the six
+totals and their labels enter the evidence pack. The screen description supplies fixed instructions,
+a title and date context. No business rows, identities, risk reasons, monetary values, client text or
+raw facts enter the pack. The standard review gates, disclosure, limits and verifier apply.
+Provider-off mode uses only the local overview. The demo keeps Claude disabled.
+
 ## Review a run (HC-07 and HC-08)
 
 Open Reports → System and governance → Health Check (Z10). A Construction Director or system
