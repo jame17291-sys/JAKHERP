@@ -314,6 +314,7 @@ EXCLUDED = {
     'jakh.assistant.job.version': 'Job type versions, made from the configuration in git and evaluated by an administrator',
     'jakh.assistant.nightly.run': 'Nightly assistant runs, started by JAKH\'s scheduler',
     'jakh.assistant.nightly.finding': 'Notice events flagged by the nightly run, with deadlines worked out by JAKH',
+    'jakh.health.guide': 'Read-only Health Check instructions with computed demo examples, maintained in the addon',
     'jakh.health.run': 'Health check runs, asked for on screen or started by the monthly schedule (jakh_health)',
     'jakh.health.result': 'Results of a health check run, written by its runner',
     'jakh.health.item': 'Records flagged by a health check run, written by its runner',
