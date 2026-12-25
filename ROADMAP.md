@@ -28,7 +28,8 @@ Addon `jakh_health` (`addons/jakh_health/README.md`):
 - **Built (HC-03, HC-04):** seven company access checks and six approval checks.
 - **Built (HC-05, HC-06):** four accounting setup checks, three master data checks and three project checks.
 - **Built (HC-07, HC-08):** comparison, time-limited risk acceptance, bilingual review, PDF, Excel and Reports entry Z10.
-- **Not built:** demo samples (HC-09), an optional AI summary (HC-10).
+- **Built (HC-09, HC-10):** demo-only examples in the review guide and a local summary for each
+  finished run. Optional AI Review receives visible totals only. Claude stays off on the demo.
 - See `deploy/CURRENT-RELEASE.md` for the demo revision. Customer acceptance is tracked separately.
 
 ## AI review on every screen (asked 31 October 2026; historical `ai-review` work)

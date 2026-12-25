@@ -138,7 +138,9 @@ msgid "Company"
 msgstr "الشركة"
 
 #. module: jakh_health
+#. odoo-python
 #: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__result__could_not_check
+#: code:addons/jakh_health/models/summary.py:0
 msgid "Could not check"
 msgstr "تعذّر الفحص"
 
@@ -322,7 +324,9 @@ msgid "No health checks are installed yet."
 msgstr "لا توجد فحوص سلامة مثبتة بعد."
 
 #. module: jakh_health
+#. odoo-python
 #: model:ir.model.fields.selection,name:jakh_health.selection__jakh_health_result__result__not_applicable
+#: code:addons/jakh_health/models/summary.py:0
 msgid "Not applicable"
 msgstr "لا ينطبق"
 
@@ -638,6 +642,7 @@ msgstr "مشاريع بدأت وجميع حزم عملها مسودات"
 #. odoo-python
 #: code:addons/jakh_health/models/review.py:0
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__cleared
+#: code:addons/jakh_health/models/summary.py:0
 msgid "Cleared"
 msgstr "تمت المعالجة"
 
@@ -658,6 +663,7 @@ msgstr "حالة المخاطر"
 #. module: jakh_health
 #. odoo-python
 #: code:addons/jakh_health/models/review.py:0
+#: code:addons/jakh_health/models/summary.py:0
 msgid "Select a finished run."
 msgstr "اختر فحصاً مكتملاً."
 
@@ -676,12 +682,14 @@ msgstr "دون تغيير"
 #. module: jakh_health
 #. odoo-python
 #: code:addons/jakh_health/models/review.py:0
+#: code:addons/jakh_health/models/summary.py:0
 msgid "Changed"
 msgstr "تغيّر"
 
 #. module: jakh_health
 #. odoo-python
 #: code:addons/jakh_health/models/review.py:0
+#: code:addons/jakh_health/models/summary.py:0
 msgid "New"
 msgstr "جديد"
 
@@ -700,6 +708,7 @@ msgstr "تغيّرت المعطيات"
 #. module: jakh_health
 #. odoo-python
 #: code:addons/jakh_health/models/review.py:0
+#: code:addons/jakh_health/models/summary.py:0
 msgid "Expired"
 msgstr "منتهي الصلاحية"
 
@@ -809,3 +818,152 @@ msgstr "الملاحظة"
 #: model:jakh.report.catalogue,audience:jakh_health.report_z10
 msgid "Directors, auditors and administrators"
 msgstr "المديرون والمدققون ومسؤولو النظام"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/summary.py:0
+msgid "Checks passed"
+msgstr "الفحوص الناجحة"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/summary.py:0
+msgid "Checks with findings"
+msgstr "فحوص بها ملاحظات"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/summary.py:0
+msgid "High or critical checks with findings"
+msgstr "فحوص بها ملاحظات عالية الخطورة أو حرجة"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/summary.py:0
+msgid "Records flagged across checks"
+msgstr "إجمالي السجلات المرصودة عبر الفحوص"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/summary.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_health.runs
+#: model:jakh.health.guide,name:jakh_health.review_help
+msgid "Review guide"
+msgstr "دليل المراجعة"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/summary.py:0
+msgid "A new internal account has never signed in. Confirm who needs it."
+msgstr "لم يُستخدم حساب داخلي جديد لتسجيل الدخول بعد. تحقّق ممن يحتاج إليه."
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/summary.py:0
+msgid ""
+"An approval is now three days overdue. Review the deadline with the "
+"approver."
+msgstr "تأخرت موافقة ثلاثة أيام. راجع الموعد النهائي مع المسؤول عن الموافقة."
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/summary.py:0
+msgid "Fictional examples outside your run history"
+msgstr "أمثلة افتراضية لا تدخل في سجل الفحوص"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/summary.py:0
+msgid ""
+"The journal now has an active default account. The previous finding is gone."
+msgstr "أصبح لدفتر اليومية حساب افتراضي نشط. عولجت الملاحظة السابقة."
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/summary.py:0
+msgid "Accepted"
+msgstr "مقبول"
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/summary.py:0
+msgid ""
+"A supplier has no phone or email. The director accepted the risk for one "
+"week. It still counts."
+msgstr ""
+"لا يتوفر هاتف أو بريد إلكتروني لأحد الموردين. قبل المدير المخاطرة لمدة "
+"أسبوع. ما زالت الملاحظة ضمن الإجمالي."
+
+#. module: jakh_health
+#. odoo-python
+#: code:addons/jakh_health/models/summary.py:0
+msgid ""
+"All work packages are still drafts. Review the risk again before starting "
+"work."
+msgstr "ما زالت جميع حزم العمل مسودات. راجع المخاطرة مجدداً قبل بدء العمل."
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_run__summary_text
+msgid "Run summary"
+msgstr "ملخص الفحص"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_guide__examples
+msgid "Demo examples"
+msgstr "أمثلة توضيحية"
+
+#. module: jakh_health
+#: model:ir.model,name:jakh_health.model_jakh_health_guide
+msgid "Health Check guide"
+msgstr "دليل فحص السلامة"
+
+#. module: jakh_health
+#: model_terms:ir.ui.view,arch_db:jakh_health.run
+msgid "Summary of visible checks"
+msgstr "ملخص الفحوص المتاحة لك"
+
+#. module: jakh_health
+#: model_terms:ir.ui.view,arch_db:jakh_health.run
+msgid ""
+"Computed locally. A record can appear in several checks. Accepted risks "
+"still count."
+msgstr ""
+"يُحسب الملخص محلياً. قد يظهر السجل في عدة فحوص. تظل المخاطر المقبولة ضمن "
+"الإجمالي."
+
+#. module: jakh_health
+#: model_terms:ir.ui.view,arch_db:jakh_health.guide
+msgid "Reading a Health Check"
+msgstr "كيفية قراءة فحص السلامة"
+
+#. module: jakh_health
+#: model_terms:ir.ui.view,arch_db:jakh_health.guide
+msgid ""
+"Open a finished run and review checks that could not finish first. Then open"
+" high and critical findings."
+msgstr ""
+"افتح فحصاً مكتملاً وراجع أولاً الفحوص التي تعذّر إتمامها. ثم افتح الملاحظات "
+"عالية الخطورة والحرجة."
+
+#. module: jakh_health
+#: model_terms:ir.ui.view,arch_db:jakh_health.guide
+msgid ""
+"Compare with the previous finished run. A dash means the lists cannot be "
+"compared reliably."
+msgstr ""
+"قارن النتائج بالفحص المكتمل السابق. تشير الشرطة إلى تعذّر إجراء مقارنة "
+"موثوقة بين القائمتين."
+
+#. module: jakh_health
+#: model_terms:ir.ui.view,arch_db:jakh_health.guide
+msgid ""
+"The summary uses only checks you can see. Where available, AI Review can "
+"explain the totals on request."
+msgstr ""
+"يقتصر الملخص على الفحوص المتاحة لك. عند توفر المراجعة بالذكاء الاصطناعي، "
+"يمكنك طلب شرح الإجماليات."
+
+#. module: jakh_health
+#: model_terms:ir.ui.view,arch_db:jakh_health.guide
+msgid "Close"
+msgstr "إغلاق"

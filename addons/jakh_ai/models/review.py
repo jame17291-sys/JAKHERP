@@ -262,6 +262,15 @@ class AiReview(models.Model):
     def _jakh_ai_screen_block(self, screen, family, company, counts, title=None):
         """What Claude reads about the screen. The title is the server's (the record's title as sent,
         marked untrusted, or the action's name), never the browser's; the filters are labels only."""
+        if screen.get('model') == 'jakh.health.run':
+            return {
+                'key': 'health.form', 'view_type': 'form', 'title': screen['title'],
+                'purpose': 'Summarize only the visible Health Check totals. A record may occur in several checks. '
+                           'Accepted findings remain included. Never infer a person, company, cause or compliance verdict.',
+                'decides': 'Explain incomplete coverage first, then prioritize high and critical findings. '
+                           'Neither untested nor inapplicable checks count as passed. Suggest review only.',
+                'today': fields.Date.to_string(fields.Date.context_today(self)), 'tz': 'Asia/Dubai',
+            }
         user = self.env.user
         preset = user.sudo().jakh_access_preset_id
         title = title or {}
@@ -386,7 +395,9 @@ class AiReview(models.Model):
         previous = Review.search([('origin_user_id', '=', origin.id), ('user_id', '=', self.env.user.id),
                                   ('fingerprint', '=', fingerprint), ('state', '=', 'done'), ('finished_at', '>=', since)],
                                  order='finished_at desc, id desc', limit=1)
-        if previous and not regenerate:
+        # A disabled provider must always return the local Health Check overview.
+        local_health = clean.get('model') == 'jakh.health.run' and mode != 'full'
+        if previous and not regenerate and not local_health:
             self._jakh_ai_audit(previous, 'ai.review', {'screen': previous.screen_key, 'family': family, 'cached': True,
                                                       'fingerprint': fingerprint[:16], 'state': 'done'})
             return previous._jakh_ai_payload(cached=True, extra={'dirty': clean['dirty']})
@@ -395,9 +406,9 @@ class AiReview(models.Model):
         pending = Review.search([('origin_user_id', '=', origin.id), ('user_id', '=', self.env.user.id),
                                  ('fingerprint', '=', fingerprint), ('state', 'in', ('queued', 'running'))],
                                 order='id desc', limit=1)
-        if pending:
+        if pending and not local_health:
             return pending._jakh_ai_payload(extra={'dirty': clean['dirty'], 'in_flight': True})
-        if regenerate:
+        if regenerate and not local_health:
             recent = Review.search([('origin_user_id', '=', origin.id), ('fingerprint', '=', fingerprint), ('cached', '=', False),
                                     ('state', '!=', 'checks_only'),
                                     ('create_date', '>=', fields.Datetime.now() - timedelta(minutes=REGENERATE_MINUTES))],
