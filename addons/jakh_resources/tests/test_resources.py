@@ -508,7 +508,7 @@ class TestJakhResources(TransactionCase):
         self.assertTrue({'headcount', 'joiners', 'leave_days', 'leave_to_approve', 'attendance_hours', 'timesheet_hours'} <= set(kpis))
         self.assertGreaterEqual(kpis['headcount']['value'], 1)
         self.assertEqual(kpis['timesheet_hours']['value'], 16)
-        self.assertEqual(kpis['leave_days']['unit'], ('أيام' if self.env.lang == 'ar_001' else 'days'))
+        self.assertEqual(kpis['leave_days']['unit'], 'days')  # Stable unit key translated by the dashboard.
         gauges = {gauge['key']: gauge for gauge in centre['gauges']}
         self.assertEqual(gauges['wbs_coverage']['value'], 50)
         self.assertAlmostEqual(gauges['checkouts']['value'], 200 / 3, places=3)
@@ -823,7 +823,7 @@ class TestJakhResources(TransactionCase):
         with self.assertRaisesRegex(UserError, ('لا يكفي' if self.env.lang == 'ar_001' else 'Not enough')):
             request.with_user(storekeeper).action_jakh_issue_parts()
         reminders = {reminder['label']: reminder['count'] for reminder in self.centre(plant)['reminders']}
-        self.assertEqual(reminders['Repair parts waiting for stores'], 1)
+        self.assertEqual(reminders['قطع إصلاح بانتظار المخازن' if self.env.lang == 'ar_001' else 'Repair parts waiting for stores'], 1)
         # R44: the request is no draft document, so its lines are removed by the ERP administrator only.
         with self.assertRaisesRegex(AccessError, (
             'اطلب من المسؤول إزالته'
