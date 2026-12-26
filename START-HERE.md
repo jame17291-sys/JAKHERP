@@ -1,9 +1,13 @@
 # JAKH: start here on any laptop or with any AI
 
-## Live demo ERP is `main` at `c7d6f177` (17 December) — checked 21 December 2026
+## Demo status
+
+Check the latest dated entry in [the release record](deploy/CURRENT-RELEASE.md) for the deployed revision. The [HR rollout](docs/HR-ROLLOUT.md) maps the merged HR work to its verification steps.
+
+## Historical demo snapshot at 17 December 2026
 
 Owner's read-only check: the running demo app is `jakh-demo-main-amd64-20261217-c7d6f177-pf11-live`, and its module
-versions are exactly those of `main` at `c7d6f177` (PR #14). Everything merged after it is **not on the demo**: the
+versions are exactly those of `main` at `c7d6f177` (PR #14). The following changes were absent at that date: the
 18 December fixes (#15), the Group by cleanup (#17), the JAKH Assistant (#18–#23), the 19 December release (#19,
 never run) and all HR work (#24–#35). Details and the module versions: `deploy/CURRENT-RELEASE.md`. The
 "role-centre fix" section below is the earlier state.

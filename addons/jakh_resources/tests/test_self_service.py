@@ -26,10 +26,10 @@ def heading(html):
 @tagged('post_install', '-at_install', 'jakh')
 class TestWorkerSelfService(HttpCase, PayrollCase):
 
-    def give_access(self, employee, login):
+    def give_access(self, employee, login, lang='en_US'):
         action = employee.with_user(self.preparer).action_jakh_phone_access()
         wizard = self.env['jakh.worker.access'].with_user(self.preparer).with_context(action['context']).create({
-            'sign_in': 'email', 'login': login, 'lang': 'en_US', 'send_invitation': False})
+            'sign_in': 'email', 'login': login, 'lang': lang, 'send_invitation': False})
         wizard.action_apply()
         user = employee.jakh_portal_user_id
         user.sudo().password = login
@@ -40,12 +40,21 @@ class TestWorkerSelfService(HttpCase, PayrollCase):
                                                            ('resource_id', '=', employee.id)])
 
     def test_a_worker_sees_their_own_pay_documents_and_time_off_on_the_phone(self):
+        self.check_worker_portal('en_US')
+
+    def test_worker_portal_in_arabic(self):
+        if not self.env['res.lang']._lang_get('ar_001'):
+            self.skipTest('Arabic is not installed')
+        self.check_worker_portal('ar_001')
+
+    def check_worker_portal(self, lang):
+        arabic = lang == 'ar_001'
         mason, other = self.employee('Phone mason'), self.employee('Phone carpenter')
         mason.visa_expire = fields.Date.today() + timedelta(days=20)
         mason.passport_expiration_date = fields.Date.today() - timedelta(days=3)
 
         # HR gives phone access: a portal sign-in only, linked to the employee and audited.
-        user = self.give_access(mason, 'qa.hr14.mason@example.com')
+        user = self.give_access(mason, 'qa.hr14.mason@example.com', lang)
         self.assertTrue(user.share)
         self.assertEqual(user.group_ids, self.env.ref('base.group_portal'))
         self.assertFalse(mason.user_id)
@@ -70,8 +79,8 @@ class TestWorkerSelfService(HttpCase, PayrollCase):
         home = self.url_open('/my/hr')
         self.assertEqual(home.status_code, 200)
         self.assertIn('<h1 class="h4 mb-0">QA HR-01 Phone mason</h1>', home.text, heading(home.text))
-        self.assertIn('Visa', home.text)
-        self.assertIn('Expired', home.text)
+        self.assertIn(('التأشيرة' if arabic else 'Visa'), home.text)
+        self.assertIn(('منتهٍ' if arabic else 'Expired'), home.text)
         self.assertNotIn('QA HR-01 Phone carpenter', home.text)
         # The payroll is not posted yet: its payslip is not there.
         self.assertNotIn('/my/hr/payslip/%d' % slip.id, home.text)
@@ -83,8 +92,11 @@ class TestWorkerSelfService(HttpCase, PayrollCase):
         self.assertIn('/my/hr/payslip/%d' % slip.id, self.url_open('/my/hr').text)
         page = self.url_open('/my/hr/payslip/%d' % slip.id)
         self.assertEqual(page.status_code, 200)
-        self.assertIn('<h1 class="h4 mb-0">November %d</h1>' % YEAR, page.text, heading(page.text))
-        self.assertIn('Net pay', page.text)
+        self.assertIn('<h1 class="h4 mb-0">%s %d</h1>' % (
+            'نوفمبر'
+            if arabic else
+            'November', YEAR), page.text, heading(page.text))
+        self.assertIn(('صافي الراتب' if arabic else 'Net pay'), page.text)
         self.assertEqual(self.url_open('/my/hr/payslip/%d' % other_slip.id).status_code, 404)
 
         # Time off from the phone waits for approval; a wrong request says why and creates nothing.
@@ -93,7 +105,10 @@ class TestWorkerSelfService(HttpCase, PayrollCase):
         wrong = self.url_open('/my/hr/leave', data={'type_id': unpaid.id, 'date_from': '%d-12-08' % YEAR,
                                                      'date_to': '%d-12-07' % YEAR, 'csrf_token': self.csrf_token()})
         self.assertEqual(wrong.status_code, 200)
-        self.assertIn('The last day cannot be before the first.', wrong.text)
+        self.assertIn((
+            'لا يمكن أن يسبق اليوم الأخير اليوم الأول.'
+            if arabic else
+            'The last day cannot be before the first.'), wrong.text)
         self.assertFalse(Leave.search([('employee_id', '=', mason.id)]))
         sent = self.url_open('/my/hr/leave', data={'type_id': unpaid.id, 'date_from': '%d-12-07' % YEAR,
                                                     'date_to': '%d-12-08' % YEAR, 'reason': 'Family visit',
@@ -104,7 +119,10 @@ class TestWorkerSelfService(HttpCase, PayrollCase):
         self.assertEqual((leave.work_entry_type_id, leave.request_date_from, leave.state),
                          (unpaid, date(YEAR, 12, 7), 'confirm'))
         self.assertEqual(leave.create_uid, user)
-        self.assertIn('Waits for approval'.lower(), self.url_open('/my/hr/leave?sent=1').text.lower())
+        self.assertIn((
+            'بانتظار الموافقة'
+            if arabic else
+            'Waits for approval').lower(), self.url_open('/my/hr/leave?sent=1').text.lower())
 
         # Anyone else, an ERP user included, finds nothing at /my/hr.
         self.authenticate(self.preparer.login, self.preparer.login)
@@ -114,7 +132,7 @@ class TestWorkerSelfService(HttpCase, PayrollCase):
         mason.with_user(self.preparer).action_jakh_end_phone_access()
         self.assertFalse(user.active)
         self.assertEqual(len(self.audits('worker_access.ended', mason)), 1)
-        self.give_access(mason, 'qa.hr14.mason@example.com')
+        self.give_access(mason, 'qa.hr14.mason@example.com', lang)
         self.assertEqual(mason.jakh_portal_user_id, user)
         self.assertTrue(user.active)
 

@@ -43,7 +43,7 @@ class TestPayslipLines(PayrollCase):
         recovery = self.slip(payroll, driver).item_ids.filtered(lambda line: line.kind == 'deduction')
         self.assertEqual((recovery.code, recovery.reference, recovery.legal_basis, recovery.amount),
                          ('recovery', fined.name, 'paid_for_employee', 500))
-        self.assertIn('Article 25(1)(a)', recovery._article())
+        self.assertIn(('المادة 25(1)(أ)' if self.env.lang == 'ar_001' else 'Article 25(1)(a)'), recovery._article())
 
         # Frozen: nobody writes, adds or removes a line.
         with self.assertRaises(AccessError):
@@ -54,7 +54,7 @@ class TestPayslipLines(PayrollCase):
             self.env['jakh.payroll.slip.line'].sudo().create({'slip_id': recovery.slip_id.id, 'kind': 'earning',
                                                               'code': 'basic', 'amount': 1})
 
-        Report = self.env['ir.actions.report'].with_user(self.preparer)
+        Report = self.env['ir.actions.report'].with_user(self.preparer).with_context(lang='en_US')
         html = Report._render_qweb_html('jakh_resources.payslip_report', self.slip(payroll, unpaid).ids)[0].decode()
         for text in ('Basic wage', 'Housing allowance', 'Unpaid days'):
             self.assertIn(text, html)

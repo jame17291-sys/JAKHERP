@@ -75,9 +75,18 @@ class TestLabourTrueUp(PayrollCase):
 
         booking = self.env['jakh.attendance.booking'].with_user(self.officer).create({
             'company_id': self.company.id, 'date_to': day(10)})
-        self.assertIn('16.0 hours of 3 attendances are ready to book.', booking.summary)
-        self.assertIn('8.0 hours are not validated yet.', booking.summary)
-        self.assertIn('8.0 hours have no work package', booking.summary)
+        self.assertIn((
+            '16.0 ساعة من 3 سجل حضور جاهزة للترحيل.'
+            if self.env.lang == 'ar_001' else
+            '16.0 hours of 3 attendances are ready to book.'), booking.summary)
+        self.assertIn((
+            '8.0 ساعة لم تُعتمد بعد.'
+            if self.env.lang == 'ar_001' else
+            '8.0 hours are not validated yet.'), booking.summary)
+        self.assertIn((
+            '8.0 ساعة بلا حزمة عمل'
+            if self.env.lang == 'ar_001' else
+            '8.0 hours have no work package'), booking.summary)
         action = booking.action_book()
         self.assertEqual(action['tag'], 'display_notification')
         self.assertEqual(action['params']['type'], 'success')
@@ -145,20 +154,29 @@ class TestLabourTrueUp(PayrollCase):
         self.assertAlmostEqual(slip.gross, WAGE + HOUSING, places=2)
 
         Spread = self.env['jakh.labour.trueup']
-        self.assertIn('not posted yet', Spread.with_user(self.finance).create({'month': MONTH}).summary)
+        self.assertIn((
+            'لم تُرحَّل بعد'
+            if self.env.lang == 'ar_001' else
+            'not posted yet'), Spread.with_user(self.finance).create({'month': MONTH}).summary)
         payroll.with_user(self.approver).action_approve()
         payroll.with_user(self.finance).action_post()
 
         # Timesheet labour first: until it is charged, the worker is named and nothing is spread.
         waiting = Spread.with_user(self.finance).create({'month': day(15)})
-        self.assertIn('Charge the timesheet labour of the month first for: QA HR-01 Spread', waiting.summary)
+        self.assertIn((
+            'حمّل عمالة الجداول الزمنية للشهر أولاً لكل من: QA HR-01 Spread'
+            if self.env.lang == 'ar_001' else
+            'Charge the timesheet labour of the month first for: QA HR-01 Spread'), waiting.summary)
         with self.assertRaises(UserError):
             waiting.action_spread()
         self.charge()                                                    # 160 hours x 30 = 4,800
 
         # 7,200 x 160 of 180 hours = 6,400 belongs to the work packages; 1,600 more, 3 to 1 by hours.
         spread = Spread.with_user(self.finance).create({'month': day(15)})
-        self.assertIn('1,600.00 of payroll cost is ready to spread over 1 employees.', spread.summary)
+        self.assertIn((
+            '1,600.00 من تكلفة الرواتب جاهزة للتوزيع على 1 موظف.'
+            if self.env.lang == 'ar_001' else
+            '1,600.00 of payroll cost is ready to spread over 1 employees.'), spread.summary)
         with self.assertRaises(AccessError):                             # HR reviews; Finance spreads
             Spread.with_user(self.preparer).create({'month': day(15)}).action_spread()
         spread.action_spread()
