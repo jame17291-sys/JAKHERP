@@ -296,7 +296,7 @@ class TestTransfers(TransactionCase):
         self.company.jakh_budget_check = 'warn'
         transfer.with_user(self.plant_two).action_plant_approve()
         self.assertEqual(transfer.state, 'approved')
-        self.assertTrue(transfer.message_ids.filtered(lambda message: 'over its remaining budget' in (message.body or '')))
+        self.assertTrue(transfer.message_ids.filtered(lambda message: ('ميزانيته المتبقية' if self.env.lang == 'ar_001' else 'over its remaining budget') in (message.body or '')))
         self.company.jakh_budget_check = 'block'
         transfer.with_user(self.plant).action_dispatch()
         transfer.with_user(self.plant).action_receive()
@@ -347,7 +347,7 @@ class TestTransfers(TransactionCase):
         # Borrowing from a sister company is not a transfer (decision 17).
         sister = self.env['res.company'].create({'name': 'QA sister contractor'})
         other = self.env['project.project'].create({'name': 'QA sister site', 'company_id': sister.id})
-        with self.assertRaisesRegex(ValidationError, 'one legal entity'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('كيان قانوني واحد' if self.env.lang == 'ar_001' else 'one legal entity')), self.cr.savepoint():
             self.env['jakh.equipment.transfer'].with_user(self.director).sudo().create({
                 'from_project_id': other.id, 'to_project_id': self.site_a.id, 'to_wbs_id': self.wbs_a.id,
                 'line_ids': [Command.create({'equipment_id': self.crane.id})]})
@@ -375,9 +375,9 @@ class TestTransfers(TransactionCase):
                   'contract_line_id': contract.line_ids.id, 'location_id': building.id, 'product_id': self.tube.id, 'quantity': 4,
                   'source_location_id': store.lot_stock_id.id, 'consumption_location_id': self.loss.id, 'reason': 'QA frame'}
         Request = self.env['jakh.material.request'].with_user(self.pm_b)
-        with self.assertRaisesRegex(ValidationError, 'lent to projects'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('يُعار للمشاريع' if self.env.lang == 'ar_001' else 'lent to projects')), self.cr.savepoint():
             Request.create(demand)
-        with self.assertRaisesRegex(ValidationError, 'not issued from'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('لا تُصرف المواد المُعارة' if self.env.lang == 'ar_001' else 'not issued from')), self.cr.savepoint():
             Request.create(demand | {'product_id': self.discs.id, 'source_location_id': location.id})
         self.assertTrue(Request.create(demand | {'product_id': self.discs.id}))
         # Tools counted by quantity are charged once on arrival: 10% of 500 per drill, capped at 30 (decision 5).
@@ -404,7 +404,7 @@ class TestTransfers(TransactionCase):
         # September and October are charged: a return dated back into them would leave their charges wrong.
         back = self.consent(self.transfer([{'product_id': self.tube.id, 'quantity': 10}], source=self.site_b, transport_mode='supplier'))
         back.with_user(self.plant).write({'dispatched_at': dubai(date(2026, 10, 20), 8)})
-        with self.assertRaisesRegex(UserError, 'charged up to 2026-10-31'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('محمَّلة حتى 2026-10-31' if self.env.lang == 'ar_001' else 'charged up to 2026-10-31')), self.cr.savepoint():
             back.with_user(self.plant).action_dispatch()
         back.with_user(self.plant).write({'dispatched_at': dubai(date(2026, 11, 1), 8)})
         back.with_user(self.plant).action_dispatch()
@@ -496,12 +496,12 @@ class TestTransfers(TransactionCase):
         line = following.line_ids.filtered(lambda row: row.product_id == self.tube)
         self.assertEqual((line.months_before, line.months_left, line.unit_cost_after, line.amount), (1, 9, 40, 500))
         # One month at a time: December waits for November, which waits for Finance.
-        with self.assertRaisesRegex(UserError, 'waits for Finance'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('بانتظار المالية' if self.env.lang == 'ar_001' else 'waits for Finance')), self.cr.savepoint():
             Writedown.sudo()._jakh_prepare(self.company, date(2026, 12, 1))
         # The cost changed after November was prepared: posting it would write down a cost the items no longer
         # have, so it is refused and prepared again from today's cost.
         self.tube.sudo().standard_price = 44
-        with self.assertRaisesRegex(UserError, 'prepare it again'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('أعِدّه مجددًا' if self.env.lang == 'ar_001' else 'prepare it again')), self.cr.savepoint():
             following.with_user(self.controller).action_post()
         self.assertEqual((following.state, self.tube.standard_price), ('draft', 44))
         action = following.with_user(self.finance).action_prepare_again()
@@ -517,7 +517,7 @@ class TestTransfers(TransactionCase):
         self.assertEqual((first.product_value_id.account_move_id, line.product_value_id.account_move_id), (move, again.account_move_id))
         self.assertNotEqual(first.product_value_id, line.product_value_id)
         # A month before one posted is not written down any more.
-        with self.assertRaisesRegex(UserError, 'later month'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('شهر لاحق' if self.env.lang == 'ar_001' else 'later month')), self.cr.savepoint():
             Writedown.sudo()._jakh_prepare(self.company, date(2026, 9, 1))
 
     def test_restocked_returnables_are_written_down_over_a_new_life(self):
@@ -551,7 +551,7 @@ class TestTransfers(TransactionCase):
         # A machine its releasing project does not hold is not dispatched from it.
         stray = self.consent(self.transfer([{'equipment_id': self.crane_two.id, 'booked_until': dubai(date(2027, 1, 1))}],
                                            self.site_a, self.site_b, self.wbs_b, transport_mode='supplier'))
-        with self.assertRaisesRegex(UserError, 'No allocated booking'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('لا يوجد حجز مخصَّص' if self.env.lang == 'ar_001' else 'No allocated booking')), self.cr.savepoint():
             stray.with_user(self.plant).action_dispatch()
         stray.with_user(self.plant).action_cancel()
         first.with_user(self.plant).write({'dispatched_at': dubai(date(2026, 10, 15))})
@@ -560,7 +560,7 @@ class TestTransfers(TransactionCase):
         rebook = self.env['jakh.resource.assignment'].with_user(self.pm_a).create({
             'name': 'QA rebook', 'resource_id': self.crane.jakh_resource_ids.id, 'project_id': self.site_a.id, 'wbs_id': self.wbs_a.id,
             'start_at': dubai(date(2026, 10, 25)), 'end_at': dubai(date(2026, 11, 30)), 'site_reference': 'QA plot'})
-        with self.assertRaisesRegex(UserError, 'capacity'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('طاقته المتاحة' if self.env.lang == 'ar_001' else 'capacity')), self.cr.savepoint():
             rebook.action_approve()
         # Moved by a haulier with no haulage order line: a data-quality exception until Finance links one.
         Issues = self.env['jakh.data.quality.issue'].with_user(self.finance)
@@ -575,7 +575,7 @@ class TestTransfers(TransactionCase):
         # cancels the transfer in transit and the machine waits in the yard, booked to no project.
         self.env['maintenance.request'].create({'name': 'QA hydraulic leak in transit', 'equipment_id': self.crane.id,
                                                 'maintenance_type': 'corrective'})
-        with self.assertRaisesRegex(UserError, 'breakdown'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, 'طلب عطل مفتوح' if self.env.lang == 'ar_001' else 'breakdown'), self.cr.savepoint():
             first.with_user(self.plant).action_receive()
         with self.assertRaises(AccessError), self.cr.savepoint():
             first.with_user(self.pm_b).action_cancel()
@@ -605,9 +605,9 @@ class TestTransfers(TransactionCase):
         with self.assertRaises(UserError) as refusal, self.cr.savepoint():
             second.with_user(self.plant_two).action_plant_approve()
         self.assertIn(lifting.display_name, str(refusal.exception))
-        self.assertNotIn('remaining budget of', str(refusal.exception))
+        self.assertNotIn(('ميزانيته المتبقية البالغة' if self.env.lang == 'ar_001' else 'remaining budget of'), str(refusal.exception))
         # A Director standing in for the plant team, who reads the line, is told the amounts.
-        with self.assertRaisesRegex(UserError, 'remaining budget of'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('ميزانيته المتبقية البالغة' if self.env.lang == 'ar_001' else 'remaining budget of')), self.cr.savepoint():
             second.with_user(self.director).action_plant_approve()
         second.with_user(self.plant).action_cancel()
         # Six days fit beside the first transfer.
@@ -637,7 +637,7 @@ class TestTransfers(TransactionCase):
         with self.assertRaises(UserError) as refusal, self.cr.savepoint():
             tight.with_user(scoped).action_release()
         self.assertIn(self.tight_b.display_name, str(refusal.exception))
-        self.assertNotIn('remaining budget of', str(refusal.exception))
+        self.assertNotIn(('ميزانيته المتبقية البالغة' if self.env.lang == 'ar_001' else 'remaining budget of'), str(refusal.exception))
 
     def test_hours_entered_up_to_dispatch_are_charged_and_metered(self):
         self.card(category_id=self.cranes.id, basis='hour', unit_rate=100)
@@ -648,7 +648,7 @@ class TestTransfers(TransactionCase):
                                               self.site_a, self.site_b, self.wbs_b))
         transfer.with_user(self.plant).write({'dispatched_at': dubai(date(2026, 10, 15))})
         # No approved diary names it in August or October: its hours are asked for, and entered on the approved transfer.
-        with self.assertRaisesRegex(UserError, 'Enter the hours'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('أدخل في النقل الساعات' if self.env.lang == 'ar_001' else 'Enter the hours')), self.cr.savepoint():
             transfer.with_user(self.plant).action_dispatch()
         line = transfer.line_ids
         with self.assertRaises(UserError), self.cr.savepoint():
@@ -672,9 +672,12 @@ class TestTransfers(TransactionCase):
                                                 for index in (1, 2, 3)])
         for number in numbers:
             self.env['stock.quant']._update_available_quantity(station, yard, 1, lot_id=number)
-        with self.assertRaisesRegex(ValidationError, 'serial or lot number'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, (
+            'الرقم التسلسلي أو رقم الدفعة'
+            if self.env.lang == 'ar_001' else
+            'serial or lot number')), self.cr.savepoint():
             self.transfer([{'product_id': station.id, 'quantity': 1}], target=self.site_b, transport_mode='supplier')
-        with self.assertRaisesRegex(ValidationError, 'one item'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('لمادة واحدة' if self.env.lang == 'ar_001' else 'one item')), self.cr.savepoint():
             self.transfer([{'product_id': station.id, 'quantity': 2, 'lot_id': numbers[1].id}], target=self.site_b, transport_mode='supplier')
         loan = self.consent(self.transfer([{'product_id': station.id, 'quantity': 1, 'lot_id': numbers[1].id}], target=self.site_b,
                                           transport_mode='supplier'))
@@ -788,7 +791,7 @@ class TestTransfers(TransactionCase):
         transfer.with_user(self.plant).action_submit()
         transfer.with_user(self.pm_a).action_release()
         transfer.with_user(self.pm_b).action_accept()
-        with self.assertRaisesRegex(UserError, 'valid until'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('صالحة حتى' if self.env.lang == 'ar_001' else 'valid until')), self.cr.savepoint():
             transfer.with_user(self.plant_two).action_plant_approve()
         # Waiting for consent, the operator changes on the transfer's own form (review fix); empty on the line, the
         # operator of the booking it releases. Nothing else on its lines changes then.
@@ -798,7 +801,7 @@ class TestTransfers(TransactionCase):
                 row.operator_employee_id = self.env['hr.employee']
                 row.operator_mode = False
         self.assertEqual((transfer.state, transfer.line_ids.operator_mode), ('submitted', False))
-        with self.assertRaisesRegex(UserError, 'Only a draft transfer'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('لا يتغير إلا النقل المسودة' if self.env.lang == 'ar_001' else 'Only a draft transfer')), self.cr.savepoint():
             transfer.with_user(self.plant).write({'line_ids': [Command.update(transfer.line_ids.id, {'booked_until': dubai(date(2027, 2, 1))})]})
         transfer.with_user(self.plant_two).action_plant_approve()
         transfer.with_user(self.plant).write({'dispatched_at': dubai(date(2026, 10, 15))})
@@ -808,7 +811,7 @@ class TestTransfers(TransactionCase):
             with form.line_ids.edit(0) as row:
                 row.operator_mode = 'own'
                 row.operator_employee_id = lapsing
-        with self.assertRaisesRegex(UserError, 'valid until'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('صالحة حتى' if self.env.lang == 'ar_001' else 'valid until')), self.cr.savepoint():
             transfer.with_user(self.plant).write({'received_at': dubai(date(2026, 10, 17))})
             transfer.with_user(self.plant).action_receive()
         self.assertEqual(transfer.state, 'in_transit')

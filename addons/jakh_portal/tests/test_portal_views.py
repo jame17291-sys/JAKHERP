@@ -94,20 +94,20 @@ class TestPortalReadModels(PortalCase):
     def test_a_reversed_invoice_is_neither_invoiced_nor_paid(self):
         owner = self.env(user=self.client_user)
         before = views.owner_overview(owner, self.client_member.sudo())['figures']
-        self.assertNotEqual(self.figure(before, 'Invoiced'), self.zero(owner))
+        self.assertNotEqual(self.figure(before, ('صدرت الفاتورة' if self.env.lang == 'ar_001' else 'Invoiced')), self.zero(owner))
         credit = self.certificate.invoice_id._reverse_moves([{'invoice_date': fields.Date.today(), 'date': fields.Date.today()}],
                                                             cancel=True)
         self.assertEqual((credit.state, self.certificate.invoice_id.payment_state), ('posted', 'reversed'))
         self.assertEqual(self.certificate.state, 'invoiced', 'acknowledging the reversal is a separate finance step')
         after = views.owner_overview(owner, self.client_member.sudo())['figures']
-        for label in ('Invoiced', 'Paid', 'Outstanding'):
+        for label in (('صدرت الفاتورة' if self.env.lang == 'ar_001' else 'Invoiced'), ('مدفوعة' if self.env.lang == 'ar_001' else 'Paid'), ('المستحق' if self.env.lang == 'ar_001' else 'Outstanding')):
             with self.subTest(label=label):
                 self.assertEqual(self.figure(after, label), self.zero(owner))
 
     def test_retention_is_released_once_its_invoice_is_posted(self):
         owner = self.env(user=self.client_user)
         before = views.owner_overview(owner, self.client_member.sudo())['figures']
-        self.assertEqual(self.figure(before, 'Retention released'), self.zero(owner))
+        self.assertEqual(self.figure(before, ('المحتجزات المُفرج عنها' if self.env.lang == 'ar_001' else 'Retention released')), self.zero(owner))
         release = self.env['jakh.contract.cash.document'].with_user(self.manager).create({
             'name': 'Retention release 1', 'contract_id': self.contract.id, 'kind': 'retention', 'amount': 40,
             'reason': 'Taking over certificate'})
@@ -118,8 +118,8 @@ class TestPortalReadModels(PortalCase):
         release.action_create_invoice()
         release.invoice_id.action_post()
         posted = views.owner_overview(owner, self.client_member.sudo())['figures']
-        self.assertEqual(self.figure(posted, 'Retention released'), views.money(owner, 40, self.project.company_id.currency_id))
-        self.assertEqual(self.figure(posted, 'Retention held'), self.zero(owner))
+        self.assertEqual(self.figure(posted, ('المحتجزات المُفرج عنها' if self.env.lang == 'ar_001' else 'Retention released')), views.money(owner, 40, self.project.company_id.currency_id))
+        self.assertEqual(self.figure(posted, ('المحتجزات القائمة' if self.env.lang == 'ar_001' else 'Retention held')), self.zero(owner))
 
     def test_actual_progress_counts_every_contract_line(self):
         """A WBS line without accepted progress is 0 %, not left out of the weighting."""
@@ -154,9 +154,9 @@ class TestPortalReadModels(PortalCase):
 
     def test_certificate_status_follows_the_invoice(self):
         owner = self.env(user=self.client_user)
-        self.assertEqual(views.certificate_view(owner, self.client_member.sudo(), self.certificate.sudo())['state'], 'Invoice issued')
+        self.assertEqual(views.certificate_view(owner, self.client_member.sudo(), self.certificate.sudo())['state'], ('صدرت الفاتورة' if self.env.lang == 'ar_001' else 'Invoice issued'))
         self.pending.with_user(self.manager).action_approve()
         self.pending.with_user(self.manager).action_create_invoice()
         self.assertEqual((self.pending.state, self.pending.invoice_id.state), ('invoiced', 'draft'))
         self.assertEqual(views.certificate_view(owner, self.client_member.sudo(), self.pending.sudo())['state'],
-                         'Approved by the contractor', 'a draft invoice is not issued to the client')
+                         ('معتمدة من المقاول' if self.env.lang == 'ar_001' else 'Approved by the contractor'), 'a draft invoice is not issued to the client')

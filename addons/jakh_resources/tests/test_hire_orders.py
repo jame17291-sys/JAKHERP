@@ -210,12 +210,15 @@ class TestHireOrders(TransactionCase):
         self.assertEqual(machine.jakh_status, 'hired_in')
         # 15 days on hire from 3 to 19 November. A draft bill for 18 warns before it is posted (critique 45).
         draft = self.bill(hire, 18, post=False)
-        self.assertIn('3 days billed after the off-hire reference QA OFF-778', draft.jakh_hire_bill_note)
+        self.assertIn((
+            'فوترة 3 أيام بعد مرجع إنهاء الاستئجار QA OFF-778'
+            if self.env.lang == 'ar_001' else
+            '3 days billed after the off-hire reference QA OFF-778'), draft.jakh_hire_bill_note)
         self.assertEqual(hire.bill_check, 'ok')
         draft.action_post()
         hire.invalidate_recordset()
         self.assertEqual((hire.bill_check, hire.bill_excess, hire.billed_quantity), ('after_off_hire', 3, 18))
-        self.assertIn(self.pm, self.todos(hire, 'Supplier bill to check'))
+        self.assertIn(self.pm, self.todos(hire, ('فاتورة مورد للمراجعة' if self.env.lang == 'ar_001' else 'Supplier bill to check')))
         issues = self.env['jakh.data.quality.issue'].with_user(self.finance).search([('kind', '=', 'hire_bill_to_check'), ('res_id', '=', hire.id)])
         self.assertEqual(len(issues), 1)
         self.assertIn(hire, self.Hire.with_user(self.plant).search([('bill_check', '!=', 'ok')]))
@@ -296,12 +299,15 @@ class TestHireOrders(TransactionCase):
                          ('hire', date(2026, 12, 1), date(2026, 12, 15), 1, 'day', 13))
         self.assertEqual((hire.hire_to, hire.extend_to), (date(2026, 11, 30), False))
         hire.with_user(self.pm).write({'extend_to': date(2026, 12, 20)})
-        with self.assertRaisesRegex(UserError, 'being extended'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('يجري تمديد' if self.env.lang == 'ar_001' else 'being extended')), self.cr.savepoint():
             hire.with_user(self.pm).action_jakh_extend()
         # An extension starts the day after the hire's last day.
         line.with_user(self.pm).write({'hire_from': date(2026, 12, 3)})
         self.env['jakh.purchase.request.cost'].with_user(self.buyer).create({'line_id': line.id, 'unit_price': 1200})
-        with self.assertRaisesRegex(UserError, 'from the day after its last day'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'من اليوم التالي لآخر يوم'
+            if self.env.lang == 'ar_001' else
+            'from the day after its last day')), self.cr.savepoint():
             extension.with_user(self.buyer).action_submit()
         line.with_user(self.pm).write({'hire_from': date(2026, 12, 1)})
         extension.with_user(self.buyer).action_submit()
@@ -335,7 +341,7 @@ class TestHireOrders(TransactionCase):
         self.assertEqual((commitment.amount, commitment.quantity, commitment.cost_source), (360000, 12, 'lease'))
         self.assertEqual((lease.acquisition, lease.is_lease), ('lease', True))
         lease.with_user(self.pm).write({'extend_to': date(2027, 12, 31)})
-        with self.assertRaisesRegex(UserError, 'over 12 months'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('سيتجاوز الإيجار 12 شهرًا' if self.env.lang == 'ar_001' else 'over 12 months')), self.cr.savepoint():
             lease.with_user(self.pm).action_jakh_extend()
         lease.with_user(self.pm).write({'extend_to': False})
         resource = self.on_hire(lease, date(2026, 12, 1))
@@ -349,20 +355,20 @@ class TestHireOrders(TransactionCase):
         due = self.hire(date(2026, 11, 3), date(2026, 12, 3))
         self.on_hire(due)
         self.Hire._cron_jakh_hire_reminders()
-        self.assertLessEqual(self.pm | self.plant, self.todos(due, 'Off-hire due'))
+        self.assertLessEqual(self.pm | self.plant, self.todos(due, ('موعد إنهاء الاستئجار' if self.env.lang == 'ar_001' else 'Off-hire due')))
         count = len(due.sudo().activity_ids)
         self.Hire._cron_jakh_hire_reminders()
         self.assertEqual(len(due.sudo().activity_ids), count, 'One reminder at a time')
         # Off hire on 25 November and not collected three days later.
         self.off_hire(due, date(2026, 11, 25), 'QA OFF-9')
         self.Hire._cron_jakh_hire_reminders()
-        self.assertLessEqual(self.pm | self.plant, self.todos(due, 'Collect the hired unit'))
+        self.assertLessEqual(self.pm | self.plant, self.todos(due, ('استرجاع الوحدة المستأجرة' if self.env.lang == 'ar_001' else 'Collect the hired unit')))
         # A hire past its last day and still on hire is overdue.
         late = self.hire(date(2026, 11, 3), date(2026, 11, 27))
         self.on_hire(late, machine=False)
         self.assertFalse(late.sudo().resource_ids, 'Items hired without a machine type are followed on the hire-in only')
         self.Hire._cron_jakh_hire_reminders()
-        self.assertLessEqual(self.pm | self.plant, self.todos(late, 'Off-hire overdue'))
+        self.assertLessEqual(self.pm | self.plant, self.todos(late, ('تأخر إنهاء الاستئجار' if self.env.lang == 'ar_001' else 'Off-hire overdue')))
 
     def test_fulfil_hires_with_the_terms_the_request_approved(self):
         self.env['jakh.approval.rule'].with_user(self.director).action_load_recommended()
@@ -460,11 +466,14 @@ class TestHireOrders(TransactionCase):
         self.assertEqual((hire.bill_check, hire.billed_quantity), ('ok', 2.17))
         # Bills keep the order's rate and taxes, and credits correct a posted bill, never more than it billed (as
         # subcontract bills do; days beyond the days on hire are flagged on the hire-in).
-        with self.assertRaisesRegex(UserError, 'rate and taxes'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('بسعر الأمر وضرائبه' if self.env.lang == 'ar_001' else 'rate and taxes')), self.cr.savepoint():
             self.bill(hire, 1, price=9000)
-        with self.assertRaisesRegex(UserError, 'credit linked'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('بإشعار دائن مرتبط' if self.env.lang == 'ar_001' else 'credit linked')), self.cr.savepoint():
             self.bill(hire, 1, refund=True)
-        with self.assertRaisesRegex(UserError, 'cannot credit more'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'لا يجوز أن يتجاوز الإشعار الدائن'
+            if self.env.lang == 'ar_001' else
+            'cannot credit more')), self.cr.savepoint():
             self.bill(hire, 3, refund=True, reverses=bill)
 
     def test_an_off_hire_stops_the_hire_once_requested(self):
@@ -481,12 +490,12 @@ class TestHireOrders(TransactionCase):
         self.assertEqual(hire.bill_check, 'ok')
         # The off-hire is requested when the hire stops, not before, and the unit is collected at or after it.
         hire.with_user(self.plant).write({'off_hire_at': dubai(date(2026, 12, 4))})
-        with self.assertRaisesRegex(UserError, 'not before'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('لا قبل ذلك' if self.env.lang == 'ar_001' else 'not before')), self.cr.savepoint():
             hire.with_user(self.plant).action_request_off_hire()
         hire.with_user(self.plant).write({'off_hire_at': dubai(date(2026, 11, 28))})
         hire.with_user(self.plant).action_request_off_hire()
         hire.with_user(self.plant).write({'collected_at': dubai(date(2026, 11, 27))})
-        with self.assertRaisesRegex(UserError, 'off-hire'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, 'إنهاء استئجار الوحدة' if self.env.lang == 'ar_001' else 'off-hire'), self.cr.savepoint():
             hire.with_user(self.plant).action_collect()
         hire.with_user(self.plant).write({'collected_at': dubai(date(2026, 11, 28), 15)})
         hire.with_user(self.plant).action_collect()
@@ -500,16 +509,16 @@ class TestHireOrders(TransactionCase):
         hire.with_user(self.plant).action_collect()
         # Nothing billed yet: nobody closes it, Finance included, so final closure never counts an unbilled hire complete.
         for user in (self.pm, self.finance):
-            with self.subTest(user=user.login), self.assertRaisesRegex(UserError, 'do not cover'), self.cr.savepoint():
+            with self.subTest(user=user.login), self.assertRaisesRegex(UserError, ('لا تغطي' if self.env.lang == 'ar_001' else 'do not cover')), self.cr.savepoint():
                 hire.with_user(user).action_close()
         self.bill(hire, 12)
-        with self.assertRaisesRegex(UserError, '12/15 days'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('12/15 أيام' if self.env.lang == 'ar_001' else '12/15 days')), self.cr.savepoint():
             hire.with_user(self.pm).action_close()
         # The supplier waived three days: Finance alone gives the reason and closes it.
         with self.assertRaises(AccessError), self.cr.savepoint():
             hire.with_user(self.pm).write({'close_reason': 'QA supplier waived three days'})
         hire.with_user(self.finance).write({'close_reason': 'QA supplier waived three days'})
-        with self.assertRaisesRegex(UserError, 'do not cover'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('لا تغطي' if self.env.lang == 'ar_001' else 'do not cover')), self.cr.savepoint():
             hire.with_user(self.pm).action_close()
         hire.with_user(self.finance).action_close()
         self.assertEqual(hire.state, 'closed')
@@ -533,12 +542,12 @@ class TestHireOrders(TransactionCase):
                                               'valid_from': date(2026, 1, 1), 'valid_to': date(2027, 12, 31)})
         dry = self.hire()
         self.assertFalse(dry.operator_included)
-        with self.assertRaisesRegex(UserError, 'Lifting equipment'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('معدات رفع' if self.env.lang == 'ar_001' else 'Lifting equipment')), self.cr.savepoint():
             self.on_hire(dry)
         dry.with_user(self.plant).write({'operator_employee_id': operator.id})
         booking = self.on_hire(dry).assignment_ids
         self.assertEqual((booking.state, booking.operator_mode, booking.operator_employee_id), ('approved', 'own', operator))
-        with self.assertRaisesRegex(UserError, 'dry hire'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('استئجار بلا مشغّل' if self.env.lang == 'ar_001' else 'dry hire')), self.cr.savepoint():
             booking.with_user(self.pm).write({'operator_mode': 'supplier', 'operator_employee_id': False})
         self.assertEqual(booking.operator_mode, 'own')
         wet = self.hire(operator_included=True)
@@ -565,12 +574,12 @@ class TestHireOrders(TransactionCase):
         line = extension.line_ids
         line.with_user(self.pm).write({'hire_to': date(2028, 5, 31)})
         self.env['jakh.purchase.request.cost'].with_user(self.buyer).create({'line_id': line.id, 'unit_price': 30000})
-        with self.assertRaisesRegex(UserError, 'over 12 months'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('سيتجاوز الإيجار 12 شهرًا' if self.env.lang == 'ar_001' else 'over 12 months')), self.cr.savepoint():
             extension.with_user(self.buyer).action_submit()
         line.with_user(self.pm).write({'hire_to': date(2027, 6, 30)})
         extension.with_user(self.buyer).action_submit()
         line.with_user(self.pm).write({'hire_to': date(2027, 12, 31)})
-        with self.assertRaisesRegex(UserError, 'over 12 months'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('سيتجاوز الإيجار 12 شهرًا' if self.env.lang == 'ar_001' else 'over 12 months')), self.cr.savepoint():
             extension.with_user(self.director).action_approve()
         self.assertEqual(extension.state, 'submitted')
 
@@ -596,9 +605,9 @@ class TestHireOrders(TransactionCase):
         self.wbs.invalidate_recordset()
         self.assertEqual(self.wbs.control_committed, 19000, 'What the hire and its extension did not use is released')
         # Its orders are not cancelled any more, by the order or by its requisition: that would release them twice.
-        with self.assertRaisesRegex(UserError, 'is closed'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('مغلق' if self.env.lang == 'ar_001' else 'is closed')), self.cr.savepoint():
             second.with_user(self.director).button_cancel()
-        with self.assertRaisesRegex(UserError, 'is closed'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('مغلق' if self.env.lang == 'ar_001' else 'is closed')), self.cr.savepoint():
             second.sudo().jakh_request_id.with_user(self.pm).action_cancel()
         self.wbs.invalidate_recordset()
         self.assertEqual(self.wbs.control_committed, 19000)

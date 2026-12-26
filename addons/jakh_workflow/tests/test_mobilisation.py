@@ -143,7 +143,7 @@ class TestMobilisation(TransactionCase):
                 codes = set(template.task_ids.mapped('check_code'))
                 self.assertLessEqual({'site_store', 'performance_bond', 'advance_guarantee', 'advance_invoiced', 'team_applied',
                                       'insurance', 'site_permit', 'structure_permit', 'utilities', 'hse_plan'}, codes)
-                dubai = template.task_ids.filtered(lambda task: 'Dubai' in task.name or 'DEWA' in task.name)
+                dubai = template.task_ids.filtered(lambda task: 'دبي' in task.name or 'Dubai' in task.name or 'DEWA' in task.name)
                 self.assertTrue(dubai)
                 self.assertTrue(all(dubai.mapped('verify_with_authority')), 'Dubai permits come from secondary sources')
                 self.assertEqual(set(template.task_ids.mapped('stage')), {'pre_mobilisation', 'establishment', 'readiness', 'demobilisation'})
@@ -167,29 +167,38 @@ class TestMobilisation(TransactionCase):
         self.assertEqual(len(plan.task_ids), len(self.villa.task_ids))
         items = {item.name: item for item in plan.item_ids}
         # Each item is charged to the preliminaries line of its heading (design 2.6).
-        self.assertEqual(items['Site office cabin'].wbs_id, self.lines['site_establishment'])
-        self.assertEqual(items['Generator'].wbs_id, self.lines['temporary_services'])
-        self.assertEqual(items['Guard hut'].wbs_id, self.lines['security'])
-        self.assertEqual(items['Waste skip'].wbs_id, self.lines['cleaning'])
-        self.assertEqual((items['Site office cabin'].date_from, items['Site office cabin'].date_to), (date(2026, 11, 10), date(2027, 11, 9)))
-        self.assertEqual(items['Project signboard'].kind, 'purchase')
-        transport = items['Transport of site facilities back to the yard']
+        self.assertEqual(items[('كبينة مكتب الموقع' if self.env.lang == 'ar_001' else 'Site office cabin')].wbs_id, self.lines['site_establishment'])
+        self.assertEqual(items[('مولد كهربائي' if self.env.lang == 'ar_001' else 'Generator')].wbs_id, self.lines['temporary_services'])
+        self.assertEqual(items[('كشك حراسة' if self.env.lang == 'ar_001' else 'Guard hut')].wbs_id, self.lines['security'])
+        self.assertEqual(items[('حاوية مخلفات' if self.env.lang == 'ar_001' else 'Waste skip')].wbs_id, self.lines['cleaning'])
+        self.assertEqual((items[('كبينة مكتب الموقع' if self.env.lang == 'ar_001' else 'Site office cabin')].date_from, items[('كبينة مكتب الموقع' if self.env.lang == 'ar_001' else 'Site office cabin')].date_to), (date(2026, 11, 10), date(2027, 11, 9)))
+        self.assertEqual(items[('لوحة المشروع' if self.env.lang == 'ar_001' else 'Project signboard')].kind, 'purchase')
+        transport = items[(
+            'نقل منشآت الموقع إلى الساحة'
+            if self.env.lang == 'ar_001' else
+            'Transport of site facilities back to the yard')]
         self.assertEqual((transport.charge_type, transport.status), ('removal', 'later'))
         transport.wbs_id = self.lines['site_establishment']
-        items['Site office cabin'].unit_cost = 1500
+        items[('كبينة مكتب الموقع' if self.env.lang == 'ar_001' else 'Site office cabin')].unit_cost = 1500
         self.assertEqual(plan.estimated_cost, 18000, '1 cabin x 1,500 a month x 12 months')
         # Every item is costed first: the estimated internal cost decides whether Finance reviews the plan.
-        with self.assertRaisesRegex(UserError, 'estimated unit cost of Welfare and toilet units'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'التكلفة التقديرية للوحدة لـ وحدات الاستراحة ودورات المياه'
+            if self.env.lang == 'ar_001' else
+            'estimated unit cost of Welfare and toilet units')), self.cr.savepoint():
             plan.action_submit()
-        (plan.item_ids - items['Site office cabin']).write({'unit_cost': 100})
+        (plan.item_ids - items[('كبينة مكتب الموقع' if self.env.lang == 'ar_001' else 'Site office cabin')]).write({'unit_cost': 100})
         plan.action_submit()
         self.assertEqual(plan.state, 'to_approve')
         rules = self.env['jakh.approval.rule'].search([('document_model', '=', plan._name), ('company_id', '=', self.company.id)])
         self.assertEqual(len(rules), 2, 'The recommended rules arrive with the first plan (critique 14)')
         route = self.route(plan)
         # The project manager prepared it, so their review is not needed; a Director approves.
-        self.assertEqual(route.decision_ids.filtered(lambda decision: decision.decision == 'skipped').step_name, 'Project manager review')
-        self.assertEqual(route.step_id.name, 'Construction Director approval')
+        self.assertEqual(route.decision_ids.filtered(lambda decision: decision.decision == 'skipped').step_name, ('مراجعة مدير المشروع' if self.env.lang == 'ar_001' else 'Project manager review'))
+        self.assertEqual(route.step_id.name, (
+            'اعتماد مدير الإنشاءات'
+            if self.env.lang == 'ar_001' else
+            'Construction Director approval'))
         with self.assertRaises(UserError), self.cr.savepoint():
             plan.write({'duration_months': 6})
         with self.assertRaises(AccessError), self.cr.savepoint():
@@ -211,7 +220,7 @@ class TestMobilisation(TransactionCase):
         machines = plan.item_ids.filtered(lambda item: item.kind == 'machine')
         self.assertEqual(request.line_ids, machines.sudo().request_line_id)
         self.assertEqual(set(machines.mapped('status')), {'requested'})
-        cabin = items['Site office cabin'].sudo().request_line_id
+        cabin = items[('كبينة مكتب الموقع' if self.env.lang == 'ar_001' else 'Site office cabin')].sudo().request_line_id
         self.assertEqual((cabin.equipment_category_id, cabin.wbs_id, cabin.date_from, cabin.date_to),
                          (self.env.ref('jakh_resources.equipment_type_cabins'), self.lines['site_establishment'], date(2026, 11, 10),
                           date(2027, 11, 9)))
@@ -240,7 +249,7 @@ class TestMobilisation(TransactionCase):
         with self.assertRaises(AccessError), self.cr.savepoint():
             draft.write({'mobilisation_plan_id': plan.id})
         # What is bought for the site goes to a draft requisition, never through an equipment request (critique 55).
-        signboard = items['Project signboard']
+        signboard = items[('لوحة المشروع' if self.env.lang == 'ar_001' else 'Project signboard')]
         requisition = signboard.sudo().purchase_line_id.request_id
         self.assertEqual((requisition.state, requisition.wbs_id, requisition.material_plan_reference, requisition.jakh_need_approved),
                          ('draft', self.lines['site_establishment'], plan.name, False))
@@ -249,7 +258,7 @@ class TestMobilisation(TransactionCase):
         self.assertNotIn(self.signboard, request.line_ids.product_id)
         self.assertEqual(transport.status, 'later', 'Removal items wait for demobilisation')
         # Sourced and fulfilled lines show on the plan; it is mobilised once its tasks and items are done.
-        with self.assertRaisesRegex(UserError, 'Tasks still to do'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('مهام لم تُنجز بعد' if self.env.lang == 'ar_001' else 'Tasks still to do')), self.cr.savepoint():
             plan.action_mark_mobilised()
 
     def test_finance_reviews_a_plan_above_the_band(self):
@@ -262,7 +271,7 @@ class TestMobilisation(TransactionCase):
         self.assertEqual(set(plan.item_ids.mapped('wbs_id')), {line}, 'Without a preliminaries section, items take the plan\'s WBS line')
         crane = plan.item_ids.filtered(lambda item: item.equipment_category_id == self.env.ref('jakh_resources.equipment_type_tower_cranes'))
         # Without its costs the plan would route below the band and skip Finance: it is not submitted.
-        with self.assertRaisesRegex(UserError, 'estimated unit cost'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('التكلفة التقديرية للوحدة' if self.env.lang == 'ar_001' else 'estimated unit cost')), self.cr.savepoint():
             plan.with_user(self.planner).action_submit()
         # The crane is hired wet. Its 18 months stop at the plan's 12, in its dates and its cost alike.
         crane.with_user(self.planner).write({'unit_cost': 30000, 'months': 18, 'operator_mode': 'supplier', 'fuel_by': 'supplier'})
@@ -273,17 +282,23 @@ class TestMobilisation(TransactionCase):
         self.assertEqual(plan.estimated_cost, 360000 + sum(others.mapped('estimated_cost')))
         plan.with_user(self.planner).action_submit()
         route = self.route(plan)
-        self.assertEqual(route.rule_id.name, 'Mobilisation plans with Finance review')
+        self.assertEqual(route.rule_id.name, (
+            'خطط التعبئة والحشد مع مراجعة المالية'
+            if self.env.lang == 'ar_001' else
+            'Mobilisation plans with Finance review'))
         # The rule's name is posted in the plan's history, which the plant team reads: it names no amount (decision 2).
         bodies = ' '.join(str(message.body) for message in plan.sudo().message_ids)
-        self.assertIn('Mobilisation plans with Finance review', bodies)
+        self.assertIn((
+            'خطط التعبئة والحشد مع مراجعة المالية'
+            if self.env.lang == 'ar_001' else
+            'Mobilisation plans with Finance review'), bodies)
         self.assertNotIn('250,000', bodies)
         # A planner prepared it, so the project manager reviews it, then Finance, then a Director.
-        self.assertEqual(route.step_id.name, 'Project manager review')
+        self.assertEqual(route.step_id.name, ('مراجعة مدير المشروع' if self.env.lang == 'ar_001' else 'Project manager review'))
         with self.assertRaises(AccessError), self.cr.savepoint():
             plan.with_user(self.finance).action_approve()
         plan.with_user(self.pm).action_approve()
-        self.assertEqual(self.route(plan).step_id.name, 'Finance review')
+        self.assertEqual(self.route(plan).step_id.name, ('مراجعة المالية' if self.env.lang == 'ar_001' else 'Finance review'))
         plan.with_user(self.finance).action_approve()
         self.assertEqual(plan.state, 'to_approve')
         plan.with_user(self.director).action_approve()
@@ -309,12 +324,21 @@ class TestMobilisation(TransactionCase):
         request.with_user(self.plant).action_jakh_return()
         self.assertEqual((request.state, request.plan_need_approved, request.origin), ('draft', False, 'mobilisation'))
         self.assertFalse(request._jakh_from_approved_plan())
-        self.assertTrue(request.message_ids.filtered(lambda message: 'reviews it when it is submitted again' in str(message.body)))
+        self.assertTrue(request.message_ids.filtered(lambda message: (
+            'يراجعه مدير المشروع عند تقديمه مرة أخرى'
+            if self.env.lang == 'ar_001' else
+            'reviews it when it is submitted again') in str(message.body)))
         # What the plan raised is cancelled, never deleted, so the plan shows what became of each item.
-        cabin = plan.item_ids.filtered(lambda item: item.name == 'Site office cabin')
-        with self.assertRaisesRegex(UserError, 'cancel it rather than delete it'), self.cr.savepoint():
+        cabin = plan.item_ids.filtered(lambda item: item.name == ('كبينة مكتب الموقع' if self.env.lang == 'ar_001' else 'Site office cabin'))
+        with self.assertRaisesRegex(UserError, (
+            'ألغِه بدلًا من حذفه'
+            if self.env.lang == 'ar_001' else
+            'cancel it rather than delete it')), self.cr.savepoint():
             cabin.sudo().request_line_id.with_user(self.pm).unlink()
-        with self.assertRaisesRegex(UserError, 'cancel it rather than delete it'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'ألغِه بدلًا من حذفه'
+            if self.env.lang == 'ar_001' else
+            'cancel it rather than delete it')), self.cr.savepoint():
             request.with_user(self.pm).unlink()
         # An engineer on the project asks for more and submits it again: its need is reviewed this time, and Fulfil
         # does not treat it as approved by the plan.
@@ -330,7 +354,10 @@ class TestMobilisation(TransactionCase):
         signboard = plan.item_ids.filtered(lambda item: item.kind == 'purchase' and item.charge_type == 'fixed')
         requisition = signboard.sudo().purchase_line_id.request_id
         for record in (requisition, signboard.sudo().purchase_line_id):
-            with self.subTest(model=record._name), self.assertRaisesRegex(UserError, 'cancel it rather than delete it'), self.cr.savepoint():
+            with self.subTest(model=record._name), self.assertRaisesRegex(UserError, (
+            'ألغِه بدلًا من حذفه'
+            if self.env.lang == 'ar_001' else
+            'cancel it rather than delete it')), self.cr.savepoint():
                 record.with_user(self.director).unlink()
         requisition.with_user(self.director).action_cancel()
         signboard.invalidate_recordset(['status'])
@@ -357,7 +384,7 @@ class TestMobilisation(TransactionCase):
         tasks = {task.check_code: task for task in plan.task_ids}
         store = tasks['site_store']
         self.assertEqual(store.effective_state, 'todo')
-        with self.assertRaisesRegex(UserError, 'completes itself'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('تلقائيًا' if self.env.lang == 'ar_001' else 'completes itself')), self.cr.savepoint():
             store.action_mark_done()
         self.project.with_user(self.pm).action_jakh_create_store()
         store.invalidate_recordset()
@@ -400,7 +427,7 @@ class TestMobilisation(TransactionCase):
         self.assertEqual(insurance.responsible_group_id, self.env.ref('jakh_core.group_finance'))
         with self.assertRaises(AccessError), self.cr.savepoint():
             insurance.with_user(self.engineer).action_mark_done()
-        with self.assertRaisesRegex(UserError, 'Attach the evidence'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('أرفق دليل' if self.env.lang == 'ar_001' else 'Attach the evidence')), self.cr.savepoint():
             insurance.with_user(self.finance).action_mark_done()
         policy = self.env['ir.attachment'].with_user(self.finance).create({
             'name': 'QA policy.pdf', 'raw': b'QA policy schedule', 'res_model': insurance._name, 'res_id': insurance.id})
@@ -419,7 +446,7 @@ class TestMobilisation(TransactionCase):
         scan = self.env['ir.attachment'].with_user(self.pm).create({
             'name': 'QA permit.pdf', 'raw': b'QA permit', 'res_model': permit._name, 'res_id': permit.id})
         permit.with_user(self.pm).write({'attachment_ids': [Command.link(scan.id)]})
-        with self.assertRaisesRegex(UserError, 'reference'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('رقم التصريح' if self.env.lang == 'ar_001' else 'reference')), self.cr.savepoint():
             permit.with_user(self.pm).action_mark_done()
         permit.with_user(self.pm).write({'permit_reference': 'QA-DM-2026-001'})
         permit.with_user(self.pm).action_mark_done()
@@ -427,7 +454,7 @@ class TestMobilisation(TransactionCase):
         hse = tasks['hse_plan']
         with self.assertRaises(AccessError), self.cr.savepoint():
             hse.with_user(self.finance).action_mark_na()
-        with self.assertRaisesRegex(UserError, 'why'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, 'سبب عدم انطباق' if self.env.lang == 'ar_001' else 'why'), self.cr.savepoint():
             hse.with_user(self.pm).action_mark_na()
         hse.with_user(self.pm).write({'note': 'QA the client waived it for a single villa'})
         hse.with_user(self.pm).action_mark_na()
@@ -448,7 +475,7 @@ class TestMobilisation(TransactionCase):
         with self.assertRaises(AccessError), self.cr.savepoint():
             insurance.with_user(self.quality).write({'note': 'QA not mine'})
         # Marked tasks keep their evidence: the template is loaded again only once they are reopened.
-        with self.assertRaisesRegex(UserError, 'reopen it'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('أعد فتحها' if self.env.lang == 'ar_001' else 'reopen it')), self.cr.savepoint():
             plan.action_load_template()
         plan.invalidate_recordset()
         open_tasks = plan.task_ids.filtered(lambda task: task.stage != 'demobilisation' and task.effective_state != 'na')
@@ -492,7 +519,7 @@ class TestMobilisation(TransactionCase):
         self.assertTrue(project.jakh_mobilisation_na)
         self.assertEqual((setup.step_mobilise, setup.progress), ('na', 100), 'Old projects keep 100% set-up progress')
         journey = {step['key']: step for step in project.jakh_journey}
-        self.assertEqual((journey['mobilisation']['state'], journey['mobilisation']['detail']), ('done', 'Not applicable'))
+        self.assertEqual((journey['mobilisation']['state'], journey['mobilisation']['detail']), ('done', ('لا ينطبق' if self.env.lang == 'ar_001' else 'Not applicable')))
         # A plan raised for an old project counts again.
         plan = self.env['jakh.mobilisation.plan'].with_user(self.pm).create({'project_id': project.id, 'mobilisation_date': date(2026, 11, 15)})
         setup.invalidate_recordset()
@@ -542,7 +569,10 @@ class TestMobilisation(TransactionCase):
         task = plan.task_ids.filtered(lambda row: row.responsible_group_id == self.env.ref('jakh_core.group_quality') and row.check_code == 'none')[:1]
         self.assertTrue(task)
         task.with_user(trainer).write({'training_assignment_ids': [Command.link(assignment.id)]})
-        with self.assertRaisesRegex(UserError, 'Review the linked inductions'):
+        with self.assertRaisesRegex(UserError, (
+            'راجع الدورات التعريفية المرتبطة'
+            if self.env.lang == 'ar_001' else
+            'Review the linked inductions')):
             task.with_user(trainer).action_mark_done()
         attendance = self.env['ir.attachment'].with_user(trainer).create({'name': 'QA training attendance.txt', 'raw': b'Fictional attendance evidence', 'res_model': assignment._name, 'res_id': assignment.id})
         assignment.write({'note': 'QA attendance reviewed', 'attachment_ids': [Command.link(attendance.id)]})

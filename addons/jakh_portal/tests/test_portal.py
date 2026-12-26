@@ -100,6 +100,13 @@ class TestJakhPortals(PortalCase):
         """The Employer's PDF never presents the contractor's finance approval as a certification."""
         html, _kind = self.env['ir.actions.report']._render_qweb_html('jakh_portal.report_client_certificate', self.certificate.ids)
         html = html.decode()
+        if self.env.lang == 'ar_001':
+            self.assertIn('كشف الدفع المرحلي للمقاول', html)
+            self.assertIn('صدرت الفاتورة', html)
+            self.assertIn('ليست اعتماداً من المهندس', html)
+            self.assertNotIn('شهادة الدفع المرحلية', html)
+            self.assertNotIn('الحالة: معتمد.', html)
+            return
         self.assertIn('interim payment statement', html)
         self.assertIn('Invoice issued', html)
         self.assertIn('not a certification by the Engineer', html)

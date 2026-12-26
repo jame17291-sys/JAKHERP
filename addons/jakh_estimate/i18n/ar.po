@@ -4864,3 +4864,51 @@ msgstr "مسار المناقصة"
 #: model:ir.actions.client,name:jakh_estimate.action_area_tender
 msgid "Tender & estimating"
 msgstr "المناقصات والتقدير"
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/estimate.py:0
+msgid "Added item"
+msgstr "بند مضاف"
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/estimate.py:0
+msgid "Removed item"
+msgstr "بند محذوف"
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/estimate.py:0
+msgid "Modified item"
+msgstr "بند معدّل"
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/estimate.py:0
+msgid "Added preliminaries"
+msgstr "أعمال تمهيدية مضافة"
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/estimate.py:0
+msgid "Removed preliminaries"
+msgstr "أعمال تمهيدية محذوفة"
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/estimate.py:0
+msgid "Modified preliminaries"
+msgstr "أعمال تمهيدية معدّلة"
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/estimate.py:0
+msgid "Selling amount change"
+msgstr "التغيّر في قيمة البيع"
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/estimate.py:0
+msgid "No differences from the preceding saved study."
+msgstr "لا توجد فروق عن الدراسة المحفوظة السابقة."

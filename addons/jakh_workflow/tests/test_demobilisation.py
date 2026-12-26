@@ -222,7 +222,10 @@ class TestDemobilisation(TransactionCase):
         self.assertEqual(len(unit), 1)
         plan = self.plan(self.project, removal=True)
         # Demobilisation starts from a plan whose requests are raised: the project's manager or a Director starts it.
-        with self.assertRaisesRegex(UserError, 'mobilising or mobilised'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'قيد التعبئة أو مكتملة التعبئة'
+            if self.env.lang == 'ar_001' else
+            'mobilising or mobilised')), self.cr.savepoint():
             plan.action_start_demobilisation()
         plan.action_create_requests()
         self.assertEqual(plan.state, 'mobilising')
@@ -239,19 +242,28 @@ class TestDemobilisation(TransactionCase):
         self.assertNotIn(unit, plan.sudo().demob_line_ids.assignment_id.resource_id)
         self.assertEqual({line.status for line in lines.values()}, {'open'})
         tubes = lines['returnable', self.tube.display_name]
-        self.assertEqual((tubes.quantity, tubes.remaining_quantity, tubes.status_detail), (40, 40, '40 Units on site'))
-        self.assertEqual(lines['stock', self.cement.display_name].status_detail, '25 Units in the site store')
+        self.assertEqual((tubes.quantity, tubes.remaining_quantity, tubes.status_detail), (40, 40, ('40 الوحدات في الموقع' if self.env.lang == 'ar_001' else '40 Units on site')))
+        self.assertEqual(lines['stock', self.cement.display_name].status_detail, (
+            '25 الوحدات في مخزن الموقع'
+            if self.env.lang == 'ar_001' else
+            '25 Units in the site store'))
         self.assertEqual(lines['booking', self.digger.jakh_resource_ids.display_name].sudo().assignment_id, digger)
         # Removal items are raised now: the skip's removal on a draft requisition needed today; the transport, which
         # names no product, is left to procurement or the return transfer's haulage, as the plan's history says.
         skip = plan.item_ids.filtered(lambda item: item.name == 'QA skip taken away')
         requisition = skip.sudo().purchase_line_id.request_id
         self.assertEqual((requisition.state, requisition.required_date, skip.status), ('draft', date(2026, 11, 2), 'requested'))
-        self.assertIn('No product is named for QA transport back to the yard', ' '.join(plan.message_ids.mapped('body')))
+        self.assertIn((
+            'لم يُحدد منتج لـ QA transport back to the yard'
+            if self.env.lang == 'ar_001' else
+            'No product is named for QA transport back to the yard'), ' '.join(plan.message_ids.mapped('body')))
         # Checking again lists nothing twice; the site is not cleared.
         plan.action_refresh_demobilisation()
         self.assertEqual(len(plan.sudo().demob_line_ids), 5)
-        with self.assertRaisesRegex(UserError, 'The site is not cleared yet: Site store: 25 Units'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'لم يُخلَ الموقع بعد: مخزن الموقع: 25 الوحدات'
+            if self.env.lang == 'ar_001' else
+            'The site is not cleared yet: Site store: 25 Units')), self.cr.savepoint():
             plan.action_mark_demobilised()
         # The return transfer takes the excavator and the tubes back to the yard; the draft booking and the hired unit stay.
         with self.assertRaises(AccessError), self.cr.savepoint():
@@ -262,7 +274,7 @@ class TestDemobilisation(TransactionCase):
         self.assertEqual(transfer.line_ids.equipment_id, self.digger)
         items = transfer.line_ids.filtered('product_id')
         self.assertEqual((items.product_id, items.quantity), (self.tube, 40))
-        with self.assertRaisesRegex(UserError, 'No machine or item'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('لا توجد آلة أو مادة' if self.env.lang == 'ar_001' else 'No machine or item')), self.cr.savepoint():
             plan.with_user(self.plant).action_prepare_return_transfer()
         lines = self.lines(plan)
         self.assertEqual((lines['returnable', self.tube.display_name].status, lines['returnable', self.tube.display_name].transfer_id),
@@ -274,7 +286,7 @@ class TestDemobilisation(TransactionCase):
         self.assertEqual(lines['booking', self.digger.jakh_resource_ids.display_name].status, 'done', 'Dispatch ends and completes its booking')
         self.assertEqual(digger.state, 'completed')
         self.assertEqual((lines['returnable', self.tube.display_name].status, lines['returnable', self.tube.display_name].status_detail),
-                         ('done', 'Nothing left on the site'))
+                         ('done', ('لم يبقَ شيء في الموقع' if self.env.lang == 'ar_001' else 'Nothing left on the site')))
         # The plant team off-hires the generator and records its collection; Finance closes it.
         self.assertEqual(lines['hire', '%s · %s' % (hire.name, self.generator_hire.display_name)].status, 'open')
         hire.with_user(self.plant).write({'off_hire_at': dubai(date(2026, 11, 1), 8), 'off_hire_reference': 'QA-OFF-7'})
@@ -292,10 +304,16 @@ class TestDemobilisation(TransactionCase):
         lines = self.lines(plan)
         self.assertEqual({line.status for line in lines.values()}, {'done'})
         # The demobilisation task and the removal requisition are still to do.
-        with self.assertRaisesRegex(UserError, 'Demobilisation task of %s: QA site handed back' % plan.name), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'مهمة تسريح في %s: QA site handed back'
+            if self.env.lang == 'ar_001' else
+            'Demobilisation task of %s: QA site handed back') % plan.name), self.cr.savepoint():
             plan.action_mark_demobilised()
         plan.task_ids.with_user(self.pm).action_mark_done()
-        with self.assertRaisesRegex(UserError, 'Removal items not fulfilled yet: QA skip taken away'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'بنود إزالة لم تُنفّذ بعد: QA skip taken away'
+            if self.env.lang == 'ar_001' else
+            'Removal items not fulfilled yet: QA skip taken away')), self.cr.savepoint():
             plan.action_mark_demobilised()
         requisition.with_user(self.director).action_cancel()
         with self.assertRaises(AccessError), self.cr.savepoint():
@@ -340,8 +358,10 @@ class TestDemobilisation(TransactionCase):
         # Returnable items still on site keep the project from closing, and so does the demobilisation task still to do.
         left = project._jakh_open_on_site()
         self.assertEqual([item['kind'] for item in left], ['returnable', 'task'])
-        with self.assertRaisesRegex(UserError, 'Clear the site before final closure: Returnable items on site: 30 Units of QA demob scaffold '
-                                               'tube; Demobilisation task of %s: QA site handed back' % plan.name), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'أخلِ الموقع قبل الإغلاق النهائي: المواد القابلة للإرجاع في الموقع: 30 الوحدات من QA demob scaffold tube; مهمة تسريح في %s: QA site handed back'
+            if self.env.lang == 'ar_001' else
+            'Clear the site before final closure: Returnable items on site: 30 Units of QA demob scaffold tube; Demobilisation task of %s: QA site handed back') % plan.name), self.cr.savepoint():
             final.action_approve()
         back = self.env['jakh.equipment.transfer'].with_user(self.plant).create({
             'from_project_id': project.id, 'planned_at': dubai(date(2026, 11, 2), 8), 'transport_mode': 'supplier',
@@ -351,7 +371,10 @@ class TestDemobilisation(TransactionCase):
         back.with_user(self.plant).action_dispatch()
         plan.task_ids.with_user(self.pm).action_mark_done()
         # In transit, the items are off the site but the transfer is still open.
-        with self.assertRaisesRegex(UserError, 'Clear the site before final closure: Transfer %s: In transit' % back.name), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'أخلِ الموقع قبل الإغلاق النهائي: النقل %s: قيد النقل'
+            if self.env.lang == 'ar_001' else
+            'Clear the site before final closure: Transfer %s: In transit') % back.name), self.cr.savepoint():
             final.action_approve()
         back.with_user(self.plant).write({'received_at': dubai(date(2026, 11, 2), 9)})
         back.with_user(self.plant).action_receive()
@@ -368,10 +391,19 @@ class TestDemobilisation(TransactionCase):
         hire = self.hire_in()
         left = self.project._jakh_open_on_site()
         self.assertEqual([item['kind'] for item in left], ['stock', 'booking', 'hire'])
-        self.assertEqual(left[0]['label'], 'Site store: 12 Units of QA demob cement bag')
+        self.assertEqual(left[0]['label'], (
+            'مخزن الموقع: 12 الوحدات من QA demob cement bag'
+            if self.env.lang == 'ar_001' else
+            'Site store: 12 Units of QA demob cement bag'))
         self.assertEqual(left[1]['record'], booking)
-        self.assertIn('Allocated, ending 2027-03-31 18:00', left[1]['label'])
-        self.assertEqual(left[2]['label'], 'Hire-in %s of QA demob generator hirers: On hire' % hire.name)
+        self.assertIn((
+            'موزع، ينتهي في 2027-03-31 18:00'
+            if self.env.lang == 'ar_001' else
+            'Allocated, ending 2027-03-31 18:00'), left[1]['label'])
+        self.assertEqual(left[2]['label'], (
+            'الاستئجار الخارجي %s من QA demob generator hirers: قيد الاستئجار'
+            if self.env.lang == 'ar_001' else
+            'Hire-in %s of QA demob generator hirers: On hire') % hire.name)
         # Items lent to the project are not store stock: the store's own stock and its returnable items are told apart.
         self.lend(self.project, 5)
         kinds = [item['kind'] for item in self.project._jakh_open_on_site()]
@@ -384,23 +416,26 @@ class TestDemobilisation(TransactionCase):
         # Its project does not leave it, or move to another store, while it holds stock: that stock would be left behind.
         empty = self.env['stock.warehouse'].create({'name': 'QA demob empty store', 'code': 'QDME', 'company_id': self.company.id})
         for value in (False, empty.id):
-            with self.subTest(store=value), self.assertRaisesRegex(UserError, 'still holds stock'), self.cr.savepoint():
+            with self.subTest(store=value), self.assertRaisesRegex(UserError, ('يحوي مخزونًا' if self.env.lang == 'ar_001' else 'still holds stock')), self.cr.savepoint():
                 self.project.with_user(self.director).write({'jakh_warehouse_id': value})
         # Another project never takes it, and no site store is the plant yard's warehouse, nor the yard in a site store.
         other = self.env['project.project'].with_user(self.director).create({
             'name': 'QA demob neighbour', 'company_id': self.company.id, 'privacy_visibility': 'employees', 'user_id': self.pm.id})
-        with self.assertRaisesRegex(ValidationError, 'each project has its own site store'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, (
+            'لكل مشروع مخزن موقعه الخاص'
+            if self.env.lang == 'ar_001' else
+            'each project has its own site store')), self.cr.savepoint():
             other.with_user(self.director).write({'jakh_warehouse_id': store.id})
-        with self.assertRaisesRegex(ValidationError, 'holds the plant yard'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('ساحة المعدات' if self.env.lang == 'ar_001' else 'holds the plant yard')), self.cr.savepoint():
             other.with_user(self.director).write({'jakh_warehouse_id': self.warehouse.id})
-        with self.assertRaisesRegex(ValidationError, 'outside every project'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('خارج مخازن مواقع المشاريع' if self.env.lang == 'ar_001' else 'outside every project')), self.cr.savepoint():
             self.company.write({'jakh_plant_yard_location_id': store.lot_stock_id.id})
         # Nothing is scrapped from it, nor from the items lent to the project: the project would never carry that cost.
         for location in (store.lot_stock_id, self.project.jakh_returnable_location_id):
             scrap = self.env['stock.move'].create({
                 'product_id': self.cement.id, 'product_uom_qty': 5, 'uom_id': self.cement.uom_id.id, 'company_id': self.company.id,
                 'location_id': location.id, 'location_dest_id': self.company.scrap_location_id.id})
-            with self.subTest(location=location.name), self.assertRaisesRegex(UserError, 'not scrapped|Nothing is scrapped'), \
+            with self.subTest(location=location.name), self.assertRaisesRegex(UserError, 'لا يُتلف' if self.env.lang == 'ar_001' else 'not scrapped|Nothing is scrapped'), \
                     self.cr.savepoint():
                 scrap._action_scrap()
         # What was wasted is charged to the project on a material request, from its demobilisation line.
@@ -423,7 +458,10 @@ class TestDemobilisation(TransactionCase):
         other.invalidate_recordset(['jakh_warehouse_id'])
         Quant._update_available_quantity(self.tube, other._jakh_returnable_location(), 6)
         self.assertEqual([item['label'] for item in self.project._jakh_open_on_site() if item['kind'] in ('stock', 'returnable')],
-                         ['Site store: 25 Units of QA demob cement bag'])
+                         [(
+            'مخزن الموقع: 25 الوحدات من QA demob cement bag'
+            if self.env.lang == 'ar_001' else
+            'Site store: 25 Units of QA demob cement bag')])
         self.assertEqual([(item['kind'], item['quantity']) for item in other._jakh_open_on_site()], [('stock', 25), ('returnable', 6)])
         other.with_user(self.director).write({'jakh_warehouse_id': False})
         self.assertFalse(other.jakh_warehouse_id)
@@ -500,7 +538,10 @@ class TestDemobilisation(TransactionCase):
                          ('mobilisation', plan, 'submitted', date(2026, 11, 2)))
         self.assertEqual((line.equipment_category_id, line.date_from, line.date_to, line.wbs_id),
                          (self.env.ref('jakh_resources.equipment_type_low_beds'), date(2026, 11, 2), date(2026, 12, 1), self.prelims))
-        self.assertIn('Demobilisation of mobilisation plan', request.reason)
+        self.assertIn((
+            'التسريح وإخلاء الموقع لخطة'
+            if self.env.lang == 'ar_001' else
+            'Demobilisation of mobilisation plan'), request.reason)
         # Its progress is read anew (a computed field without dependencies keeps its value within one transaction).
         low_bed.invalidate_recordset(['status'])
         self.assertEqual(low_bed.status, 'requested')
@@ -509,7 +550,10 @@ class TestDemobilisation(TransactionCase):
         self.assertEqual(route.step_id.name, 'Plant sourcing')
         self.assertTrue(request._jakh_need_reviewed())
         # It waits: the plan is not demobilised until it is fulfilled or cancelled.
-        with self.assertRaisesRegex(UserError, 'Removal items not fulfilled yet: QA low-bed taking the cabins away'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'بنود إزالة لم تُنفّذ بعد: QA low-bed taking the cabins away'
+            if self.env.lang == 'ar_001' else
+            'Removal items not fulfilled yet: QA low-bed taking the cabins away')), self.cr.savepoint():
             plan.action_mark_demobilised()
 
     def test_mobilisation_reports_follow_the_plan_and_the_site(self):

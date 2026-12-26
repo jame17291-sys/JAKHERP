@@ -183,9 +183,9 @@ class TestJakhAssurance(TransactionCase):
         self.env.flush_all()
         self.assertEqual(drawing.read(['write_date', 'checksum', 'name'])[0], before)
         for change in ({'thumbnail': preview_png()}, {'raw': b'changed'}, {'name': 'Renamed.pdf'}):
-            with self.subTest(change=list(change)), self.assertRaisesRegex(ValidationError, 'immutable'), self.cr.savepoint():
+            with self.subTest(change=list(change)), self.assertRaisesRegex(ValidationError, ('لا يمكن تعديل الملفات' if self.env.lang == 'ar_001' else 'immutable')), self.cr.savepoint():
                 drawing.with_user(self.author).write(change)
-        with self.assertRaisesRegex(ValidationError, 'immutable'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('لا يمكن تعديل الملفات' if self.env.lang == 'ar_001' else 'immutable')), self.cr.savepoint():
             drawing.with_user(self.author).unlink()
         # A file on a draft may still get its preview.
         draft_file.with_user(self.author).write({'thumbnail': preview_png()})

@@ -82,7 +82,7 @@ class TestProjectParties(PortalCase):
         wizard = Wizard.create({'project_id': self.project.id, 'party_id': self.engineer.id, 'contact_name': 'Omar Engineer',
                                 'contact_email': 'omar.engineer@example.com', 'contact_lang': 'ar_001', 'level': 'reviewer',
                                 'send_invitation': True})
-        self.assertIn('RFIs', wizard.preview)
+        self.assertIn(('طلبات الاستيضاح' if self.env.lang == 'ar_001' else 'RFIs'), wizard.preview)
         wizard.action_apply()
         user = self.env['res.users'].search([('login', '=', 'omar.engineer@example.com')])
         self.assertTrue(user.share)
@@ -144,7 +144,7 @@ class TestProjectParties(PortalCase):
         self.env['jakh.project.party.member']._cron_expire()
         self.assertEqual(self.engineer_member.state, 'expired')
         self.assertTrue(self.client_member.expiry_warned)
-        self.assertTrue(self.employer.message_ids.filtered(lambda message: 'ends on' in (message.body or '')))
+        self.assertTrue(self.employer.message_ids.filtered(lambda message: ('ينتهي وصول' if self.env.lang == 'ar_001' else 'ends on') in (message.body or '')))
         self.assertFalse(self.env['jakh.project.party.member']._jakh_live(user=self.engineer_user, project=self.project))
 
     def test_a_party_appointed_from_a_later_date_is_not_live_yet(self):

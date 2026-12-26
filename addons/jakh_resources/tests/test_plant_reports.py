@@ -200,11 +200,11 @@ class TestPlantReports(TransactionCase):
         }
         for label, values in refusals.items():
             booking = self.booking(self.crane, **values)
-            with self.subTest(label), self.assertRaisesRegex(UserError, 'Lifting equipment|company plant'), self.cr.savepoint():
+            with self.subTest(label), self.assertRaisesRegex(UserError, 'معدات رفع|آليات الشركة' if self.env.lang == 'ar_001' else 'Lifting equipment|company plant'), self.cr.savepoint():
                 booking.with_user(self.pm).action_approve()
             self.assertEqual(booking.state, 'draft')
             booking.with_user(self.pm).action_cancel()
-        with self.assertRaisesRegex(UserError, 'valid until'):
+        with self.assertRaisesRegex(UserError, ('صالحة حتى' if self.env.lang == 'ar_001' else 'valid until')):
             self.booking(self.crane, operator_mode='own', operator_employee_id=self.lapsing.id).with_user(self.pm).action_approve()
         # Booked only while the certificate is valid, the same operator passes.
         short = self.booking(self.crane, end=dubai(date(2026, 11, 11)), operator_mode='own', operator_employee_id=self.lapsing.id)
@@ -218,7 +218,7 @@ class TestPlantReports(TransactionCase):
         renewal = {'employee_id': renewing.id, 'skill_type_id': self.certificates.id, 'skill_id': self.crane_licence.id,
                    'skill_level_id': self.certificates.skill_level_ids.id}
         gap = Skill.create({**renewal, 'valid_from': date(2026, 11, 12), 'valid_to': date(2027, 11, 11)})
-        with self.assertRaisesRegex(UserError, 'valid until'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('صالحة حتى' if self.env.lang == 'ar_001' else 'valid until')), self.cr.savepoint():
             self.booking(self.crane, operator_mode='own', operator_employee_id=renewing.id).with_user(self.pm).action_approve()
         gap.unlink()
         Skill.create({**renewal, 'valid_from': date(2026, 11, 11), 'valid_to': date(2027, 11, 10)})
@@ -231,18 +231,18 @@ class TestPlantReports(TransactionCase):
         towers = self.env.ref('jakh_resources.equipment_type_tower_cranes')
         self.assertFalse(towers._jakh_skills())
         tower = self.machine('QA reports tower crane', towers)
-        with self.assertRaisesRegex(UserError, 'company plant'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('آليات الشركة' if self.env.lang == 'ar_001' else 'company plant')), self.cr.savepoint():
             self.booking(tower, operator_mode='supplier').with_user(self.pm).action_approve()
         unchecked = self.booking(tower)
         unchecked.with_user(self.pm).action_approve()
         self.assertEqual(unchecked.state, 'approved')
-        self.assertIn('name no operator licence', ' '.join(unchecked.message_ids.mapped('body')))
+        self.assertIn(('أي رخصة مشغّل' if self.env.lang == 'ar_001' else 'name no operator licence'), ' '.join(unchecked.message_ids.mapped('body')))
         unchecked.with_user(self.pm).action_cancel()
         booking = self.booking(self.crane, operator_mode='own', operator_employee_id=self.certified.id)
         booking.with_user(self.pm).action_approve()
         self.assertEqual((booking.state, booking.operator_employee_id), ('approved', self.certified))
         # Another operator on the allocated booking is checked from today, and audited; the rest stays frozen.
-        with self.assertRaisesRegex(UserError, 'valid until'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('صالحة حتى' if self.env.lang == 'ar_001' else 'valid until')), self.cr.savepoint():
             booking.with_user(self.pm).write({'operator_employee_id': self.lapsing.id})
         booking.with_user(self.pm).write({'operator_employee_id': self.certified_two.id})
         events = self.env['jakh.audit.event'].search([('resource_model', '=', booking._name), ('resource_id', '=', booking.id),
@@ -256,7 +256,7 @@ class TestPlantReports(TransactionCase):
         self.booking(self.hired, operator_mode='supplier').with_user(self.pm).action_approve()
         # The inspection of lifting equipment: a booking running past it is refused; no date, no check (Phase 3).
         self.crane_two.jakh_inspection_valid_until = date(2026, 11, 15)
-        with self.assertRaisesRegex(UserError, 'inspection is valid until'):
+        with self.assertRaisesRegex(UserError, 'فحصها صالح حتى' if self.env.lang == 'ar_001' else 'inspection is valid until'):
             self.booking(self.crane_two, operator_mode='own', operator_employee_id=self.certified.id).with_user(self.pm).action_approve()
         self.crane_two.jakh_inspection_valid_until = date(2027, 5, 31)
         self.booking(self.crane_two, operator_mode='own', operator_employee_id=self.certified.id).with_user(self.pm).action_approve()
@@ -272,10 +272,10 @@ class TestPlantReports(TransactionCase):
                                          'date_to': date(2026, 11, 20), 'operator_mode': 'own'})]})
         line = request.line_ids
         line.with_user(self.plant).write({'source': 'own_fleet', 'source_resource_ids': [Command.set(self.crane_three.jakh_resource_ids.ids)]})
-        with self.assertRaisesRegex(UserError, 'Lifting equipment'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('معدات رفع' if self.env.lang == 'ar_001' else 'Lifting equipment')), self.cr.savepoint():
             line.with_user(self.plant)._jakh_check_sourcing()
         line.with_user(self.plant).write({'operator_employee_id': self.lapsing.id})
-        with self.assertRaisesRegex(UserError, 'valid until'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('صالحة حتى' if self.env.lang == 'ar_001' else 'valid until')), self.cr.savepoint():
             line.with_user(self.plant)._jakh_check_sourcing()
         line.with_user(self.plant).write({'operator_employee_id': self.certified.id})
         line.with_user(self.plant)._jakh_check_sourcing()
@@ -294,12 +294,12 @@ class TestPlantReports(TransactionCase):
             self.assertFalse(dialog._get_modifier('operator_employee_id', 'readonly'))
             dialog.operator_employee_id = self.certified_two
         self.assertEqual(line.operator_employee_id, self.certified_two)
-        with self.assertRaisesRegex(UserError, 'decided'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, 'تم البتّ' if self.env.lang == 'ar_001' else 'decided'), self.cr.savepoint():
             line.with_user(self.plant).write({'date_to': date(2026, 11, 25)})
         request.with_user(self.plant).action_fulfil()
         fulfilled = line.sudo().assignment_ids
         self.assertEqual((fulfilled.state, fulfilled.operator_mode, fulfilled.operator_employee_id), ('approved', 'own', self.certified_two))
-        with self.assertRaisesRegex(UserError, 'decided'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, 'تم البتّ' if self.env.lang == 'ar_001' else 'decided'), self.cr.savepoint():
             line.with_user(self.plant).write({'operator_employee_id': self.certified.id})
 
     # ------------------------------------------------------------------ Q05 utilisation from approved diaries
@@ -360,15 +360,15 @@ class TestPlantReports(TransactionCase):
             issue.with_user(self.plant).action_jakh_issue()
         # Only fuel, and only from the yard or a company store: never other stock, nor a project's site store (review fix).
         not_fuel = Fuel.with_user(self.stores).create({'equipment_id': self.crane.id, 'product_id': filter_.id, 'quantity': 1})
-        with self.assertRaisesRegex(UserError, 'is not fuel'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('ليس وقودًا' if self.env.lang == 'ar_001' else 'is not fuel')), self.cr.savepoint():
             not_fuel.with_user(self.stores).action_jakh_issue()
         self.project.with_user(self.director).action_jakh_create_store()
         from_site = Fuel.with_user(self.stores).create({'equipment_id': self.crane.id, 'product_id': diesel.id, 'quantity': 10,
                                                         'location_id': self.project.jakh_warehouse_id.lot_stock_id.id})
-        with self.assertRaisesRegex(UserError, 'site store'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('مخزن موقع' if self.env.lang == 'ar_001' else 'site store')), self.cr.savepoint():
             from_site.with_user(self.stores).action_jakh_issue()
         # R44: a draft issue is a record of its own; only the ERP administrator deletes it.
-        with self.assertRaisesRegex(AccessError, 'Ask an administrator to remove it'), self.cr.savepoint():
+        with self.assertRaisesRegex(AccessError, ('اطلب من المسؤول إزالته' if self.env.lang == 'ar_001' else 'Ask an administrator to remove it')), self.cr.savepoint():
             (not_fuel | from_site).with_user(self.stores).unlink()
         (not_fuel | from_site).sudo().unlink()
         issue.with_user(self.stores).action_jakh_issue()
@@ -395,7 +395,7 @@ class TestPlantReports(TransactionCase):
         self.booking(self.crane_two, operator_mode='own', operator_employee_id=self.certified.id).with_user(self.pm).action_approve()
         for machine in (self.crane_two, self.hired):
             refused = Fuel.with_user(self.stores).create({'equipment_id': machine.id, 'product_id': diesel.id, 'quantity': 50})
-            with self.subTest(machine=machine.name), self.assertRaisesRegex(UserError, 'material request'), self.cr.savepoint():
+            with self.subTest(machine=machine.name), self.assertRaisesRegex(UserError, 'طلب مواد للموقع' if self.env.lang == 'ar_001' else 'material request'), self.cr.savepoint():
                 refused.with_user(self.stores).action_jakh_issue()
         # Repair parts issued to the crane's maintenance request.
         team = self.env['maintenance.team'].create({'name': 'QA Repairs', 'company_id': self.company.id})
@@ -482,16 +482,34 @@ class TestPlantReports(TransactionCase):
         self.assertFalse({'hire_charged', 'hire_in_received'} & set(kpis))
         self.assertIn('hire_charged', {kpi['key'] for kpi in self.env['jakh.dashboard'].with_user(self.finance)._jakh_plant_hire_kpis('month')})
         reminders = {reminder['label']: reminder['count'] for reminder in centre['reminders']}
-        self.assertEqual((reminders['Requests waiting for sourcing'], reminders['Lifting equipment inspections lapsing within 30 days']), (1, 1))
+        self.assertEqual((reminders[(
+            'طلبات بانتظار تحديد المصدر'
+            if self.env.lang == 'ar_001' else
+            'Requests waiting for sourcing')], reminders[(
+            'فحوص معدات الرفع التي تنتهي خلال 30 يومًا'
+            if self.env.lang == 'ar_001' else
+            'Lifting equipment inspections lapsing within 30 days')]), (1, 1))
         # Lifting machine types naming no operator licence are listed, so the plant team sets them up (decision 14 checks
         # nothing without them); lifting gear has no operator, and mobile cranes name theirs.
-        unlicensed = next(reminder for reminder in centre['reminders'] if reminder['label'] == 'Lifting equipment types naming no operator licence')
+        unlicensed = next(reminder for reminder in centre['reminders'] if reminder['label'] == (
+            'أنواع معدات الرفع التي لا تسمّي رخصة مشغّل'
+            if self.env.lang == 'ar_001' else
+            'Lifting equipment types naming no operator licence'))
         listed = self.env['maintenance.equipment.category'].search(unlicensed['domain'])
         self.assertIn(self.env.ref('jakh_resources.equipment_type_tower_cranes'), listed)
         self.assertFalse((self.cranes | self.env.ref('jakh_resources.equipment_type_slings')) & listed)
         self.assertEqual(unlicensed['count'], len(listed))
         labels = [row['label'] for row in centre['reports']]
-        self.assertLessEqual({'Plant utilisation and idle', 'Hire-ins', 'Equipment and tool requests', 'Tool and returnable custody'}, set(labels))
+        self.assertLessEqual({(
+            'استخدام الآليات والتوقف'
+            if self.env.lang == 'ar_001' else
+            'Plant utilisation and idle'), ('الاستئجار الخارجي' if self.env.lang == 'ar_001' else 'Hire-ins'), (
+            'طلبات المعدات والأدوات'
+            if self.env.lang == 'ar_001' else
+            'Equipment and tool requests'), (
+            'عهدة الأدوات والمواد القابلة للإرجاع'
+            if self.env.lang == 'ar_001' else
+            'Tool and returnable custody')}, set(labels))
         # The reports reach their designations; recovery and cost by machine only people with financial data.
         menus = {key: self.env.ref('jakh_resources.menu_plant_' + key).id
                  for key in ('utilisation', 'recovery', 'cost_by_machine', 'custody', 'recharge_log')}

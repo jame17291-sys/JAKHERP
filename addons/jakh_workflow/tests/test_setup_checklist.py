@@ -84,11 +84,11 @@ class TestSetupChecklist(TransactionCase):
 
     def test_view_as_account_is_never_a_team_member(self):
         setup = self.setup.with_user(self.director)
-        with self.assertRaisesRegex(ValidationError, 'View-as'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('العرض بصفة' if self.env.lang == 'ar_001' else 'View-as')), self.cr.savepoint():
             setup.write({'team_line_ids': [Command.create({'role': 'project_manager', 'user_id': self.persona_pm.id})]})
         setup.write({'team_line_ids': [Command.create({'role': 'site_engineer', 'user_id': self.engineer.id})]})
         line = setup.team_line_ids
-        with self.assertRaisesRegex(ValidationError, 'Demo · Storekeeper'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('Demo · أمين المخزن' if self.env.lang == 'ar_001' else 'Demo · Storekeeper')), self.cr.savepoint():
             line.write({'user_id': self.persona_store.id})
         # The picker never offers one.
         domain = self.env['jakh.project.onboarding.team'].fields_get(['user_id'])['user_id']['domain']
@@ -98,7 +98,7 @@ class TestSetupChecklist(TransactionCase):
         self.assertIn(self.colleague_pm, offered)
         # A team written before R44 that still names one is refused when applied: the project keeps its manager.
         self.legacy_line(setup, 'project_manager', self.persona_pm)
-        with self.assertRaisesRegex(ValidationError, 'Demo · Project Manager'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('Demo · مدير المشروع' if self.env.lang == 'ar_001' else 'Demo · Project Manager')), self.cr.savepoint():
             setup.action_apply_team()
         self.project.invalidate_recordset()
         self.assertEqual(self.project.user_id, self.director)
@@ -112,22 +112,31 @@ class TestSetupChecklist(TransactionCase):
     def test_summary_and_starting_point(self):
         setup = self.setup.with_user(self.director)
         self.assertEqual((setup.step_project, setup.step_mobilise, setup.progress), ('done', 'todo', 17))
-        self.assertEqual(setup.progress_summary, '1 of 6 steps done')
-        self.assertEqual(setup.start_summary, 'Started as an existing or direct project')
+        self.assertEqual(setup.progress_summary, ('أُنجزت 1 من 6 خطوات' if self.env.lang == 'ar_001' else '1 of 6 steps done'))
+        self.assertEqual(setup.start_summary, (
+            'بدأ كمشروع قائم أو مباشر'
+            if self.env.lang == 'ar_001' else
+            'Started as an existing or direct project'))
         self.env['res.lang']._activate_lang('ar_001')
         self.assertEqual(setup.with_context(lang='ar_001').progress_summary, 'أُنجزت 1 من 6 خطوات')
         setup.action_mobilisation_not_needed()
         setup.invalidate_recordset()
         self.assertEqual((setup.step_mobilise, setup.progress), ('na', 20))
-        self.assertEqual(setup.progress_summary, '1 of 5 steps done, 1 not applicable')
+        self.assertEqual(setup.progress_summary, (
+            'أُنجزت 1 من 5 خطوات، و1 لا تنطبق'
+            if self.env.lang == 'ar_001' else
+            '1 of 5 steps done, 1 not applicable'))
         client = self.env['res.partner'].create({'name': 'QA set-up client'})
         estimate = self.env['jakh.estimate'].with_user(self.director).create({
             'title': 'QA set-up tender study', 'partner_id': client.id, 'company_id': self.company.id})
         tender = self.env['jakh.project.onboarding'].with_user(self.director).create({'path': 'tender', 'estimate_id': estimate.id})
-        self.assertEqual(tender.start_summary, 'Started from a won tender: %s' % estimate.name)
+        self.assertEqual(tender.start_summary, (
+            'بدأ من مناقصة فائزة: %s'
+            if self.env.lang == 'ar_001' else
+            'Started from a won tender: %s') % estimate.name)
         self.assertEqual(tender.with_context(lang='ar_001').start_summary, 'بدأ من مناقصة فائزة: %s' % estimate.name)
         self.assertEqual(self.env['jakh.project.onboarding'].with_user(self.director).create({'path': 'tender'}).start_summary,
-                         'Started from a won tender')
+                         ('بدأ من مناقصة فائزة' if self.env.lang == 'ar_001' else 'Started from a won tender'))
 
     def test_form_compiles_in_both_languages_with_every_control(self):
         self.env['res.lang']._activate_lang('ar_001')

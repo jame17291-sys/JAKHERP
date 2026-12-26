@@ -398,7 +398,7 @@ class TestMonthEnd(TransactionCase):
                                context={'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True})
         reader.with_context(_jakh_access_apply=_APPLY_TOKEN).write({'jakh_access_managed': True, 'jakh_access_readonly': True})
         latest = september.pack_xlsx_id
-        with self.assertRaisesRegex(AccessError, 'read-only'), self.cr.savepoint():
+        with self.assertRaisesRegex(AccessError, ('للقراءة فقط' if self.env.lang == 'ar_001' else 'read-only')), self.cr.savepoint():
             september.with_user(reader).action_prepare_pack()
         with self.assertRaises(AccessError), self.cr.savepoint():
             self.env['jakh.month.end.pack'].with_user(reader).create({'project_id': self.project.id, 'period': SEPTEMBER})

@@ -223,22 +223,25 @@ class TestResourceCharges(TransactionCase):
         snapshot = self.env['jakh.cost.snapshot'].with_user(self.finance)._take(self.project, date(2026, 9, 30))
         snapshot.action_approve()
         sections = snapshot.with_user(self.pm)._jakh_pack_payload()['sections']
-        plant = next(section for section in sections if section['title'] == 'Internal hire charges')
+        plant = next(section for section in sections if section['title'] == ('رسوم التأجير الداخلي' if self.env.lang == 'ar_001' else 'Internal hire charges'))
         self.assertEqual([(row['equipment_id'], row['period_start'], row['quantity'], row['amount'], row['state']) for row in plant['rows']],
-                         [(self.crane.name, date(2026, 9, 16), 0.5, 15500, 'Waiting for Finance')])
+                         [(self.crane.name, date(2026, 9, 16), 0.5, 15500, ('بانتظار المالية' if self.env.lang == 'ar_001' else 'Waiting for Finance'))])
         # The total is what Finance accepted, the part in the project's actual cost: a charge still waiting is listed only.
-        self.assertEqual((plant['total']['equipment_id'], plant['total']['amount']), ('Accepted by Finance', 0))
+        self.assertEqual((plant['total']['equipment_id'], plant['total']['amount']), (('مقبول من المالية' if self.env.lang == 'ar_001' else 'Accepted by Finance'), 0))
         self.Charges.search([('project_id', '=', self.project.id)]).feed_id.with_user(self.finance).action_accept()
         self.env.invalidate_all()
         plant = next(section for section in snapshot.with_user(self.pm)._jakh_pack_payload()['sections']
-                     if section['title'] == 'Internal hire charges')
-        self.assertEqual(([row['state'] for row in plant['rows']], plant['total']['amount']), (['Accepted'], 15500))
+                     if section['title'] == ('رسوم التأجير الداخلي' if self.env.lang == 'ar_001' else 'Internal hire charges'))
+        self.assertEqual(([row['state'] for row in plant['rows']], plant['total']['amount']), ([('مقبول' if self.env.lang == 'ar_001' else 'Accepted')], 15500))
         for user in (self.plant, self.engineer):
             with self.subTest(user=user.login), self.assertRaises(AccessError), self.cr.savepoint():
                 snapshot.with_user(user).action_prepare_pack()
         snapshot.with_user(self.pm).action_prepare_pack()
         with ZipFile(io.BytesIO(bytes(snapshot.pack_xlsx_id.raw))) as archive:
-            self.assertIn('name="Internal hire charges"', archive.read('xl/workbook.xml').decode())
+            self.assertIn((
+            'name="رسوم التأجير الداخلي"'
+            if self.env.lang == 'ar_001' else
+            'name="Internal hire charges"'), archive.read('xl/workbook.xml').decode())
             self.assertIn('QA charged crane', archive.read('xl/sharedStrings.xml').decode())
 
     def test_hourly_machines_charge_approved_diary_hours_and_confirmed_standby(self):
@@ -278,9 +281,15 @@ class TestResourceCharges(TransactionCase):
         with self.assertRaises(UserError), self.cr.savepoint():
             Decide.create({'idle_cause': 'waiting'}).action_apply()
         Decide.create({'idle_cause': 'client'}).action_apply()
-        todo = unclaimed.activity_ids.filtered(lambda activity: activity.summary == 'Client-caused standby to claim')
+        todo = unclaimed.activity_ids.filtered(lambda activity: activity.summary == (
+            'انتظار بسبب العميل للمطالبة به'
+            if self.env.lang == 'ar_001' else
+            'Client-caused standby to claim'))
         self.assertEqual(todo.user_id, self.pm)
-        self.assertFalse(standby.activity_ids.filtered(lambda activity: activity.summary == 'Client-caused standby to claim'))
+        self.assertFalse(standby.activity_ids.filtered(lambda activity: activity.summary == (
+            'انتظار بسبب العميل للمطالبة به'
+            if self.env.lang == 'ar_001' else
+            'Client-caused standby to claim')))
         self.assertEqual(standby.equipment_line_ids.cause_confirmed_by, self.plant)
         # One month charged: approved worked hours at the rate, confirmed standby at the standby rate, and
         # idle time for lack of work not at all (decision 7).
@@ -450,7 +459,10 @@ class TestResourceCharges(TransactionCase):
         self.assertEqual((booking.state, booking.actual_cost, booking.actual_feed_id, self.committed(booking)),
                          ('completed', 40000, charge.feed_id, 40000))
         # Finance's reason stays with Finance: the plant team reads the charge, never the reason (decision 2).
-        self.assertEqual(charge.with_user(self.plant).read(['reason'])[0]['reason'], 'Actual cost set by Finance')
+        self.assertEqual(charge.with_user(self.plant).read(['reason'])[0]['reason'], (
+            'تكلفة فعلية حددتها المالية'
+            if self.env.lang == 'ar_001' else
+            'Actual cost set by Finance'))
         charge.feed_id.with_user(self.finance).action_accept()
         fact = self.Entry.search([('source_model', '=', 'jakh.project.actual.feed'), ('source_id', '=', charge.feed_id.id)])
         self.assertEqual((fact.amount, fact.equipment_id), (40000, self.crane))
@@ -466,7 +478,7 @@ class TestResourceCharges(TransactionCase):
         self.prepare()
         self.assertFalse(booking.charge_ids)
         booking.with_user(self.pm).write({'completion_reference': 'QA crane log August to October'})
-        with self.assertRaisesRegex(UserError, 'actual hours'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('الساعات الفعلية' if self.env.lang == 'ar_001' else 'actual hours')), self.cr.savepoint():
             booking.with_user(self.pm).action_prepare_actual()
         # The actual hours entered are the booking's: less the diary hours, on the last month no diary covers.
         booking.with_user(self.pm).write({'actual_hours': 300})
