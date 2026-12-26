@@ -953,7 +953,13 @@ class JakhDesignerAutomation(models.Model):
         try:
             catalog = runner.env['jakh.designer.report']._field_catalog(self.target_model)
             domain = self._company_domain() + runner._condition_domain(catalog, spec['conditions'], spec['match'])
-            matched = runner._target_records().search([('id', 'in', records.ids)] + domain)
+            target = runner._target_records()
+            # Check interactive safeguards against the translation being saved.
+            # Retain the owner's permissions and company scope for the search.
+            if person and event in ('create', 'save') and any(
+                    action['kind'] in ('warning', 'block') for action in spec['actions']):
+                target = target.with_context(lang=records.env.lang or runner.env.lang)
+            matched = target.search([('id', 'in', records.ids)] + domain)
         except (AccessError, ValidationError):
             self._pause('checks')
             return

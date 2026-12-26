@@ -61,7 +61,7 @@ class TestPlantCategories(TransactionCase):
         self.assertEqual(cranes.jakh_parent_id, lifting)
         self.assertEqual((cranes._jakh_tracking_class(), cranes._jakh_cost_type()), ('heavy_plant', 'equipment'))
         self.assertFalse(lifting.company_id, 'Seeded categories are shared by every company')
-        self.assertEqual(cranes._jakh_capabilities().mapped('unit'), ['t', 'm'])
+        self.assertEqual(cranes._jakh_capabilities().mapped('unit'), ['طن', 'م'] if self.env.lang == 'ar_001' else ['t', 'm'])
         self.assertEqual(cranes._jakh_capabilities()[:1].with_context(lang='ar_001').unit, 'طن')
         cabins = self.env.ref('jakh_resources.equipment_type_cabins')
         self.assertEqual((cabins._jakh_tracking_class(), cabins._jakh_cost_type()), ('temporary_facility', 'preliminaries'))
@@ -125,7 +125,7 @@ class TestPlantCategories(TransactionCase):
         self.assertEqual(crane.jakh_tracking_class, 'heavy_plant')
         self.assertIn(capacity, crane.jakh_capability_option_ids)
         crane.write({'jakh_capability_value_ids': [Command.create({'capability_id': capacity.id, 'value': 60})]})
-        self.assertEqual((crane.jakh_capability_value_ids.value, crane.jakh_capability_value_ids.unit), (60, 't'))
+        self.assertEqual((crane.jakh_capability_value_ids.value, crane.jakh_capability_value_ids.unit), (60, 'طن' if self.env.lang == 'ar_001' else 't'))
         Value = self.env['jakh.equipment.capability.value'].with_user(self.equipment_manager)
         with self.assertRaises(ValidationError), self.cr.savepoint():
             Value.create({'equipment_id': crane.id, 'capability_id': output.id, 'value': 100})
@@ -139,7 +139,7 @@ class TestPlantCategories(TransactionCase):
         # a category that does not have the capability.
         with self.assertRaises(ValidationError), self.cr.savepoint():
             capacity.with_user(self.equipment_manager).write({'unit': 'kg'})
-        capacity.with_user(self.equipment_manager).write({'unit': 't', 'name': 'Rated lifting capacity'})
+        capacity.with_user(self.equipment_manager).with_context(lang='en_US').write({'unit': 't', 'name': 'Rated lifting capacity'})
         with self.assertRaises(ValidationError), self.cr.savepoint():
             crane.write({'category_id': self.env.ref('jakh_resources.equipment_type_excavators').id})
         with self.assertRaises(ValidationError), self.cr.savepoint():

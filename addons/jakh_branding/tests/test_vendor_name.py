@@ -71,7 +71,7 @@ class VendorNameTests(TransactionCase):
                         found.append((lang, model, name))
         self.assertEqual(found, [])
         licence = dict(self.env['ir.module.module'].fields_get(['license'])['license']['selection'])
-        self.assertIn('Odoo Proprietary License v1.0', licence.values(), 'licence names are legal identities, unchanged')
+        self.assertIn('رخصة ملكية أودو V1.0' if self.env.lang == 'ar_001' else 'Odoo Proprietary License v1.0', licence.values(), 'licence names are legal identities, unchanged')
 
     def test_error_message_keeps_its_type_and_arguments(self):
         error = UserError('Odoo is currently processing another module operation.')

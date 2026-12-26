@@ -228,7 +228,7 @@ class TestMobilisation(TransactionCase):
         request_route = self.route(request)
         skipped = request_route.decision_ids.filtered(lambda decision: decision.decision == 'skipped')
         self.assertEqual(skipped.step_name, 'Project manager review')
-        self.assertIn('mobilisation plan', skipped.comment)
+        self.assertIn('خطة تعبئة وحشد' if self.env.lang == 'ar_001' else 'mobilisation plan', skipped.comment)
         self.assertEqual(request_route.step_id.name, 'Plant sourcing')
         self.assertIn(self.plant, request_route._current_approvers())
         self.assertTrue(request._jakh_need_reviewed())

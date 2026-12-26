@@ -66,7 +66,7 @@ class TestProjectExpenses(TestExpenseCommon):
         credit = move._reverse_moves([{'date': fields.Date.today(), 'invoice_date': fields.Date.today()}], cancel=False)
         cost = credit.invoice_line_ids.filtered('expense_id')
         cost.write({'price_unit': 120})
-        with self.assertRaisesRegex(UserError, 'remaining posted cost'), self.cr.savepoint(): credit.action_post()
+        with self.assertRaisesRegex(UserError, 'التكلفة المرحلة المتبقية' if self.env.lang == 'ar_001' else 'remaining posted cost'), self.cr.savepoint(): credit.action_post()
         self.assertEqual(len(self.facts()), 1)
         cost.write({'price_unit': 100})
         credit.action_post()

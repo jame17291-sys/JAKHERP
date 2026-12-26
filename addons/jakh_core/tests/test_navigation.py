@@ -242,7 +242,7 @@ class TestJakhNavigation(TransactionCase):
         found = Search.jakh_search('Marina Tower')
         self.assertIn(('project.project', project.id), {(row['model'], row['id']) for row in found})
         row = next(row for row in found if row['id'] == project.id and row['model'] == 'project.project')
-        self.assertEqual((row['type'], row['prefix'], row['icon']), ('Project', 'prj', 'assignment'))
+        self.assertEqual((row['type'], row['prefix'], row['icon']), ('المشروع' if self.env.lang == 'ar_001' else 'Project', 'prj', 'assignment'))
         self.assertIn(project.id, [row['id'] for row in Search.jakh_search('٧٧٣١') if row['model'] == 'project.project'],
                       'Arabic-Indic digits find the same document')
         scoped = Search.jakh_search('prj: 7731')

@@ -36,6 +36,9 @@ class TestActivityClock(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # Existing demonstration reminders would change the exact clock totals.
+        # Archive them only inside this class's rolled-back test transaction.
+        cls.env['mail.activity'].search([('active', '=', True)]).write({'active': False})
         Company = cls.env['res.company']
         cls.company_a = cls.env.company
         cls.company_b = Company.create({'name': 'QA Clock Sandstone B'})

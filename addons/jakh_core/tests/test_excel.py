@@ -95,7 +95,7 @@ class TestExcelTransfer(TransactionCase):
         sheet.append([None, 'QA Excel Tower', 'X1', 'Substructure', 10, None, 'QA-XL-CON', 1000])
         sheet.append([None, 'qa excel tower', 'X1.1', 'Piles', 20, 'X1', None, 400])
         upload(transfer, book)
-        self.assertIn('2 new', preview_and_import(transfer))
+        self.assertIn(('2 جديد' if self.env.lang == 'ar_001' else '2 new'), preview_and_import(transfer))
         parent, child = self.wbs()
         self.assertEqual((parent.code, parent.state, parent.cost_code_id, parent.budget_amount), ('X1', 'draft', self.cost_code, 1000))
         self.assertEqual((child.parent_id, child.budget_amount), (parent, 400))
@@ -105,7 +105,10 @@ class TestExcelTransfer(TransactionCase):
         exported = rows(book['WBS'])
         self.assertEqual(sorted(row[0] for row in exported if row[1] == 'QA Excel Tower'), sorted([parent.id, child.id]))
         upload(again, book)
-        self.assertIn('0 new, 0 updated, 2 unchanged', preview_and_import(again))
+        self.assertIn((
+            '0 جديد، 0 محدَّث، 2 دون تغيير'
+            if self.env.lang == 'ar_001' else
+            '0 new, 0 updated, 2 unchanged'), preview_and_import(again))
         # By ID: a new name. By code (no ID): a new budget, not a duplicate.
         third = self.transfer(self.director, 'wbs', record_ids=[parent.id, child.id])
         book = download(third)
@@ -117,7 +120,7 @@ class TestExcelTransfer(TransactionCase):
                 row[0].value = None
                 row[7].value = 450
         upload(third, book)
-        self.assertIn('0 new, 2 updated', preview_and_import(third))
+        self.assertIn(('0 جديد، 2 محدَّث' if self.env.lang == 'ar_001' else '0 new, 2 updated'), preview_and_import(third))
         self.assertEqual((parent.name, child.budget_amount, len(self.wbs())), ('Substructure works', 450, 2))
 
     def test_budget_lines_import_with_their_wbs_line(self):
@@ -127,7 +130,7 @@ class TestExcelTransfer(TransactionCase):
         sheet = book['WBS budget lines']
         sheet.append([None, 'QA-XL-BL', 'Ready-mix concrete', 'Material', 'QA-XL-CON', None, None, 20, 30])
         upload(transfer, book)
-        self.assertIn('1 new', preview_and_import(transfer))
+        self.assertIn(('1 جديد' if self.env.lang == 'ar_001' else '1 new'), preview_and_import(transfer))
         line = wbs.budget_line_ids
         self.assertEqual((line.cost_type, line.cost_code_id, line.amount), ('material', self.cost_code, 600))
         wbs.with_user(self.director).action_release()
@@ -139,7 +142,7 @@ class TestExcelTransfer(TransactionCase):
         upload(again, book)
         again.action_preview()
         self.assertFalse(again.can_import)
-        self.assertIn('no longer a draft', again.result)
+        self.assertIn(('لم يعد هذا السجل مسودة' if self.env.lang == 'ar_001' else 'no longer a draft'), again.result)
 
     def test_preview_keeps_nothing_and_one_bad_row_blocks_the_import(self):
         transfer = self.transfer(self.director, 'wbs', include_existing=False)
@@ -152,10 +155,19 @@ class TestExcelTransfer(TransactionCase):
         upload(transfer, book)
         transfer.action_preview()
         self.assertFalse(transfer.can_import)
-        self.assertIn('1 new', transfer.result)
-        self.assertIn('WBS row 4: Budget must be a number.', transfer.result)
-        self.assertIn('WBS row 5: Parent code: “NOPE” was not found.', transfer.result)
-        self.assertIn('WBS row 6: Project: “QA Excel Abroad” was not found.', transfer.result)
+        self.assertIn(('1 جديد' if self.env.lang == 'ar_001' else '1 new'), transfer.result)
+        self.assertIn((
+            'هيكل تجزئة العمل الصف 4: يجب أن يكون Budget رقمًا.'
+            if self.env.lang == 'ar_001' else
+            'WBS row 4: Budget must be a number.'), transfer.result)
+        self.assertIn((
+            'هيكل تجزئة العمل الصف 5: Parent code: لم يُعثر على «NOPE».'
+            if self.env.lang == 'ar_001' else
+            'WBS row 5: Parent code: “NOPE” was not found.'), transfer.result)
+        self.assertIn((
+            'هيكل تجزئة العمل الصف 6: Project: لم يُعثر على «QA Excel Abroad».'
+            if self.env.lang == 'ar_001' else
+            'WBS row 6: Project: “QA Excel Abroad” was not found.'), transfer.result)
         self.assertFalse(self.wbs(), 'the preview kept nothing')
         transfer.reviewed = True
         with self.assertRaises(UserError):
@@ -169,14 +181,17 @@ class TestExcelTransfer(TransactionCase):
         book = download(transfer)
         upload(transfer, book)
         transfer.action_preview()
-        self.assertIn('1 unchanged', transfer.result)   # the released WBS, untouched
+        self.assertIn(('1 دون تغيير' if self.env.lang == 'ar_001' else '1 unchanged'), transfer.result)   # the released WBS, untouched
         sheet = book['WBS']
         for row in sheet.iter_rows(min_row=3):
             if row[0].value == released.id:
                 row[7].value = 99
         upload(transfer, book)
         transfer.action_preview()
-        self.assertIn('This record is no longer a draft', transfer.result)
+        self.assertIn((
+            'لم يعد هذا السجل مسودة'
+            if self.env.lang == 'ar_001' else
+            'This record is no longer a draft'), transfer.result)
         self.assertEqual(released.budget_amount, 5)
 
     def test_choices_accept_english_or_arabic_labels_and_yes_no(self):
@@ -190,7 +205,10 @@ class TestExcelTransfer(TransactionCase):
         sheet.append([None, 'QA-XL-C', 'C', None, 'not a type', 'maybe'])
         upload(transfer, book)
         transfer.action_preview()
-        self.assertIn('“not a type” is not one of the choices', transfer.result)
+        self.assertIn((
+            '«not a type» ليست من الخيارات المتاحة'
+            if self.env.lang == 'ar_001' else
+            '“not a type” is not one of the choices'), transfer.result)
         sheet.delete_rows(5)
         upload(transfer, book)
         preview_and_import(transfer)
@@ -218,17 +236,20 @@ class TestExcelTransfer(TransactionCase):
         director_book['WBS'].append([None, 'QA Excel Tower', 'P1', 'Priced', None, None, None, 7])
         upload(transfer, director_book)
         transfer.action_preview()
-        self.assertIn('the column Budget was ignored', transfer.result)
+        self.assertIn((
+            'تم تجاهل العمود Budget'
+            if self.env.lang == 'ar_001' else
+            'the column Budget was ignored'), transfer.result)
 
     def test_formulas_and_other_files_are_refused(self):
         transfer = self.transfer(self.director, 'wbs', include_existing=False)
         book = download(transfer)
         book['WBS'].append([None, 'QA Excel Tower', 'F1', 'Formula', None, None, None, '=1+1'])
         upload(transfer, book)
-        with self.assertRaisesRegex(UserError, 'formula'):
+        with self.assertRaisesRegex(UserError, ('معادلة' if self.env.lang == 'ar_001' else 'formula')):
             transfer.action_preview()
         transfer.write({'upload': BinaryBytes(b'not a workbook'), 'filename': 'notes.xlsx'})
-        with self.assertRaisesRegex(UserError, 'not a readable XLSX'):
+        with self.assertRaisesRegex(UserError, ('ليس ملف XLSX قابلًا للقراءة' if self.env.lang == 'ar_001' else 'not a readable XLSX')):
             transfer.action_preview()
 
     def test_other_companies_are_neither_exported_nor_changed(self):
@@ -238,7 +259,10 @@ class TestExcelTransfer(TransactionCase):
         book['WBS'].append([self.foreign_wbs.id, 'QA Excel Tower', 'QA-XL-AWAY', 'Taken over', None, None, None, None])
         upload(transfer, book)
         transfer.action_preview()
-        self.assertIn('No record with JAKH ID %s in this company' % self.foreign_wbs.id, transfer.result)
+        self.assertIn((
+            'لا يوجد سجل بمعرّف JAKH رقم %s في هذه الشركة'
+            if self.env.lang == 'ar_001' else
+            'No record with JAKH ID %s in this company') % self.foreign_wbs.id, transfer.result)
 
     def test_downloads_and_imports_are_audited(self):
         transfer = self.transfer(self.director, 'wbs', include_existing=False)

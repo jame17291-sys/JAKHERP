@@ -128,7 +128,7 @@ class Dashboard(models.AbstractModel):
         return {
             'kpis': [kpi for kpi in kpis if kpi], 'gauges': gauges, 'chart': chart,
             'reminders': self._jakh_reminders(reminders, scope), 'reports': self._jakh_reports(reports),
-            'notice': self.env._('People, attendance and project time of the active company, within your access. Payroll and WPS stay with the specialist payroll system.'),
+            'notice': self.env._('People, attendance and project time of the active company, within your access. Access to Payroll and WPS depends on your role.'),
         }
 
     @api.model

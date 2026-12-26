@@ -98,7 +98,7 @@ class TestViewAsDashboards(HttpCase):
         self.record(cfo=self.colleague.id)
         self.authenticate('qa.dash.admin', 'qa.dash.admin.pass')
         self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'cfo'})
-        self.assertEqual(self.make_jsonrpc_request('/web/session/get_session_info')['jakh_view_as']['preset'], self.preset.name)
+        self.assertEqual(self.make_jsonrpc_request('/web/session/get_session_info')['jakh_view_as']['preset'], self.preset.with_context(lang=self.colleague.lang).name)
         self.colleague.lang = 'ar_001'   # the persona's language switched, as the language button does
         self.assertEqual(self.make_jsonrpc_request('/web/session/get_session_info')['jakh_view_as']['preset'], 'المدير المالي')
         self.colleague.lang = 'en_US'

@@ -73,9 +73,9 @@ class TestChatterHistory(TransactionCase):
         counts = history.apply(line, {line.id: planned}, self.owner, lambda record, label: 'Setup: ' + label)
         self.assertEqual(counts, {'created': 1, 'statuses': 1, 'setup': 0})
         created, released = self.messages(line)
-        self.assertEqual((created.author_id, history.plain(created.body)), (self.manager.partner_id, line._creation_message()))
+        self.assertEqual((created.author_id, history.plain(created.body)), (self.manager.partner_id, line.with_context(lang='en_US')._creation_message()))
         self.assertLess(abs((created.date - line.create_date).total_seconds()), 1, 'at its creation time')
-        label = line._fields['state']._description_string(self.env)
+        label = line._fields['state']._description_string(line.with_context(lang='en_US').env)
         self.assertEqual((released.author_id, released.message_type, history.plain(released.body)),
                          (self.manager.partner_id, 'tracking', 'Draft → Released (%s)' % label))
         self.assertLess(abs((released.date - event.create_date).total_seconds()), 1, 'at the time of the business event')

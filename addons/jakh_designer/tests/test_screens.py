@@ -174,7 +174,10 @@ class TestScreens(TransactionCase):
         # Taking the editing role away pauses the rule instead of failing every five minutes.
         owner.write({'group_ids': [Command.unlink(quality.id)]})
         result = Rules.run_rule_now(rule['id'])
-        self.assertEqual(result['last_error'], 'The rule no longer passes its checks; rule paused.')
+        self.assertEqual(result['last_error'], (
+            'لم تعد القاعدة تجتاز فحوصها؛ أُوقفت القاعدة مؤقتاً.'
+            if self.env.lang == 'ar_001' else
+            'The rule no longer passes its checks; rule paused.'))
         self.assertFalse(Rules.browse(rule['id']).enabled)
 
     def test_republish_changes_access_menu_and_labels_and_hide_keeps_records(self):
@@ -202,7 +205,10 @@ class TestScreens(TransactionCase):
 
     def test_plant_coordination_can_keep_a_screen(self):
         groups = {item['key']: item['label'] for item in self._api().get_screen_catalog()['groups']}
-        self.assertEqual(groups['plant'], 'Plant and equipment coordination')
+        self.assertEqual(groups['plant'], (
+            'تنسيق الآليات والمعدات'
+            if self.env.lang == 'ar_001' else
+            'Plant and equipment coordination'))
         api, screen = self._published(readers=('plant', 'storekeeper'), editors=('plant',))
         model = screen['model']
         row = api.browse(screen['id'])
