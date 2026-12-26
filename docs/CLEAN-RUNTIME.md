@@ -1,6 +1,6 @@
 # Clean JAKH source runtime
 
-The maintained repository is the single source of truth. The clean builder assembles its thirteen JAKH addons and the required native engine into one source directory. Optional app implementations outside the current contracting scope are absent from that directory. The verified upstream archive remains an immutable rebuild/recovery input, outside the active runtime.
+The maintained repository is the single source of truth. The clean builder assembles its fifteen JAKH addons and the required native engine into one source directory. Optional app implementations outside the current contracting scope are absent from that directory. The verified upstream archive remains an immutable rebuild/recovery input, outside the active runtime.
 
 ## Build once, from the reviewed source
 
@@ -18,7 +18,7 @@ The resulting source has:
 
 ```text
 jakh-clean-runtime/
-  addons/                         thirteen maintained JAKH addons
+  addons/                         fifteen maintained JAKH addons
   vendor/jakh_erp/                 required native engine and dependency addons
   vendor/odoo/                    intentional import/CLI compatibility entry
   bootstrap_addons/               inert fresh-install identities/assets/notices
@@ -32,7 +32,7 @@ Serve only the two operational addon roots: `vendor/jakh_erp/addons` and `addons
 
 ## Scope decisions from the hidden-feature audit
 
-`deploy/runtime-modules.json` records 160 supported installed modules and the reasons for 20 explicit optional exclusions. Dependency closure preserves every required model, access rule, asset and bridge module. An exclusion that conflicts with the installed inventory or a transitive dependency stops the build before it creates output. Installed data is never silently uninstalled to satisfy a cleanup list.
+`deploy/runtime-modules.json` records 172 supported installed modules and the reasons for 19 explicit optional exclusions. Dependency closure preserves every required model, access rule, asset and bridge module. An exclusion that conflicts with the installed inventory or a transitive dependency stops the build before it creates output. Installed data is never silently uninstalled to satisfy a cleanup list.
 
 | Optional source removed from the runtime | Decision |
 |---|---|
@@ -42,9 +42,10 @@ Serve only the two operational addon roots: `vendor/jakh_erp/addons` and `addons
 | `website_slides` | Internal JAKH training/induction and native Survey assessments already provide the reviewed learning workflow. |
 | `repair` | Existing JAKH maintenance parts issues/returns preserve stock, equipment and costs; avoid a second repair engine. |
 | `mrp`, `project_mrp` | Fabrication/precast/manufacturing needs a separately reviewed scope. |
-| `hr_recruitment` | Applicant tracking is outside the current internal HR/Jisr boundary. This can be reviewed later if needed. |
 | `google_calendar`, `microsoft_calendar` | Calendar synchronization is not enrolled. Native calendar and operational mail adapters remain. |
 | `base_automation`, `data_recycle` | Preserve JAKH's bounded automations/approvals and controlled evidence; no second unrestricted automation or deletion engine. |
+
+HR-23 includes internal recruitment (`hr_recruitment`), attachment indexing and the recruitment skills and SMS bridges. Public job posting remains excluded. Inclusion of a bridge does not authorize outbound messages.
 
 The allowlist also omits other unused modules and optional bridges, not just the named audit items. This does not mean every omitted capability could never be useful. A future requirement needs an explicit inventory/policy change and its own integration tests.
 
@@ -58,7 +59,7 @@ The native accounting/project test packages import mail sample constants from `t
 
 ## One build path and validation
 
-The Docker source-build stage calls the same clean builder. Fresh container initialization reads the complete runtime inventory rather than the old hardcoded eight-addon list. CI builds the cleaned canonical runtime, installs the full inventory into a new synthetic database and runs all thirteen JAKH addons' tests there. This validates the source actually being shipped.
+The Docker source-build stage calls the same clean builder. Fresh container initialization reads the complete runtime inventory rather than the old hardcoded eight-addon list. CI builds the cleaned canonical runtime, installs the full inventory into a new synthetic database and runs all fifteen JAKH addons' tests there. This validates the source actually being shipped.
 
 Canonical runtime metadata receipts are explicitly admitted by the staging validator; arbitrary top-level scripts, changed hashes, missing files, unsafe paths, undeclared addon manifests and missing installed dependencies remain rejected. The native RTL compiler health check supports both the raw upstream and canonical engine layouts.
 

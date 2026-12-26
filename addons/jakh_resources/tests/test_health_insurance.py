@@ -54,7 +54,10 @@ class TestHealthInsurance(TransactionCase):
         self.assertEqual(worker.jakh_health_insurance_expiry, end)
         self.assertEqual(self.audits(cover, 'health_insurance.activated'), 1)
         self.assertEqual(renewal.new_expiry_date, end, 'the open renewal is given the new date')
-        self.assertTrue(any('New cover recorded' in body for body in renewal.message_ids.mapped('body')))
+        self.assertTrue(any((
+            'سُجّلت تغطية جديدة'
+            if self.env.lang == 'ar_001' else
+            'New cover recorded') in body for body in renewal.message_ids.mapped('body')))
         self.assertEqual(worker.jakh_insurance_count, 1)
 
         # Kept as recorded once active.
@@ -108,7 +111,10 @@ class TestHealthInsurance(TransactionCase):
         self.assertFalse(visa.insurance_missing)
         self.assertFalse(missing.insurance_id)
         self.assertTrue(missing.insurance_missing)
-        self.assertIn("Check that the worker's health insurance is in force", visa.step_ids.mapped('name'))
+        self.assertIn((
+            'تحقّق من أن التأمين الصحي للعامل ساري'
+            if self.env.lang == 'ar_001' else
+            "Check that the worker's health insurance is in force"), visa.step_ids.mapped('name'))
 
     def test_only_hr_records_health_insurance(self):
         worker = self.worker('Private')

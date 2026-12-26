@@ -140,7 +140,7 @@ class TestEmployee360(TransactionCase):
             self.assertIn('سجل المركبات', arch, model)
             self.assertNotIn('Cars History', arch, model)
         driver = self.as_user('hr.employee', reader).browse(self.driver.id)
-        self.assertEqual(driver.action_open_employee_cars()['name'], 'Cars History')
+        self.assertEqual(driver.with_context(lang='en_US').action_open_employee_cars()['name'], 'Cars History')
         self.assertEqual(driver.with_context(lang='ar_001').action_open_employee_cars()['name'], 'سجل المركبات')
         # The web client's Arabic for the status pill and the version bar (the engine leaves them empty).
         from odoo.tools.translate import code_translations
@@ -439,10 +439,13 @@ class TestEmploymentContract(TransactionCase):
             version.jakh_notice_days = 120
         version.write({'resource_calendar_id': self.site_week.id})
         self.assertEqual((version.jakh_weekly_hours, version.jakh_daily_hours), (48, 8))
-        self.assertEqual(version.jakh_rest_days, 'Sunday')
+        self.assertEqual(version.jakh_rest_days, 'الأحد' if self.env.lang == 'ar_001' else 'Sunday')
         self.assertFalse(version.jakh_schedule_warning)
         version.write({'resource_calendar_id': self.long_week.id})
-        self.assertIn('No weekly rest day', version.jakh_schedule_warning)
+        self.assertIn((
+            'لا يوجد يوم راحة أسبوعي'
+            if self.env.lang == 'ar_001' else
+            'No weekly rest day'), version.jakh_schedule_warning)
         self.assertIn('48', version.jakh_schedule_warning)
 
     def test_contract_opens_from_the_employee_and_its_history(self):
@@ -465,9 +468,9 @@ class TestEmploymentContract(TransactionCase):
         self.assertIn('jakh_resources.employment_contract_document', self.env['ir.actions.report']._jakh_governed_reports())
         action = version.with_user(self.hr_manager).action_jakh_print_contract_en()
         self.assertIn(action['type'], ('ir.actions.act_url', 'ir.actions.report'))
-        Report = self.env['ir.actions.report'].with_user(self.hr_manager)
+        Report = self.env['ir.actions.report'].with_user(self.hr_manager).with_context(lang='en_US')
         html = Report._render_qweb_html('jakh_resources.employment_contract_document', version.ids)[0].decode()
-        born = format_date(self.env(user=self.hr_manager), fields.Date.to_date('1990-04-12'))
+        born = format_date(Report.env, fields.Date.to_date('1990-04-12'))
         for text in ('Employment contract', 'QA Contract Driver', 'Basic wage', 'Ministry of Human Resources and Emiratisation',
                      born, 'Sunday', 'QA-V-7', '48 hours a week, about 8 hours a day'):
             self.assertIn(text, html)
@@ -475,6 +478,7 @@ class TestEmploymentContract(TransactionCase):
         if self.env['res.lang']._lang_get('ar_001'):
             arabic = Report.with_context(lang='ar_001')._render_qweb_html('jakh_resources.employment_contract_document', version.ids)[0].decode()
             self.assertIn('dir="rtl"', arabic)
+            self.assertIn('عقد العمل', arabic)
         # A template prints too, with a placeholder for the employee.
         template_html = Report._render_qweb_html('jakh_resources.employment_contract_document', self.template.ids)[0].decode()
         self.assertIn('[Employee name]', template_html)

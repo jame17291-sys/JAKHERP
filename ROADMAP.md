@@ -18,6 +18,14 @@ on main, tested and browser-checked on synthetic data; release r15 is prepared (
 owner steps in `deploy/CURRENT-RELEASE.md`);
 "Delivered" in `docs/PRODUCT-REVIEW.md` maps each step to the code and lists its limits.
 
+## People and HR
+
+- Phase 1 covers payroll, wage files, provisions, settlements, payslips and project labour comparisons (HR-01–08).
+- Phase 2 covers document renewals, midday attendance flags, labour allocation and worker self-service including mobile sign-in (HR-10 and HR-12–14b). HR-11 site clock-in remains on hold pending privacy review.
+- Phase 3 covers Emiratisation, medical insurance, accommodation and transport, recruitment, onboarding and employee reviews (HR-20–23).
+
+See the [English and Arabic rollout checklist](docs/HR-ROLLOUT.md) for roles and verification. The [demo release record](deploy/CURRENT-RELEASE.md) tracks deployments. External payroll, banking and statutory acceptance remain separate.
+
 ## Health Check
 
 A read-only check of how a company is set up: access, approvals, accounting, master data and projects.

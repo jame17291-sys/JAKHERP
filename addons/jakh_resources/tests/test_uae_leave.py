@@ -107,10 +107,18 @@ class TestUaeLeave(TransactionCase):
                     self.assertNotEqual(kind.with_context(lang='ar_001').name, kind.with_context(lang='en_US').name)
                 self.assertNotIn('Odoo', kind.with_context(lang='en_US').description)
         annual = self.types['uae_leave_annual'].description
-        for figure in ('30 days', '2 days for each month', 'Article 29(7)'):
+        figures = ('30 يومًا', 'يومان عن كل شهر', 'المادة 29(7)') if self.env.lang == 'ar_001' else (
+            '30 days', '2 days for each month', 'Article 29(7)')
+        for figure in figures:
             self.assertIn(figure, annual)
-        self.assertIn('10 working days', self.types['uae_leave_study'].description)
-        self.assertIn('5 working days', self.types['uae_leave_parental'].description)
+        self.assertIn((
+            '10 أيام عمل'
+            if self.env.lang == 'ar_001' else
+            '10 working days'), self.types['uae_leave_study'].description)
+        self.assertIn((
+            '5 أيام عمل'
+            if self.env.lang == 'ar_001' else
+            '5 working days'), self.types['uae_leave_parental'].description)
         for plan in PLANS:
             self.assertTrue([value for (kind_, model_field, imd), value in po.items()
                              if model_field == 'hr.leave.accrual.plan,name' and imd == plan])

@@ -169,7 +169,10 @@ class TestMyTeam(TransactionCase):
         self.assertIn('no employee record', alone['notice'])
         Dashboard = self.env['jakh.dashboard']
         reports = Dashboard.with_user(self.director).with_context(allowed_company_ids=self.company.ids).get_role_centre()['reports']
-        self.assertEqual(reports[0], {'label': 'My team', 'action': 'jakh_resources.action_my_team'})
+        self.assertEqual(reports[0], {'label': (
+            'فريقي'
+            if self.env.lang == 'ar_001' else
+            'My team'), 'action': 'jakh_resources.action_my_team'})
         self.assertEqual(len([report for report in reports if report['action'] == 'jakh_resources.action_my_team']), 1)
         engineer = Dashboard.with_user(self.engineer).with_context(allowed_company_ids=self.company.ids).get_role_centre()
         self.assertNotIn('jakh_resources.action_my_team', {report['action'] for report in (engineer or {}).get('reports', [])})

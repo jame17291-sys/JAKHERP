@@ -69,7 +69,7 @@ class TestLabourCosting(TransactionCase):
         today = fields.Date.context_today(self.env.user)
         wizard = self.env['jakh.labour.charge'].with_user(self.manager).create({})
         self.assertEqual(wizard.date_to, today.replace(day=1) - timedelta(days=1))
-        self.assertIn('hours on', wizard.summary)
+        self.assertIn(('ساعة على' if self.env.lang == 'ar_001' else 'hours on'), wizard.summary)
 
     def test_time_is_charged_per_wbs_line_and_locked(self):
         frame = self.time(5, self.wbs[0]) | self.time(3, self.wbs[0])
@@ -79,8 +79,14 @@ class TestLabourCosting(TransactionCase):
         self.time(1, self.wbs[0], day=date(2026, 10, 2))  # after the period
         wizard = self.env['jakh.labour.charge'].with_user(self.manager).create({'project_ids': [Command.set(self.project.ids)],
                                                                                 'date_to': date(2026, 9, 30)})
-        self.assertIn('10.0 hours on 2 WBS lines', wizard.summary)
-        self.assertIn('4.0 hours have no WBS line', wizard.summary)
+        self.assertIn((
+            '10.0 ساعة على 2 بنود من هيكل تجزئة العمل'
+            if self.env.lang == 'ar_001' else
+            '10.0 hours on 2 WBS lines'), wizard.summary)
+        self.assertIn((
+            '4.0 ساعة بلا بند هيكل تجزئة عمل'
+            if self.env.lang == 'ar_001' else
+            '4.0 hours have no WBS line'), wizard.summary)
         self.assertIn('QA Helper', wizard.summary)
         with self.assertRaises(UserError):
             wizard.action_charge()  # no accounts yet

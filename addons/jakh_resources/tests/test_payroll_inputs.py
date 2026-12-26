@@ -208,7 +208,10 @@ class TestPayrollInputs(PayrollCase):
         message, action, _button, context = stop.exception.args
         self.assertIn(worker.name, message)
         self.assertIn(other.name, message)
-        self.assertIn('Cancel it, or record it as an advance', message)
+        self.assertIn((
+            'ألغه، أو سجّله سلفةً'
+            if self.env.lang == 'ar_001' else
+            'Cancel it, or record it as an advance'), message)
         self.assertEqual(action, self.env.ref('jakh_resources.payroll_precheck_server_action').id)
         self.assertEqual(context['active_id'], payroll.id)
         self.assertEqual(payroll.state, 'draft')

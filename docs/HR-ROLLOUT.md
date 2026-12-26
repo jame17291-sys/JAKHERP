@@ -1,0 +1,22 @@
+# People and HR rollout | تطبيق الموارد البشرية
+
+Use a disposable company with fictional employees. Repeat each row in English and Arabic, using separate accounts for HR, approval, finance and worker access. Verify right-to-left layout, dates, amounts and access denials. Never transmit the synthetic wage file.
+
+استخدم شركة اختبار مؤقتة وموظفين وهميين. كرّر كل خطوة بالإنجليزية والعربية بحسابات منفصلة للموارد البشرية والاعتماد والمالية والعامل. تحقّق من اتجاه العرض والتواريخ والمبالغ وحالات منع الوصول. لا ترسل ملف الأجور التجريبي.
+
+| Scope | Role and expected result | الدور والنتيجة المتوقعة |
+| --- | --- | --- |
+| [HR-01–07](https://github.com/jame17291-sys/JAKHERP/pull/24) | HR prepares payroll. An unsupported deduction keeps it in draft and identifies the record. Correct it and have a second user approve. Finance posts. Reconcile leave, overtime, provisions, settlement and payslip lines. | تُعدّ الموارد البشرية الرواتب. يبقى الكشف مسودة عند وجود خصم غير مدعوم ويظهر السجل المعني. صحّح الخصم ليعتمد الكشف مستخدم آخر ثم ترحّله المالية. طابق الإجازات والعمل الإضافي والمخصصات والتسوية وبنود قسيمة الراتب. |
+| [HR-08](https://github.com/jame17291-sys/JAKHERP/pull/26) | Finance compares payroll cost with charged labour by project. Opening the report creates no journal entry. | تقارن المالية تكلفة الرواتب بتكلفة العمالة المحمّلة على المشاريع. لا ينشئ فتح التقرير قيداً محاسبياً. |
+| [HR-10](https://github.com/jame17291-sys/JAKHERP/pull/28) | HR checks 90, 60 and 30 day reminders. Renew a document and verify the old reminder closes. | تتحقق الموارد البشرية من تنبيهات ما قبل الانتهاء بـ٩٠ و٦٠ و٣٠ يوماً. جدّد الوثيقة وتحقق من إغلاق التنبيه السابق. |
+| [HR-12](https://github.com/jame17291-sys/JAKHERP/pull/29) | Review an outdoor attendance interval overlapping the configured break and compare it with an indoor record. | راجع فترة حضور في موقع مكشوف تتداخل مع فترة التوقف المحددة وقارنها بسجل عمل داخلي. |
+| [HR-13](https://github.com/jame17291-sys/JAKHERP/pull/30) | Validate site hours, charge the work package, then reconcile to posted payroll. Unapproved hours must stay out. | اعتمد ساعات الموقع وحمّلها على حزمة العمل ثم طابق التكلفة مع الرواتب المرحّلة. يجب استبعاد الساعات غير المعتمدة. |
+| [HR-14](https://github.com/jame17291-sys/JAKHERP/pull/31) and [14b](https://github.com/jame17291-sys/JAKHERP/pull/32) | HR grants portal access in person. A worker sees only their own posted slips, submits leave for approval and cannot open another worker’s slip. Revoke access and confirm the audit event. | تمنح الموارد البشرية العامل صلاحية الدخول حضورياً. يرى العامل قسائمه المرحّلة فقط ويقدّم طلب إجازة للاعتماد ولا يستطيع فتح قسيمة زميله. ألغِ الصلاحية وتحقّق من سجل التدقيق. |
+| [HR-20](https://github.com/jame17291-sys/JAKHERP/pull/34) | An HR manager enters fictional annual figures. Verify counts, shortfall and missing inputs. A regular employee cannot change figures. | يدخل مدير الموارد البشرية أرقاماً سنوية افتراضية. تحقّق من الأعداد والعجز والبيانات الناقصة ومن منع الموظف العادي من تعديل الأرقام. |
+| [HR-21](https://github.com/jame17291-sys/JAKHERP/pull/36) | Activate insurance, check the visa checklist and reject overlapping cover. | فعّل التأمين وتحقّق من قائمة تجديد التأشيرة ومن رفض التغطية المتداخلة. |
+| [HR-22](https://github.com/jame17291-sys/JAKHERP/pull/33) | Allocate beds and bus seats. Reject double bookings. Verify project charges and unused capacity in overhead. | خصّص الأسرّة ومقاعد الحافلات وتحقّق من رفض الحجز المزدوج وتحميل المشاريع وبقاء تكلفة الأماكن الشاغرة ضمن المصروفات العامة. |
+| [HR-23](https://github.com/jame17291-sys/JAKHERP/pull/35) | Hire an applicant. Verify the company and department onboarding plan, complete a review and confirm that only an HR manager can reopen it. | عيّن متقدماً وتحقّق من خطة التهيئة المناسبة للشركة والقسم. أكمل التقييم وتحقّق من أن إعادة فتحه محصورة بمدير الموارد البشرية. |
+
+HR-11 site clock-in is on hold. Existing attendance remains available. No biometric enrollment, public recruitment, payroll transmission, banking or authority submissions are part of this demo. Jisr remains the payroll master. See the [six-month scenario](../addons/jakh_resources/tests/test_payroll_year.py) and [deployment history](../deploy/CURRENT-RELEASE.md).
+
+تسجيل الحضور الجديد في الموقع مؤجّل، ويظل نظام الحضور الحالي متاحاً. لا يشمل العرض تسجيل البيانات الحيوية أو التوظيف العام أو إرسال الرواتب أو المعاملات المصرفية أو التقديم للجهات الرسمية. يظل جسر المرجع الأساسي للرواتب.

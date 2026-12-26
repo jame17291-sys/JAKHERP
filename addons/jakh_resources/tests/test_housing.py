@@ -76,11 +76,20 @@ class TestHousingRecharge(PayrollCase):
         self.assertEqual((self.camp.bed_count, self.bus.seats), (10, 15))
 
         run = self.recharge()
-        self.assertIn('450.00 of housing and transport is ready to recharge for 1 employees.', run.summary)
-        self.assertIn('No project time this month, so their housing and transport stay in overhead: QA HR-01 Helper.',
+        self.assertIn((
+            '450.00 من السكن والنقل جاهزة للتحميل عن 1 موظف.'
+            if self.env.lang == 'ar_001' else
+            '450.00 of housing and transport is ready to recharge for 1 employees.'), run.summary)
+        self.assertIn((
+            'لا وقت لهم على المشاريع هذا الشهر، فيبقى سكنهم ونقلهم ضمن التكاليف العامة: QA HR-01 Helper.'
+            if self.env.lang == 'ar_001' else
+            'No project time this month, so their housing and transport stay in overhead: QA HR-01 Helper.'),
                       run.summary)
         # 7,500 of camp and bus cost less 550 held by workers.
-        self.assertIn('6,950.00 of camp and bus cost is for empty beds and seats and stays in overhead.', run.summary)
+        self.assertIn((
+            '6,950.00 من تكلفة السكن والحافلات تخص أسرّة ومقاعد شاغرة وتبقى ضمن التكاليف العامة.'
+            if self.env.lang == 'ar_001' else
+            '6,950.00 of camp and bus cost is for empty beds and seats and stays in overhead.'), run.summary)
         with self.assertRaises(AccessError):                             # HR reviews; Finance recharges
             self.recharge(self.preparer).action_recharge()
         outsider = new_test_user(self.env, login='qa.hr22.outsider', groups='base.group_user',

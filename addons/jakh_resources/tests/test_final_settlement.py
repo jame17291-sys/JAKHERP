@@ -124,7 +124,8 @@ class TestFinalSettlement(PayrollCase):
                                                         'settlement.posted', 'settlement.paid'])
         html = self.env['ir.actions.report'].with_user(self.preparer)._render_qweb_html(
             'jakh_resources.final_settlement_report', settlement.ids)[0].decode()
-        for text in ('Final settlement', 'Total payable', leaver.name):
+        labels = ('التسوية النهائية', 'إجمالي المستحق') if self.env.lang == 'ar_001' else ('Final settlement', 'Total payable')
+        for text in (*labels, leaver.name):
             self.assertIn(text, html)
         self.assertIn('jakh_resources.final_settlement_document', self.env['ir.actions.report']._jakh_governed_reports())
 

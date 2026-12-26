@@ -100,7 +100,10 @@ class TestOvertimePay(PayrollCase):
         november = self.prepared()
         slip = self.slip(november, worker)
         self.assertAlmostEqual(slip.overtime, 1 * HOURLY * 1.25, places=2)
-        self.assertTrue(any('credited as time off' in (message.body or '') for message in november.message_ids))
+        self.assertTrue(any((
+            'إجازةً، لذلك لا تُدفع'
+            if self.env.lang == 'ar_001' else
+            'credited as time off') in (message.body or '') for message in november.message_ids))
         # Overtime of 30 November approved after November's payroll was prepared is paid with December, once;
         # November's paid overtime is never paid again.
         self.worked(worker, 30, 8, 19, overtime_from=17)
@@ -108,7 +111,10 @@ class TestOvertimePay(PayrollCase):
         december.action_prepare()
         late = self.slip(december, worker)
         self.assertAlmostEqual(late.overtime, 2 * HOURLY * 1.25, places=2)
-        self.assertTrue(any('approved after its month' in (message.body or '') for message in december.message_ids))
+        self.assertTrue(any((
+            'بعد إعداد رواتب شهره'
+            if self.env.lang == 'ar_001' else
+            'approved after its month') in (message.body or '') for message in december.message_ids))
         self.assertFalse(set(self.overtime(slip)['attendances']) & set(self.overtime(late)['attendances']))
 
     def test_a_substitute_day_is_not_paid_and_shift_workers_get_the_same_rates(self):
@@ -151,4 +157,7 @@ class TestOvertimePay(PayrollCase):
         self.assertNotIn(long_day.name, str(stop.exception))
         review = self.review()
         notes = [issue.problem for issue in review.notes if issue.employee == long_day]
-        self.assertTrue(any('more than the daily limit' in note for note in notes))
+        self.assertTrue(any((
+            'أكثر من الحد اليومي'
+            if self.env.lang == 'ar_001' else
+            'more than the daily limit') in note for note in notes))

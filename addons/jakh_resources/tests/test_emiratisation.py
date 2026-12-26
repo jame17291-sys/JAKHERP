@@ -42,7 +42,10 @@ class TestEmiratisation(PayrollCase):
     def test_the_check_counts_live_records_against_the_figures(self):
         before = self.check()
         self.assertFalse(before.year_id)
-        self.assertIn('No Emiratisation figures are entered for %s' % YEAR, before.summary)
+        self.assertIn((
+            'لم تُدخل أرقام التوطين لسنة %s'
+            if self.env.lang == 'ar_001' else
+            'No Emiratisation figures are entered for %s') % YEAR, before.summary)
 
         nationals = self.worker('national on pension', 'skilled', uae=True, pension=True) \
             | self.worker('national on gratuity', 'skilled', uae=True)
@@ -68,10 +71,19 @@ class TestEmiratisation(PayrollCase):
         # 35% of 10 skilled workers is 3.5: three positions rounded down, one short of the two nationals.
         self.assertEqual((check.rule, check.required, check.gap), ('percent', 3, 1))
         self.assertEqual((check.monthly, check.yearly), (8000, 96000))
-        self.assertIn('UAE nationals required in skilled jobs: 3, that is 35% of 10 skilled workers', check.summary)
-        self.assertIn('Short by 1. At the contribution entered, that is 8,000.00 AED a month, 96,000.00 AED',
+        self.assertIn((
+            'المواطنون الإماراتيون المطلوبون في الوظائف الماهرة: 3، أي 35% من 10 من العمال المهرة'
+            if self.env.lang == 'ar_001' else
+            'UAE nationals required in skilled jobs: 3, that is 35% of 10 skilled workers'), check.summary)
+        self.assertIn((
+            'النقص: 1. وبالمساهمة المُدخلة يبلغ ذلك 8,000.00 AED شهرياً، و96,000.00 AED'
+            if self.env.lang == 'ar_001' else
+            'Short by 1. At the contribution entered, that is 8,000.00 AED a month, 96,000.00 AED'),
                       check.summary)
-        self.assertIn('UAE nationals counted whose contract is not on pension: 1.', check.summary)
+        self.assertIn((
+            'مواطنون إماراتيون محتسبون وعقودهم ليست على نظام المعاش التقاعدي: 1.'
+            if self.env.lang == 'ar_001' else
+            'UAE nationals counted whose contract is not on pension: 1.'), check.summary)
         self.assertEqual(set(check.action_open_nationals()['domain'][0][2]), set(nationals.ids))
         self.assertIn(self.env['hr.employee'].search([('name', '=', 'QA HR-01 HR-20 skill not set')]).id,
                       check.action_open_unknown()['domain'][0][2])
@@ -89,16 +101,25 @@ class TestEmiratisation(PayrollCase):
         figures.write({'listed': False})
         check = self.check()
         self.assertEqual((check.rule, check.gap, check.monthly), (False, 0, 0))
-        self.assertIn('No figure entered for %s applies at this size.' % YEAR, check.summary)
+        self.assertIn((
+            'لا ينطبق على هذا الحجم أي رقم مُدخل لسنة %s.'
+            if self.env.lang == 'ar_001' else
+            'No figure entered for %s applies at this size.') % YEAR, check.summary)
 
         figures.write({'large_from': 1, 'target_percent': 10, 'small_from': 0, 'small_minimum': 0})
-        self.assertIn("The count reaches the figures entered. Check it against the ministry's own assessment.",
+        self.assertIn((
+            'يبلغ العدد الأرقام المُدخلة. طابِقه مع تقييم الوزارة نفسها.'
+            if self.env.lang == 'ar_001' else
+            "The count reaches the figures entered. Check it against the ministry's own assessment."),
                       self.check().summary)
 
         self.env['jakh.workforce.localization'].create({
             'company_id': self.company.id, 'establishment_reference': 'QA-EST-20', 'assessment_scope': 'QA scope',
             'review_date': day(1), 'authority_reference': 'QA-SYNTHETIC-HR20'})
-        self.assertIn("The ministry's last assessment recorded: %s, QA-SYNTHETIC-HR20." % day(1).strftime('%d/%m/%Y'),
+        self.assertIn((
+            'آخر تقييم مسجّل من الوزارة: %s، QA-SYNTHETIC-HR20.'
+            if self.env.lang == 'ar_001' else
+            "The ministry's last assessment recorded: %s, QA-SYNTHETIC-HR20.") % day(1).strftime('%d/%m/%Y'),
                       self.check().summary)
 
         with self.assertRaises(AccessError):     # kept as history: only the administrator removes figures
