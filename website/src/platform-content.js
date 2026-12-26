@@ -26,7 +26,7 @@ export const platformModules = [
       "eyebrow": "TENDERING & BOQ ESTIMATING",
       "title": "Keep the reasoning behind every BOQ rate.",
       "intro": "Keep quantities, resource costs and allowances together so the commercial team can explain each BOQ rate before handover.",
-      "team": "Review Excel sources, units and quantities. Price materials, labour, plant and specialist work, with indirect allowances, overhead and markup shown separately. Compare versions before approval.",
+      "team": "Review Excel sources, units and quantities. Price materials, labour, plant and specialist work, with indirect allowances, overhead and markup shown separately. Compare added, removed and revised items in either language before approval.",
       "output": "The locked estimate keeps the reviewed pricing basis and source references. Handover creates draft budgets for separate approval.",
       "next": [
         "Approved estimate version",
@@ -40,7 +40,7 @@ export const platformModules = [
       "eyebrow": "المناقصات وتقدير جدول الكميات",
       "title": "احتفظ بأساس كل سعر في جدول الكميات.",
       "intro": "اجمع الكميات وتكاليف الموارد والمخصصات ليشرح الفريق التجاري سعر كل بند قبل تسليم الدراسة للتنفيذ.",
-      "team": "راجع مصدر Excel والوحدات والكميات. سعّر المواد والعمالة والمعدات والأعمال المتخصصة، وافصل المخصصات غير المباشرة والمصاريف العامة ونسبة الإضافة. قارن الإصدارات قبل الاعتماد.",
+      "team": "راجع مصدر Excel والوحدات والكميات. سعّر المواد والعمالة والمعدات والأعمال المتخصصة، وافصل المخصصات غير المباشرة والمصاريف العامة ونسبة الإضافة. قارن البنود المضافة والمحذوفة والمعدّلة بأي من اللغتين قبل الاعتماد.",
       "output": "تحفظ الدراسة المقفلة أساس التسعير ومراجع المصدر. ينشئ التسليم مسودات ميزانيات تحتاج إلى اعتماد مستقل.",
       "next": [
         "إصدار الدراسة المعتمد",

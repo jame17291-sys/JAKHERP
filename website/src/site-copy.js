@@ -94,6 +94,8 @@ export const copy = {
       "Drag an optional field onto a supported form and arrange its layout in a draft before publishing.",
       "Choose report columns and filters, preview the matching records, then export CSV or print the report.",
       "Set a rule to create a follow-up task when a date is due, or update an optional field after a record changes.",
+      "A rule can warn you or block a save based on the document title you are editing, in English or Arabic.",
+      "ERP Health Check flags missing journals, incomplete contact details and active projects without work packages.",
       "Schedule a report so it reaches the right people automatically."
     ],
     "toolsNote": "Each report and rule works within its owner’s permissions. Rules start disabled; test them before enabling. Financial approval, posting and payment retain their own controls.",
@@ -195,6 +197,8 @@ export const copy = {
       "اسحب حقلاً اختيارياً إلى نموذج مدعوم، ورتّب تخطيطه في مسودة قبل النشر.",
       "اختر أعمدة التقرير ومرشحاته، وعاين السجلات المطابقة، ثم صدّر CSV أو اطبع التقرير.",
       "اضبط قاعدة لإنشاء مهمة متابعة عند حلول تاريخ، أو لتحديث حقل اختياري بعد تغيّر سجل.",
+      "يمكن للقاعدة تنبيهك أو منع الحفظ بناءً على عنوان المستند الذي تعدّله بالعربية أو الإنجليزية.",
+      "يكشف فحص سلامة النظام عن دفاتر اليومية المفقودة وبيانات الاتصال الناقصة والمشاريع التي بدأ تنفيذها دون حزم عمل.",
       "جدوِل تقريراً ليصل تلقائياً إلى الأشخاص المعنيين."
     ],
     "toolsNote": "تراعي التقارير والقواعد صلاحيات مالكها. تبدأ القواعد معطّلة؛ اختبرها قبل تفعيلها. وللاعتماد المالي والترحيل والسداد ضوابط مستقلة.",
@@ -209,7 +213,7 @@ export const workflowDetails = {
       "short": "Tendering & estimating",
       "summary": "Price BOQ items with the Excel source and resource rates in view.",
       "heading": "A bid total should not hide how it was priced.",
-      "intro": "When the estimate lives in disconnected workbooks, procurement and site teams inherit a total without its assumptions. Keep BOQ quantities, resource rates and the approved estimate available for handover.",
+      "intro": "When the estimate lives in disconnected workbooks, procurement and site teams inherit a total without its assumptions. Keep BOQ quantities, resource rates and the approved estimate available for handover. Compare saved estimates in English or Arabic to see which items changed and how the selling price moved.",
       "steps": [
         "Review the Excel source",
         "Explain each resource rate",
@@ -221,7 +225,7 @@ export const workflowDetails = {
       "short": "المناقصات والتقدير",
       "summary": "سعّر بنود جدول الكميات مع الرجوع إلى مصدر Excel وأسعار الموارد.",
       "heading": "لا ينبغي أن يخفي إجمالي العطاء طريقة تسعيره.",
-      "intro": "عندما تتوزع الدراسة بين ملفات منفصلة، تتسلم المشتريات والموقع إجمالياً بلا افتراضاته. احتفظ بكميات جدول الكميات وأسعار الموارد والدراسة المعتمدة عند التسليم.",
+      "intro": "عندما تتوزع الدراسة بين ملفات منفصلة، تتسلم المشتريات والموقع إجمالياً بلا افتراضاته. احتفظ بكميات جدول الكميات وأسعار الموارد والدراسة المعتمدة عند التسليم. قارن نسخ الدراسة المحفوظة بالعربية أو الإنجليزية لمعرفة البنود التي تغيّرت وأثرها على سعر البيع.",
       "steps": [
         "راجع مصدر Excel",
         "اشرح تحليل أسعار الموارد",
@@ -313,7 +317,7 @@ export const workflowDetails = {
       "short": "Cost control & finance",
       "summary": "Compare budget, commitments, actuals and cost-to-complete.",
       "heading": "Low posted cost can hide work still to pay for.",
-      "intro": "Review budget, outstanding commitments, posted actuals and forecast together. Find the records behind a variance before a late invoice changes the apparent project position.",
+      "intro": "Review budget, outstanding commitments, posted actuals and forecast together. Find the records behind a variance before a late invoice changes the apparent project position. Check receivables at month-end against the ledger, even when a customer makes a partial payment later.",
       "steps": [
         "Start from the approved budget",
         "Identify outstanding commitments",
@@ -325,7 +329,7 @@ export const workflowDetails = {
       "short": "رقابة التكلفة والمالية",
       "summary": "قارن الميزانية والالتزامات والفعلي والتكلفة المتبقية للإكمال.",
       "heading": "قد تخفي التكلفة المرحلة المنخفضة أعمالاً لم تُدفع بعد.",
-      "intro": "راجع الميزانية والالتزامات المتبقية والتكاليف المرحلة والتوقع معاً. تتبع السجلات وراء الانحراف قبل أن تغير فاتورة متأخرة الموقف الظاهر للمشروع.",
+      "intro": "راجع الميزانية والالتزامات المتبقية والتكاليف المرحلة والتوقع معاً. تتبع السجلات وراء الانحراف قبل أن تغير فاتورة متأخرة الموقف الظاهر للمشروع. طابق أرصدة العملاء في نهاية الشهر مع دفتر الأستاذ حتى إذا سدّد العميل جزءًا من المبلغ لاحقًا.",
       "steps": [
         "ابدأ بالميزانية المعتمدة",
         "حدد الالتزامات المتبقية",
