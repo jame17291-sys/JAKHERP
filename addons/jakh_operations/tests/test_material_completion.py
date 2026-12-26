@@ -164,7 +164,10 @@ class TestMaterialCompletion(TransactionCase):
         self.env['stock.quant']._update_available_quantity(self.product, self.store, 5)
         demand = self._demand()
         self.warehouse.int_type_id.write({'active': False})
-        with self.assertRaisesRegex(UserError, 'Configure an internal stock operation'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'أعدّ عملية مخزون داخلية'
+            if self.env.lang == 'ar_001' else
+            'Configure an internal stock operation')), self.cr.savepoint():
             demand.action_prepare_issue()
         self.assertFalse(demand.picking_ids)
         self.assertFalse(self.warehouse.int_type_id.active)
@@ -195,7 +198,10 @@ class TestMaterialCompletion(TransactionCase):
         # Configuration may change after approval; action must recheck it.
         issue.action_cancel()
         operation.active = False
-        with self.assertRaisesRegex(UserError, 'Configure an internal stock operation'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'أعدّ عملية مخزون داخلية'
+            if self.env.lang == 'ar_001' else
+            'Configure an internal stock operation')), self.cr.savepoint():
             demand.action_prepare_issue()
 
     def test_explicit_operation_rejects_wrong_code_inactive_and_foreign_company(self):
@@ -503,7 +509,10 @@ class TestMaterialCompletion(TransactionCase):
         returned = self.env['stock.picking'].with_user(self.manager).browse(document.action_prepare_picking()['res_id'])
         returned.move_ids.write({'quantity': 2, 'picked': True})
         returned.move_ids.move_line_ids.write({'lot_id': wrong.id})
-        with self.assertRaisesRegex(UserError, 'original issued lot'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'التشغيلة أو الرقم التسلسلي والمالك الأصليين'
+            if self.env.lang == 'ar_001' else
+            'original issued lot')), self.cr.savepoint():
             returned.move_ids._action_done()
         returned.move_ids.move_line_ids.write({'lot_id': lot.id})
         returned.move_ids._action_done()

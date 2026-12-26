@@ -86,7 +86,7 @@ class TestReportBuilderR44(TransactionCase):
             'company_id': self.company.id, 'company_ids': [Command.set([self.company.id])]})
         order = self.order(self.company.currency_id, 10.0, project=private)
         names = self.env['jakh.designer.report'].with_user(reader)._link_names(order.with_user(reader), ['project_id'])
-        self.assertEqual(names[order.id], 'Restricted')
+        self.assertEqual(names[order.id], 'مقيّد' if self.env.lang == 'ar_001' else 'Restricted')
         self.assertEqual(self.Report._link_names(order.with_user(self.admin), ['project_id'])[order.id], private.name)
 
     def test_three_decimal_currency_csv_labels_local_times_and_audited_print(self):
@@ -101,7 +101,7 @@ class TestReportBuilderR44(TransactionCase):
         self.assertEqual(formats[kwd.name], '#,##0.000', 'Kuwaiti dinar amounts keep three decimals')
         self.assertEqual(formats[self.company.currency_id.name], '#,##0.' + '0' * self.company.currency_id.decimal_places)
         rows = list(csv.reader(io.StringIO(self.Report.export_csv(report['id'])['csv'].lstrip('﻿'))))
-        states = dict(self.env['purchase.order']._fields['state']._description_selection(self.env))
+        states = dict(self.env['purchase.order']._fields['state']._description_selection(self.Report.env))
         self.assertIn(rows[1][3], states.values(), 'CSV writes the status people read, not its stored key')
         order = self.env['purchase.order'].search([('partner_ref', '=', 'R44-PO')], order='id asc', limit=1)
         created = order.create_date.replace(microsecond=0)

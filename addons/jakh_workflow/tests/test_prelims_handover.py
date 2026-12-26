@@ -87,12 +87,15 @@ class TestPrelimsHandover(TransactionCase):
         wbs = self._wbs(estimate)
         self.assertEqual(set(wbs), {'PRELIMS', 'PRELIMS.02', 'PRELIMS.03', 'A1', 'G', 'B1', 'B2'})
         section = wbs['PRELIMS']
-        self.assertEqual(section.name, 'Preliminaries & site establishment')
+        self.assertEqual(section.name, (
+            'الأعمال التمهيدية وتجهيز الموقع'
+            if self.env.lang == 'ar_001' else
+            'Preliminaries & site establishment'))
         self.assertTrue(section.jakh_is_summary and section.jakh_is_prelims)
         self.assertEqual((section.budget_amount, section.budget_line_ids, section.state), (0, self.env['jakh.wbs.budget.line'], 'draft'))
         self.assertEqual(section.child_ids, wbs['PRELIMS.02'] | wbs['PRELIMS.03'] | wbs['A1'])
         staff, site = wbs['PRELIMS.02'], wbs['PRELIMS.03']
-        self.assertEqual((staff.name, staff.prelims_heading, staff.prelims_charge_type, staff.budget_amount), ('Management and staff', 'management_staff', 'time_related', 312))
+        self.assertEqual((staff.name, staff.prelims_heading, staff.prelims_charge_type, staff.budget_amount), (('الإدارة والموظفون' if self.env.lang == 'ar_001' else 'Management and staff'), 'management_staff', 'time_related', 312))
         self.assertEqual((site.prelims_heading, site.budget_amount, site.cost_code_id), ('site_establishment', 1000, self.prelims_code))
         self.assertEqual([(line.cost_type, line.amount, line.quantity, line.unit_rate) for line in staff.budget_line_ids], [('labour', 312, 26, 12)])
         self.assertEqual([(line.cost_type, line.amount, line.quantity) for line in site.budget_line_ids], [('preliminaries', 1000, 20)])
@@ -135,7 +138,7 @@ class TestPrelimsHandover(TransactionCase):
         section = lines.filtered(lambda row: row.code == 'PRELIMS')
         bill = lines.filtered(lambda row: row.code == 'G')
         self.assertEqual(lines.filtered('jakh_is_summary'), section | bill)
-        with self.assertRaisesRegex(UserError, 'summary line'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('بند تجميعي' if self.env.lang == 'ar_001' else 'summary line')), self.cr.savepoint():
             section.action_release()
         lines.action_release()  # a project's lines together: the summary lines stay drafts
         self.assertEqual((section.state, bill.state), ('draft', 'draft'))
@@ -147,7 +150,7 @@ class TestPrelimsHandover(TransactionCase):
         def record(wbs, amount, key, **extra):
             return Entry._record(name=key, company=company, project=project, wbs=wbs, entry_type='commitment', amount=amount,
                                  source_model='jakh.wbs', source_id=wbs.id, source_key=key, **extra)
-        with self.assertRaisesRegex(ValidationError, 'summary line'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('بند تجميعي' if self.env.lang == 'ar_001' else 'summary line')), self.cr.savepoint():
             record(section, 10, 'prelims-test:section')
         contract_line = estimate.commercial_contract_id.line_ids.filtered(lambda line: line.code == 'A1')
         fact = record(priced, 450, 'prelims-test:priced', contract=contract_line.contract_id, contract_line=contract_line)
@@ -156,16 +159,16 @@ class TestPrelimsHandover(TransactionCase):
         # The section shows the totals of the lines under it.
         self.assertEqual((section.control_budget, section.control_committed, section.control_remaining), (2112, 1050, 1062))
         self.assertEqual(priced.control_committed, 450)
-        self.assertIn('Preliminaries', section.cost_breakdown_html)
+        self.assertIn(('الأعمال التمهيدية ومصاريف الموقع' if self.env.lang == 'ar_001' else 'Preliminaries'), section.cost_breakdown_html)
         self.assertEqual((bill.control_budget, bill.control_committed), (2000, 0))
         # A summary line holds no budget, a line with budget is not made one, and a released line keeps what it is.
-        with self.assertRaisesRegex(ValidationError, 'holds a budget'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('يحمل ميزانية' if self.env.lang == 'ar_001' else 'holds a budget')), self.cr.savepoint():
             section.write({'budget_amount': 5})
-        with self.assertRaisesRegex(ValidationError, 'summary line'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('بند تجميعي' if self.env.lang == 'ar_001' else 'summary line')), self.cr.savepoint():
             self.env['jakh.wbs.budget.line'].with_user(self.manager).create({'wbs_id': section.id, 'name': 'Typed', 'amount': 5})
-        with self.assertRaisesRegex(ValidationError, 'holds a budget'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('يحمل ميزانية' if self.env.lang == 'ar_001' else 'holds a budget')), self.cr.savepoint():
             Wbs.create({'name': 'Draft with budget', 'code': 'PRL-Y', 'project_id': project.id, 'budget_amount': 5, 'jakh_is_summary': True})
-        with self.assertRaisesRegex(ValidationError, 'released'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, 'المعتمد مقفل' if self.env.lang == 'ar_001' else 'released'), self.cr.savepoint():
             site.write({'jakh_is_summary': True})
         # Sub-lines from an Excel or schedule import keep their parent's own budget and cost, as before.
         Wbs.create({'name': 'Cabin hire detail', 'code': 'PRL-X', 'project_id': project.id, 'parent_id': site.id})
@@ -200,10 +203,10 @@ class TestPrelimsHandover(TransactionCase):
         request.action_submit()
         request.action_approve()
         self.assertEqual(request.state, 'approved')
-        with self.assertRaisesRegex(ValidationError, 'BOQ item'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('بند جدول الكميات' if self.env.lang == 'ar_001' else 'BOQ item')), self.cr.savepoint():
             Request.create({**values, 'wbs_id': frame.id})
         Batch = self.env['jakh.material.request.batch'].with_user(self.manager)
-        with self.assertRaisesRegex(ValidationError, 'BOQ item'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('بند جدول الكميات' if self.env.lang == 'ar_001' else 'BOQ item')), self.cr.savepoint():
             Batch.create({**{key: values[key] for key in ('project_id', 'source_location_id', 'consumption_location_id', 'reason')}, 'wbs_id': frame.id})
         batch = Batch.create({**{key: values[key] for key in ('project_id', 'source_location_id', 'consumption_location_id', 'reason')},
                               'wbs_id': site.id, 'line_ids': [Command.create({'product_id': product.id, 'quantity': 2})]})
@@ -216,7 +219,10 @@ class TestPrelimsHandover(TransactionCase):
         item = estimate.commercial_contract_id.line_ids.filtered(lambda line: line.wbs_id == priced)
         on_item = Request.create({**values, 'wbs_id': priced.id})
         self.assertEqual((on_item.contract_line_id, on_item.location_id), (item, self.env['jakh.project.location']))
-        with self.assertRaisesRegex(ValidationError, 'carries an item of the client'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, (
+            'يحمل بنداً من جدول كميات العميل'
+            if self.env.lang == 'ar_001' else
+            'carries an item of the client')), self.cr.savepoint():
             on_item.write({'contract_line_id': False})
         form = Form(Request)  # the form fills it in too (not saved)
         form.project_id = estimate.project_id
@@ -225,7 +231,10 @@ class TestPrelimsHandover(TransactionCase):
         batch = Batch.create({**{key: values[key] for key in ('project_id', 'source_location_id', 'consumption_location_id', 'reason')},
                               'wbs_id': priced.id, 'line_ids': [Command.create({'product_id': product.id, 'quantity': 1})]})
         self.assertEqual(batch.contract_line_id, item)
-        with self.assertRaisesRegex(ValidationError, 'carries an item of the client'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, (
+            'يحمل بنداً من جدول كميات العميل'
+            if self.env.lang == 'ar_001' else
+            'carries an item of the client')), self.cr.savepoint():
             batch.write({'contract_line_id': False})
         batch.action_submit()
         self.assertEqual(batch.request_ids.contract_line_id, item)
@@ -249,7 +258,10 @@ class TestPrelimsHandover(TransactionCase):
         frame = lines.filtered(lambda row: row.code == 'C1')
         self.assertEqual(frame.budget_amount, 1200)
         self.assertEqual([(line.cost_type, line.amount) for line in frame.budget_line_ids], [('material', 1000), ('preliminaries', 200)])
-        self.assertEqual(frame.budget_line_ids[-1].name, 'Allocated site indirects')
+        self.assertEqual(frame.budget_line_ids[-1].name, (
+            'حصة التكاليف غير المباشرة للموقع'
+            if self.env.lang == 'ar_001' else
+            'Allocated site indirects'))
         self.assertEqual(Decimal(snapshot['budget_total']), Decimal('1800.00'))
 
     def test_costs_on_preliminaries_lines_take_the_cost_types_they_budget(self):
@@ -337,7 +349,7 @@ class TestPrelimsHandover(TransactionCase):
         contract.write({'journal_id': journal.id, 'income_account_id': income.id})
         # The rate is still checked: a millionth more is not the approved study.
         line.write({'unit_price': 16179.166668})
-        with self.assertRaisesRegex(ValidationError, 'rates must match'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('يجب أن تطابق الكميات والأسعار' if self.env.lang == 'ar_001' else 'rates must match')), self.cr.savepoint():
             contract.action_activate()
         line.write({'unit_price': 16179.166667})
         contract.action_activate()

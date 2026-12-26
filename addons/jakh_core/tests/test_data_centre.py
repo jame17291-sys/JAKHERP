@@ -125,7 +125,7 @@ class TestDataCentre(TransactionCase):
         upload(job, book)
         job.action_preview()
         self.assertEqual(job.state, 'attention')
-        self.assertIn('separate import job', job.result)
+        self.assertIn(('عملية استيراد مستقلة' if self.env.lang == 'ar_001' else 'separate import job'), job.result)
 
     def test_read_only_role_cannot_import_and_rights_are_rechecked(self):
         reader_job = self.job(self.reader)

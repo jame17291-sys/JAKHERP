@@ -25,7 +25,7 @@ class TestExcelTenderStudies(TransactionCase):
 
     def test_studies_are_created_as_drafts_and_found_again_by_reference(self):
         transfer = self.transfer(include_existing=False)
-        self.assertIn('Import BOQ', transfer.note)
+        self.assertIn(('استيراد جدول الكميات' if self.env.lang == 'ar_001' else 'Import BOQ'), transfer.note)
         book = download(transfer)
         sheet = book['Tender studies']
         heads = [cell.value for cell in sheet[1]]
@@ -33,7 +33,7 @@ class TestExcelTenderStudies(TransactionCase):
         self.assertIn('Overhead (%)', heads, 'an estimator sees prices')
         sheet.append([None, None, 'QA Excel villa compound', 'QA-XL-DEV', None, 'qa.excel.estimator', None, 3, None, None, 10, 8])
         upload(transfer, book)
-        self.assertIn('1 new', preview_and_import(transfer))
+        self.assertIn(('1 جديد' if self.env.lang == 'ar_001' else '1 new'), preview_and_import(transfer))
         study = self.env['jakh.estimate'].search([('title', '=', 'QA Excel villa compound')])
         self.assertEqual((study.state, study.partner_id, study.estimator_id, study.unit_count, study.profit_percent),
                          ('draft', self.customer, self.estimator, 3, 8))
@@ -46,7 +46,7 @@ class TestExcelTenderStudies(TransactionCase):
                 row[0].value = None
                 row[2].value = 'QA Excel villa compound, phase 1'
         upload(again, book)
-        self.assertIn('0 new, 1 updated', preview_and_import(again))
+        self.assertIn(('0 جديد، 1 محدَّث' if self.env.lang == 'ar_001' else '0 new, 1 updated'), preview_and_import(again))
         self.assertEqual(study.title, 'QA Excel villa compound, phase 1')
         # In review the study is locked.
         self.env.cr.execute("UPDATE jakh_estimate SET state = 'review' WHERE id = %s", [study.id])
@@ -58,7 +58,10 @@ class TestExcelTenderStudies(TransactionCase):
                 row[2].value = 'Changed in review'
         upload(third, book)
         third.action_preview()
-        self.assertIn('This record is no longer a draft', third.result)
+        self.assertIn((
+            'لم يعد هذا السجل مسودة'
+            if self.env.lang == 'ar_001' else
+            'This record is no longer a draft'), third.result)
         self.assertEqual([row[1] for row in rows(book['Tender studies']) if row[0] == study.id], [study.name])
 
     def test_hidden_opportunity_is_omitted_and_preserved_on_import(self):

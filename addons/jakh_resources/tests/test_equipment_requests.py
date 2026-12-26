@@ -154,12 +154,15 @@ class TestEquipmentRequests(TransactionCase):
         # Candidates are the company's machines of the category and its types with the capability asked for.
         self.assertEqual(line.sudo()._jakh_candidates().equipment_id, self.crane_free | self.crane_b | self.crane_c)
         as_engineer = line.with_user(self.engineer)
-        self.assertEqual(as_engineer.availability_summary, '3 units of this kind in the company, 1 free for these dates.')
+        self.assertEqual(as_engineer.availability_summary, (
+            '3 وحدات من هذا النوع في الشركة، 1 منها متاحة في هذه التواريخ.'
+            if self.env.lang == 'ar_001' else
+            '3 units of this kind in the company, 1 free for these dates.'))
         self.assertNotIn('QA request site B', as_engineer.availability_html)
         self.assertNotIn('QA crane on site B', as_engineer.availability_html, 'The requester sees how many candidates, not the units')
         as_pm = line.with_user(self.pm_a)
         self.assertIn('QA crane on site B', as_pm.availability_html)
-        self.assertIn('Another project', as_pm.availability_html)
+        self.assertIn(('مشروع آخر' if self.env.lang == 'ar_001' else 'Another project'), as_pm.availability_html)
         self.assertNotIn('QA request site B', as_pm.availability_html)
         self.assertIn('QA request site B', line.with_user(self.plant).availability_html)
         # The plant team sources a transfer from site B; its name and the snapshot are theirs to read (critique 19).
@@ -190,7 +193,7 @@ class TestEquipmentRequests(TransactionCase):
             with self.subTest(user=user.login), self.assertRaises(AccessError), self.cr.savepoint():
                 line.with_user(user).write({'source': 'hire'})
         self.source(line, self.plant, source='hire', supplier_id=self.hirer.id, purchase_product_id=self.crane_hire.id)
-        with self.assertRaisesRegex(UserError, 'Say why'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('اذكر لماذا' if self.env.lang == 'ar_001' else 'Say why')), self.cr.savepoint():
             request.with_user(self.plant).action_approve()
         self.assertEqual(request.state, 'submitted')
         self.source(line, self.plant, rejected_internal_reason='No company crane lifts 100 t.')
@@ -201,7 +204,7 @@ class TestEquipmentRequests(TransactionCase):
         other.with_user(self.engineer).action_submit()
         other.with_user(self.pm_a).action_approve()
         self.source(other.line_ids, self.plant, source='own_fleet', source_resource_ids=[Command.set(self.crane_b.jakh_resource_ids.ids)])
-        with self.assertRaisesRegex(UserError, 'not free'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('غير متاحة' if self.env.lang == 'ar_001' else 'not free')), self.cr.savepoint():
             other.with_user(self.plant).action_approve()
 
     def test_routes_follow_step_conditions_and_the_submitter_never_approves(self):
@@ -214,25 +217,28 @@ class TestEquipmentRequests(TransactionCase):
         self.assertEqual(rule.step_ids.mapped('condition_code'), ['equipment_need', 'equipment_machines', 'equipment_items', 'equipment_capex'])
         route = self.route(own)
         # The project manager raised it, so the need review has nobody else: a Director decides it (critique 7).
-        self.assertEqual(route.step_id.name, 'Project manager review')
+        self.assertEqual(route.step_id.name, ('مراجعة مدير المشروع' if self.env.lang == 'ar_001' else 'Project manager review'))
         self.assertTrue(route._step_escalated())
         self.assertIn(self.director, route._current_approvers())
         with self.assertRaises(AccessError), self.cr.savepoint():
             own.with_user(self.pm_a).action_approve()
         own.with_user(self.director).action_approve()
-        self.assertEqual(route.step_id.name, 'Plant sourcing')
+        self.assertEqual(route.step_id.name, ('تحديد مصادر الآليات' if self.env.lang == 'ar_001' else 'Plant sourcing'))
         self.source(own.line_ids, self.plant, source='own_fleet', source_resource_ids=[Command.set(self.crane_free.jakh_resource_ids.ids)])
         own.with_user(self.plant).action_approve()
         self.assertEqual((own.state, route.state), ('approved', 'approved'))
         self.assertEqual(route.decision_ids.filtered(lambda row: row.decision == 'skipped').mapped('step_name'),
-                         ['Stores sourcing', 'Construction Director: purchase or lease'])
+                         [('تحديد مصادر المخازن' if self.env.lang == 'ar_001' else 'Stores sourcing'), (
+            'مدير الإنشاءات: شراء أو إيجار'
+            if self.env.lang == 'ar_001' else
+            'Construction Director: purchase or lease')])
 
         # Tools only, below the company's limit: stores alone approve it.
         self.company.jakh_equipment_fast_limit = 5000
         tools = self.request([{'product_id': self.tube.id, 'quantity': 20}])
         tools.with_user(self.engineer).action_submit()
         route = self.route(tools)
-        self.assertEqual(route.step_id.name, 'Stores sourcing')
+        self.assertEqual(route.step_id.name, ('تحديد مصادر المخازن' if self.env.lang == 'ar_001' else 'Stores sourcing'))
         with self.assertRaises(AccessError), self.cr.savepoint():
             tools.with_user(self.engineer).action_approve()
         self.source(tools.line_ids, self.stores, source='yard_store')
@@ -242,7 +248,7 @@ class TestEquipmentRequests(TransactionCase):
         self.company.jakh_equipment_fast_limit = 500
         larger = self.request([{'product_id': self.tube.id, 'quantity': 20}])
         larger.with_user(self.engineer).action_submit()
-        self.assertEqual(self.route(larger).step_id.name, 'Project manager review')
+        self.assertEqual(self.route(larger).step_id.name, ('مراجعة مدير المشروع' if self.env.lang == 'ar_001' else 'Project manager review'))
 
         # Where rules exist but none applies, only a Director who did not raise it approves (critique 14).
         rule.active = False
@@ -263,13 +269,13 @@ class TestEquipmentRequests(TransactionCase):
         own = self.request([{'equipment_category_id': self.cranes.id}], user=self.pm_a)
         own.with_user(self.engineer).action_submit()
         route = self.route(own)
-        self.assertEqual((route.step_id.name, route.submitted_by_id), ('Project manager review', self.engineer))
+        self.assertEqual((route.step_id.name, route.submitted_by_id), (('مراجعة مدير المشروع' if self.env.lang == 'ar_001' else 'Project manager review'), self.engineer))
         self.assertTrue(route._step_escalated())
         self.assertNotIn(self.pm_a, route._current_approvers())
-        with self.assertRaisesRegex(AccessError, 'You raised'), self.cr.savepoint():
+        with self.assertRaisesRegex(AccessError, ('أنت من أنشأ' if self.env.lang == 'ar_001' else 'You raised')), self.cr.savepoint():
             own.with_user(self.pm_a).action_approve()
         own.with_user(self.director).action_approve()
-        self.assertEqual(route.step_id.name, 'Plant sourcing')
+        self.assertEqual(route.step_id.name, ('تحديد مصادر الآليات' if self.env.lang == 'ar_001' else 'Plant sourcing'))
 
         # Below the low-value limit stores alone approve tools and items, so nobody reviewed the need for the project:
         # hiring what stores could not lend goes to the project manager on the requisition, and a transfer from another
@@ -283,7 +289,7 @@ class TestEquipmentRequests(TransactionCase):
                              wbs=self.prelims_a)
         hired, lent = tools.line_ids
         tools.with_user(self.engineer).action_submit()
-        self.assertEqual(self.route(tools).step_id.name, 'Stores sourcing')
+        self.assertEqual(self.route(tools).step_id.name, ('تحديد مصادر المخازن' if self.env.lang == 'ar_001' else 'Stores sourcing'))
         self.source(hired, self.stores, source='hire', supplier_id=self.hirer.id, purchase_product_id=self.tower_hire.id,
                     rejected_internal_reason='QA the yard tubes are promised to another site.')
         self.source(lent, self.stores, source='transfer', source_project_id=self.site_b.id)
@@ -295,7 +301,7 @@ class TestEquipmentRequests(TransactionCase):
         # Priced per tube and working day (plan E6): 20 tubes for the 12 working days asked, 24,000.
         self.assertEqual(requisition.line_ids.quantity, 240)
         self.price(requisition, 100)
-        self.assertEqual(self.route(requisition).step_id.name, 'Project manager')
+        self.assertEqual(self.route(requisition).step_id.name, ('مدير المشروع' if self.env.lang == 'ar_001' else 'Project manager'))
         transfer = tools.sudo().transfer_ids
         self.assertEqual((transfer.request_consented, transfer.needs_release, transfer.needs_acceptance, transfer.needs_plant_approval),
                          (False, True, True, True))
@@ -325,13 +331,16 @@ class TestEquipmentRequests(TransactionCase):
 
         bought = capital(pm)
         route = self.route(bought)
-        self.assertEqual((route.step_id.name, set(route._current_approvers())), ('Project manager review', {director}))
+        self.assertEqual((route.step_id.name, set(route._current_approvers())), (('مراجعة مدير المشروع' if self.env.lang == 'ar_001' else 'Project manager review'), {director}))
         bought.with_user(director).action_approve()
         self.source(bought.line_ids, plant, source='purchase', supplier_id=self.dealer.id, purchase_product_id=self.new_crane.id,
                     rejected_internal_reason='QA the company has no crane.')
         bought.with_user(plant).action_approve()
         # Every Director decided an earlier step: the only one decides this one too, rather than nobody (critique 7).
-        self.assertEqual((route.step_id.name, set(route._current_approvers())), ('Construction Director: purchase or lease', {director}))
+        self.assertEqual((route.step_id.name, set(route._current_approvers())), ((
+            'مدير الإنشاءات: شراء أو إيجار'
+            if self.env.lang == 'ar_001' else
+            'Construction Director: purchase or lease'), {director}))
         bought.with_user(director).action_approve()
         self.assertEqual(bought.state, 'approved')
         # The only Director raised it: nobody may decide its Director step, so reaching it is refused with the reason.
@@ -339,12 +348,15 @@ class TestEquipmentRequests(TransactionCase):
         own.with_user(pm).action_approve()
         self.source(own.line_ids, plant, source='purchase', supplier_id=self.dealer.id, purchase_product_id=self.new_crane.id,
                     rejected_internal_reason='QA the company has no crane.')
-        with self.assertRaisesRegex(UserError, 'Nobody can decide'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('لا أحد يستطيع أن يقرر' if self.env.lang == 'ar_001' else 'Nobody can decide')), self.cr.savepoint():
             own.with_user(plant).action_approve()
-        self.assertEqual((own.state, self.route(own).step_id.name), ('submitted', 'Plant sourcing'))
+        self.assertEqual((own.state, self.route(own).step_id.name), ('submitted', ('تحديد مصادر الآليات' if self.env.lang == 'ar_001' else 'Plant sourcing')))
         # Where rules exist and none applies, a request only its own Director could approve is refused at submission.
         self.env['jakh.approval.rule'].sudo().search([('company_id', '=', company.id)]).active = False
-        with self.assertRaisesRegex(UserError, 'No approval rule applies'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'لا تنطبق أي قاعدة اعتماد'
+            if self.env.lang == 'ar_001' else
+            'No approval rule applies')), self.cr.savepoint():
             capital(director)
 
     def test_lines_are_fulfilled_on_their_own_or_cancelled(self):
@@ -361,7 +373,10 @@ class TestEquipmentRequests(TransactionCase):
             'name': 'QA taken', 'resource_id': self.crane_small.jakh_resource_ids.id, 'project_id': self.site_c.id,
             'wbs_id': self.frame_c.id, 'start_at': dubai(date(2026, 11, 1)), 'end_at': dubai(date(2026, 12, 1)),
             'site_reference': 'QA plot'}).action_approve()
-        with self.assertRaisesRegex(UserError, 'Fulfil the other lines on their own'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'نفّذ البنود الأخرى'
+            if self.env.lang == 'ar_001' else
+            'Fulfil the other lines on their own')), self.cr.savepoint():
             request.with_user(self.plant).action_fulfil()
         first.with_user(self.plant).action_jakh_fulfil()
         self.assertEqual((first.line_state, second.line_state, request.state), ('fulfilled', 'sourced', 'approved'))
@@ -388,13 +403,16 @@ class TestEquipmentRequests(TransactionCase):
         booking = self.env['jakh.resource.assignment'].with_context(_jakh_server_booking=SERVER_BOOKING).create({
             'name': 'QA unreleased', 'resource_id': self.crane_c.jakh_resource_ids.id, 'project_id': self.site_a.id,
             'wbs_id': draft_wbs.id, 'start_at': dubai(date(2027, 2, 1)), 'end_at': dubai(date(2027, 2, 2)), 'site_reference': 'QA'})
-        with self.assertRaisesRegex(UserError, 'released WBS'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('هيكل تجزئة عمل ذي ميزانية مُجازة' if self.env.lang == 'ar_001' else 'released WBS')), self.cr.savepoint():
             first.with_user(self.plant)._jakh_allocate(booking)
         tight = self.env['jakh.wbs'].with_user(self.director).create({'name': 'QA tight', 'code': 'QA-EQR-A8',
                                                                       'project_id': self.site_a.id, 'budget_amount': 1})
         tight.with_user(self.director).action_release()
         booking.write({'wbs_id': tight.id})
-        with self.assertRaisesRegex(UserError, 'not enough budget left'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'لا يكفي المتبقي من ميزانية'
+            if self.env.lang == 'ar_001' else
+            'not enough budget left')), self.cr.savepoint():
             first.with_user(self.plant)._jakh_allocate(booking)
 
     def test_fulfil_books_units_and_raises_transfers_for_the_releasing_site(self):
@@ -504,7 +522,7 @@ class TestEquipmentRequests(TransactionCase):
         self.site_a.with_user(self.pm_a).action_jakh_create_store()
         self.site_a.with_user(self.director).jakh_returnable_wbs_id = self.prelims_a
         request = self.request([{'product_id': self.tube.id, 'quantity': 40}])
-        self.assertIn('100 in the plant yard', request.line_ids.with_user(self.engineer).availability_summary)
+        self.assertIn(('100 في ساحة الآليات' if self.env.lang == 'ar_001' else '100 in the plant yard'), request.line_ids.with_user(self.engineer).availability_summary)
         request.with_user(self.engineer).action_submit()
         self.source(request.line_ids, self.stores, source='yard_store')
         request.with_user(self.stores).action_approve()
@@ -541,7 +559,7 @@ class TestEquipmentRequests(TransactionCase):
         self.assertEqual(set(requisitions.mapped('state')), {'draft'})
         self.assertEqual(set(requisitions.mapped('jakh_need_approved')), {True})
         self.assertEqual(crane_frame.sudo().purchase_request_id.line_ids.product_id, self.crane_hire)
-        self.assertIn('Hire: Mobile cranes', crane_frame.sudo().purchase_request_id.line_ids.name)
+        self.assertIn(('استئجار: الرافعات المتنقلة' if self.env.lang == 'ar_001' else 'Hire: Mobile cranes'), crane_frame.sudo().purchase_request_id.line_ids.name)
         # What the request approved stays as it is: no new line, quantity, product or WBS line, by anyone, nor deletion.
         frame = crane_frame.sudo().purchase_request_id
         attempts = {
@@ -558,19 +576,22 @@ class TestEquipmentRequests(TransactionCase):
                 with self.subTest(attempt=label, user=user.login), self.assertRaises(UserError), self.cr.savepoint():
                     attempt(user)
         # Submitted unpriced, a requisition would be routed at zero: procurement prices it first (critique 13).
-        with self.assertRaisesRegex(UserError, 'prices every line'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('تسعّر كل بنوده' if self.env.lang == 'ar_001' else 'prices every line')), self.cr.savepoint():
             frame.with_user(self.engineer).action_submit()
         self.price(frame, 60000)
         lighting = requisitions.filtered(lambda row: row.supplier_id == self.lighting)
         self.price(lighting, 900)
-        for requisition, rule in ((frame, 'Requisitions over 50,000'), (lighting, 'Requisitions up to 50,000')):
+        for requisition, rule in ((frame, ('طلبات الشراء فوق 50,000' if self.env.lang == 'ar_001' else 'Requisitions over 50,000')), (lighting, (
+            'طلبات الشراء حتى 50,000'
+            if self.env.lang == 'ar_001' else
+            'Requisitions up to 50,000'))):
             with self.subTest(requisition=requisition.name):
                 route = self.route(requisition)
                 # Its value chose the rule; the project manager approved the need on the request and Finance approves the
                 # price (critique 12).
                 self.assertEqual((requisition.state, route.rule_id.name, route.submitted_by_id), ('submitted', rule, self.buyer))
-                self.assertEqual(route.step_id.name, 'Finance approval')
-                self.assertTrue(route.decision_ids.filtered(lambda row: row.decision == 'skipped' and 'Project manager' in row.step_name))
+                self.assertEqual(route.step_id.name, ('الاعتماد المالي' if self.env.lang == 'ar_001' else 'Finance approval'))
+                self.assertTrue(route.decision_ids.filtered(lambda row: row.decision == 'skipped' and ('مدير المشروع' if self.env.lang == 'ar_001' else 'Project manager') in row.step_name))
                 self.assertNotIn(self.pm_a, route._current_approvers())
         frame.with_user(self.finance).action_approve()
         self.assertEqual(frame.state, 'approved')
@@ -600,7 +621,10 @@ class TestEquipmentRequests(TransactionCase):
         request.with_user(self.plant).action_approve()
         # Without a capital threshold, every plant purchase goes to the Construction Director (decision 1).
         route = self.route(request)
-        self.assertEqual((request.state, route.step_id.name), ('submitted', 'Construction Director: purchase or lease'))
+        self.assertEqual((request.state, route.step_id.name), ('submitted', (
+            'مدير الإنشاءات: شراء أو إيجار'
+            if self.env.lang == 'ar_001' else
+            'Construction Director: purchase or lease')))
         request.with_user(self.director).action_approve()
         self.assertEqual(request.state, 'approved')
         before = self.Entry.search_count([('project_id', '=', self.site_a.id)])
@@ -620,7 +644,10 @@ class TestEquipmentRequests(TransactionCase):
             with self.subTest(attempt=label), self.assertRaises(UserError), self.cr.savepoint():
                 attempt()
         # The Director approved a purchase with no price: procurement cannot confirm it at any price; a Director does.
-        with self.assertRaisesRegex(UserError, 'Construction Director confirms'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'يؤكد مدير الإنشاءات'
+            if self.env.lang == 'ar_001' else
+            'Construction Director confirms')), self.cr.savepoint():
             order.with_user(self.buyer).button_confirm()
         order.with_user(self.director).button_confirm()
         self.assertEqual(order.state, 'purchase')
@@ -646,7 +673,7 @@ class TestEquipmentRequests(TransactionCase):
         self.assertEqual(cheap_order.order_line.price_unit, 300000, 'The expected price approved on the request')
         # Priced above the threshold after approval, it waits for a Director: an estimate cannot route around one.
         cheap_order.order_line.with_user(self.buyer).price_unit = 600000
-        with self.assertRaisesRegex(UserError, 'no Director approved'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('لم يعتمد أي مدير الطلب' if self.env.lang == 'ar_001' else 'no Director approved')), self.cr.savepoint():
             cheap_order.with_user(self.buyer).button_confirm()
         cheap_order.order_line.with_user(self.buyer).price_unit = 290000
         cheap_order.with_user(self.buyer).button_confirm()
@@ -659,7 +686,10 @@ class TestEquipmentRequests(TransactionCase):
             self.source(line, self.plant, **values)
             line.with_user(self.pm_a).estimated_unit_price = 300000
         split.with_user(self.plant).action_approve()
-        self.assertEqual((split.state, self.route(split).step_id.name), ('submitted', 'Construction Director: purchase or lease'))
+        self.assertEqual((split.state, self.route(split).step_id.name), ('submitted', (
+            'مدير الإنشاءات: شراء أو إيجار'
+            if self.env.lang == 'ar_001' else
+            'Construction Director: purchase or lease')))
         # Rules for requests take no amount band: their value is known only once they are sourced.
         with self.assertRaises(ValidationError), self.cr.savepoint():
             self.env['jakh.approval.rule'].search([('company_id', '=', self.company.id), ('document_model', '=', 'jakh.equipment.request')]).with_user(self.director).amount_min = 1000

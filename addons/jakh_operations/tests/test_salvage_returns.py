@@ -116,16 +116,19 @@ class TestSalvageReturns(TransactionCase):
         # The salvage credit is the company's policy only where Finance says so (decision 9); its setting is Finance's.
         self.assertNotIn('jakh_salvage_credit', self.env['res.company'].with_user(self.pm).fields_get())
         self.assertIn('jakh_salvage_credit', self.env['res.company'].with_user(self.finance).fields_get())
-        with self.assertRaisesRegex(ValidationError, 'not the policy'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('ليس من سياسة' if self.env.lang == 'ar_001' else 'not the policy')), self.cr.savepoint():
             self.returned(4, valuation='assessed', recoverable_percent=40)
         self.company.jakh_salvage_credit = True
         for share in (0, 120):
-            with self.assertRaisesRegex(ValidationError, 'more than 0 and at most 100'), self.cr.savepoint():
+            with self.assertRaisesRegex(ValidationError, (
+            'أكثر من 0 وبحد أقصى 100'
+            if self.env.lang == 'ar_001' else
+            'more than 0 and at most 100')), self.cr.savepoint():
                 self.returned(4, valuation='assessed', recoverable_percent=share)
         document = self.returned(4, valuation='assessed', recoverable_percent=40)
         self.assertEqual(document.salvage_status, 'to_approve')
         # The assessment says why.
-        with self.assertRaisesRegex(UserError, 'condition the items are in'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('حالة المواد' if self.env.lang == 'ar_001' else 'condition the items are in')), self.cr.savepoint():
             document.action_submit()
         document.write({'assessment_note': 'QA panels dented, about 40% of their value left'})
         document.action_submit()
@@ -135,14 +138,17 @@ class TestSalvageReturns(TransactionCase):
         document.with_user(self.director).action_approve()
         self.assertEqual(document.state, 'approved')
         # Nothing comes back, and nothing is credited, before Finance approves the value.
-        with self.assertRaisesRegex(UserError, 'Finance approves the salvage credit'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'تعتمد المالية قيد القيمة المستردة'
+            if self.env.lang == 'ar_001' else
+            'Finance approves the salvage credit')), self.cr.savepoint():
             document.with_user(self.director).action_prepare_picking()
         self.assertFalse(document.picking_ids)
         self.assertEqual(self.Entry.search_count([('project_id', '=', self.project.id), ('entry_type', '=', 'actual_cost')]), 1)
         # Finance approves; not whoever assessed or approved the return (a Director is Finance too).
         with self.assertRaises(AccessError), self.cr.savepoint():
             document.with_user(self.pm).action_approve_salvage()
-        with self.assertRaisesRegex(AccessError, 'another member of Finance'), self.cr.savepoint():
+        with self.assertRaisesRegex(AccessError, ('عضو آخر في المالية' if self.env.lang == 'ar_001' else 'another member of Finance')), self.cr.savepoint():
             document.with_user(self.director).action_approve_salvage()
         # People with financial data see the issue cost and the credit; stores see the share only.
         self.assertEqual((document.with_user(self.finance).issue_value, document.with_user(self.finance).credit_value), (400, 160))
@@ -150,12 +156,15 @@ class TestSalvageReturns(TransactionCase):
         self.assertEqual(document.with_user(self.storekeeper).recoverable_percent, 40)
         document.with_user(self.finance).action_approve_salvage()
         self.assertEqual((document.salvage_status, document.salvage_approved_by), ('approved', self.finance))
-        with self.assertRaisesRegex(UserError, 'once'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('مرة واحدة' if self.env.lang == 'ar_001' else 'once')), self.cr.savepoint():
             document.with_user(self.controller).action_approve_salvage()
         moves = self.take_back(document)
         # The four panels come back at 40% of their issue cost: 160, in the stock journal, the store and the ledger.
         self.assertEqual(moves.value, 160)
-        self.assertIn('Assessed value: 40% of the issue value', moves.value_justification)
+        self.assertIn((
+            'القيمة المقدّرة: 40% من قيمة الصرف'
+            if self.env.lang == 'ar_001' else
+            'Assessed value: 40% of the issue value'), moves.value_justification)
         credit = moves.account_move_id.line_ids.filtered(lambda line: line.account_id == self.expense)
         self.assertEqual(credit.balance, -160)
         self.assertEqual(self.panel.with_company(self.company).standard_price, 40, 'The store holds the panels at their assessed value')
@@ -195,7 +204,7 @@ class TestSalvageReturns(TransactionCase):
         self.assertEqual(self.fact(moves).amount, -200)
         # Turning the policy off keeps returns at issue cost only.
         self.company.jakh_salvage_credit = False
-        with self.assertRaisesRegex(ValidationError, 'not the policy'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('ليس من سياسة' if self.env.lang == 'ar_001' else 'not the policy')), self.cr.savepoint():
             self.returned(1, valuation='assessed', recoverable_percent=50)
 
     def test_nobody_who_set_or_decided_the_value_approves_its_credit(self):
@@ -222,11 +231,11 @@ class TestSalvageReturns(TransactionCase):
         self.assertIn(self.controller, told)
         self.assertFalse(told & (self.director | self.storekeeper | self.pm | reader))
         # The Director set the value: neither submitting nor approving the return, they still do not approve its credit.
-        with self.assertRaisesRegex(AccessError, 'another member of Finance'), self.cr.savepoint():
+        with self.assertRaisesRegex(AccessError, ('عضو آخر في المالية' if self.env.lang == 'ar_001' else 'another member of Finance')), self.cr.savepoint():
             document.with_user(self.director).action_approve_salvage()
         # A managed read-only member of Finance neither approves nor rejects it.
         for action in ('action_approve_salvage', 'action_reject_salvage'):
-            with self.subTest(action=action), self.assertRaisesRegex(AccessError, 'read-only'), self.cr.savepoint():
+            with self.subTest(action=action), self.assertRaisesRegex(AccessError, ('للقراءة فقط' if self.env.lang == 'ar_001' else 'read-only')), self.cr.savepoint():
                 getattr(document.with_user(reader), action)()
         document.with_user(self.finance).action_approve_salvage()
         self.assertEqual(document.salvage_status, 'approved')
@@ -247,7 +256,7 @@ class TestSalvageReturns(TransactionCase):
         routed.with_user(self.pm).action_approve()
         self.assertEqual((routed.state, routed.approved_by, routed.assessor_ids), ('approved', self.pm, self.storekeeper))
         self.assertNotIn(self.director, routed.sudo().salvage_activity_ids.user_id)
-        with self.assertRaisesRegex(AccessError, 'another member of Finance'), self.cr.savepoint():
+        with self.assertRaisesRegex(AccessError, ('عضو آخر في المالية' if self.env.lang == 'ar_001' else 'another member of Finance')), self.cr.savepoint():
             routed.with_user(self.director).action_approve_salvage()
         routed.with_user(self.controller).action_approve_salvage()
         self.assertEqual(routed.salvage_approved_by, self.controller)

@@ -39,7 +39,7 @@ class TestProjectHealthRules(TransactionCase):
                 self.assertEqual(described['status'], 'over_budget' if rule == 'overrun' else 'at_risk')
         self.assertEqual(evaluate({**base, 'forecast_final_cost': 1127.0})['overrun']['amount'], 127.0)
         reason = describe(self.env, {**base, 'forecast_final_cost': 1127.0}, self.env.company.currency_id)['problems']['forecast_final_cost']['reason']
-        self.assertIn('above budget', reason)
+        self.assertIn(('أعلى من الميزانية' if self.env.lang == 'ar_001' else 'above budget'), reason)
         self.assertIn('127', reason)
 
     def test_thresholds_and_rounding(self):
@@ -51,7 +51,7 @@ class TestProjectHealthRules(TransactionCase):
         self.assertEqual(evaluate({'cost_performance_index': 0.99996}), {})
         self.assertIn('cpi', evaluate({'cost_performance_index': 0.0}))
         zero = describe(self.env, {'cost_performance_index': 0.0}, self.env.company.currency_id)
-        self.assertIn('no value is earned', zero['problems']['cost_performance_index']['reason'])
+        self.assertIn(('لم تُكتسب أي قيمة' if self.env.lang == 'ar_001' else 'no value is earned'), zero['problems']['cost_performance_index']['reason'])
         # Amounts compare at currency precision.
         self.assertEqual(evaluate({'revised_budget': 100.0, 'forecast_final_cost': 100.004}), {})
 
@@ -181,7 +181,7 @@ class TestProjectHealthScreens(TransactionCase):
         finishes = report.line_ids - structure
         self.assertTrue(structure.jakh_problem_forecast and structure.jakh_problem_cpi and structure.jakh_problem_spi)
         self.assertFalse(structure.jakh_problem_margin, 'Structure still earns 1,500 against a 1,300 forecast')
-        self.assertIn('above budget', structure.jakh_attention)
+        self.assertIn(('أعلى من الميزانية' if self.env.lang == 'ar_001' else 'above budget'), structure.jakh_attention)
         self.assertFalse(finishes.jakh_problem_forecast or finishes.jakh_problem_cpi or finishes.jakh_problem_spi)
         self.assertFalse(finishes.jakh_attention)
         arch = self.env.ref('jakh_operations.control_report_line_list').arch

@@ -74,7 +74,10 @@ class TestConstructionSetup(TransactionCase):
             company.with_user(technical).with_context(allowed_company_ids=company.ids).write({'currency_id': self.env.company.currency_id.id})
         wbs.action_release()
         alternative = self.env['res.currency'].create({'name': 'QCD', 'symbol': 'QCD', 'rounding': 0.01, 'active': True})
-        with self.assertRaisesRegex(ValidationError, 'currency cannot change'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, (
+            'لا يمكن تغيير عملة الكيان القانوني'
+            if self.env.lang == 'ar_001' else
+            'currency cannot change')), self.cr.savepoint():
             Company.write({'currency_id': alternative.id})
         self.assertEqual(company.currency_id, currency)
 

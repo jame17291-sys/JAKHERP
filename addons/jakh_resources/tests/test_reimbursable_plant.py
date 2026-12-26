@@ -110,7 +110,10 @@ class TestReimbursablePlant(TransactionCase):
         # the generator's internal 5,000 is never billed.
         self.assertEqual(row.sudo().proposed_value, 21100)
         self.assertEqual(row.cumulative_quantity, 0.211)
-        self.assertIn('1 plant charges have no client rate and are not billed', row.proposal_basis)
+        self.assertIn((
+            'لا يوجد سعر للعميل لعدد 1 من رسوم المعدات، فلا تُطالَب بها'
+            if self.env.lang == 'ar_001' else
+            '1 plant charges have no client rate and are not billed'), row.proposal_basis)
         # A credit correction of the crane's charge lowers what the client is billed, by its own quantity.
         crane.sudo()._jakh_close_at(dubai(date(2026, 9, 24)), 'QA returned early')
         crane.with_user(self.pm).write({'completion_reference': 'QA crane returned early'})
@@ -138,6 +141,9 @@ class TestReimbursablePlant(TransactionCase):
         correction.with_user(self.finance).action_accept()
         certificate.with_user(self.qs).action_propose_quantities()
         self.assertAlmostEqual(row.sudo().proposed_value, before - 4000, places=2)
-        self.assertIn('1 plant charges have no client rate', row.proposal_basis)
+        self.assertIn((
+            'لا يوجد سعر للعميل لعدد 1 من رسوم المعدات'
+            if self.env.lang == 'ar_001' else
+            '1 plant charges have no client rate'), row.proposal_basis)
         # Each charge keeps the card it was priced with.
         self.assertEqual(crane.sudo().charge_ids.mapped('rate_id'), card)

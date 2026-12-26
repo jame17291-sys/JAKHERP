@@ -70,7 +70,7 @@ class TestImplementationWorkbook(TransactionCase):
 
         record = self.importer(self.workbook(self.data()))
         record.action_preview()
-        self.assertIn('No errors', record.result)
+        self.assertIn(('لا توجد أخطاء' if self.env.lang == 'ar_001' else 'No errors'), record.result)
         self.assertFalse(self.env['res.partner'].search([('ref', '=', 'IMP-CL1')]), 'the preview changes nothing')
         with self.assertRaises(UserError):
             record.action_import()  # not reviewed yet
@@ -92,20 +92,23 @@ class TestImplementationWorkbook(TransactionCase):
 
         again = self.importer(self.workbook(self.data()))
         again.action_preview()
-        self.assertIn('Partners: 0 new, 2 updated', again.result)
+        self.assertIn((
+            'Partners: 0 جديد، 2 محدّث'
+            if self.env.lang == 'ar_001' else
+            'Partners: 0 new, 2 updated'), again.result)
         again.reviewed = True
         again.action_import()
         self.assertEqual(self.env['res.partner'].search_count([('ref', '=', 'IMP-CL1')]), 1, 'codes update, never duplicate')
         changed = self.importer(self.workbook(self.data(budget=1200)))
         changed.action_preview()
-        self.assertIn('budget revision', changed.result, 'a released WBS budget changes only through a revision')
+        self.assertIn(('مراجعة موازنة' if self.env.lang == 'ar_001' else 'budget revision'), changed.result, 'a released WBS budget changes only through a revision')
 
     def test_row_errors_formulas_and_permissions(self):
         data = self.data()
         data['products'][0]['unit'] = 'No such unit'
         record = self.importer(self.workbook(data))
         record.action_preview()
-        self.assertIn('Products row 3', record.result)
+        self.assertIn(('Products الصف 3' if self.env.lang == 'ar_001' else 'Products row 3'), record.result)
         record.reviewed = True
         with self.assertRaises(UserError):
             record.action_import()
@@ -140,4 +143,4 @@ class TestImplementationWorkbook(TransactionCase):
         self.assertEqual(job.state, 'draft')
         job.action_preview()
         self.assertEqual(job.state, 'attention')
-        self.assertIn('not included', job.result)
+        self.assertIn(('غير مشمولة' if self.env.lang == 'ar_001' else 'not included'), job.result)

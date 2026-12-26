@@ -25,7 +25,10 @@ class TestCompanyLocalization(TransactionCase):
             self.env['account.chart.template'].try_loading(chart, company, install_demo=False)
             self.assertEqual((company.chart_template, company.account_fiscal_country_id.code), (chart, programme))
             self.assertEqual((company.account_sale_tax_id.amount, company.account_purchase_tax_id.amount), (vat, vat))
-        with self.assertRaisesRegex(ValidationError, 'fiscal country cannot change'):
+        with self.assertRaisesRegex(ValidationError, (
+            'لا يمكن تغيير البلد الضريبي'
+            if self.env.lang == 'ar_001' else
+            'fiscal country cannot change')):
             self.saudi.country_id = self.env.ref('base.ae')
         self.assertEqual((self.saudi.country_id.code, self.saudi.currency_id.name), ('SA', 'SAR'))
         fresh = self.env['res.company'].create({'name': 'QA Company without country'})
@@ -56,9 +59,9 @@ class TestCompanyLocalization(TransactionCase):
         self.assertEqual((version.jakh_contract_country, version.jakh_annual_leave_days), ('SA', 21))
         self.assertFalse(version.jakh_leave_plan_id)
         self.assertEqual(self.env.ref('jakh_resources.saudi_leave_annual').country_id.code, 'SA')
-        with self.assertRaisesRegex(ValidationError, 'Saudi time-off plan'), self.env.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('خطة إجازات سعودية' if self.env.lang == 'ar_001' else 'Saudi time-off plan')), self.env.cr.savepoint():
             version.jakh_leave_plan_id = self.env.ref('jakh_resources.uae_annual_leave_plan')
-        with self.assertRaisesRegex(ValidationError, 'Qiwa contract reference'), self.env.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('مرجع العقد في قوى' if self.env.lang == 'ar_001' else 'Qiwa contract reference')), self.env.cr.savepoint():
             version.jakh_qiwa_documented_on = fields.Date.today()
         # Earlier Saudi records could carry the UAE plan. Recording Qiwa evidence must preserve that history.
         old_plan = self.env.ref('jakh_resources.uae_annual_leave_plan')
@@ -69,7 +72,10 @@ class TestCompanyLocalization(TransactionCase):
         self.assertEqual(version.jakh_leave_plan_id, old_plan)
         report = self.env['ir.actions.report'].with_user(self.hr).with_company(self.saudi)
         content = report._render_qweb_html('jakh_resources.employment_contract_document', version.ids)[0].decode()
-        self.assertIn('Saudi employment record summary', content)
+        self.assertIn((
+            'ملخّص سجل العمل السعودي'
+            if self.env.lang == 'ar_001' else
+            'Saudi employment record summary'), content)
         self.assertIn('QA-QIWA-TEST', content)
         self.assertNotIn('Ministry of Human Resources and Emiratisation', content)
         self.assertNotIn('UAE annual leave', content)

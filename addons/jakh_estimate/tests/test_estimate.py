@@ -91,6 +91,17 @@ class TestEstimateWorkflow(TransactionCase):
         estimate.action_save_version()
         latest = estimate.version_ids.sorted('number')[-1]
         self.assertEqual(latest.comparison_json['modified'][0]['changed_fields'], ['quantity'])
+        snapshot = latest.snapshot_text
+        english = latest.with_context(lang='en_US').comparison_text
+        self.assertIn('Modified item:', english)
+        self.assertIn('Quantity per building:', english)
+        if self.env['res.lang']._lang_get('ar_001'):
+            arabic = latest.with_context(lang='ar_001')
+            self.assertIn('بند معدّل:', arabic.comparison_text)
+            self.assertIn('الكمية لكل مبنى:', arabic.comparison_text)
+            self.assertIn('التغيّر في قيمة البيع:', arabic.comparison_text)
+            self.assertEqual(arabic.snapshot_text, snapshot)
+            self.assertEqual(latest.with_context(lang='en_US').comparison_text, english)
         estimate = self._approve(estimate)
         with self.assertRaises(UserError):
             estimate.line_ids.write({'quantity': 13})

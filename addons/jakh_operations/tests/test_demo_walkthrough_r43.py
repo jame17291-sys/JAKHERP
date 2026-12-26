@@ -113,14 +113,17 @@ class TestDemoWalkthroughR43(TransactionCase):
         report._onchange_jakh_preview()
         line = report.line_ids.filtered(lambda row: row.wbs_id == self.wbs)
         self.assertEqual(line.actual_cost, 250)
-        self.assertEqual(report.name, 'Project cost & forecast · R43 certificate project')
+        self.assertEqual(report.name, (
+            'تكلفة المشروع وتوقعاته · R43 certificate project'
+            if self.env.lang == 'ar_001' else
+            'Project cost & forecast · R43 certificate project'))
         # Cost but no earned value: CPI 0. No planned value yet: "Not enough data", never "Undefined".
-        self.assertEqual((report.total_cpi_display, report.total_spi_display), ('0.0000', 'Not enough data'))
-        self.assertEqual(line.schedule_performance_display, 'Not enough data')
+        self.assertEqual((report.total_cpi_display, report.total_spi_display), ('0.0000', ('البيانات غير كافية' if self.env.lang == 'ar_001' else 'Not enough data')))
+        self.assertEqual(line.schedule_performance_display, ('البيانات غير كافية' if self.env.lang == 'ar_001' else 'Not enough data'))
         empty_report = Report.new({'project_id': empty.id, 'as_of_date': fields.Date.today()})
         empty_report._onchange_jakh_preview()
-        self.assertEqual(empty_report.total_cpi_display, 'Not enough data')
-        self.assertEqual(Report.new({'project_id': False}).name, 'Project cost & forecast', 'no trailing "·" without a project')
+        self.assertEqual(empty_report.total_cpi_display, ('البيانات غير كافية' if self.env.lang == 'ar_001' else 'Not enough data'))
+        self.assertEqual(Report.new({'project_id': False}).name, ('تكلفة المشروع وتوقعاته' if self.env.lang == 'ar_001' else 'Project cost & forecast'), 'no trailing "·" without a project')
         # Saving and generating works as before.
         saved = Report.create({'project_id': self.project.id})
         saved.action_generate()

@@ -110,7 +110,7 @@ class TestViewAs(HttpCase):
         self.assertTrue(persona.has_group('base.group_portal'))
         self.assertFalse(persona.has_group('base.group_user'))
         self.assertFalse(persona.has_group('jakh_core.group_platform_owner'))
-        self.assertEqual(ViewAs._portal_labels()['portal.supplier'], 'Supplier portal')
+        self.assertEqual(ViewAs._portal_labels()['portal.supplier'], 'بوابة المورد' if self.env.lang == 'ar_001' else 'Supplier portal')
         self.authenticate('qa.viewas.admin', 'qa.viewas.admin.pass')
         result = self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'portal.supplier'})
         self.assertEqual(result['redirect'], '/my/jakh/supply')
@@ -123,8 +123,8 @@ class TestViewAs(HttpCase):
         persona = ViewAs._prepare_portal_persona('portal.consultant', engineer)
         self.assertEqual((persona.share, persona.login), (True, 'view-as.portal-consultant'))
         labels = {option['code']: option['name'] for option in ViewAs.get_options()['presets']}
-        self.assertEqual(labels['portal.consultant'], 'Consultant portal')
-        self.assertEqual(ViewAs._portal_labels()['portal.client'], 'Owner (client) portal')
+        self.assertEqual(labels['portal.consultant'], 'بوابة الاستشاري' if self.env.lang == 'ar_001' else 'Consultant portal')
+        self.assertEqual(ViewAs._portal_labels()['portal.client'], 'بوابة المالك (العميل)' if self.env.lang == 'ar_001' else 'Owner (client) portal')
         # The administrator passed an identity check moments ago; the persona must not inherit it.
         self.authenticate('qa.viewas.admin', 'qa.viewas.admin.pass', session_extra={'identity-check-last': time.time()})
         self.assertIn('identity-check-last', self.url_open('/my').session)

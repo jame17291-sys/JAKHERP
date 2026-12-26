@@ -201,7 +201,7 @@ class TestPlantRates(TransactionCase):
         self.assertFalse(self.commitments(hired))
         # Over budget: refused in block mode, noted in warn mode, ignored when off.
         over = self.book(self.crane, dubai(MONDAY + timedelta(days=7)), dubai(MONDAY + timedelta(days=9)), wbs=self.tight, approve=False)
-        with self.assertRaisesRegex(UserError, 'remaining budget'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('ميزانيته المتبقية' if self.env.lang == 'ar_001' else 'remaining budget')), self.cr.savepoint():
             over.action_approve()
         over.invalidate_recordset()
         self.assertEqual(over.state, 'draft')
@@ -209,7 +209,7 @@ class TestPlantRates(TransactionCase):
         self.company.jakh_budget_check = 'warn'
         over.action_approve()
         self.assertEqual((over.state, self.committed(over)), ('approved', 3000))
-        notes = [body for body in over.message_ids.mapped('body') if 'remaining budget' in body]
+        notes = [body for body in over.message_ids.mapped('body') if ('ميزانيته المتبقية' if self.env.lang == 'ar_001' else 'remaining budget') in body]
         self.assertTrue(notes)
         self.assertFalse([body for body in notes if '3,000' in body or '1,000' in body], 'The plant team reads bookings, never amounts')
 

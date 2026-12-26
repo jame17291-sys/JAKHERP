@@ -976,30 +976,47 @@ class JakhEstimateVersion(models.Model):
 
     _unique_number = models.Constraint('UNIQUE(estimate_id, number)', 'Version numbers must be unique within the estimate.')
 
-    @api.depends('snapshot_json', 'comparison_json')
+    @api.depends_context('lang')
+    @api.depends('snapshot_json', 'comparison_json', 'currency_id')
     def _compute_display(self):
+        # Only localize the reader's view. Snapshots and comparison keys are audit evidence.
+        aliases = {'description': 'name', 'cost_code': 'cost_code_id', 'resources': 'resource_ids',
+                   'secondary_uom': 'secondary_uom_id', 'currency_code': 'currency_id',
+                   'currency': 'currency_id', 'buildings': 'building_ids'}
+
+        def label(model, key):
+            name = 'uom_id' if key == 'uom' and model == 'jakh.estimate.line' else aliases.get(key, key)
+            field = self.env[model]._fields.get(name)
+            return field.get_description(self.env, attributes=['string'])['string'] if field else key
+
+        line_titles = {'added': self.env._('Added item'), 'removed': self.env._('Removed item')}
+        prelim_titles = {'added': self.env._('Added preliminaries'), 'removed': self.env._('Removed preliminaries')}
+        headings = dict(self.env['jakh.estimate.prelim']._fields['heading']._description_selection(self.env))
         for version in self:
             version.snapshot_text = json.dumps(version.snapshot_json, ensure_ascii=False, indent=2)
             comparison = version.comparison_json or {}
             summary = []
-            for kind in ('added', 'removed'):
+            for kind, title in line_titles.items():
                 for line in comparison.get(kind, []):
-                    summary.append(f"{kind.title()}: {line['code']} · {line['description']}")
+                    summary.append(f"{title}: {line['code']} · {line['description']}")
             for change in comparison.get('modified', []):
-                summary.append(f"Modified: {change['after']['code']} · {', '.join(change['changed_fields'])}")
-                for key in change['changed_fields']:
-                    summary.append(f"  {key}: {change['before'].get(key)} → {change['after'].get(key)}")
+                names = [label('jakh.estimate.line', key) for key in change['changed_fields']]
+                summary.append(f"{self.env._('Modified item')}: {change['after']['code']} · {', '.join(names)}")
+                for key, name in zip(change['changed_fields'], names):
+                    summary.append(f"  {name}: {change['before'].get(key)} → {change['after'].get(key)}")
             prelims = comparison.get('prelims') or {}
-            for kind in ('added', 'removed'):
+            for kind, title in prelim_titles.items():
                 for prelim in prelims.get(kind, []):
-                    summary.append(f"{kind.title()} preliminaries: {prelim['heading']} · {prelim['description']}")
+                    heading = headings.get(prelim['heading'], prelim['heading'])
+                    summary.append(f"{title}: {heading} · {prelim['description']}")
             for change in prelims.get('modified', []):
-                summary.append(f"Modified preliminaries: {change['after']['description']} · {', '.join(change['changed_fields'])}")
+                names = [label('jakh.estimate.prelim', key) for key in change['changed_fields']]
+                summary.append(f"{self.env._('Modified preliminaries')}: {change['after']['description']} · {', '.join(names)}")
             for key, change in comparison.get('headers', {}).items():
-                summary.append(f"{key}: {change['before']} → {change['after']}")
+                summary.append(f"{label('jakh.estimate', key)}: {change['before']} → {change['after']}")
             if comparison.get('sell_delta') is not None:
-                summary.append(f"Selling amount change: {version.currency_id.name} {comparison['sell_delta']}")
-            version.comparison_text = '\n'.join(summary) or 'No differences from the preceding saved study.'
+                summary.append(f"{self.env._('Selling amount change')}: {version.currency_id.name} {comparison['sell_delta']}")
+            version.comparison_text = '\n'.join(summary) or self.env._('No differences from the preceding saved study.')
 
     @api.model
     def _create_snapshot(self, estimate, label, snapshot, comparison):

@@ -503,28 +503,31 @@ class TestJakhResources(TransactionCase):
         self.assertFalse(self.env['account.analytic.line'].search_count(project_time + [('employee_id', '=', absent.id)]))
         self.assertEqual({kpi['key']: kpi['value'] for kpi in self.centre(hr, 'year')['kpis']}['timesheet_hours'], 16)
         centre = self.centre(hr)
-        self.assertEqual((centre['family'], centre['title']), ('hr', 'HR Manager'))
+        self.assertEqual((centre['family'], centre['title']), ('hr', ('مدير الموارد البشرية' if self.env.lang == 'ar_001' else 'HR Manager')))
         kpis = {kpi['key']: kpi for kpi in centre['kpis']}
         self.assertTrue({'headcount', 'joiners', 'leave_days', 'leave_to_approve', 'attendance_hours', 'timesheet_hours'} <= set(kpis))
         self.assertGreaterEqual(kpis['headcount']['value'], 1)
         self.assertEqual(kpis['timesheet_hours']['value'], 16)
-        self.assertEqual(kpis['leave_days']['unit'], 'days')
+        self.assertEqual(kpis['leave_days']['unit'], 'days')  # Stable unit key translated by the dashboard.
         gauges = {gauge['key']: gauge for gauge in centre['gauges']}
         self.assertEqual(gauges['wbs_coverage']['value'], 50)
         self.assertAlmostEqual(gauges['checkouts']['value'], 200 / 3, places=3)
         reminders = {reminder['label']: reminder['count'] for reminder in centre['reminders']}
-        self.assertEqual(reminders['Missing check-outs'], 1)
-        self.assertEqual(reminders['Timesheets without a WBS'], 1)
-        self.assertEqual([series['label'] for series in centre['chart']['series']], ['Charged to a WBS', 'Without a WBS'])
-        self.assertIn('Payroll and WPS', centre['notice'])
+        self.assertEqual(reminders[('تسجيلات انصراف مفقودة' if self.env.lang == 'ar_001' else 'Missing check-outs')], 1)
+        self.assertEqual(reminders[(
+            'جداول زمنية دون هيكل تجزئة العمل'
+            if self.env.lang == 'ar_001' else
+            'Timesheets without a WBS')], 1)
+        self.assertEqual([series['label'] for series in centre['chart']['series']], [('محمّلة على هيكل تجزئة العمل' if self.env.lang == 'ar_001' else 'Charged to a WBS'), ('دون هيكل تجزئة العمل' if self.env.lang == 'ar_001' else 'Without a WBS')])
+        self.assertIn('الوصول إلى الرواتب ونظام حماية الأجور على دورك' if self.env.lang == 'ar_001' else 'Payroll and WPS depends on your role', centre['notice'])
         # The project-scoped timekeeper sees attendance and only its projects' time.
         centre = self.centre(timekeeper)
-        self.assertEqual((centre['family'], centre['title']), ('hr', 'Timekeeper'))
+        self.assertEqual((centre['family'], centre['title']), ('hr', ('مسجل الدوام' if self.env.lang == 'ar_001' else 'Timekeeper')))
         kpis = {kpi['key']: kpi for kpi in centre['kpis']}
         self.assertFalse({'headcount', 'leave_days', 'leave_to_approve'} & set(kpis))
         self.assertEqual(kpis['timesheet_hours']['value'], 8)
         self.assertEqual({gauge['key']: gauge['value'] for gauge in centre['gauges']}['wbs_coverage'], 100)
-        self.assertNotIn('Time off to approve', {reminder['label'] for reminder in centre['reminders']})
+        self.assertNotIn(('إجازات بانتظار الاعتماد' if self.env.lang == 'ar_001' else 'Time off to approve'), {reminder['label'] for reminder in centre['reminders']})
 
     def test_plant_role_centre_measures_breakdowns_availability_and_fleet_costs(self):
         plant = self.apply(self.wizard('plant_manager', 'qa.resources.plant.centre'))
@@ -544,7 +547,7 @@ class TestJakhResources(TransactionCase):
         self.env['fleet.vehicle.log.services'].with_user(plant).create({
             'vehicle_id': vehicle.id, 'service_type_id': service.id, 'amount': 500})
         centre = self.centre(plant)
-        self.assertEqual((centre['family'], centre['title']), ('plant', 'Plant & Equipment Manager'))
+        self.assertEqual((centre['family'], centre['title']), ('plant', ('مدير الآليات والمعدات' if self.env.lang == 'ar_001' else 'Plant & Equipment Manager')))
         kpis = {kpi['key']: kpi for kpi in centre['kpis']}
         self.assertEqual(kpis['equipment']['value'], 2)
         self.assertEqual(kpis['open_requests']['value'], 2)
@@ -556,10 +559,13 @@ class TestJakhResources(TransactionCase):
         gauges = {gauge['key']: gauge['value'] for gauge in centre['gauges']}
         self.assertEqual(gauges, {'availability': 50, 'planned_share': 100, 'utilisation': None})
         reminders = {reminder['label']: reminder['count'] for reminder in centre['reminders']}
-        self.assertEqual(reminders['Open breakdowns'], 1)
-        self.assertEqual(reminders['Vehicle services to complete'], 1)
+        self.assertEqual(reminders[('أعطال مفتوحة' if self.env.lang == 'ar_001' else 'Open breakdowns')], 1)
+        self.assertEqual(reminders[(
+            'خدمات مركبات بانتظار الإنجاز'
+            if self.env.lang == 'ar_001' else
+            'Vehicle services to complete')], 1)
         self.assertEqual([(series['label'], series['points'][-1]['value']) for series in centre['chart']['series']],
-                         [('Preventive', 1), ('Breakdowns', 0)])
+                         [(('وقائية' if self.env.lang == 'ar_001' else 'Preventive'), 1), (('الأعطال' if self.env.lang == 'ar_001' else 'Breakdowns'), 0)])
         self.assertTrue(centre['reports'])
         # Counts follow the reported date, not when the request was typed in.
         self.assertEqual(leak.jakh_reported_on, fields.Date.context_today(leak))
@@ -614,7 +620,7 @@ class TestJakhResources(TransactionCase):
         breakdown = self.env['maintenance.request'].create({'name': 'QA slew ring noise', 'equipment_id': crane.id,
                                                             'maintenance_type': 'corrective'})
         first = booking(entry, 1)
-        with self.assertRaisesRegex(UserError, 'open breakdown'):
+        with self.assertRaisesRegex(UserError, ('طلب عطل مفتوح' if self.env.lang == 'ar_001' else 'open breakdown')):
             first.action_approve()
         self.assertEqual(first.state, 'draft')
         breakdown.write({'state': 'done'})
@@ -630,7 +636,10 @@ class TestJakhResources(TransactionCase):
         self.assertIn('QA hydraulic hose burst', str(activity.note))
         self.assertEqual(crane.with_user(plant).jakh_booking_count, 1)
         reminders = {reminder['label']: reminder['count'] for reminder in self.centre(plant)['reminders']}
-        self.assertEqual(reminders['Booked plant with an open breakdown'], 1)
+        self.assertEqual(reminders[(
+            'آليات محجوزة عليها عطل مفتوح'
+            if self.env.lang == 'ar_001' else
+            'Booked plant with an open breakdown')], 1)
         # A booked entry keeps its machine; an unlinked one can be joined to its machine.
         with self.assertRaises(UserError), self.cr.savepoint():
             entry.write({'equipment_id': spare.id})
@@ -638,7 +647,7 @@ class TestJakhResources(TransactionCase):
         older.write({'equipment_id': spare.id})
         # A scrapped or archived machine cannot be allocated.
         spare.write({'scrap_date': fields.Date.today()})
-        with self.assertRaisesRegex(UserError, 'archived or scrapped'):
+        with self.assertRaisesRegex(UserError, ('مؤرشفة أو مُخرجة من الخدمة' if self.env.lang == 'ar_001' else 'archived or scrapped')):
             booking(older, 10).action_approve()
         # People who may not see bookings never see the link.
         self.assertNotIn('jakh_resource_id', self.env['maintenance.equipment'].with_user(technician).fields_get())
@@ -699,7 +708,7 @@ class TestJakhResources(TransactionCase):
         self.assertEqual(services(), first, 'never a second request while one is open')
         plant = self.apply(self.wizard('plant_manager', 'qa.resources.service.plant'))
         reminders = {reminder['label']: reminder['count'] for reminder in self.centre(plant)['reminders']}
-        self.assertEqual(reminders['Services due by hours'], 1)
+        self.assertEqual(reminders[('صيانات مستحقة حسب الساعات' if self.env.lang == 'ar_001' else 'Services due by hours')], 1)
         # Closing it records the service at the hours on the meter; the next one counts from there.
         first.with_user(supervisor).write({'state': 'done'})
         self.assertEqual(excavator.jakh_last_service_hours, 248)
@@ -787,7 +796,10 @@ class TestJakhResources(TransactionCase):
             self.assertNotIn('cost', Parts.with_user(user).fields_get(), 'costs stay with equipment managers and finance')
         with self.assertRaises(AccessError):
             request.with_user(technician).action_jakh_issue_parts()
-        with self.assertRaisesRegex(UserError, 'plant repairs consumption location'):
+        with self.assertRaisesRegex(UserError, (
+            'موقع استهلاك إصلاح الآليات'
+            if self.env.lang == 'ar_001' else
+            'plant repairs consumption location')):
             request.with_user(storekeeper).action_jakh_issue_parts()
         repairs.write({'jakh_plant_repairs': True})
         request.with_user(storekeeper).action_jakh_issue_parts()
@@ -808,12 +820,15 @@ class TestJakhResources(TransactionCase):
         line.with_user(storekeeper).write({'return_quantity': 0})
         # A shortage goes through purchasing, never from the request.
         short = Parts.with_user(technician).create({'request_id': request.id, 'product_id': part.id, 'quantity': 50})
-        with self.assertRaisesRegex(UserError, 'Not enough'):
+        with self.assertRaisesRegex(UserError, ('لا يكفي' if self.env.lang == 'ar_001' else 'Not enough')):
             request.with_user(storekeeper).action_jakh_issue_parts()
         reminders = {reminder['label']: reminder['count'] for reminder in self.centre(plant)['reminders']}
-        self.assertEqual(reminders['Repair parts waiting for stores'], 1)
+        self.assertEqual(reminders['قطع إصلاح بانتظار المخازن' if self.env.lang == 'ar_001' else 'Repair parts waiting for stores'], 1)
         # R44: the request is no draft document, so its lines are removed by the ERP administrator only.
-        with self.assertRaisesRegex(AccessError, 'Ask an administrator to remove it'), self.cr.savepoint():
+        with self.assertRaisesRegex(AccessError, (
+            'اطلب من المسؤول إزالته'
+            if self.env.lang == 'ar_001' else
+            'Ask an administrator to remove it')), self.cr.savepoint():
             short.with_user(technician).unlink()
         short.sudo().unlink()
         # Issued lines and their request stay as the record of the repair; moves keep their part.
@@ -891,9 +906,12 @@ class TestJakhResources(TransactionCase):
         expense_line = changed.line_ids.filtered(lambda item: item.account_id == accounts['expense'])
         changed.write({'line_ids': [Command.update(expense_line.id, {'debit': 100}),
                                     Command.update((changed.line_ids - expense_line).id, {'credit': 100})]})
-        with self.assertRaisesRegex(UserError, 'changed after it was prepared'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('بعد إعداده' if self.env.lang == 'ar_001' else 'changed after it was prepared')), self.cr.savepoint():
             changed.action_post()
-        with self.assertRaisesRegex(AccessError, 'Ask an administrator to remove it'), self.cr.savepoint():
+        with self.assertRaisesRegex(AccessError, (
+            'اطلب من المسؤول إزالته'
+            if self.env.lang == 'ar_001' else
+            'Ask an administrator to remove it')), self.cr.savepoint():
             changed.unlink()
         changed.sudo().unlink()
         self.assertEqual(due[2].state, 'planned')
@@ -912,12 +930,12 @@ class TestJakhResources(TransactionCase):
         def dispose(target, **values):
             return Disposal.create({'asset_id': target.id, 'reason': 'QA sold to a dealer', **values}).action_prepare()
         sale = {'proceeds_account_id': accounts['proceeds'].id}
-        with self.assertRaisesRegex(UserError, 'Post the depreciation'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('رحّل الإهلاك' if self.env.lang == 'ar_001' else 'Post the depreciation')), self.cr.savepoint():
             dispose(asset, proceeds=40000, gain_account_id=accounts['gain'].id, **sale)
         asset.with_user(accountant).action_prepare_entries().with_user(accountant).action_post()
         posted = asset.depreciated_value
         book = 50000 - posted
-        with self.assertRaisesRegex(UserError, 'income account'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('حساب إيراد' if self.env.lang == 'ar_001' else 'income account')), self.cr.savepoint():
             dispose(asset, proceeds=book + 1000, **sale)
         move = self.env['account.move'].browse(dispose(asset, proceeds=book + 1000, gain_account_id=accounts['gain'].id, **sale)['res_id'])
         balances = {line.account_id: line.balance for line in move.line_ids}
@@ -936,7 +954,7 @@ class TestJakhResources(TransactionCase):
         booking = self.env['jakh.resource.assignment'].with_user(self.manager).create({
             'name': 'QA lift after sale', 'resource_id': entry.id, 'project_id': self.projects[0].id, 'wbs_id': self.wbs[0].id,
             'start_at': start + relativedelta(days=1), 'end_at': start + relativedelta(days=2), 'site_reference': 'QA', 'capacity_percent': 100})
-        with self.assertRaisesRegex(UserError, 'archived or scrapped'):
+        with self.assertRaisesRegex(UserError, ('مؤرشفة أو مُخرجة من الخدمة' if self.env.lang == 'ar_001' else 'archived or scrapped')):
             booking.action_approve()
         # Scrapped for nothing: the book value is a loss.
         scrap = self.new_asset(accountant, accounts, journal, name='QA Compactor')
@@ -978,10 +996,13 @@ class TestJakhResources(TransactionCase):
         part = self.env['jakh.maintenance.part'].create({'request_id': request.id, 'product_id': product.id, 'quantity': 5})
         request.with_user(storekeeper).action_jakh_issue_parts()
         part.with_user(storekeeper).return_quantity = 3
-        with self.assertRaisesRegex(UserError, 'Choose an original issued lot'):
+        with self.assertRaisesRegex(UserError, (
+            'اختر تشغيلة أو رقماً تسلسلياً مصروفاً أصلاً'
+            if self.env.lang == 'ar_001' else
+            'Choose an original issued lot')):
             request.with_user(storekeeper).action_jakh_return_parts()
         part.with_user(storekeeper).return_lot_id = lots[1]
-        with self.assertRaisesRegex(UserError, 'unused quantity'):
+        with self.assertRaisesRegex(UserError, ('الكمية غير المستخدمة' if self.env.lang == 'ar_001' else 'unused quantity')):
             request.with_user(storekeeper).action_jakh_return_parts()
         part.with_user(storekeeper).return_lot_id = lots[0]
         request.with_user(storekeeper).action_jakh_return_parts()

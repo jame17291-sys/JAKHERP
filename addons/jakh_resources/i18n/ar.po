@@ -201,10 +201,10 @@ msgstr "صيانة متأخرة"
 #: code:addons/jakh_resources/models/role_centre.py:0
 msgid ""
 "People, attendance and project time of the active company, within your "
-"access. Payroll and WPS stay with the specialist payroll system."
+"access. Access to Payroll and WPS depends on your role."
 msgstr ""
-"بيانات الأفراد والحضور ووقت المشاريع للشركة النشطة ضمن صلاحياتك. تبقى "
-"الرواتب ونظام حماية الأجور في نظام الرواتب المتخصص."
+"بيانات الأفراد والحضور ووقت المشاريع للشركة النشطة ضمن صلاحياتك. يعتمد "
+"الوصول إلى الرواتب ونظام حماية الأجور على دورك."
 
 #. module: jakh_resources
 #. odoo-python

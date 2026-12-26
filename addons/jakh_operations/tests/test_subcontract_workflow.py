@@ -161,6 +161,17 @@ class TestSubcontractWorkflow(TransactionCase):
         bill.write({'journal_id': self.journal.id})
         bill.action_post()
         self.assertEqual((bill.amount_untaxed, bill.amount_tax), (80, 4))
+        self.assertEqual((bill.amount_total, bill.amount_residual), (84, 84))
+        self.assertEqual(sum(bill.line_ids.mapped('balance')), 0)
+        self.assertEqual(sum(bill.line_ids.filtered(lambda line: line.tax_line_id == vat).mapped('balance')), 4)
+        aging = self.env['jakh.financial.report'].with_user(self.manager).create({
+            'report_type': 'payable_aging', 'date_from': bill.date, 'date_to': bill.date,
+        })
+        aging.action_generate()
+        payable = aging.line_ids.filtered(lambda row: row.move_id == bill)
+        self.assertEqual(payable.partner_id, self.vendor)
+        self.assertEqual(payable.account_id, self.vendor.property_account_payable_id)
+        self.assertEqual(payable.balance, -84)
 
     def test_excess_acceptance_and_invoice_value_are_blocked(self):
         line = self._order().order_line

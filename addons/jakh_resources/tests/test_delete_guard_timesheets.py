@@ -70,4 +70,7 @@ class TestDeleteGuardTimesheets(TransactionCase):
         self.assertFalse(entry.with_user(self.manager)._jakh_draft_lines(), FEATURE)
         with self.assertRaises(AccessError, msg=FEATURE) as caught:
             entry.with_user(self.manager).unlink()
-        self.assertIn('Ask an administrator to remove it.', str(caught.exception), FEATURE)
+        self.assertIn((
+            'اطلب من المسؤول إزالته.'
+            if self.env.lang == 'ar_001' else
+            'Ask an administrator to remove it.'), str(caught.exception), FEATURE)

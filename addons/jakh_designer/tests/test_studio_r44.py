@@ -284,7 +284,7 @@ class TestStudioR44(TransactionCase):
         saved = api.save_draft(design['id'], design['version'], layout)
         published = api.publish_design(design['id'], saved['version'], True)
         base = self.env.ref(TARGETS['jakh.document'][1])
-        arch = base._get_combined_arch()
+        arch = base.with_context(lang='en_US')._get_combined_arch()
         node = arch.xpath('//field[@name="%s"][not(ancestor::field)]' % protected[0]['name'])[0]
         self.assertEqual(node.get('string'), 'Renamed control')
         self.assertIn('jakh_core.group_quality', arch.xpath('//field[@name="%s"][not(ancestor::field)]' % free[0]['name'])[0].get('groups'))

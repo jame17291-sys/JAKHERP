@@ -50,8 +50,8 @@ class TestApprovalHistory(TransactionCase):
         revision.with_user(self.manager).action_approve()
         self.assertEqual(revision.state, 'approved', 'the approval is unchanged')
         notes = self.notes(revision)
-        self.assertIn((self.pm_one.partner_id, 'Submitted by %s.' % self.pm_one.name), notes)
-        self.assertIn((self.manager.partner_id, 'Approved by %s.' % self.manager.name), notes)
+        self.assertIn((self.pm_one.partner_id, ('قدّمه %s.' if self.env.lang == 'ar_001' else 'Submitted by %s.') % self.pm_one.name), notes)
+        self.assertIn((self.manager.partner_id, ('اعتمده %s.' if self.env.lang == 'ar_001' else 'Approved by %s.') % self.manager.name), notes)
         for message in history.messages_by_record(revision)[revision.id]:
             self.assertTrue(message.date and message.author_id, 'every entry has its person and time')
 
@@ -60,7 +60,7 @@ class TestApprovalHistory(TransactionCase):
         revision.action_submit()
         revision.with_user(self.finance).action_reject()
         self.assertEqual(revision.state, 'rejected')
-        self.assertIn((self.finance.partner_id, 'Rejected by %s.' % self.finance.name), self.notes(revision))
+        self.assertIn((self.finance.partner_id, ('رفضه %s.' if self.env.lang == 'ar_001' else 'Rejected by %s.') % self.finance.name), self.notes(revision))
 
     def test_a_routed_document_keeps_the_engine_notes_only(self):
         revision = self.revision(6000)
@@ -69,9 +69,9 @@ class TestApprovalHistory(TransactionCase):
         revision.with_user(self.finance).action_approve()
         self.assertEqual(revision.state, 'approved')
         bodies = [body for _author, body in self.notes(revision)]
-        self.assertTrue(any(body.startswith('Submitted for approval under') for body in bodies))
-        self.assertEqual(sum(body.startswith('Approved at step') for body in bodies), 2)
-        self.assertFalse([body for body in bodies if body.startswith(('Submitted by', 'Approved by'))], 'no second entry')
+        self.assertTrue(any(body.startswith(('قُدّم للاعتماد وفق' if self.env.lang == 'ar_001' else 'Submitted for approval under')) for body in bodies))
+        self.assertEqual(sum(body.startswith(('معتمد في الخطوة' if self.env.lang == 'ar_001' else 'Approved at step')) for body in bodies), 2)
+        self.assertFalse([body for body in bodies if body.startswith((('قدّمه' if self.env.lang == 'ar_001' else 'Submitted by'), ('اعتمده' if self.env.lang == 'ar_001' else 'Approved by')))], 'no second entry')
 
     def test_tracked_status_changes_are_not_noted_twice(self):
         """A document created in an earlier transaction: the status tracking is its entry."""
@@ -88,13 +88,16 @@ class TestApprovalHistory(TransactionCase):
         label = revision._fields['state']._description_string(self.env)
         tracked = [message for message in messages if message.message_type == 'tracking']
         self.assertEqual([(message.author_id, history.plain(message.body)) for message in tracked],
-                         [(self.pm_one.partner_id, 'Draft → Submitted (%s)' % label)])
-        self.assertFalse([body for _author, body in self.notes(revision) if body.startswith('Submitted by')])
+                         [(self.pm_one.partner_id, (
+            'مسودة → مقدّم للاعتماد (%s)'
+            if self.env.lang == 'ar_001' else
+            'Draft → Submitted (%s)') % label)])
+        self.assertFalse([body for _author, body in self.notes(revision) if body.startswith(('قدّمه' if self.env.lang == 'ar_001' else 'Submitted by'))])
 
     def test_tracking_switched_off_still_leaves_the_entry(self):
         revision = self.revision(1500, SEEDED)
         revision.with_context(**SEEDED).action_submit()
-        self.assertIn((self.pm_one.partner_id, 'Submitted by %s.' % self.pm_one.name), self.notes(revision))
+        self.assertIn((self.pm_one.partner_id, ('قدّمه %s.' if self.env.lang == 'ar_001' else 'Submitted by %s.') % self.pm_one.name), self.notes(revision))
 
     def test_cancellation_names_its_person(self):
         forecast = self.env['jakh.project.cash.forecast'].with_user(self.manager).create({
@@ -106,7 +109,7 @@ class TestApprovalHistory(TransactionCase):
         forecast.action_cancel()
         self.assertEqual(forecast.state, 'cancelled')
         notes = self.notes(forecast)
-        for text in ('Submitted by %s.', 'Approved by %s.', 'Cancelled by %s.'):
+        for text in (('قدّمه %s.' if self.env.lang == 'ar_001' else 'Submitted by %s.'), ('اعتمده %s.' if self.env.lang == 'ar_001' else 'Approved by %s.'), ('ألغاه %s.' if self.env.lang == 'ar_001' else 'Cancelled by %s.')):
             self.assertIn((self.manager.partner_id, text % self.manager.name), notes)
 
     def test_documents_without_a_cancel_action_get_none(self):

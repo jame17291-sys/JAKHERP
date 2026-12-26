@@ -32,7 +32,7 @@ class TestExcelOperations(TransactionCase):
     def test_a_contract_and_its_boq_in_one_workbook(self):
         transfer = self.transfer('contracts', include_existing=False)
         book = download(transfer)
-        self.assertEqual(book.sheetnames, ['Instructions', 'Lists', 'Contracts', 'Contract BOQ'])
+        self.assertEqual(book.sheetnames, [('التعليمات' if self.env.lang == 'ar_001' else 'Instructions'), 'Lists', 'Contracts', 'Contract BOQ'])
         heads = [cell.value for cell in book['Contracts'][1]]
         self.assertEqual(heads[:4], ['JAKH ID', 'Project *', 'Contract *', 'Client *'])
         self.assertNotIn('State', heads)
@@ -42,8 +42,8 @@ class TestExcelOperations(TransactionCase):
         book['Contract BOQ'].append([None, 'QA Mall main contract', 'B-02', 'Rebar', 'M1', unit, 10, 4000])
         upload(transfer, book)
         result = preview_and_import(transfer)
-        self.assertIn('Contracts: 1 new', result)
-        self.assertIn('Contract BOQ: 2 new', result)
+        self.assertIn(('العقود: 1 جديد' if self.env.lang == 'ar_001' else 'Contracts: 1 new'), result)
+        self.assertIn(('جدول كميات العقد: 2 جديد' if self.env.lang == 'ar_001' else 'Contract BOQ: 2 new'), result)
         contract = self.env['jakh.project.contract'].search([('name', '=', 'QA Mall main contract')])
         self.assertEqual((contract.state, contract.partner_id, contract.retention_percent), ('draft', self.client, 5))
         self.assertEqual(sorted(contract.line_ids.mapped('code')), ['B-01', 'B-02'])
@@ -54,13 +54,19 @@ class TestExcelOperations(TransactionCase):
         book = download(again)
         upload(again, book)
         again.action_preview()
-        self.assertIn('Contract BOQ: 0 new, 0 updated, 2 unchanged', again.result)
+        self.assertIn((
+            'جدول كميات العقد: 0 جديد، 0 محدَّث، 2 دون تغيير'
+            if self.env.lang == 'ar_001' else
+            'Contract BOQ: 0 new, 0 updated, 2 unchanged'), again.result)
         for row in book['Contract BOQ'].iter_rows(min_row=3):
             if row[2].value == 'B-01':
                 row[6].value = 999
         upload(again, book)
         again.action_preview()
-        self.assertIn('This record is no longer a draft', again.result)
+        self.assertIn((
+            'لم يعد هذا السجل مسودة'
+            if self.env.lang == 'ar_001' else
+            'This record is no longer a draft'), again.result)
         self.assertEqual(contract.line_ids.filtered(lambda line: line.code == 'B-01').quantity, 120)
 
     def test_headers_with_the_same_name_are_linked_by_jakh_id(self):
@@ -78,7 +84,10 @@ class TestExcelOperations(TransactionCase):
             row[0].value = None   # no IDs: the #ID contract and the BOQ code find each line
             row[6].value = 2
         upload(transfer, book)
-        self.assertIn('Contract BOQ: 0 new, 2 updated', preview_and_import(transfer))
+        self.assertIn((
+            'جدول كميات العقد: 0 جديد، 2 محدَّث'
+            if self.env.lang == 'ar_001' else
+            'Contract BOQ: 0 new, 2 updated'), preview_and_import(transfer))
         self.assertEqual((first.line_ids.quantity, second.line_ids.quantity), (2, 2))
 
     def test_purchase_requests_with_lines_and_only_drafts_change(self):
@@ -89,7 +98,7 @@ class TestExcelOperations(TransactionCase):
         book['Request lines'].append([None, 'QA cement for level 1', 'QA-XL-CEM', 'Cement bags', unit, 40])
         book['Request lines'].append([None, 'QA cement for level 1', 'QA excel cement', 'More bags', unit, 10])
         upload(transfer, book)
-        self.assertIn('Request lines: 2 new', preview_and_import(transfer))
+        self.assertIn(('بنود الطلبات: 2 جديد' if self.env.lang == 'ar_001' else 'Request lines: 2 new'), preview_and_import(transfer))
         request = self.env['jakh.purchase.request'].search([('name', '=', 'QA cement for level 1')])
         self.assertEqual((request.state, request.wbs_id, str(request.required_date)), ('draft', self.wbs, '2026-11-30'))
         self.assertEqual(sorted(request.line_ids.mapped('quantity')), [10, 40])
@@ -101,5 +110,8 @@ class TestExcelOperations(TransactionCase):
             row[5].value = (row[5].value or 0) + 1
         upload(again, book)
         again.action_preview()
-        self.assertIn('This record is no longer a draft', again.result)
+        self.assertIn((
+            'لم يعد هذا السجل مسودة'
+            if self.env.lang == 'ar_001' else
+            'This record is no longer a draft'), again.result)
         self.assertEqual(sorted(request.line_ids.mapped('quantity')), [10, 40])

@@ -153,10 +153,15 @@ class TestCloseoutWorkflow(TransactionCase):
                 contract = self.contract.with_user(reader)
                 contract.invalidate_recordset(['settled_advance', 'retention_held', 'retention_released'])
                 self.assertEqual((contract.settled_advance, contract.retention_held, contract.retention_released), (100, 100, 40))
+                # This KPI covers every visible active contract, including earlier fixtures.
+                active = self.env['jakh.project.contract'].with_user(reader).search([
+                    ('company_id', '=', company.id), ('state', '=', 'active')])
+                self.assertIn(contract, active)
+                expected = 100 + sum((active - contract).mapped('retention_held'))
                 for period in ('month', 'twelve_months'):
                     centre = self.env['jakh.dashboard'].with_user(reader).get_data(period=period)['role_centre']
                     self.assertEqual(centre['family'], 'commercial')
-                    self.assertEqual(next(kpi for kpi in centre['kpis'] if kpi['key'] == 'retention')['value'], 100)
+                    self.assertEqual(next(kpi for kpi in centre['kpis'] if kpi['key'] == 'retention')['value'], expected)
 
     def test_unpaid_invoices_open_work_and_excess_retention_block_closure(self):
         certificate = self._certificate()

@@ -59,7 +59,7 @@ class TestRoleCentre(TransactionCase):
 
     def test_controller_sees_month_to_date_comparison_balances_and_reminders(self):
         before = self.centre(self.controller)
-        self.assertEqual((before['family'], before['title']), ('finance_exec', 'Chief Financial Officer (CFO)'))
+        self.assertEqual((before['family'], before['title']), ('finance_exec', ('المدير المالي' if self.env.lang == 'ar_001' else 'Chief Financial Officer (CFO)')))
         self.assertFalse([kpi['key'] for kpi in before['kpis'] if str(kpi['value']) == '-0.0'], 'No negative zero amounts')
         today = fields.Date.context_today(self.env['jakh.dashboard'])
         previous_start = today.replace(day=1) - relativedelta(months=1)
@@ -74,8 +74,14 @@ class TestRoleCentre(TransactionCase):
         receivable_before, receivable = self.kpi(before, 'receivable'), self.kpi(after, 'receivable')
         self.assertEqual(receivable['value'] - receivable_before['value'], 1400)
         self.assertEqual(receivable['overdue'] - receivable_before['overdue'], 400, 'Due today is not overdue')
-        overdue = {item['label']: item['count'] for item in after['reminders']}['Overdue customer invoices']
-        self.assertEqual(overdue - {item['label']: item['count'] for item in before['reminders']}['Overdue customer invoices'], 1)
+        overdue = {item['label']: item['count'] for item in after['reminders']}[(
+            'فواتير عملاء متأخرة السداد'
+            if self.env.lang == 'ar_001' else
+            'Overdue customer invoices')]
+        self.assertEqual(overdue - {item['label']: item['count'] for item in before['reminders']}[(
+            'فواتير عملاء متأخرة السداد'
+            if self.env.lang == 'ar_001' else
+            'Overdue customer invoices')], 1)
         self.assertTrue(after['reports'])
         self.assertEqual(after['currency'], self.env.company.currency_id.name)
 
@@ -154,8 +160,8 @@ class TestRoleCentre(TransactionCase):
         after = self.centre(planner)
         self.assertEqual(self.kpi(after, 'earned')['value'] - self.kpi(before, 'earned')['value'], 300, 'not 150 + 300')
         self.assertEqual(self.kpi(after, 'planned')['value'] - self.kpi(before, 'planned')['value'], 400)
-        earned_series = next(series for series in after['chart']['series'] if series['label'] == 'Earned value')
-        before_series = next(series for series in before['chart']['series'] if series['label'] == 'Earned value')
+        earned_series = next(series for series in after['chart']['series'] if series['label'] == ('القيمة المكتسبة' if self.env.lang == 'ar_001' else 'Earned value'))
+        before_series = next(series for series in before['chart']['series'] if series['label'] == ('القيمة المكتسبة' if self.env.lang == 'ar_001' else 'Earned value'))
         self.assertEqual(earned_series['points'][-1]['value'] - before_series['points'][-1]['value'], 300)
 
     def test_quarter_and_year_compare_with_the_same_span_last_time(self):
@@ -246,7 +252,7 @@ class TestRoleCentre(TransactionCase):
         self.assertFalse(data['role_centre'])
         centre = Dashboard.get_role_centre(period='month', role_family='procurement')
         self.assertEqual(centre['family'], 'procurement')
-        self.assertEqual(centre['title'], 'Procurement')
+        self.assertEqual(centre['title'], ('المشتريات' if self.env.lang == 'ar_001' else 'Procurement'))
         self.assertFalse(Dashboard.get_role_centre(period='month', role_family='nonsense'))
         self.assertEqual(Dashboard.get_role_centre(period='month', role_family='leadership')['family'], 'leadership')
         # Everyone else: no choices, and a requested role changes nothing.

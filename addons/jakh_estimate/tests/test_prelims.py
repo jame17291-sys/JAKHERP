@@ -41,7 +41,7 @@ class TestEstimatePrelims(TransactionCase):
 
     def test_preliminaries_make_the_pool_of_an_itemised_estimate(self):
         pool = self._estimate(indirect_amount=250)
-        with self.assertRaisesRegex(ValidationError, 'itemised'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, 'المفصّلة' if self.env.lang == 'ar_001' else 'itemised'), self.cr.savepoint():
             self._prelim(pool)
         estimate = self._estimate(prelims_mode='itemised', duration_months=12)
         cabins = self._prelim(estimate)
@@ -57,9 +57,12 @@ class TestEstimatePrelims(TransactionCase):
         self.assertEqual((cabins.cost_total, estimate.indirect_amount), (600, 900))
         # The pool follows its lines: a typed amount is refused, the same amount (an Excel row) passes.
         estimate.write({'indirect_amount': 900})
-        with self.assertRaisesRegex(UserError, 'itemised'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, 'المفصّلة' if self.env.lang == 'ar_001' else 'itemised'), self.cr.savepoint():
             estimate.write({'indirect_amount': 1})
-        with self.assertRaisesRegex(ValidationError, 'Remove the preliminaries'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, (
+            'احذف بنود الأعمال التمهيدية'
+            if self.env.lang == 'ar_001' else
+            'Remove the preliminaries')), self.cr.savepoint():
             estimate.write({'prelims_mode': 'pool'})
         for values in ({'charge_type': 'fixed', 'uom': 'month'}, {'recovery': 'boq_item'}, {'heading': 'unknown'}):
             with self.subTest(values=values), self.assertRaises((ValidationError, ValueError)), self.cr.savepoint():
@@ -80,9 +83,9 @@ class TestEstimatePrelims(TransactionCase):
         self.assertEqual(priced.cost_amount, 400, 'the priced item costs what its preliminaries lines cost')
         # The priced item cannot go while lines recover through it, alone or by a save of the study; a save that deletes
         # both together passes.
-        with self.assertRaisesRegex(UserError, 'no longer in the study'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('لم يعد في الدراسة' if self.env.lang == 'ar_001' else 'no longer in the study')), self.cr.savepoint():
             priced.unlink()
-        with self.assertRaisesRegex(UserError, 'no longer in the study'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('لم يعد في الدراسة' if self.env.lang == 'ar_001' else 'no longer in the study')), self.cr.savepoint():
             estimate.write({'line_ids': [Command.delete(priced.id)]})
         other = self._estimate(prelims_mode='itemised', line_ids=[self._line('P9', 'Mobilisation', 1, 0), self._line('W1', 'Works', 10, 100)])
         item = other.line_ids.filtered(lambda line: line.code == 'P9')
@@ -90,7 +93,7 @@ class TestEstimatePrelims(TransactionCase):
                                recovery='boq_item', boq_line_uuid=item.line_uuid)
         other.write({'line_ids': [Command.delete(item.id)], 'prelim_ids': [Command.delete(dropped.id)]})
         self.assertEqual((other.line_ids.mapped('code'), other.prelim_ids), (['W1'], self.env['jakh.estimate.prelim']))
-        with self.assertRaisesRegex(UserError, 'duration'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('مدة دراسة التكاليف' if self.env.lang == 'ar_001' else 'duration')), self.cr.savepoint():
             estimate.action_submit()
         events = self.env['jakh.audit.event'].sudo().search([('resource_model', '=', 'jakh.estimate.prelim'), ('resource_id', '=', cabins.id)])
         cabins.write({'quantity': 3})
@@ -106,7 +109,10 @@ class TestEstimatePrelims(TransactionCase):
         # A version that changed only preliminaries counts that change (critique 50).
         self.assertEqual((latest.added_count, latest.removed_count, latest.modified_count), (0, 0, 1))
         self.assertEqual(estimate.version_ids.sorted('number')[0].added_count, 4, 'two BOQ lines and two preliminaries lines')
-        self.assertIn('Modified preliminaries: Site cabins', latest.comparison_text)
+        self.assertIn((
+            'أعمال تمهيدية معدّلة: Site cabins'
+            if self.env.lang == 'ar_001' else
+            'Modified preliminaries: Site cabins'), latest.comparison_text)
         estimate.action_submit()
         estimate.with_user(self.manager).action_approve()
         snapshot = estimate.approved_version_id.snapshot_json

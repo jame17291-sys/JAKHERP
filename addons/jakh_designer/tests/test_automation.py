@@ -115,7 +115,7 @@ class TestAutomationR44(TransactionCase):
         result = self.env['jakh.designer.automation'].with_user(self.owner).run_rule_now(rule.id)
         self.assertEqual((rule.stage, rule.failure_code, rule.enabled), ('paused', 'owner_rights', False))
         self.assertFalse(rule.cron_id.active, 'A paused rule keeps no active schedule')
-        self.assertIn('Settings', result['last_error'])
+        self.assertIn('الإعدادات' if self.env.lang == 'ar_001' else 'Settings', result['last_error'])
         arabic = dict(rule.with_context(lang='ar_001')._fields['failure_code']._description_selection(rule.with_context(lang='ar_001').env))
         self.assertNotEqual(arabic['owner_rights'], dict(automation_module.FAILURES)['owner_rights'], 'The reason reads in Arabic')
         statuses = dict(self.env['jakh.designer.automation.receipt'].with_context(lang='ar_001')._fields['status']._description_selection(
@@ -263,6 +263,22 @@ class TestAutomationR44(TransactionCase):
         with self.assertRaises(ValidationError):
             self.Rule.save_rule('Code', 'jakh.document', self.company.id, self.spec({'kind': 'create'},
                                 [{'kind': 'code', 'code': 'env.cr.execute("DROP TABLE x")'}]))
+
+    def test_block_checks_the_translation_being_saved(self):
+        self.env['res.lang']._activate_lang('ar_001')
+        rule = self.rule('jakh.document', self.spec({'kind': 'save', 'fields': ['name']}, [
+            {'kind': 'block', 'message': 'Blocked title'}],
+            [{'field': 'name', 'operator': 'ilike', 'value': 'DRAFT'}]))
+        document = self.document('TRANSLATED').with_user(self.owner)
+        document.with_context(lang='ar_001').write({'name': 'رسم معتمد'})
+        for owner_lang, edit_lang in [('en_US', 'ar_001'), ('ar_001', 'en_US')]:
+            self.owner.lang = owner_lang
+            edited = document.with_context(lang=edit_lang)
+            original = edited.name
+            with self.subTest(edit_lang=edit_lang), self.assertRaisesRegex(UserError, 'Blocked title'), self.env.cr.savepoint():
+                edited.write({'name': 'DRAFT drawing'})
+            self.assertEqual(edited.name, original)
+            self.assertTrue(rule.enabled)
 
     def test_warning_and_refusal_for_the_person_saving(self):
         rule = self.rule('jakh.document', self.spec({'kind': 'save', 'fields': ['name']}, [

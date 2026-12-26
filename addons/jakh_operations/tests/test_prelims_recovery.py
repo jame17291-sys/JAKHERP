@@ -138,7 +138,9 @@ class TestPrelimsRecovery(TransactionCase):
         self.assertEqual(attachment.create_uid, self.director)
         with ZipFile(io.BytesIO(attachment.raw)) as archive:
             strings = archive.read('xl/sharedStrings.xml').decode()
-        for text in ('Preliminaries recovery', 'Site establishment', 'Management and staff', 'Certified less cost', 'Total'):
+        labels = (('استرداد الأعمال التمهيدية', 'المستخلص ناقص التكلفة', 'الإجمالي')
+                  if self.env.lang == 'ar_001' else ('Preliminaries recovery', 'Certified less cost', 'Total'))
+        for text in (*labels, 'Site establishment', 'Management and staff'):
             self.assertIn(text, strings)
         self.assertEqual(attachment.name, 'JAKH-preliminaries-recovery-%s.xlsx' % fields.Date.context_today(Recovery))
         # Amounts are financial data: the plant team does not read the report.
@@ -155,7 +157,7 @@ class TestPrelimsRecovery(TransactionCase):
                 shown = {entry['code']: entry for section in self.env['jakh.report.catalogue'].with_user(person).get_catalogue()
                          for entry in section['entries']}
                 self.assertIn('M03', shown)
-                self.assertEqual(shown['M03']['where'].split(' › ')[-1], 'Preliminaries recovery')
+                self.assertEqual(shown['M03']['where'].split(' › ')[-1], ('استرداد الأعمال التمهيدية' if self.env.lang == 'ar_001' else 'Preliminaries recovery'))
         plant = self.person('plant_manager', 'qa.prelims.hub.plant')
         self.assertNotIn('M03', {entry['code'] for section in self.env['jakh.report.catalogue'].with_user(plant).get_catalogue()
                                  for entry in section['entries']})

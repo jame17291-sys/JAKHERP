@@ -183,7 +183,7 @@ class TestAdvanceRecovery(TransactionCase):
         Guarantee._cron_expiry()
 
         def alerts(row):
-            return row.activity_ids.filtered(lambda activity: 'not recovered yet' in (activity.summary or ''))
+            return row.activity_ids.filtered(lambda activity: ('لم يُسترد بعد' if self.env.lang == 'ar_001' else 'not recovered yet') in (activity.summary or ''))
         self.assertEqual(len(alerts(guarantee)), 1)
         self.assertIn('75%', alerts(guarantee).summary)
         self.assertEqual(alerts(guarantee).user_id, self.finance)

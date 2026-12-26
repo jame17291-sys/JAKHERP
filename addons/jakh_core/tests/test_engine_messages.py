@@ -45,7 +45,7 @@ class TestEngineMessages(TransactionCase):
         self.assertNotIn('Odoo', message)
 
     def test_model_refusal_reads_in_arabic(self):
-        call = lambda user: self.env['ir.config_parameter'].with_user(user).search([])
+        call = lambda user: self.env['ir.config_parameter'].with_user(user).with_context(lang=user.lang).search([])
         arabic = self.refusal('ar_001', call)
         self.assertArabicOnly(arabic)
         self.assertIn('ir.config_parameter', arabic, 'the technical model name stays for the administrator')
@@ -53,7 +53,7 @@ class TestEngineMessages(TransactionCase):
         self.assertIn("You are not allowed to access", english, 'English keeps the engine text')
 
     def test_record_refusal_reads_in_arabic_and_never_names_the_vendor(self):
-        call = lambda user: self.hidden.with_user(user).read(['name'])
+        call = lambda user: self.hidden.with_user(user).with_context(lang=user.lang).read(['name'])
         arabic = self.refusal('ar_001', call)
         self.assertArabicOnly(arabic)
         english = self.refusal('en_US', call)
@@ -61,7 +61,7 @@ class TestEngineMessages(TransactionCase):
         self.assertIn("top-secret records", english, 'English keeps the engine text')
 
     def test_attachment_refusal_reads_in_arabic(self):
-        call = lambda user: self.attachment.with_user(user).read(['name'])
+        call = lambda user: self.attachment.with_user(user).with_context(lang=user.lang).read(['name'])
         arabic = self.refusal('ar_001', call)
         self.assertArabicOnly(arabic)
         self.assertIn('Sorry, you are not allowed to access this document', self.refusal('en_US', call))

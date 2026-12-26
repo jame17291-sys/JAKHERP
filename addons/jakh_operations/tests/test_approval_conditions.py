@@ -128,7 +128,7 @@ class TestApprovalConditions(TransactionCase):
         revision.action_submit()
         route = self.route(revision)
         self.assertIn(self.pm_two, route._current_approvers())
-        with self.assertRaisesRegex(AccessError, 'final approval'):
+        with self.assertRaisesRegex(AccessError, ('الاعتماد النهائي' if self.env.lang == 'ar_001' else 'final approval')):
             revision.with_user(self.pm_two).action_approve()
         self.assertEqual((revision.state, route.state), ('submitted', 'pending'))
         revision.with_user(self.finance).action_approve()
@@ -171,6 +171,8 @@ class TestApprovalConditions(TransactionCase):
         recommended = self.env['jakh.approval.rule']._jakh_recommended_rules()['jakh.purchase.request']
         small = [values for _command, _id, values in recommended[0]['step_ids']]
         self.assertEqual([(step['name'], step['condition_code']) for step in small],
+                         [('مدير المشروع', 'requisition_direct'), ('الاعتماد المالي', 'requisition_from_request')]
+                         if self.env.lang == 'ar_001' else
                          [('Project manager', 'requisition_direct'), ('Finance approval', 'requisition_from_request')])
         large = [values for _command, _id, values in recommended[1]['step_ids']]
         self.assertEqual([step['condition_code'] for step in large], ['requisition_direct', False])

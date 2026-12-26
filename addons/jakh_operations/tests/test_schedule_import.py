@@ -101,7 +101,10 @@ class TestScheduleImport(TransactionCase):
         schedule = self.upload(XER.encode(), 'marina.xer')
         schedule.action_check()
         self.assertEqual((schedule.state, schedule.file_format, schedule.data_date), ('checked', 'xer', date(2026, 10, 1)))
-        self.assertIn('1 WBS nodes match', schedule.summary)
+        self.assertIn((
+            '1 عقد تطابق بنود هيكل تجزئة العمل'
+            if self.env.lang == 'ar_001' else
+            '1 WBS nodes match'), schedule.summary)
         schedule.action_apply()
         lines = self.env['jakh.wbs'].search([('project_id', '=', self.project.id)])
         self.assertEqual(sorted(lines.mapped('code')), ['SCH-01', 'SCH-02', 'SCH-02.L1'])
