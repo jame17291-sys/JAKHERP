@@ -3468,3 +3468,13 @@ Signed-in preview passed English and Arabic RTL dashboard checks. The uncached g
 The committed receipt, reset pointer, installed versions, both Review guide translations, active nightly timer, retained app/database/filestore and fresh backup hashes verified. Claude remains off. Real Claude calls and five unavailable controls remain excluded. Feature and role coverage used [isolated data](https://github.com/jame17291-sys/JAKHERP/pull/60#issuecomment-8075767845).
 
 [Deployment verification](https://github.com/jame17291-sys/JAKHERP/pull/60#issuecomment-8089159022)
+
+## 26 December 2026 · ERP workflow audit
+
+[PR #64](https://github.com/jame17291-sys/JAKHERP/pull/64) deployed at abbebd3e94a331a13a635a3a8b32ad672cc839c4 after [8/8 final CI](https://github.com/jame17291-sys/JAKHERP/actions/runs/51944242370). Native regression passed 1,258 cases in each language. Attempt one rolled back before exposure. The restored app and database identities matched. A fresh readiness check and rehearsal passed before run 261226-abbebd3-r2 upgraded Designer, Estimate and Resources.
+
+Signed-in English and Arabic RTL dashboards passed. The uncached script returned HTTP 200 with gzip, 8,980,542 upstream bytes and digest prefix acc5c1a88ae5. Chrome reported zero console errors and two separate Issues notices. Public health and both login languages passed at 390 and 1440 pixels.
+
+The committed receipt, 15 installed JAKH versions, reset pointer, active timer, retained app, database and filestore and fresh backup hashes matched. HR-11 remains on hold and five unavailable controls remain excluded.
+
+[Deployment verification](https://github.com/jame17291-sys/JAKHERP/pull/64#issuecomment-8100291513)
