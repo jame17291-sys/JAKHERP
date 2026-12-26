@@ -183,12 +183,14 @@ export function PlantPage({ page, labels }) {
 export const PEOPLE_AREAS = [
   { key: 'payroll', title: ['Payroll and WPS', 'الرواتب ونظام حماية الأجور'], short: ['Monthly payroll, English and Arabic payslips and the WPS salary file.', 'رواتب شهرية وقسائم راتب عربية وإنجليزية وملف الرواتب لنظام حماية الأجور.'], points: [
     ['Monthly payroll from each employee’s dated contract: basic wage, allowances, part months, unpaid leave and approved deductions.', 'رواتب شهرية من عقد كل موظف وتواريخه: الراتب الأساسي والبدلات وأجزاء الشهر والإجازة غير المدفوعة والخصومات المعتمدة.'],
+    ['Your role determines which payroll and WPS records you can open.', 'يحدّد دورك سجلات الرواتب ونظام حماية الأجور التي يمكنك الاطّلاع عليها.'],
     ['HR approves and Finance posts as two separate steps, and a posted payroll can be reversed.', 'تعتمد الموارد البشرية وترحّل المالية في خطوتين منفصلتين، ويمكن عكس الرواتب المرحّلة.'],
     ['Payslips in English and Arabic, and end-of-service gratuity worked out from the contract.', 'قسائم راتب بالعربية والإنجليزية، واحتساب مكافأة نهاية الخدمة من العقد.'],
     ['The Wage Protection System (WPS) salary file, ready for your bank or exchange house.', 'ملف الرواتب لنظام حماية الأجور (WPS) جاهزاً لمصرفك أو شركة الصرافة.'],
   ] },
   { key: 'record', title: ['One record for every employee', 'سجل واحد لكل موظف'], short: ['Contract, visa and Emirates ID expiry, time off, expenses, vehicles and equipment on one page.', 'العقد وانتهاء التأشيرة والهوية الإماراتية والإجازات والمصروفات والمركبات والعهد في صفحة واحدة.'], points: [
     ['One overview per employee: contract, time off, expenses, vehicles, equipment, training and history.', 'نظرة شاملة لكل موظف: العقد والإجازات والمصروفات والمركبات والعهد والتدريب والسجل.'],
+    ['Track a document renewal from the expiry reminder to the new expiry date.', 'تابع تجديد الوثيقة من تنبيه انتهاء الصلاحية حتى تسجيل تاريخ الانتهاء الجديد.'],
     ['Visa, work permit, Emirates ID and passport expiry dates, shown in red when expired or due soon.', 'تواريخ انتهاء التأشيرة وتصريح العمل والهوية الإماراتية وجواز السفر، وتظهر بالأحمر عند انتهائها أو اقتراب موعدها.'],
     ['UAE employment contracts with work pattern, probation, notice, leave and allowances, printed in English and Arabic.', 'عقود عمل إماراتية تشمل نمط العمل وفترة التجربة والإشعار والإجازات والبدلات، وتُطبع بالعربية والإنجليزية.'],
     ['Pay and contract details are visible to HR only.', 'تفاصيل الراتب والعقد تظهر للموارد البشرية فقط.'],
