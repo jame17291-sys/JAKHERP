@@ -162,7 +162,10 @@ class TestWipClose(TestMonthEnd):
         # This ecosystem already requires access to subcontract finance checks
         # for native posting. WIP must neither bypass that nor introduce a new
         # policy-configuration ACL failure for ordinary accounting users.
-        with self.assertRaisesRegex(AccessError, 'Subcontract finance agreement'), self.cr.savepoint():
+        with self.assertRaisesRegex(AccessError, (
+            'اتفاقية مالية لمقاول الباطن'
+            if self.env.lang == 'ar_001' else
+            'Subcontract finance agreement')), self.cr.savepoint():
             move.with_user(user).action_post()
         move.action_post()
         self.assertEqual(move.state, 'posted')
@@ -190,6 +193,6 @@ class TestWipClose(TestMonthEnd):
         later.action_approve()
         later.action_prepare_wip_draft()
         # Configuration retirement must see blockers outside the user's project scope.
-        with self.assertRaisesRegex(UserError, 'draft journals'):
+        with self.assertRaisesRegex(UserError, ('مسودات القيود' if self.env.lang == 'ar_001' else 'draft journals')):
             policy.with_user(user).action_retire()
         self.assertEqual(policy.state, 'active')

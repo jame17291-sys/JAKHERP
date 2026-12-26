@@ -183,7 +183,7 @@ class TestApprovalDelegation(TransactionCase):
         draft = Delegation.new({'user_id': self.away.id, 'delegate_id': self.site.id, 'date_from': self.today,
                                 'date_to': self.today + timedelta(days=2)})
         label = self.env['jakh.project.budget.revision']._jakh_approval_label()
-        self.assertIn('final approval', draft.rights_warning)
+        self.assertIn(('الاعتماد النهائي' if self.env.lang == 'ar_001' else 'final approval'), draft.rights_warning)
         self.assertIn(label, draft.rights_warning)
         self.assertIn(self.site.name, draft.rights_warning)
         warning = draft._onchange_rights_warning()
@@ -194,7 +194,7 @@ class TestApprovalDelegation(TransactionCase):
         # The engine's own safeguard is unchanged: the stand-in without those rights cannot give the final approval.
         revision = self.revision()
         self.assertIn(self.site, self.request(revision)._current_approvers())
-        with self.assertRaisesRegex(Exception, 'final approval'):
+        with self.assertRaisesRegex(Exception, ('الاعتماد النهائي' if self.env.lang == 'ar_001' else 'final approval')):
             revision.with_user(self.site).action_approve()
         self.assertEqual(revision.state, 'submitted')
 
@@ -249,7 +249,7 @@ class TestApprovalDelegation(TransactionCase):
         self.assertEqual({row['status'] for row in guide['standing_in']}, {'active', 'upcoming'})
         self.assertEqual(guide['article']['key'], 'approvals')
         self.assertEqual(delegation_kinds(self.env)['covered'], guide['covered'])
-        self.assertEqual(current.display_name, '%s for %s' % (self.deputy.name, self.away.name))
+        self.assertEqual(current.display_name, ('%s نيابةً عن %s' if self.env.lang == 'ar_001' else '%s for %s') % (self.deputy.name, self.away.name))
         # In Arabic: the columns, the statuses and the kinds (from the engine's own Arabic labels).
         if self.env['res.lang']._lang_get('ar_001'):
             arabic = self.env['jakh.approval.delegation'].with_context(lang='ar_001')
@@ -258,5 +258,6 @@ class TestApprovalDelegation(TransactionCase):
             self.assertEqual(dict(described['status']['selection'])['active'], 'سارٍ الآن')
             translated = arabic.get_guide()
             self.assertEqual(len(translated['covered']), len(guide['covered']))
-            self.assertNotEqual(translated['covered'], guide['covered'])
+            english = arabic.with_context(lang='en_US').get_guide()
+            self.assertNotEqual(translated['covered'], english['covered'])
             self.assertEqual(translated['article']['title'], 'الموافقات والتفويض والسجلات المقفلة')

@@ -148,7 +148,7 @@ class TestReportCatalogue(TransactionCase):
         for code, entry in shown.items():
             with self.subTest(code=code):
                 self.assertIn(entry['menu_id'], visible)
-                menu = self.env['ir.ui.menu'].browse(entry['menu_id'])
+                menu = self.env['ir.ui.menu'].with_context(lang='en_US').browse(entry['menu_id'])
                 self.assertEqual(entry['where'].split(' › ')[-1], menu.name, 'Where it lives ends at its own menu')
                 self.assertGreater(len(entry['where'].split(' › ')), 1)
         self.assertEqual(shown['C02']['where'].split(' › ')[-1], 'Budget vs committed vs actual by cost type')

@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from odoo import Command, fields
 from odoo.exceptions import AccessError
 from odoo.tests import TransactionCase, tagged
@@ -36,6 +38,7 @@ class TestCommercialPosting(TransactionCase):
             'company_id': company.id, 'default_account_id': bank_account.id})
         method = bank.inbound_payment_method_line_ids.filtered(lambda row: row.code == 'manual')[:1]
         method.payment_account_id = bank_account
+        cls.bank, cls.method = bank, method
         advance = cls.env['jakh.contract.cash.document'].with_user(cls.manager).create({
             'name': 'QA Received Advance', 'contract_id': cls.contract.id, 'kind': 'advance', 'amount': 100,
             'reason': 'Approved synthetic advance receipt evidence.',
@@ -84,3 +87,43 @@ class TestCommercialPosting(TransactionCase):
         certificate.action_approve()
         with self.assertRaises(AccessError):
             certificate.write({'period_gross': 999})
+
+    def test_partial_receipt_preserves_historical_aging_and_ledger(self):
+        certificate = self._certificate(5)
+        certificate.action_submit()
+        certificate.action_approve()
+        certificate.action_create_invoice()
+        invoice = certificate.invoice_id
+        cutoff = invoice.invoice_date
+        paid_on = cutoff + timedelta(days=1)
+
+        def report(kind, end, start=cutoff):
+            wizard = self.env['jakh.financial.report'].with_user(self.manager).create({
+                'report_type': kind, 'date_from': start, 'date_to': end,
+            })
+            wizard.action_generate()
+            return wizard.line_ids
+
+        def balance(lines, account):
+            return sum(lines.filtered(lambda row: row.account_id == account).mapped('balance'))
+
+        # The earlier advance has settled. Draft invoices must not enter posted balances.
+        self.assertEqual(balance(report('receivable_aging', cutoff), self.receivable), 0)
+        invoice.action_post()
+        self.assertEqual(invoice.amount_residual, 350)
+        receipt = self.env['account.payment.register'].with_user(self.manager).with_context(
+            active_model='account.move', active_ids=invoice.ids).create({
+                'journal_id': self.bank.id, 'payment_method_line_id': self.method.id,
+                'payment_date': paid_on, 'amount': 125,
+            })._create_payments()
+        self.assertEqual(receipt.move_id.state, 'posted')
+        self.assertEqual(invoice.amount_residual, 225)
+        for end, expected in [(cutoff, 350), (paid_on, 225)]:
+            aging = report('receivable_aging', end).filtered(lambda row: row.account_id == self.receivable)
+            self.assertEqual(aging.move_id, invoice)
+            self.assertEqual(aging.balance, expected)
+            self.assertEqual(balance(report('balance_sheet', end), self.receivable), expected)
+            self.assertEqual(balance(report('general_ledger', end), self.receivable), expected)
+            self.assertEqual(balance(report('profit_loss', end), self.income), -500)
+        trial = report('trial_balance', paid_on, paid_on).filtered(lambda row: row.account_id == self.receivable)
+        self.assertEqual((trial.opening, trial.debit, trial.credit, trial.balance), (350, 0, 125, 225))

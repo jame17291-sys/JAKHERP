@@ -101,7 +101,7 @@ class TestContractMeasurement(TransactionCase):
         first, second = Milestone.with_user(self.qs).create([
             {'contract_line_id': line.id, 'name': 'Cabins installed', 'percent': 30, 'sequence': 1},
             {'contract_line_id': line.id, 'name': 'Utilities connected', 'percent': 50, 'sequence': 2}])
-        with self.assertRaisesRegex(ValidationError, 'total 100'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('مجموع معالمه الرئيسية 100' if self.env.lang == 'ar_001' else 'total 100')), self.cr.savepoint():
             contract.action_activate()
         with self.assertRaises(ValidationError), self.cr.savepoint():
             Milestone.with_user(self.qs).create({'contract_line_id': line.id, 'name': 'Too much', 'percent': 30})
@@ -115,13 +115,13 @@ class TestContractMeasurement(TransactionCase):
             Milestone.with_user(self.qs).create({'contract_line_id': line.id, 'name': 'Late', 'percent': 1})
         # The project manager confirms one achieved, on its day and with its evidence.
         first.with_user(self.pm).write({'achieved_on': date(2026, 10, 10)})
-        with self.assertRaisesRegex(UserError, 'evidence'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('يثبت تحقق المعلم' if self.env.lang == 'ar_001' else 'evidence')), self.cr.savepoint():
             first.with_user(self.pm).action_confirm_achieved()
         # A file of another record is not locked with the milestone, so it cannot be its evidence.
         letter = self.env['ir.attachment'].with_user(self.director).create({'name': 'QA project letter.pdf', 'raw': b'synthetic',
                                                                             'res_model': self.project._name, 'res_id': self.project.id})
         first.with_user(self.pm).write({'evidence_ids': [Command.set(letter.ids)]})
-        with self.assertRaisesRegex(UserError, 'milestone itself'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, ('بالمعلم الرئيسي نفسه' if self.env.lang == 'ar_001' else 'milestone itself')), self.cr.savepoint():
             first.with_user(self.pm).action_confirm_achieved()
         # A file uploaded before it was linked to anything becomes the milestone's own when it is confirmed.
         evidence = self.env['ir.attachment'].with_user(self.pm).create({'name': 'QA cabins handover.pdf', 'raw': b'synthetic'})
@@ -139,7 +139,10 @@ class TestContractMeasurement(TransactionCase):
         row = certificate.line_ids
         self.assertEqual((row.measurement_method, row.proposed_quantity, row.cumulative_quantity, row.needs_variation),
                          ('lump_sum', 0.3, 0.3, False))
-        self.assertEqual(row.proposal_basis, '1 of 3 milestones achieved: 30% of the item.')
+        self.assertEqual(row.proposal_basis, (
+            'تحقق 1 من 3 من المعالم الرئيسية: 30% من البند.'
+            if self.env.lang == 'ar_001' else
+            '1 of 3 milestones achieved: 30% of the item.'))
         row.with_user(self.qs).write({'cumulative_quantity': 0.35})
         with self.assertRaises(AccessError), self.cr.savepoint():
             row.with_user(self.qs).write({'proposed_quantity': 1})
@@ -155,7 +158,10 @@ class TestContractMeasurement(TransactionCase):
                                                                  'res_model': first._name, 'res_id': first.id})
         # While the certificate that bills it waits for approval, the milestone cannot be reopened.
         certificate.with_user(self.qs).action_submit()
-        with self.assertRaisesRegex(UserError, 'return the certificate for correction'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, (
+            'أعد المستخلص للتصحيح'
+            if self.env.lang == 'ar_001' else
+            'return the certificate for correction')), self.cr.savepoint():
             first.with_user(self.pm).action_reopen()
         # A milestone confirmed after the certificate was prepared is not billed by it, so its approval leaves it achieved.
         self._confirm(second, date(2026, 10, 20))
@@ -182,7 +188,10 @@ class TestContractMeasurement(TransactionCase):
         # its evidence), the milestone it leaves out stays achieved.
         later = self._certificate(contract, date(2026, 11, 1))
         self.assertEqual((later.line_ids.cumulative_quantity, later.line_ids.proposal_basis),
-                         (0.8, '2 of 3 milestones achieved: 80% of the item.'))
+                         (0.8, (
+            'تحقق 2 من 3 من المعالم الرئيسية: 80% من البند.'
+            if self.env.lang == 'ar_001' else
+            '2 of 3 milestones achieved: 80% of the item.')))
         later.line_ids.with_user(self.qs).write({'cumulative_quantity': 0.3})
         self._approve(later)
         self.assertEqual((second.state, second.certificate_id), ('achieved', self.env['jakh.payment.certificate']))
@@ -207,23 +216,26 @@ class TestContractMeasurement(TransactionCase):
         wbs = self._wbs('QA-TR')
         contract = self._contract([{'code': 'TR', 'name': 'Site staff', 'wbs_id': wbs.id, 'quantity': 12, 'unit_price': 10000,
                                     'measurement_method': 'time_related', 'duration_months': 12}])
-        with self.assertRaisesRegex(ValidationError, 'start date'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('تاريخ بدايته' if self.env.lang == 'ar_001' else 'start date')), self.cr.savepoint():
             contract.action_activate()
         contract.line_ids.write({'start_date': date(2025, 8, 1)})
         contract.action_activate()
         first = self._certificate(contract, date(2026, 1, 31))
         self.assertEqual((first.line_ids.cumulative_quantity, first.line_ids.proposal_basis, first.line_ids.needs_variation),
-                         (6, '6 of 12 months.', False))
+                         (6, ('6 من 12 شهراً.' if self.env.lang == 'ar_001' else '6 of 12 months.'), False))
         self.assertFalse(first.variation_warning)
         self._approve(first)
         # Past its duration it stops at the contract quantity: an extension of time is certified through a variation.
         later = self._certificate(contract, date(2026, 10, 31))
         row = later.line_ids
         self.assertEqual((row.cumulative_quantity, row.needs_variation, later.variation_warning), (12, True, 'TR'))
-        self.assertIn('15 of 12 months.', row.proposal_basis)
-        self.assertIn('through a variation', row.proposal_basis)
+        self.assertIn(('15 من 12 شهراً.' if self.env.lang == 'ar_001' else '15 of 12 months.'), row.proposal_basis)
+        self.assertIn(('عبر أمر تغيير' if self.env.lang == 'ar_001' else 'through a variation'), row.proposal_basis)
         self._approve(later)
-        self.assertTrue(later.message_ids.filtered(lambda message: 'Items that need a variation to certify more: TR.' in message.body))
+        self.assertTrue(later.message_ids.filtered(lambda message: (
+            'البنود التي تحتاج إلى أمر تغيير لإدراج المزيد في المستخلص: TR.'
+            if self.env.lang == 'ar_001' else
+            'Items that need a variation to certify more: TR.') in message.body))
         # Once an approved owner variation on the item covers the extension, it no longer asks for one: three months
         # past its duration at 10,000 a month, the variation certified through its own line.
         def extend(months, day):
@@ -241,7 +253,10 @@ class TestContractMeasurement(TransactionCase):
         extend(1, date(2026, 10, 20))
         short.with_user(self.qs).action_propose_quantities()
         self.assertEqual((short.line_ids.cumulative_quantity, short.line_ids.needs_variation, short.variation_warning), (12, False, False))
-        self.assertIn('approved variations cover the extension', short.line_ids.proposal_basis)
+        self.assertIn((
+            'تغطي أوامر التغيير المعتمدة التمديد'
+            if self.env.lang == 'ar_001' else
+            'approved variations cover the extension'), short.line_ids.proposal_basis)
         # Where the contract says so, time-related items follow the project's physical progress instead, measured on
         # the lines a schedule measures: not the item's own line, nor a preliminaries line.
         project = self._project('QA measured progress')
@@ -256,10 +271,16 @@ class TestContractMeasurement(TransactionCase):
         waiting = self._certificate(by_progress, date(2026, 10, 31))
         row = waiting.line_ids.filtered(lambda line: line.contract_line_id.code == 'TP')
         self.assertEqual(row.cumulative_quantity, 0)
-        self.assertIn('no complete physical progress', row.proposal_basis)
+        self.assertIn((
+            'لا توجد نسبة إنجاز فعلي كاملة'
+            if self.env.lang == 'ar_001' else
+            'no complete physical progress'), row.proposal_basis)
         self._progress(works, 40, date(2026, 10, 15))
         waiting.with_user(self.qs).action_propose_quantities()
-        self.assertEqual((row.cumulative_quantity, row.proposal_basis), (4.8, 'Physical progress of the project: 40%.'))
+        self.assertEqual((row.cumulative_quantity, row.proposal_basis), (4.8, (
+            'نسبة الإنجاز الفعلي للمشروع: 40%.'
+            if self.env.lang == 'ar_001' else
+            'Physical progress of the project: 40%.')))
         # The dashboard's measure still waits for every budgeted line.
         self.assertIsNone(self.env['jakh.construction.control'].sudo()._summaries(project, date(2026, 10, 31))[project.id]['physical_percent'])
 
@@ -273,7 +294,10 @@ class TestContractMeasurement(TransactionCase):
         self._progress(wbs, 90, date(2026, 11, 1))
         certificate = self._certificate(contract, date(2026, 10, 31))
         rows = {row.contract_line_id.code: row for row in certificate.line_ids}
-        self.assertEqual((rows['PC'].cumulative_quantity, rows['PC'].proposal_basis), (3, 'Accepted progress of its WBS line: 60%.'))
+        self.assertEqual((rows['PC'].cumulative_quantity, rows['PC'].proposal_basis), (3, (
+            'نسبة الإنجاز المقبولة لبند هيكل تجزئة العمل الخاص به: 60%.'
+            if self.env.lang == 'ar_001' else
+            'Accepted progress of its WBS line: 60%.')))
         # A remeasured item is the QS's: nothing is proposed, and proposing again keeps what was entered.
         self.assertEqual((rows['RM'].measurement_method, rows['RM'].cumulative_quantity, rows['RM'].proposal_basis), ('remeasured', 0, False))
         rows['RM'].with_user(self.qs).write({'cumulative_quantity': 4})
@@ -285,10 +309,16 @@ class TestContractMeasurement(TransactionCase):
         lower = self._certificate(contract, date(2026, 10, 31))
         row = lower.line_ids.filtered(lambda line: line.contract_line_id.code == 'PC')
         self.assertEqual(row.cumulative_quantity, 4)
-        self.assertIn('Below what was certified before', row.proposal_basis)
+        self.assertIn((
+            'أقل مما أُدرج في المستخلصات السابقة'
+            if self.env.lang == 'ar_001' else
+            'Below what was certified before'), row.proposal_basis)
         lower.with_user(self.qs).write({'date': date(2026, 11, 1)})
         lower.with_user(self.qs).action_propose_quantities()
-        self.assertEqual((row.cumulative_quantity, row.proposal_basis), (4.5, 'Accepted progress of its WBS line: 90%.'))
+        self.assertEqual((row.cumulative_quantity, row.proposal_basis), (4.5, (
+            'نسبة الإنجاز المقبولة لبند هيكل تجزئة العمل الخاص به: 90%.'
+            if self.env.lang == 'ar_001' else
+            'Accepted progress of its WBS line: 90%.')))
 
     def test_reimbursable_proposes_cost_plus_markup_up_to_the_item_value(self):
         wbs = self._wbs('QA-RB')
@@ -308,7 +338,10 @@ class TestContractMeasurement(TransactionCase):
         certificate = self._certificate(contract, date(2026, 9, 30), user=self.engineer)
         row = certificate.line_ids
         self.assertEqual((row.cumulative_quantity, row.needs_variation), (0.55, False))
-        self.assertEqual(row.with_user(self.engineer).proposal_basis, "Actual cost to date with its markup, over the item's rate.")
+        self.assertEqual(row.with_user(self.engineer).proposal_basis, (
+            'التكلفة الفعلية حتى تاريخه مضافاً إليها هامشها، مقسومة على سعر البند.'
+            if self.env.lang == 'ar_001' else
+            "Actual cost to date with its markup, over the item's rate."))
         self.assertEqual(row.with_user(self.qs).proposed_value, 5500)
         self.assertNotIn('proposed_value', row.with_user(self.engineer).fields_get())
         self._approve(certificate)
@@ -319,7 +352,10 @@ class TestContractMeasurement(TransactionCase):
         row = later.line_ids
         self.assertEqual((row.cumulative_quantity, row.needs_variation, later.variation_warning), (1, True, 'RB'))
         self.assertEqual(row.sudo().proposed_value, 12870)
-        self.assertIn('needs a variation', row.proposal_basis)
+        self.assertIn((
+            'يحتاج إدراج المزيد في المستخلص إلى أمر تغيير'
+            if self.env.lang == 'ar_001' else
+            'needs a variation'), row.proposal_basis)
         self.assertNotIn('%', row.proposal_basis)
         # The existing check still refuses more than the contract quantity.
         row.with_user(self.qs).write({'cumulative_quantity': 1.2})
@@ -344,12 +380,12 @@ class TestContractMeasurement(TransactionCase):
                              'measurement_method': 'reimbursable', 'reimbursable_markup_percent': -5}])
         contract = self._contract([{'code': 'RB0', 'name': 'Reimbursable without rate', 'wbs_id': wbs.id, 'quantity': 1, 'unit_price': 0,
                                     'measurement_method': 'reimbursable'}])
-        with self.assertRaisesRegex(ValidationError, 'needs a rate'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('يحتاج إلى سعر' if self.env.lang == 'ar_001' else 'needs a rate')), self.cr.savepoint():
             contract.action_activate()
         line = contract.line_ids
         line.write({'unit_price': 100, 'measurement_method': 'remeasured'})
         Milestone.create({'contract_line_id': line.id, 'name': 'Orphan', 'percent': 100})
-        with self.assertRaisesRegex(ValidationError, 'has milestones'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('معالم رئيسية' if self.env.lang == 'ar_001' else 'has milestones')), self.cr.savepoint():
             contract.action_activate()
         line.milestone_ids.with_user(self.qs).unlink()
         contract.write({'mobilisation_cap_percent': 15})
@@ -378,15 +414,20 @@ class TestContractMeasurement(TransactionCase):
         rows['M1'].with_user(self.qs).write({'cumulative_quantity': 0.5})
         self.assertFalse(certificate.with_user(self.qs).mobilisation_warning, '10,000 of 120,000 is below the cap')
         rows['M1'].with_user(self.qs).write({'cumulative_quantity': 1})
-        warning = ("Mobilisation certified to date is 16.67% of the revised contract value, above the contract's cap of 10% "
-                   'before completion.')
+        warning = ((
+            'ما أُدرج في المستخلصات حتى تاريخه للتعبئة والحشد يبلغ 16.67% من قيمة العقد المعدّلة، متجاوزاً الحد الأقصى في العقد البالغ 10% قبل الإنجاز.'
+            if self.env.lang == 'ar_001' else
+            "Mobilisation certified to date is 16.67% of the revised contract value, above the contract's cap of 10% before completion."))
         self.assertEqual(certificate.with_user(self.qs).mobilisation_warning, warning)
         self.assertNotIn('mobilisation_warning', certificate.with_user(self.engineer).fields_get())
         # A warning, not a block: the certificate goes on, and its history says so without the figures, which everyone
         # who reads the certificate (site engineers too) reads.
         self._approve(certificate)
         notes = certificate.sudo().message_ids.mapped('body')
-        self.assertEqual(len([body for body in notes if 'Mobilisation certified to date is above the contract' in body]), 2)
+        self.assertEqual(len([body for body in notes if (
+            'ما أُدرج في المستخلصات حتى تاريخه للتعبئة والحشد يتجاوز الحد الأقصى في العقد'
+            if self.env.lang == 'ar_001' else
+            'Mobilisation certified to date is above the contract') in body]), 2)
         self.assertFalse([body for body in notes if '16.67' in body or '10%' in body])
         # From completion (an approved final account) it no longer warns.
         account = self.env['jakh.project.final.account'].with_user(self.director).create({

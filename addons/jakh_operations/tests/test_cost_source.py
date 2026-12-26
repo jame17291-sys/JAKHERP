@@ -386,7 +386,7 @@ class TestCostSource(TransactionCase):
         form.amount = 10
         form.correction_reason = 'QA wrong cost type'
         form.cost_type = 'equipment'
-        with self.assertRaisesRegex(ValidationError, 'cost type'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('نوع التكلفة' if self.env.lang == 'ar_001' else 'cost type')), self.cr.savepoint():
             form.save()
         # The web client sends an empty cost type for a new correction; it takes its original's.
         correction = Feed.create({**values, 'external_id': 'QA-CSR-CABIN-C', 'quantity': 3, 'amount': 30, 'cost_type': False,

@@ -107,7 +107,7 @@ class TestSiteEntry(TransactionCase):
             receipt.action_submit()  # short delivery with no reason (finding 22)
         receipt.write({'notes': 'One bundle short; supplier to deliver it next week.'})
         receipt.action_submit()
-        self.assertTrue(any('Short delivery' in (message.body or '') for message in receipt.message_ids))
+        self.assertTrue(any(('نقص في التوريد' if self.env.lang == 'ar_001' else 'Short delivery') in (message.body or '') for message in receipt.message_ids))
         self.assertEqual(receipt.state, 'submitted')
         with self.assertRaises(DENIED), self.cr.savepoint():
             photo.with_user(self.engineer).unlink()  # submitted evidence is locked

@@ -191,8 +191,8 @@ class TestConstructionReporting(TransactionCase):
         self.assertFalse(report.dimension_complete)
         self.assertTrue(report.forecast_is_provisional)
         self.assertEqual(report.forecast_position, 'within')
-        self.assertIn('0 of 1 WBS', report.forecast_coverage)
-        self.assertIn('provisional', report.forecast_basis)
+        self.assertIn(('0 من أصل 1 حزمة عمل' if self.env.lang == 'ar_001' else '0 of 1 WBS'), report.forecast_coverage)
+        self.assertIn(('مؤقت' if self.env.lang == 'ar_001' else 'provisional'), report.forecast_basis)
 
     def test_report_entry_rejects_invalid_and_unauthorized_scope_before_creation(self):
         api = self.env['jakh.construction.report'].with_user(self.manager)
@@ -221,15 +221,18 @@ class TestConstructionReporting(TransactionCase):
         self.assertEqual(report.forecast_variance, 250)
         self.assertEqual(report.forecast_position, 'over')
         self.assertFalse(report.forecast_is_provisional)
-        self.assertIn('1 of 1 WBS', report.forecast_coverage)
+        self.assertIn(('1 من أصل 1 حزمة عمل' if self.env.lang == 'ar_001' else '1 of 1 WBS'), report.forecast_coverage)
         summary = self.control._summary(self.project, fields.Date.today())
         under = report._forecast_presentation({**summary, 'forecast_final_cost': 900})
         self.assertEqual(under['forecast_position'], 'under')
         self.assertEqual(under['forecast_variance'], -100)
-        self.assertIn('not realized profit', under['forecast_summary'])
+        self.assertIn(('ليس ربحاً محققاً' if self.env.lang == 'ar_001' else 'not realized profit'), under['forecast_summary'])
         undefined = report._forecast_presentation({**summary, 'revised_budget': 0})
         self.assertEqual(undefined['forecast_position'], 'no_budget')
-        self.assertIn('No positive revised budget', undefined['forecast_summary'])
+        self.assertIn((
+            'لا تتوفر ميزانية معدلة موجبة'
+            if self.env.lang == 'ar_001' else
+            'No positive revised budget'), undefined['forecast_summary'])
         report.write({'location_id': self.building.id})
         self.assertFalse(report.generated_at)
         self.assertFalse(report.forecast_position)
@@ -345,7 +348,10 @@ class TestConstructionReporting(TransactionCase):
         self.assertEqual(values['payloads'][report.id]['totals']['actual_cost'], 275)
         html, _format = self.env['ir.actions.report'].with_user(self.manager)._render_qweb_html(
             'jakh_operations.report_construction_control', report.ids)
-        self.assertIn(b'<h2>BOQ & building cost report</h2>', html, 'The PDF carries the report name')
+        self.assertIn((
+            '<h2>تقرير تكلفة جدول الكميات والمباني</h2>'.encode()
+            if self.env.lang == 'ar_001' else
+            b'<h2>BOQ & building cost report</h2>'), html, 'The PDF carries the report name')
         self.assertIn(b'275', html)
         with self.assertRaises(AccessError):
             self.env['report.jakh_operations.construction_control_document'].with_user(self.technical)._get_report_values(report.ids)
@@ -405,12 +411,15 @@ class TestConstructionReporting(TransactionCase):
             self.assertTrue(any(name.startswith('xl/media/image') for name in archive.namelist()))
         html, _format = self.env['ir.actions.report'].with_user(self.manager)._render_qweb_html(
             'jakh_operations.report_project_cash_forecast', report.ids)
-        self.assertIn(b'Project cash flow', html, 'The PDF carries the report name')
+        self.assertIn((
+            'التدفق النقدي للمشروع'.encode()
+            if self.env.lang == 'ar_001' else
+            b'Project cash flow'), html, 'The PDF carries the report name')
         self.assertIn(b'800', html)
         financial = self.env['jakh.financial.report'].with_user(self.manager).create({'company_id': self.company.id})
         html, _format = self.env['ir.actions.report'].with_user(self.manager)._render_qweb_html(
             'jakh_operations.report_financial_control', financial.ids)
-        self.assertIn(b'Financial statements', html, 'The PDF carries the report name')
+        self.assertIn(('القوائم المالية'.encode() if self.env.lang == 'ar_001' else b'Financial statements'), html, 'The PDF carries the report name')
         # Summing posted floats can leave sub-cent noise in a populated ledger.
         balance = sum(financial.line_ids.mapped('balance'))
         self.assertTrue(financial.company_id.currency_id.is_zero(balance), balance)
@@ -533,7 +542,7 @@ class TestConstructionReporting(TransactionCase):
         self._fact('actual_cost', -1000, 'cpi-zero-denominator')
         policy.action_evaluate()
         self.assertEqual(policy.alert_ids.state, 'open')
-        self.assertIn('Not enough data', policy.evaluation_note)
+        self.assertIn(('البيانات غير كافية' if self.env.lang == 'ar_001' else 'Not enough data'), policy.evaluation_note)
         self.manager.write({'group_ids': [Command.set(self.technical.group_ids.ids)]})
         with self.assertRaises(AccessError):
             policy.action_evaluate()

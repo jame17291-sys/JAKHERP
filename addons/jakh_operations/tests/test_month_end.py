@@ -107,6 +107,14 @@ class TestMonthEnd(TransactionCase):
             images = [name for name in archive.namelist() if name.startswith('xl/media/image')]
         return workbook, sheets, strings, images
 
+    def _history_titles(self):
+        if self.env.lang == 'ar_001':
+            return ['سجل التكلفة في نهاية الشهر', 'حسب نوع التكلفة', 'جدول الأعمال قيد التنفيذ', 'القيمة المكتسبة']
+        return ['Month-end cost history', 'By cost type', 'WIP schedule', 'Earned value']
+
+    def _expected_label(self, english, arabic):
+        return arabic if self.env.lang == 'ar_001' else english
+
     def html(self, report, records, user=None, lang='en_US'):
         content, _format = self.env['ir.actions.report'].with_user(user or self.finance).with_context(lang=lang)._render_qweb_html(
             report, records.ids)
@@ -140,7 +148,7 @@ class TestMonthEnd(TransactionCase):
         cvr = sheets['xl/worksheets/sheet1.xml']
         for amount in (10000, 3000, 2800, 12000, 2000):
             self.assertIn('<v>%s</v>' % amount, cvr, 'The total row carries the CVR totals')
-        self.assertIn('Project total', strings)
+        self.assertIn(self._expected_label('Project total', 'إجمالي المشروع'), strings)
         self.assertTrue(images, 'Company-branded: the company logo heads the first sheet')
         # The PDF carries the report's one name and the same totals, under the reader's own access.
         html = self.html('jakh_operations.report_project_control', report, self.pm)
@@ -227,7 +235,7 @@ class TestMonthEnd(TransactionCase):
         action = months.with_user(self.finance).action_export_wip_xlsx()
         workbook, sheets, strings, _images = self.sheets(self.env['ir.attachment'].with_user(self.finance).browse(
             int(action['url'].split('/')[3].split('?')[0])).raw)
-        self.assertIn('WIP schedule', workbook)
+        self.assertIn(self._expected_label('WIP schedule', 'جدول الأعمال قيد التنفيذ'), workbook)
         for amount in (3360, 6000, 1360, 1000, 2640):
             self.assertIn('<v>%s</v>' % amount, sheets['xl/worksheets/sheet1.xml'])
         # Amounts to date of one project's two months are not two contracts: only the revenue earned in each month adds up.
@@ -235,8 +243,8 @@ class TestMonthEnd(TransactionCase):
             self.assertNotIn('<v>%s</v>' % amount, sheets['xl/worksheets/sheet1.xml'])
         total = months.with_user(self.finance).sorted('period')._jakh_wip_section()['total']
         self.assertEqual((total['project'], total['revenue_this_period'], total['contract_value'], total['earned_revenue'],
-                          total['over_billing']), ('Earned in these months', 6000, False, False, False))
-        self.assertIn('Earned in these months', strings)
+                          total['over_billing']), (self._expected_label('Earned in these months', 'المكتسب في هذه الأشهر'), 6000, False, False, False))
+        self.assertIn(self._expected_label('Earned in these months', 'المكتسب في هذه الأشهر'), strings)
         html = self.html('jakh_operations.report_wip_schedule', months)
         self.assertIn('WIP schedule', html)
         self.assertIn('6,000.00', html)
@@ -263,20 +271,20 @@ class TestMonthEnd(TransactionCase):
         self.assertEqual(set(self.env['jakh.earned.value'].search([('project_id', '=', self.project.id)]).mapped('period')), {OCTOBER})
         # The month-end cost history of September exports its WBS lines only.
         sections = september.with_user(self.finance)._jakh_history_payload()['sections']
-        self.assertEqual([section['title'] for section in sections], ['Month-end cost history'])
+        self.assertEqual([section['title'] for section in sections], [self._expected_label('Month-end cost history', 'سجل التكلفة في نهاية الشهر')])
 
     def test_month_end_cost_history_exports(self):
         september = self.september()
         payload = september.with_user(self.pm)._jakh_history_payload()
         self.assertEqual([section['title'] for section in payload['sections']],
-                         ['Month-end cost history', 'By cost type', 'WIP schedule', 'Earned value'])
+                         self._history_titles())
         action = september.with_user(self.pm).action_export_xlsx()
         attachment = self.env['ir.attachment'].with_user(self.pm).browse(int(action['url'].split('/')[3].split('?')[0]))
         # A one-off file for the person exporting, not one more attachment of the snapshot.
         self.assertEqual((attachment.res_model, attachment.res_id), (september._name, 0))
         self.assertFalse(self.env['ir.attachment'].with_user(self.finance).search([('id', '=', attachment.id)]))
         workbook, sheets, strings, _images = self.sheets(attachment.raw)
-        for name in ('Month-end cost history', 'By cost type', 'WIP schedule', 'Earned value'):
+        for name in self._history_titles():
             self.assertIn('name="%s"' % name, workbook)
         self.assertIn('<v>10000</v>', sheets['xl/worksheets/sheet1.xml'], 'The revised budget total of the month')
         self.assertIn('<v>3360</v>', sheets['xl/worksheets/sheet3.xml'], 'Revenue earned')
@@ -318,8 +326,11 @@ class TestMonthEnd(TransactionCase):
                          (september._name, september.id, 'pack_xlsx_id', september._name, september.id, 'pack_pdf_id'))
         self.assertEqual((september.pack_prepared_by, september.state), (self.pm, 'approved'))
         workbook, sheets, strings, images = self.sheets(pack_xlsx.with_user(self.finance).raw)
-        for name in ('CVR', 'Month-end cost history', 'By cost type', 'WIP schedule', 'Earned value', 'Commitments by supplier',
-                     'Variations', 'Project cash flow', 'Preliminaries recovery'):
+        for name in ('CVR', *self._history_titles(),
+                     self._expected_label('Commitments by supplier', 'الالتزامات حسب المورد'),
+                     self._expected_label('Variations', 'التغييرات'),
+                     self._expected_label('Project cash flow', 'التدفق النقدي للمشروع'),
+                     self._expected_label('Preliminaries recovery', 'استرداد الأعمال التمهيدية')):
             self.assertIn('name="%s"' % name, workbook)
         self.assertIn('<v>10000</v>', sheets['xl/worksheets/sheet1.xml'], 'The CVR total at the month end')
         self.assertIn('<v>3000</v>', sheets['xl/worksheets/sheet1.xml'], 'Commitments as approved')
@@ -327,29 +338,29 @@ class TestMonthEnd(TransactionCase):
             self.assertNotIn('<v>3400</v>', sheet, 'Every sheet reports the month as approved: %s' % name)
         self.assertIn('QA month end concrete supplier', strings)
         self.assertIn('QA extra columns', strings)
-        self.assertIn('As recorded when the month was approved', strings)
+        self.assertIn(self._expected_label('As recorded when the month was approved', 'كما سُجّل عند اعتماد الشهر'), strings)
         self.assertTrue(images)
         # The PDF: a real one where the approved browser is installed; native tests otherwise render its HTML.
         document = bytes(pack_pdf.with_user(self.finance).raw)
         if _chromium_binary():
             self.assertTrue(document.startswith(b'%PDF-') and pack_pdf.name.endswith('.pdf'))
         else:
-            self.assertIn(b'Month-end project pack', document)
-            self.assertIn(b'Preliminaries recovery', document)
+            self.assertIn(self._expected_label('Month-end project pack', 'حزمة المشروع لنهاية الشهر').encode(), document)
+            self.assertIn(self._expected_label('Preliminaries recovery', 'استرداد الأعمال التمهيدية').encode(), document)
         payload = september.with_user(self.finance)._jakh_pack_payload()
         sections = {section['title']: section for section in payload['sections']}
-        cvr = sections['Project cost & forecast (CVR)']
+        cvr = sections[self._expected_label('Project cost & forecast (CVR)', 'تكلفة المشروع وتوقعاته (CVR)')]
         self.assertEqual((cvr['total']['commitments'], cvr['total']['actual_cost'], cvr['total']['revised_budget']),
                          (september.committed, september.actual, september.revised))
-        self.assertEqual([(row['supplier'], row['committed'], row['actual']) for row in sections['Commitments by supplier']['rows']],
-                         [('QA month end concrete supplier', 3000, 2500), ('No supplier', 0, 300)])
+        self.assertEqual([(row['supplier'], row['committed'], row['actual']) for row in sections[self._expected_label('Commitments by supplier', 'الالتزامات حسب المورد')]['rows']],
+                         [('QA month end concrete supplier', 3000, 2500), (self._expected_label('No supplier', 'بلا مورد'), 0, 300)])
         self.assertEqual([(row['wbs'], row['actual_cost'], row['certified_revenue'], row['balance'])
-                          for row in sections['Preliminaries recovery']['rows']], [(self.prelims.display_name, 300, 200, -100)])
+                          for row in sections[self._expected_label('Preliminaries recovery', 'استرداد الأعمال التمهيدية')]['rows']], [(self.prelims.display_name, 300, 200, -100)])
         # The register keeps its sign: an omission is negative, as stored and as the note says.
-        self.assertEqual([(row['name'], row['amount']) for row in sections['Variations']['rows']],
+        self.assertEqual([(row['name'], row['amount']) for row in sections[self._expected_label('Variations', 'التغييرات')]['rows']],
                          [('QA extra columns', 900), ('QA lintel omitted', -450)])
         # Six months of cash: the pack's month and the five after it.
-        self.assertEqual([row['period'] for row in sections['Project cash flow']['rows']],
+        self.assertEqual([row['period'] for row in sections[self._expected_label('Project cash flow', 'التدفق النقدي للمشروع')]['rows']],
                          ['2026-09', '2026-10', '2026-11', '2026-12', '2027-01', '2027-02'])
         self.assertTrue(self.env['jakh.audit.event'].search([('operation', '=', 'cost_snapshot.pack_prepared'),
                                                              ('resource_id', '=', september.id), ('actor_id', '=', self.pm.id)]))
@@ -421,7 +432,7 @@ class TestMonthEnd(TransactionCase):
         annex_september = self.Snapshot.with_user(self.finance)._take(annex_project, SEPTEMBER)
         total = (september | annex_september).with_user(self.finance)._jakh_wip_section()['total']
         self.assertEqual((total['project'], total['contract_value'], total['forecast_final_cost'], total['actual'], total['earned_revenue'],
-                          total['revenue_this_period']), ('Total', 12000, 11300, 5300, 5592.23, 5592.23))
+                          total['revenue_this_period']), (self._expected_label('Total', 'الإجمالي'), 12000, 11300, 5300, 5592.23, 5592.23))
         self.assertIsNone(september.with_user(self.finance)._jakh_wip_section()['total'])
         # On screen the WIP list opens grouped by month end and sums only the revenue earned in the month; so does the pivot.
         def summed(xmlid, attribute, value=None):

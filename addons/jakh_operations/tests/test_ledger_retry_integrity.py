@@ -62,14 +62,17 @@ class TestLedgerRetryIntegrity(TransactionCase):
         Entry._record(**values)
         contract = self.env['jakh.project.contract'].with_user(self.manager).create({
             'name': 'Synthetic draft replay contract', 'project_id': self.project.id, 'partner_id': self.partner.id})
-        with self.assertRaisesRegex(ValidationError, 'counterparty, contract or provenance'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, (
+            'الطرف المقابل أو العقد أو بيانات المصدر'
+            if self.env.lang == 'ar_001' else
+            'counterparty, contract or provenance')), self.cr.savepoint():
             Entry._record(**{**values, 'contract': contract})
         other_company = self.env['res.company'].create({'name': 'Synthetic replay other entity'})
         self.manager.company_ids |= other_company
         other_project = self.env['project.project'].with_user(self.manager).with_context(
             allowed_company_ids=[self.env.company.id, other_company.id]).create({
                 'name': 'Synthetic foreign source', 'company_id': other_company.id, 'privacy_visibility': 'employees'})
-        with self.assertRaisesRegex(ValidationError, 'same legal entity'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('الكيان القانوني نفسه' if self.env.lang == 'ar_001' else 'same legal entity')), self.cr.savepoint():
             Entry.with_context(allowed_company_ids=[self.env.company.id, other_company.id])._record(**{
                 **values, 'source_id': other_project.id, 'source_key': 'foreign-source:%s' % other_project.id})
 
@@ -86,5 +89,8 @@ class TestLedgerRetryIntegrity(TransactionCase):
             entry_type='commitment', amount=10, source_model=project._name, source_id=project.id,
             source_key='currency-first-fact:%s' % project.id)
         currency = self.env['res.currency'].create({'name': 'QRY', 'symbol': 'QRY', 'rounding': 0.01, 'active': True})
-        with self.assertRaisesRegex(ValidationError, 'currency cannot change'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, (
+            'لا يمكن تغيير عملة الكيان القانوني'
+            if self.env.lang == 'ar_001' else
+            'currency cannot change')), self.cr.savepoint():
             other_company.with_context(**context).write({'currency_id': currency.id})

@@ -49,7 +49,7 @@ class TestCostControl(TransactionCase):
         self.assertEqual((fact.amount, fact.cost_type, fact.wbs_id), (300, 'material', self.wbs))
         self.assertEqual(self.wbs.control_committed, 300)
         self.assertEqual(self.wbs.control_remaining, 700)
-        self.assertIn('Material', self.wbs.cost_breakdown_html)
+        self.assertIn(('المواد' if self.env.lang == 'ar_001' else 'Material'), self.wbs.cost_breakdown_html)
         line.write({'product_qty': 60})
         self.assertEqual(sum(self.facts(line).mapped('amount')), 360, 'Quantity changes move the commitment')
         order.button_cancel()
@@ -105,7 +105,10 @@ class TestCostControl(TransactionCase):
         self.company.jakh_budget_check = 'warn'
         order.button_confirm()
         self.assertEqual(sum(self.facts(order.order_line).mapped('amount')), 1200)
-        self.assertTrue(any('exceeds its remaining budget' in (message.body or '') for message in order.message_ids))
+        self.assertTrue(any((
+            'تتجاوز ميزانيته المتبقية'
+            if self.env.lang == 'ar_001' else
+            'exceeds its remaining budget') in (message.body or '') for message in order.message_ids))
         self.assertLess(self.wbs.control_variance, 0, 'Committed cost above budget shows as an expected overrun')
 
     def test_every_line_needs_a_wbs_when_the_company_requires_it(self):
