@@ -3458,3 +3458,13 @@ The demo controller committed [PR #58](https://github.com/jame17291-sys/JAKHERP/
 The first attempt rolled back on preview timeout before public exposure. The second rehearsal passed and the signed-in preview showed English tiles, Arabic RTL, the expected uncached gzip script and no red console errors. The installed versions, bilingual Z10 catalogue, public health, desktop and mobile sign-in, nightly timer, reset pointer and rollback copies were verified. Claude remained off and five unavailable controls stayed excluded.
 
 [Deployment verification](https://github.com/jame17291-sys/JAKHERP/pull/58#issuecomment-8034472627)
+
+## 26 December 2026 · HC-09 and HC-10
+
+[PR #60](https://github.com/jame17291-sys/JAKHERP/pull/60) deployed at 5a21097dc45d312f3011fcec9b584d65e20aea24 after [8/8 final CI](https://github.com/jame17291-sys/JAKHERP/actions/runs/51845725951), backup restore verification and rehearsal. Only jakh_health (20.0.1.4.0) and jakh_ai (20.0.1.4.5) upgraded.
+
+Signed-in preview passed English and Arabic RTL dashboard checks. The uncached gzip script returned 200 with matching upstream bytes and digest. Zero console errors. Chrome listed two separate Issues notices. Public health and English and Arabic login pages passed at 1440 and 390 px with no overflow or browser errors.
+
+The committed receipt, reset pointer, installed versions, both Review guide translations, active nightly timer, retained app/database/filestore and fresh backup hashes verified. Claude remains off. Real Claude calls and five unavailable controls remain excluded. Feature and role coverage used [isolated data](https://github.com/jame17291-sys/JAKHERP/pull/60#issuecomment-8075767845).
+
+[Deployment verification](https://github.com/jame17291-sys/JAKHERP/pull/60#issuecomment-8089159022)
