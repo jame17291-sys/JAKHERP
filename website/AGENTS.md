@@ -281,4 +281,6 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - `COMPANY_PROFILES` in `scripts/page-seo.mjs` lists JAKH's own YouTube and TikTok channels for search engines. The owner's personal
   information rule stands: never add a personal profile.
 - Dated screenshots (`...-YYYYMMDD-WIDTH.webp`) are cached for a year: a new capture needs a new date in its name.
+- Arabic pages preload both Noto Sans Arabic weights (`arabicFontPreloads` in `scripts/prerender.mjs`), so text does not move when
+  the font arrives. After the release, measure `/ar/pricing/` on mobile again: its layout shift was 0.134 on R34 (keep it under 0.1).
 - The release that carries this needs R34's main JS (`index-BMLjaA1V.js`) retained first.

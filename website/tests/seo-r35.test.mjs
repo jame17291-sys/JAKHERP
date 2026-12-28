@@ -73,3 +73,11 @@ test('the Saudi wage protection source is the live ministry page, in the page la
     assert.ok(!html.includes('hrsd.gov.sa/hi/'), id);
   }
 });
+
+test('Arabic pages ask for their two font weights early and English pages do not', async () => {
+  for (const route of ROUTES) {
+    const preloads = [...(await built(route.id)).matchAll(/<link rel="preload" href="(\/assets\/noto-sans-arabic-[^"]+\.woff2)" as="font" type="font\/woff2" crossorigin\/>/g)];
+    assert.equal(preloads.length, route.locale === 'ar' ? 2 : 0, route.path);
+    for (const [, href] of preloads) assert.ok((await readFile(join(dist, href.slice(1)))).length > 0, href);
+  }
+});
