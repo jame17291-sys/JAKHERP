@@ -119,10 +119,12 @@ class TestJakhResources(TransactionCase):
         Presets = self.env['jakh.access.preset']
         resource = Presets._jakh_resource_groups()
         # Other installed JAKH addons add their own reviewed groups through the same hook,
-        # and nothing else: today only jakh_meeting's two recording groups.
+        # and nothing else: jakh_meeting's two recording groups and, where the optional
+        # fabrication addon is installed, its three workshop groups.
         reviewed = resource
-        if hasattr(Presets, '_jakh_meeting_groups'):
-            reviewed |= Presets._jakh_meeting_groups()
+        for name in ('_jakh_meeting_groups', '_jakh_fabrication_groups'):
+            if hasattr(Presets, name):
+                reviewed |= getattr(Presets, name)()
         extra = Presets._jakh_extra_business_groups()
         self.assertEqual(extra, reviewed)
         self.assertEqual(allowed, core | reviewed)

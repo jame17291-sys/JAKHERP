@@ -187,7 +187,16 @@ class TestJakhOfflinePdf(HttpCase):
         data, _format = printer._render_qweb_pdf('account.account_invoices', invoice.ids)
         # PDF text extraction may insert spaces between adjacent glyph runs at slashes.
         text = PdfReader(io.BytesIO(data), strict=False).pages[0].extract_text()
-        self.assertRegex(re.sub(r'[ \t]*/[ \t]*', '/', text), rf'(?<!\w){re.escape(invoice.name)}(?!\w)')
+        # PDF extraction can emit Arabic presentation forms in visual order.
+        # Require the same prefix and the complete unchanged numeric sequence.
+        import unicodedata
+        text = re.sub(r'[ \t]*/[ \t]*', '/', unicodedata.normalize('NFKC', text))
+        identifier = unicodedata.normalize('NFKC', invoice.name)
+        expected = [identifier]
+        prefix, _, suffix = identifier.partition('/')
+        if re.fullmatch(r'\d+/\d+', suffix) and any(unicodedata.bidirectional(c) == 'AL' for c in prefix):
+            expected.append(suffix + '/' + prefix)
+        self.assertRegex(text, r'(?<![\w/])(?:' + '|'.join(map(re.escape, expected)) + r')(?![\w/])')
 
     def test_phone_preview_scrolls_the_line_table_instead_of_breaking_words(self):
         order = self.env['sale.order'].create({'partner_id': self.env['res.partner'].create({'name': 'Synthetic preview'}).id})

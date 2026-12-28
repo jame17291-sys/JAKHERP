@@ -11,6 +11,7 @@ or the product cost accounts.
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
 
+from .late_prices import reprice
 from .procurement import FINANCIAL, lock_records, require_role
 
 SPLITS = [('by_value', 'By purchase value'), ('by_quantity', 'By quantity'), ('equal', 'Equally')]
@@ -183,7 +184,7 @@ class LandedCost(models.Model):
             super(LandedCost, row.sudo()).write({'state': 'done', 'move_id': move.id})
             stocked = data.line_ids.filtered(lambda line: line.treatment == 'stock')
             if stocked:
-                stocked.move_ids.with_company(data.company_id)._set_value()
+                reprice(stocked.move_ids.with_company(data.company_id), lambda moves: moves._set_value(), data, lambda: data.date)
             for line in data.line_ids.filtered(lambda line: line.treatment == 'cost' and not data.currency_id.is_zero(line.amount)):
                 fact = Entry._record(name='%s %s' % (data.name, data.description), company=data.company_id, project=line.wbs_id.project_id,
                                      wbs=line.wbs_id, entry_type='actual_cost', amount=line.amount, source_model=line._name, source_id=line.id,

@@ -32,6 +32,7 @@ class TestMobilisation(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         cls.company = cls.env.company
         context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
         companies = {'company_id': cls.company.id, 'company_ids': [Command.set(cls.company.ids)]}
@@ -227,9 +228,9 @@ class TestMobilisation(TransactionCase):
         # Its project manager review is skipped by its condition: the plan's approvers approved the need.
         request_route = self.route(request)
         skipped = request_route.decision_ids.filtered(lambda decision: decision.decision == 'skipped')
-        self.assertEqual(skipped.step_name, 'Project manager review')
+        self.assertEqual(skipped.step_name, ('مراجعة مدير المشروع' if self.env.lang == 'ar_001' else 'Project manager review'))
         self.assertIn('خطة تعبئة وحشد' if self.env.lang == 'ar_001' else 'mobilisation plan', skipped.comment)
-        self.assertEqual(request_route.step_id.name, 'Plant sourcing')
+        self.assertEqual(request_route.step_id.name, ('تحديد مصادر الآليات' if self.env.lang == 'ar_001' else 'Plant sourcing'))
         self.assertIn(self.plant, request_route._current_approvers())
         self.assertTrue(request._jakh_need_reviewed())
         # A request raised directly still goes to the project manager first.
@@ -238,7 +239,7 @@ class TestMobilisation(TransactionCase):
             'line_ids': [Command.create({'equipment_category_id': self.env.ref('jakh_resources.equipment_type_cabins').id,
                                          'wbs_id': self.frame.id, 'date_from': date(2026, 11, 10), 'date_to': date(2026, 12, 10)})]})
         direct.action_submit()
-        self.assertEqual((direct.origin, self.route(direct).step_id.name), ('direct', 'Project manager review'))
+        self.assertEqual((direct.origin, self.route(direct).step_id.name), ('direct', ('مراجعة مدير المشروع' if self.env.lang == 'ar_001' else 'Project manager review')))
         self.assertFalse(direct._jakh_need_reviewed())
         # Only the plan links a request to it: the link skips the review.
         for user in (self.engineer, self.pm):
@@ -319,7 +320,7 @@ class TestMobilisation(TransactionCase):
         plan.action_create_requests()
         request = plan.sudo().equipment_request_ids
         self.assertTrue(request._jakh_from_approved_plan())
-        self.assertEqual(self.route(request).step_id.name, 'Plant sourcing')
+        self.assertEqual(self.route(request).step_id.name, ('تحديد مصادر الآليات' if self.env.lang == 'ar_001' else 'Plant sourcing'))
         # The plant team sends it back for changes: in draft its lines may change, so the plan's exemption goes.
         request.with_user(self.plant).action_jakh_return()
         self.assertEqual((request.state, request.plan_need_approved, request.origin), ('draft', False, 'mobilisation'))
@@ -347,8 +348,8 @@ class TestMobilisation(TransactionCase):
             'date_from': date(2026, 11, 10), 'date_to': date(2027, 5, 9)})]})
         request.with_user(self.engineer).action_submit()
         route = self.route(request)
-        self.assertEqual(route.step_id.name, 'Project manager review')
-        self.assertFalse(route.decision_ids.filtered(lambda decision: decision.decision == 'skipped' and decision.step_name == 'Project manager review'))
+        self.assertEqual(route.step_id.name, ('مراجعة مدير المشروع' if self.env.lang == 'ar_001' else 'Project manager review'))
+        self.assertFalse(route.decision_ids.filtered(lambda decision: decision.decision == 'skipped' and decision.step_name == ('مراجعة مدير المشروع' if self.env.lang == 'ar_001' else 'Project manager review')))
         self.assertFalse(request._jakh_need_reviewed())
         # The draft requisition the plan raised is cancelled too, not deleted: its item shows it.
         signboard = plan.item_ids.filtered(lambda item: item.kind == 'purchase' and item.charge_type == 'fixed')

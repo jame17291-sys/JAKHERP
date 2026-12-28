@@ -1496,12 +1496,14 @@
           "Bank statement import/reconciliation does not itself establish a live bank connection.",
           "A manually recorded payment is not proof of bank transport or settlement outside the ERP.",
           "Locked periods, source matching, balanced entries and immutable project-control sources can block a change; correct it through the authorized workflow.",
+          "A supplier bill or price credit that differs from the order also changes the cost of goods already issued. The difference is posted with that document and charged to the same project and WBS; the original issue stays as posted.",
           "Tax configuration is not evidence of statutory localization or e-invoicing acceptance."
         ],
         "ar": [
           "استيراد الكشف أو مطابقته لا ينشئ اتصالاً بنكياً مباشراً.",
           "تسجيل الدفع يدوياً لا يثبت الإرسال أو التسوية خارج النظام.",
           "قد تمنع الفترات المقفلة والمطابقة وتوازن القيد وثبات مصدر التكلفة التعديل؛ استخدم مسار التصحيح المخول.",
+          "إذا اختلف سعر فاتورة المورد أو إشعاره الدائن عن سعر الأمر، تتغير أيضاً تكلفة البضاعة المصروفة. يُرحّل الفرق مع المستند نفسه ويُحمّل على المشروع وبند العمل ذاتهما، ويبقى الصرف الأصلي كما رُحّل.",
           "إعداد الضريبة لا يثبت اعتماد التوطين القانوني أو الفوترة الإلكترونية."
         ]
       },

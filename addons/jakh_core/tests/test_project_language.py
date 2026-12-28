@@ -75,7 +75,7 @@ class TestProjectLanguage(TransactionCase):
 
     def test_a_persons_own_stages_read_both_languages_and_the_upgrade_fills_older_ones(self):
         """The engine's personal stages for someone who gets a task (18 November 2026)."""
-        person = new_test_user(self.env, login='qa.personal.stages', groups='project.group_project_user',
+        person = new_test_user(self.env, login='qa.personal.stages', lang='en_US', groups='project.group_project_user',
                                context={'no_reset_password': True, 'mail_create_nolog': True})
         project = self.Project.create({'name': 'Personal stages'})
         self.env['project.task'].with_context(mail_create_nolog=True, tracking_disable=True).create(
@@ -98,6 +98,17 @@ class TestProjectLanguage(TransactionCase):
         self.assertEqual(self.wording(named['Done'], 'name'), {'en_US': 'Done', 'ar_001': 'منجز'})
         self.assertEqual(self.wording(named['Inbox'], 'name'), {'en_US': 'Inbox', 'ar_001': 'Inbox'}, 'not a default stage word')
         self.assertEqual(self.wording(project, 'label_tasks'), {'en_US': 'Tasks', 'ar_001': 'Tasks'}, 'project labels are not written')
+
+    def test_personal_stages_for_arabic_user(self):
+        person = new_test_user(self.env, login='qa.personal.arabic', lang='ar_001',
+                               groups='project.group_project_user', context={'no_reset_password': True})
+        project = self.Project.create({'name': 'Arabic personal stages'})
+        self.env['project.task'].with_context(mail_create_nolog=True, tracking_disable=True).create(
+            {'name': 'Synthetic task', 'project_id': project.id, 'user_ids': [(6, 0, person.ids)]})
+        stages = self.env['project.task.type'].with_context(lang='en_US').search([('user_id', '=', person.id)])
+        named = {stage.name: stage for stage in stages}
+        self.assertEqual(self.wording(named['Done'], 'name'), {'en_US': 'Done', 'ar_001': 'منجز'})
+        self.assertEqual(self.wording(named['Cancelled'], 'name'), {'en_US': 'Cancelled', 'ar_001': 'تم الإلغاء'})
 
     def test_switching_arabic_on_later_fills_projects_created_before(self):
         if (self.env['res.users'].with_context(active_test=False).search_count([('lang', '=', 'ar_001')])

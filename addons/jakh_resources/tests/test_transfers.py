@@ -24,6 +24,7 @@ from freezegun import freeze_time
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.service.model import call_kw
+from odoo.addons.jakh_operations.tests.test_late_prices import an_hour_passes, bill_late, receive_unbilled
 from odoo.tests import Form, TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
@@ -39,6 +40,7 @@ class TestTransfers(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         cls.company = cls.env.company
         context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
         companies = {'company_id': cls.company.id, 'company_ids': [Command.set(cls.company.ids)]}
@@ -469,6 +471,27 @@ class TestTransfers(TransactionCase):
         credit = feed.account_move_id.line_ids.filtered(lambda line: line.credit)
         self.assertEqual((credit.account_id, credit.analytic_distribution), (self.recovery, {str(self.centre.id): 100}))
         self.assertEqual(self.env['stock.quant']._get_available_quantity(self.tube, location), 38)
+
+    def test_a_late_supplier_price_reaches_the_lost_items(self):
+        category = self.env['product.category'].create({'name': 'QA new scaffold', 'jakh_tracking_class': 'returnable',
+                                                        'jakh_cost_type': 'equipment', **self.valuation, 'property_cost_method': 'average'})
+        self.tube = self.env['product.product'].create({'name': 'QA new tube', 'type': 'consu', 'is_storable': True, 'categ_id': category.id})
+        order = receive_unbilled(self.env, self.tube, 100, 50)
+        self.lend(drills=0)
+        lost = self.env['jakh.returnable.writeoff'].with_user(self.plant).create({
+            'project_id': self.site_b.id, 'wbs_id': self.wbs_b.id, 'product_id': self.tube.id, 'quantity': 2, 'kind': 'lost',
+            'reason': 'QA two tubes missing'})
+        lost.with_user(self.plant).action_submit()
+        lost.with_user(self.plant_two).action_confirm()
+        lost.with_user(self.finance).action_approve()
+        an_hour_passes(self.env, self.tube)
+        bill_late(self.env, order, 60, self.finance)
+        facts = self.Entry.search([('source_model', '=', lost._name), ('source_id', '=', lost.id)], order='id')
+        self.assertEqual((facts.mapped('amount'), facts.mapped('quantity'), lost.sudo().amount), ([100, 20], [2, 0], 120))
+        self.assertEqual((facts.project_id, facts.wbs_id, facts.mapped('cost_source'), facts.mapped('cost_type')),
+                         (self.site_b, self.wbs_b, ['loss', 'loss'], ['equipment', 'equipment']))
+        self.assertEqual(facts.account_move_line_id.account_id, self.loss_account)
+        self.assertEqual(facts[1].account_move_line_id.analytic_distribution, facts[0].account_move_line_id.analytic_distribution)
 
     def test_returnable_stock_is_written_down_with_a_valued_adjustment(self):
         self.scaffolding.with_user(self.finance).jakh_useful_life_months = 10

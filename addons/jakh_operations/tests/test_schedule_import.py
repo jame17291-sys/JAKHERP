@@ -68,6 +68,7 @@ class TestScheduleImport(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         cls.manager = new_test_user(cls.env, login='jakh.schedule.manager', groups='jakh_core.group_manager', context={'no_reset_password': True})
         cls.project = cls.env['project.project'].with_user(cls.manager).create({'name': 'Marina schedule', 'company_id': cls.env.company.id})
         cls.substructure = cls.env['jakh.wbs'].with_user(cls.manager).create({'name': 'Substructure', 'code': 'SCH-01', 'project_id': cls.project.id,

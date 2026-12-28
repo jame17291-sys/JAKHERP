@@ -198,7 +198,7 @@ class TestTrainingAssessmentAccess(HttpCase):
         self.authenticate(self.outsider.login, 'qa')
         response = self.url_open(self.assessment_action['url'])
         self.assertEqual(response.status_code, 200)
-        self.assertIn('Survey Access Error', response.text)
+        self.assertIn(('خطأ في الوصول إلى الاستطلاع' if self.outsider.lang == 'ar_001' else 'Survey Access Error'), response.text)
         self.assertNotIn('QA private access question', response.text)
         self.authenticate(self.learner.login, 'qa')
         response = self.url_open(self.assessment_action['url'])

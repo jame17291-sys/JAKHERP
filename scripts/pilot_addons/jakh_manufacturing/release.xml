@@ -1,0 +1,379 @@
+<odoo>
+  <record id="release_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.release.form</field>
+    <field name="model">jakh.fabrication.release</field>
+    <field name="arch" type="xml">
+      <form delete="0" duplicate="0">
+        <header>
+          <button name="action_submit" groups="jakh_core.group_manager,jakh_manufacturing.group_production" type="object" string="Submit engineering" invisible="state != 'draft'" class="btn-primary"/>
+          <button name="action_revise" groups="jakh_core.group_manager,jakh_manufacturing.group_production" type="object" string="Revise before approval" invisible="state != 'review'"/>
+          <button name="action_approve" groups="jakh_core.group_manager" type="object" string="Approve and manufacture" invisible="state != 'review'" class="btn-primary"/>
+          <button name="action_plan_part" type="object" string="Plan part of a request" groups="jakh_core.group_manager,jakh_manufacturing.group_production" invisible="not id or state != 'draft' or built or share_ids"/>
+          <button name="action_check" type="object" string="Confirm component inspection" invisible="state != 'work' or checked_by" groups="jakh_core.group_quality"/>
+          <button name="action_inspect" type="object" string="Inspect output lot" groups="jakh_core.group_quality" invisible="state not in ('work','released') or accepted_by or not (checked_by or revisions) or (state == 'released' and not pending)"/>
+          <button name="action_release" type="object" string="Release inspected batch" groups="jakh_core.group_quality" invisible="state != 'work'" class="btn-primary"/>
+          <button name="action_replacement" type="object" string="Replace units" groups="jakh_core.group_quality,jakh_core.group_manager" invisible="state not in ('work','released') or accepted_by or not to_replace"/>
+          <button name="action_rework" type="object" string="Rework units" groups="jakh_core.group_quality,jakh_core.group_manager,jakh_manufacturing.group_production" invisible="state not in ('work','released') or accepted_by or not to_rework"/>
+          <button name="action_shortage" groups="jakh_core.group_manager" type="object" string="Component shortages" invisible="state != 'work'"/>
+          <button name="action_scrap" type="object" string="Record scrap" groups="jakh_core.group_quality,jakh_core.group_manager,jakh_manufacturing.group_production,jakh_core.group_storekeeper" invisible="state not in ('work','released')"/>
+          <button name="action_site" groups="jakh_core.group_manager" type="object" string="Site demands" invisible="state != 'released' or recalled"/>
+          <button name="action_installation" type="object" string="Record installation" groups="jakh_core.group_project_manager" invisible="state != 'released' or accepted_by or recalled"/>
+          <button name="action_accept" type="object" string="Accept at site" groups="jakh_core.group_project_manager" invisible="state != 'released' or accepted_by or recalled"/>
+          <button name="action_request_change" type="object" string="Request change" groups="jakh_core.group_manager,jakh_manufacturing.group_production" invisible="state not in ('work','released') or accepted_by or recalled"/>
+          <button name="action_accept_change" type="object" string="Approve change and cancel order" groups="jakh_core.group_manager" invisible="state != 'change'" confirm="Cancel the original order and release its reservations?"/>
+          <button name="action_refuse_change" type="object" string="Reject change" groups="jakh_core.group_manager" invisible="state != 'change'"/>
+          <button name="action_recall" type="object" string="Place recall hold" groups="jakh_core.group_quality" invisible="state != 'released' or recalled"/>
+          <button name="action_recall" type="object" string="Lift recall hold" groups="jakh_core.group_manager" invisible="not recalled"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="alert alert-danger" role="alert" invisible="not recalled">
+            <field name="recalled" invisible="1"/><label for="recall_reference" string="Recall hold" class="fw-bold"/> · <field name="recall_reference" class="oe_inline"/> · <field name="recalled_by" class="oe_inline"/>
+          </div>
+          <div class="alert alert-warning" role="status" invisible="state not in ('work','released') or accepted_by or not to_replace">
+            Rejected or scrapped units need an approved replacement before this batch can be completed.
+          </div>
+          <div class="alert alert-warning" role="status" invisible="state not in ('work','released') or accepted_by or not to_rework">
+            An inspector sent a lot to rework. Request a rework order with its repair method.
+          </div>
+          <div class="alert alert-info" role="status" invisible="not open_cases">
+            <label for="open_cases" string="Open non-conformance reports" class="fw-bold"/> · <field name="open_cases" class="oe_inline"/>
+          </div>
+          <div class="alert alert-warning" role="status" invisible="state not in ('work','released') or accepted_by or not interrupted">
+            <label for="interrupted" string="Operations planned while their work centre is stopped" class="fw-bold"/> · <field name="interrupted" class="oe_inline"/>
+          </div>
+          <div class="alert alert-warning" role="status" invisible="not open_earlier or accepted_by">
+            <field name="open_earlier" invisible="1"/>
+            Material ordered for an earlier revision has not all arrived. Receive it for this batch, or cancel it with the supplier.
+          </div>
+          <group>
+            <group>
+              <field name="demand_id" readonly="id"/>
+              <field name="extra_demand_ids" widget="many2many_tags" readonly="state != 'draft'"
+                     domain="[('project_id','=',project_id),('id','!=',demand_id)]"
+                     options="{'no_create':True,'no_create_edit':True}"/>
+              <field name="batch_quantity"/>
+              <field name="built" invisible="1"/>
+              <field name="remaining" invisible="not revisions"/>
+              <field name="project_id" string="Project"/>
+              <field name="bom_id" readonly="state != 'draft'"/>
+              <field name="valid_from" readonly="state != 'draft'"/>
+              <field name="valid_until" readonly="state != 'draft'"/>
+              <field name="revision_id" readonly="state != 'draft'" required="1" domain="[('project_id','=',project_id),('register_status','=','current'),('issued_for_construction','=',True)]"/>
+              <field name="promised" readonly="state != 'draft'"/>
+              <field name="trade" readonly="state != 'draft'"/>
+              <field name="specification" readonly="state != 'draft'" required="1"/>
+              <field name="depth_mm" readonly="state != 'draft'" invisible="trade not in ('joinery','precast')"/>
+              <field name="mass_kg" readonly="state != 'draft'" invisible="trade != 'steel'"/>
+              <field name="total_mass" invisible="trade != 'steel'"/>
+              <field name="volume" invisible="trade not in ('joinery','precast')"/>
+              <field name="mark" readonly="state != 'draft'"/>
+            </group>
+            <group>
+              <field name="width_mm" readonly="state != 'draft'"/>
+              <field name="height_mm" readonly="state != 'draft'"/>
+              <field name="area"/>
+              <field name="consumption_id" readonly="state != 'draft'" domain="[('usage','=','inventory')]"/>
+              <field name="shortage_id"/>
+              <field name="submitted_by" invisible="not submitted_by"/>
+              <field name="approved_by"/>
+              <field name="production_id"/>
+              <field name="check_reference" readonly="state != 'work' or checked_by"/>
+              <field name="checked_by"/>
+              <field name="change_reason" groups="jakh_core.group_manager,jakh_manufacturing.group_production" invisible="state not in ('work','change','released') or accepted_by" readonly="not id or state not in ('work','released')"/>
+              <field name="built_action" groups="jakh_core.group_manager,jakh_manufacturing.group_production" invisible="state not in ('work','change','released') or accepted_by or not built" readonly="not id or state not in ('work','released')"/>
+              <field name="requested_by" invisible="not requested_by"/>
+              <field name="prior_orders" widget="many2many_tags" groups="stock.group_stock_user,jakh_core.group_quality,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_planner,jakh_core.group_auditor" invisible="not prior_orders"/>
+              <field name="evidence" readonly="state != 'work' or (remaining and not checked_by)"/>
+              <field name="process_ref" readonly="own_cleared or state != 'work' or (remaining and not checked_by)"/>
+              <field name="inspected_by"/>
+              <field name="acceptance" invisible="state != 'released'" readonly="state != 'released' or accepted_by"/>
+              <field name="accepted_by" invisible="state != 'released'"/>
+            </group>
+          </group>
+          <field name="to_rework" invisible="1"/><field name="own_cleared" invisible="1"/><field name="has_levels" invisible="1"/><field name="has_alternates" invisible="1"/>
+          <group col="6"><field name="cleared"/><field name="pending"/><field name="rejected"/><field name="to_replace" invisible="not to_replace"/></group>
+          <notebook>
+          <page string="Quantity by location" name="shares" invisible="not share_ids">
+          <field name="share_ids" readonly="state != 'draft' or built"><list create="0" delete="0" editable="bottom">
+            <field name="location_id"/><field name="quantity" sum="Quantity in this batch"/><field name="approved"/><field name="others"/>
+            <field name="contract_line_id"/>
+          </list></field>
+          </page>
+          <page string="Acceptance criteria" name="criteria" invisible="state != 'draft' and not criteria">
+          <p class="text-muted">Enter only limits that the drawing or specification sets. Each lot is measured against them before it can pass.</p>
+          <field name="criteria" readonly="state != 'draft'"><list editable="bottom">
+            <field name="sequence" widget="handle"/><field name="name"/><field name="limit"/>
+            <field name="lower" invisible="limit == 'max'"/><field name="upper" invisible="limit == 'min'"/>
+            <field name="unit"/><field name="source"/>
+          </list></field>
+          </page>
+          <page string="Installation history" invisible="state != 'released'">
+          <field name="installations"><list create="0" edit="0" delete="0">
+            <field name="issue_id"/><field name="location_id"/><field name="quantity"/>
+            <field name="lot_ids" widget="many2many_tags" groups="stock.group_stock_user,jakh_core.group_quality,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_planner,jakh_core.group_auditor"/><field name="reference"/><field name="create_uid" string="Recorded by"/>
+          </list></field>
+          </page>
+          <page string="Inspection history">
+          <field name="inspections"><list create="0" delete="0" edit="0">
+            <field name="lot_id"/><field name="quantity"/><field name="result"/>
+            <field name="reference"/><field name="correction"/><field name="create_uid" string="Recorded by"/><field name="create_date" string="Recorded on"/>
+          </list></field>
+          </page>
+          <page string="Rework" name="rework" invisible="not reworks">
+          <field name="reworks"><list create="0" delete="0" edit="0" decoration-warning="state == 'requested'" decoration-muted="state in ('refused','cancelled')">
+            <field name="lot_id"/><field name="quantity"/><field name="state" widget="badge"/><field name="done"/><field name="defect"/>
+            <field name="case_id"/><field name="production_id"/><field name="cost" sum="Rework cost"/><field name="method" optional="hide"/>
+            <field name="currency_id" column_invisible="True"/>
+          </list></field>
+          </page>
+          <page string="Replacements" invisible="not replacements">
+          <field name="replacements"><list create="0" delete="0" edit="0" decoration-warning="state == 'requested'">
+            <field name="lot_id"/><field name="quantity"/><field name="cause"/><field name="reason"/>
+            <field name="production_id"/><field name="output_lots" widget="many2many_tags" groups="stock.group_stock_user,jakh_core.group_quality,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_planner,jakh_core.group_auditor"/><field name="cleared"/>
+            <field name="state" widget="badge"/>
+          </list></field>
+          </page>
+          <page string="Scrap" invisible="not scraps">
+          <field name="scraps"><list create="0" delete="0" edit="0" decoration-warning="state == 'requested'" decoration-muted="state == 'refused'">
+            <field name="kind"/><field name="product_id"/><field name="lot_id"/><field name="quantity"/><field name="cause"/>
+            <field name="note"/><field name="cost" sum="Posted cost"/><field name="state" widget="badge"/>
+            <field name="currency_id" column_invisible="True"/>
+          </list></field>
+          </page>
+          <page string="Reversed production" name="reversals" invisible="not reversals">
+          <field name="reversals"><list create="0" delete="0" edit="0" decoration-warning="state == 'requested'" decoration-muted="state == 'refused'">
+            <field name="production_id"/><field name="lot_ids" widget="many2many_tags" groups="stock.group_stock_user,jakh_core.group_quality,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_planner,jakh_core.group_auditor"/><field name="quantity"/>
+            <field name="reason"/><field name="note"/><field name="new_order_id"/><field name="state" widget="badge"/>
+          </list></field>
+          </page>
+          <page string="Earlier revisions" invisible="not revisions">
+          <field name="revisions"><list create="0" delete="0" edit="0">
+            <field name="ended_on"/><field name="drawing"/><field name="bom_id"/><field name="planned"/><field name="quantity"/><field name="built_action"/><field name="reason"/>
+            <field name="approved_by" optional="hide"/><field name="requested_by" optional="hide"/><field name="decided_by"/>
+          </list></field>
+          <field name="earlier_requests" widget="many2many_tags" invisible="not earlier_requests"/>
+          </page>
+          <page string="Sub-assemblies" name="parts" invisible="not has_levels and not parts">
+          <button name="action_parts" type="object" string="Start missing sub-assemblies" groups="jakh_core.group_manager,jakh_manufacturing.group_production" invisible="state not in ('work','released') or accepted_by"/>
+          <field name="parts"><list create="0" delete="0" edit="0" decoration-success="not open">
+            <field name="product_id"/><field name="bom_id"/><field name="quantity"/><field name="done"/><field name="production_id"/>
+            <field name="shortage_id" optional="show"/><field name="checked_by"/><field name="open" column_invisible="True"/>
+          </list></field>
+          </page>
+          <page string="Alternates" name="alternates" invisible="not has_alternates and not substitutions">
+          <button name="action_alternate" type="object" string="Use an alternate" groups="jakh_core.group_manager,jakh_manufacturing.group_production" invisible="state not in ('work','released') or accepted_by"/>
+          <field name="substitutions"><list create="0" delete="0" edit="0" decoration-muted="undone_by">
+            <field name="alternate_id"/><field name="quantity"/><field name="reason"/><field name="production_id"/>
+            <field name="create_uid" string="Recorded by"/><field name="undone_by" optional="show"/>
+            <button name="action_undo" type="object" string="Undo" groups="jakh_core.group_manager,jakh_manufacturing.group_production" invisible="undone_by" confirm="Return to the standard component?"/>
+          </list></field>
+          </page>
+          <page string="Production and cost" invisible="not production_id">
+              <group><group>
+                <field name="orders" widget="many2many_tags" groups="stock.group_stock_user,jakh_core.group_quality,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_planner,jakh_core.group_auditor"/>
+                <field name="input_lots" widget="many2many_tags" groups="stock.group_stock_user,jakh_core.group_quality,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_planner,jakh_core.group_auditor"/>
+                <field name="output_lots" widget="many2many_tags" groups="stock.group_stock_user,jakh_core.group_quality,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_planner,jakh_core.group_auditor"/>
+                <field name="remnant_lots" widget="many2many_tags" groups="stock.group_stock_user,jakh_core.group_quality,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_planner,jakh_core.group_auditor" invisible="not recovered_mm"/>
+                <field name="recovered_mm" invisible="not recovered_mm"/>
+                <field name="completed"/><field name="hours"/><field name="yield_pct"/>
+                <button type="object" name="action_trace" string="Trace stock"/>
+                <button type="object" name="action_reverse" string="Reverse production" groups="jakh_core.group_manager,jakh_manufacturing.group_production" invisible="state not in ('work','released') or accepted_by or not completed"/>
+              </group><group>
+                <button type="object" name="action_schedule" string="Plan operations" groups="jakh_core.group_manager,jakh_manufacturing.group_production" invisible="state not in ('work','released') or not unscheduled"/>
+                <field name="scheduled_end"/><field name="schedule_risk"/><field name="unscheduled"/>
+                <field name="conflicts"/><field name="blocked_starts"/>
+                <button name="action_reschedule" string="Resolve scheduling conflicts" type="object"
+                        groups="jakh_core.group_manager,jakh_manufacturing.group_production" invisible="state not in ('work','released') or not (blocked_starts or conflicts or interrupted)"/>
+                <field name="remaining_hours"/>
+                <field name="shortage_count"/><field name="late"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="gross_commitment"/><field name="cancelled_commitment" invisible="not cancelled_commitment"/>
+                <field name="received_value"/><field name="open_commitment"/>
+                <field name="billed_value" invisible="not shortage_id"/><field name="unbilled_value" invisible="not unbilled_value"/>
+                <button type="object" name="action_purchase_facts" string="Purchase entries"
+                        groups="jakh_core.group_finance,jakh_core.group_auditor" invisible="not shortage_id"/>
+                <field name="finished_value"/><field name="site_cost"/><field name="site_gl"/>
+                <field name="scrap_cost" invisible="not scraps"/>
+                <field name="rework_cost" invisible="not reworks"/><field name="loss_cost" invisible="not loss_cost"/>
+                <field name="rejected_value" invisible="not rejected_value"/>
+                <field name="waiting_value" invisible="not waiting_value"/><field name="remaining_value" invisible="not remaining_value"/>
+                <button type="object" name="action_journal" string="Journal items" groups="jakh_core.group_finance,jakh_core.group_auditor"/>
+              </group></group>
+              <group string="Cost check" groups="jakh_core.group_finance,jakh_core.group_auditor" invisible="not cost_status">
+                <div class="alert alert-warning" role="status" colspan="2" invisible="cost_status != 'correct'">
+                  The stock value of this batch changed after posting. The journals and the project do not show it yet.
+                  <button name="action_correct_cost" type="object" string="Correct posted cost" class="btn-primary" groups="jakh_core.group_finance"/>
+                </div>
+                <div class="alert alert-warning" role="status" colspan="2" invisible="not open_losses">
+                  <field name="open_losses" invisible="1"/>A repair added cost. Finance decides who bears it.
+                  <button name="action_losses" type="object" string="Decide losses" class="btn-primary" groups="jakh_core.group_finance"/>
+                </div>
+                <div class="alert alert-warning" role="status" colspan="2" invisible="cost_status != 'review'">Some costs cannot be matched. Check the accounts and the valuation method of these products.</div>
+                <field name="cost_status" invisible="1"/>
+                <field name="cost_ids" nolabel="1" colspan="2"><list create="0" edit="0" delete="0" decoration-danger="status == 'correct'" decoration-warning="status in ('review','charge')">
+                  <field name="kind"/><field name="stock_value"/><field name="journal_value"/><field name="project_value"/><field name="analytic_value" optional="hide"/>
+                  <field name="difference"/><field name="currency_id" column_invisible="True"/><field name="status"/>
+                  <button name="action_journals" type="object" string="Journal items"/>
+                </list></field>
+              </group>
+              <field name="adjustment_ids" groups="jakh_core.group_finance,jakh_core.group_auditor" invisible="not adjustment_ids"><list create="0" edit="0" delete="0">
+                <field name="date"/><field name="reason"/><field name="project_cost"/><field name="posted_by"/><field name="state"/><field name="currency_id" column_invisible="True"/>
+              </list></field>
+            </page>
+            <page string="Workshop evidence" invisible="not (checked_by or revisions)">
+              <button name="action_measurements" type="object" string="Record measured values" groups="jakh_core.group_quality" invisible="not criteria or not completed or state not in ('work','released') or accepted_by"/>
+              <field name="measurements" invisible="not measurements"><list create="0" edit="0" delete="0" decoration-danger="not accepted">
+                <field name="lot_id"/><field name="criterion_id"/><field name="value"/><field name="unit"/><field name="reference"/>
+                <field name="accepted"/><field name="create_uid" string="Recorded by"/><field name="create_date" string="Recorded on"/>
+              </list></field>
+              <field name="lot_records" readonly="1" invisible="not lot_records"><list create="0" edit="0" delete="0">
+                <field name="lot_id"/><field name="bom_id"/><field name="process_ref"/><field name="decided"/>
+              </list></field>
+              <button name="action_lot_records" type="object" string="Record evidence by lot" groups="jakh_core.group_quality" invisible="not completed or state not in ('work','released') or accepted_by"/>
+              <group>
+                <group invisible="trade not in ('aluminium','steel')">
+                  <field name="cut_ref" readonly="state != 'work' or own_cleared"/>
+                  <field name="stock_mm" readonly="state != 'work' or own_cleared"/>
+                  <field name="parts_mm" readonly="state != 'work' or own_cleared"/>
+                  <field name="remnant_mm" readonly="state != 'work' or own_cleared"/>
+                  <field name="loss_mm" readonly="state != 'work' or own_cleared"/>
+                  <field name="finish_ref" readonly="state != 'work' or own_cleared"/>
+                </group>
+                <group invisible="trade != 'precast'">
+                  <field name="mix_batch" readonly="state != 'work' or own_cleared"/>
+                  <field name="mould" readonly="state != 'work' or own_cleared"/>
+                  <field name="cast_at" readonly="state != 'work' or own_cleared"/>
+                  <field name="cure_at" readonly="state != 'work' or own_cleared"/>
+                  <field name="strength_ref" readonly="state != 'work' or own_cleared"/>
+                  <field name="lift_ref" readonly="state != 'work' or own_cleared"/>
+                </group>
+                <group invisible="trade != 'joinery'">
+                  <field name="sheet_m2" readonly="state != 'work' or own_cleared"/>
+                  <field name="usable_m2" readonly="state != 'work' or own_cleared"/>
+                  <field name="grain" readonly="state != 'work' or own_cleared"/>
+                  <field name="hardware_ref" readonly="state != 'work' or own_cleared"/>
+                  <field name="room" readonly="state != 'work' or own_cleared"/>
+                </group>
+                <group invisible="trade != 'mep'">
+                  <field name="system_test" readonly="state != 'work' or own_cleared"/>
+                </group>
+                <field name="material_yield" invisible="trade not in ('aluminium','steel','joinery')"/>
+              </group>
+            </page>
+          </notebook>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="release_list" model="ir.ui.view">
+    <field name="name">jakh.fabrication.release.list</field>
+    <field name="model">jakh.fabrication.release</field>
+    <field name="arch" type="xml">
+      <list decoration-warning="state == 'review'" decoration-success="state == 'released' and not recalled" decoration-danger="recalled">
+        <field name="promised" readonly="state != 'draft'"/>
+              <field name="trade"/><field name="drawing"/><field name="mark"/><field name="project_id" string="Project"/>
+        <field name="demand_id"/><field name="area" sum="Total area (m²)"/>
+        <field name="production_id"/><field name="state" widget="badge"/>
+        <field name="input_lots" widget="many2many_tags" groups="stock.group_stock_user,jakh_core.group_quality,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_planner,jakh_core.group_auditor" optional="hide"/>
+        <field name="output_lots" widget="many2many_tags" groups="stock.group_stock_user,jakh_core.group_quality,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_planner,jakh_core.group_auditor" optional="hide"/>
+        <field name="schedule_risk" optional="show" decoration-danger="schedule_risk"/>
+        <field name="remaining_hours" optional="hide"/>
+        <field name="shortage_count" optional="hide"/>
+        <field name="conflicts" optional="hide"/><field name="blocked_starts" optional="hide"/>
+        <field name="late" optional="hide"/><field name="recalled" optional="show"/>
+      </list>
+    </field>
+  </record>
+  <record id="release_search" model="ir.ui.view">
+    <field name="name">jakh.fabrication.release.search</field>
+    <field name="model">jakh.fabrication.release</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="mark"/>
+        <field name="drawing"/>
+        <field name="project_id"/>
+        <field name="mark" string="Consumed lot number" filter_domain="[('production_id.production_group_id.production_ids.move_raw_ids.move_line_ids', 'any', [('state', '=', 'done'), ('quantity', '>', 0), ('lot_id.name', '=', self)])]"/>
+        <field name="mark" string="Finished lot number" filter_domain="[('production_id.production_group_id.production_ids.move_finished_ids.move_line_ids', 'any', [('state', '=', 'done'), ('quantity', '>', 0), ('lot_id.name', '=', self)])]"/>
+        <field name="mark" string="Installed lot number" filter_domain="[('installations.lot_ids.name', '=', self)]"/>
+        <field name="mark" string="Installation location" filter_domain="[('installations.location_id.name', 'ilike', self)]"/>
+        <separator/>
+        <filter name="recall" string="Recall hold" domain="[('recalled','=',True)]"/>
+        <separator/>
+        <filter name="overdue" string="Overdue at site" domain="[('promised', '&lt;', context_today().strftime('%Y-%m-%d')), ('accepted_by', '=', False)]"/>
+        <separator/>
+        <filter name="change" string="Change review" domain="[('state', '=', 'change')]"/>
+        <filter name="replacing" string="Replacement awaiting approval" domain="[('replacements.state', '=', 'requested')]"/>
+        <filter name="reworking" string="Rework awaiting approval" domain="[('reworks.state', '=', 'requested')]"/>
+        <filter name="production" string="Production" domain="[('state', '=', 'work')]"/>
+        <separator/>
+        <filter name="by_trade" string="Trade" context="{'group_by':'trade'}"/>
+        <filter name="by_state" string="Stage" context="{'group_by':'state'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="releases" model="ir.actions.act_window">
+    <field name="name">Fabrication releases</field>
+    <field name="res_model">jakh.fabrication.release</field>
+    <field name="view_mode">list,form,graph,pivot</field>
+    <field name="search_view_id" ref="release_search"/>
+  </record>
+  <menuitem id="menu_releases" name="Fabrication releases" parent="jakh_core.menu_area_projects"
+            action="releases" sequence="27" groups="jakh_manufacturing.group_viewer"/>
+  <record id="engineering_button" model="ir.ui.view">
+    <field name="name">jakh.fabrication.demand.engineering</field>
+    <field name="model">jakh.fabrication.demand</field>
+    <field name="inherit_id" ref="demand_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="before">
+        <header><button name="action_engineering" type="object" string="Open engineering" class="btn-primary"/>
+          <button name="action_plan_remaining" type="object" string="Plan remaining quantity" groups="jakh_core.group_manager,jakh_manufacturing.group_production" invisible="not batch_ids or remaining &lt;= 0"/></header>
+      </xpath>
+    </field>
+  </record>
+  <record id="release_graph" model="ir.ui.view">
+    <field name="name">jakh.fabrication.release.graph</field>
+    <field name="model">jakh.fabrication.release</field>
+    <field name="arch" type="xml">
+      <graph type="bar"><field name="state"/><field name="area" type="measure"/></graph>
+    </field>
+  </record>
+  <record id="inspection_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.inspection.form</field>
+    <field name="model">jakh.fabrication.inspection</field>
+    <field name="arch" type="xml">
+      <form edit="0" delete="0" duplicate="0"><sheet><group>
+        <field name="release_id"/><field name="lot_id"/><field name="result"/>
+        <field name="reference"/><field name="correction"/><field name="previous_id"/>
+      </group></sheet></form>
+    </field>
+  </record>
+  <record id="installation_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.installation.form</field>
+    <field name="model">jakh.fabrication.installation</field>
+    <field name="arch" type="xml">
+      <form edit="0" delete="0" duplicate="0"><sheet><group>
+        <field name="release_id"/><field name="issue_id"/><field name="location_id"/>
+        <field name="quantity"/><field name="reference"/><field name="lot_ids" widget="many2many_tags" groups="stock.group_stock_user,jakh_core.group_quality,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_planner,jakh_core.group_auditor"/>
+      </group></sheet></form>
+    </field>
+  </record>
+  <record id="recall_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.recall.form</field>
+    <field name="model">jakh.fabrication.recall</field>
+    <field name="arch" type="xml">
+      <form>
+        <group>
+          <field name="release_id" string="Fabrication release" options="{'no_open':True}"/>
+          <field name="lifting" invisible="1"/>
+          <field name="reference" required="1"/>
+        </group>
+        <footer>
+          <button name="action_apply" type="object" class="btn-primary" string="Place recall hold" invisible="lifting"/>
+          <button name="action_apply" type="object" class="btn-primary" string="Lift recall hold" invisible="not lifting"/>
+          <button special="cancel" string="Cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

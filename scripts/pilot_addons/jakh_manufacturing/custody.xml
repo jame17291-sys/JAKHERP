@@ -1,0 +1,106 @@
+<odoo>
+  <record id="custody_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.custody.form</field>
+    <field name="model">jakh.fabrication.custody</field>
+    <field name="arch" type="xml">
+      <form delete="0" duplicate="0">
+        <header>
+          <button name="action_send" type="object" string="Send out" class="btn-primary" groups="jakh_core.group_storekeeper,jakh_core.group_manager,jakh_manufacturing.group_production" invisible="state != 'draft'"/>
+          <button name="action_receive" type="object" string="Receive back" class="btn-primary" groups="jakh_core.group_storekeeper,jakh_core.group_manager,jakh_manufacturing.group_production" invisible="state != 'out'"/>
+          <button name="action_loss" type="object" string="Record loss or damage" groups="jakh_core.group_storekeeper,jakh_core.group_manager,jakh_core.group_quality,jakh_manufacturing.group_production" invisible="state != 'out'"/>
+          <button name="action_cancel" type="object" string="Cancel" groups="jakh_core.group_storekeeper,jakh_core.group_manager,jakh_manufacturing.group_production" invisible="not id or state != 'draft'"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,out,back"/>
+        </header>
+        <sheet>
+          <div class="alert alert-info" role="status" invisible="state != 'draft'">The goods stay in the company's stock at the same value. Order and pay for the work through purchasing.</div>
+          <div class="alert alert-warning" role="status" invisible="not overdue">These goods are past their return date.</div>
+          <field name="overdue" invisible="1"/>
+          <group>
+            <group>
+              <field name="release_id" readonly="1" force_save="1"/><field name="project_id"/>
+              <field name="partner_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="work" readonly="state != 'draft'"/>
+              <field name="kind" widget="radio" readonly="state != 'draft'"/>
+              <field name="choice_products" invisible="1"/><field name="choice_lots" invisible="1"/>
+              <field name="product_id" readonly="state != 'draft' or kind == 'units'" force_save="1" domain="[('id', 'in', choice_products)]" options="{'no_create': True, 'no_open': True}"/>
+              <field name="lot_id" readonly="state != 'draft'" domain="[('id', 'in', choice_lots)]" options="{'no_create': True, 'no_open': True}"/>
+              <label for="quantity"/>
+              <div class="d-flex gap-2"><field name="quantity" readonly="state != 'draft'" class="oe_inline"/> <field name="uom_id" class="oe_inline" options="{'no_open': True}"/></div>
+            </group>
+            <group>
+              <field name="reference" readonly="state != 'draft'"/><field name="due_on" readonly="state not in ('draft', 'out')"/>
+              <field name="order_id" readonly="state != 'draft'" groups="purchase.group_purchase_user" domain="[('partner_id', 'child_of', partner_id), ('state', 'in', ('purchase', 'done'))]" options="{'no_create': True}"/>
+              <field name="sent_by" invisible="not sent_by"/><field name="sent_on" invisible="not sent_on"/>
+              <field name="returned" invisible="state not in ('out', 'back')"/><field name="lost" invisible="not lost"/><field name="away" invisible="state != 'out'"/>
+              <field name="back_quantity" invisible="state != 'out'" readonly="state != 'out'"/><field name="back_reference" invisible="state != 'out'" readonly="state != 'out'"/>
+            </group>
+          </group>
+          <field name="receipt_ids" readonly="1" invisible="not receipt_ids"><list create="0" delete="0"><field name="reference"/><field name="quantity"/><field name="create_uid" string="Received by"/><field name="create_date" string="Received on"/></list></field>
+          <field name="scrap_ids" readonly="1" invisible="not scrap_ids"><list create="0" delete="0"><field name="lot_id"/><field name="quantity"/><field name="cause"/><field name="note"/><field name="state" widget="badge"/></list></field>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="custody_list" model="ir.ui.view">
+    <field name="name">jakh.fabrication.custody.list</field>
+    <field name="model">jakh.fabrication.custody</field>
+    <field name="arch" type="xml">
+      <list create="0" delete="0" decoration-danger="overdue" decoration-muted="state == 'cancelled'">
+        <field name="release_id"/><field name="project_id" optional="show"/><field name="partner_id"/><field name="work"/><field name="product_id" optional="show"/><field name="lot_id"/>
+        <field name="quantity"/><field name="returned"/><field name="lost"/><field name="away"/><field name="uom_id" optional="hide"/><field name="due_on"/><field name="overdue" column_invisible="1"/>
+        <field name="state" widget="badge" decoration-success="state == 'back'" decoration-info="state == 'out'"/>
+      </list>
+    </field>
+  </record>
+  <record id="custody_search" model="ir.ui.view">
+    <field name="name">jakh.fabrication.custody.search</field>
+    <field name="model">jakh.fabrication.custody</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="partner_id"/><field name="release_id"/><field name="lot_id"/><field name="product_id"/>
+        <filter name="out" string="At the subcontractor" domain="[('state', '=', 'out')]"/>
+        <filter name="overdue" string="Overdue" domain="[('overdue', '=', True)]"/>
+        <filter name="by_partner" string="Subcontractor" context="{'group_by': 'partner_id'}"/>
+        <filter name="by_state" string="Stage" context="{'group_by': 'state'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_custodies" model="ir.actions.act_window">
+    <field name="name">Work at subcontractors</field>
+    <field name="res_model">jakh.fabrication.custody</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="custody_search"/>
+    <field name="context">{'search_default_out': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nothing is at a subcontractor</p><p>Open a batch and choose Send to a subcontractor.</p></field>
+  </record>
+  <menuitem id="menu_custodies" name="Work at subcontractors" parent="menu_workshop" action="action_custodies" sequence="29" groups="group_viewer"/>
+
+  <record id="scrap_form_custody" model="ir.ui.view">
+    <field name="name">jakh.fabrication.scrap.form.custody</field>
+    <field name="model">jakh.fabrication.scrap</field>
+    <field name="inherit_id" ref="scrap_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='cause']" position="before"><field name="custody_id" readonly="1" force_save="1" invisible="not custody_id"/></xpath>
+    </field>
+  </record>
+  <record id="release_form_custody" model="ir.ui.view">
+    <field name="name">jakh.fabrication.release.form.custody</field>
+    <field name="model">jakh.fabrication.release</field>
+    <field name="inherit_id" ref="release_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header/button[@name='action_scrap']" position="after">
+        <button name="action_custody" type="object" string="Send to a subcontractor" groups="jakh_core.group_storekeeper,jakh_core.group_manager,jakh_manufacturing.group_production" invisible="state not in ('work', 'released') or accepted_by or recalled"/>
+      </xpath>
+      <xpath expr="//sheet/div[1]" position="after">
+        <div class="alert alert-info" role="status" invisible="not outside"><label for="outside" class="fw-bold"/> · <field name="outside" class="oe_inline"/></div>
+      </xpath>
+      <xpath expr="//page[@name='rework']" position="before">
+        <page string="Work at subcontractors" name="custody" invisible="not custodies">
+          <field name="custodies"><list create="0" delete="0" edit="0" decoration-danger="overdue">
+            <field name="partner_id"/><field name="work"/><field name="product_id"/><field name="lot_id"/><field name="quantity"/><field name="returned"/><field name="lost"/><field name="away"/>
+            <field name="due_on"/><field name="overdue" column_invisible="1"/><field name="state" widget="badge"/>
+          </list></field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

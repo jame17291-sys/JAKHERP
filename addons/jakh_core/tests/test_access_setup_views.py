@@ -88,11 +88,14 @@ class TestJakhAccessSetupViews(TransactionCase):
         # jakh_resources (HR, plant and fleet) adds the Plant & Equipment Manager, Workshop
         # Supervisor, Maintenance Technician and Fleet Coordinator, and makes HR Manager and
         # Timekeeper available; payroll never is.
-        resources = bool(self.env['ir.module.module'].search_count([('name', '=', 'jakh_resources'), ('state', '=', 'installed')]))
+        # The optional fabrication addon adds the Production Manager and Production Operator.
+        installed = set(self.env['ir.module.module'].search([
+            ('name', 'in', ('jakh_resources', 'jakh_manufacturing')), ('state', '=', 'installed')]).mapped('name'))
+        resources, workshop = 'jakh_resources' in installed, 2 * ('jakh_manufacturing' in installed)
         all_presets = Presets.search([('code', 'not like', 'custom_%')])
-        self.assertEqual(len(all_presets), 29 if resources else 25)
+        self.assertEqual(len(all_presets), (29 if resources else 25) + workshop)
         selectable = Presets.search([('active', '=', True), ('available', '=', True)])
-        self.assertEqual(len(selectable), 28 if resources else 22)
+        self.assertEqual(len(selectable), (28 if resources else 22) + workshop)
         unavailable = ('payroll_officer',) if resources else ('hr_manager', 'payroll_officer', 'timekeeper')
         self.assertFalse(selectable.filtered(lambda p: p.code in unavailable))
         for preset in all_presets:

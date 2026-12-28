@@ -14,6 +14,7 @@ class TestEstimatePrelims(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         cls.company = cls.env.company
         context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
         cls.manager = new_test_user(cls.env, login='estimate.prelims.director', groups='jakh_core.group_manager', context=context)

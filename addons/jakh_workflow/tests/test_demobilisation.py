@@ -33,6 +33,7 @@ class TestDemobilisation(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         cls.company = cls.env.company
         context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
         companies = {'company_id': cls.company.id, 'company_ids': [Command.set(cls.company.ids)]}
@@ -546,8 +547,8 @@ class TestDemobilisation(TransactionCase):
         low_bed.invalidate_recordset(['status'])
         self.assertEqual(low_bed.status, 'requested')
         route = self.route(request)
-        self.assertEqual(route.decision_ids.filtered(lambda decision: decision.decision == 'skipped').step_name, 'Project manager review')
-        self.assertEqual(route.step_id.name, 'Plant sourcing')
+        self.assertEqual(route.decision_ids.filtered(lambda decision: decision.decision == 'skipped').step_name, ('مراجعة مدير المشروع' if self.env.lang == 'ar_001' else 'Project manager review'))
+        self.assertEqual(route.step_id.name, ('تحديد مصادر الآليات' if self.env.lang == 'ar_001' else 'Plant sourcing'))
         self.assertTrue(request._jakh_need_reviewed())
         # It waits: the plan is not demobilised until it is fulfilled or cancelled.
         with self.assertRaisesRegex(UserError, (

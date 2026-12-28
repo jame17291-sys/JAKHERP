@@ -1,0 +1,170 @@
+id,name,model_id,group_id/id,operation,domain
+demand_viewer,Fabrication request status,jakh.fabrication.demand,group_viewer,r,
+demand_manager,Fabrication requests,jakh.fabrication.demand,jakh_core.group_manager,cr,
+demand_scope,Fabrication request scope,jakh.fabrication.demand,,crud,"[('company_id', 'in', company_ids), ('project_id', 'access', 'read')]"
+demand_projects,Assigned fabrication projects,jakh.fabrication.demand,,crud,"[('project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+demand_readonly,Read-only staff change no request,jakh.fabrication.demand,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+release_viewer,Fabrication status,jakh.fabrication.release,group_viewer,r,
+release_manager,Engineering release,jakh.fabrication.release,jakh_core.group_manager,cru,
+release_production,Engineering preparation,jakh.fabrication.release,group_production,cru,
+release_quality,Quality evidence,jakh.fabrication.release,jakh_core.group_quality,ru,
+release_scope,Release scope,jakh.fabrication.release,,crud,"[('company_id', 'in', company_ids), ('demand_id', 'access', 'read')]"
+release_readonly,Read-only staff change no release,jakh.fabrication.release,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+inspection_viewer,Inspection status,jakh.fabrication.inspection,group_viewer,r,
+inspection_manager,Inspection history,jakh.fabrication.inspection,jakh_core.group_manager,cr,
+inspection_scope,Inspection company,jakh.fabrication.inspection,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+inspection_readonly,Read-only staff decide no lot,jakh.fabrication.inspection,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+pm_demand,Fabrication source,jakh.fabrication.demand,jakh_core.group_project_manager,r,
+pm_release,Project inspections,jakh.fabrication.release,jakh_core.group_project_manager,ru,
+pm_history,Project inspection history,jakh.fabrication.inspection,jakh_core.group_project_manager,r,
+quality_inspect,Quality decision,jakh.fabrication.inspection,jakh_core.group_quality,cr,
+installation_viewer,Installation status,jakh.fabrication.installation,group_viewer,r,
+installation_pm,Site installation,jakh.fabrication.installation,jakh_core.group_project_manager,cr,
+installation_scope,Site installation scope,jakh.fabrication.installation,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+installation_readonly,Read-only staff record no installation,jakh.fabrication.installation,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+recall_quality,Quality recall,jakh.fabrication.recall,jakh_core.group_quality,cru,
+replacement_viewer,Replacement status,jakh.fabrication.replacement,group_viewer,r,
+replacement_quality,Replacement request,jakh.fabrication.replacement,jakh_core.group_quality,cru,
+replacement_manager,Replacement decision,jakh.fabrication.replacement,jakh_core.group_manager,cru,
+replacement_scope,Replacement scope,jakh.fabrication.replacement,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+replacement_readonly,Read-only staff change no replacement,jakh.fabrication.replacement,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+order_quality,Project production orders for quality,mrp.production,jakh_core.group_quality,r,"[('project_id', 'access', 'read')]"
+order_pm,Project production orders for project managers,mrp.production,jakh_core.group_project_manager,r,"[('project_id', 'access', 'read')]"
+order_finance,Project production orders for finance,mrp.production,jakh_core.group_finance,r,"[('project_id', 'access', 'read')]"
+order_planner,Project production orders for planners,mrp.production,jakh_core.group_planner,r,"[('project_id', 'access', 'read')]"
+order_auditor,Production orders for auditors,mrp.production,jakh_core.group_auditor,r,"[('project_id', 'access', 'read')]"
+lot_quality,Lots for quality decisions,stock.lot,jakh_core.group_quality,r,
+lot_pm,Lots for project managers,stock.lot,jakh_core.group_project_manager,r,
+lot_finance,Lots for finance,stock.lot,jakh_core.group_finance,r,
+lot_planner,Lots for planners,stock.lot,jakh_core.group_planner,r,
+lot_auditor,Lots for auditors,stock.lot,jakh_core.group_auditor,r,
+scrap_viewer,Scrap status,jakh.fabrication.scrap,group_viewer,r,
+scrap_quality,Scrap of rejected units,jakh.fabrication.scrap,jakh_core.group_quality,cru,
+scrap_production,Workshop scrap,jakh.fabrication.scrap,group_production,cr,
+scrap_store,Store scrap,jakh.fabrication.scrap,jakh_core.group_storekeeper,cru,
+scrap_manager,Scrap for managers,jakh.fabrication.scrap,jakh_core.group_manager,cru,
+scrap_finance,Scrap decision and cost,jakh.fabrication.scrap,jakh_core.group_finance,ru,
+scrap_scope,Scrap scope,jakh.fabrication.scrap,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+scrap_readonly,Read-only staff change no scrap,jakh.fabrication.scrap,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+waste_viewer,Waste status,jakh.fabrication.waste,group_viewer,r,
+waste_quality,Waste checks,jakh.fabrication.waste,jakh_core.group_quality,cru,
+waste_production,Workshop waste,jakh.fabrication.waste,group_production,cru,
+waste_store,Store waste,jakh.fabrication.waste,jakh_core.group_storekeeper,cru,
+waste_manager,Waste for managers,jakh.fabrication.waste,jakh_core.group_manager,cru,
+waste_finance,Waste accounting links,jakh.fabrication.waste,jakh_core.group_finance,ru,
+waste_scope,Waste scope,jakh.fabrication.waste,,crud,"[('company_id', 'in', company_ids), '|', ('project_id', '=', False), ('project_id', 'access', 'read')]"
+waste_readonly,Read-only staff change no waste,jakh.fabrication.waste,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+lot_record_viewer,Lot record status,jakh.fabrication.lot,group_viewer,r,
+lot_record_quality,Lot evidence,jakh.fabrication.lot,jakh_core.group_quality,cru,
+lot_record_scope,Lot record scope,jakh.fabrication.lot,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+lot_record_readonly,Read-only staff change no lot record,jakh.fabrication.lot,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+revision_viewer,Revision history,jakh.fabrication.revision,group_viewer,r,
+revision_scope,Revision history scope,jakh.fabrication.revision,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+part_viewer,Sub-assembly status,jakh.fabrication.part,group_viewer,r,
+part_quality,Sub-assembly component check,jakh.fabrication.part,jakh_core.group_quality,ru,
+part_scope,Sub-assembly scope,jakh.fabrication.part,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+part_readonly,Read-only staff change no sub-assembly,jakh.fabrication.part,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+alternate_viewer,Approved alternates,jakh.fabrication.alternate,group_viewer,r,
+alternate_user,Approved alternates in the workshop,jakh.fabrication.alternate,mrp.group_mrp_user,r,
+alternate_engineer,Approve alternates in a recipe,jakh.fabrication.alternate,mrp.group_mrp_manager,crud,
+alternate_scope,Alternate scope,jakh.fabrication.alternate,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+alternate_readonly,Read-only staff change no alternate,jakh.fabrication.alternate,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+substitution_viewer,Alternates used,jakh.fabrication.substitution,group_viewer,r,
+substitution_manager,Use an approved alternate,jakh.fabrication.substitution,jakh_core.group_manager,cr,
+substitution_production,Use an approved alternate in production,jakh.fabrication.substitution,group_production,cr,
+substitution_scope,Alternates used scope,jakh.fabrication.substitution,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+substitution_readonly,Read-only staff use no alternate,jakh.fabrication.substitution,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+share_viewer,Planned shares,jakh.fabrication.share,group_viewer,r,
+share_manager,Plan part of a request,jakh.fabrication.share,jakh_core.group_manager,ru,
+share_production,Plan part of a request in production,jakh.fabrication.share,group_production,ru,
+share_scope,Planned share scope,jakh.fabrication.share,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+share_readonly,Read-only staff plan no share,jakh.fabrication.share,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+stoppage_viewer,Work centre stoppages,jakh.fabrication.stoppage,group_viewer,r,
+stoppage_operator,Report a stoppage,jakh.fabrication.stoppage,mrp.group_mrp_user,cr,
+stoppage_manager,Manage stoppages,jakh.fabrication.stoppage,jakh_core.group_manager,cru,
+stoppage_production,Manage stoppages in production,jakh.fabrication.stoppage,group_production,cru,
+stoppage_scope,Stoppage scope,jakh.fabrication.stoppage,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+stoppage_readonly,Read-only staff report no stoppage,jakh.fabrication.stoppage,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+load_manager,Workshop capacity,jakh.fabrication.load,jakh_core.group_manager,r,
+load_planner,Workshop capacity for planning,jakh.fabrication.load,jakh_core.group_planner,r,
+load_production,Workshop capacity in production,jakh.fabrication.load,group_production,r,
+load_scope,Own capacity report,jakh.fabrication.load,,crud,"[('create_uid', '=', user.id), ('company_id', 'in', company_ids)]"
+rework_viewer,Rework status,jakh.fabrication.rework,group_viewer,r,
+rework_quality,Request and inspect rework,jakh.fabrication.rework,jakh_core.group_quality,cru,
+rework_manager,Request and approve rework,jakh.fabrication.rework,jakh_core.group_manager,cru,
+rework_production,Request rework in production,jakh.fabrication.rework,group_production,cr,
+rework_scope,Rework scope,jakh.fabrication.rework,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+rework_readonly,Read-only staff change no rework,jakh.fabrication.rework,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+rework_material_viewer,Repair materials,jakh.fabrication.rework.material,group_viewer,r,
+rework_material_quality,Repair materials for quality,jakh.fabrication.rework.material,jakh_core.group_quality,cr,
+rework_material_manager,Repair materials for managers,jakh.fabrication.rework.material,jakh_core.group_manager,cr,
+rework_material_production,Repair materials in production,jakh.fabrication.rework.material,group_production,cr,
+rework_material_scope,Repair materials scope,jakh.fabrication.rework.material,,crud,"[('rework_id', 'access', 'read')]"
+rework_step_viewer,Repair operations,jakh.fabrication.rework.step,group_viewer,r,
+rework_step_quality,Repair operations for quality,jakh.fabrication.rework.step,jakh_core.group_quality,cr,
+rework_step_manager,Repair operations for managers,jakh.fabrication.rework.step,jakh_core.group_manager,cr,
+rework_step_production,Repair operations in production,jakh.fabrication.rework.step,group_production,cr,
+rework_step_scope,Repair operations scope,jakh.fabrication.rework.step,,crud,"[('rework_id', 'access', 'read')]"
+criterion_viewer,Acceptance criteria,jakh.fabrication.criterion,group_viewer,r,
+criterion_manager,Set acceptance criteria,jakh.fabrication.criterion,jakh_core.group_manager,crud,
+criterion_production,Set acceptance criteria in production,jakh.fabrication.criterion,group_production,crud,
+criterion_scope,Acceptance criteria scope,jakh.fabrication.criterion,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+criterion_readonly,Read-only staff set no criterion,jakh.fabrication.criterion,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+measurement_viewer,Measured values,jakh.fabrication.measurement,group_viewer,r,
+measurement_quality,Record measured values,jakh.fabrication.measurement,jakh_core.group_quality,cr,
+measurement_scope,Measured values scope,jakh.fabrication.measurement,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+measurement_readonly,Read-only staff record no value,jakh.fabrication.measurement,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+cost_finance,Fabrication cost check,jakh.fabrication.cost,jakh_core.group_finance,r,
+cost_auditor,Fabrication cost check for audit,jakh.fabrication.cost,jakh_core.group_auditor,r,
+cost_scope,Fabrication cost scope,jakh.fabrication.cost,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+adjustment_finance,Fabrication cost corrections,jakh.fabrication.adjustment,jakh_core.group_finance,crud,
+adjustment_auditor,Fabrication cost corrections for audit,jakh.fabrication.adjustment,jakh_core.group_auditor,r,
+adjustment_scope,Fabrication cost correction scope,jakh.fabrication.adjustment,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+adjustment_readonly,Read-only staff correct no cost,jakh.fabrication.adjustment,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+adjustment_line_finance,Corrected movements,jakh.fabrication.adjustment.line,jakh_core.group_finance,r,
+adjustment_line_auditor,Corrected movements for audit,jakh.fabrication.adjustment.line,jakh_core.group_auditor,r,
+adjustment_line_scope,Corrected movement scope,jakh.fabrication.adjustment.line,,crud,"[('company_id', 'in', company_ids), ('adjustment_id', 'access', 'read')]"
+loss_finance,Fabrication losses,jakh.fabrication.loss,jakh_core.group_finance,ru,
+loss_auditor,Fabrication losses for audit,jakh.fabrication.loss,jakh_core.group_auditor,r,
+loss_scope,Fabrication loss scope,jakh.fabrication.loss,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+loss_readonly,Read-only staff post no loss,jakh.fabrication.loss,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+reversal_viewer,Reversed production,jakh.fabrication.reversal,group_viewer,r,
+reversal_manager,Ask to reverse production,jakh.fabrication.reversal,jakh_core.group_manager,cr,
+reversal_production,Ask to reverse production in the workshop,jakh.fabrication.reversal,group_production,cr,
+reversal_finance,Reversal decision,jakh.fabrication.reversal,jakh_core.group_finance,ru,
+reversal_scope,Reversal scope,jakh.fabrication.reversal,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+reversal_readonly,Read-only staff reverse nothing,jakh.fabrication.reversal,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+transfer_viewer,Shared stock,jakh.fabrication.transfer,group_viewer,r,
+transfer_manager,Share stock between batches,jakh.fabrication.transfer,jakh_core.group_manager,cru,
+transfer_production,Ask for stock of another batch,jakh.fabrication.transfer,group_production,cr,
+transfer_quality,Check shared units,jakh.fabrication.transfer,jakh_core.group_quality,ru,
+transfer_scope,Shared stock scope,jakh.fabrication.transfer,,crud,"[('company_id', 'in', company_ids), '|', ('release_id', 'access', 'read'), ('source_id', 'access', 'read')]"
+transfer_readonly,Read-only staff share nothing,jakh.fabrication.transfer,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+relabel_viewer,New lot numbers,jakh.fabrication.relabel,group_viewer,r,
+relabel_quality,Split and join lots,jakh.fabrication.relabel,jakh_core.group_quality,cru,
+relabel_scope,New lot number scope,jakh.fabrication.relabel,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+relabel_readonly,Read-only staff change no lot number,jakh.fabrication.relabel,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+relabel_line_viewer,New lots,jakh.fabrication.relabel.line,group_viewer,r,
+relabel_line_quality,Name the new lots,jakh.fabrication.relabel.line,jakh_core.group_quality,crud,
+relabel_line_scope,New lot scope,jakh.fabrication.relabel.line,,crud,"[('relabel_id', 'access', 'read')]"
+relabel_line_readonly,Read-only staff name no lot,jakh.fabrication.relabel.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+notice_viewer,Supplier recalls,jakh.fabrication.notice,group_viewer,r,
+notice_quality,Raise and decide supplier recalls,jakh.fabrication.notice,jakh_core.group_quality,cru,
+notice_manager,Raise and close supplier recalls,jakh.fabrication.notice,jakh_core.group_manager,cru,
+notice_finance,Link supplier credits,jakh.fabrication.notice,jakh_core.group_finance,ru,
+notice_scope,Supplier recall scope,jakh.fabrication.notice,,crud,"[('company_id', 'in', company_ids)]"
+notice_readonly,Read-only staff change no recall,jakh.fabrication.notice,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+notice_line_viewer,Recalled lots,jakh.fabrication.notice.line,group_viewer,r,
+notice_line_finance,Recalled lots for Finance,jakh.fabrication.notice.line,jakh_core.group_finance,r,
+notice_line_quality,Decide recalled lots,jakh.fabrication.notice.line,jakh_core.group_quality,ru,
+notice_line_site,Record removal from site,jakh.fabrication.notice.line,jakh_core.group_project_manager,ru,
+notice_line_scope,Recalled lot scope,jakh.fabrication.notice.line,,crud,"['&', ('company_id', 'in', company_ids), '|', ('release_id', '=', False), ('release_id', 'access', 'read')]"
+notice_line_readonly,Read-only staff decide no recalled lot,jakh.fabrication.notice.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+custody_viewer,Work at subcontractors,jakh.fabrication.custody,group_viewer,r,
+custody_storekeeper,Send and receive goods,jakh.fabrication.custody,jakh_core.group_storekeeper,cru,
+custody_manager,Send and receive goods for managers,jakh.fabrication.custody,jakh_core.group_manager,cru,
+custody_production,Send and receive goods in production,jakh.fabrication.custody,group_production,cru,
+custody_scope,Subcontractor goods scope,jakh.fabrication.custody,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+custody_readonly,Read-only staff move no goods,jakh.fabrication.custody,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+custody_receipt_viewer,Returns from subcontractors,jakh.fabrication.custody.receipt,group_viewer,r,
+custody_receipt_scope,Subcontractor return scope,jakh.fabrication.custody.receipt,,crud,"[('custody_id', 'access', 'read')]"

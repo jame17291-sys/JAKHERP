@@ -33,8 +33,8 @@ class TestJakhPortals(PortalCase):
         self.assertEqual(self.url_open('/my/jakh/certificates/%s' % self.pending.id).status_code, 404)
         self.assertEqual(self.url_open('/my/jakh/variations/%s' % self.unpriced.id).status_code, 404)
         certificate = self.url_open('/my/jakh/certificates/%s' % self.certificate.id).text
-        for text in ('Applied to date', 'Other deductions', '360.00', '/my/invoices/%s' % self.certificate.invoice_id.id,
-                     'Invoice issued'):
+        for text in (('المطالَب به حتى تاريخه' if self.client_user.lang == 'ar_001' else 'Applied to date'), ('خصومات أخرى' if self.client_user.lang == 'ar_001' else 'Other deductions'), '360.00', '/my/invoices/%s' % self.certificate.invoice_id.id,
+                     ('صدرت الفاتورة' if self.client_user.lang == 'ar_001' else 'Invoice issued')):
             self.assertIn(text, certificate)
         from odoo.addons.jakh_operations.models.pdf_renderer import _backend_available
         if _backend_available():
@@ -66,7 +66,7 @@ class TestJakhPortals(PortalCase):
                   {'decision': 'disputed', 'comment': '<b>Quantities</b> are overstated <img src="https://tracker.example/p.png">'})
         activity = self.certificate.activity_ids
         self.assertEqual((activity.user_id, len(activity)), (self.manager, 1))
-        self.assertIn('disputed', activity.summary)
+        self.assertIn('اعترض' if self.manager.lang == 'ar_001' else 'disputed', activity.summary)
         self.assertIn('overstated', str(activity.note))
         self.assertNotIn('<b>Quantities', str(activity.note), 'the activity note escapes portal text too')
         self.assertNotIn('<img', str(activity.note), 'no remote image loads in the project manager\'s to-do')
@@ -202,7 +202,7 @@ class TestJakhPortals(PortalCase):
         page = self.url_open('/my/jakh/subcontracts/%s' % agreement.id)
         self.assertEqual(page.status_code, 200)
         self.assertNotIn('/my/jakh/subcontracts/%s/apply' % agreement.id, page.text, 'no application form for a viewer')
-        self.assertIn('reviewer-level contact', page.text)
+        self.assertIn(('بمستوى «مراجِع»' if viewer.lang == 'ar_001' else 'reviewer-level contact'), page.text)
         self.assertEqual(self.post('/my/jakh/subcontracts/%s/apply' % agreement.id, claim).status_code, 404)
         self.assertFalse(self.env['jakh.subcontract.application'].search([('agreement_id', '=', agreement.id)]),
                          'a viewer never creates a payment application')
@@ -216,8 +216,8 @@ class TestJakhPortals(PortalCase):
         self.assertEqual(refused.headers['Location'].split('?')[1], 'error=files')
         self.assertFalse(self.env['jakh.subcontract.application'].search([('agreement_id', '=', agreement.id)]))
         explained = self.url_open('/my/jakh/subcontracts/%s?error=files' % agreement.id).text
-        self.assertIn('The files were not accepted', explained)
-        self.assertNotIn('Check the period and claim', explained)
+        self.assertIn(('لم تُقبل الملفات' if self.sub_user.lang == 'ar_001' else 'The files were not accepted'), explained)
+        self.assertNotIn(('تحقق من الفترة واطلب' if self.sub_user.lang == 'ar_001' else 'Check the period and claim'), explained)
         self.sub_user.lang = 'ar_001'
         self.login(self.sub_user)
         arabic = self.url_open('/my/jakh/subcontracts/%s?error=files' % agreement.id).text

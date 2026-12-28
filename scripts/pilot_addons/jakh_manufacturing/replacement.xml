@@ -1,0 +1,103 @@
+<odoo>
+  <record id="replacement_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.replacement.form</field>
+    <field name="model">jakh.fabrication.replacement</field>
+    <field name="arch" type="xml">
+      <form delete="0" duplicate="0">
+        <header>
+          <button name="action_approve" type="object" string="Approve replacement" class="btn-primary" groups="jakh_core.group_manager" invisible="not id or state != 'requested'"/>
+          <button name="action_refuse" type="object" string="Refuse replacement" groups="jakh_core.group_manager" invisible="not id or state != 'requested'"/>
+          <button name="action_shortage" type="object" string="Component shortages" groups="jakh_core.group_manager" invisible="state != 'approved' or checked_by"/>
+          <button name="action_check" type="object" string="Confirm component inspection" class="btn-primary" groups="jakh_core.group_quality" invisible="state != 'approved' or checked_by"/>
+          <field name="state" widget="statusbar" statusbar_visible="requested,approved"/>
+        </header>
+        <sheet>
+          <group>
+            <group>
+              <field name="release_id"/>
+              <field name="scrap_id" readonly="id" invisible="not scrap_id" options="{'no_create': True, 'no_create_edit': True}"/>
+              <field name="transfer_id" readonly="id" invisible="not transfer_id" options="{'no_create': True, 'no_create_edit': True}"/>
+              <field name="inspection_id" readonly="id" invisible="scrap_id or transfer_id" options="{'no_create': True, 'no_create_edit': True}"
+                     domain="[('release_id', '=', release_id), ('result', '=', 'reject'), ('replacements', 'not any', [('state', '!=', 'refused')])]"/>
+              <field name="lot_id"/>
+              <field name="quantity" invisible="not id"/>
+              <field name="cause" readonly="id"/>
+              <field name="reason" readonly="id"/>
+            </group>
+            <group invisible="not id">
+              <field name="decision_note" readonly="not id or state != 'requested'"/>
+              <field name="decided_by" invisible="not decided_by"/>
+              <field name="production_id" invisible="state != 'approved'"/>
+              <field name="shortage_id" invisible="not shortage_id"/>
+              <field name="check_reference" readonly="state != 'approved' or checked_by" invisible="state != 'approved'"/>
+              <field name="checked_by" invisible="not checked_by"/>
+              <field name="output_lots" widget="many2many_tags" invisible="not output_lots" groups="stock.group_stock_user,jakh_core.group_quality,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_planner,jakh_core.group_auditor"/>
+              <field name="cleared" invisible="state != 'approved'"/>
+            </group>
+          </group>
+          <notebook invisible="not checked_by">
+            <page string="Workshop evidence">
+              <group>
+                <group>
+                  <field name="trade" invisible="1"/>
+                  <field name="process_ref" readonly="cleared or not checked_by"/>
+                </group>
+                <group invisible="trade not in ('aluminium','steel')">
+                  <field name="cut_ref" readonly="cleared or not checked_by"/>
+                  <field name="stock_mm" readonly="cleared or not checked_by"/>
+                  <field name="parts_mm" readonly="cleared or not checked_by"/>
+                  <field name="remnant_mm" readonly="cleared or not checked_by"/>
+                  <field name="loss_mm" readonly="cleared or not checked_by"/>
+                  <field name="finish_ref" readonly="cleared or not checked_by"/>
+                </group>
+                <group invisible="trade != 'precast'">
+                  <field name="mix_batch" readonly="cleared or not checked_by"/>
+                  <field name="mould" readonly="cleared or not checked_by"/>
+                  <field name="cast_at" readonly="cleared or not checked_by"/>
+                  <field name="cure_at" readonly="cleared or not checked_by"/>
+                  <field name="strength_ref" readonly="cleared or not checked_by"/>
+                  <field name="lift_ref" readonly="cleared or not checked_by"/>
+                </group>
+                <group invisible="trade != 'joinery'">
+                  <field name="sheet_m2" readonly="cleared or not checked_by"/>
+                  <field name="usable_m2" readonly="cleared or not checked_by"/>
+                  <field name="grain" readonly="cleared or not checked_by"/>
+                  <field name="hardware_ref" readonly="cleared or not checked_by"/>
+                  <field name="room" readonly="cleared or not checked_by"/>
+                </group>
+                <group invisible="trade != 'mep'">
+                  <field name="system_test" readonly="cleared or not checked_by"/>
+                </group>
+                <field name="material_yield" invisible="trade not in ('aluminium','steel','joinery')"/>
+              </group>
+            </page>
+          </notebook>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="replacement_list" model="ir.ui.view">
+    <field name="name">jakh.fabrication.replacement.list</field>
+    <field name="model">jakh.fabrication.replacement</field>
+    <field name="arch" type="xml">
+      <list create="0" delete="0" decoration-warning="state == 'requested'">
+        <field name="release_id"/><field name="project_id"/><field name="lot_id"/><field name="quantity"/><field name="cause"/>
+        <field name="reason"/><field name="production_id"/><field name="cleared"/><field name="state" widget="badge"/>
+      </list>
+    </field>
+  </record>
+  <record id="replacement_search" model="ir.ui.view">
+    <field name="name">jakh.fabrication.replacement.search</field>
+    <field name="model">jakh.fabrication.replacement</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="release_id"/><field name="lot_id"/><field name="reason"/>
+        <filter name="waiting" string="Awaiting approval" domain="[('state', '=', 'requested')]"/>
+        <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+        <separator/>
+        <filter name="by_cause" string="Cause" context="{'group_by': 'cause'}"/>
+        <filter name="by_state" string="Stage" context="{'group_by': 'state'}"/>
+      </search>
+    </field>
+  </record>
+</odoo>

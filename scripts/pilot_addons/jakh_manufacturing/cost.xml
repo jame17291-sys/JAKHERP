@@ -1,0 +1,121 @@
+<odoo>
+  <record id="cost_list" model="ir.ui.view">
+    <field name="name">jakh.fabrication.cost.list</field>
+    <field name="model">jakh.fabrication.cost</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0" decoration-danger="status == 'correct'" decoration-warning="status in ('review', 'charge')">
+        <field name="release_id"/><field name="project_id" optional="show"/><field name="kind"/>
+        <field name="stock_value"/><field name="journal_value"/><field name="difference"/>
+        <field name="project_value" optional="show"/><field name="analytic_value" optional="hide"/>
+        <field name="currency_id" column_invisible="True"/><field name="status" widget="badge" decoration-success="status == 'matched'" decoration-danger="status == 'correct'" decoration-warning="status in ('review', 'charge')"/>
+        <button name="action_journals" type="object" string="Journal items"/>
+      </list>
+    </field>
+  </record>
+  <record id="cost_search" model="ir.ui.view">
+    <field name="name">jakh.fabrication.cost.search</field>
+    <field name="model">jakh.fabrication.cost</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="release_id"/><field name="project_id"/>
+        <filter name="open" string="Needs attention" domain="[('status', '!=', 'matched')]"/>
+        <separator/>
+        <filter name="site" string="Project cost" domain="[('kind', 'in', ('site', 'scrap_project', 'loss_project'))]"/>
+        <filter name="by_release" string="Fabrication release" context="{'group_by': 'release_id'}"/>
+        <filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/>
+        <filter name="by_kind" string="Cost" context="{'group_by': 'kind'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_costs" model="ir.actions.act_window">
+    <field name="name">Fabrication cost check</field>
+    <field name="res_model">jakh.fabrication.cost</field>
+    <field name="view_mode">list</field>
+    <field name="context">{'search_default_open': 1}</field>
+    <field name="search_view_id" ref="cost_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Every fabricated cost agrees</p><p>Stock, journals, project cost and the project account show the same amounts. Remove the filter to see all batches.</p></field>
+  </record>
+
+  <record id="adjustment_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.adjustment.form</field>
+    <field name="model">jakh.fabrication.adjustment</field>
+    <field name="arch" type="xml">
+      <form duplicate="0">
+        <header>
+          <button name="action_post" type="object" string="Post correction" class="btn-primary" groups="jakh_core.group_finance" invisible="state != 'draft' or not release_id" confirm="Post the difference to the accounts and to the project?"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="alert alert-info" role="status" invisible="state != 'draft'">The amounts come from the current stock value. Units on site are charged to the project. Units in stock keep their cost.</div>
+          <group>
+            <group>
+              <field name="release_id" readonly="id or context.get('default_release_id')" options="{'no_create': True}"/>
+              <field name="project_id" invisible="not id"/>
+              <field name="reason" readonly="state != 'draft'" placeholder="Supplier bill above the order price"/>
+              <field name="date" readonly="state != 'draft'"/>
+            </group>
+            <group invisible="state != 'posted'">
+              <field name="currency_id" invisible="1"/>
+              <field name="project_cost"/><field name="move_id"/><field name="posted_by"/><field name="posted_on"/>
+            </group>
+          </group>
+          <field name="check_ids" invisible="state != 'draft'" nolabel="1">
+            <list create="0" edit="0" delete="0" decoration-danger="status == 'correct'" decoration-warning="status == 'review'">
+              <field name="kind"/><field name="stock_value"/><field name="journal_value"/><field name="difference"/>
+              <field name="project_value"/><field name="currency_id" column_invisible="True"/><field name="status"/>
+            </list>
+          </field>
+          <field name="line_ids" invisible="state != 'posted'" nolabel="1">
+            <list create="0" edit="0" delete="0">
+              <field name="kind"/><field name="product_id"/><field name="move_id"/><field name="amount"/>
+              <field name="line_id"/><field name="currency_id" column_invisible="True"/>
+            </list>
+          </field>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="adjustment_list" model="ir.ui.view">
+    <field name="name">jakh.fabrication.adjustment.list</field>
+    <field name="model">jakh.fabrication.adjustment</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="release_id"/><field name="project_id"/><field name="date"/><field name="reason"/><field name="project_cost" sum="Added to project cost"/>
+        <field name="posted_by" optional="show"/><field name="currency_id" column_invisible="True"/><field name="state" widget="badge" decoration-success="state == 'posted'"/>
+      </list>
+    </field>
+  </record>
+  <record id="adjustment_search" model="ir.ui.view">
+    <field name="name">jakh.fabrication.adjustment.search</field>
+    <field name="model">jakh.fabrication.adjustment</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="release_id"/><field name="project_id"/><field name="reason"/>
+        <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+        <filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/>
+        <filter name="by_month" string="Month" context="{'group_by': 'date:month'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_adjustments" model="ir.actions.act_window">
+    <field name="name">Cost corrections</field>
+    <field name="res_model">jakh.fabrication.adjustment</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="adjustment_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No cost corrections yet</p><p>When a supplier's bill changes the cost of units already made, post the difference here.</p></field>
+  </record>
+  <menuitem id="menu_costs" name="Fabrication cost check" parent="menu_workshop" action="action_costs" sequence="50" groups="jakh_core.group_finance,jakh_core.group_auditor"/>
+  <menuitem id="menu_adjustments" name="Cost corrections" parent="menu_workshop" action="action_adjustments" sequence="60" groups="jakh_core.group_finance,jakh_core.group_auditor"/>
+
+  <record id="forecast_fabrication" model="ir.ui.view">
+    <field name="name">jakh.project.forecast.fabrication</field>
+    <field name="model">jakh.project.forecast</field>
+    <field name="inherit_id" ref="jakh_operations.forecast_form"/>
+    <field name="priority">90</field>
+    <field name="arch" type="xml">
+      <field name="current_commitments" position="after">
+        <field name="fabrication_value" invisible="state != 'draft' or not fabrication_value"/>
+      </field>
+    </field>
+  </record>
+</odoo>

@@ -65,6 +65,7 @@ class TestExternalInspections(TestMaterialLifecycle, HttpCase):
         case, file = self._external_case(receipt=incoming.move_line_ids[:1])
         self._assert_inspection_menu('mir', case, 'material_receipt_line_id')
         self.assertFalse(case.filtered_domain(safe_eval(self.env.ref('jakh_operations.action_wir').domain)))
+        self.engineer.lang = 'en_US'  # Switch to Arabic for the same case below.
         self.authenticate(self.engineer.login, self.engineer.login)
         self.assertIn('Awaiting your decision', self.url_open('/my/jakh/inspections').text)
         page = self.url_open('/my/jakh/inspections/%s' % case.id)
