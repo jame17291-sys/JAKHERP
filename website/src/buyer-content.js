@@ -106,7 +106,7 @@ export const buyerContent = {
         },
         {
           "title": "Saudi HRSD: wage protection file service",
-          "url": "https://www.hrsd.gov.sa/hi/node/5566307"
+          "url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%B1%D9%81%D8%B9-%D9%85%D9%84%D9%81-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%AC%D9%88%D8%B1"
         },
         {
           "title": "FIDIC: contract data and Particular Conditions",
@@ -182,7 +182,7 @@ export const buyerContent = {
         },
         {
           "title": "Saudi HRSD: wage protection file service",
-          "url": "https://www.hrsd.gov.sa/hi/node/5566307"
+          "url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%B1%D9%81%D8%B9-%D9%85%D9%84%D9%81-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%AC%D9%88%D8%B1"
         },
         {
           "title": "FIDIC: contract data and Particular Conditions",
@@ -424,7 +424,7 @@ export const buyerContent = {
         },
         {
           "title": "وزارة الموارد البشرية والتنمية الاجتماعية: ملف حماية الأجور",
-          "url": "https://www.hrsd.gov.sa/hi/node/5566307"
+          "url": "https://www.hrsd.gov.sa/ministry-services/services/%D8%B1%D9%81%D8%B9-%D9%85%D9%84%D9%81-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%AC%D9%88%D8%B1"
         },
         {
           "title": "فيديك FIDIC: بيانات العقد والشروط الخاصة",
@@ -500,7 +500,7 @@ export const buyerContent = {
         },
         {
           "title": "وزارة الموارد البشرية والتنمية الاجتماعية: ملف حماية الأجور",
-          "url": "https://www.hrsd.gov.sa/hi/node/5566307"
+          "url": "https://www.hrsd.gov.sa/ministry-services/services/%D8%B1%D9%81%D8%B9-%D9%85%D9%84%D9%81-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%AC%D9%88%D8%B1"
         },
         {
           "title": "فيديك FIDIC: بيانات العقد والشروط الخاصة",

@@ -64,3 +64,12 @@ test('dated screenshots are cached for a year; undated assets are still checked'
   assert.equal(await cache('product-portfolio-20261115-1280.webp'), 'public, max-age=31536000, immutable');
   assert.equal(await cache('hero-construction.webp'), 'no-cache');
 });
+
+test('the Saudi wage protection source is the live ministry page, in the page language', async () => {
+  const page = '/ministry-services/services/%D8%B1%D9%81%D8%B9-';
+  for (const [id, url] of [['en.saudi', `https://www.hrsd.gov.sa/en${page}`], ['ar.saudi', `https://www.hrsd.gov.sa${page}`]]) {
+    const html = await built(id);
+    assert.ok(html.includes(url), id);
+    assert.ok(!html.includes('hrsd.gov.sa/hi/'), id);
+  }
+});
