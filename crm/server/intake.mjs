@@ -38,7 +38,7 @@ export function cleanSubmission(payload) {
 // known reason codes are kept; anything else is ignored and the enquiry is new.
 const SPAM_REASON_TEXT = {
   'too-fast': 'sent seconds after the form opened', 'link-in-name': 'a web link in the name or company',
-  'many-links': 'three or more links', 'spam-words': 'typical spam wording', 'unexpected-script': 'written mostly in an unexpected alphabet',
+  'promotion-link': 'a link alongside promotional wording', 'many-links': 'three or more links', 'spam-words': 'typical spam wording', 'unexpected-script': 'written mostly in an unexpected alphabet',
 };
 
 /** Returns a note for a likely-spam enquiry, or null when the website did not flag it. */

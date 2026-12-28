@@ -148,12 +148,15 @@ export function listEnquiries(ctx, { status = 'open', kind = '', q = '' } = {}) 
   const params = [];
   if (status === 'open') where.push(`status IN (${OPEN_ENQUIRY_STATUSES.map(() => '?').join(', ')})`), params.push(...OPEN_ENQUIRY_STATUSES);
   else if (Object.hasOwn(ENQUIRY_STATUSES, status)) where.push('status = ?'), params.push(status);
+  if (kind === 'sales') where.push("(kind IN ('demo', 'referral') OR (kind = 'contact' AND contact_topic IN ('sales', 'implementation')))");
   if (Object.hasOwn(ENQUIRY_KINDS, kind)) where.push('kind = ?'), params.push(kind);
+  const group = where.filter(clause => !clause.startsWith('status'));
+  const groupParams = Object.hasOwn(ENQUIRY_KINDS, kind) ? [kind] : [];
   const search = query(q);
   if (search) where.push("(name LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\' OR company LIKE ? ESCAPE '\\')"), params.push(like(search), like(search), like(search));
   const rows = all(ctx.db, `SELECT id, kind, origin, name, email, company, phone, status, received_at, replied_at, follow_up_date, deal_id, language, substr(message, 1, 160) AS preview
     FROM enquiries ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY received_at DESC, id DESC LIMIT 300`, ...params);
-  const counts = Object.fromEntries(all(ctx.db, 'SELECT status, count(*) AS n FROM enquiries GROUP BY status').map(row => [row.status, row.n]));
+  const counts = Object.fromEntries(all(ctx.db, `SELECT status, count(*) AS n FROM enquiries ${group.length ? 'WHERE ' + group.join(' AND ') : ''} GROUP BY status`, ...groupParams).map(row => [row.status, row.n]));
   return { enquiries: rows.map(withDue), counts };
 }
 

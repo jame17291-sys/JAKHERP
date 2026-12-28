@@ -130,6 +130,42 @@ export const pageCallsToAction = {
       "target": "demo"
     }
   },
+  "egypt": {
+  "en": {
+    "label": "EGYPT",
+    "title": "Review an Egyptian project with us",
+    "body": "Check Egyptian requirements",
+    "action": "Discuss your setup",
+    "target": "contact",
+    "query": "?topic=implementation"
+  },
+  "ar": {
+    "label": "مصر",
+    "title": "راجع معنا مشروعك في مصر",
+    "body": "متطلبات العمل في مصر",
+    "action": "ناقش إعداد شركتك",
+    "target": "contact",
+    "query": "?topic=implementation"
+  }
+},
+  "middle-east": {
+  "en": {
+    "label": "MIDDLE EAST",
+    "title": "Discuss your regional rollout",
+    "body": "Plan by country",
+    "action": "Discuss your setup",
+    "target": "contact",
+    "query": "?topic=implementation"
+  },
+  "ar": {
+    "label": "الشرق الأوسط",
+    "title": "ناقش معنا خطة التشغيل الإقليمية",
+    "body": "خطة لكل دولة",
+    "action": "ناقش إعداد شركتك",
+    "target": "contact",
+    "query": "?topic=implementation"
+  }
+},
   "saudi": {
     "en": {
       "label": "SAUDI SETUP",

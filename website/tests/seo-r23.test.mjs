@@ -46,8 +46,8 @@ test('no page says the customer holds the server or that JAKH installs on the cu
 
 test('titles lead with buyer search terms, stay short and demos are 45 minutes', async () => {
   const byId = Object.fromEntries(ROUTES.map(route => [route.id, route]));
-  assert.match(byId['en.home'].title, /^Construction ERP Software for UAE & Saudi Contractors/);
-  assert.match(byId['ar.home'].title, /^برنامج مقاولات ومحاسبة/);
+  assert.match(byId['en.home'].title, /^Construction ERP for UAE, Saudi Arabia & Egypt/);
+  assert.match(byId['ar.home'].title, /^برنامج مقاولات للإمارات والسعودية ومصر/);
   assert.match(byId['en.workflow.cost-control-finance-reporting'].title, /^Construction Accounting/);
   assert.match(byId['ar.workflow.cost-control-finance-reporting'].title, /^برنامج محاسبة مقاولات/);
   for (const route of ROUTES) {

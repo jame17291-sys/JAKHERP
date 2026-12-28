@@ -5,8 +5,8 @@
     "locale": "en",
     "kind": "home",
     "key": "home",
-    "title": "Construction ERP Software for UAE & Saudi Contractors | JAKH",
-    "description": "Construction ERP and accounting for contractors in Dubai, Abu Dhabi and Saudi Arabia: BOQ, budgets, certificates, retention and payroll, in English and Arabic."
+    "title": "Construction ERP for UAE, Saudi Arabia & Egypt | JAKH",
+    "description": "Bilingual construction ERP for contractors in the Middle East and Egypt. Manage BOQs, budgets, certificates, retention and payroll from tender to handover."
   },
   {
     "id": "en.platform",
@@ -184,8 +184,8 @@
     "locale": "ar",
     "kind": "home",
     "key": "home",
-    "title": "برنامج مقاولات ومحاسبة ERP للإمارات والسعودية | JAKH",
-    "description": "برنامج ERP ومحاسبة لشركات المقاولات في دبي وأبوظبي والسعودية: جداول الكميات والميزانيات والمستخلصات والمحتجزات والرواتب، بالعربية والإنجليزية."
+    "title": "برنامج مقاولات للإمارات والسعودية ومصر | JAKH",
+    "description": "نظام إدارة شركات المقاولات في الشرق الأوسط ومصر بالعربية والإنجليزية. تابع جداول الكميات والميزانيات والمستخلصات والاحتجاز والرواتب من المناقصة إلى التسليم."
   },
   {
     "id": "ar.platform",
@@ -704,7 +704,7 @@
     "kind": "partners",
     "key": "partners",
     "title": "JAKH Referral Partner Programme: Earn 20% Commission",
-    "description": "Refer contracting companies to JAKH ERP and earn 20% of their first-year subscription. Open to individuals and companies in any country."
+    "description": "Refer contractors in the Middle East and Egypt from anywhere. Earn 20% of first-year subscription fees received, subject to the referral agreement."
   },
   {
     "id": "ar.partners",
@@ -713,7 +713,7 @@
     "kind": "partners",
     "key": "partners",
     "title": "برنامج شركاء الإحالة لدى JAKH: عمولة 20%",
-    "description": "أحِل شركات المقاولات إلى JAKH ERP واحصل على عمولة 20% من اشتراكاتها، وفق الشروط والأحكام. البرنامج مفتوح للأفراد والشركات من أي دولة."
+    "description": "أحِل شركات مقاولات في الشرق الأوسط ومصر من أي مكان واحصل على عمولة 20% من رسوم اشتراك السنة الأولى المحصّلة وفق اتفاقية الإحالة."
   },
   {
     "id": "en.partner-agreement",
@@ -732,5 +732,41 @@
     "key": "partner-agreement",
     "title": "اتفاقية شريك الإحالة لدى JAKH",
     "description": "اتفاقية شركاء الإحالة لدى JAKH بلغة واضحة: تسجيل الإحالات وعمولة 20% عن السنة الأولى وموعد الدفع وإنهاء الاتفاقية."
+  },
+  {
+    "id": "en.egypt",
+    "path": "/en/egypt/",
+    "locale": "en",
+    "kind": "egypt",
+    "key": "egypt",
+    "title": "Construction ERP for Contractors in Egypt | JAKH",
+    "description": "Compare BOQ quantities, subcontractor claims, retention and project costs for Egyptian construction projects in Arabic and English. Plan a workflow review."
+  },
+  {
+    "id": "ar.egypt",
+    "path": "/ar/egypt/",
+    "locale": "ar",
+    "kind": "egypt",
+    "key": "egypt",
+    "title": "برنامج إدارة شركات المقاولات في مصر | JAKH",
+    "description": "راجع جداول الكميات ومستخلصات مقاولي الباطن والاحتجاز وتكاليف المشاريع في مصر بالعربية والإنجليزية، وحدد متطلبات شركتك قبل التشغيل."
+  },
+  {
+    "id": "en.middle-east",
+    "path": "/en/middle-east/",
+    "locale": "en",
+    "kind": "middle-east",
+    "key": "middle-east",
+    "title": "Construction ERP for Middle East Contractors | JAKH",
+    "description": "Review tenders, site progress and commercial approvals across Middle East contracting teams. Compare local requirements for each company before rollout."
+  },
+  {
+    "id": "ar.middle-east",
+    "path": "/ar/middle-east/",
+    "locale": "ar",
+    "kind": "middle-east",
+    "key": "middle-east",
+    "title": "نظام إدارة مشاريع المقاولات في الشرق الأوسط | JAKH",
+    "description": "اربط المناقصات بتقدم الأعمال والاعتمادات المالية لشركات المقاولات في الشرق الأوسط وراجع متطلبات كل شركة قبل التشغيل."
   }
 ]

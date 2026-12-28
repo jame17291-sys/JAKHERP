@@ -45,7 +45,7 @@ test('no recipient address or owner contact appears on the partner pages', async
 });
 
 test('the server accepts a partner application without a company and a referral with one', () => {
-  const partner = validateEnquiry({ ...base, type: 'partner', company: '', message: preparePartnerMessage({ joiningAs: 'individual', country: 'Algeria' }) });
+  const partner = validateEnquiry({ ...base, type: 'partner', market: 'egypt', company: '', message: preparePartnerMessage({ joiningAs: 'individual', country: 'Algeria' }) });
   assert.equal(partner?.type, 'partner');
   assert.equal(validateEnquiry({ ...base, type: 'referral', company: '', message: prepareReferralMessage({ partnerName: 'P', partnerEmail: 'p@example.com' }) }), null);
   const referral = validateEnquiry({ ...base, type: 'referral', company: 'Example Contracting', message: prepareReferralMessage({ partnerName: 'Partner Name', partnerEmail: 'partner@example.com', users: '25' }) });

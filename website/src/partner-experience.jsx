@@ -94,7 +94,7 @@ function faq(locale) {
 export function PartnerHighlights({ locale }) {
   const items = [
     [HandshakeIcon, `${COMMISSION_PERCENT}%`, word(locale, 'commission on subscriptions from your referrals', 'عمولة على اشتراكات العملاء الذين تُحيلهم')],
-    [GlobeIcon, word(locale, 'Anyone', 'الجميع'), word(locale, 'Individuals, freelancers and companies, in any country', 'أفراداً ومستقلين وشركات، من أي دولة')],
+    [GlobeIcon, word(locale, 'Anyone', 'الجميع'), word(locale, 'Partners anywhere who can introduce contractors in the Middle East and Egypt', 'شركاء من أي دولة يمكنهم إحالة شركات مقاولات في الشرق الأوسط ومصر')],
     [WrenchIcon, word(locale, 'We do the work', 'نتولى العمل'), word(locale, 'Demos, implementation, set-up and support are handled by JAKH', 'العروض والتنفيذ والتهيئة والدعم على JAKH')],
   ];
   return <section className="container partner-highlights" aria-label={word(locale, 'The programme in brief', 'البرنامج باختصار')}>{items.map(([Icon, value, text]) => <div key={text}><Icon size={30} aria-hidden="true"/><strong><bdi>{value}</bdi></strong><p>{text}</p></div>)}</section>;
@@ -109,14 +109,22 @@ function ApplyForm({ locale, t }) {
     pending.current = true;setState('sending');
     const f = Object.fromEntries(new FormData(event.currentTarget));
     const result = await sendEnquiry({ type: 'partner', language: locale, name: f.name, email: f.email, phone: f.phone, company: joiningAs === 'company' ? f.company : '', website: f.website,
-      message: preparePartnerMessage({ joiningAs, country: f.country, about: f.about }) });
+      market: f.market, message: preparePartnerMessage({ joiningAs, country: f.country, about: f.about }) });
     pending.current = false;if (result.ok) { setState('sent');form.current?.reset();setJoiningAs('individual'); } else setState(result.reason);
   }
   if (state === 'sent') return <div className="form-success" role="status" ref={success} tabIndex={-1}><CheckCircleIcon size={42}/><h3>{word(locale, 'Thank you. Your application has been sent.', 'شكراً لك. تم إرسال طلبك.')}</h3><p>{word(locale, 'We reply within one working day. Once we confirm you as a partner, register your referrals with the second form on this page.', 'نرد خلال يوم عمل واحد. بعد تأكيد انضمامك، سجّل إحالاتك عبر النموذج الثاني في هذه الصفحة.')}</p><button className="button" onClick={() => setState('idle')}>{word(locale, 'Back to the form', 'العودة إلى النموذج')}</button></div>;
   return <form ref={form} onSubmit={submit} aria-busy={state === 'sending'} aria-labelledby="partner-apply-title">
-    <p className="required-fields-note">{word(locale, 'Name, email and country are required. Other fields are optional.', 'الاسم والبريد الإلكتروني والدولة حقول مطلوبة. بقية الحقول اختيارية.')}</p>
+    <p className="required-fields-note">{word(locale, 'Enter your name, email, home country and referral market. Accept the agreement to apply.', 'أدخل الاسم والبريد الإلكتروني وبلد الإقامة وسوق الإحالة، ووافق على الاتفاقية للتقديم.')}</p>
     <div className="form-row"><label htmlFor="partner-name">{t.formName}<input id="partner-name" name="name" autoComplete="name" required minLength={2} maxLength={100}/></label><label htmlFor="partner-email">{word(locale, 'Email', 'البريد الإلكتروني')}<input id="partner-email" name="email" type="email" autoComplete="email" required maxLength={254} dir="ltr"/></label></div>
     <div className="form-row"><label htmlFor="partner-phone">{word(locale, 'Phone or WhatsApp (optional)', 'الهاتف أو واتساب (اختياري)')}<input id="partner-phone" name="phone" type="tel" autoComplete="tel" maxLength={40} dir="ltr"/></label><label htmlFor="partner-country">{word(locale, 'Country', 'الدولة')}<input id="partner-country" name="country" autoComplete="country-name" required minLength={2} maxLength={60}/></label></div>
+    <label htmlFor="partner-market">{word(locale, 'Where can you introduce contractors?', 'في أي سوق يمكنك إحالة شركات مقاولات؟')}
+      <select id="partner-market" name="market" required defaultValue="">
+        {[['','Choose a market','اختر السوق'],['egypt','Egypt','مصر'],['uae','UAE','الإمارات'],['saudi','Saudi Arabia','السعودية'],
+          ['gcc','Other Gulf countries','دول الخليج الأخرى'],['region','Elsewhere in the Middle East','دول أخرى في الشرق الأوسط'],
+          ['multiple','Several markets in the Middle East and Egypt','عدة أسواق في الشرق الأوسط ومصر']].map(([key,en,ar]) =>
+          <option value={key} key={key}>{word(locale,en,ar)}</option>)}
+      </select>
+    </label>
     <fieldset className="partner-choice"><legend>{word(locale, 'You are joining as', 'تنضم بصفتك')}</legend>
       {[['individual', word(locale, 'An individual or freelancer', 'فرداً أو مستقلاً')], ['company', word(locale, 'A company', 'شركة')]].map(([value, text]) => <label key={value}><input type="radio" name="joiningAs" value={value} checked={joiningAs === value} onChange={() => setJoiningAs(value)}/>{text}</label>)}</fieldset>
     {joiningAs === 'company' && <label htmlFor="partner-company">{word(locale, 'Company name', 'اسم الشركة')}<input id="partner-company" name="company" required autoComplete="organization" maxLength={120}/></label>}
