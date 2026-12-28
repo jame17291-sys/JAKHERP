@@ -120,6 +120,12 @@ describe('website intake (same request the website sends to JAKH ERP)', () => {
       message: 'Referral registered by partner: Synthetic Partner <partner@example.com>' }));
     assert.equal(referral.status, 200);
     await crm.login();
+    const sales = (await crm.request('GET', '/api/enquiries?kind=sales')).data;
+    assert.ok(sales.enquiries.some(row => row.id === referral.data.id));
+    assert.ok(sales.enquiries.every(row => row.kind !== 'partner'));
+    const partners = (await crm.request('GET', '/api/enquiries?kind=partner')).data;
+    assert.ok(partners.enquiries.some(row => row.id === application.data.id));
+    assert.equal(partners.counts.new, partners.enquiries.filter(row => row.status === 'new').length);
     const listed = (await crm.request('GET', '/api/enquiries?kind=referral')).data;
     const rows = listed.enquiries || listed.items || listed;
     assert.ok(JSON.stringify(rows).includes('Referred Contracting LLC'));

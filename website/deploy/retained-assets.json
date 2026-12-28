@@ -774,6 +774,11 @@
       "path": "assets/index-5Yr-7MJm.js",
       "bytes": 499971,
       "sha256": "ff1da25e98ac3d18f9bf46dfdaeae264429d4b9f54f625568ad69b7c849c88e6"
+    },
+    {
+      "path": "assets/index-C29lihzJ.js",
+      "bytes": 501663,
+      "sha256": "313783415433b4c2eba8349bc31ca76ad091e592b30cf0b94c7a886b7afd537d"
     }
   ],
   "additional_source_packet_sha256": "acef3fd911de5be930bc3f67338eb255398804a808481bab9a7bb2188a4a088a"

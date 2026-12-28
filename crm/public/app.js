@@ -431,9 +431,13 @@ async function viewEnquiries({ id, params }) {
     <section class="list-pane" aria-label="Enquiries">
       <div class="filters">
         <div class="chips">${ENQUIRY_FILTERS.map(([key, text]) => html`<a class="filter ${status === key ? 'on' : ''}" href="${withParams('#/enquiries', params, { status: key === 'open' ? '' : key })}">${text} <span>${countFor(key)}</span></a>`)}</div>
+        <div class="chips" aria-label="Enquiry type">
+          ${[['', 'All forms · الكل'], ['sales', 'Sales · المبيعات'], ['partner', 'Partner applications · طلبات الشراكة']].map(([value, text]) =>
+            html`<a class="filter ${kind === value ? 'on' : ''}" href="${withParams('#/enquiries', params, { kind: value, status: '', q: '' })}">${text}</a>`)}
+        </div>
         <form class="filter-row" data-form="enquiry-filter">
           <input type="search" name="q" value="${q}" placeholder="Name, email or company" aria-label="Search enquiries">
-          <select name="kind" aria-label="Form"><option value="">All forms</option>${choices('enquiryKinds').map(([key, text]) => html`<option value="${key}" ${kind === key ? raw('selected') : ''}>${text}</option>`)}</select>
+          <select name="kind" aria-label="Form"><option value="">All forms</option><option value="sales" ${kind === 'sales' ? raw('selected') : ''}>Sales · المبيعات</option>${choices('enquiryKinds').map(([key, text]) => html`<option value="${key}" ${kind === key ? raw('selected') : ''}>${text}</option>`)}</select>
         </form>
       </div>
       ${list.enquiries.length ? html`<div class="rows">${list.enquiries.map(item => html`<a class="row ${item.id === id ? 'active' : ''}" href="#/enquiries/${item.id}${keep}">

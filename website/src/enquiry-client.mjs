@@ -1,3 +1,6 @@
+import { firstTouch } from './attribution.mjs';
+const entry = typeof window === 'undefined' ? undefined : firstTouch(window);
+
 // Keep the existing mail/API contract while making the demo note optional.
 export function prepareDemoMessage(message, workflow = '', contact = false, country = '') {
   const note = typeof message === 'string' ? message.trim() : '';
@@ -9,7 +12,7 @@ export function prepareDemoMessage(message, workflow = '', contact = false, coun
 
 export async function sendEnquiry(payload, fetchImpl = globalThis.fetch) {
   try {
-    const json = JSON.stringify(payload);
+    const json = JSON.stringify({ ...payload, entry });
     if (new TextEncoder().encode(json).byteLength > 8192) return { ok: false, reason: 'tooLong' };
     const response = await fetchImpl('/api/enquiries', { method: 'POST',
       headers: { 'Content-Type': 'application/json' }, body: json,

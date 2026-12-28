@@ -42,6 +42,27 @@ function singleLine(value, min, max) {
     && value.trim().length >= min && value.trim().length <= max;
 }
 
+const markets = { egypt: 'Egypt', uae: 'United Arab Emirates', saudi: 'Saudi Arabia',
+  gcc: 'Other Gulf countries', region: 'Other Middle East markets', multiple: 'Multiple Middle East / Egypt markets' };
+
+function marketName(key) {
+  return typeof key === 'string' && Object.hasOwn(markets, key) ? markets[key] : '';
+}
+
+// Treat these labels as visitor-provided hints. Never use them to grant access or commission.
+export function entryNote(entry) {
+  if (!entry || typeof entry.landing !== 'string' || entry.landing.length > 100 ||
+      !/^\/(?:en|ar)\/(?:[a-z0-9-]+\/)*$/.test(entry.landing)) return '';
+  const parts = ['Landing ' + entry.landing];
+  if (typeof entry.referrer === 'string' && /^[a-z0-9.-]{1,100}$/i.test(entry.referrer))
+    parts.push('Referrer ' + entry.referrer);
+  for (const key of ['source', 'medium', 'campaign']) {
+    if (typeof entry[key] === 'string' && /^[\p{L}\p{N} _-]{1,48}$/u.test(entry[key]))
+      parts.push(key + ' ' + entry[key]);
+  }
+  return '\n\nWebsite visit (unverified) · ' + parts.join(' · ');
+}
+
 export function validateEnquiry(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const { name, email, company = '', message, type, website = '', phone = '', role = '', companySize = '', contactTopic = '', language = 'en' } = value;
@@ -59,8 +80,14 @@ export function validateEnquiry(value) {
   const cleanMessage = message.replace(/\r\n/g, '\n').trim();
   if (cleanMessage.length < 10 || cleanMessage.length > 3000
       || /[\u0000-\u0008\u000b-\u001f\u007f]/.test(cleanMessage)) return null;
+  const market = type === 'partner' ? marketName(value.market) : '';
+  if (type === 'partner' && !market) return null;
+  const qualified = market ? 'Referral market: ' + market + '\n' + cleanMessage : cleanMessage;
+  if (qualified.length > 3000) return null;
+  const note = entryNote(value.entry);
   return {
-    name: name.trim(), email: email.trim(), company: company.trim(), message: cleanMessage, type,
+    ...(note && qualified.length + note.length <= 3000 ? { visit: note } : {}),
+    name: name.trim(), email: email.trim(), company: company.trim(), message: qualified, type,
     phone: phone.trim(), role, companySize, contactTopic, language,
     ...(typeof value.elapsedMs === 'number' && Number.isFinite(value.elapsedMs) ? { elapsedMs: value.elapsedMs } : {}),
   };
@@ -74,7 +101,7 @@ const SPAM_THRESHOLD = 2;
 const LINK = /\bhttps?:\/\/|\bwww\.[a-z0-9-]/gi;
 const SPAM_WORDS = /\b(?:backlinks?|guest posts?|casino|betting|viagra|cialis|forex|bitcoin|crypto(?:currency)?|seo (?:services?|agency|experts?|packages?)|first page of google|rank(?:ing)? (?:your|on) (?:website|google)|website traffic|email lists?|lead lists?|buy followers)\b/i;
 const UNEXPECTED_SCRIPT = /[\u0400-\u04ff\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/g;
-export const SPAM_REASONS = { 'too-fast': 2, 'link-in-name': 2, 'many-links': 1, 'spam-words': 1, 'unexpected-script': 1 };
+export const SPAM_REASONS = { 'too-fast': 2, 'link-in-name': 2, 'many-links': 1, 'spam-words': 1, 'promotion-link': 1, 'unexpected-script': 1 };
 
 /** Returns the reasons an enquiry looks like spam, or [] when it does not score high enough. */
 export function spamReasons(enquiry, elapsedMs) {
@@ -83,7 +110,13 @@ export function spamReasons(enquiry, elapsedMs) {
   if (typeof elapsedMs === 'number' && Number.isFinite(elapsedMs) && elapsedMs >= 0 && elapsedMs < MIN_FILL_MS) reasons.push('too-fast');
   if (/https?:\/\/|www\./i.test(`${enquiry.name} ${enquiry.company}`)) reasons.push('link-in-name');
   if ((enquiry.message.match(LINK) || []).length >= 3) reasons.push('many-links');
-  if (SPAM_WORDS.test(`${enquiry.company} ${enquiry.message}`)) reasons.push('spam-words');
+  const pitch = SPAM_WORDS.test(`${enquiry.company} ${enquiry.message}`) ||
+    /خدمات السيو|شراء متابعين|بيع روابط|تصدّر نتائج البحث/.test(enquiry.message);
+  if (pitch) {
+    reasons.push('spam-words');
+    if (!reasons.includes('many-links') && (enquiry.message.match(LINK) || []).length)
+      reasons.push('promotion-link');
+  }
   const letters = (enquiry.message.match(/\p{L}/gu) || []).length;
   if (letters && (enquiry.message.match(UNEXPECTED_SCRIPT) || []).length / letters > 0.3) reasons.push('unexpected-script');
   const score = reasons.reduce((sum, reason) => sum + SPAM_REASONS[reason], 0);
@@ -306,9 +339,10 @@ export function createEnquiryMiddleware({ env = process.env, transport, intake, 
       return sendJson(res, error.status === 413 ? 413 : 400, 'We could not read your enquiry. Please check the form and try again.');
     }
     if (!enquiry) return sendJson(res, 400, 'Please check the form fields and try again.');
-    const { elapsedMs, ...fields } = enquiry;
+    const { elapsedMs, visit, ...fields } = enquiry;
     enquiry = fields;
     const suspect = spamReasons(enquiry, elapsedMs);
+    if (visit) enquiry.message += visit;
     if (suspect.length) console.warn(JSON.stringify({ event: 'enquiry_likely_spam', reasons: suspect }));
     if (saveToErp) {
       // JAKH ERP is the system of record and notifies administrators. The

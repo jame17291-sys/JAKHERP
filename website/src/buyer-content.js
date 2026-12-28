@@ -1,5 +1,59 @@
 export const buyerContent = {
   "en": {
+    "middle-east": {
+      "label": "MIDDLE EAST",
+      "title": "Construction ERP for Middle East project teams",
+      "intro": "Follow a project from a regional tender office to a site team working in Arabic and English. Agree which decisions stay on site and which need head office approval.",
+      "capabilities": [
+        {
+          "status": "Tender",
+          "title": "Hand over the approved estimate",
+          "body": "Compare supplier quotations against the same BOQ. Give the project manager the approved version and identify allowances that still need confirmation."
+        },
+        {
+          "status": "Site",
+          "title": "Record changes in both languages",
+          "body": "Record the instruction and measured quantities. Review the variation with the commercial team before including approved work in a progress claim."
+        },
+        {
+          "status": "Group finance",
+          "title": "Keep company approvals separate",
+          "body": "For a group working across borders, agree who can view each company, approve purchase orders and post invoices. Check each project against its own cost commitments."
+        },
+        {
+          "status": "Rollout",
+          "title": "Plan by country",
+          "body": "Start with one contract. Review local currencies, tax documents, payroll and hosting separately for each entity. UAE and Saudi configurations do not establish compliance in other markets."
+        }
+      ]
+    },
+    "egypt": {
+      "label": "EGYPT",
+      "title": "Construction ERP for contractors in Egypt",
+      "intro": "Use a measured work item from your project in Egypt to check what site engineers, quantity surveyors and accounts can agree each month.",
+      "capabilities": [
+        {
+          "status": "Tender",
+          "title": "Price a concrete package",
+          "body": "Start with a cubic metre of reinforced concrete. Record labour, materials and plant against the BOQ item. Keep the tender estimate for comparison when purchasing starts."
+        },
+        {
+          "status": "Site",
+          "title": "Reconcile a subcontractor claim",
+          "body": "Compare the quantity installed this month with prior certified quantities. Check variations and advances before approving the subcontractor certificate."
+        },
+        {
+          "status": "Accounts",
+          "title": "Explain the payment due",
+          "body": "Trace certified work to retention and prior payments. Reconcile the amount due with the project ledger before releasing funds."
+        },
+        {
+          "status": "Local review",
+          "title": "Check Egyptian requirements",
+          "body": "Bring a sample EGP invoice and your accountant’s reporting checklist. Confirm tax treatment, electronic invoicing, payroll and integration requirements before agreeing scope. Egyptian statutory support requires separate verification."
+        }
+      ]
+    },
     "saudi": {
       "title": "For contracting teams in Saudi Arabia",
       "intro": "Run a Saudi company in JAKH in Arabic and English: Saudi riyal, the Saudi chart of accounts, 15% VAT and Saudi employment records. ZATCA e-invoicing and your employer registrations are set up with you during implementation.",
@@ -172,6 +226,7 @@ export const buyerContent = {
           "heading": "Website operation and abuse prevention",
           "paragraphs": [
             "The enquiry service checks the request’s website origin and uses an IP-address-based attempt counter to limit misuse. This counter is held in server memory within a 15-minute rate-limit window; it is separate from the email enquiry.",
+            "For half an hour we keep the landing path, referring domain and campaign labels in this tab. When you submit a form we attach them to your enquiry to measure outreach.",
             "Google Cloud hosts the current website and demonstration in the United States. Cloudflare handles website traffic, caching, traffic protection and visitor statistics (Cloudflare Web Analytics). These services process technical connection information needed to deliver and protect the site.",
             "Signing in to the ERP uses its own session and security cookies. A website enquiry does not create an ERP account. If we arrange a demo after the call, we create a personal sign-in to a fictional sample company for up to two weeks."
           ]
@@ -263,6 +318,60 @@ export const buyerContent = {
     }
   },
   "ar": {
+    "middle-east": {
+      "label": "الشرق الأوسط",
+      "title": "نظام إدارة المقاولات لفرق المشاريع في الشرق الأوسط",
+      "intro": "تابع المشروع من مكتب المناقصات الإقليمي إلى فريق الموقع الذي يعمل بالعربية والإنجليزية. حدّد ما يعتمده الموقع وما يتطلب موافقة الإدارة الرئيسية.",
+      "capabilities": [
+        {
+          "status": "العطاء",
+          "title": "تسليم الدراسة المعتمدة",
+          "body": "قارن عروض الموردين وفق جدول كميات موحّد. سلّم مدير المشروع النسخة المعتمدة وحدّد البنود التقديرية التي تنتظر التأكيد."
+        },
+        {
+          "status": "الموقع",
+          "title": "تسجيل التغييرات باللغتين",
+          "body": "سجّل تعليمات التغيير والكميات المنفذة وراجعها مع الفريق التجاري قبل إدراج الأعمال المعتمدة في المستخلص."
+        },
+        {
+          "status": "مالية المجموعة",
+          "title": "فصل صلاحيات الشركات",
+          "body": "حدّد من يطّلع على كل شركة ومن يعتمد أوامر الشراء ويرحّل الفواتير عند العمل في عدة دول. راجع التزامات التكلفة لكل مشروع على حدة."
+        },
+        {
+          "status": "التشغيل",
+          "title": "خطة لكل دولة",
+          "body": "ابدأ بعقد واحد. راجع العملات والمستندات الضريبية والرواتب والاستضافة لكل منشأة. إعدادات الإمارات والسعودية لا تضمن الامتثال في الأسواق الأخرى."
+        }
+      ]
+    },
+    "egypt": {
+      "label": "مصر",
+      "title": "برنامج إدارة شركات المقاولات في مصر",
+      "intro": "اختر بندًا من مقايسة مشروعك في مصر وراجع مع مهندس الموقع والمكتب الفني والحسابات كيف تتفقون على كميات الأعمال المنفذة كل شهر.",
+      "capabilities": [
+        {
+          "status": "المناقصة",
+          "title": "تسعير أعمال الخرسانة",
+          "body": "ابدأ بمتر مكعب من الخرسانة المسلحة. سجّل العمالة والخامات والمعدات على بند المقايسة واحتفظ بتسعير المناقصة للمقارنة عند الشراء."
+        },
+        {
+          "status": "الموقع",
+          "title": "مراجعة مستخلص مقاول الباطن",
+          "body": "قارن الكمية المنفذة هذا الشهر بالكميات التي سبق اعتمادها. راجع الأعمال الإضافية والدفعات المقدمة قبل اعتماد المستخلص."
+        },
+        {
+          "status": "الحسابات",
+          "title": "تحديد صافي المستحق",
+          "body": "تتبّع قيمة الأعمال المعتمدة والاحتجاز والدفعات السابقة. طابق صافي المستحق مع حسابات المشروع قبل الصرف."
+        },
+        {
+          "status": "المراجعة المحلية",
+          "title": "متطلبات العمل في مصر",
+          "body": "أحضر نموذج فاتورة بالجنيه المصري وقائمة التقارير التي يطلبها المحاسب. راجع الضرائب والفاتورة الإلكترونية والرواتب والربط المطلوب قبل الاتفاق على النطاق. يتطلب دعم المتطلبات النظامية المصرية تحققًا مستقلًا."
+        }
+      ]
+    },
     "saudi": {
       "title": "لفرق المقاولات في المملكة العربية السعودية",
       "intro": "أدر شركتك السعودية في JAKH بالعربية والإنجليزية: الريال السعودي، ودليل الحسابات السعودي، وضريبة القيمة المضافة 15%، وسجلات التوظيف السعودية. ونُعدّ معك أثناء التنفيذ الفوترة الإلكترونية لدى هيئة الزكاة والضريبة والجمارك وتسجيلات منشأتك.",
@@ -435,6 +544,7 @@ export const buyerContent = {
           "heading": "تشغيل الموقع والحد من إساءة الاستخدام",
           "paragraphs": [
             "تتحقق خدمة الاستفسارات من مصدر الطلب، وتستخدم عداد محاولات بحسب عنوان IP للحد من إساءة الاستخدام. ويُحفظ هذا العداد في ذاكرة الخادم ضمن نافذة مدتها 15 دقيقة لتحديد معدل الطلبات، بصورة منفصلة عن رسالة الاستفسار.",
+            "نحفظ مسار صفحة الدخول ونطاق الإحالة وتسميات الحملة في علامة التبويب لمدة ٣٠ دقيقة ونرفقها باستفسارك عند إرسال النموذج لقياس نتائج التسويق.",
             "تستضيف Google Cloud الموقع والعرض التجريبي الحاليين في الولايات المتحدة، وتتولى Cloudflare معالجة حركة الموقع والتخزين المؤقت والحماية المرتبطة بها وإحصاءات الزيارات (Cloudflare Web Analytics). وتعالج هذه الخدمات معلومات الاتصال التقنية اللازمة لتقديم الموقع وحمايته.",
             "يستخدم تسجيل الدخول إلى النظام ملفات تعريف ارتباط خاصة بالجلسة والأمان. ولا ينشئ إرسال استفسار عبر الموقع حسابًا في النظام. وإذا رتبنا عرضاً توضيحياً بعد المكالمة، ننشئ لك دخولاً شخصياً إلى شركة نموذجية خيالية لمدة أقصاها أسبوعان."
           ]
