@@ -272,3 +272,13 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
   no-copying or licence clause: the 13 JAKH modules are still marked LGPL-3, which a closed licence must replace first.
 - `tests/seo-r23.test.mjs` now fails any page that says the customer owns or holds the server.
 - Before the next website release after R32, retain R32's main JS (`index-5Yr-7MJm.js`) as R31's was. Every change, before and after: `docs/website-hosting-wording-2026-12-17.md`.
+
+## Search fixes (28 December 2026; source only, not live)
+- The full product name "JAKH ERP" stays at the end of the home, Egypt and Middle East titles and in the homepage introduction, so a
+  search for the product by name can find the site.
+- The guides on tender handover, progress payment certificates and committed cost open with a short definition. A guide's `title`
+  and `metaDescription` in `articles.json` must match `route-data.json`.
+- `COMPANY_PROFILES` in `scripts/page-seo.mjs` lists JAKH's own YouTube and TikTok channels for search engines. The owner's personal
+  information rule stands: never add a personal profile.
+- Dated screenshots (`...-YYYYMMDD-WIDTH.webp`) are cached for a year: a new capture needs a new date in its name.
+- The release that carries this needs R34's main JS (`index-BMLjaA1V.js`) retained first.
