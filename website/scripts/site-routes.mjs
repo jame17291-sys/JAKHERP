@@ -46,6 +46,10 @@ export const RETIRED_COUNTRY_PAGES = Object.freeze(['gcc-contractors', 'saudi-ar
 for (const locale of LOCALES) for (const page of RETIRED_COUNTRY_PAGES) {
   for (const from of [`/${locale}/${page}`, `/${locale}/${page}/`, `/${locale}/${page}/index.html`]) aliases.set(from, `/${locale}/`);
 }
+// Retired Solutions overview (owner, 29 December 2026: merged into Platform). Its five workflow pages keep their addresses.
+for (const locale of LOCALES) {
+  for (const from of [`/${locale}/solutions`, `/${locale}/solutions/`, `/${locale}/solutions/index.html`]) aliases.set(from, `/${locale}/platform/`);
+}
 export const REDIRECTS = Object.freeze([...aliases].map(([from, to]) => Object.freeze({ from, to, status: 308 })));
 export function redirectFor(pathname) { return aliases.get(pathname) ?? null; }
 export function pageFile(route) { return `${route.path.slice(1)}index.html`; }

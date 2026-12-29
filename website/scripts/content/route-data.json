@@ -18,13 +18,13 @@
     "description": "Explore JAKH apps for estimating, project budgets, procurement, interim certificates, retention and cost-to-complete, with real screens and illustrative data."
   },
   {
-    "id": "en.solutions",
-    "path": "/en/solutions/",
+    "id": "en.help",
+    "path": "/en/help/",
     "locale": "en",
-    "kind": "workflow-hub",
-    "key": "solutions",
-    "title": "Construction ERP Workflows for Contractors",
-    "description": "Explore five connected JAKH workflows: tendering, projects, procurement and site operations, certificates and variations, and cost control."
+    "kind": "help",
+    "key": "help",
+    "title": "JAKH ERP Help: Step-by-Step Workflow Guides",
+    "description": "Short step-by-step help for everyday work in JAKH ERP: tenders, projects, purchasing, certificates, plant, finance, people and setup, in English and Arabic."
   },
   {
     "id": "en.implementation",
@@ -197,13 +197,13 @@
     "description": "استكشف تطبيقات JAKH للتقدير وميزانيات المشاريع والمشتريات والمستخلصات والمحتجزات والتكلفة المتبقية للإكمال، بشاشات فعلية وبيانات توضيحية."
   },
   {
-    "id": "ar.solutions",
-    "path": "/ar/solutions/",
+    "id": "ar.help",
+    "path": "/ar/help/",
     "locale": "ar",
-    "kind": "workflow-hub",
-    "key": "solutions",
-    "title": "مسارات عمل ERP للمقاولات",
-    "description": "استكشف خمسة مسارات مترابطة في JAKH: المناقصات والتقدير، والمشاريع والعقود، والمشتريات والموقع، والمستخلصات وأوامر التغيير، ورقابة التكلفة والمالية."
+    "kind": "help",
+    "key": "help",
+    "title": "مساعدة JAKH ERP: خطوات العمل خطوة بخطوة",
+    "description": "خطوات قصيرة وواضحة للعمل اليومي في JAKH ERP: المناقصات والمشاريع والمشتريات والمستخلصات والآليات والمالية والأفراد والإعداد، بالعربية والإنجليزية."
   },
   {
     "id": "ar.implementation",

@@ -50,20 +50,22 @@ export const pageCallsToAction = {
       "query": "?topic=implementation"
     }
   },
-  "solutions": {
+  "help": {
     "en": {
-      "label": "PICK YOUR STARTING POINT",
-      "title": "Start with the process that costs you most.",
-      "body": "Estimating, site materials, progress billing or cost forecasting: we demo that one first.",
-      "action": "Request a focused demo",
-      "target": "demo"
+      "label": "STILL STUCK?",
+      "title": "Ask us. A person replies within one day.",
+      "body": "Tell us what you were trying to do and where you stopped.",
+      "action": "Ask a question",
+      "target": "contact",
+      "query": "?topic=support"
     },
     "ar": {
-      "label": "اختر نقطة البداية",
-      "title": "ابدأ بالإجراء الأعلى كلفة عليك.",
-      "body": "التقدير أو مواد الموقع أو الفوترة المرحلية أو توقع التكلفة: نبدأ العرض به.",
-      "action": "اطلب عرضاً توضيحياً مركّزاً",
-      "target": "demo"
+      "label": "لم تجد ما تريد؟",
+      "title": "اسألنا، ويرد عليك شخص خلال يوم واحد.",
+      "body": "أخبرنا بما كنت تحاول إنجازه وأين توقفت.",
+      "action": "اطرح سؤالك",
+      "target": "contact",
+      "query": "?topic=support"
     }
   },
   "resources": {
@@ -313,13 +315,13 @@ export const workflowCallsToAction = {
     "en": {
       "label": "NO SURPRISES AT THE END",
       "title": "Know your final cost before it’s too late.",
-      "body": "Budget, commitments, actual cost and what is left to spend, side by side and without double counting.",
+      "body": "Budget, orders, spending and what is still to come, side by side, with nothing counted twice.",
       "action": "Request a cost-control demo"
     },
     "ar": {
       "label": "لا مفاجآت في النهاية",
       "title": "اعرف تكلفتك النهائية قبل فوات الأوان.",
-      "body": "الميزانية والالتزامات والتكلفة الفعلية وما تبقى للصرف، جنباً إلى جنب ودون احتساب مزدوج.",
+      "body": "الميزانية وأوامر الشراء والمصروف وما هو قادم، جنباً إلى جنب، دون احتساب أي شيء مرتين.",
       "action": "اطلب عرضاً توضيحياً لرقابة التكلفة"
     }
   }

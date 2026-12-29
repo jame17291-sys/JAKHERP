@@ -314,7 +314,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - R37 retains R36's main JS, vendor chunk and stylesheet and reads its parent image from R36's receipts (`accepted_parent` in
   `deploy/release/website_release_r37.py`), so R36 must be live first. Before the release after R37, retain R37's main JS and stylesheet.
 
-## Clear subtitles and a large play button (owner, 29 December 2026; prepared as website release R38, not live until the owner runs it)
+## Clear subtitles and a large play button (owner, 29 December 2026; prepared as website release R38, live since 29 December 2026)
 - Owner, after the live check of R37: "Fix both". The videos show their spoken English words near the bottom, and the first subtitles
   covered them. Every cue now has `line:0`, in the strip above the video's own heading that stays empty (8.9% of the height). Two lines
   of the `::cue` sizes in `redesign.css` just fit it at 290, 240 and 232 px, so check that strip before a larger size or a new cut.
@@ -322,3 +322,20 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - `VideoPlayer` lays one button over the picture, down to the browser's own controls. It leaves on play and returns at the end.
 - R38 retains R37's main JS and stylesheet and reads its parent image from R37's receipts (`accepted_parent` in
   `deploy/release/website_release_r38.py`). Before the release after R38, retain R38's main JS and stylesheet.
+
+## Solutions merged into Platform, one Help page, plainer main pages, four counted steps (owner, 29 December 2026; prepared as website release R39, not live until the owner runs it)
+- Owner, "Yes" to changes 8 and 9 of the website review: "merge Solutions into Platform, move the help articles to one page and rewrite the
+  main pages in plainer words" and "count tours opened, videos played, forms started and forms sent, with no names or cookies".
+- 72 pages, 182 redirects. `/en|ar/solutions/` forwards to Platform; the five workflow pages keep their `/solutions/<name>/` addresses
+  (search results) and sit under "Workflows" in the Platform menu, with Platform as their parent. The Platform page introduces each workflow
+  once, in `PlatformModules`; do not bring back a second set of cards or a screenshot switcher.
+- Help: `/en|ar/help/` (`src/workflow-guides.jsx`) holds every guide by topic with the same `#guide-<id>` fragments. Assistant answers link there. An address
+  saved before R39 on a sales page is forwarded in the browser. The Excel import steps stay on Move from Excel. No guides on sales pages.
+- One closing banner per page (`Cta`); the second one, `FormInvitation`, is gone.
+- Wording: say what a contractor loses today (unbilled variations, late cost surprises) in everyday words. Avoid "evidence", "traceable",
+  "commitments" and "records" on Home, Platform and the workflow pages. The Home H1 stays. Claims stay within what the product does.
+- Steps: `src/visitor-steps.js` posts one of four fixed names to `/api/steps`; `server/index.mjs` writes one fixed log line and nothing about the visitor.
+  Do not add a page, address, cookie or id: the privacy notice says there is none. Totals by week: `deploy/release/website_steps.sh` from Cloud Shell. The log goes with
+  its container, so each release from R39 on must save the totals first (`keeping_steps` in `deploy/release/website_release_r39.py`).
+- R39 retains R38's main JS and stylesheet (the vendor chunk was already retained) and reads its parent image from R38's receipts. Before the
+  release after R39, retain R39's main JS, stylesheet and vendor chunk.
