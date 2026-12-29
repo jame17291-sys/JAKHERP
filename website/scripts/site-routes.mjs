@@ -8,6 +8,9 @@ export const ORIGIN = 'https://jakh.net';
 export const SIGN_IN_HREFS = Object.freeze({
   portal: 'https://my.jakh.net/portal/', ops: 'https://ops.jakh.net/', demo: 'https://demo.jakh.net/web/login',
 });
+// JAKH's own channels: the footer links them, and the search data ties them to jakh.net. Company accounts only: never the
+// owner's personal profiles (owner, 15 November 2026).
+export const COMPANY_PROFILES = Object.freeze(['https://www.youtube.com/@JAKHERP', 'https://www.tiktok.com/@erpjakh']);
 export const LOCALES = Object.freeze(['en', 'ar']);
 export const ROUTES = Object.freeze(routeData.map(route => Object.freeze({ ...route })));
 const byPath = new Map(ROUTES.map(route => [route.path, route]));

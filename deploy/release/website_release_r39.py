@@ -2,7 +2,7 @@
 """Publish the merged Platform page, one Help page, plainer main pages and four counted steps over the accepted R38 site.
 
 Owner, 29 December 2026, "Yes" to: "merge Solutions into Platform, move the help articles to one page and rewrite the main
-pages in plainer words" and "count tours opened, videos played, forms started and forms sent, with no names or cookies".
+pages in plainer words" and "count tours opened, videos played, forms started and forms sent, with no names or cookies". The footer links JAKH's YouTube and TikTok pages ("Prepare the links").
 The Solutions overview forwards to the Platform page and the five workflow pages keep their addresses. Like R38, this
 controller reads its parent image from the previous release's own receipts on the server and stops before a change when
 they are missing, foreign, failed or disagree. Before it replaces the website it keeps the steps already counted, since
@@ -32,6 +32,8 @@ EXPECT_TEXT_NEW = {
     '/ar/?r39=hero': 'اكتشف أوامر التغيير غير المفوترة وتجاوزات التكلفة',
     '/en/?r39=menu': '<p class="nav-heading">Workflows</p>',
     '/ar/?r39=menu': '<p class="nav-heading">مسارات العمل</p>',
+    '/en/?r39=channels': '<a href="https://www.youtube.com/@JAKHERP" target="_blank" rel="noopener noreferrer"',
+    '/ar/?r39=channels': '<a href="https://www.tiktok.com/@erpjakh" target="_blank" rel="noopener noreferrer"',
     '/en/platform/?r39=title': 'One system from the first price to the last payment.',
     '/ar/platform/?r39=title': 'نظام واحد من أول سعر إلى آخر دفعة.',
     '/en/help/': 'id="guide-requisition"',

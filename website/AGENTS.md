@@ -334,6 +334,8 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - One closing banner per page (`Cta`); the second one, `FormInvitation`, is gone.
 - Wording: say what a contractor loses today (unbilled variations, late cost surprises) in everyday words. Avoid "evidence", "traceable",
   "commitments" and "records" on Home, Platform and the workflow pages. The Home H1 stays. Claims stay within what the product does.
+- Footer: YouTube and TikTok, from `COMPANY_PROFILES` in `scripts/site-routes.mjs` (owner, 29 December 2026: "Prepare the links"), the same list as
+  the search data. No LinkedIn link until a company page exists, and never a personal profile.
 - Steps: `src/visitor-steps.js` posts one of four fixed names to `/api/steps`; `server/index.mjs` writes one fixed log line and nothing about the visitor.
   Do not add a page, address, cookie or id: the privacy notice says there is none. Totals by week: `deploy/release/website_steps.sh` from Cloud Shell. The log goes with
   its container, so each release from R39 on must save the totals first (`keeping_steps` in `deploy/release/website_release_r39.py`).

@@ -1,4 +1,4 @@
-import { ORIGIN, alternateFor, pageById, ROUTES } from './site-routes.mjs';
+import { COMPANY_PROFILES, ORIGIN, alternateFor, pageById, ROUTES } from './site-routes.mjs';
 import { LOWEST_PACK_RATE_USD, SOFTWARE_PRICE_USD, SOFTWARE_PRICE_UNIT, USER_PACKS } from './commercial-offer.mjs';
 import { copy } from '../src/site-copy.js';
 import { guideCovers } from '../src/guide-covers.js';
@@ -26,9 +26,7 @@ export function shareImage(route) {
     : { url: ORIGIN + DEFAULT_SHARE.path, alt: DEFAULT_SHARE.alt[route.locale] };
 }
 
-// JAKH's own channels, so search engines can tie them to jakh.net. Company accounts only: never the
-// owner's personal profiles (owner, 15 November 2026).
-export const COMPANY_PROFILES = Object.freeze(['https://www.youtube.com/@JAKHERP', 'https://www.tiktok.com/@erpjakh']);
+export { COMPANY_PROFILES };
 
 // The breadcrumb trail uses the same short labels as the visible breadcrumbs, not each page's search title.
 function breadcrumbs(route) {

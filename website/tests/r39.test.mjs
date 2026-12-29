@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { ROUTES, pageById, pageFile, redirectFor, resolvePage } from '../scripts/site-routes.mjs';
+import { COMPANY_PROFILES, ROUTES, pageById, pageFile, redirectFor, resolvePage } from '../scripts/site-routes.mjs';
 import { WORKFLOW_TOPICS } from '../src/chat-workflows.js';
 import { WORKFLOW_GUIDE_STEPS } from '../src/workflow-guide-steps.js';
 import { VISITOR_STEPS, countStep } from '../src/visitor-steps.js';
@@ -131,4 +131,15 @@ test('the tour, videos and forms count their step, and the privacy notice says s
   assert.match(await source('product-video.jsx'), /onPlay=\{\(\) => \{ setWaiting\(false\); countStep\('video_played'\); \}\}/);
   assert.match(await built(pageById('en.privacy')), /We count four steps on this website[^<]*It holds no name, cookie, IP address or browsing history\./);
   assert.match(await built(pageById('ar.privacy')), /نحصي أربع خطوات على هذا الموقع/);
+});
+
+test('every footer links JAKH’s own YouTube and TikTok pages, and no other outside page', async () => {
+  assert.deepEqual([...COMPANY_PROFILES], ['https://www.youtube.com/@JAKHERP', 'https://www.tiktok.com/@erpjakh']);
+  for (const route of ROUTES) {
+    const footer = (await built(route)).match(/<footer[\s\S]*?<\/footer>/)[0];
+    const outside = [...footer.matchAll(/<a href="(https:\/\/(?![a-z]+\.jakh\.net\/)[^"]+)" target="_blank" rel="noopener noreferrer" aria-label="([^"]+)"><bdi>([^<]+)<\/bdi>/g)].map(match => match.slice(1));
+    const label = name => route.locale === 'ar' ? `JAKH على ${name} (يفتح في تبويب جديد)` : `JAKH on ${name} (opens in a new tab)`;
+    assert.deepEqual(outside, ['YouTube', 'TikTok'].map((name, at) => [COMPANY_PROFILES[at], label(name), name]), route.path);
+    assert.equal(footer.split('href="https://').length - 1, 4, `${route.path}: two channels and two sign-in links`);
+  }
 });
