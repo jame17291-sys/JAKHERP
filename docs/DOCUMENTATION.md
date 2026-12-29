@@ -7,7 +7,8 @@ valid. Home and the workspace menu point to the same library.
 ## Contents and ownership
 
 `addons/jakh_core/data/documentation/handbook.json` is the maintained bilingual
-English/Arabic handbook. Its 42 articles explain purpose, prerequisites and
+English/Arabic handbook. Its 49 articles, with 11 more in
+`addons/jakh_manufacturing/guide.json` for the workshop, explain purpose, prerequisites and
 workflow, permissions/troubleshooting, terms and calculations. Topics include
 commercial and finance, project execution, plant/custody, people/learning,
 communications, configuration, Studio, integrations and optional AI boundaries.
@@ -22,6 +23,22 @@ selection choices, buttons, list columns and search filters. It does not invent
 a form for a pivot-only action. Where available, maintained report catalogue
 purpose, audience, outputs and calculation notes are included. Common field
 notes supplement missing native help; they do not override native help.
+
+## Pictures and walkthrough pages
+
+Every article can show pictures of its screens in the reader's language. They come from one list,
+`docs/walkthrough/screens.json`: the screen, the person who opens it, its article, its menu and its caption in both
+languages. To renew them after a change:
+
+1. Start a private local copy of the sample company. Never use a live system.
+2. Run `scripts/capture_walkthrough.mjs` into a private folder. It fails when a screen does not open, shows an error,
+   is wider than the window or has the wrong direction.
+3. Look at the pictures. The script cannot see an empty or confusing screen.
+4. Run `python -B scripts/build_walkthrough.py --shots <folder>`. It converts the pictures, writes the list that the
+   application reads and writes the pages under `docs/walkthrough/en` and `docs/walkthrough/ar`.
+
+The steps on those pages are the same text as in the application, so change the article and not the page.
+`tests/test_documentation.py` fails when the pages or the pictures are behind.
 
 ## Boundaries
 

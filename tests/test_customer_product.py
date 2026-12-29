@@ -83,9 +83,15 @@ class CustomerProduct(unittest.TestCase):
         for model in ('jakh.quality.gauge', 'jakh.quality.check', 'jakh.quality.rejection', 'jakh.quality.recovery', 'jakh.fabrication.release',
                       'jakh.fabrication.tool', 'jakh.fabrication.cutting', 'jakh.curing', 'jakh.curing.plan', 'mrp.production'):
             self.assertIn(model, product.EMPTY_BUSINESS_MODELS)
-        workshop = (ROOT/'scripts/demo_workshop.py').read_text()
-        key = next(ast.literal_eval(n.value) for n in ast.parse(workshop).body if isinstance(n, ast.Assign) and n.targets[0].id == 'KEY')
-        self.assertIn(key, product.DEMO_PARAMETERS)
+        for script in ('demo_workshop.py', 'demo_people_and_contracts.py'):
+            source = (ROOT/'scripts'/script).read_text()
+            key = next(ast.literal_eval(n.value) for n in ast.parse(source).body if isinstance(n, ast.Assign) and n.targets[0].id == 'KEY')
+            self.assertIn(key, product.DEMO_PARAMETERS)
+
+    def test_people_pay_and_letters_never_reach_a_customer(self):
+        for model in ('jakh.payroll', 'jakh.final.settlement', 'jakh.camp', 'jakh.health.insurance', 'jakh.employee.review',
+                      'jakh.project.correspondence', 'jakh.health.run', 'hr.applicant'):
+            self.assertIn(model, product.EMPTY_BUSINESS_MODELS)
 
     def test_a_new_customer_checks_goods_at_receiving(self):
         source = (ROOT/'scripts/customer_product.py').read_text()

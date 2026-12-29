@@ -8573,3 +8573,140 @@ msgstr "الجدول الزمني الأسبوعي"
 #: code:addons/web/static/src/webclient/settings_form_view/settings_confirmation_dialog.xml:0
 msgid "Stay Here"
 msgstr "البقاء هنا"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.login_metadata
+msgid "<span>Demo accounts are given after a qualification meeting.</span>"
+msgstr "<span>تُعطى حسابات العرض بعد اجتماع التأهيل.</span>"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.quotation_issuer
+msgid "<span>Quantity</span>"
+msgstr "<span>الكمية</span>"
+
+#. module: jakh_branding
+#: model:ir.model,name:jakh_branding.model_jakh_demo_reset
+msgid "Accounts kept across the demonstration database reset"
+msgstr "الحسابات التي تبقى بعد إعادة تهيئة قاعدة بيانات العرض"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.help_page
+msgid "Back to JAKH ERP"
+msgstr "العودة إلى JAKH ERP"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Default"
+msgstr "افتراضي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_ir_mail_server__from_filter
+msgid "FROM Filtering"
+msgstr "تصفية حسب المرسل"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Filters"
+msgstr "عوامل التصفية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,help:jakh_branding.field_jakh_website_enquiry__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محدداً فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: jakh_branding
+#: model:ir.model.fields,help:jakh_branding.field_jakh_website_enquiry__message_has_error
+#: model:ir.model.fields,help:jakh_branding.field_jakh_website_enquiry__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محدداً فهناك رسائل لم تصل بسبب خطأ."
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_ir_module_module__jakh_icon_url
+msgid "JAKH icon"
+msgstr "أيقونة JAKH"
+
+#. module: jakh_branding
+#: model:ir.model,name:jakh_branding.model_jakh_demo_access
+msgid "Leads' demo accounts on the demonstration database"
+msgstr "حسابات العرض للعملاء المحتملين على قاعدة بيانات العرض"
+
+#. module: jakh_branding
+#: model:ir.model,name:jakh_branding.model_mail_bot
+msgid "Mail Bot"
+msgstr "روبوت البريد"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "Match"
+msgstr "مطابقة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "More..."
+msgstr "المزيد..."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "New Rule"
+msgstr "قاعدة جديدة"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.portal_total_tax_wording
+msgid "No tax charged"
+msgstr "لم تُحتسب ضريبة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,help:jakh_branding.field_jakh_website_enquiry__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تحتاج إجراء"
+
+#. module: jakh_branding
+#: model:ir.model.fields,help:jakh_branding.field_jakh_website_enquiry__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي لم تصل بسبب خطأ"
+
+#. module: jakh_branding
+#: model:ir.model,name:jakh_branding.model_jakh_demo_calendar
+msgid "Open demonstration dates kept current"
+msgstr "تواريخ العرض المفتوحة مُحدّثة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "Search"
+msgstr "بحث"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.vendor_name_partner_merge
+msgid ""
+"Select the list of fields used to search for duplicated records. If you select several fields,\n"
+"          only contacts that have all these fields in common are proposed for merging (not just one of them)."
+msgstr ""
+"اختر الحقول المستخدمة للبحث عن السجلات المكررة. إذا اخترت عدة حقول،\n"
+"          تُقترح للدمج جهات الاتصال التي تتشارك كل هذه الحقول فقط (وليس حقلاً واحداً منها)."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.help_page
+msgid "Support:"
+msgstr "الدعم:"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.portal_total_tax_wording
+msgid "Tax Included"
+msgstr "شامل الضريبة"
+
+#. module: jakh_branding
+#: model:ir.model,name:jakh_branding.model_jakh_vendor_name
+msgid "Vendor name removed from native data people read"
+msgstr "أُزيل اسم الشركة المطوّرة من البيانات التي يقرأها المستخدمون"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "of the following rules:"
+msgstr "من القواعد التالية:"

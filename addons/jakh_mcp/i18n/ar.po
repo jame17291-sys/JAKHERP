@@ -16,6 +16,7 @@ msgid "AI app"
 msgstr "تطبيق الذكاء الاصطناعي"
 
 #. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_implementation__grant_id
 #: model:ir.model,name:jakh_mcp.model_jakh_mcp_grant
 msgid "AI connection"
 msgstr "اتصال ذكاء اصطناعي"
@@ -148,11 +149,13 @@ msgid "Connected At"
 msgstr "تاريخ الاتصال"
 
 #. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_implementation__create_uid
 #: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
 #. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_implementation__create_date
 #: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__create_date
 msgid "Created on"
 msgstr "أنشئ في"
@@ -179,6 +182,8 @@ msgid "Disconnected on"
 msgstr "تاريخ قطع الاتصال"
 
 #. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_excel_transfer__display_name
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_implementation__display_name
 #: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__display_name model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_tools__display_name model:ir.model.fields,field_description:jakh_mcp.field_res_config_settings__display_name model:ir.model.fields,field_description:jakh_mcp.field_res_users__display_name model:ir.model.fields,field_description:jakh_mcp.field_res_users_apikeys_description__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
@@ -189,6 +194,8 @@ msgid "Every request it makes is recorded. You can disconnect it at any time in 
 msgstr "يُسجَّل كل طلب يقدمه. يمكنك قطع اتصاله في أي وقت من التفضيلات، اتصالات الذكاء الاصطناعي."
 
 #. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_excel_transfer__id
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_implementation__id
 #: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__id model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_tools__id model:ir.model.fields,field_description:jakh_mcp.field_res_config_settings__id model:ir.model.fields,field_description:jakh_mcp.field_res_users__id model:ir.model.fields,field_description:jakh_mcp.field_res_users_apikeys_description__id
 msgid "ID"
 msgstr "المعرف"
@@ -215,11 +222,13 @@ msgid "JAKH ERP could not complete this request."
 msgstr "تعذّر على JAKH ERP إكمال هذا الطلب."
 
 #. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_implementation__write_uid
 #: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_implementation__write_date
 #: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
@@ -590,3 +599,105 @@ msgstr "تغيرت المسودة في مصمم النماذج. راجعها و�
 #: code:addons/jakh_mcp/controllers/mcp.py:222
 msgid "No active form draft assignment for this AI connection."
 msgstr "لا يوجد تكليف نشط بمسودة نموذج لهذا الاتصال."
+
+#. module: jakh_mcp
+#: model:ir.model.fields,help:jakh_mcp.field_res_users_apikeys_description__scope
+msgid ""
+"\n"
+"        A token with scope 'A' can only be used for endpoints requiring a bearer token of scope 'A' and\n"
+"        can't be used for endpoints requiring any other scope than 'A'.\n"
+"        "
+msgstr ""
+"\n"
+"        الرمز الذي نطاقه 'A' يصلح فقط لنقاط الاتصال التي تطلب رمزاً بالنطاق 'A'،\n"
+"        ولا يصلح لأي نقطة تطلب نطاقاً آخر غير 'A'.\n"
+"        "
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_implementation__base_layout
+msgid "Base Layout"
+msgstr "التخطيط الأساسي"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_implementation__base_version
+msgid "Base Version"
+msgstr "الإصدار الأساسي"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_implementation__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_implementation__expires_at
+msgid "Expires At"
+msgstr "ينتهي في"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_implementation__implementor_id
+msgid "Implementor"
+msgstr "المنفّذ"
+
+#. module: jakh_mcp
+#: model:ir.model.fields.selection,name:jakh_mcp.selection__jakh_mcp_implementation__state__staged
+msgid "In Form Designer"
+msgstr "في مصمم النماذج"
+
+#. module: jakh_mcp
+#: model:ir.model,name:jakh_mcp.model_jakh_mcp_implementation
+msgid "MCP Form Draft Assignment"
+msgstr "تكليف بمسودة نموذج عبر اتصال الذكاء الاصطناعي"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_excel_transfer__mcp_rows
+msgid "Mcp Rows"
+msgstr "صفوف الاتصال"
+
+#. module: jakh_mcp
+#: model:ir.model.fields.selection,name:jakh_mcp.selection__jakh_mcp_implementation__state__open
+msgid "Open"
+msgstr "مفتوح"
+
+#. module: jakh_mcp
+#: model:ir.model.fields.selection,name:jakh_mcp.selection__jakh_mcp_implementation__target_model__project_project
+msgid "Projects"
+msgstr "المشاريع"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_implementation__proposed_layout
+msgid "Proposed Layout"
+msgstr "التخطيط المقترح"
+
+#. module: jakh_mcp
+#: model_terms:ir.ui.view,arch_db:jakh_mcp.view_implementation_form
+msgid ""
+"Replace this form's draft in Form Designer with the proposed layout? "
+"Publishing is a separate action."
+msgstr ""
+"هل تريد استبدال مسودة هذا النموذج في مصمم النماذج بالتخطيط المقترح؟ النشر "
+"خطوة منفصلة."
+
+#. module: jakh_mcp
+#: model_terms:ir.ui.view,arch_db:jakh_mcp.view_implementation_form
+msgid "Revoke"
+msgstr "إلغاء الصلاحية"
+
+#. module: jakh_mcp
+#: model:ir.model.fields.selection,name:jakh_mcp.selection__jakh_mcp_implementation__state__revoked
+msgid "Revoked"
+msgstr "أُلغيت الصلاحية"
+
+#. module: jakh_mcp
+#: model:ir.model.fields.selection,name:jakh_mcp.selection__jakh_mcp_implementation__state__submitted
+msgid "Submitted"
+msgstr "مُقدّم"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_implementation__target_model
+msgid "Target Model"
+msgstr "النموذج المستهدف"
+
+#. module: jakh_mcp
+#: model:ir.model.fields.selection,name:jakh_mcp.selection__jakh_mcp_implementation__target_model__jakh_wbs
+msgid "WBS and budgets"
+msgstr "هيكل تجزئة العمل والميزانيات"

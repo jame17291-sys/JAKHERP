@@ -46,7 +46,7 @@ export class JakhGuides extends Component {
     get articles() {
         const topics = new Set((this.state.index?.screens || []).filter((row) => this.state.area === "all" || String(row.area_id) === this.state.area).map((row) => row.article));
         return (this.state.index?.articles || []).filter((row) => (this.state.area === "all" || topics.has(row.key) || row.key === "reference")
-            && documentationMatches(this.state.query, [row.title, row.purpose, row.steps, row.checks, row.terms]));
+            && documentationMatches(this.state.query, [row.title, row.purpose, row.steps, row.checks, row.terms, (row.pictures || []).map((picture) => picture.caption)]));
     }
     get selectedMenu() { return this.state.index?.screens.find((row) => row.id === this.state.screenId); }
     get article() {

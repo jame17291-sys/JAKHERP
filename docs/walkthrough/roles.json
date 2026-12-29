@@ -1,0 +1,359 @@
+[
+ {
+  "code": "director",
+  "en": [
+   "Start on the dashboard. Open the projects in red first.",
+   "Decide what waits in My approvals. Write a reason when you refuse.",
+   "Look once a week at the cost of poor quality and the quality of suppliers.",
+   "Hand your approvals to a named person before you travel."
+  ],
+  "ar": [
+   "ابدأ من لوحة المعلومات وافتح المشاريع الحمراء أولاً.",
+   "اتخذ القرار فيما ينتظرك في اعتماداتي، واكتب السبب عند الرفض.",
+   "راجع مرة في الأسبوع تكلفة ضعف الجودة وجودة المورّدين.",
+   "فوّض اعتماداتك إلى شخص مسمّى قبل السفر."
+  ],
+  "name": {
+   "en": "Construction Director",
+   "ar": "مدير الإنشاءات"
+  }
+ },
+ {
+  "code": "cfo",
+  "en": [
+   "Look at portfolio health and the cost by type.",
+   "Decide who pays for losses of the workshop.",
+   "Accept the monthly payroll cost for the projects.",
+   "Create the financial statements after the accountant closed the month."
+  ],
+  "ar": [
+   "راجع أداء المشاريع والتكلفة حسب النوع.",
+   "قرر من يتحمل خسائر الورشة.",
+   "اقبل تكلفة الرواتب الشهرية المحمّلة على المشاريع.",
+   "أنشئ القوائم المالية بعد أن يُقفل المحاسب الشهر."
+  ],
+  "name": {
+   "en": "Chief Financial Officer (CFO)",
+   "ar": "المدير المالي"
+  }
+ },
+ {
+  "code": "accountant",
+  "en": [
+   "Check and post the bills and invoices.",
+   "Match the payments with the bank.",
+   "Post the draft credit note of returned goods when the credit note of the supplier has arrived.",
+   "Review the expenses and pay the approved ones."
+  ],
+  "ar": [
+   "راجع الفواتير ورحّلها.",
+   "طابق المدفوعات مع البنك.",
+   "رحّل مسودة الإشعار الدائن للبضاعة المرتجعة بعد وصول إشعار المورّد.",
+   "راجع المصروفات وادفع المعتمد منها."
+  ],
+  "name": {
+   "en": "Accountant",
+   "ar": "محاسب"
+  }
+ },
+ {
+  "code": "project_accountant",
+  "en": [
+   "Follow the cost lines of your projects.",
+   "Review the internal hire and the losses in value.",
+   "Read the fabrication cost check and ask why a batch differs.",
+   "Prepare the corrections. Finance posts them."
+  ],
+  "ar": [
+   "تابع بنود التكلفة في مشاريعك.",
+   "راجع الإيجار الداخلي وانخفاض القيمة.",
+   "اقرأ فحص تكلفة التصنيع واسأل عن سبب فرق أي دفعة.",
+   "جهّز التصحيحات، وترحّلها المالية."
+  ],
+  "name": {
+   "en": "Project Accountant",
+   "ar": "محاسب مشروع"
+  }
+ },
+ {
+  "code": "project_manager",
+  "en": [
+   "Open the project overview: budget, commitments and next steps.",
+   "Check the requests to buy against the budget before you send them.",
+   "Follow the fabrication releases and what is late.",
+   "Keep the mobilisation plan and the material plans up to date."
+  ],
+  "ar": [
+   "افتح نظرة المشروع: الميزانية والالتزامات والخطوات التالية.",
+   "قارن طلبات الشراء بالميزانية قبل إرسالها.",
+   "تابع أذونات التصنيع وما تأخر منها.",
+   "حدّث خطة التجهيز وخطط المواد."
+  ],
+  "name": {
+   "en": "Project Manager",
+   "ar": "مدير المشروع"
+  }
+ },
+ {
+  "code": "site_engineer",
+  "en": [
+   "Write the site diary every day: people, plant, weather and events.",
+   "Ask for material and equipment before you need it.",
+   "Send your expenses with the receipt.",
+   "Read your own payslips under People & HR."
+  ],
+  "ar": [
+   "اكتب يوميات الموقع كل يوم: الأفراد والمعدات والطقس والأحداث.",
+   "اطلب المواد والمعدات قبل حاجتك إليها.",
+   "أرسل مصروفاتك مع الإيصال.",
+   "اقرأ قسائم راتبك في الأفراد والموارد البشرية."
+  ],
+  "name": {
+   "en": "Site Engineer",
+   "ar": "مهندس موقع"
+  }
+ },
+ {
+  "code": "quality_hse",
+  "en": [
+   "Start with the checks that are due today.",
+   "Answer each question, add the photo and complete the check.",
+   "Reject what fails, say why, and propose what happens next.",
+   "Look at the measuring tools: a tool past its date cannot prove a measurement.",
+   "Follow the permits to work and the incidents."
+  ],
+  "ar": [
+   "ابدأ بالفحوص المستحقة اليوم.",
+   "أجب عن كل سؤال وأضف الصورة وأكمل الفحص.",
+   "ارفض ما لا ينجح واذكر السبب واقترح ما يحدث بعد ذلك.",
+   "راجع أدوات القياس، فالأداة التي انتهى موعدها لا تثبت قياساً.",
+   "تابع تصاريح العمل والحوادث."
+  ],
+  "name": {
+   "en": "Quality & HSE Officer",
+   "ar": "مسؤول الجودة والصحة والسلامة والبيئة"
+  }
+ },
+ {
+  "code": "production_manager",
+  "en": [
+   "Read the new fabrication requests and create the releases.",
+   "Check moulds, tools and capacity before you start a batch.",
+   "Follow curing and the strength tests. Record each result.",
+   "Create the cutting plan and send it to the workshop.",
+   "Explain every stoppage and every failed unit."
+  ],
+  "ar": [
+   "اقرأ طلبات التصنيع الجديدة وأنشئ الأذونات.",
+   "راجع القوالب والأدوات والطاقة قبل بدء أي دفعة.",
+   "تابع المعالجة واختبارات المقاومة وسجّل كل نتيجة.",
+   "أنشئ خطة القص وأرسلها إلى الورشة.",
+   "وضّح سبب كل توقف وكل وحدة لم تنجح."
+  ],
+  "name": {
+   "en": "Production Manager",
+   "ar": "مدير الإنتاج"
+  }
+ },
+ {
+  "code": "production_operator",
+  "en": [
+   "Open the workshop screen and scan the label of your work centre.",
+   "Choose the operation and start it.",
+   "Answer the check on the screen. If something is wrong, stop and tell the production manager.",
+   "Enter the finished quantity and choose Finish."
+  ],
+  "ar": [
+   "افتح شاشة الورشة وامسح ملصق مركز العمل.",
+   "اختر العملية وابدأها.",
+   "أجب عن الفحص على الشاشة، وإذا وجدت خطأ فتوقف وأبلغ مدير الإنتاج.",
+   "أدخل الكمية المنجزة واختر إنهاء."
+  ],
+  "name": {
+   "en": "Production Operator",
+   "ar": "مشغّل الإنتاج"
+  }
+ },
+ {
+  "code": "storekeeper",
+  "en": [
+   "Receive the goods against the purchase order. Count them and write the delivery note number.",
+   "Put goods that wait for a check in the checking area. Do not issue them.",
+   "Issue material only against a request.",
+   "Keep the stock of each project apart. Ask for a release before another project uses it."
+  ],
+  "ar": [
+   "استلم البضاعة مقابل أمر الشراء، وعُدّها واكتب رقم سند التسليم.",
+   "ضع ما ينتظر الفحص في منطقة الفحص ولا تصرفه.",
+   "اصرف المواد مقابل طلب فقط.",
+   "افصل مخزون كل مشروع، واطلب الإذن قبل أن يستخدمه مشروع آخر."
+  ],
+  "name": {
+   "en": "Storekeeper",
+   "ar": "أمين المخزن"
+  }
+ },
+ {
+  "code": "procurement",
+  "en": [
+   "Turn approved requests into orders.",
+   "Compare the answers of the suppliers before you order.",
+   "Follow late deliveries.",
+   "Read the quality of suppliers before the next price discussion."
+  ],
+  "ar": [
+   "حوّل الطلبات المعتمدة إلى أوامر شراء.",
+   "قارن ردود المورّدين قبل الشراء.",
+   "تابع التوريدات المتأخرة.",
+   "اقرأ جودة المورّدين قبل مناقشة الأسعار القادمة."
+  ],
+  "name": {
+   "en": "Procurement Officer",
+   "ar": "مسؤول مشتريات"
+  }
+ },
+ {
+  "code": "subcontractor_manager",
+  "en": [
+   "Agree the work items and prices in the order.",
+   "Record the finished work of each month from the site measurements.",
+   "Check the deductions and retention before the certificate goes on."
+  ],
+  "ar": [
+   "اتفق على بنود العمل وأسعارها في الأمر.",
+   "سجّل العمل المنجز كل شهر من قياسات الموقع.",
+   "راجع الاستقطاعات والمحتجز قبل متابعة الشهادة."
+  ],
+  "name": {
+   "en": "Subcontract Manager",
+   "ar": "مدير مقاولي الباطن"
+  }
+ },
+ {
+  "code": "tendering_manager",
+  "en": [
+   "Decide which tenders to price, and write the reason.",
+   "Check the submission date and the bid bond every day.",
+   "Read the BOQ file, correct it, then create the estimate.",
+   "Hand a won tender over to the project team."
+  ],
+  "ar": [
+   "قرر أي المناقصات تُسعَّر واكتب السبب.",
+   "راجع موعد التقديم وضمان العطاء كل يوم.",
+   "اقرأ ملف جدول الكميات وصحّحه ثم أنشئ التقدير.",
+   "سلّم المناقصة الفائزة إلى فريق المشروع."
+  ],
+  "name": {
+   "en": "Tendering Manager",
+   "ar": "مدير المناقصات"
+  }
+ },
+ {
+  "code": "commercial_manager",
+  "en": [
+   "Record each change with its value and its letter.",
+   "Prepare the payment certificate from the measured quantities.",
+   "Follow the unpaid invoices with Finance.",
+   "Watch the notice periods of the contract."
+  ],
+  "ar": [
+   "سجّل كل تغيير مع قيمته ورسالته.",
+   "جهّز شهادة الدفع من الكميات المقاسة.",
+   "تابع الفواتير غير المدفوعة مع المالية.",
+   "راقب مدد الإشعار في العقد."
+  ],
+  "name": {
+   "en": "Commercial Manager",
+   "ar": "المدير التجاري"
+  }
+ },
+ {
+  "code": "document_controller",
+  "en": [
+   "Record every incoming letter on the day it arrives, with the original file.",
+   "Send drawings with a transmittal and keep the confirmation.",
+   "Check whose turn it is on questions and submittals.",
+   "Replace old revisions so nobody builds from them."
+  ],
+  "ar": [
+   "سجّل كل رسالة واردة في يوم وصولها مع الملف الأصلي.",
+   "أرسل المخططات بإرسالية واحفظ الإقرار.",
+   "راجع من عليه الرد في الأسئلة وطلبات الاعتماد.",
+   "استبدل الإصدارات القديمة حتى لا يُبنى منها."
+  ],
+  "name": {
+   "en": "Document Controller",
+   "ar": "مراقب المستندات"
+  }
+ },
+ {
+  "code": "planner",
+  "en": [
+   "Import the new programme and read the differences before you accept it.",
+   "Update the progress of the activities.",
+   "Tell the project manager about work that starts late."
+  ],
+  "ar": [
+   "استورد البرنامج الزمني الجديد واقرأ الفروق قبل قبوله.",
+   "حدّث تقدم الأنشطة.",
+   "أبلغ مدير المشروع بالأعمال التي يتأخر بدؤها."
+  ],
+  "name": {
+   "en": "Planning Engineer",
+   "ar": "مهندس تخطيط"
+  }
+ },
+ {
+  "code": "plant_manager",
+  "en": [
+   "Check where each machine is and who booked it.",
+   "Plan the services from the hour meter.",
+   "Return hired machines on time and record the date."
+  ],
+  "ar": [
+   "راجع مكان كل آلة ومن حجزها.",
+   "خطط الصيانة من عداد الساعات.",
+   "أعد الآلات المستأجرة في موعدها وسجّل التاريخ."
+  ],
+  "name": {
+   "en": "Plant & Equipment Manager",
+   "ar": "مدير الآليات والمعدات"
+  }
+ },
+ {
+  "code": "hr_manager",
+  "en": [
+   "Open the document renewals first. A late visa or permit costs money.",
+   "Prepare the payroll. A second HR manager approves it.",
+   "Check beds, bus seats and insurance when somebody joins or leaves.",
+   "Finish the reviews before the end of the probation period."
+  ],
+  "ar": [
+   "افتح تجديد المستندات أولاً، فتأخر التأشيرة أو التصريح يكلّف مالاً.",
+   "جهّز الرواتب، ويعتمدها مدير موارد بشرية ثانٍ.",
+   "راجع الأسرّة ومقاعد الحافلات والتأمين عند الالتحاق أو المغادرة.",
+   "أكمل التقييمات قبل نهاية فترة التجربة."
+  ],
+  "name": {
+   "en": "HR Manager",
+   "ar": "مدير الموارد البشرية"
+  }
+ },
+ {
+  "code": "timekeeper",
+  "en": [
+   "Check the attendance of yesterday and correct missing entries.",
+   "Look at the people who worked in the midday break.",
+   "Book the hours to the right project and work item."
+  ],
+  "ar": [
+   "راجع حضور الأمس وصحّح القيود الناقصة.",
+   "راجع من عمل خلال استراحة منتصف النهار.",
+   "سجّل الساعات على المشروع وبند العمل الصحيحين."
+  ],
+  "name": {
+   "en": "Timekeeper",
+   "ar": "مسجل الدوام"
+  }
+ }
+]

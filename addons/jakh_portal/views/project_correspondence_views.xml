@@ -118,7 +118,7 @@
           </group>
           <group><field name="body" readonly="state != 'draft' or approval_state in ('pending', 'approved')"/></group>
           <group string="Replies" invisible="not reply_ids">
-            <field name="reply_ids" nolabel="1">
+            <field name="reply_ids" colspan="2" nolabel="1">
               <list>
                 <field name="number"/><field name="subject"/><field name="sent_received_at"/>
                 <field name="sample_decision"/><field name="state"/>

@@ -55,8 +55,10 @@ class Expense(models.Model):
         return super().action_submit()
 
     def _can_be_autovalidated(self):
+        """Nobody approves their own claim (29 December 2026). Without an approver the claim used to approve itself, and stopped
+        with an access error when no expense journal was set. It now waits for the people who review all expenses."""
         self.ensure_one()
-        return False if self.jakh_wbs_id else super()._can_be_autovalidated()
+        return False
 
     def _do_approve(self):
         self._jakh_check_project_claim()

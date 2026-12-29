@@ -68,14 +68,14 @@
       <xpath expr="//sheet" position="inside">
         <group string="Portal Acknowledgements" invisible="not published_at">
           <field name="portal_ack_count"/>
-          <field name="acknowledgement_ids" nolabel="1" readonly="1">
+          <field name="acknowledgement_ids" colspan="2" nolabel="1" readonly="1">
             <list><field name="party_id"/><field name="contact_id"/><field name="acknowledged_at"/></list>
           </field>
         </group>
         <group string="Approval History" invisible="not approval_round">
           <field name="approval_round"/>
           <field name="approval_state"/>
-          <field name="approval_step_ids" nolabel="1" readonly="1">
+          <field name="approval_step_ids" colspan="2" nolabel="1" readonly="1">
             <list><field name="round"/><field name="sequence"/><field name="name"/><field name="user_id"/>
               <field name="state"/><field name="decided_at"/><field name="comment"/>
             </list>

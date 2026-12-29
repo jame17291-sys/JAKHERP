@@ -403,6 +403,7 @@ msgstr "رمز"
 
 #. module: jakh_estimate
 #. odoo-python
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__company_id
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_batch__company_id
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_file__company_id
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_row__company_id
@@ -545,6 +546,8 @@ msgid "Created By"
 msgstr "أنشئ بواسطة"
 
 #. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_source_document__create_uid
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__create_uid
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_batch__create_uid
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_file__create_uid
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_row__create_uid
@@ -559,6 +562,8 @@ msgid "Created by"
 msgstr "أنشئ بواسطة"
 
 #. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_source_document__create_date
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__create_date
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_batch__create_date
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_file__create_date
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_row__create_date
@@ -622,6 +627,8 @@ msgid "Direct unit cost"
 msgstr "تكلفة الوحدة المباشرة"
 
 #. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_source_document__display_name
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__display_name
 #: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__display_name
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_batch__display_name
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_file__display_name
@@ -826,6 +833,8 @@ msgid "Header markup must be between zero and 1,000 percent."
 msgstr "يجب أن تتراوح نسبة إضافة الدراسة بين صفر و1,000 بالمئة."
 
 #. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_source_document__id
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__id
 #: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__id
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_batch__id
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_file__id
@@ -907,6 +916,8 @@ msgid "Labour"
 msgstr "العمالة"
 
 #. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_source_document__write_uid
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__write_uid
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_batch__write_uid
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_file__write_uid
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_row__write_uid
@@ -921,6 +932,8 @@ msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_source_document__write_date
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__write_date
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_batch__write_date
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_file__write_date
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_row__write_date
@@ -1096,6 +1109,7 @@ msgid "Notes"
 msgstr "الملاحظات"
 
 #. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__number
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_estimate_version__number
 msgid "Number"
 msgstr "الرقم"
@@ -4912,3 +4926,33 @@ msgstr "التغيّر في قيمة البيع"
 #: code:addons/jakh_estimate/models/estimate.py:0
 msgid "No differences from the preceding saved study."
 msgstr "لا توجد فروق عن الدراسة المحفوظة السابقة."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__direction
+msgid "Direction"
+msgstr "الاتجاه"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_tender_register_list
+msgid "Expected revenue"
+msgstr "الإيراد المتوقع"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__question
+msgid "Question"
+msgstr "السؤال"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__response
+msgid "Response"
+msgstr "الرد"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__response_date
+msgid "Response Date"
+msgstr "تاريخ الرد"

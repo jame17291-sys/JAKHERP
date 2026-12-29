@@ -80,6 +80,20 @@ links, AI access grants and production-readiness acceptance are not fabricated.
 Optional policy/configuration screens may remain unconfigured. The coverage
 receipt distinguishes those screens from the operational examples.
 
+## Workshop, quality, people and contract examples (29 December 2026)
+
+Two more steps fill the screens that were added since the last release. Both default to rollback, compare the earlier
+accounting rows before and after, and change nothing when they run again:
+
+- `scripts/demo_workshop.py`: receiving checks, rejected goods and their return, recovered material, stock kept for
+  projects, standard designs, moulds, curing, strength tests, cutting plans, rework, accepted units, scrap and waste.
+- `scripts/demo_people_and_contracts.py`: payroll, provisions, settlements, housing, insurance, document renewals,
+  reviews, letters, notice clauses, enquiries, tenders, quotations, permits and a health check.
+
+A coverage check lists every menu without an example, so a new screen cannot be forgotten. Every engineering limit,
+rate and permit number is marked as an example. A customer's database receives none of these records, which
+`tests/test_customer_product.py` checks.
+
 ## Hosted report coverage correction (14 November 2026, R31 live)
 
 R30's live browser audit found sixteen default operational reports without useful

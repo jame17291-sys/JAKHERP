@@ -2,6 +2,7 @@
 from odoo.exceptions import AccessError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
+from odoo.tools import file_path
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -60,3 +61,6 @@ class TestDocumentation(TransactionCase):
         self.assertEqual(result['labels']['title'], 'الوثائق')
         self.assertEqual(result['articles'][0]['title'], 'مساحة العمل والتنقل والعمل الشخصي')
         self.assertTrue(all(len(row['steps']) >= 5 for row in result['articles']))
+        pictures = next(row for row in result['articles'] if row['key'] == 'contract')['pictures']
+        self.assertTrue(pictures[0]['src'].endswith('-ar.webp'))
+        self.assertTrue(file_path(pictures[0]['src'].lstrip('/')))

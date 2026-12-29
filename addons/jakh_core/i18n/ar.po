@@ -8590,3 +8590,8 @@ msgstr "نوع السجل"
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_list
 msgid "When"
 msgstr "الوقت"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_ir_ui_view
+msgid "View"
+msgstr "العرض"

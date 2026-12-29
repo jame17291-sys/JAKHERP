@@ -30,7 +30,7 @@ from seed_construction_demo import offline_only
 KEY = 'jakh.sales_demo.people_contracts.v1'
 NOTE = 'Example for the demonstration.'
 PEOPLE = ('director', 'project_manager', 'hr_manager', 'cfo', 'accountant', 'quality_hse', 'technical_engineer', 'document_controller',
-          'plant_manager', 'storekeeper', 'commercial_manager')
+          'plant_manager', 'storekeeper', 'commercial_manager', 'tendering_manager', 'site_engineer', 'planner')
 # Basic wage by words in the job title, first match; allowances follow from it.
 WAGES = (('director', 32000), ('chief', 28000), ('construction manager', 20000), ('manager', 16000), ('senior', 13000), ('engineer', 9500),
          ('surveyor', 8500), ('estimator', 9000), ('auditor', 9500), ('accountant', 7500), ('officer', 6500), ('supervisor', 5500),
@@ -407,6 +407,59 @@ class Examples(Workshop):
             {'name': 'Steel gates for a warehouse', 'type': 'lead', 'partner_name': 'Example Storage', 'contact_name': 'Adel Rashid',
              'email_from': 'adel@example.com', 'company_id': self.company.id, 'description': 'Six sliding gates. Wants a site visit first.'}]))
 
+    def tenders(self):
+        """Three tenders in the register of the tendering manager: one to decide on, one being priced and one submitted."""
+        Lead, tenderer = self.by('tendering_manager')['crm.lead'], self.people['tendering_manager']
+        if Lead.search_count([('jakh_is_tender', '=', True), ('jakh_tender_status', 'in', ('invitation', 'estimating', 'submitted'))]) >= 3:
+            return
+        now = fields.Datetime.now().replace(minute=0, second=0)
+        client = self.env['res.partner'].search([('name', '=', 'Silver Palm Investments')], limit=1)
+        rows = Lead.create([
+            dict({'type': 'opportunity', 'jakh_is_tender': True, 'company_id': self.company.id, 'user_id': tenderer.id, 'jakh_estimator_id': tenderer.id,
+                  'partner_id': client.id}, name=name, jakh_tender_reference=number, expected_revenue=value,
+                 jakh_submission_deadline=now + timedelta(days=days), **more)
+            for name, number, value, days, more in (
+                ('School sports hall', 'EX-RFP-101', 6400000, 21, {}),
+                ('Pump station building', 'EX-RFP-102', 3150000, 9, {'jakh_bond_required': True, 'jakh_bond_amount': 63000}),
+                ('Boundary wall, second section', 'EX-RFP-103', 890000, 2, {
+                    'jakh_bond_required': True, 'jakh_bond_amount': 17800, 'jakh_bond_issuer': 'Example Bank',
+                    'jakh_bond_expiry': self.real_today + timedelta(days=150)}))])
+        rows[1:].write({'jakh_bid_reason': NOTE + ' The work fits our team and the dates are possible.'})
+        rows[1:].action_jakh_bid()
+        rows[1].write({'jakh_clarification_ids': [Command.create({
+            'number': 'Q-01', 'question': 'Is the crane rail part of this tender?', 'spec_reference': 'Drawing S-04'})]})
+        rows[2].action_jakh_tender_submitted()
+        self.keep('tenders', rows)
+        self.env['jakh.demo.calendar']._register_records(rows.with_env(self.env), ['jakh_submission_deadline', 'jakh_bond_expiry'])
+
+    def quotations(self):
+        """Two quotations of the tendering manager, so the list that opens on "My quotations" is not empty."""
+        Order = self.by('tendering_manager')['sale.order']
+        if Order.search_count([('user_id', '=', self.people['tendering_manager'].id)]):
+            return
+        client = self.env['res.partner'].search([('name', '=', 'Silver Palm Investments')], limit=1)
+        product = self.env['product.product'].search([('default_code', '=', 'JSD-SCOPE')], limit=1)
+        rows = Order.create([{
+            'partner_id': client.id, 'company_id': self.company.id, 'user_id': self.people['tendering_manager'].id, 'client_order_ref': ref,
+            'order_line': [Command.create({'product_id': product.id, 'name': name, 'product_uom_qty': quantity, 'price_unit': price})],
+        } for ref, name, quantity, price in (('EX-Q-01', 'Site survey and report', 1, 14500), ('EX-Q-02', 'Repair of 60 m boundary wall', 60, 410))])
+        rows[1].write({'state': 'sent'})
+        self.keep('quotations', rows)
+
+    def expense_claims(self):
+        """Two claims that wait for a decision. The yearly history has them already; a copy without it gets these."""
+        if self.env['hr.expense'].sudo().search_count([('company_id', '=', self.company.id), ('state', '=', 'submitted')]):
+            return
+        product = self.env['product.product'].search([('can_be_expensed', '=', True), ('standard_price', '=', 0)], limit=1)
+        rows = self.env['hr.expense']
+        for code, name, amount in (('site_engineer', 'Taxi to the consultant', 48.0), ('planner', 'Printing of the programme', 35.0)):
+            env = self.by(code)
+            row = env['hr.expense'].create({'name': name, 'employee_id': env.user.employee_id.id, 'product_id': product.id, 'total_amount_currency': amount,
+                                            'date': self.real_today, 'company_id': self.company.id})
+            row.action_submit()
+            rows |= row
+        self.keep('expense_claims', rows.with_env(self.env))
+
     def site_controls(self):
         Case = self.by('technical_engineer')['jakh.assurance.case']
         project = self.env['project.project'].search([('company_id', '=', self.company.id), ('name', 'like', 'Marina Gate')], limit=1)
@@ -482,7 +535,8 @@ class Examples(Workshop):
 
     def run(self):
         for step in (self.salaries, self.settings, self.leave, self.payroll, self.settlements, self.spread, self.housing, self.documents, self.reviews,
-                     self.midday, self.nationals, self.letters, self.clauses, self.enquiries, self.site_controls, self.reports, self.health):
+                     self.midday, self.nationals, self.letters, self.clauses, self.enquiries, self.tenders, self.quotations, self.expense_claims,
+                     self.site_controls, self.reports, self.health):
             step()
             self.env.flush_all()
             print('PEOPLE', step.__name__, flush=True)

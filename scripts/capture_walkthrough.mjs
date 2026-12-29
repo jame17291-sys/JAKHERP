@@ -35,7 +35,7 @@ async function shoot(page, screen, language) {
         page.jakhLabel = label;
         await page.setViewportSize({width, height: width < 600 ? 844 : 900});
         await page.goto(`${base}/odoo/action-${screen.action}`);
-        await page.waitForSelector('.o_action_manager .o_view_controller, .o_action_manager > .o_action > *', {timeout: 30000});
+        await page.waitForSelector('.o_action_manager .o_view_controller, .o_action_manager > .o_action > *, .modal .o_form_view', {timeout: 30000});
         if (screen.group) for (const head of await page.locator('.o_group_header').all()) await head.click();
         if (screen.open) {
             if (screen.search) {
@@ -53,6 +53,7 @@ async function shoot(page, screen, language) {
         }
         if (screen.scroll) await page.locator(screen.scroll).first().scrollIntoViewIfNeeded();
         await page.waitForTimeout(700);
+        await page.waitForSelector('.o_loading_indicator', {state: 'hidden', timeout: 20000}).catch(() => {});
         const seen = await page.evaluate(() => ({
             over: document.documentElement.scrollWidth - window.innerWidth,
             wide: [...document.querySelectorAll('.o_form_view .o_form_sheet_bg, .o_form_view .o_form_sheet')]
@@ -74,7 +75,7 @@ const browser = await chromium.launch();
 const people = [...new Set(screens.map(screen => screen.person))];
 for (const language of arg('lang', 'en,ar').split(',')) {
     for (const person of people) {
-        const context = await browser.newContext({timezoneId: 'Asia/Dubai'});
+        const context = await browser.newContext({timezoneId: 'Asia/Dubai', deviceScaleFactor: 2});
         const page = await context.newPage();
         page.on('pageerror', error => problems.push(`${page.jakhLabel}: ${error.message.slice(0, 200)}`));
         await page.goto(base + '/web/login');

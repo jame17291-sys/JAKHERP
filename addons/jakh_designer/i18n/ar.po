@@ -40,6 +40,7 @@ msgstr "حقل محدد في التقرير غير متاح لصلاحياتك."
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
 #: code:addons/jakh_designer/static/src/designer.xml:0
 msgid "Access"
 msgstr "الوصول"
@@ -52,6 +53,7 @@ msgstr "السجلات المحاسبية للقراءة فقط في منشئ ا
 
 #. module: jakh_designer
 #. odoo-javascript
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__action_id
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "Action"
 msgstr "الإجراء"
@@ -118,12 +120,14 @@ msgstr "عدّل مسؤول آخر هذا التصميم. أعد التحميل 
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "At least"
 msgstr "على الأقل"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "At most"
 msgstr "على الأكثر"
@@ -220,6 +224,13 @@ msgstr "اختر إحدى الشركات المحددة لديك."
 #. module: jakh_designer
 #. odoo-javascript
 #. odoo-python
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__company_id
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation_receipt__company_id
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_design__company_id
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_report__company_id
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_revision__company_id
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__company_id
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen_revision__company_id
 #: code:addons/jakh_designer/models/reporting.py:0
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "Company"
@@ -251,6 +262,7 @@ msgstr "يمكن استخدام «يحتوي على» مع الأعمدة الن
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "Contains text"
 msgstr "يحتوي على نص"
@@ -293,6 +305,7 @@ msgstr "معلومات مخصصة"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
 #: code:addons/jakh_designer/static/src/designer.js:0
 msgid "Date"
 msgstr "التاريخ"
@@ -323,6 +336,7 @@ msgstr "تعطيل"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_revision__operation__disable
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "Disabled"
 msgstr "معطل"
@@ -335,6 +349,7 @@ msgstr "لا يساوي"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
 #: code:addons/jakh_designer/static/src/designer.xml:0
 msgid "Draft saved"
 msgstr "تم حفظ المسودة"
@@ -399,6 +414,7 @@ msgstr "تفعيل هذه القاعدة"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__enabled
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "Enabled"
 msgstr "مفعل"
@@ -501,6 +517,7 @@ msgstr "عوامل التصفية"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
 #: code:addons/jakh_designer/static/src/designer.xml:0
 msgid "Financial data role only"
 msgstr "صلاحية البيانات المالية فقط"
@@ -525,6 +542,7 @@ msgstr "تمت استعادة تخطيط النموذج مع الاحتفاظ ب
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "Greater than"
 msgstr "أكبر من"
@@ -614,6 +632,7 @@ msgstr ""
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "Less than"
 msgstr "أقل من"
@@ -626,12 +645,14 @@ msgstr "نص طويل"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "Move column earlier"
 msgstr "نقل العمود إلى موضع سابق"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "Move column later"
 msgstr "نقل العمود إلى موضع لاحق"
@@ -729,6 +750,9 @@ msgstr "أحدث السجلات أولاً"
 #. module: jakh_designer
 #. odoo-javascript
 #. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+#: code:addons/jakh_designer/static/src/builders.xml:0
+#: code:addons/jakh_designer/static/src/designer.xml:0
 #: code:addons/jakh_designer/models/reporting.py:0
 #: code:addons/jakh_designer/static/src/builders.js:0
 msgid "No"
@@ -784,6 +808,7 @@ msgstr "فتح التصميم"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
 #: code:addons/jakh_designer/static/src/designer.xml:0
 msgid "Open records"
 msgstr "فتح السجلات"
@@ -1058,6 +1083,7 @@ msgstr "حفظ القاعدة معطلة"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
 #: code:addons/jakh_designer/static/src/designer.xml:0
 msgid "Save draft"
 msgstr "حفظ المسودة"
@@ -1110,6 +1136,7 @@ msgstr "اختر ما يصل إلى 12 عموداً. استخدم الأسهم �
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "Selected columns"
 msgstr "الأعمدة المحددة"
@@ -1130,6 +1157,8 @@ msgstr "تغيّر الحقل المحدد"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+#: code:addons/jakh_designer/static/src/studio_home.xml:0
 #: code:addons/jakh_designer/static/src/builders.xml:0
 #: code:addons/jakh_designer/static/src/designer.xml:0
 msgid "Settings administrators"
@@ -1173,6 +1202,8 @@ msgstr "لم يعد تصميم النموذج موجوداً."
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.js:0
+#: code:addons/jakh_designer/static/src/studio_home.js:0
 #: code:addons/jakh_designer/static/src/builders.js:0
 #: code:addons/jakh_designer/static/src/designer.js:0
 msgid "The operation could not be completed."
@@ -1255,6 +1286,8 @@ msgstr "المحفز"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+#: model_terms:ir.ui.view,arch_db:jakh_designer.report_document
 #: code:addons/jakh_designer/static/src/builders.xml:0
 #: code:addons/jakh_designer/static/src/designer.xml:0
 msgid "UTC"
@@ -1262,6 +1295,9 @@ msgstr "UTC"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+#: code:addons/jakh_designer/static/src/screens.js:0
+#: code:addons/jakh_designer/static/src/screens.xml:0
 #: code:addons/jakh_designer/static/src/designer.xml:0
 msgid "Unsaved changes"
 msgstr "تغييرات غير محفوظة"
@@ -1335,6 +1371,10 @@ msgstr "المستخدمون المسموح لهم بالوصول إلى الس�
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_design__version
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_report__version
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__version
 #: code:addons/jakh_designer/static/src/designer.xml:0
 msgid "Version"
 msgstr "الإصدار"
@@ -1366,6 +1406,9 @@ msgstr "عدد صحيح"
 #. module: jakh_designer
 #. odoo-javascript
 #. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+#: code:addons/jakh_designer/static/src/builders.xml:0
+#: code:addons/jakh_designer/static/src/designer.xml:0
 #: code:addons/jakh_designer/models/reporting.py:0
 #: code:addons/jakh_designer/static/src/builders.js:0
 msgid "Yes"
@@ -1379,6 +1422,7 @@ msgstr "قواعدك"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.xml:0
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "of"
 msgstr "من"
@@ -1525,6 +1569,7 @@ msgstr "تحتاج حقول المبالغ إلى نموذج له عملته ا�
 #. module: jakh_designer
 #. odoo-javascript
 #. odoo-python
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation_receipt__status
 #: code:addons/jakh_designer/static/src/designer.js:0
 #: code:addons/jakh_designer/models/screens.py:0
 msgid "Status"
@@ -1586,6 +1631,7 @@ msgstr "إلزامي"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
 #: code:addons/jakh_designer/static/src/designer.xml:0
 msgid "Condition field"
 msgstr "حقل الشرط"
@@ -1637,6 +1683,7 @@ msgstr "تُطبَّق الشاشة على قاعدة بيانات هذا الع
 
 #. module: jakh_designer
 #. odoo-javascript
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen_revision__screen_id
 #: code:addons/jakh_designer/static/src/screens.xml:0
 msgid "Screen"
 msgstr "الشاشة"
@@ -1680,6 +1727,8 @@ msgstr "القائمة مخفية"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_revision__operation__publish
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_screen_revision__operation__publish
 #: code:addons/jakh_designer/static/src/screens.xml:0
 #: code:addons/jakh_designer/static/src/screens.js:0
 msgid "Published"
@@ -1711,6 +1760,7 @@ msgstr "تسمية عنوان السجل"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__menu_id
 #: code:addons/jakh_designer/static/src/screens.xml:0
 msgid "Menu"
 msgstr "القائمة"
@@ -1801,6 +1851,7 @@ msgstr "إظهار القائمة"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
 #: code:addons/jakh_designer/static/src/screens.xml:0
 msgid "History"
 msgstr "السجل"
@@ -1873,6 +1924,10 @@ msgstr "سمِّ الشاشة بما بين 1 و100 حرف."
 
 #. module: jakh_designer
 #. odoo-python
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__name
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_design__name
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_report__name
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__name
 #: code:addons/jakh_designer/models/screens.py:0
 msgid "Name"
 msgstr "الاسم"
@@ -1990,6 +2045,8 @@ msgstr "لا يمكن إعادة تسمية الحقل “%s” في هذا ال
 
 #. module: jakh_designer
 #. odoo-python
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_revision__number
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen_revision__number
 #: code:addons/jakh_designer/models/screens.py:0
 msgid "Number"
 msgstr "الرقم"
@@ -3957,6 +4014,7 @@ msgstr "· مرتبط"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.js:0
 #: model:ir.actions.client,name:jakh_designer.action_automation_builder
 #: model:ir.ui.menu,name:jakh_designer.menu_automation_builder
 #: code:addons/jakh_designer/static/src/builders.xml:0
@@ -3965,6 +4023,7 @@ msgstr "منشئ الأتمتة"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.js:0
 #: model:ir.actions.client,name:jakh_designer.action_designer
 #: model:ir.ui.menu,name:jakh_designer.menu_designer
 #: code:addons/jakh_designer/static/src/designer.xml:0
@@ -3973,6 +4032,7 @@ msgstr "مصمم النماذج"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.js:0
 #: model:ir.actions.client,name:jakh_designer.action_report_builder
 #: model:ir.ui.menu,name:jakh_designer.menu_report_builder
 #: code:addons/jakh_designer/static/src/builders.xml:0
@@ -3982,8 +4042,312 @@ msgstr "منشئ التقارير"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.js:0
 #: model:ir.actions.client,name:jakh_designer.action_screen_builder
 #: model:ir.ui.menu,name:jakh_designer.menu_screen_builder
 #: code:addons/jakh_designer/static/src/screens.xml:0
 msgid "Screen builder"
 msgstr "منشئ الشاشات"
+
+#. module: jakh_designer
+#: model_terms:ir.ui.view,arch_db:jakh_designer.report_document
+msgid ". Narrow the filters to include the complete result."
+msgstr ". ضيّق التصفية ليشمل العرض كل النتائج."
+
+#. module: jakh_designer
+#: model:ir.model.constraint,message:jakh_designer.constraint_jakh_designer_design_one_per_model
+msgid "A model already has a form design."
+msgstr "لهذا النموذج تصميم موجود."
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__access_record_ids
+msgid "Access Record"
+msgstr "سجل الوصول"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__activation
+msgid "Activation"
+msgstr "التفعيل"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_design__base_view_id
+msgid "Base View"
+msgstr "العرض الأساسي"
+
+#. module: jakh_designer
+#: model:ir.module.module,summary:base.module_jakh_designer
+msgid ""
+"Controlled forms, custom screens, operational reports and owner-scoped "
+"automations"
+msgstr "نماذج مضبوطة وشاشات مخصصة وتقارير تشغيلية وأتمتة ضمن صلاحيات المالك"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__create_uid
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation_receipt__create_uid
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_design__create_uid
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_report__create_uid
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_revision__create_uid
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__create_uid
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen_revision__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__create_date
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation_receipt__create_date
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_design__create_date
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_report__create_date
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_revision__create_date
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__create_date
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen_revision__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__cron_id
+msgid "Cron"
+msgstr "مهمة مجدولة"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__cursor_id
+msgid "Cursor"
+msgstr "المؤشر"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__cursor_at
+msgid "Cursor At"
+msgstr "وقت المؤشر"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__definition
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen_revision__definition
+msgid "Definition"
+msgstr "التعريف"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_revision__design_id
+msgid "Design"
+msgstr "التصميم"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_design__draft_layout
+msgid "Draft Layout"
+msgstr "مسودة التخطيط"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__form_view_id
+msgid "Form View"
+msgstr "عرض النموذج"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__hidden
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_screen_revision__operation__hide
+msgid "Hidden"
+msgstr "مخفي"
+
+#. module: jakh_designer
+#: model:ir.model,name:jakh_designer.model_jakh_designer_automation_receipt
+msgid "JAKH Automation Delivery Audit"
+msgstr "سجل تنفيذ الأتمتة"
+
+#. module: jakh_designer
+#: model:ir.model,name:jakh_designer.model_jakh_designer_automation
+msgid "JAKH Controlled Automation Rule"
+msgstr "قاعدة أتمتة مضبوطة"
+
+#. module: jakh_designer
+#: model:ir.model,name:jakh_designer.model_jakh_designer_design
+msgid "JAKH Controlled Form Design"
+msgstr "تصميم نموذج مضبوط"
+
+#. module: jakh_designer
+#: model:ir.actions.report,name:jakh_designer.action_designer_report
+msgid "JAKH Custom Report"
+msgstr "تقرير مخصص"
+
+#. module: jakh_designer
+#: model:ir.model,name:jakh_designer.model_jakh_designer_screen
+msgid "JAKH Custom Screen"
+msgstr "شاشة مخصصة"
+
+#. module: jakh_designer
+#: model:ir.model,name:jakh_designer.model_jakh_designer_screen_revision
+msgid "JAKH Custom Screen Publication Audit"
+msgstr "سجل نشر الشاشات المخصصة"
+
+#. module: jakh_designer
+#: model:ir.module.module,shortdesc:base.module_jakh_designer
+msgid "JAKH Designer"
+msgstr "مصمم JAKH"
+
+#. module: jakh_designer
+#: model:ir.model,name:jakh_designer.model_jakh_designer_revision
+msgid "JAKH Form Publication Audit"
+msgstr "سجل نشر النماذج"
+
+#. module: jakh_designer
+#: model:ir.model,name:jakh_designer.model_jakh_designer_report
+msgid "JAKH Permission Aware Report Definition"
+msgstr "تعريف تقرير يراعي الصلاحيات"
+
+#. module: jakh_designer
+#: model:ir.model,name:jakh_designer.model_jakh_designer_screen_record
+msgid "JAKH custom screen record"
+msgstr "سجل شاشة مخصصة"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__last_error
+msgid "Last Error"
+msgstr "آخر خطأ"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__last_run
+msgid "Last Run"
+msgstr "آخر تشغيل"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__write_uid
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation_receipt__write_uid
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_design__write_uid
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_report__write_uid
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_revision__write_uid
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__write_uid
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen_revision__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__write_date
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation_receipt__write_date
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_design__write_date
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_report__write_date
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_revision__write_date
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__write_date
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen_revision__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_revision__layout
+msgid "Layout"
+msgstr "التخطيط"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__list_view_id
+msgid "List View"
+msgstr "عرض القائمة"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_revision__operation
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen_revision__operation
+msgid "Operation"
+msgstr "العملية"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__owner_id
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_report__owner_id
+msgid "Owner"
+msgstr "المالك"
+
+#. module: jakh_designer
+#: model:ir.model,name:jakh_designer.model_report_jakh_designer_report_document
+msgid "Permission Aware JAKH Report Output"
+msgstr "ناتج تقرير يراعي الصلاحيات"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__published_definition
+msgid "Published Definition"
+msgstr "التعريف المنشور"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_design__published_revision_id
+msgid "Published Revision"
+msgstr "الإصدار المنشور"
+
+#. module: jakh_designer
+#: model_terms:ir.ui.view,arch_db:jakh_designer.report_document
+msgid ""
+"Record permissions and the selected company are applied. This report does "
+"not approve or post transactions."
+msgstr ""
+"تُطبق صلاحيات السجلات والشركة المختارة. لا يعتمد هذا التقرير أي معاملة ولا "
+"يرحّلها."
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_design__registered_fields
+msgid "Registered Fields"
+msgstr "الحقول المسجلة"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation_receipt__resource_id
+msgid "Resource"
+msgstr "المورد"
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_revision__operation__revert
+msgid "Reverted"
+msgstr "تم التراجع عنه"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_design__revision_ids
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__revision_ids
+msgid "Revision"
+msgstr "الإصدار"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation_receipt__rule_id
+msgid "Rule"
+msgstr "القاعدة"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_screen__search_view_id
+msgid "Search View"
+msgstr "عرض البحث"
+
+#. module: jakh_designer
+#: model_terms:ir.ui.view,arch_db:jakh_designer.report_document
+msgid "Showing the first"
+msgstr "يعرض أول"
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_screen_revision__operation__show
+msgid "Shown"
+msgstr "ظاهر"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation_receipt__signature
+msgid "Signature"
+msgstr "التوقيع"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__spec
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_report__spec
+msgid "Spec"
+msgstr "المواصفة"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__target_model
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_design__target_model
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_report__target_model
+msgid "Target Model"
+msgstr "النموذج المستهدف"
+
+#. module: jakh_designer
+#: model:ir.model.constraint,message:jakh_designer.constraint_jakh_designer_automation_receipt_delivery_unique
+msgid "This trigger was already processed."
+msgstr "تمت معالجة هذا الحدث من قبل."
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation_receipt__token
+msgid "Token"
+msgstr "الرمز"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_revision__view_id
+msgid "View"
+msgstr "العرض"
+
+#. module: jakh_designer
+#: model_terms:ir.ui.view,arch_db:jakh_designer.report_document
+msgid "records of"
+msgstr "سجلات من"

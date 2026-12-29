@@ -71,6 +71,9 @@ historical release-bound launcher receipts do not identify the latest candidate.
 
 ## 3. Their system (customer with JAKH)
 
+Work through [the set-up checklist](CUSTOMER-SETUP-CHECKLIST.md) first. It has the order of the company set-up, the people
+needed for each decision and the backup and restore schedule.
+
 - [ ] Owner signs in with the initial password delivered privately, changes it.
 - [ ] Legal entity details, logo, fiscal year, taxes checked against their adviser.
 - [ ] Agreed features and approval workflows configured against the implementation
