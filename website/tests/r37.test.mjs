@@ -33,7 +33,7 @@ test('each approved video sits on its own page, waits for a press and has both s
 
 test('every video, cover and subtitle file is in the build, small enough for a phone and in step', async () => {
   const files = (await readdir(`${dist}assets`)).filter(name => name.startsWith('video-'));
-  assert.equal(files.length, 40);
+  assert.equal(files.length, 60, 'ten videos, ten covers, and both cuts of the twenty subtitle files (cached pages still ask for the first)');
   for (const name of Object.values(PAGES).flat()) {
     const video = await readFile(`${dist}assets/video-${name}-20261229.mp4`);
     assert.equal(video.toString('latin1', 4, 8), 'ftyp', name);
@@ -41,9 +41,10 @@ test('every video, cover and subtitle file is in the build, small enough for a p
     assert.ok(video.length < 4 * 1024 * 1024, `${name}: ${video.length} bytes`);
     const times = {};
     for (const locale of ['en', 'ar']) {
-      const text = await readFile(`${dist}assets/video-${name}-${locale}-20261229.vtt`, 'utf8');
+      const text = await readFile(`${dist}assets/video-${name}-${locale}-20261229-2.vtt`, 'utf8');
       assert.match(text, /^WEBVTT\n\n/, name);
-      const cues = [...text.matchAll(/(\d\d):(\d\d\.\d{3}) --> (\d\d):(\d\d\.\d{3})\n(.+)/g)].map(m => [m[1] * 60 + Number(m[2]), m[3] * 60 + Number(m[4]), m[5]]);
+      const cues = [...text.matchAll(/(\d\d):(\d\d\.\d{3}) --> (\d\d):(\d\d\.\d{3}) line:0\n(.+)/g)].map(m => [m[1] * 60 + Number(m[2]), m[3] * 60 + Number(m[4]), m[5]]);
+      assert.equal(cues.length, text.split('-->').length - 1, `${name} ${locale}: every subtitle sits at the top (R38)`);
       cues.forEach(([start, end, line], i) => {
         assert.ok(end - start > 0.7 && start >= (cues[i - 1]?.[1] ?? 0), `${name} ${locale} cue ${i + 1}`);
         assert.equal(/[\u0621-\u064a]/.test(line), locale === 'ar', `${name} ${locale}: ${line}`);
