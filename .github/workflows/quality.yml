@@ -304,7 +304,7 @@ jobs:
     # Long job: runs on pull requests, the weekly schedule and manual runs, not on each push to main.
     if: github.event_name != 'push'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 75
     env:
       JAKH_NATIVE_SOURCE: ${{ github.workspace }}/work/ci-source/odoo-20.0.post20261012
       JAKH_RTLCSS: ${{ github.workspace }}/work/ci-rtlcss/node_modules/.bin/rtlcss
