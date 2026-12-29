@@ -17,7 +17,7 @@ test('the menu keeps its Product links and has no Countries section', async () =
     const html = await readFile(join(dist, pageFile(route)), 'utf8');
     const menu = html.match(/<div class="nav-dropdown" id="nav-platform"[^>]*>([\s\S]*?)<\/div>/)[1];
     assert.deepEqual([...menu.matchAll(/<p class="nav-heading">([^<]*)<\/p>/g)].map(match => match[1]), [route.locale === 'ar' ? 'المنتج' : 'Product'], route.path);
-    assert.equal((menu.match(/<a /g) || []).length, 9, route.path);
+    assert.equal((menu.match(/<a /g) || []).length, 8, route.path);
     assert.doesNotMatch(html, RETIRED, route.path);
   }
 });

@@ -294,3 +294,5 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
   the same markets. Keep the forwards. `tests/country-pages.test.mjs` fails if a menu, page, sitemap or Ask JAKH answer links one.
 - Unchanged: the country choices in the demo and partner forms, the Ask JAKH answer about Saudi Arabia (it now links to the Platform
   page) and the market names in titles and copy. The old pages' CSS rules stay, so R36 serves R35's CSS file unchanged.
+- R36 retains R35's main JS and vendor chunk and reads its parent image from R35's receipts (`accepted_parent` in
+  `deploy/release/website_release_r36.py`). Before the release after R36, retain R36's main JS and vendor chunk (`index-BWdyAA1H.js`, `vendor-Y1CFmdPF.js`).
