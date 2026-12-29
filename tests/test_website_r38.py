@@ -87,8 +87,9 @@ class WebsiteR38(unittest.TestCase):
         self.assertEqual(len(added), 22, 'plus the new main script and stylesheet')
         for name in R37_MAIN:
             self.assertEqual(manifest['files'][name], parent['files'][name], name)
-        for key in ('runtime_lock_sha256', 'runtime_files', 'server_files', 'gateway_map_sha256'):
+        for key in ('runtime_lock_sha256', 'runtime_files', 'server_files'):
             self.assertEqual(manifest[key], parent[key], key)
+        self.assertNotEqual(manifest['gateway_map_sha256'], parent['gateway_map_sha256'], 'the route map names every file, so new files need a new map')
         self.assertEqual(manifest['expect_headers'], {**parent['expect_headers'], R38.VIDEO: R38.VIDEO_HEADERS, R38.SUBTITLES: R38.SUBTITLE_HEADERS})
         for path, text in R38.EXPECT_TEXT.items():
             self.assertEqual(manifest['expect_text'][path], text)
