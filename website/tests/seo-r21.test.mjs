@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { ORIGIN, ROUTES, pageFile } from '../scripts/site-routes.mjs';
 import { SITE_ICONS, shareImagePath } from '../scripts/page-seo.mjs';
+import { pageLabel } from '../src/page-labels.js';
 import { copy } from '../src/site-copy.js';
 
 const dist = fileURLToPath(new URL('../dist/client/', import.meta.url));
@@ -58,7 +59,10 @@ test('breadcrumb data uses the visible short labels, not full page titles', asyn
     assert.equal(trail[0].item, `${ORIGIN}/${route.locale}/`, route.path);
     if (route.kind === 'article') assert.equal(trail[1].name, labels.resources, route.path);
     if (route.kind === 'workflow') assert.equal(trail[1].name, labels.solutions, route.path);
-    if (route.key !== 'home') assert.equal(trail.at(-1).name, route.title, route.path);
+    if (route.key !== 'home') {
+      assert.equal(trail.at(-1).name, pageLabel(route), route.path);
+      if (route.kind !== 'article') assert.ok(pageLabel(route).length <= 40 && !/[|:$]/.test(pageLabel(route)), `${route.path}: ${pageLabel(route)}`);
+    }
     trail.forEach((crumb, index) => assert.equal(crumb.position, index + 1, route.path));
   }
 });

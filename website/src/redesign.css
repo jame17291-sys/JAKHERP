@@ -253,7 +253,7 @@ img[srcset]{max-width:min(100%,1280px);height:auto}
 .pricing-ladder .ladder-total{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
 @media(max-width:1100px){.pricing-teaser{grid-template-columns:1fr;gap:26px}}
 @media(max-width:640px){.pricing-teaser{padding-bottom:48px}.pricing-ladder{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pricing-ladder li{padding:16px 13px}.pricing-ladder strong bdi{font-size:28px}}
-/* Menu section headings (27 November 2026): Product and Countries in the Platform menu. */
+/* Menu section heading (27 November 2026): Product in the Platform menu. */
 .nav-dropdown .nav-heading{margin:0;padding:12px 15px 4px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .nav-dropdown .nav-heading:not(:first-child){margin-top:6px;border-top:1px solid var(--line);padding-top:14px}
 html[dir=rtl] .nav-dropdown .nav-heading{letter-spacing:0}
@@ -339,12 +339,11 @@ html[dir=rtl] .nav-dropdown .nav-heading{letter-spacing:0}
 @media(max-width:1100px){.partner-step-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.partner-commission,.partner-panels{grid-template-columns:1fr;gap:30px}.partner-panels .enquiry-aside,.partner-panels .partner-panel{grid-column:1;grid-row:auto}}
 @media(max-width:700px){.partner-highlights,.partner-role-grid,.partner-step-list{grid-template-columns:1fr}.partner-rules>div{grid-template-columns:1fr;gap:4px}.partner-panel{padding:24px 18px}.partner-forms{padding-block:44px 52px}.partner-tabs{display:flex}.partner-tabs button{flex:1 1 auto}}
-/* Header (owner, 3 December 2026): "DEMO request" and, beside it, "Become a partner" as the quieter button. */
-.header-partner{font-size:13px;padding:12px 17px;min-height:44px;white-space:nowrap;background:transparent;color:var(--teal-dark);border-color:var(--teal)}
-.header-partner:hover,.header-partner[aria-current="page"]{background:#e5eee7;color:var(--teal-dark);border-color:var(--teal)}
-.mobile-partner{display:none}
-@media(max-width:1250px) and (min-width:1101px){.header-partner,.header-demo{padding-inline:12px}}
-@media(max-width:1100px){.header-partner{display:none}.mobile-partner{display:block}}
+/* Header (R37, 29 December 2026): "Request a demo" and, beside it, "Contact us" as the quieter button. */
+.header-contact{font-size:13px;padding:12px 17px;min-height:44px;white-space:nowrap;background:transparent;color:var(--teal-dark);border-color:var(--teal)}
+.header-contact:hover,.header-contact[aria-current="page"]{background:#e5eee7;color:var(--teal-dark);border-color:var(--teal)}
+@media(max-width:1250px) and (min-width:1101px){.header-contact,.header-demo{padding-inline:12px}}
+@media(max-width:1100px){.header-contact{display:none}}
 /* Website assistant (R23): a floating button and a chat panel, bottom corner on the reading side's end. */
 .chat{position:fixed;inset-inline-end:20px;bottom:20px;z-index:60;font-size:15px}
 .chat-launcher{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--teal);color:#fff;font:inherit;font-weight:650;box-shadow:0 10px 28px #183d3933;cursor:pointer}
@@ -395,3 +394,23 @@ html[dir=rtl] .nav-dropdown .nav-heading{letter-spacing:0}
 .workflow-guide h3{display:inline;font-size:inherit;line-height:1.4;margin:0}
 .workflow-guide ol{margin:0;padding:0 24px 16px;padding-inline-start:46px}
 .workflow-guide li+li{margin-block-start:8px}
+
+/* R37 (29 December 2026): walkthrough videos, phone close-ups and small layout faults. */
+.video-figure{margin:0;min-width:0}
+.video-figure video{display:block;width:100%;height:auto;aspect-ratio:9/16;border:1px solid #cfdcd2;border-radius:14px;background:#dfeae2;object-fit:cover}
+.video-figure video::cue{font-size:15px;line-height:1.45}
+.video-figure figcaption{margin-top:10px;font-size:12px;line-height:1.6;color:var(--muted);text-align:center}
+.product-video{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:7%;align-items:center;margin-block:30px;padding:44px clamp(24px,6vw,90px);border-radius:14px;background:#eef2e9}
+.product-video .eyebrow{margin-bottom:14px}
+.product-video :is(h2,h3){font-size:clamp(27px,2.8vw,40px);line-height:1.2;letter-spacing:-.035em;margin:0 0 16px;max-width:560px}
+html[dir=rtl] .product-video :is(h2,h3){letter-spacing:0;line-height:1.5}
+.product-video>div>p:not(.eyebrow){font-size:17px;line-height:1.8;margin:0;max-width:520px}
+.why-layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.why-jakh .why-layout ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.product-video{grid-template-columns:minmax(0,1fr) 240px;gap:28px;padding:30px 24px}.why-layout{grid-template-columns:240px minmax(0,1fr)}.why-jakh .why-layout ul{grid-template-columns:1fr}}
+@media(max-width:640px){.product-video,.why-layout{grid-template-columns:minmax(0,1fr);gap:24px}.product-video{padding:28px 20px}.product-video>div>p:not(.eyebrow){font-size:16px}.video-figure{width:min(100%,290px);margin-inline:auto}}
+/* The pale band behind an inner page's heading now runs the full width, so the heading no longer touches its edge. */
+.page-intro{box-shadow:0 0 0 100vmax #f2f5ee;clip-path:inset(0 -100vmax);border-bottom:0}
+/* On a phone the chat button is a round icon and the footer leaves room for it, so it covers no text at the page end. */
+@media(max-width:640px){.chat-launcher{width:52px;height:52px;min-height:52px;padding:0;justify-content:center}.chat-launcher span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.site-footer{padding-bottom:86px}}
+@media print{.product-video,.video-figure{display:none}}

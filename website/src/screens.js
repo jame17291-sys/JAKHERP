@@ -26,3 +26,31 @@ export function screenImage(name, locale, sizes = SCREEN_SIZES) {
 
 /** The full-size (2x) file, for "view full size" links. */
 export const fullScreen = (name, locale) => `${base(name, locale)}-2560.webp`;
+
+// Phone close-ups (website R37, 29 December 2026): the full 1,280 px screens cannot be read on a phone, so narrow
+// screens get one part of the same capture instead. Each entry is [left, top, width, height] in CSS px of the
+// 1280x800 capture, English then Arabic. scripts/make-closeups.mjs cuts them from the 2x files.
+export const CLOSE_UP_STAMP = '20261229';
+export const CLOSE_UP_MEDIA = '(max-width: 640px)';
+export const CLOSE_UPS = Object.freeze({
+  portfolio: [[272, 256, 492, 436], [506, 256, 502, 470]],
+  plant: [[272, 256, 656, 356], [352, 256, 656, 360]],
+  documentation: [[608, 280, 632, 520], [40, 280, 632, 520]],
+  estimate: [[288, 220, 492, 432], [500, 536, 504, 258]],
+  'sales-order': [[276, 220, 496, 376], [508, 220, 496, 328]],
+  certificate: [[288, 348, 512, 400], [480, 312, 512, 394]],
+  materials: [[284, 220, 492, 352], [504, 220, 492, 336]],
+  'project-control': [[272, 256, 492, 436], [506, 256, 502, 470]],
+  'portfolio-health': [[772, 452, 488, 348], [20, 452, 488, 348]],
+  quality: [[284, 136, 592, 440], [404, 136, 592, 440]],
+  'data-centre': [[272, 300, 660, 336], [348, 300, 660, 336]],
+  'report-builder': [[296, 388, 712, 412], [272, 388, 712, 412]],
+  consultant: [[68, 176, 800, 380], [412, 176, 800, 380]],
+});
+
+/** <source> attributes for the phone close-up of a screenshot in this language. */
+export function closeUp(name, locale) {
+  const [, , width, height] = CLOSE_UPS[name][locale === 'ar' ? 1 : 0];
+  return { media: CLOSE_UP_MEDIA, srcSet: closeUpFile(name, locale), width, height };
+}
+export const closeUpFile = (name, locale) => `/assets/product-${name}-close${locale === 'ar' ? '-ar' : ''}-${CLOSE_UP_STAMP}.webp`;

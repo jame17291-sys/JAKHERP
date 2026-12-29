@@ -16,7 +16,7 @@ const PRICE_EN = `JAKH is priced per user, and **every app is included** in ever
 - Company, up to ${company.users} users: ${usd(company.price)} a month (${usd(company.rate)} per user)
 - Group, up to ${group.users} users: ${usd(group.price)} a month (${usd(group.rate)} per user)
 Extra users cost the pack's per-user rate, and you are always billed the cheaper total. Hosting is separate: Google bills your company directly for the server, and JAKH runs it.
-[Pricing and calculator](/en/pricing/) · [DEMO request](/en/demo/)`;
+[Pricing and calculator](/en/pricing/) · [Request a demo](/en/demo/)`;
 const PRICE_AR = `تُسعَّر JAKH لكل مستخدم، و**جميع التطبيقات مشمولة** في كل باقة:
 - البداية، حتى ${starter.users} مستخدمين: ${SOFTWARE_PRICE_USD} دولاراً للمستخدم شهرياً
 - الفريق، حتى ${team.users} مستخدماً: ${team.price} دولار شهرياً (${team.rate} دولارات للمستخدم)
@@ -51,14 +51,14 @@ export const FAQ_TOPICS = Object.freeze([
   ] },
   { id: 'start', title: ['Demo and getting started', 'العرض التوضيحي والبدء'], questions: [
     { id: 'demo', q: ['How do I get a demo?', 'كيف أحصل على عرض توضيحي؟'],
-      a: [`Send the DEMO request form and we reply **within one day** to agree a time. The call is a **45-minute** walk through the workflow you choose: an estimate handover, a purchase, a certificate or a cost review.
-[DEMO request](/en/demo/) · [Product tour](/en/product-tour/)`,
+      a: [`Send the **Request a demo** form and we reply **within one day** to agree a time. The call is a **45-minute** walk through the workflow you choose: an estimate handover, a purchase, a certificate or a cost review.
+[Request a demo](/en/demo/) · [Product tour](/en/product-tour/)`,
       `أرسل نموذج طلب العرض التوضيحي وسنرد **خلال يوم واحد** للاتفاق على موعد. المكالمة عرض لمدة **45 دقيقة** لمسار العمل الذي تختاره: تسليم دراسة أو عملية شراء أو مستخلص أو مراجعة تكلفة.
 [طلب عرض توضيحي](/en/demo/) · [جولة المنتج](/en/product-tour/)`],
       k: 'demo demonstration presentation meeting call see show trial book appointment عرض توضيحي تجربة موعد مكالمة اجتماع شاهد' },
     { id: 'try', q: ['Can I try it myself?', 'هل يمكنني تجربته بنفسي؟'],
       a: [`Yes. After the demo call you get **your own sign-in** to a sample contracting company in Dubai, with about a year of connected project history, for up to two weeks. You can switch between job titles, or see what a supplier or the consultant sees. The sample data is shared and reset every night, so please don't enter real business information.
-[DEMO request](/en/demo/)`,
+[Request a demo](/en/demo/)`,
       `نعم. بعد مكالمة العرض تحصل على **تسجيل دخول خاص بك** إلى شركة مقاولات تجريبية في دبي، مع سجل مشاريع مترابط لنحو عام، لمدة تصل إلى أسبوعين. يمكنك التنقل بين المسميات الوظيفية أو رؤية ما يراه المورد أو الاستشاري. البيانات التجريبية مشتركة ويُعاد ضبطها كل ليلة، لذا يرجى عدم إدخال معلومات أعمال حقيقية.
 [طلب عرض توضيحي](/en/demo/)`],
       k: 'try trial test free trial login sign in account sandbox explore myself تجربة جرب حساب تسجيل دخول بنفسي مجاني' },
@@ -82,19 +82,19 @@ export const FAQ_TOPICS = Object.freeze([
       `استورد جدول الكميات من Excel، وسعّر البنود **بتحليل الموارد**، واحتفظ بنسخ الدراسة، ثم سلّم الترسية إلى **ميزانية المشروع** مع ربطها بالدراسة.
 [المناقصات والتقدير](/en/solutions/tendering-estimating/)`],
       k: 'boq estimate estimating tender tendering pricing bid quantities rates build up resource handover award جدول كميات تقدير تسعير مناقصة عطاء دراسة ترسية' },
-    { id: 'certificates', q: ['How do certificates, variations and retention work?', 'كيف تعمل المستخلصات والتغييرات والمحتجزات؟'],
+    { id: 'certificates', q: ['How do certificates, variations and retention work?', 'كيف تعمل المستخلصات وأوامر التغيير والمحتجزات؟'],
       a: [`JAKH keeps measured work, **certificates**, **variations**, **retention** and advance recovery separate and traceable, from measurement to payment:
 - Client and subcontract retention are kept apart.
 - Approved variations that are not yet billed stay visible.
 - Subcontractors apply for payment, and clients respond, in their own portals.
 - Bank guarantees and bonds are tracked with their expiry dates.
 [Certificates and variations](/en/solutions/commercial-certificates-variations/)`,
-      `يحتفظ JAKH بالأعمال المقاسة و**المستخلصات** و**التغييرات** و**المحتجزات** واسترداد الدفعات المقدمة منفصلة وقابلة للتتبع، من القياس حتى الدفع:
+      `يحتفظ JAKH بالأعمال المقاسة و**المستخلصات** و**أوامر التغيير** و**المحتجزات** واسترداد الدفعات المقدمة منفصلة وقابلة للتتبع، من القياس حتى الدفع:
 - تبقى محتجزات العميل ومحتجزات مقاولي الباطن منفصلة.
-- تبقى التغييرات المعتمدة غير المفوترة ظاهرة.
+- تبقى أوامر التغيير المعتمدة غير المفوترة ظاهرة.
 - يقدّم مقاولو الباطن طلبات الدفع ويرد العملاء عبر بواباتهم.
 - تُتابع خطابات الضمان والكفالات مع تواريخ انتهائها.
-[المستخلصات والتغييرات](/en/solutions/commercial-certificates-variations/)`],
+[المستخلصات وأوامر التغيير](/en/solutions/commercial-certificates-variations/)`],
       k: 'certificate certificates ipc interim payment progress billing variation variations vo retention advance subcontract final account claim مستخلص مستخلصات شهادة دفعة تغيير تغييرات أوامر تغيير محتجزات دفعة مقدمة مقاول باطن حساب ختامي' },
     { id: 'cost', q: ['Can I see budget, actual and forecast cost?', 'هل أرى الميزانية والتكلفة الفعلية والمتوقعة؟'],
       a: [`Yes. Budget, commitments, actuals and **cost-to-complete** sit on one record, with the documents behind each total. There are **more than 80 reports**, including CVR, earned value and S-curve, WIP and a 13-week cash forecast, exportable to Excel or PDF.
@@ -146,9 +146,9 @@ export const FAQ_TOPICS = Object.freeze([
       k: 'arabic english language languages rtl bilingual translation عربي عربية انجليزي إنجليزية لغة لغتين ترجمة' },
     { id: 'saudi', q: ['Does it work in Saudi Arabia?', 'هل يعمل في السعودية؟'],
       a: [`Yes. A Saudi company runs with the **Saudi riyal**, the Saudi chart of accounts and **15% VAT**, plus Saudi employment records. ZATCA e-invoicing (Fatoora) is set up with each registered entity during implementation and accepted separately. UAE and Saudi companies can run side by side.
-[Saudi Arabia](/en/saudi-arabia/) · [GCC contractors](/en/gcc-contractors/)`,
+[The platform](/en/platform/)`,
       `نعم. تعمل الشركة السعودية **بالريال السعودي** ودليل الحسابات السعودي و**ضريبة القيمة المضافة 15%**، مع سجلات التوظيف السعودية. يُعدّ الربط مع الفوترة الإلكترونية لدى الزكاة والضريبة (فاتورة) لكل منشأة مسجلة أثناء التنفيذ ويُقبل بشكل منفصل. ويمكن تشغيل شركات إماراتية وسعودية جنباً إلى جنب.
-[السعودية](/en/saudi-arabia/) · [مقاولو الخليج](/en/gcc-contractors/)`],
+[المنصة](/en/platform/)`],
       k: 'saudi ksa riyal zatca fatoora e-invoicing vat gcc qiwa country countries multi company السعودية سعودي ريال الزكاة فاتورة فوترة إلكترونية ضريبة الخليج دول' },
     { id: 'access', q: ['How is access controlled?', 'كيف تُدار الصلاحيات؟'],
       a: [`Give each person a **job title**: 28 ready-to-use titles cover the usual contracting roles, and access follows the role, limited to the user's company and projects. Each user can add two-step sign-in, and nobody approves two steps of the same document.
@@ -209,8 +209,8 @@ JAKH handles the demos, implementation and support. Anyone can join: individuals
   ] },
   { id: 'contact', title: ['Talk to the team', 'تحدث مع الفريق'], questions: [
     { id: 'contact', q: ['How do I contact JAKH?', 'كيف أتواصل مع JAKH؟'],
-      a: [`Use the **contact form** for questions about the product, the subscription or your project, or the **DEMO request** for a guided demonstration. We reply within one day.
-[Contact us](/en/contact/) · [DEMO request](/en/demo/)`,
+      a: [`Use the **contact form** for questions about the product, the subscription or your project, or **Request a demo** for a guided demonstration. We reply within one day.
+[Contact us](/en/contact/) · [Request a demo](/en/demo/)`,
       `استخدم **نموذج التواصل** للأسئلة عن المنتج أو الاشتراك أو مشروعك، أو **طلب العرض التوضيحي** لعرض موجّه. نرد خلال يوم واحد.
 [تواصل معنا](/en/contact/) · [طلب عرض توضيحي](/en/demo/)`],
       k: 'contact email phone call talk sales support reach help whatsapp number address تواصل اتصال بريد هاتف رقم مبيعات دعم مساعدة واتساب عنوان' },

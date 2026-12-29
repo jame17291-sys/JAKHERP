@@ -1,3 +1,4 @@
+import { PAGE_VIDEOS, ProductVideo } from './product-video.jsx';
 import { ArrowRightIcon, CheckCircleIcon, EyeIcon, ListChecksIcon, LockIcon, ShieldCheckIcon, SparkleIcon, XCircleIcon } from '@phosphor-icons/react';
 import { pageById } from '../scripts/site-routes.mjs';
 
@@ -106,6 +107,7 @@ export function AiPage({ locale }) {
 
     <section className="container plant-section ai-block" id="review" aria-labelledby="ai-review-title">
       <div className="plant-heading"><p className="eyebrow ai-status">{t('Released · checks only', 'متاحة · فحوص فقط')}</p><h2 id="ai-review-title">{t('AI review: one button on every screen.', 'المراجعة بالذكاء الاصطناعي: زر واحد في كل شاشة.')}</h2><p>{t('Press it and JAKH runs its fixed checks on what you are looking at, then lists what needs attention, most serious first.', 'اضغطه فيشغّل JAKH فحوصه الثابتة على ما تنظر إليه، ثم يعرض ما يحتاج إلى انتباه، الأخطر أولاً.')}</p></div>
+      <ProductVideo name={PAGE_VIDEOS.ai} locale={locale} nested/>
       <div className="plant-grid ai-checks">{CHECKS.map(([title, body]) => <article key={title[0]}><h3>{pick(locale, title)}</h3><p>{pick(locale, body)}</p></article>)}</div>
       <List items={REVIEW_FACTS} locale={locale}/>
     </section>

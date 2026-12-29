@@ -13,8 +13,8 @@ export const ROUTES = Object.freeze(routeData.map(route => Object.freeze({ ...ro
 const byPath = new Map(ROUTES.map(route => [route.path, route]));
 const byId = new Map(ROUTES.map(route => [route.id, route]));
 
-if (ROUTES.length !== 80 || byPath.size !== ROUTES.length || byId.size !== ROUTES.length) {
-  throw new Error('Expected 80 unique canonical marketing pages.');
+if (ROUTES.length !== 72 || byPath.size !== ROUTES.length || byId.size !== ROUTES.length) {
+  throw new Error('Expected 72 unique canonical marketing pages.');
 }
 for (const route of ROUTES) {
   if (!LOCALES.includes(route.locale) || !new RegExp(`^/${route.locale}/(?:[a-z0-9-]+/)*$`).test(route.path)
@@ -39,6 +39,12 @@ for (const route of ROUTES) {
 // Platform page so bookmarks and search results keep working.
 for (const locale of LOCALES) {
   for (const from of [`/${locale}/whats-new`, `/${locale}/whats-new/`, `/${locale}/whats-new/index.html`]) aliases.set(from, `/${locale}/platform/`);
+}
+// Retired country pages (owner, 29 December 2026: no Countries menu and no country pages). Their old
+// addresses forward to the homepage in the same language, the page that names the same markets.
+export const RETIRED_COUNTRY_PAGES = Object.freeze(['gcc-contractors', 'saudi-arabia', 'egypt', 'middle-east']);
+for (const locale of LOCALES) for (const page of RETIRED_COUNTRY_PAGES) {
+  for (const from of [`/${locale}/${page}`, `/${locale}/${page}/`, `/${locale}/${page}/index.html`]) aliases.set(from, `/${locale}/`);
 }
 export const REDIRECTS = Object.freeze([...aliases].map(([from, to]) => Object.freeze({ from, to, status: 308 })));
 export function redirectFor(pathname) { return aliases.get(pathname) ?? null; }

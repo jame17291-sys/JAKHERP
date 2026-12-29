@@ -130,78 +130,6 @@ export const pageCallsToAction = {
       "target": "demo"
     }
   },
-  "egypt": {
-  "en": {
-    "label": "EGYPT",
-    "title": "Review an Egyptian project with us",
-    "body": "Check Egyptian requirements",
-    "action": "Discuss your setup",
-    "target": "contact",
-    "query": "?topic=implementation"
-  },
-  "ar": {
-    "label": "مصر",
-    "title": "راجع معنا مشروعك في مصر",
-    "body": "متطلبات العمل في مصر",
-    "action": "ناقش إعداد شركتك",
-    "target": "contact",
-    "query": "?topic=implementation"
-  }
-},
-  "middle-east": {
-  "en": {
-    "label": "MIDDLE EAST",
-    "title": "Discuss your regional rollout",
-    "body": "Plan by country",
-    "action": "Discuss your setup",
-    "target": "contact",
-    "query": "?topic=implementation"
-  },
-  "ar": {
-    "label": "الشرق الأوسط",
-    "title": "ناقش معنا خطة التشغيل الإقليمية",
-    "body": "خطة لكل دولة",
-    "action": "ناقش إعداد شركتك",
-    "target": "contact",
-    "query": "?topic=implementation"
-  }
-},
-  "saudi": {
-    "en": {
-      "label": "SAUDI SETUP",
-      "title": "Check what your Saudi company needs before go-live.",
-      "body": "ZATCA e-invoicing, GOSI and Mudad, Arabic documents and hosting: we go through each one with you.",
-      "action": "Discuss your setup",
-      "target": "contact",
-      "query": "?topic=implementation"
-    },
-    "ar": {
-      "label": "إعداد السعودية",
-      "title": "تحقق مما تحتاجه شركتك السعودية قبل التشغيل.",
-      "body": "الفوترة الإلكترونية والتأمينات الاجتماعية ومُدد والمستندات العربية والاستضافة: نراجع كل بند معك.",
-      "action": "ناقش إعدادك",
-      "target": "contact",
-      "query": "?topic=implementation"
-    }
-  },
-  "regional": {
-    "en": {
-      "label": "UAE SETUP",
-      "title": "Check what your company needs before go-live.",
-      "body": "Invoices, Arabic documents, currencies, connections and hosting requirements: we go through each one with you.",
-      "action": "Discuss your setup",
-      "target": "contact",
-      "query": "?topic=implementation"
-    },
-    "ar": {
-      "label": "إعداد الإمارات",
-      "title": "تحقق مما تحتاجه شركتك قبل التشغيل.",
-      "body": "الفواتير والمستندات العربية والعملات والربط ومتطلبات الاستضافة: نراجع كل بند معك.",
-      "action": "ناقش إعدادك",
-      "target": "contact",
-      "query": "?topic=implementation"
-    }
-  },
   "pricing": {
     "en": {
       "label": "ONE PRICE, EVERY APP",
@@ -377,7 +305,7 @@ export const workflowCallsToAction = {
     "ar": {
       "label": "احصل على مستحقاتك",
       "title": "تابع مستخلصاً واحداً من القياس حتى الدفع.",
-      "body": "الأعمال المقاسة والتغييرات والمحتجزات واسترداد الدفعة المقدمة، ثم الفاتورة والدفع.",
+      "body": "الأعمال المقاسة وأوامر التغيير والمحتجزات واسترداد الدفعة المقدمة، ثم الفاتورة والدفع.",
       "action": "اطلب عرضاً توضيحياً للمستخلصات"
     }
   },

@@ -88,12 +88,14 @@ class TestPublicationCandidate(unittest.TestCase):
         allowed = ['website/src/App.jsx', 'website/.npmrc', 'website/deploy/runtime/package.json',
                    'website/deploy/runtime/package-lock.json', 'website/public/assets/index-a1.js.br',
                    'website/public/assets/index-a1.css.gz', 'gateway/nginx.conf',
-                   'gateway/marketing-routes.conf', 'handover/operations/pending-review/fixes.patch']
+                   'gateway/marketing-routes.conf', 'handover/operations/pending-review/fixes.patch',
+                   'website/public/assets/video-meet-jakh-20261229.mp4', 'website/public/assets/video-stores-ar-20261229.vtt']
         for path in allowed:
             self.assertIsNone(publish.path_rejection(path), path)
         self.assertIsNone(publish.path_rejection('website/deploy/runtime', directory=True))
         rejected = ['website/deploy/runtime/server.conf', 'website/deploy/runtime/sessions/a.json',
                     'website/.env', 'website/server/.npmrc', 'website/public/data.sql.gz',
+                    'website/public/assets/video-customer-20261229.mp4', 'website/public/video-meet-jakh-20261229.mp4',
                     'website/public/assets/dump.gz', 'website/public/assets/nested/app.js.br',
                     'gateway/conf.d/private.conf', 'deploy/customer.conf', 'handover/secrets/owner',
                     'website/node_modules/vite/index.js', 'handover/pgdata/PG_VERSION']
