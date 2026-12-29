@@ -1,7 +1,7 @@
 # The whole picture: fabrication, quality and the demo release
 
 29 December 2026. This is the working plan. It lists what exists, what you asked for, what is missing and what I suggest at each step.
-**Built** means in `main` and tested on synthetic data. **Building** means I have started. **Next** means agreed and not started. **You** means only you can do it.
+**Built** means finished and tested on synthetic data. Steps 1 to 8 are on the branch of pull request 73 and reach `main` when you merge it. **You** means only you can do it.
 All suggestions below were accepted by the owner on 29 December 2026 and are part of the work. Section 5 lists the decisions taken for the questions that depend on people.
 Nothing in this plan is on demo.jakh.net yet.
 
@@ -10,14 +10,14 @@ Nothing in this plan is on demo.jakh.net yet.
 | Part | Status |
 |---|---|
 | Fabrication workshop from the Codex handover (28 December) | Built, in `main` since pull request 70 |
-| Fabrication as part of the one standard product (step 1) | Built on 29 December. Checks and result in section 6 |
+| Fabrication as part of the one standard product (step 1) | Built on 29 December. Checks and result in step 6 |
 | Late supplier prices, project account at site issue, stock kept for its project | Built, in `main`. The last one is off until a company switches it on |
-| Quality at receiving and in production | Partly there. Largest gap, first in line |
-| Make to order, make to stock | Next. Today every batch is project work with approved drawings |
-| Five workshop features (moulds, curing, labels, operator screen, cutting plans) | Next |
-| Demo examples for all new fields | Next |
-| Documentation with screenshots | Next, last on purpose, so it shows the final screens |
-| Release to demo.jakh.net | You run the server steps. I prepare and rehearse them |
+| Quality at receiving and in production | Built (steps 2 and 3) |
+| Make to order, make to stock, engineer to order | Built (step 4) |
+| Five workshop features (moulds, curing, labels, operator screen, cutting plans) | Built (step 5) |
+| Demo examples | Built. No menu that should have an example is empty |
+| Documentation with screenshots | Built. 129 screens in English and Arabic, guides for each role, a 20-minute demo script |
+| Release to demo.jakh.net | You run the server steps, see section 7 |
 
 ## 2. What the Codex handover contained
 
@@ -37,7 +37,7 @@ Its open points were decisions, not code. They are in section 5.
 
 ## 3. The work, step by step
 
-### Step 1. One product for the demo and for customers. Building
+### Step 1. One product for the demo and for customers. Built
 
 Fabrication was a separate option. It becomes a normal part of the product. demo.jakh.net gets the latest version with sample data. Every customer gets a separate, private, empty database on the same version.
 
@@ -47,7 +47,7 @@ Fabrication was a separate option. It becomes a normal part of the product. demo
 | Keep fabrication screens visible only to workshop roles | A contractor without a workshop should not see them |
 | Agree a release rhythm, for example monthly, with a tested way back | Customers will ask what changes and when |
 
-### Step 2. Quality at receiving. Next
+### Step 2. Quality at receiving. Built
 
 Goods arrive, and a control point says what must be checked. Until the check is done the goods sit in a hold area and nobody can use them.
 
@@ -116,9 +116,13 @@ You asked for failed goods to go to scrap. I advise the quarantine step in betwe
 | Check | Status |
 |---|---|
 | Latest `main`: whole-system tests, website, CRM and gateway | Passed |
-| Removing the module from a copy | Passed. No tables, fields or records of it stay behind |
-| Backup and restore, access rights by role | Repeated after steps 1 to 5, on the final version |
-| Server package | Built again at the end, from the final version |
+| Removing the module from a copy | Passed on the version before steps 2 to 5, not repeated: fabrication is now part of the product. No tables, fields or records of it stay behind |
+| All product tests on a clean installation | Passed: 1,874 tests in English and the same 1,874 in Arabic, no failure |
+| Backup and restore | Passed. The full sample company was restored as a separate system. All 1,252 tables and 325 stored files were identical |
+| Access rights by role | Passed. Compared with the previous version nobody lost access. Management, technical, quality and workshop roles can also read a few workshop records. Portal users and employees without a role reach none of the new records. Only finance, managers and the platform owner see the cost of poor quality |
+| Upgrade from the previous version | Passed on a test system, with the same access rights as a new installation |
+| New customer system | Passed. No sample records and no demo accounts. One receiving check is ready to use |
+| Server package | Built from this version by the checks on GitHub, including a new customer, their first sign-in and a restored backup |
 | Upgrade rehearsal on a copy of the real system | You run it on the server with my commands. I cannot reach it from here |
 
 ### Step 7. Demo data. Built
@@ -177,3 +181,16 @@ One thing stays with the owner: running the server steps. The project rules keep
 3. All tests in both languages, upgrade, backup and restore, access rights.
 4. Demo data, screenshots, documentation.
 5. You run the rehearsal and the release on the server.
+
+## 7. Your steps on the server
+
+The live demo does not change before step 6. Details and the first-time setup are in `deploy/release/README-demo-release.md`. A release tool looks after the way back at each step.
+
+1. Merge pull request 73 when its checks are green. Note the commit it creates on `main`.
+2. On the server: `sudo systemctl start jakh-backup-verify.service`, then `systemctl show jakh-backup-verify.service -p Result`. It must say `success`.
+3. In Cloud Shell, in a clean checkout of that commit: `python3 deploy/release/customer_image.py build`. It prints the image ID.
+4. `bash deploy/release/run_demo_release.sh ship <image ID>`, then `check 1`. Go on only when it says `READY`.
+5. `bash deploy/release/run_demo_release.sh rehearse 1`. This is the upgrade rehearsal on a copy of the real demo. It adds the new examples and prints a run name. Send me the output if it stops.
+6. `bash deploy/release/run_demo_release.sh start <run>`, outside 00:00 to 03:00 Dubai time. The demo shows a maintenance page for up to 55 minutes. At `PRIVATE READY`, run `preview <run>`, look at the screens, then `accept <run>` or `reject <run>`. Without an answer within 20 minutes everything goes back.
+
+What these tests do not show: the size and speed of the real demo, its own data, and a tablet or label printer in a real workshop.

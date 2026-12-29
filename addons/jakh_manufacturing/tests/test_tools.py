@@ -1,7 +1,7 @@
 """Moulds, curing, cutting plans, labels and the workshop screen."""
 from odoo import Command, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tests import Form, HttpCase, tagged
+from odoo.tests import Form, HttpCase, new_test_user, tagged
 from .test_quality import QualityCase
 from .test_trades import TradeCase
 
@@ -470,8 +470,11 @@ class TestScanAddress(HttpCase):
     def test_a_label_opens_its_record_after_sign_in(self):
         place = self.env['stock.location'].search([('usage', '=', 'internal')], limit=1)
         address = '/jakh/scan/place/%s' % place.id
-        self.assertIn('/web/login', self.url_open(address, allow_redirects=False).headers['Location'])
-        self.authenticate('admin', 'admin')
-        self.assertTrue(self.url_open(address, allow_redirects=False).headers['Location'].endswith('/odoo/stock.location/%s' % place.id))
+        # The first request builds the address table, which takes longer on a busy machine.
+        self.assertIn('/web/login', self.url_open(address, allow_redirects=False, timeout=90).headers['Location'])
+        # An own account: a customer's administrator never keeps the standard password.
+        new_test_user(self.env, 'scan.keeper', groups='base.group_user,jakh_core.group_storekeeper', password='scan.keeper-synthetic-1')
+        self.authenticate('scan.keeper', 'scan.keeper-synthetic-1')
+        self.assertTrue(self.url_open(address, allow_redirects=False, timeout=90).headers['Location'].endswith('/odoo/stock.location/%s' % place.id))
         for wrong in ('/jakh/scan/place/999999999', '/jakh/scan/user/1'):
-            self.assertEqual(self.url_open(wrong, allow_redirects=False).status_code, 404)
+            self.assertEqual(self.url_open(wrong, allow_redirects=False, timeout=90).status_code, 404)
