@@ -1,4 +1,5 @@
 """The fabrication workshop as part of the standard product: registers, guide and Arabic text."""
+import ast
 import json
 import unittest
 from pathlib import Path
@@ -38,6 +39,21 @@ class FabricationAddonTests(unittest.TestCase):
         self.assertEqual(stored, {name for name in excluded if name.startswith(prefix)})
         history = (ROOT / 'addons/jakh_core/chatter_history.py').read_text()
         self.assertEqual(tracked, set(re.findall(r"'(jakh\.(?:fabrication\.|curing)[a-z._]*)'", history)))
+
+    def test_screens_open_in_the_browser(self):
+        """Faults that only a real browser showed: this engine binds an input with t-model.proxy, and it sends the text
+        context of a model field to the server as text, which refuses it. A context belongs in the view."""
+        for path in (ROOT / 'addons').glob('jakh_*/static/src/**/*.xml'):
+            self.assertNotRegex(path.read_text(), r'\bt-model(?:\.(?!proxy)\w+)*=', path)
+            # A template sees the component only, never the browser's own functions.
+            self.assertNotRegex(path.read_text(), r'\bt-[\w.-]+="[^"]*(?<![\w.])(?:Number|String|Boolean|parseInt|parseFloat|JSON|document|Set|Map)\b[(.]', path)
+        for path in (ROOT / 'addons').glob('jakh_*/**/*.py'):
+            if 'tests' in path.parts:
+                continue
+            for node in ast.walk(ast.parse(path.read_text())):
+                if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == 'Many2one':
+                    self.assertFalse([key for key in node.keywords if key.arg == 'context' and isinstance(key.value, ast.Constant)],
+                                     '%s:%s' % (path, node.lineno))
 
     def test_workshop_guide_matches_the_screens(self):
         """Both languages stay paired, and every bold label is the exact label a person sees."""

@@ -119,6 +119,20 @@ print(json.dumps({'runtime_manifest_sha256': hashlib.sha256(data).hexdigest(),
 '''
 
 
+# The sample records of the new screens, added on the copy as the platform owner (never as superuser).
+EXAMPLES_DONE = 'JAKH EXAMPLES %s DONE'
+EXAMPLES_START = r'''import json, sys
+sys.path.insert(0, '/run/demo-scripts')
+company = json.loads(env['ir.config_parameter'].sudo().get_str('jakh.sales_demo.manifest'))['company_id']
+owners = env.ref('jakh_core.group_platform_owner').sudo().user_ids.filtered(
+    lambda user: user.active and company in user.company_ids.ids).sorted('id')
+owner = env(user=owners[0].id, su=False, context=dict(env.context, allowed_company_ids=[company]))
+import demo_workshop
+'''
+EXAMPLES = {'run': EXAMPLES_START + "demo_workshop.run(owner, commit=True)\nprint('JAKH EXAMPLES' + ' run DONE')\n",
+            'verify': EXAMPLES_START + "demo_workshop.verify(owner)\nprint('JAKH EXAMPLES' + ' verify DONE')\n"}
+
+
 class Hold(RuntimeError):
     """A check failed: stop (and, once the switch-over has begun, put everything back)."""
 
@@ -213,6 +227,18 @@ def accounts_ok(before, after, new_users, new_groups):
         return False
     old_groups, groups = set(map(tuple, before['groups'])), set(map(tuple, after['groups']))
     return old_groups <= groups and all(uid in new_users or gid in new_groups for uid, gid in groups - old_groups)
+
+
+def examples_ok(before, after):
+    """The sample records only add: earlier invoices are the same and no table is smaller. Earlier accounts
+    keep their sign-in, companies and memberships. Accounts that were added are checked by the caller."""
+    known = set(before['accounts']['users'])
+    earlier = lambda name: [pair for pair in after['accounts'][name] if pair[0] in known]
+    return (after['earlier_moves'] == before['tables']['moves']
+            and all(new >= old for old, new in zip(before['tables']['business'], after['tables']['business'], strict=True))
+            and {ident: value for ident, value in after['accounts']['users'].items() if ident in known} == before['accounts']['users']
+            and earlier('companies') == before['accounts']['companies']
+            and earlier('groups') == before['accounts']['groups'])
 
 
 def facts_for(live, launcher, image, revision, runtime_sha, versions):
@@ -441,10 +467,12 @@ def installed_versions(query):
     return {name: version for name, (version, _state) in states.items()}
 
 
-def table_facts(query):
-    """What an upgrade must not change at all: invoices and business record counts."""
+def table_facts(query, last_move=None):
+    """What an upgrade must not change at all: invoices and business record counts. last_move: only the
+    entries up to this one, to compare the earlier entries after sample records were added."""
+    limit = '' if last_move is None else 'WHERE id<=%d ' % last_move
     out = {'moves': hashlib.sha256(query('SELECT id,move_type,state,amount_total,currency_id,company_id '
-                                         'FROM account_move ORDER BY id').encode()).hexdigest()}
+                                         'FROM account_move %sORDER BY id' % limit).encode()).hexdigest()}
     out['business'] = [int(query('SELECT count(*) FROM %s' % table)) for table in
                        ('account_move', 'account_move_line', 'sale_order', 'purchase_order',
                         'project_project', 'res_company', 'hr_employee')]
@@ -744,6 +772,42 @@ def readiness(args, own_unit=None):
     return ctx, plan, found, backup
 
 
+def add_examples(scratch, run_name, name, image, mounts, database, work):
+    """Fill the newly added screens of the copy with sample records (scripts/demo_workshop.py), then check them in
+    a second process. The script refuses every database but the marked demonstration company, queues no mail and
+    changes nothing when the examples are already there, so it is part of every release."""
+    query = query_readonly(scratch, 'postgres', database)
+    before = {'tables': table_facts(query), 'accounts': account_facts(query), 'modules': module_states(query)}
+    last_move, last_user = (int(query('SELECT coalesce(max(id),0) FROM %s' % table)) for table in ('account_move', 'res_users'))
+    scripts = HERE.parents[1] / 'scripts'
+    for step in ('run', 'verify'):
+        runner = dc('create', '-i', '--pull=never', '--name', '%s-%s' % (name, step), '--label', 'jakh.release=' + run_name,
+                    '--network', 'none', '--read-only', '--user', '101:101', '--cap-drop', 'ALL',
+                    '--security-opt', 'no-new-privileges', '--memory', '2g', '--log-driver', 'none',
+                    '-e', 'HOME=/tmp', '-e', 'XDG_CACHE_HOME=/tmp', '-e', 'PYTHONDONTWRITEBYTECODE=1',
+                    '--tmpfs', '/tmp:rw,size=256m,mode=1777', *mounts,
+                    '--mount', 'type=bind,src=%s,dst=/run/demo-scripts,readonly' % scripts,
+                    '--entrypoint', PYTHON, image, '-B', ERP, 'shell', '-c', '/run/upgrade.conf', '-d', database, '--no-http')
+        output = work / ('examples-%s.private.log' % step)
+        try:
+            with output.open('xb') as stream:
+                result = subprocess.run([*DCLI, 'start', '-ai', runner], input=EXAMPLES[step].encode(), stdout=stream,
+                                        stderr=subprocess.STDOUT, timeout=900, check=False)
+            state = inspect('container', runner)['State']
+            require(not result.returncode and not state['ExitCode'] and EXAMPLES_DONE % step in output.read_text(errors='replace'),
+                    'The sample records could not be added to the copy (details in %s, root only)' % output.name)
+        finally:
+            if inspect('container', runner)['State']['Running']:
+                dc('stop', '-t', '12', runner, timeout=25)
+    after = {'tables': table_facts(query), 'accounts': account_facts(query),
+             'earlier_moves': table_facts(query, last_move)['moves']}
+    require(examples_ok(before, after) and module_states(query) == before['modules'],
+            'The sample records changed earlier invoices, accounts, memberships or modules')
+    require(query("SELECT count(*) FROM res_users WHERE id>%d AND (login NOT LIKE 'view-as.%%' OR coalesce(password,'')<>'')"
+                  % last_user) == '0', 'The sample records added an account that somebody can sign in with')
+    log('PASS sample records of the new screens are there; earlier invoices and accounts are unchanged')
+
+
 # ---- the upgrade, on a copy with no network --------------------------------------------------
 
 def upgrade_copy(ctx, pair, work, image, plan, addons, run_name, suffix='', before=None):
@@ -839,6 +903,13 @@ def upgrade_copy(ctx, pair, work, image, plan, addons, run_name, suffix='', befo
         after = attachments(query, store)
         require(all(after.get(name) == digest for name, digest in stored.items()),
                 'The upgrade changed or lost stored attachments')
+        add_examples(scratch, run_name, upgrader_name + '-examples', image, [
+            '--mount', 'type=bind,src=%s,dst=/run/copy-db,readonly' % socket_dir,
+            '--mount', 'type=bind,src=%s,dst=/run/upgrade.conf,readonly' % conf,
+            '--mount', 'type=bind,src=%s,dst=/var/lib/jakh-odoo' % data], database, work)
+        result_facts, result_accounts, after = table_facts(query), account_facts(query), attachments(query, store)
+        require(all(after.get(name) == digest for name, digest in stored.items()),
+                'The sample records changed or lost stored attachments')
         dump = work / 'upgraded.dump'
         stream_file((*DCLI, 'exec', scratch, 'pg_dump', '-Fc', '-U', 'postgres', database), dump, 300)
         # The switch-over restores this dump into the live server: do it here first, with the same
@@ -847,12 +918,12 @@ def upgrade_copy(ctx, pair, work, image, plan, addons, run_name, suffix='', befo
         SQL(scratch, 'postgres', 'postgres', 'CREATE DATABASE %s OWNER %s TEMPLATE template0;' % (reload, owner))
         restore(scratch, 'postgres', reload, owner, dump)
         reloaded = query_readonly(scratch, 'postgres', reload)
-        require(table_facts(reloaded) == facts and installed_versions(reloaded) == versions
-                and account_facts(reloaded) == account_facts(query), 'The upgraded dump does not restore the same')
+        require(table_facts(reloaded) == result_facts and installed_versions(reloaded) == versions
+                and account_facts(reloaded) == result_accounts, 'The upgraded dump does not restore the same')
         SQL(scratch, 'postgres', 'postgres', 'DROP DATABASE %s;' % reload)
         log('PASS upgraded on the copy: %d upgraded, %d installed, accounts and attachments unchanged'
             % (len(plan['upgrades']), len(set(versions) - set(initial))))
-        return dump, store, versions, {'tables': facts, 'accounts': accounts, 'attachments': stored, 'modules': initial}
+        return dump, store, versions, {'tables': result_facts, 'accounts': result_accounts}
     finally:
         if exists('container', scratch) and inspect('container', scratch)['State']['Running']:
             dc('stop', '-t', '15', scratch, timeout=30)
@@ -870,7 +941,7 @@ def rehearse(args):
     work.mkdir(mode=0o700)
     rehearsal = work / 'rehearsal'
     rehearsal.mkdir(mode=0o700)
-    dump, store, versions, _before = upgrade_copy(ctx, ctx['golden'], rehearsal, args.image, plan, found['addons'],
+    dump, store, versions, _result = upgrade_copy(ctx, ctx['golden'], rehearsal, args.image, plan, found['addons'],
                                                    args.run, '-rehearsal')
     golden = rehearsal / 'golden'
     golden.mkdir(mode=0o700)
@@ -1195,7 +1266,7 @@ def cutover(args):
         synced_dir(fresh)
         log('PASS fresh copy of the live database and filestore taken and checksummed')
         cutoff(20)
-        dump, upgraded_store, versions, _ = upgrade_copy(
+        dump, upgraded_store, versions, upgraded = upgrade_copy(
             ctx, fresh, work, image, plan, found['addons'], args.run,
             before={'tables': tables, 'accounts': accounts, 'attachments': stored_before, 'modules': initial_modules})
         require(versions == receipt['versions'], 'The live data upgraded differently from the rehearsal')
@@ -1218,10 +1289,9 @@ def cutover(args):
             with (fresh / 'database.dump').open('rb') as saved:
                 dc('exec', '-i', db, 'pg_restore', '--exit-on-error', '--use-list', inside,
                    '-U', administrator, '-d', n['new_db'], stdin=saved, timeout=120)
-        new_modules = set(versions) - set(initial_modules)
-        require(table_facts(new_query) == tables and installed_versions(new_query) == versions
-                and accounts_ok(accounts, account_facts(new_query), records_of_modules(new_query, 'res.users', new_modules),
-                                records_of_modules(new_query, 'res.groups', new_modules)),
+        # The copy was compared with the live data before and after each step; here it must arrive unchanged.
+        require(table_facts(new_query) == upgraded['tables'] and account_facts(new_query) == upgraded['accounts']
+                and installed_versions(new_query) == versions,
                 'The upgraded database restored differently')
         shutil.copytree(upgraded_store, staged_store)
         for path in [staged_store, *staged_store.rglob('*')]:

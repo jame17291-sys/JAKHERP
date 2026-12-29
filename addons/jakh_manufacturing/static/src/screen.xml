@@ -10,7 +10,7 @@
           </select>
         </label>
         <label class="jakh-workshop-scan"><span>Scan a label</span>
-          <input type="text" class="form-control" autocomplete="off" placeholder="Scan or type an order number" t-model="this.state.code" t-on-keydown="(ev) => this.onCode(ev)"/>
+          <input type="text" class="form-control" autocomplete="off" placeholder="Scan or type an order number" t-model.proxy="this.state.code" t-on-keydown="(ev) => this.onCode(ev)"/>
         </label>
         <button t-if="this.camera" type="button" class="btn btn-outline-primary" t-att-disabled="this.state.busy" t-on-click="() => this.scan()">Use the camera</button>
         <button t-if="!this.state.work and !this.state.stopping and this.state.data.centre and !this.state.data.stopped" type="button" class="btn btn-outline-danger" t-on-click="() => this.state.stopping = true">Report a stop</button>
@@ -28,8 +28,8 @@
         <div class="jakh-workshop-choices" role="group" aria-label="Reason">
           <button t-foreach="this.state.data.reasons" t-as="reason" t-key="reason.id" type="button" class="btn btn-lg btn-outline-secondary" t-att-class="{ active: this.state.reason === reason.id }" t-att-aria-pressed="this.state.reason === reason.id ? 'true' : 'false'" t-on-click="() => this.state.reason = reason.id" t-out="reason.name"/>
         </div>
-        <label>What happened<input type="text" class="form-control form-control-lg" t-model="this.state.stopNote"/></label>
-        <label>Hours until work can go on<input type="number" min="0.5" step="0.5" class="form-control form-control-lg" t-model="this.state.hours"/></label>
+        <label>What happened<input type="text" class="form-control form-control-lg" t-model.proxy="this.state.stopNote"/></label>
+        <label>Hours until work can go on<input type="number" min="0.5" step="0.5" class="form-control form-control-lg" t-model.proxy="this.state.hours"/></label>
         <div class="jakh-workshop-buttons">
           <button type="button" class="btn btn-lg btn-danger" t-att-disabled="this.state.busy or !this.state.reason or !this.state.stopNote.trim()" t-on-click="() => this.reportStop()">Stop this work centre</button>
           <button type="button" class="btn btn-lg btn-outline-secondary" t-on-click="() => this.close()">Back</button>
@@ -54,7 +54,7 @@
 
           <div t-if="work.tools.length or work.needs_tool" class="jakh-workshop-tool">
             <label>Mould or tool
-              <select class="form-select form-select-lg" t-on-change="(ev) => this.state.tool = Number(ev.target.value)">
+              <select class="form-select form-select-lg" t-on-change="(ev) => this.chooseTool(ev)">
                 <option value="0">None</option>
                 <option t-if="work.tool and !work.tools.some((tool) => tool.id === work.tool.id)" t-att-value="work.tool.id" t-att-selected="this.state.tool === work.tool.id" t-out="work.tool.name"/>
                 <option t-foreach="work.tools" t-as="tool" t-key="tool.id" t-att-value="tool.id" t-att-selected="this.state.tool === tool.id"><t t-out="tool.name"/><t t-if="tool.warning"> · <t t-out="tool.warning"/></t></option>
@@ -90,7 +90,7 @@
                 <option t-foreach="work.check.gauges" t-as="gauge" t-key="gauge.id" t-att-value="gauge.id" t-att-selected="this.state.answers[line.id].gauge === gauge.id" t-out="gauge.name"/>
               </select>
             </div>
-            <label t-if="work.check.again">What was corrected<input type="text" class="form-control form-control-lg" t-model="this.state.correction"/></label>
+            <label t-if="work.check.again">What was corrected<input type="text" class="form-control form-control-lg" t-model.proxy="this.state.correction"/></label>
             <details class="jakh-workshop-fail">
               <summary>Something is wrong</summary>
               <label>Cause
@@ -99,7 +99,7 @@
                   <option t-foreach="work.check.causes" t-as="cause" t-key="cause.key" t-att-value="cause.key" t-att-selected="this.state.cause === cause.key" t-out="cause.name"/>
                 </select>
               </label>
-              <label>What is wrong<input type="text" class="form-control form-control-lg" t-model="this.state.note"/></label>
+              <label>What is wrong<input type="text" class="form-control form-control-lg" t-model.proxy="this.state.note"/></label>
               <p t-if="work.check.photo" class="text-muted">A photo is needed. Open the full check to add it.</p>
               <button type="button" class="btn btn-lg btn-danger" t-att-disabled="this.state.busy or !this.state.cause or !this.state.note.trim()" t-on-click="() => this.saveCheck('fail')">Not in order</button>
             </details>

@@ -14,7 +14,7 @@
           <div class="alert alert-warning">Preview of the saved draft on a real record, shown only to you. It is read-only: buttons and the chatter are left out and nothing is saved. New fields show where they will appear once published.</div>
           <p t-if="!this.state.record?.res_id" class="text-muted">There is no record of this form you can open yet.</p>
           <t t-else="">
-            <div class="jd-toolbar"><label for="jd-preview-record">Record</label><select id="jd-preview-record" class="form-select" t-att-disabled="this.state.busy" t-on-change="event =&gt; this.previewRecord(Number(event.target.value))"><option t-foreach="this.state.record.records" t-as="row" t-key="row.id" t-att-value="row.id" t-out="row.name" t-att-selected="row.id === this.state.record.res_id" /></select></div>
+            <div class="jd-toolbar"><label for="jd-preview-record">Record</label><select id="jd-preview-record" class="form-select" t-att-disabled="this.state.busy" t-on-change="event =&gt; this.previewChoice(event)"><option t-foreach="this.state.record.records" t-as="row" t-key="row.id" t-att-value="row.id" t-out="row.name" t-att-selected="row.id === this.state.record.res_id" /></select></div>
             <div t-if="this.recordViewProps" class="jd-record-frame"><View t-props="this.recordViewProps" t-key="this.state.record.key" /></div>
           </t>
         </section>

@@ -209,7 +209,7 @@
       <group><group><field name="kind"/><field name="product_id"/><field name="lot_id" invisible="not lot_id"/><field name="quantity"/><field name="uom_id"/></group>
         <group><field name="rejection_id" invisible="not rejection_id"/><field name="project_id" invisible="not project_id"/><field name="warehouse_id"/><field name="company_currency_id" invisible="1"/><field name="value" invisible="state != 'done'"/>
           <field name="done_by" invisible="not done_by"/><field name="done_at" invisible="not done_at"/></group></group>
-      <field name="line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="tracking" column_invisible="1"/><field name="product_id"/><field name="lot_id" readonly="tracking == 'none'"/><field name="expected" column_invisible="parent.kind == 'recycle'"/><field name="quantity"/><field name="uom_id"/><field name="location_id" column_invisible="parent.state != 'done'"/></list></field>
+      <field name="line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="tracking" column_invisible="1"/><field name="product_id"/><field name="lot_id" readonly="tracking == 'none'" context="{'default_product_id': product_id}"/><field name="expected" column_invisible="parent.kind == 'recycle'"/><field name="quantity"/><field name="uom_id"/><field name="location_id" column_invisible="parent.state != 'done'"/></list></field>
       <group><field name="note" readonly="state != 'draft'"/></group>
     </sheet><chatter/></form></field></record>
   <record id="action_quality_recoveries" model="ir.actions.act_window"><field name="name">Recovered material</field><field name="res_model">jakh.quality.recovery</field><field name="view_mode">list,form</field>

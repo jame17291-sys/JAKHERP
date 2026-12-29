@@ -170,6 +170,7 @@ class Workshop:
         self.tube = product('Steel hollow section 50×50×3 (6 m bar)', 'WS-RHS', 165)
         self.offcut = product('Steel hollow section 50×50×3 offcut (mm)', 'WS-OFF', 0.02, unit=mm)
         self.hinge = product('Heavy gate hinge', 'WS-HNG', 42, tracking=False)
+        self.plywood = product('Shutter plywood 18 mm, 2.44 × 1.22 m', 'WS-PLY', 88)
         self.dowel = product('Stainless dowel 12 × 200', 'WS-DOW', 18)
         self.mortar = product('Structural repair mortar (bag)', 'WS-MOR', 65)
         self.tube_4 = product('Steel hollow section 50×50×4 (6 m bar)', 'WS-RHS4', 205)
@@ -196,10 +197,10 @@ class Workshop:
         env['stock.putaway.rule'].create([{'product_id': row.id, 'location_in_id': self.store.id, 'location_out_id': rack.id}
                                           for row, rack in ((self.kerb, racks[0]), (self.cover, racks[0]), (self.gate, racks[1]))])
         Partner = env['res.partner']
-        self.supplier, self.carrier, self.coater, self.buyer = Partner.create([
+        self.supplier, self.fixings, self.carrier, self.coater, self.buyer = Partner.create([
             {'name': name, 'is_company': True, 'company_id': company.id, 'country_id': env.ref('base.ae').id, **extra} for name, extra in (
-                ('Falcon Bay Steel Supplies', {'supplier_rank': 1}), ('Desert Loop Waste Services', {'supplier_rank': 1}),
-                ('Blue Harbour Coatings', {'supplier_rank': 1}), ('Creek View Landscaping', {'customer_rank': 1}))])
+                ('Falcon Bay Steel Supplies', {'supplier_rank': 1}), ('Lagoon Fixings Trading', {'supplier_rank': 1}),
+                ('Desert Loop Waste Services', {'supplier_rank': 1}), ('Blue Harbour Coatings', {'supplier_rank': 1}), ('Creek View Landscaping', {'customer_rank': 1}))])
         self.centres = env['mrp.workcenter'].create([
             {'name': name, 'code': code, 'costs_hour': rate, 'expense_account_id': self.expense.id, 'company_id': company.id}
             for name, code, rate in (('Casting bed', 'CAST', 140), ('Finishing and crane', 'FIN', 90), ('Saw', 'SAW', 75), ('Welding bay', 'WELD', 110))])
@@ -210,9 +211,12 @@ class Workshop:
         make = self.by('production_manager')['jakh.fabrication.tool'].create
         days = lambda count: self.real_today - timedelta(days=count)
         keeper = self.people['production_manager'].id
-        self.wall_mould, self.kerb_mould, jig, spreader = make([
+        self.wall_mould, spare, self.kerb_mould, jig, spreader = make([
             {'code': 'M-01', 'name': 'Wall panel steel mould 3.0 × 2.0 m', 'kind': 'mould', 'product_ids': [Command.set(self.panel.ids)], 'units_per_use': 2,
              'service_every': 40, 'life': 600, 'opening_uses': 24, 'acquired_on': days(420), 'place': 'Casting hall, bay 1', 'responsible_id': keeper, 'note': EXAMPLE},
+            # Free, so that the next panel can be cast while the last ones still cure in the first mould.
+            {'code': 'M-03', 'name': 'Wall panel steel mould 3.0 × 2.0 m, second', 'kind': 'mould', 'product_ids': [Command.set(self.panel.ids)],
+             'units_per_use': 2, 'service_every': 40, 'life': 600, 'acquired_on': days(20), 'place': 'Casting hall, bay 1', 'responsible_id': keeper, 'note': EXAMPLE},
             {'code': 'M-02', 'name': 'Kerb battery mould, 10 units', 'kind': 'mould', 'product_ids': [Command.set((self.kerb | self.cover).ids)], 'units_per_use': 10,
              'service_every': 60, 'life': 900, 'opening_uses': 58, 'acquired_on': days(300), 'place': 'Casting hall, bay 2', 'responsible_id': keeper,
              'stop_when_due': False, 'note': EXAMPLE},
@@ -220,7 +224,7 @@ class Workshop:
              'acquired_on': days(120), 'place': 'Welding bay', 'responsible_id': keeper, 'note': EXAMPLE},
             {'code': 'L-01', 'name': 'Panel lifting beam 5 t', 'kind': 'lifting', 'service_days': 90, 'acquired_on': days(200),
              'place': 'Crane bay', 'responsible_id': keeper, 'note': EXAMPLE}])
-        self.keep('tools', self.wall_mould | self.kerb_mould | jig | spreader)
+        self.keep('tools', self.wall_mould | spare | self.kerb_mould | jig | spreader)
         self.jig = jig
         with self.on(45):
             service = self.by('production_manager')['jakh.fabrication.tool.service'].browse(jig.action_service()['res_id'])
@@ -307,7 +311,7 @@ class Workshop:
 
     def buy(self, product, quantity, price, lot, wbs=None, bill=False):
         order = self.by('purchase_manager')['purchase.order'].create({
-            'partner_id': self.supplier.id, 'order_line': [Command.create({
+            'partner_id': (self.fixings if product in self.hinge | self.dowel | self.insert else self.supplier).id, 'order_line': [Command.create({
                 'product_id': product.id, 'product_qty': quantity, 'price_unit': price, 'tax_ids': [Command.clear()],
                 **({'jakh_wbs_id': wbs.id} if wbs else {})})]})
         order.button_confirm()
@@ -462,7 +466,7 @@ class Workshop:
     def request(self, line, quantities, budget):
         director = self.by('director')
         plan = director['jakh.boq.location.budget'].create({
-            'contract_line_id': line.id, 'reason': 'Units for each boundary', 'line_ids': [
+            'name': line.name + ', north and south boundary', 'contract_line_id': line.id, 'reason': 'Units for each boundary', 'line_ids': [
                 Command.create({'location_id': place.id, 'quantity': quantity, 'budget_amount': quantity * budget})
                 for place, quantity in zip(self.places, quantities) if quantity]})
         plan.action_submit()
@@ -784,10 +788,10 @@ class Workshop:
     def stops(self):
         """Two stoppages that are over, so that nothing blocks the walkthrough."""
         screen = self.by('production_operator')['jakh.workshop.screen']
+        broken = self.env.ref('mrp.block_reason1')
         for centre, day, note, hours in ((self.centres[3], 11, 'The wire feeder of the welding machine jammed', 3), (self.centres[0], 4, 'The vibrator was being repaired', 2)):
             with self.on(day):
-                reasons = screen.get_work(centre.id)['reasons']
-                screen.report_stop(centre.id, reasons[0]['id'], note, hours)
+                screen.report_stop(centre.id, broken.id, note, hours)
             with self.on(day, 6 + hours):
                 stop = self.by('production_manager')['jakh.fabrication.stoppage'].search([('workcenter_id', '=', centre.id), ('ended_on', '=', False)])
                 stop.action_end()
@@ -842,7 +846,7 @@ class Workshop:
         ready = plan(title='Stock gates for next week', units=6)
         ready.action_calculate()
         ready.action_release()
-        boards = plan(title='Plywood shutter boards', kind='sheet', trim_mm=5, units=2, piece_ids=[
+        boards = plan(title='Plywood shutter boards', product_id=self.plywood.id, kind='sheet', trim_mm=5, units=2, piece_ids=[
             Command.create({'name': 'Side', 'length_mm': 2000, 'width_mm': 300, 'quantity': 2}),
             Command.create({'name': 'End', 'length_mm': 580, 'width_mm': 300, 'quantity': 2, 'may_turn': True})],
             stock_ids=[Command.create({'length_mm': 2440, 'width_mm': 1220})])

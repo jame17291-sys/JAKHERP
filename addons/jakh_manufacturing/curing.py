@@ -170,7 +170,7 @@ class Curing(models.Model):
             if test.state == 'fail':
                 return _('%(test)s of %(record)s is below the strength that is needed.', test=test.name, record=self.name)
             if test.state == 'waiting':
-                return _('%(test)s of %(record)s is still open.', test=test.name, record=self.name)
+                return _('The strength test "%(test)s" of %(record)s has no result yet.', test=test.name, record=self.name)
         return ''
 
     @api.model

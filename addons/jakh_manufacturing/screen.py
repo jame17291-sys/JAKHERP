@@ -6,6 +6,7 @@ read with the operator's own access.
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.addons.jakh_operations.models.procurement import refuse_read_only
+from odoo.tools.misc import format_datetime
 from .labels import read_code
 
 OPEN = ('ready', 'progress', 'blocked')
@@ -48,7 +49,7 @@ class WorkshopScreen(models.AbstractModel):
 
     @api.model
     def _time(self, value):
-        return fields.Datetime.context_timestamp(self, value).strftime('%Y-%m-%d %H:%M') if value else ''
+        return format_datetime(self.env, value, dt_format='d MMM, HH:mm') if value else ''
 
     @api.model
     def _work(self, work):

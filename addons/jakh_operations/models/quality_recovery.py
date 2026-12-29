@@ -33,7 +33,7 @@ class QualityRecovery(models.Model):
     line_ids = fields.One2many('jakh.quality.recovery.line', 'recovery_id', string='What was recovered')
     note = fields.Text(string='Remarks')
     state = fields.Selection([('draft', 'To do'), ('done', 'Done')], default='draft', required=True, readonly=True, copy=False, tracking=True, string='Status')
-    done_by = fields.Many2one('res.users', readonly=True, copy=False)
+    done_by = fields.Many2one('res.users', string='Done by', readonly=True, copy=False)
     done_at = fields.Datetime(string='Done on', readonly=True, copy=False)
     company_currency_id = fields.Many2one(related='company_id.currency_id')
     value = fields.Monetary(string='Value recovered', readonly=True, copy=False, currency_field='company_currency_id',
@@ -133,8 +133,7 @@ class QualityRecoveryLine(models.Model):
     kind = fields.Selection(related='recovery_id.kind')
     product_id = fields.Many2one('product.product', required=True, ondelete='restrict', domain=[('is_storable', '=', True)])
     tracking = fields.Selection(related='product_id.tracking')
-    lot_id = fields.Many2one('stock.lot', string='Lot', ondelete='restrict', domain="[('product_id', '=', product_id)]",
-                             context="{'default_product_id': product_id}")
+    lot_id = fields.Many2one('stock.lot', string='Lot', ondelete='restrict', domain="[('product_id', '=', product_id)]")
     expected = fields.Float(string='Contained', readonly=True, digits=(16, 6), min_display_digits=2)
     quantity = fields.Float(string='Usable quantity', digits=(16, 6), min_display_digits=2)
     uom_id = fields.Many2one(related='product_id.uom_id', string='Unit')

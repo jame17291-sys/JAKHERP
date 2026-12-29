@@ -119,6 +119,10 @@ export class JakhWorkshopScreen extends Component {
     picture(plan) { return markup(plan.drawing); }  // Built by the server from numbers and escaped marks.
 
     setAnswer(line, value) { this.state.answers[String(line.id)].value = value; }
+    chooseTool(ev) {
+        this.state.tool = Number(ev.target.value);
+    }
+
     setGauge(line, value) { this.state.answers[String(line.id)].gauge = Number(value); }
 
     async saveCheck(verdict) {
