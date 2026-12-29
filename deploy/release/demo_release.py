@@ -128,10 +128,14 @@ owners = env.ref('jakh_core.group_platform_owner').sudo().user_ids.filtered(
     lambda user: user.active and company in user.company_ids.ids).sorted('id')
 owner = env(user=owners[0].id, su=False, context=dict(env.context, allowed_company_ids=[company]))
 import demo_workshop, demo_people_and_contracts
-scripts = (demo_workshop, demo_people_and_contracts)
 '''
-EXAMPLES = {'run': EXAMPLES_START + "for script in scripts:\n    script.run(owner, commit=True)\n\nprint('JAKH EXAMPLES' + ' run DONE')\n",
-            'verify': EXAMPLES_START + "for script in scripts:\n    script.verify(owner)\n\nprint('JAKH EXAMPLES' + ' verify DONE')\n"}
+# Each script adds its records in a process of its own: it refuses a database with any other connection,
+# and the first one leaves a spare connection of its own open.
+EXAMPLES = {
+    'workshop': EXAMPLES_START + "demo_workshop.run(owner, commit=True)\nprint('JAKH EXAMPLES' + ' workshop DONE')\n",
+    'people': EXAMPLES_START + "demo_people_and_contracts.run(owner, commit=True)\nprint('JAKH EXAMPLES' + ' people DONE')\n",
+    'verify': EXAMPLES_START + "for script in (demo_workshop, demo_people_and_contracts):\n    script.verify(owner)\n\n"
+              "print('JAKH EXAMPLES' + ' verify DONE')\n"}
 
 
 class Hold(RuntimeError):
@@ -775,13 +779,13 @@ def readiness(args, own_unit=None):
 
 def add_examples(scratch, run_name, name, image, mounts, database, work):
     """Fill the newly added screens of the copy with sample records (scripts/demo_workshop.py and
-    demo_people_and_contracts.py), then check them in a second process. The scripts refuse every database but the marked demonstration company, queues no mail and
+    demo_people_and_contracts.py), then check them in another process. The scripts refuse every database but the marked demonstration company, queues no mail and
     changes nothing when the examples are already there, so it is part of every release."""
     query = query_readonly(scratch, 'postgres', database)
     before = {'tables': table_facts(query), 'accounts': account_facts(query), 'modules': module_states(query)}
     last_move, last_user = (int(query('SELECT coalesce(max(id),0) FROM %s' % table)) for table in ('account_move', 'res_users'))
     scripts = HERE.parents[1] / 'scripts'
-    for step in ('run', 'verify'):
+    for step in EXAMPLES:
         runner = dc('create', '-i', '--pull=never', '--name', '%s-%s' % (name, step), '--label', 'jakh.release=' + run_name,
                     '--network', 'none', '--read-only', '--user', '101:101', '--cap-drop', 'ALL',
                     '--security-opt', 'no-new-privileges', '--memory', '2g', '--log-driver', 'none',

@@ -5,13 +5,15 @@ on what is posted already, so that material billed before the upgrade and issued
 project account of these journal items changes: no amount, account, date or project cost entry does.
 """
 from odoo import SUPERUSER_ID, api
+from odoo.addons.jakh_operations.models.actual_workflow import _ACTUAL_POSTING
 from odoo.addons.jakh_operations.models.material_matching import _BILL_POST
 from odoo.addons.jakh_operations.models.material_workflow import _MATERIAL_POST
 
 
 def migrate(cr, version):
+    # Posted bills are protected. This correction of the project account alone passes, as when they were posted.
     env = api.Environment(cr, SUPERUSER_ID, {'_jakh_material_bill_post': _BILL_POST, '_jakh_material_posting': _MATERIAL_POST,
-                                             'tracking_disable': True})
+                                             '_jakh_actual_posting': _ACTUAL_POSTING, 'tracking_disable': True})
     bills = env['account.move.line'].search([
         ('move_type', 'in', ('in_invoice', 'in_refund')), ('display_type', '=', 'product'), ('parent_state', '!=', 'cancel'),
         ('product_id.is_storable', '=', True), ('analytic_distribution', '!=', False)]).move_id

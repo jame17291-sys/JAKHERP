@@ -289,13 +289,14 @@ class Examples(Workshop):
             Applicant = self.by('hr_manager')['hr.applicant']
             jobs = self.env['hr.job'].search([('company_id', 'in', (False, self.company.id))])
             stages = self.env['hr.recruitment.stage'].search([], order='sequence')
+            # The interviewer already works in recruitment: Odoo gives anybody else an access group, and no earlier account may change.
             rows = Applicant
             for index, (name, title) in enumerate((('Amal Naji', 'Accountant'), ('Victor Lobo', 'Site Engineer'), ('Rania Aziz', 'Site Engineer'),
                                                    ('Dilip Menon', 'Crane Operator'), ('Farah Yousif', 'Document Controller'))):
                 job = jobs.filtered(lambda row, title=title: row.with_context(lang='en_US').name == title)[:1] or jobs[:1]
                 rows |= Applicant.create({'partner_name': name, 'job_id': job.id, 'company_id': self.company.id,
                                           'email_from': '%s@example.com' % name.split()[0].lower(), 'salary_expected': 4000 + 1500 * index,
-                                          'interviewer_ids': [Command.set(self.people['director'].ids)] if 'interviewer_ids' in Applicant._fields else False,
+                                          'interviewer_ids': [Command.set(self.people['hr_manager'].ids)] if 'interviewer_ids' in Applicant._fields else False,
                                           'stage_id': stages[min(index, len(stages) - 2)].id})
             self.keep('applicants', rows)
             self.keep('talent_pool', self.env['hr.talent.pool'].create({

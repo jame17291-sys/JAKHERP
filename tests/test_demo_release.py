@@ -89,7 +89,10 @@ class SampleRecords(unittest.TestCase):
         for step, source in tool.EXAMPLES.items():
             compile(source, step, 'exec')
             self.assertNotIn(tool.EXAMPLES_DONE % step, source, 'an echo of the script must not look like its success')
-        self.assertIn('commit=True', tool.EXAMPLES['run'])
+        self.assertEqual(list(tool.EXAMPLES)[-1], 'verify')
+        for step, source in tool.EXAMPLES.items():
+            # Every script refuses a database with another connection, and the one before leaves one open: a process each.
+            self.assertEqual(source.count('commit=True'), step != 'verify', step)
         self.assertNotIn('commit', tool.EXAMPLES['verify'])
 
 

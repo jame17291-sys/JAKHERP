@@ -186,11 +186,23 @@ One thing stays with the owner: running the server steps. The project rules keep
 
 The live demo does not change before step 6. Details and the first-time setup are in `deploy/release/README-demo-release.md`. A release tool looks after the way back at each step.
 
-1. Merge pull request 73 when its checks are green. Note the commit it creates on `main`.
+1. Pull request 73 is merged (`2e7a043`). See the first rehearsal below before you go on.
 2. On the server: `sudo systemctl start jakh-backup-verify.service`, then `systemctl show jakh-backup-verify.service -p Result`. It must say `success`.
 3. In Cloud Shell, in a clean checkout of that commit: `python3 deploy/release/customer_image.py build`. It prints the image ID.
 4. `bash deploy/release/run_demo_release.sh ship <image ID>`, then `check 1`. Go on only when it says `READY`.
 5. `bash deploy/release/run_demo_release.sh rehearse 1`. This is the upgrade rehearsal on a copy of the real demo. It adds the new examples and prints a run name. Send me the output if it stops.
 6. `bash deploy/release/run_demo_release.sh start <run>`, outside 00:00 to 03:00 Dubai time. The demo shows a maintenance page for up to 55 minutes. At `PRIVATE READY`, run `preview <run>`, look at the screens, then `accept <run>` or `reject <run>`. Without an answer within 20 minutes everything goes back.
+
+### First rehearsal on the server, 29 December 2026
+
+Steps 1 to 4 passed. The rehearsal of `2e7a043` stopped on the copy and the live demo was not changed. Do not start a release of that commit. Three faults were found and corrected:
+
+- **Posted supplier bills.** The upgrade moves the project name from the bill of stocked material to its issue. Bills of material that was requested for a project are protected, and the upgrade was refused. It now has the permission for this one correction. Amounts, accounts, dates and project cost stay the same.
+- **Sample records.** The release tool added two sets in one process, and the second refuses to start while the first has a connection open. Each now has its own process.
+- **An access right.** A sample job applicant made the sample director an interviewer, and Odoo then gave that account an extra access group. The sample HR manager, who has the right already, is the interviewer now.
+
+Checked afterwards on a sample company built with the code of the live release (`abbebd3`): 172 modules became 183 with the clean package and the release tool's own module list, steps and comparisons. Invoices, journal lines, project cost entries, accounts and 247 files were unchanged by the upgrade, and the upgraded copy was saved and loaded again with the same content. A new test repeats the refusal on the earlier code and passes now.
+
+Merge the correction first. Then repeat steps 3 to 6 with the new commit.
 
 What these tests do not show: the size and speed of the real demo, its own data, and a tablet or label printer in a real workshop.
