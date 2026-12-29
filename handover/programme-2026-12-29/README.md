@@ -67,7 +67,7 @@ The money follows the goods. A return lowers the received quantity on the purcha
 | Report rejections by supplier | It supports the next price negotiation and vendor approval |
 | Put a time limit on quarantine and remind the owner | Rejected stock is money that stands still |
 
-### Step 3. Quality in production. Next
+### Step 3. Quality in production. Built
 
 Control points sit on operations and on finished units. An operation cannot be finished while its check is open or failed. A failed unit goes to quarantine first.
 
@@ -87,7 +87,7 @@ You asked for failed goods to go to scrap. I advise the quarantine step in betwe
 | Keep a register of measuring tools with calibration dates | A measurement with an expired gauge proves nothing in an audit |
 | Show first-time pass rate and cost of poor quality by month | These two numbers tell you if quality improves |
 
-### Step 4. Three ways to make. Next
+### Step 4. Three ways to make. Built
 
 | Way | Use it for | Start | Ends in |
 |---|---|---|---|
@@ -101,7 +101,7 @@ You asked for failed goods to go to scrap. I advise the quarantine step in betwe
 | Set minimum and maximum levels from real use, and review them each quarter | Wrong levels tie up cash |
 | Start with a few make-to-stock items | It is easier to correct five items than fifty |
 
-### Step 5. Five workshop features. Next
+### Step 5. Five workshop features. Built
 
 | Feature | What it does | My suggestion |
 |---|---|---|
@@ -121,7 +121,7 @@ You asked for failed goods to go to scrap. I advise the quarantine step in betwe
 | Server package | Built again at the end, from the final version |
 | Upgrade rehearsal on a copy of the real system | You run it on the server with my commands. I cannot reach it from here |
 
-### Step 7. Demo data. Next
+### Step 7. Demo data. Built
 
 One connected story from tender to handover, using invented names only: a receipt that passes, one that fails and is returned with its credit note, a repaired unit, a dismantled one, a recycled one, a make-to-order and a make-to-stock order, moulds, curing tests, labels and a cutting plan.
 
@@ -132,7 +132,7 @@ One connected story from tender to handover, using invented names only: a receip
 | Add a check that fails when a new field has no example | Then the demo never falls behind the product |
 | Write a 20-minute walkthrough script | A smooth demo depends on the order of the screens |
 
-### Step 8. Documentation. Next
+### Step 8. Documentation. Built
 
 Every app and menu is compared with its article in English and Arabic. Steps are corrected and real screenshots added.
 

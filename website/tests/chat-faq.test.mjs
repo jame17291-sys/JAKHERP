@@ -85,10 +85,15 @@ test('typing finds the matching ready answer, in English and Arabic', () => {
   assert.ok(searchFaq('anything').length <= 3);
 });
 
+// Articles added to the ERP on 29 December 2026. The public site describes them once that ERP version is live:
+// add their answers to src/chat-faq.js with the next website release after it, and empty this list.
+const NOT_YET_PUBLIC = ['correspondence', 'health-check', 'payroll', 'people-care', 'project-stock', 'receiving-quality'];
+
 test('public workflow summaries cover the maintained handbook and show up in search', () => {
   const handbook = JSON.parse(readFileSync(new URL('../../addons/jakh_core/data/documentation/handbook.json', import.meta.url), 'utf8'));
   assert.deepEqual(all.filter(({ topic }) => topic.id.startsWith('workflow-')).map(({ item }) => item.source).sort(),
-    handbook.articles.map(article => article.key).sort());
+    handbook.articles.map(article => article.key).filter(key => !NOT_YET_PUBLIC.includes(key)).sort());
+  for (const key of NOT_YET_PUBLIC) assert.ok(handbook.articles.some(article => article.key === key), key);
   for (const [query, id] of [
     ['book a demo about subscription pricing', 'demo'], ['أريد عرض توضيحي عن أسعار الاشتراك', 'demo'],
     ['calculate commission after discount', 'commission'], ['احسب العمولة بعد الخصم', 'commission'],
