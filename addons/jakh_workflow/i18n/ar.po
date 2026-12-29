@@ -3872,8 +3872,8 @@ msgstr "استلامات جداول الكميات"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_project_project__jakh_journey
-msgid "Jakh Journey"
-msgstr "رحلة JAKH"
+msgid "Project journey"
+msgstr "مراحل المشروع"
 
 #. module: jakh_workflow
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form

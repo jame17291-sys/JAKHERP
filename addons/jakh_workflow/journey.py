@@ -11,7 +11,7 @@ from odoo.addons.jakh_estimate.models.tender import _journey
 class Project(models.Model):
     _inherit = 'project.project'
 
-    jakh_journey = fields.Json(compute='_compute_jakh_journey')
+    jakh_journey = fields.Json(string='Project journey', compute='_compute_jakh_journey')
 
     def _compute_jakh_journey(self):
         for project in self:

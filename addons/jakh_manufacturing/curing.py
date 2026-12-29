@@ -345,7 +345,9 @@ class CuringTest(models.Model):
             row._set(state='pass' if good else 'fail', tested_by=self.env.uid, tested_at=fields.Datetime.now())
             broken = (curing.test_ids - curing.test_ids.previous_id).filtered(lambda test: test.state == 'fail')
             curing._set(state='failed' if broken else 'curing')
-            curing.sudo().activity_ids.filtered(lambda activity: activity.summary == _('Strength test: %s', row.name)).unlink()
+            # The reminder keeps the language it was written in, which is often not the language of the person who records.
+            texts = {self.with_context(lang=code).env._('Strength test: %s', row.name) for code, _name in self.env['res.lang'].get_installed()}
+            curing.sudo().activity_ids.filtered(lambda activity: activity.summary in texts).unlink()
             self.env['jakh.audit.event']._append(row.company_id, 'curing.' + row.state, curing, {
                 'test': row.name, 'strength': row.strength, 'minimum': row.minimum, 'reference': row.reference})
         return True

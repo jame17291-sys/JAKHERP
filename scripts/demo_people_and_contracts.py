@@ -456,7 +456,8 @@ class Examples(Workshop):
             env = self.by(code)
             row = env['hr.expense'].create({'name': name, 'employee_id': env.user.employee_id.id, 'product_id': product.id, 'total_amount_currency': amount,
                                             'date': self.real_today, 'company_id': self.company.id})
-            row.action_submit()
+            with patch.object(type(self.env['hr.expense']), '_send_submitted_expenses_mail', lambda claims: None):
+                row.action_submit()
             rows |= row
         self.keep('expense_claims', rows.with_env(self.env))
 

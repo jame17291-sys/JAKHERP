@@ -313,6 +313,10 @@ class TestCatalog(BatchCase):
         rows = list(rows)
         self.assertFalse({row[4] for row in rows} - known)
         # Text in the program is shown in Arabic only if the catalogue marks it as program text.
+        # The two kinds are separate: text of the browser screens is marked as such.
+        browser = {row[4] for row in rows if row[1] == 'code' and '/static/' in str(row[2])}
         spoken = code_translations.get_python_translations('jakh_manufacturing', 'ar_001')
-        self.assertFalse({row[4] for row in rows if row[1] == 'code'} - set(spoken))
+        self.assertFalse({row[4] for row in rows if row[1] == 'code' and '/static/' not in str(row[2])} - set(spoken))
+        shown = {row['id'] for row in code_translations.get_web_translations('jakh_manufacturing', 'ar_001')['messages']}
+        self.assertFalse(browser - shown)
         self.assertFalse({(row[4], row[1], row[2], str(row[3]).rpartition('.')[2]) for row in rows if row[1] != 'code'} - placed)
