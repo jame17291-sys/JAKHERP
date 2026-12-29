@@ -18,6 +18,7 @@ class TestApprovalHistory(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         context = {'no_reset_password': True, 'mail_create_nolog': True}
         cls.manager = new_test_user(cls.env, login='jakh.r44hist.manager', groups='jakh_core.group_manager', context=context)
         cls.pm_one = new_test_user(cls.env, login='jakh.r44hist.pm1', groups='jakh_core.group_project_manager', context=context)

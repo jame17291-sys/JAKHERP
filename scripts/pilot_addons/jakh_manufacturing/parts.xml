@@ -1,0 +1,112 @@
+<odoo>
+  <record id="bom_form" model="ir.ui.view">
+    <field name="name">mrp.bom.form.fabrication</field>
+    <field name="model">mrp.bom</field>
+    <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//page[@name='components']/field[@name='bom_line_ids']/list/field[@name='product_qty']" position="after">
+        <field name="fabrication_bom_id" optional="show" groups="jakh_manufacturing.group_viewer,mrp.group_mrp_user"
+               domain="[('type', '=', 'normal'), ('product_id', '=', product_id)]" options="{'no_create': True, 'no_create_edit': True}"/>
+      </xpath>
+      <xpath expr="//page[@name='components']" position="after">
+        <page string="Approved alternates" name="alternates" groups="jakh_manufacturing.group_viewer,mrp.group_mrp_user" invisible="type != 'normal'">
+          <field name="fabrication_alternate_ids"><list editable="bottom">
+            <field name="bom_line_id" domain="[('bom_id', '=', parent.id)]" options="{'no_create': True, 'no_open': True}"/>
+            <field name="product_id" options="{'no_create': True}"/><field name="ratio"/><field name="note"/>
+          </list></field>
+          <p class="text-muted">Save the components first. An alternate can be used in a batch only after the batch is approved with it.</p>
+        </page>
+      </xpath>
+    </field>
+  </record>
+  <record id="part_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.part.form</field>
+    <field name="model">jakh.fabrication.part</field>
+    <field name="arch" type="xml">
+      <form create="0" delete="0" duplicate="0">
+        <header>
+          <button name="action_shortage" type="object" string="Component shortages" groups="jakh_core.group_manager" invisible="not open or checked_by"/>
+          <button name="action_check" type="object" string="Confirm component inspection" class="btn-primary" groups="jakh_core.group_quality" invisible="not open or checked_by"/>
+        </header>
+        <sheet><group>
+          <group>
+            <field name="open" invisible="1"/>
+            <field name="release_id"/><field name="project_id"/><field name="product_id"/><field name="bom_id"/><field name="quantity"/><field name="done"/>
+          </group>
+          <group>
+            <field name="production_id"/><field name="shortage_id" invisible="not shortage_id"/>
+            <field name="check_reference" readonly="checked_by or not open"/><field name="checked_by" invisible="not checked_by"/>
+          </group>
+        </group></sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="part_list" model="ir.ui.view">
+    <field name="name">jakh.fabrication.part.list</field>
+    <field name="model">jakh.fabrication.part</field>
+    <field name="arch" type="xml">
+      <list create="0" delete="0" edit="0" decoration-success="not open">
+        <field name="release_id"/><field name="project_id"/><field name="product_id"/><field name="quantity"/><field name="done"/>
+        <field name="production_id"/><field name="checked_by"/><field name="open" column_invisible="True"/>
+      </list>
+    </field>
+  </record>
+  <record id="part_search" model="ir.ui.view">
+    <field name="name">jakh.fabrication.part.search</field>
+    <field name="model">jakh.fabrication.part</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="release_id"/><field name="bom_id"/><field name="production_id"/>
+        <filter name="unchecked" string="Components not inspected" domain="[('checked_by', '=', False)]"/>
+        <filter name="by_release" string="Fabrication release" context="{'group_by': 'release_id'}"/>
+        <filter name="by_bom" string="Bill of materials" context="{'group_by': 'bom_id'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_parts" model="ir.actions.act_window">
+    <field name="name">Sub-assemblies</field>
+    <field name="res_model">jakh.fabrication.part</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="part_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No sub-assembly yet</p><p>Choose a recipe in "Made in the batch from" on a bill of materials. The batch then makes that component itself.</p></field>
+  </record>
+  <record id="substitution_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.substitution.form</field>
+    <field name="model">jakh.fabrication.substitution</field>
+    <field name="arch" type="xml">
+      <form edit="0" delete="0" duplicate="0"><sheet><group>
+        <field name="choice_orders" invisible="1"/><field name="choice_alternates" invisible="1"/>
+        <field name="release_id" readonly="1" force_save="1"/>
+        <field name="production_id" domain="[('id', 'in', choice_orders)]" options="{'no_create': True, 'no_open': True}"/>
+        <field name="alternate_id" domain="[('id', 'in', choice_alternates)]" options="{'no_create': True, 'no_open': True}"/>
+        <field name="quantity"/><field name="reason"/><field name="undone_by" invisible="not undone_by"/>
+      </group></sheet></form>
+    </field>
+  </record>
+  <record id="measurement_list" model="ir.ui.view">
+    <field name="name">jakh.fabrication.measurement.list</field>
+    <field name="model">jakh.fabrication.measurement</field>
+    <field name="arch" type="xml">
+      <list editable="top" delete="0" decoration-danger="id and not accepted">
+        <field name="release_id" column_invisible="True"/><field name="choice_lots" column_invisible="True"/><field name="choice_criteria" column_invisible="True"/>
+        <field name="lot_id" readonly="id" domain="[('id', 'in', choice_lots)]" options="{'no_create': True, 'no_open': True}"/>
+        <field name="criterion_id" readonly="id" domain="[('id', 'in', choice_criteria)]" options="{'no_create': True, 'no_open': True}"/>
+        <field name="value" readonly="id"/><field name="unit"/><field name="reference" readonly="id"/><field name="accepted"/>
+        <field name="rework_id" optional="show"/><field name="create_uid" string="Recorded by" readonly="1" optional="show"/><field name="create_date" string="Recorded on" readonly="1" optional="show"/>
+      </list>
+    </field>
+  </record>
+  <record id="measurement_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.measurement.form</field>
+    <field name="model">jakh.fabrication.measurement</field>
+    <field name="arch" type="xml">
+      <form delete="0" duplicate="0"><sheet><group>
+        <field name="choice_lots" invisible="1"/><field name="choice_criteria" invisible="1"/>
+        <field name="release_id" readonly="1" force_save="1"/>
+        <field name="lot_id" readonly="id" domain="[('id', 'in', choice_lots)]" options="{'no_create': True, 'no_open': True}"/>
+        <field name="criterion_id" readonly="id" domain="[('id', 'in', choice_criteria)]" options="{'no_create': True, 'no_open': True}"/>
+        <field name="value" readonly="id"/><field name="unit"/><field name="reference" readonly="id"/><field name="accepted" invisible="not id"/>
+      </group></sheet></form>
+    </field>
+  </record>
+</odoo>

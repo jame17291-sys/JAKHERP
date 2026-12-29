@@ -11,6 +11,7 @@ class TestLedgerRetryIntegrity(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         cls.manager = new_test_user(cls.env, login='ledger.retry.manager', groups='jakh_core.group_manager')
         cls.project = cls.env['project.project'].with_user(cls.manager).create({
             'name': 'Synthetic replay project', 'company_id': cls.env.company.id, 'privacy_visibility': 'employees'})

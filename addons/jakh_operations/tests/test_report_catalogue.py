@@ -102,6 +102,8 @@ class TestReportCatalogue(TransactionCase):
     def test_catalogue_lists_every_report_of_the_plan(self):
         entries = self.env['jakh.report.catalogue'].search([])
         extra = ['Z10'] if 'jakh.health.run' in self.env else []
+        if 'jakh.fabrication.release' in self.env:  # The optional fabrication workshop brings its own five reports.
+            extra += ['W01', 'W02', 'W03', 'W04', 'W05']
         self.assertEqual(sorted(entries.mapped('code')), sorted(CODES + extra))
         self.assertEqual(Counter(entries.mapped('plan_status')), Counter(PLAN) + Counter(build=len(extra)))
         # Reports not built yet are listed for the plan only (critique 62).

@@ -10,6 +10,7 @@ class TestCostControl(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         cls.company = cls.env.company
         cls.manager = new_test_user(cls.env, login='jakh.cost.manager', groups='jakh_core.group_manager',
                                     context={'no_reset_password': True})

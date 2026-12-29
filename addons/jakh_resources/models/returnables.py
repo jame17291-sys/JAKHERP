@@ -336,6 +336,14 @@ class StockMove(models.Model):
         account = self.jakh_writeoff_id.project_id.account_id
         return {str(account.id): 100} if account else super()._get_analytic_distribution()
 
+    def _jakh_cost_source(self):
+        return self.jakh_writeoff_id or super()._jakh_cost_source()
+
+    def _jakh_price_changed(self):
+        super()._jakh_price_changed()
+        for move in self.filtered('jakh_writeoff_id'):
+            super(ReturnableWriteOff, move.jakh_writeoff_id.sudo()).write({'amount': abs(move.value)})
+
 
 class ReturnableWriteOff(models.Model):
     _name = 'jakh.returnable.writeoff'

@@ -92,7 +92,8 @@ class TestMcp(HttpCase):
         page = self.http('/jakh/oauth/authorize', params=params)
         self.assertEqual(page.status_code, 200)
         offered = 'name="drafts"' in page.text
-        self.assertIn('Allow access' if offered else 'Allow read-only access', page.text)
+        self.assertIn((('السماح بالوصول' if offered else 'السماح بالقراءة فقط') if user.lang == 'ar_001'
+                       else ('Allow access' if offered else 'Allow read-only access')), page.text)
         decision = self.http('/jakh/oauth/authorize', data=dict(params, decision='allow', csrf_token=self.csrf_token(),
                                                                 **({'drafts': '1'} if drafts and offered else {})),
                              allow_redirects=False)
@@ -208,8 +209,8 @@ class TestMcp(HttpCase):
         self.authenticate(self.engineer.login, 'qa.mcp.engineer.pass')
         page = self.http('/jakh/oauth/authorize', params=self.authorize_params(tampered, secrets.token_urlsafe(48)))
         self.assertEqual(page.status_code, 200)
-        self.assertIn('not registered with this system', page.text)
-        self.assertNotIn('Allow read-only access', page.text)
+        self.assertIn(('غير مسجّل في هذا النظام' if self.engineer.lang == 'ar_001' else 'not registered with this system'), page.text)
+        self.assertNotIn('السماح بالقراءة فقط' if self.engineer.lang == 'ar_001' else 'Allow read-only access', page.text)
 
     def test_full_flow_tools_respect_access_and_are_audited(self):
         client_id, tokens, code, verifier = self.connect()
@@ -295,7 +296,7 @@ class TestMcp(HttpCase):
         self.assertEqual(closed.json(), {'ok': True, 'mcp': 'closed', 'valid_until': None})
         result, text = self.tool(access, 'get_context')
         self.assertTrue(result['isError'])
-        self.assertIn('active JAKH subscription', text)
+        self.assertIn(('اشتراكًا فعّالًا في JAKH' if self.engineer.lang == 'ar_001' else 'active JAKH subscription'), text)
         self.assertEqual(self.rpc(access, 'tools/list').status_code, 200)   # the app can still show its tools
         expired = fields.Date.to_string(fields.Date.today() - timedelta(days=1))
         self.assertEqual(self.report_subscription('active', expired).json()['mcp'], 'closed')
@@ -303,7 +304,7 @@ class TestMcp(HttpCase):
         self.assertFalse(self.tool(access, 'get_context')[0]['isError'])
         self.parameters.set_bool(DISABLED_PARAMETER, True)
         result, text = self.tool(access, 'get_context')
-        self.assertIn('switched off', text)
+        self.assertIn('اتصالات الذكاء الاصطناعي متوقفة' if self.engineer.lang == 'ar_001' else 'switched off', text)
         self.assertEqual(self.parameters.get_str(SUBSCRIPTION_STATUS), 'active')
         self.assertEqual(self.parameters.get_str(SUBSCRIPTION_VALID_UNTIL), fields.Date.to_string(fields.Date.today()))
 
@@ -313,8 +314,8 @@ class TestMcp(HttpCase):
         self.authenticate(self.engineer.login, 'qa.mcp.engineer.pass')
         client_id = self.register().json()['client_id']
         page = self.http('/jakh/oauth/authorize', params=self.authorize_params(client_id, secrets.token_urlsafe(48)))
-        self.assertIn('valid demo access', page.text)
-        self.assertNotIn('Allow read-only access', page.text)
+        self.assertIn(('وصول تجريبي ساري' if self.engineer.lang == 'ar_001' else 'valid demo access'), page.text)
+        self.assertNotIn('السماح بالقراءة فقط' if self.engineer.lang == 'ar_001' else 'Allow read-only access', page.text)
         lead = new_test_user(self.env, login='qa.mcp.lead', password='qa.mcp.lead.pass', groups='jakh_core.group_technical',
                              context={'no_reset_password': True}, company_id=self.company.id,
                              company_ids=[Command.set(self.company.ids)])
@@ -324,7 +325,7 @@ class TestMcp(HttpCase):
         lead.sudo().write({'jakh_demo_expires_at': fields.Datetime.now() - timedelta(minutes=1)})
         result, text = self.tool(tokens['access_token'], 'get_context')
         self.assertTrue(result['isError'])
-        self.assertIn('valid demo access', text)
+        self.assertIn('وصول تجريبي ساري' if lead.lang == 'ar_001' else 'valid demo access', text)
 
     def test_personal_api_key_with_mcp_scope(self):
         self.assertIn('mcp', dict(self.env['res.users.apikeys.description']._fields['scope'].selection))
@@ -397,7 +398,7 @@ class TestMcp(HttpCase):
         self.authenticate(self.manager.login, 'qa.mcp.manager.pass')
         page = self.http('/jakh/oauth/authorize', params=self.authorize_params(client_id, 'v' * 50, scope='jakh.read jakh.drafts'))
         self.assertNotIn('name="drafts"', page.text)
-        self.assertIn('Allow read-only access', page.text)
+        self.assertIn('السماح بالقراءة فقط' if self.manager.lang == 'ar_001' else 'Allow read-only access', page.text)
 
     def test_an_ai_app_previews_then_imports_drafts_through_the_excel_engine(self):
         _client, tokens, _code, _verifier = self.connect(user=self.manager, password='qa.mcp.manager.pass',
@@ -413,13 +414,14 @@ class TestMcp(HttpCase):
         result, preview = self.tool(token, 'preview_import', screen='cost_codes', rows=rows)
         self.assertFalse(result['isError'], preview)
         self.assertTrue(preview['can_import'], preview)
-        self.assertEqual(preview['sheets'], {'Cost codes': {'created': 2, 'updated': 0, 'unchanged': 0}})
+        sheet = 'رموز التكلفة' if self.manager.lang == 'ar_001' else 'Cost codes'
+        self.assertEqual(preview['sheets'], {sheet: {'created': 2, 'updated': 0, 'unchanged': 0}})
         self.assertTrue(any('Colour' in note for note in preview['notes']), preview['notes'])
         Codes = self.env['jakh.cost.code'].with_context(active_test=False)
         self.assertFalse(Codes.search([('code', 'like', 'QA-AI-')]), 'a preview saves nothing')
         result, done = self.tool(token, 'import_drafts', preview_id=preview['preview_id'])
         self.assertFalse(result['isError'], done)
-        self.assertEqual(done['sheets'], {'Cost codes': {'created': 2, 'updated': 0, 'unchanged': 0}})
+        self.assertEqual(done['sheets'], {sheet: {'created': 2, 'updated': 0, 'unchanged': 0}})
         imported = Codes.search([('code', 'like', 'QA-AI-')], order='code')
         self.assertEqual(imported.mapped('code'), ['QA-AI-1', 'QA-AI-2'])
         self.assertEqual(imported[1].parent_id, imported[0])
@@ -454,9 +456,9 @@ class TestMcp(HttpCase):
         self.assertFalse(preview['can_import'])
         self.assertIsNone(preview['preview_id'])
         self.assertEqual(len(preview['errors']), 2, preview['errors'])
-        self.assertIn('row 2', preview['errors'][0])
-        self.assertIn('no longer a draft', preview['errors'][0])
-        self.assertIn('row 3', preview['errors'][1])
+        self.assertIn(('الصف 2' if self.manager.lang == 'ar_001' else 'row 2'), preview['errors'][0])
+        self.assertIn(('لم يعد هذا السجل مسودة' if self.manager.lang == 'ar_001' else 'no longer a draft'), preview['errors'][0])
+        self.assertIn(('الصف 3' if self.manager.lang == 'ar_001' else 'row 3'), preview['errors'][1])
         self.assertEqual(Wbs.search([('project_id', '=', project.id)], order='code').mapped('name'),
                          ['Draft structure', 'Released finishes'], 'nothing changed')
         for arguments, message in (({'preview_id': 999999}, 'No preview'),
@@ -525,7 +527,7 @@ class TestMcp(HttpCase):
                          'no field exists until a person publishes')
         result, text = self.tool(token, 'save_form_draft', model='jakh.wbs', layout=layout, expected_version=saved['version'] - 1)
         self.assertTrue(result['isError'])
-        self.assertIn('changed this design', text)
+        self.assertIn(('عدّل مسؤول آخر هذا التصميم' if admin.lang == 'ar_001' else 'changed this design'), text)
         result, text = self.tool(token, 'save_form_draft', model='jakh.wbs', layout=layout)
         self.assertTrue(result['isError'])
         self.assertIn('expected_version', text)

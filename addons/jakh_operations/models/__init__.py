@@ -37,6 +37,7 @@ from . import cost_snapshot
 from . import approval_bindings
 from . import stores
 from . import cost_allocation
+from . import late_prices
 from . import landed_costs
 from . import schedule_import
 from . import report_datasets

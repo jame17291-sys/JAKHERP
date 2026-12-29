@@ -1,0 +1,276 @@
+[
+ {
+  "key": "fabrication",
+  "title": {
+   "en": "Fabrication, from request to site",
+   "ar": "التصنيع من الطلب حتى الموقع"
+  },
+  "models": [
+   "jakh.fabrication.demand",
+   "jakh.fabrication.release",
+   "jakh.fabrication.inspection",
+   "jakh.fabrication.installation",
+   "jakh.fabrication.replacement",
+   "jakh.fabrication.revision",
+   "jakh.fabrication.part",
+   "jakh.fabrication.alternate",
+   "jakh.fabrication.substitution",
+   "jakh.fabrication.share",
+   "jakh.fabrication.lot",
+   "jakh.fabrication.criterion",
+   "jakh.fabrication.measurement"
+  ],
+  "purpose": {
+   "en": "A fabrication release turns an approved bill of quantities item into checked units on site. One batch keeps the drawing, materials, operations, inspections and deliveries together.",
+   "ar": "يحوّل إذن التصنيع بنداً معتمداً من جدول الكميات إلى وحدات مفحوصة في الموقع. وتجمع دفعة التصنيع الواحدة المخطط والمواد والعمليات والفحوص والتسليم."
+  },
+  "steps": {
+   "en": [
+    "Start from an approved building allocation and open its fabrication request. Choose the trade, the construction drawing, the bill of materials and the sizes, then submit the engineering.",
+    "A different manager approves. The order is created, and missing components go to a requisition.",
+    "Quality checks the exact component lots before work starts. The workshop then records time and finished quantities.",
+    "Quality records the evidence and decides every finished lot. Rejected units stay in stock on hold and need an approved replacement.",
+    "Release the inspected batch, issue it to its site locations, record each installation, and let an independent person accept it."
+   ],
+   "ar": [
+    "ابدأ من توزيع معتمد على المبنى وافتح طلب التصنيع. اختر التخصص والمخطط التنفيذي وقائمة المواد والمقاسات، ثم قدّم البيانات الهندسية.",
+    "يعتمد مدير آخر. فيُنشأ الأمر وتنتقل المكونات الناقصة إلى طلب شراء.",
+    "تفحص الجودة دفعات المكونات نفسها قبل بدء العمل. ثم تسجل الورشة الوقت والكميات المنجزة.",
+    "تسجل الجودة الأدلة وتبتّ في كل دفعة إنتاج. وتبقى الوحدات المرفوضة في المخزون قيد الحجز وتحتاج إلى بديل معتمد.",
+    "أفرج عن دفعة التصنيع المفحوصة واصرفها إلى مواقعها وسجّل كل تركيب، ثم يقبلها شخص مستقل."
+   ]
+  },
+  "checks": {
+   "en": [
+    "A person who prepared or approved the engineering cannot inspect the same batch.",
+    "A new drawing or bill of materials after approval goes through a change request. Built units keep the revision they were made to.",
+    "Measured limits come from your engineers. The system stores and compares them, it does not invent them."
+   ],
+   "ar": [
+    "لا يجوز لمن أعدّ البيانات الهندسية أو اعتمدها أن يفحص دفعة التصنيع نفسها.",
+    "يمر المخطط الجديد أو قائمة المواد الجديدة بعد الاعتماد بطلب تغيير. وتحتفظ الوحدات المنجزة بالإصدار الذي صُنعت وفقه.",
+    "تأتي حدود القياس من مهندسيكم. يحفظها النظام ويقارن بها ولا يضعها من عنده."
+   ]
+  },
+  "terms": {
+   "en": [
+    "Batch: the units of one fabrication release.",
+    "Lot: units that share one number and one decision.",
+    "Released units: passed by quality, less those scrapped later."
+   ],
+   "ar": [
+    "دفعة التصنيع: وحدات إذن تصنيع واحد.",
+    "الدفعة: وحدات تشترك في رقم واحد وقرار واحد.",
+    "الوحدات المفرج عنها: ما قبلته الجودة ناقص ما أُتلف لاحقاً."
+   ]
+  }
+ },
+ {
+  "key": "fabrication-lots",
+  "title": {
+   "en": "Lot numbers, sharing, recalls and subcontractors",
+   "ar": "أرقام الدفعات والمشاركة والاستدعاء ومقاولو الباطن"
+  },
+  "models": [
+   "jakh.fabrication.relabel",
+   "jakh.fabrication.relabel.line",
+   "jakh.fabrication.transfer",
+   "jakh.fabrication.notice",
+   "jakh.fabrication.notice.line",
+   "jakh.fabrication.custody",
+   "jakh.fabrication.custody.receipt"
+  ],
+  "purpose": {
+   "en": "These records follow units and components when a lot is split, given to another project, recalled by a supplier or sent out for work. Stock and its value stay complete throughout.",
+   "ar": "تتابع هذه السجلات الوحدات والمكونات عند تقسيم الدفعة أو منحها لمشروع آخر أو استدعاء المورد لها أو إرسالها لعمل خارجي. ويبقى المخزون وقيمته كاملين في كل الأحوال."
+  },
+  "steps": {
+   "en": [
+    "Split or join lots before they are judged, so one damaged unit does not decide the others. Every new lot is measured and judged on its own.",
+    "Use stock of another batch when a second project needs the same unit sooner. A second manager approves, and quality inspects the units on arrival.",
+    "Enter a supplier recall with the supplier's notice and lots. Everything made from them is found and held in every project.",
+    "Decide each recalled lot with a test record: safe to use, or take out of use. Return recalled supplies to the supplier through the receipt.",
+    "Send units or components to a subcontractor with a delivery note and a due date, then record each return. Report a loss from the same record."
+   ],
+   "ar": [
+    "قسّم الدفعات أو ادمجها قبل البتّ فيها، حتى لا تحكم وحدة تالفة على غيرها. وتُقاس كل دفعة جديدة ويُبتّ فيها على حدة.",
+    "استخدم مخزون دفعة تصنيع أخرى عندما يحتاج مشروع ثانٍ إلى الوحدة نفسها أبكر. يعتمد مدير ثانٍ، وتفحص الجودة الوحدات عند وصولها.",
+    "أدخل استدعاء المورد مع إشعاره ودفعاته. فيُعثر على كل ما صُنع منها ويُحجز في جميع المشاريع.",
+    "بتّ في كل دفعة مستدعاة بسجل اختبار: آمنة للاستخدام أو تُسحب من الاستخدام. وأعد المواد المستدعاة إلى المورد من خلال سند الاستلام.",
+    "أرسل الوحدات أو المكونات إلى مقاول الباطن بسند تسليم وتاريخ إعادة، ثم سجّل كل إعادة. وأبلغ عن الفقد من السجل نفسه."
+   ]
+  },
+  "checks": {
+   "en": [
+    "Whoever placed a supplier recall cannot declare a lot safe or close it.",
+    "A batch cannot be released or accepted while its goods are at a subcontractor.",
+    "The project that installs a shared unit pays for it at site issue."
+   ],
+   "ar": [
+    "لا يجوز لمن حجز استدعاء المورد أن يعلن سلامة دفعة أو يغلق الاستدعاء.",
+    "لا يمكن الإفراج عن دفعة التصنيع أو قبولها وموادها لدى مقاول باطن.",
+    "المشروع الذي يركّب الوحدة المشتركة هو الذي يتحمل تكلفتها عند الصرف إلى الموقع."
+   ]
+  },
+  "terms": {
+   "en": [
+    "Sent quantity = returned + scrapped + still there.",
+    "On hold: the lot cannot be used, moved or delivered."
+   ],
+   "ar": [
+    "الكمية المرسلة = المعادة + المتلفة + الباقية هناك.",
+    "محجوزة: لا يمكن استخدام الدفعة أو نقلها أو تسليمها."
+   ]
+  }
+ },
+ {
+  "key": "fabrication-losses",
+  "title": {
+   "en": "Rework, reversal, scrap and waste",
+   "ar": "إعادة العمل والعكس والإتلاف والمخلفات"
+  },
+  "models": [
+   "jakh.fabrication.rework",
+   "jakh.fabrication.rework.material",
+   "jakh.fabrication.rework.step",
+   "jakh.fabrication.reversal",
+   "jakh.fabrication.scrap",
+   "jakh.fabrication.waste"
+  ],
+  "purpose": {
+   "en": "Mistakes are repaired, reversed or scrapped through a second person. History stays, and every cost that made nothing is charged once.",
+   "ar": "تُصلح الأخطاء أو تُعكس أو تُتلف بمشاركة شخص ثانٍ. ويبقى التاريخ محفوظاً، وتُحمّل كل تكلفة لم تنتج شيئاً مرة واحدة."
+  },
+  "steps": {
+   "en": [
+    "Send a lot to rework, describe the repair method and extra materials, and inspect the unit again after the repair.",
+    "Ask for a replacement of a rejected or lost unit. A second person approves it, and the new unit gets its own order, inspection and lot.",
+    "Reverse production when a completed order was entered wrongly or dismantled. Components return at the cost they were used at.",
+    "Record scrap for a rejected unit, a damaged component or a short offcut. Finance decides when the stock has a value.",
+    "Hand waste to a licensed carrier with a transfer note, and close the record when the final receipt arrives."
+   ],
+   "ar": [
+    "أحِل الدفعة إلى إعادة العمل وصف طريقة الإصلاح والمواد الإضافية، ثم افحص الوحدة مرة أخرى بعد الإصلاح.",
+    "اطلب بديلاً للوحدة المرفوضة أو المفقودة. يعتمده شخص ثانٍ، وتحصل الوحدة الجديدة على أمر وفحص ودفعة خاصة بها.",
+    "اعكس الإنتاج عندما يُدخل أمر مكتمل بالخطأ أو تُفكك وحداته. فتعود المكونات بالتكلفة التي استُخدمت بها.",
+    "سجّل إتلاف الوحدة المرفوضة أو المكون التالف أو بقايا القص القصيرة. وتقرر المالية عندما تكون للمخزون قيمة.",
+    "سلّم المخلفات إلى ناقل مرخص بسند نقل، وأغلق السجل عند وصول الإيصال النهائي."
+   ]
+  },
+  "checks": {
+   "en": [
+    "A rejection never changes and the approved quantity never grows. A lost unit needs an approved replacement.",
+    "The person who asks cannot decide."
+   ],
+   "ar": [
+    "لا يتغير الرفض ولا تزيد الكمية المعتمدة. وتحتاج الوحدة المفقودة إلى بديل معتمد.",
+    "لا يجوز لمن يطلب أن يقرر."
+   ]
+  },
+  "terms": {
+   "en": [
+    "Repair and reversal losses stay outside unit cost, so a repaired unit keeps its value."
+   ],
+   "ar": [
+    "تبقى خسائر الإصلاح والعكس خارج تكلفة الوحدة، فتحتفظ الوحدة المصلحة بقيمتها."
+   ]
+  }
+ },
+ {
+  "key": "fabrication-cost",
+  "title": {
+   "en": "Fabrication cost check",
+   "ar": "فحص تكلفة التصنيع"
+  },
+  "models": [
+   "jakh.fabrication.cost",
+   "jakh.fabrication.adjustment",
+   "jakh.fabrication.adjustment.line",
+   "jakh.fabrication.loss"
+  ],
+  "purpose": {
+   "en": "One screen compares stock, journals, project control and the project account for every batch. It shows what agrees and what Finance still has to post.",
+   "ar": "تقارن شاشة واحدة المخزون والقيود وضبط المشروع وحساب المشروع لكل دفعة تصنيع. وتبين ما يتطابق وما على المالية ترحيله."
+  },
+  "steps": {
+   "en": [
+    "Open the cost check and filter the rows that need a correction or a decision.",
+    "When a supplier bill arrives late, one Finance user prepares the correction and another posts it.",
+    "Decide who bears each repair or reversal loss: the project or the company.",
+    "Units that were rejected keep their cost while they are in stock. Write them off with a scrap record or recover the cost.",
+    "Review the rows marked Check the setup with your accountant. The system never posts a difference in labour or unfinished work."
+   ],
+   "ar": [
+    "افتح فحص التكلفة وصفِّ الصفوف التي تحتاج إلى تصحيح أو قرار.",
+    "عندما تصل فاتورة المورد متأخرة، يعدّ مستخدم من المالية التصحيح ويرحّله آخر.",
+    "حدد من يتحمل كل خسارة إصلاح أو عكس: المشروع أو الشركة.",
+    "تحتفظ الوحدات المرفوضة بتكلفتها ما دامت في المخزون. اشطبها بسجل إتلاف أو استردّ تكلفتها.",
+    "راجع مع المحاسب الصفوف التي تحمل الحالة «راجع الإعداد». فالنظام لا يرحّل أي فرق في العمالة أو العمل غير المكتمل."
+   ]
+  },
+  "checks": {
+   "en": [
+    "The project is charged when units are issued to site, not when they are made.",
+    "Corrections are calculated by the system. Closed projects and locked periods are not changed."
+   ],
+   "ar": [
+    "يُحمّل المشروع عند صرف الوحدات إلى الموقع لا عند تصنيعها.",
+    "يحسب النظام التصحيحات. ولا تتغير المشاريع المغلقة ولا الفترات المقفلة."
+   ]
+  },
+  "terms": {
+   "en": [
+    "Unit cost = materials used + workshop hours at their rate + overhead."
+   ],
+   "ar": [
+    "تكلفة الوحدة = المواد المستخدمة + ساعات الورشة بسعرها + النفقات العامة."
+   ]
+  }
+ },
+ {
+  "key": "fabrication-capacity",
+  "title": {
+   "en": "Workshop capacity and stoppages",
+   "ar": "طاقة الورشة والتوقفات"
+  },
+  "models": [
+   "jakh.fabrication.stoppage"
+  ],
+  "purpose": {
+   "en": "Compare planned hours with the hours each work centre has, and record a stopped machine so plans move with it.",
+   "ar": "قارن الساعات المخططة بالساعات المتاحة لكل مركز عمل، وسجّل الآلة المتوقفة حتى تتحرك الخطط معها."
+  },
+  "steps": {
+   "en": [
+    "Check the working hours of each work centre. They decide how many hours are free in a week.",
+    "Plan the operations of a batch, then open workshop capacity to see overloaded weeks.",
+    "When a week is overloaded, plan some operations again or agree a later date with the project.",
+    "Record a stoppage when a machine stops, and end it when the machine works again.",
+    "Open the batches affected by the stoppage and plan their operations again. Hours already worked stay recorded."
+   ],
+   "ar": [
+    "راجع ساعات عمل كل مركز عمل. فهي تحدد عدد الساعات المتاحة في الأسبوع.",
+    "خطط عمليات دفعة التصنيع، ثم افتح طاقة الورشة لترى الأسابيع المحمّلة فوق طاقتها.",
+    "عندما يتجاوز أسبوع طاقته، أعد جدولة بعض العمليات أو اتفق مع المشروع على موعد لاحق.",
+    "سجّل التوقف عندما تتوقف الآلة، وأنهه عندما تعمل من جديد.",
+    "افتح دفعات التصنيع المتأثرة بالتوقف وأعد جدولة عملياتها. وتبقى الساعات المنجزة مسجلة."
+   ]
+  },
+  "checks": {
+   "en": [
+    "Operations planned during a stoppage are listed on their batch. Plan them again."
+   ],
+   "ar": [
+    "تظهر العمليات المخططة أثناء التوقف في دفعة التصنيع التابعة لها. أعد تخطيطها."
+   ]
+  },
+  "terms": {
+   "en": [
+    "Load = planned hours divided by available hours."
+   ],
+   "ar": [
+    "التحميل = الساعات المخططة مقسومة على الساعات المتاحة."
+   ]
+  }
+ }
+]

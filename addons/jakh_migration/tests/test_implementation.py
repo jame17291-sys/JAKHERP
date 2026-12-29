@@ -17,6 +17,7 @@ class TestImplementationWorkbook(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
         cls.director = new_test_user(cls.env, login='impl.director', groups='jakh_core.group_manager,product.group_product_manager', context=context)
         cls.engineer = new_test_user(cls.env, login='impl.engineer', groups='jakh_core.group_technical', context=context)

@@ -27875,3 +27875,31 @@ msgstr "طلبات فحص الأعمال (WIR)"
 #: code:addons/jakh_operations/models/tax_invoice.py:0
 msgid "Couldn't reload data."
 msgstr "تعذّر إعادة تحميل البيانات."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/late_prices.py:0
+#, python-format
+msgid "Price change: %s"
+msgstr "تغيّر السعر: %s"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/late_prices.py:0
+#, python-format
+msgid "Some of these goods were already used. Their cost changed by %(amount)s, posted in %(entry)s."
+msgstr "استُخدم جزء من هذه البضاعة من قبل. تغيّرت تكلفته بمقدار %(amount)s، ورُحّل الفرق في القيد %(entry)s."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/late_prices.py:0
+#, python-format
+msgid "%(project)s is closed, so %(amount)s was not added to its cost."
+msgstr "المشروع %(project)s مغلق، لذلك لم يُضف %(amount)s إلى تكلفته."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/late_prices.py:0
+#, python-format
+msgid "%(value)s for %(quantity)s %(unit)s sent back to the supplier, at the billed price"
+msgstr "%(value)s مقابل %(quantity)s %(unit)s أُعيدت إلى المورد، بسعر الفاتورة"

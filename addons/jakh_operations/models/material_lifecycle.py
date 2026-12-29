@@ -582,6 +582,11 @@ class MaterialInstallation(models.Model):
                 contract=demand.contract_line_id.contract_id, contract_line=demand.contract_line_id,
                 location=row.location_id, discipline=demand.discipline_id, cost_type='material', cost_source='loss')
             entry._attach_posting(expense)
+            # A supplier's price that arrived before this step is posted already. The project takes it with the loss.
+            later = self.env['account.move.line'].sudo().search([
+                ('stock_move_id', '=', move.id), ('parent_state', '=', 'posted'), ('move_id', '!=', journal.id)]).move_id
+            for change in later:
+                move.sudo()._jakh_charge_price_change(change)
             super(MaterialInstallation, row).write({'loss_cost_entry_id': entry.id})
         return True
 
