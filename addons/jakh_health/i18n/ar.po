@@ -150,6 +150,8 @@ msgid "Could not check because"
 msgstr "سبب تعذّر الفحص"
 
 #. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_guide__create_uid
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_risk_wizard__create_uid
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__create_uid
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__create_uid
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__create_uid
@@ -158,6 +160,8 @@ msgid "Created by"
 msgstr "أنشأه"
 
 #. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_guide__create_date
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_risk_wizard__create_date
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__create_date
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__create_date
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__create_date
@@ -177,6 +181,9 @@ msgid "Currency"
 msgstr "العملة"
 
 #. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_guide__display_name
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_risk_wizard__display_name
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__display_name
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_check__display_name
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__display_name
@@ -250,6 +257,9 @@ msgid "High"
 msgstr "مرتفع"
 
 #. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_guide__id
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_risk_wizard__id
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__id
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_check__id
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__id
@@ -274,6 +284,8 @@ msgid "JAKH Health Check: runner"
 msgstr "فحص السلامة من JAKH: المشغّل"
 
 #. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_guide__write_uid
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_risk_wizard__write_uid
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__write_uid
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__write_uid
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__write_uid
@@ -282,6 +294,8 @@ msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_guide__write_date
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_risk_wizard__write_date
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_acceptance__write_date
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_item__write_date
 #: model:ir.model.fields,field_description:jakh_health.field_jakh_health_result__write_date
@@ -967,3 +981,22 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_health.guide
 msgid "Close"
 msgstr "إغلاق"
+
+#. module: jakh_health
+#: model_terms:ir.ui.view,arch_db:jakh_health.run
+msgid ""
+"<small>Computed locally. A record can appear in several checks. Accepted "
+"risks still count.</small>"
+msgstr ""
+"<small>يُحسب محلياً. قد يظهر السجل في أكثر من فحص. وتبقى المخاطر المقبولة "
+"محسوبة.</small>"
+
+#. module: jakh_health
+#: model_terms:ir.ui.view,arch_db:jakh_health.run
+msgid "<strong>Summary of visible checks</strong>"
+msgstr "<strong>ملخص الفحوص الظاهرة</strong>"
+
+#. module: jakh_health
+#: model:ir.model.fields,field_description:jakh_health.field_jakh_health_guide__name
+msgid "Name"
+msgstr "الاسم"

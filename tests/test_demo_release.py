@@ -63,6 +63,36 @@ class Names(unittest.TestCase):
                 tool.names(bad)
 
 
+class SampleRecords(unittest.TestCase):
+    """The step that adds the sample records of new screens to the upgraded copy (29 December 2026)."""
+    BEFORE = {'tables': {'moves': 'm', 'business': [4, 9]},
+              'accounts': {'users': {'1': 'a', '2': 'b'}, 'companies': [('1', 'c')], 'groups': [('1', 'g'), ('2', 'g')]}}
+
+    def after(self, **changes):
+        return {'earlier_moves': 'm', 'tables': {'moves': 'x', 'business': [5, 12]},
+                'accounts': {'users': {'1': 'a', '2': 'b', '3': 'new'}, 'companies': [('1', 'c'), ('3', 'c')],
+                             'groups': [('1', 'g'), ('2', 'g'), ('3', 'g')]}, **changes}
+
+    def test_records_and_people_may_be_added(self):
+        self.assertTrue(tool.examples_ok(self.BEFORE, self.after()))
+
+    def test_nothing_earlier_may_change(self):
+        accounts = self.after()['accounts']
+        for changes in ({'earlier_moves': 'other'}, {'tables': {'moves': 'x', 'business': [3, 12]}},
+                        {'accounts': {**accounts, 'users': {'1': 'a', '2': 'changed', '3': 'new'}}},
+                        {'accounts': {**accounts, 'users': {'1': 'a', '3': 'new'}}},
+                        {'accounts': {**accounts, 'companies': [('1', 'c'), ('2', 'c')]}},
+                        {'accounts': {**accounts, 'groups': [('1', 'g')]}}):
+            self.assertFalse(tool.examples_ok(self.BEFORE, self.after(**changes)), changes)
+
+    def test_the_scripts_compile_and_their_last_line_is_what_the_tool_waits_for(self):
+        for step, source in tool.EXAMPLES.items():
+            compile(source, step, 'exec')
+            self.assertNotIn(tool.EXAMPLES_DONE % step, source, 'an echo of the script must not look like its success')
+        self.assertIn('commit=True', tool.EXAMPLES['run'])
+        self.assertNotIn('commit', tool.EXAMPLES['verify'])
+
+
 class Window(unittest.TestCase):
     def at(self, hour, minute=0):
         return dt.datetime(2026, 12, 22, hour, minute, tzinfo=UTC)

@@ -96,6 +96,16 @@ class TestProjectExpenses(TestExpenseCommon):
         foreign.action_release()
         with self.assertRaises((ValidationError, AccessError)), self.cr.savepoint(): row.write({'jakh_wbs_id': foreign.id})
 
+    def test_a_claim_without_an_approver_waits_for_a_reviewer(self):
+        employee = self.expense_user_employee.employee_id.sudo()
+        employee.write({'expense_manager_id': False, 'parent_id': False})
+        claim = self.env['hr.expense'].with_user(self.expense_user_employee).create({
+            'name': 'Taxi', 'employee_id': employee.id, 'product_id': self.product_c.id, 'total_amount_currency': 40, 'company_id': self.env.company.id})
+        claim.sudo().manager_id = False
+        claim.action_submit()
+        self.assertEqual(claim.state, 'submitted')
+        self.assertFalse(claim.sudo().account_move_id)
+
 
 @tagged('post_install', '-at_install', 'jakh')
 class TestInternalTraining(TransactionCase):

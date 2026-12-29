@@ -76,14 +76,29 @@ class TestJakhWorkspace(TransactionCase):
     def test_every_default_workspace_menu_opens_for_its_designation(self):
         """A workspace may only list menus the designation's own rights can open."""
         checked = 0
+        Menu = self.env['ir.ui.menu']
+        allowed, shown = set(), set()
         for code, xmlids in DEFAULT_WORKSPACES.items():
             preset = self.preset(code)
             if not preset.available:
                 continue
-            visible = self.visible(self.person(code, 'qa.workspace.all.' + code))
+            person = self.person(code, 'qa.workspace.all.' + code)
+            visible = self.visible(person)
+            shown |= visible
+            allowed |= set(Menu.with_user(person)._visible_menu_ids())
             for xmlid in xmlids:
                 if self.env.ref(xmlid, raise_if_not_found=False):
                     checked += 1
                     with self.subTest(designation=code, menu=xmlid):
                         self.assertIn(xmlid, visible, 'a workspace menu its designation cannot open')
         self.assertTrue(checked)
+        # A screen that a designation may open, but that no workspace lists, is a screen only a Director finds. Set-up and the
+        # assistant's own screens stay with the people who keep the full menu.
+        for preset in self.env['jakh.access.preset'].search([('available', '=', True)]):
+            if preset.code not in DEFAULT_WORKSPACES and preset.code not in ('director', 'cfo', 'accountant', 'auditor'):
+                shown |= self.visible(self.person(preset.code, 'qa.workspace.all.' + preset.code))
+        kept = Menu.search([('id', 'child_of', [self.env.ref(xmlid).id for xmlid in (
+            'jakh_core.menu_administration', 'jakh_assistant.menu_assistant_root', 'jakh_meeting.menu_recording_configuration') if self.env.ref(xmlid, raise_if_not_found=False)])])
+        screens = Menu.browse(allowed).filtered(lambda menu: menu.action) - kept
+        lost = {xmlid for xmlid in screens.get_external_id().values() if xmlid.startswith('jakh_')} - shown
+        self.assertFalse(lost, 'add these screens to the workspace of the people who use them')

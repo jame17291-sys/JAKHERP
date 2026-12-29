@@ -61,7 +61,7 @@
         <Dialog size="'md'" title.translate="Reject">
             <p>Reject <strong t-out="this.props.title"/>? The person who submitted it sees your reason.</p>
             <label class="form-label" for="jakh_reject_reason">Reason for rejecting</label>
-            <textarea id="jakh_reject_reason" class="form-control" rows="3" t-model="this.state.reason"/>
+            <textarea id="jakh_reject_reason" class="form-control" rows="3" t-model.proxy="this.state.reason"/>
             <t t-set-slot="footer">
                 <button class="btn btn-danger" t-att-disabled="!this.state.reason.trim() or this.state.busy" t-on-click="() => this.reject()">Reject</button>
                 <button class="btn btn-secondary" t-on-click="() => this.props.close()">Cancel</button>

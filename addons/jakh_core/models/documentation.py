@@ -20,6 +20,12 @@ def handbook():
     return json.loads((Path(__file__).resolve().parents[1] / 'data/documentation/handbook.json').read_text())
 
 
+@lru_cache(maxsize=1)
+def pictures():
+    """Screen pictures of each article, written by scripts/build_walkthrough.py from the sample company."""
+    return json.loads((Path(__file__).resolve().parents[1] / 'static/documentation/pictures.json').read_text())
+
+
 def localized(value, lang):
     return value.get('ar' if (lang or '').startswith('ar') else 'en', value.get('en', ''))
 
@@ -31,6 +37,8 @@ LABELS = {
  'articles': ('Knowledge articles', 'مقالات المعرفة'), 'screens': ('Screen reference', 'مرجع الشاشات'),
  'all': ('All areas', 'كل المجالات'), 'open': ('Open screen', 'فتح الشاشة'),
  'purpose': ('What this feature does', 'وظيفة هذه الميزة'), 'steps': ('How to use it', 'كيفية الاستخدام'),
+ 'pictures': ('Screens', 'الشاشات'),
+ 'pictureNote': ('The pictures show an invented sample company. Your screens show your own records. Select a picture to enlarge it.', 'تعرض الصور شركة مختلقة للأمثلة، وتعرض شاشاتك سجلاتك أنت. اختر الصورة لتكبيرها.'),
  'checks': ('Checks, permissions and troubleshooting', 'التحقق والصلاحيات واستكشاف المشكلات'),
  'terms': ('Terms and calculations', 'المصطلحات والحسابات'),
  'related': ('Related screens', 'شاشات مرتبطة'), 'workflow': ('Read the workflow', 'اقرأ مسار العمل'),
@@ -183,7 +191,11 @@ class Documentation(models.AbstractModel):
             screens.append({'id': ident, 'title': menu['name'], 'path': path(ident), 'area_id': menu.get('app_id') or ident,
                 'area': menus.get(menu.get('app_id'), menu)['name'], 'article': self._topic(model, menu, menus),
                 'has_action': bool(menu.get('action_id')), 'keywords': field_terms[model] + ' ' + tabs})
-        return {'articles': self._articles(), 'screens': screens,
+        side = 'ar' if (self.env.lang or '').startswith('ar') else 'en'
+        articles = [dict(row, pictures=[{'src': '/jakh_core/static/documentation/%s-%s.webp' % (item['name'], side), 'phone': item['phone'],
+                                         'caption': localized(item['caption'], self.env.lang)} for item in pictures().get(row['key'], [])])
+                    for row in self._articles()]
+        return {'articles': articles, 'screens': screens,
                 'labels': {key: self._label(key) for key in LABELS}, 'reviewed_on': handbook()['reviewed_on']}
 
     def _field_reference(self, Model, name, node, location):

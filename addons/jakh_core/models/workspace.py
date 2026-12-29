@@ -18,7 +18,7 @@ ESSENTIAL_MENUS = (
     'jakh_core.menu_dashboard', 'jakh_core.menu_activities', 'jakh_core.menu_my_activities', 'jakh_core.menu_guides',
     'jakh_core.menu_approval_delegations', 'mail.menu_root_discuss', 'calendar.mail_menu_calendar',
     'project_todo.menu_todo_todos', 'hr_holidays.menu_hr_holidays_root', 'hr_attendance.menu_hr_attendance_root',
-    'hr_expense.menu_hr_expense_root', 'jakh_resources.menu_my_training',
+    'hr_expense.menu_hr_expense_root', 'jakh_resources.menu_my_training', 'jakh_resources.menu_my_payslips',
     'jakh_operations.menu_project_threshold_alerts', 'board.menu_board_my_dash', 'jakh_operations.menu_report_inbox',
 )
 # JAKH areas whose root opens a landing page: shown only when one of their sections is.
@@ -94,17 +94,45 @@ REPORTS_MOVED_OUT = (
     'jakh_operations.menu_variations', 'jakh_assurance.menu_case_analysis', 'jakh_assurance.menu_document_reports',
     'account.menu_action_move_journal_line_form',
 )
-_PROCUREMENT = ('jakh_operations.menu_purchase_requests', 'purchase.menu_purchase_root',
+_PROCUREMENT = ('jakh_operations.menu_purchase_requests', 'jakh_operations.menu_quality_rejections_stores', 'purchase.menu_purchase_root',
                 'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns',
                 'jakh_operations.menu_project_stock', 'jakh_operations.menu_project_stock_releases',
-                'jakh_operations.menu_subcontract_amendments', 'jakh_operations.menu_ses', 'jakh_operations.menu_landed_costs', 'contacts.menu_contacts',
+                'jakh_operations.menu_subcontract_agreements', 'jakh_operations.menu_subcontract_amendments', 'jakh_operations.menu_ses', 'jakh_operations.menu_landed_costs', 'contacts.menu_contacts',
                 'jakh_portal.supplier_submission_menu', 'jakh_operations.menu_material_plans',
-                PROCUREMENT_ANALYSIS, HIRE_INS)
+                'jakh_operations.menu_procurement_dashboard', PROCUREMENT_ANALYSIS, HIRE_INS)
 # Contract administration (jakh_portal): the registers shared with the Engineer and the Employer.
-_CONTRACT_ADMIN = ('jakh_portal.menu_rfis', 'jakh_portal.menu_submittals', 'jakh_portal.menu_ball_in_court')
+_LETTERS = ('jakh_portal.menu_project_correspondence', 'jakh_portal.menu_project_transmittals', 'jakh_portal.menu_project_samples')
+_CONTRACT_ADMIN = ('jakh_portal.menu_rfis', 'jakh_portal.menu_submittals', 'jakh_portal.menu_ball_in_court') + _LETTERS
+NOTICE_CLAUSES = 'jakh_assistant.menu_notice_clauses'
+# People & HR (29 December 2026): HR managers prepare and approve pay, Finance posts it and spreads it to the projects. The
+# screens arrived one by one without joining a workspace, so only a Director found them. Their own groups still decide.
+_PAY = ('jakh_resources.menu_payroll', 'jakh_resources.menu_payroll_provision', 'jakh_resources.menu_final_settlement',
+        'jakh_resources.menu_wps_company', 'jakh_resources.menu_wps_exclusion', 'jakh_resources.menu_payroll_labour_report',
+        'jakh_resources.menu_labour_trueup', 'jakh_resources.menu_labour_trueup_line', 'jakh_resources.menu_housing_root')
+_ATTENDANCE_CARE = ('jakh_resources.menu_attendance_booking', 'jakh_resources.menu_midday_flag')
+_PEOPLE_CARE = _ATTENDANCE_CARE + (
+    'hr_recruitment.menu_hr_recruitment_root', 'jakh_resources.menu_employee_review', 'jakh_resources.menu_probation_due',
+    'jakh_resources.menu_health_insurance', 'jakh_resources.menu_document_renewal_root', 'jakh_resources.menu_emiratisation_check',
+    'jakh_resources.menu_emiratisation_year', 'jakh_resources.menu_workforce_localization')
 _STORES = ('stock.menu_stock_root', 'jakh_operations.menu_site_receipts', 'jakh_operations.menu_material_batches',
            'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns', 'jakh_operations.menu_material_use',
-           'jakh_operations.menu_project_stock', 'jakh_operations.menu_project_stock_releases', STORES_ANALYSIS)
+           'jakh_operations.menu_project_stock', 'jakh_operations.menu_project_stock_releases',
+           'jakh_operations.menu_quality_checks_stores', 'jakh_operations.menu_quality_rejections_stores', 'jakh_operations.menu_quality_recoveries', STORES_ANALYSIS)
+
+# Projects > Workshop (jakh_manufacturing, 29 December 2026): the production manager keeps the whole menu. Inspectors reach what
+# they check and decide, the technical office the designs and the limits, stores what moves, and planners the load.
+_WORKSHOP = 'jakh_manufacturing.menu_'
+WORKSHOP_MENUS = {code: tuple(_WORKSHOP + name for name in names.split()) for code, names in {
+    'quality_hse': 'workshop_checks first_pass reworks concessions relabels notices scraps waste tools curing curing_tests curing_plans custodies',
+    'technical_engineer': 'designs releases revisions concessions curing_plans curing_tests',
+    'project_manager': 'releases revisions concessions reworks transfers notices curing custodies',
+    'site_engineer': 'releases revisions curing_tests',
+    'planner': 'releases capacity curing stoppages',
+    'storekeeper': 'offcuts custodies transfers relabels parts tools cuttings waste',
+    'inventory_manager': 'offcuts custodies transfers relabels parts tools cuttings waste scraps notices',
+    'procurement': 'custodies notices', 'purchase_manager': 'custodies notices',
+    'project_accountant': 'costs losses adjustments reversals transfers scraps',
+}.items()}
 
 # A relocated register keeps the visible scope of an existing workspace. Resolve
 # successors at menu-load time so customer selections are neither rewritten nor
@@ -136,7 +164,7 @@ DEFAULT_WORKSPACES = {
                           'jakh_portal.menu_client_responses', 'jakh_operations.menu_project_control_report',
                           'jakh_operations.menu_cost_by_type', 'jakh_operations.menu_commitments_by_supplier',
                           'jakh_operations.menu_construction_reports', 'jakh_operations.menu_cost_snapshots',
-                          'jakh_operations.menu_location_budgets', PRELIMS_RECOVERY, COMMERCIAL_ANALYSIS),
+                          'jakh_operations.menu_location_budgets', PRELIMS_RECOVERY, COMMERCIAL_ANALYSIS, NOTICE_CLAUSES) + _LETTERS,
     'site_engineer': ('jakh_operations.menu_purchase_requests', 'jakh_operations.menu_site_receipts',
                       'jakh_operations.menu_site_diaries', 'jakh_assurance.menu_snags', 'jakh_assurance.menu_cases',
                       'jakh_assurance.menu_documents', EQUIPMENT_REQUESTS) + _CONTRACT_ADMIN,
@@ -155,7 +183,7 @@ DEFAULT_WORKSPACES = {
                            'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_bank_guarantees',
                            'jakh_portal.menu_client_responses', 'jakh_portal.menu_project_parties',
                            'jakh_operations.menu_project_final_accounts', COMMERCIAL_ANALYSIS, 'jakh_operations.menu_budget_lines',
-                           SITE_ANALYSIS, REPORTS),
+                           NOTICE_CLAUSES, SITE_ANALYSIS, REPORTS) + _LETTERS,
     'tendering_manager': ('jakh_workflow.menu_project_onboarding', 'crm.crm_menu_root', 'jakh_estimate.menu_estimates', 'sale.sale_menu_root',
                           'jakh_operations.menu_bank_guarantees', 'jakh_operations.menu_variations', 'jakh_operations.menu_budget_lines',
                           SITE_ANALYSIS, REPORTS),
@@ -172,11 +200,12 @@ DEFAULT_WORKSPACES = {
                         HIRE_CHARGES, DIARY_PLANT_HOURS, TRANSFERS, RETURNABLES_ON_SITE, WRITE_OFFS, EQUIPMENT_REQUESTS, HIRE_INS,
                         'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_core.menu_assurance',
                         PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS, PROCUREMENT_ANALYSIS, STORES_ANALYSIS, PLANT_ANALYSIS,
-                        SUBCONTRACTS_ANALYSIS, 'jakh_portal.menu_client_responses', 'jakh_portal.menu_project_parties') + _CONTRACT_ADMIN + (REPORTS,),
+                        SUBCONTRACTS_ANALYSIS, 'jakh_portal.menu_client_responses', 'jakh_portal.menu_project_parties',
+                        NOTICE_CLAUSES) + _CONTRACT_ADMIN + (REPORTS,),
     'planner': ('project.menu_main_pm', MOBILISATION, 'jakh_core.menu_wbs', 'jakh_operations.menu_schedule', 'jakh_operations.menu_schedule_progress',
                 'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', WHERE_IS, DIARY_PLANT_HOURS,
                 EQUIPMENT_REQUESTS, HIRE_INS, PROJECTS_ANALYSIS, PLANT_ANALYSIS, SITE_ANALYSIS, REPORTS),
-    'quality_hse': ('jakh_resources.menu_training_root', 'jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries', MOBILISATION, REPORTS),
+    'quality_hse': ('jakh_resources.menu_training_root', 'jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries', MOBILISATION, REPORTS) + _LETTERS,
     'document_controller': ('jakh_core.menu_assurance', 'jakh_portal.menu_client_responses',
                             'jakh_portal.menu_project_parties') + _CONTRACT_ADMIN + (REPORTS,),
     'project_accountant': ('account.menu_finance', 'jakh_operations.menu_payment_certificates',
@@ -185,11 +214,12 @@ DEFAULT_WORKSPACES = {
                            PLANT_UTILISATION, PLANT_RECOVERY, PLANT_COST_BY_MACHINE, RECHARGE_LOG,
                            'jakh_operations.menu_cost_allocations',
                            'jakh_operations.menu_landed_costs', 'jakh_operations.menu_variations', PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS,
-                           SITE_ANALYSIS, REPORTS),
+                           'jakh_operations.menu_contract_cash_documents', 'jakh_operations.menu_subcontract_agreements',
+                           SITE_ANALYSIS, REPORTS) + _PAY,
     'ap_clerk': ('account.menu_finance',),
     'ar_clerk': ('account.menu_finance',),
-    'hr_manager': ('hr.menu_hr_root', 'hr_timesheet.timesheet_menu_root', 'jakh_resources.menu_training_root', SITE_ANALYSIS, REPORTS),
-    'timekeeper': ('hr_timesheet.timesheet_menu_root',),
+    'hr_manager': ('hr.menu_hr_root', 'hr_timesheet.timesheet_menu_root', 'jakh_resources.menu_training_root', SITE_ANALYSIS, REPORTS) + _PEOPLE_CARE + _PAY,
+    'timekeeper': ('hr_timesheet.timesheet_menu_root',) + _ATTENDANCE_CARE,
     'plant_manager': ('maintenance.menu_maintenance_title', 'fleet.menu_root', 'jakh_operations.menu_resource_assignments',
                       WHERE_IS, 'jakh_operations.menu_plant_register', HIRE_CHARGES, DIARY_PLANT_HOURS, TRANSFERS,
                       RETURNABLES_ON_SITE, WRITE_OFFS, EQUIPMENT_REQUESTS, HIRE_INS, MOBILISATION, PLANT_ANALYSIS),
@@ -198,6 +228,9 @@ DEFAULT_WORKSPACES = {
     'fleet_coordinator': ('fleet.menu_root',),
 }
 
+
+for _code, _names in WORKSHOP_MENUS.items():
+    DEFAULT_WORKSPACES[_code] += _names
 
 # Certified dashboards join the default workspaces; customised workspaces keep their owner's selection.
 for _code, _dashboard in {

@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Designer',
-    'version': '20.0.1.3.4',
+    'version': '20.0.1.3.6',
     'category': 'Administration',
     'summary': 'Controlled forms, custom screens, operational reports and owner-scoped automations',
     'author': 'JAKH',

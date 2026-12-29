@@ -1,6 +1,9 @@
 """The handbook is bilingual, substantial and linked to the live reference contract."""
 import ast
 import json
+import re
+import subprocess
+import sys
 from pathlib import Path
 import unittest
 from lxml import etree
@@ -46,6 +49,27 @@ class TestDocumentationContent(unittest.TestCase):
         self.assertIn('get_view',calls)
         self.assertIn('load_menus',calls)
         self.assertIn('check_access',calls)
+
+    def test_walkthrough_pages_and_pictures_follow_the_articles(self):
+        result=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/build_walkthrough.py'),'--check'],capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+        for page in (ROOT/'docs/walkthrough').glob('*/*.md'):
+            text=page.read_text()
+            for name,anchor in re.findall(r'\]\(([\w.-]*\.md)?(?:#([\w-]+))?\)',text):
+                target=page.parent/name if name else page
+                self.assertTrue(target.is_file(),(page.name,name))
+                if anchor:self.assertIn('id="%s"'%anchor,target.read_text(),(page.name,anchor))
+            for source in re.findall(r'<img src="([^"]+)"',text):
+                self.assertTrue((page.parent/source).resolve().is_file(),(page.name,source))
+
+    def test_every_picture_has_a_caption_and_a_menu_in_both_languages(self):
+        screens=json.loads((ROOT/'docs/walkthrough/screens.json').read_text())
+        self.assertGreater(len(screens),120)
+        self.assertEqual(len({row['name'] for row in screens}),len(screens))
+        for row in screens:
+            for part in ('caption','menu'):
+                self.assertTrue(row[part]['en'],row['name'])
+                self.assertRegex(row[part]['ar'],'[\u0600-\u06ff]',row['name'])
 
 
 if __name__=='__main__':unittest.main()

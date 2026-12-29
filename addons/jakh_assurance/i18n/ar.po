@@ -17,6 +17,7 @@ msgid "A permit requires a start and end time."
 msgstr "يتطلب التصريح وقت بداية ونهاية."
 
 #. module: jakh_assurance
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_snag_form
 #: model_terms:ir.ui.view,arch_db:jakh_assurance.view_case_form
 msgid "Accept / Start"
 msgstr "قبول أو بدء"
@@ -731,6 +732,7 @@ msgid "Reject"
 msgstr "رفض"
 
 #. module: jakh_assurance
+#: model:ir.model.fields.selection,name:jakh_assurance.selection__jakh_document_revision__register_status__rejected
 #: model:ir.model.fields.selection,name:jakh_assurance.selection__jakh_document_revision__state__rejected
 msgid "Rejected"
 msgstr "تم الرفض"
@@ -850,6 +852,7 @@ msgstr ""
 "المخطط: الأنشطة المستقبلية."
 
 #. module: jakh_assurance
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_snag_form
 #: model_terms:ir.ui.view,arch_db:jakh_assurance.view_case_form
 msgid "Submit"
 msgstr "تقديم"
@@ -965,6 +968,7 @@ msgid "Verified By"
 msgstr "مَن أجرى التحقق"
 
 #. module: jakh_assurance
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_snag_form
 #: model_terms:ir.ui.view,arch_db:jakh_assurance.view_case_form
 msgid "Verify & Close"
 msgstr "تحقق وإغلاق"
@@ -998,6 +1002,7 @@ msgid "Discipline"
 msgstr "التخصص"
 
 #. module: jakh_assurance
+#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_assurance_case__location_id
 #: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document__location_id
 #: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document_revision__location_id
 msgid "Location"
@@ -1494,3 +1499,16 @@ msgstr "خطط الفحص والاختبار (ITP)"
 #: model:ir.ui.menu,name:jakh_assurance.menu_hse
 msgid "Health, safety & environment (HSE)"
 msgstr "الصحة والسلامة والبيئة (HSE)"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_itp_documents
+msgid ""
+"Register inspection &amp; test plans (itp) and manage their controlled "
+"revisions, files and review history."
+msgstr ""
+"أدرج خطط الفحص والاختبار (ITP) وأدِر إصداراتها وملفاتها وسجل مراجعتها."
+
+#. module: jakh_assurance
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_revision_form
+msgid "Reject this record?"
+msgstr "رفض هذا السجل؟"

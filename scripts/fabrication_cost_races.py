@@ -5,7 +5,7 @@ from pathlib import Path
 
 import odoo.addons.jakh_manufacturing as addon
 
-sys.path.insert(0, str(Path(addon.__path__[0]).resolve().parents[1]))
+sys.path.insert(0, str(Path(addon.__path__[0]).resolve().parents[1] / 'scripts'))
 from odoo.addons.jakh_manufacturing.tests.test_finance import FinanceCase  # noqa: E402
 from odoo.tests.common import new_test_user  # noqa: E402
 import fabrication_race_harness as harness  # noqa: E402

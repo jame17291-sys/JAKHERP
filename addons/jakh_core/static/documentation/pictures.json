@@ -1,0 +1,1142 @@
+{
+ "accounting": [
+  {
+   "caption": {
+    "ar": "فواتير العملاء مع تواريخ استحقاقها.",
+    "en": "Client invoices with their due dates."
+   },
+   "name": "invoices",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "فواتير المورّدين والإشعارات الدائنة.",
+    "en": "Supplier bills and credit notes."
+   },
+   "name": "bills",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "ميزان مراجعة من القيود المرحّلة.",
+    "en": "A trial balance made from posted entries."
+   },
+   "name": "financial-statements",
+   "phone": false
+  }
+ ],
+ "approvals": [
+  {
+   "caption": {
+    "ar": "كل ما ينتظر قرارك في قائمة واحدة.",
+    "en": "Everything that waits for your decision, in one list."
+   },
+   "name": "approvals",
+   "phone": false
+  }
+ ],
+ "assets": [
+  {
+   "caption": {
+    "ar": "الأصول الثابتة مع التكلفة والإهلاك.",
+    "en": "Fixed assets with cost and depreciation."
+   },
+   "name": "fixed-assets",
+   "phone": false
+  }
+ ],
+ "cash": [
+  {
+   "caption": {
+    "ar": "التدفقات الداخلة والخارجة لكل مشروع حسب الشهر.",
+    "en": "Money in and out of each project by month."
+   },
+   "name": "cash-forecast",
+   "phone": false
+  }
+ ],
+ "changes": [
+  {
+   "caption": {
+    "ar": "أوامر التغيير مع قيمتها واعتمادها.",
+    "en": "Variations with their value and their approval."
+   },
+   "name": "variations",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "مدد الإشعار في العقد التي تُطلق تذكيراً.",
+    "en": "Notice periods of the contract that start a reminder."
+   },
+   "name": "notice-clauses",
+   "phone": false
+  }
+ ],
+ "communication": [
+  {
+   "caption": {
+    "ar": "اجتماعات الأسبوع وتذكيراته.",
+    "en": "Meetings and reminders of the week."
+   },
+   "name": "calendar",
+   "phone": false
+  }
+ ],
+ "contract": [
+  {
+   "caption": {
+    "ar": "العقود مع مشاريعها وعملائها.",
+    "en": "Contracts with their projects and clients."
+   },
+   "name": "contracts",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "عقد واحد مع بنوده المقاسة.",
+    "en": "One contract with its measured items."
+   },
+   "name": "contract",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "شهادات الدفع من التقديم إلى السداد.",
+    "en": "Payment certificates, from submitted to paid."
+   },
+   "name": "certificates",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "شهادة واحدة مع الكميات المقاسة.",
+    "en": "One certificate with the measured quantities."
+   },
+   "name": "certificate",
+   "phone": false
+  }
+ ],
+ "correspondence": [
+  {
+   "caption": {
+    "ar": "سجل رسائل المشروع.",
+    "en": "The letter register of a project."
+   },
+   "name": "letters",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "رسالة واحدة مع جوابها ودليلها.",
+    "en": "One letter with its reply and its evidence."
+   },
+   "name": "letter",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "المخططات والمستندات المرسلة.",
+    "en": "Drawings and documents that were sent."
+   },
+   "name": "transmittals",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "العينات المرسلة إلى المهندس.",
+    "en": "Samples sent to the engineer."
+   },
+   "name": "samples",
+   "phone": false
+  }
+ ],
+ "crm": [
+  {
+   "caption": {
+    "ar": "الفرص حسب المرحلة.",
+    "en": "Opportunities by stage."
+   },
+   "name": "pipeline",
+   "phone": false
+  }
+ ],
+ "custody": [
+  {
+   "caption": {
+    "ar": "المواد المرتجعة التي تنخفض قيمتها مع الاستخدام.",
+    "en": "Returnable items that lose value with use."
+   },
+   "name": "write-downs",
+   "phone": false
+  }
+ ],
+ "estimate": [
+  {
+   "caption": {
+    "ar": "المناقصات مع تواريخها ونتيجتها.",
+    "en": "Tenders with their dates and their result."
+   },
+   "name": "tenders",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "تقديرات جداول الكميات مع التكلفة وسعر البيع.",
+    "en": "BOQ estimates with cost and selling price."
+   },
+   "name": "estimates",
+   "phone": false
+  }
+ ],
+ "expenses": [
+  {
+   "caption": {
+    "ar": "مصروفات بانتظار القرار أو الدفع.",
+    "en": "Expenses that wait for a decision or a payment."
+   },
+   "name": "expenses",
+   "phone": false
+  }
+ ],
+ "fabrication": [
+  {
+   "caption": {
+    "ar": "طلبات المبيعات والمواقع التي تنتظر التصنيع.",
+    "en": "Requests from sales and sites that wait for production."
+   },
+   "name": "requests",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "أذونات التصنيع لكل المشاريع مع تقدمها.",
+    "en": "Fabrication releases of every project with their progress."
+   },
+   "name": "releases",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "دفعة منجزة من المخطط إلى الدفعات المسلّمة.",
+    "en": "A finished batch, from the drawing to the delivered lots."
+   },
+   "name": "release-wp-a",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "دفعة احتاجت إصلاحاً قبل قبولها.",
+    "en": "A batch that needed a repair before it was accepted."
+   },
+   "name": "release-wp-d",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "دفعة قيد العمل مع الخطوة التالية لكل شخص.",
+    "en": "A batch in work, with the next step for each person."
+   },
+   "name": "release-cp-a",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "دفعة فولاذية مصنوعة من قضبان وألواح.",
+    "en": "A steel batch made from bars and plates."
+   },
+   "name": "release-gf-a",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "إصدارات كل تصميم وأيها يجوز تصنيعه.",
+    "en": "The revisions of each design and which one may be produced."
+   },
+   "name": "revisions",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "أجزاء تُصنع أولاً ثم تدخل في الوحدة.",
+    "en": "Parts that are made first and then built into the unit."
+   },
+   "name": "parts",
+   "phone": false
+  }
+ ],
+ "fabrication-capacity": [
+  {
+   "caption": {
+    "ar": "لماذا توقف كل مركز عمل وكم استمر التوقف.",
+    "en": "Why and how long each work centre stopped."
+   },
+   "name": "stoppages",
+   "phone": false
+  }
+ ],
+ "fabrication-cost": [
+  {
+   "caption": {
+    "ar": "التكلفة المخططة والفعلية لكل دفعة.",
+    "en": "Planned and actual cost of each batch."
+   },
+   "name": "cost-check",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "تصحيح تكلفة أعدّته المالية.",
+    "en": "A cost correction that Finance prepared."
+   },
+   "name": "cost-correction",
+   "phone": false
+  }
+ ],
+ "fabrication-losses": [
+  {
+   "caption": {
+    "ar": "أمر إنتاج تم عكسه مع المخزون والتكلفة.",
+    "en": "A production order that was reversed, with the stock and the cost."
+   },
+   "name": "reversal",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "خسائر تنتظر قرار المالية بمن يتحملها.",
+    "en": "Losses that wait for Finance to say who pays."
+   },
+   "name": "losses",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "سجل إتلاف مع سببه وصوره واعتماده.",
+    "en": "A scrap record with its cause, photos and approval."
+   },
+   "name": "scrap",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "المخلفات التي خرجت من الورشة.",
+    "en": "Waste that left the workshop."
+   },
+   "name": "waste",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "عملية نقل واحدة: الناقل والتصريح وإيصال الوزن.",
+    "en": "One transfer: the carrier, the permit and the weight ticket."
+   },
+   "name": "waste-transfer",
+   "phone": false
+  }
+ ],
+ "fabrication-lots": [
+  {
+   "caption": {
+    "ar": "دفعة أُعطيت رقماً جديداً مع السبب.",
+    "en": "A lot that received a new number, with the reason."
+   },
+   "name": "relabel",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "وحدات لدى مقاول باطن للجلفنة أو الدهان.",
+    "en": "Units at a subcontractor for galvanising or painting."
+   },
+   "name": "custody",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "استدعاء من مورّد وكل وحدة تحتوي على المادة.",
+    "en": "A supplier recall and every unit that contains the material."
+   },
+   "name": "recall",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "وحدة انتقلت من مشروع إلى آخر.",
+    "en": "A unit that moved from one project to another."
+   },
+   "name": "transfer",
+   "phone": false
+  }
+ ],
+ "forecast": [
+  {
+   "caption": {
+    "ar": "لوحة متابعة كل المشاريع.",
+    "en": "The dashboard of all projects."
+   },
+   "name": "portfolio",
+   "phone": false
+  }
+ ],
+ "health-check": [
+  {
+   "caption": {
+    "ar": "نتيجة فحص السلامة.",
+    "en": "The result of a health check."
+   },
+   "name": "health-check",
+   "phone": false
+  }
+ ],
+ "hire": [
+  {
+   "caption": {
+    "ar": "آلات مستأجرة من المورّدين مع تواريخها.",
+    "en": "Machines hired from suppliers, with their dates."
+   },
+   "name": "hire-ins",
+   "phone": false
+  }
+ ],
+ "labour": [
+  {
+   "caption": {
+    "ar": "ساعات كل شخص حسب المشروع وبند العمل.",
+    "en": "Hours of each person by project and work item."
+   },
+   "name": "timesheets",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "تكلفة العمالة المحمّلة على المشاريع.",
+    "en": "Labour cost that was charged to projects."
+   },
+   "name": "labour-cost",
+   "phone": false
+  }
+ ],
+ "landed": [
+  {
+   "caption": {
+    "ar": "الشحن والجمارك الموزعة على التوريد.",
+    "en": "Freight and customs that are shared over a delivery."
+   },
+   "name": "landed-costs",
+   "phone": false
+  }
+ ],
+ "maintenance": [
+  {
+   "caption": {
+    "ar": "الصيانة والإصلاحات حسب المرحلة.",
+    "en": "Services and repairs by stage."
+   },
+   "name": "maintenance",
+   "phone": false
+  }
+ ],
+ "material-traceability": [
+  {
+   "caption": {
+    "ar": "خطط المواد: ما أُدرج في الميزانية وأين يُستخدم.",
+    "en": "Material plans: what was budgeted and where it is used."
+   },
+   "name": "material-plans",
+   "phone": false
+  }
+ ],
+ "mobilisation": [
+  {
+   "caption": {
+    "ar": "خطط تنقل الأفراد والمعدات والتصاريح إلى موقع جديد.",
+    "en": "Plans that bring people, plant and permits to a new site."
+   },
+   "name": "mobilisation",
+   "phone": false
+  }
+ ],
+ "payroll": [
+  {
+   "caption": {
+    "ar": "رواتب كل شهر وموعد استحقاق الأجور.",
+    "en": "The payroll of each month and when wages are due."
+   },
+   "name": "payrolls",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "شهر ينتظر مدير الموارد البشرية الثاني.",
+    "en": "A month that waits for the second HR manager."
+   },
+   "name": "payroll",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "مكافأة نهاية الخدمة المحتجزة لكل موظف.",
+    "en": "Gratuity set aside for each employee."
+   },
+   "name": "provision",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "التسويات النهائية لمن يغادرون.",
+    "en": "Final settlements of people who leave."
+   },
+   "name": "settlements",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "تسوية واحدة مع أيامها ومبالغها.",
+    "en": "One settlement with its days and amounts."
+   },
+   "name": "settlement",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "تكلفة الرواتب الجاهزة للنقل إلى المشاريع.",
+    "en": "Payroll cost ready to move to the projects."
+   },
+   "name": "cost-spread",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "يرى كل موظف قسائم راتبه فقط.",
+    "en": "Every employee sees only their own payslips."
+   },
+   "name": "my-payslips",
+   "phone": false
+  }
+ ],
+ "pdf-estimate-evidence": [
+  {
+   "caption": {
+    "ar": "ملفات جداول الكميات التي تُراجع قبل أن تصبح تقديراً.",
+    "en": "BOQ files that are checked before they become an estimate."
+   },
+   "name": "boq-intake",
+   "phone": false
+  }
+ ],
+ "people": [
+  {
+   "caption": {
+    "ar": "سجل الموظفين.",
+    "en": "The employee register."
+   },
+   "name": "employees",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "حضور اليوم.",
+    "en": "Attendance of the day."
+   },
+   "name": "attendance",
+   "phone": false
+  }
+ ],
+ "people-care": [
+  {
+   "caption": {
+    "ar": "الوظائف المفتوحة والمتقدمون لها.",
+    "en": "Open positions and their applicants."
+   },
+   "name": "recruitment",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "مساكن العمال مع أسرّتها وتكلفتها الشهرية.",
+    "en": "Camps with their beds and monthly cost."
+   },
+   "name": "camps",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "من يسكن أين ومن يركب أي حافلة.",
+    "en": "Who sleeps where and who rides which bus."
+   },
+   "name": "beds-and-seats",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "التأمين الصحي وتاريخ انتهائه.",
+    "en": "Health insurance and when it ends."
+   },
+   "name": "insurance",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "المستندات التي تنتهي قريباً مع الأيام المتبقية.",
+    "en": "Documents that end soon, with the days left."
+   },
+   "name": "renewals",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "تجديد واحد وخطواته.",
+    "en": "One renewal and its steps."
+   },
+   "name": "renewal",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "تقييمات فترة التجربة والتقييمات السنوية.",
+    "en": "Probation and yearly reviews."
+   },
+   "name": "reviews",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "من عمل خلال استراحة منتصف النهار.",
+    "en": "People who worked in the midday break."
+   },
+   "name": "midday",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "فحص التوطين. والنسب أمثلة فقط.",
+    "en": "The Emiratisation check. The rates are examples."
+   },
+   "name": "emiratisation",
+   "phone": false
+  }
+ ],
+ "plant": [
+  {
+   "caption": {
+    "ar": "أين توجد كل آلة اليوم.",
+    "en": "Where each machine is today."
+   },
+   "name": "plant",
+   "phone": false
+  }
+ ],
+ "plant-charges": [
+  {
+   "caption": {
+    "ar": "الإيجار الداخلي المحمّل على المشاريع.",
+    "en": "Internal hire charged to the projects."
+   },
+   "name": "hire-charges",
+   "phone": false
+  }
+ ],
+ "portal": [
+  {
+   "caption": {
+    "ar": "المخططات مع إصداراتها.",
+    "en": "Drawings with their revisions."
+   },
+   "name": "drawings",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "الأسئلة الموجهة إلى المهندس ومن عليه الرد.",
+    "en": "Questions to the engineer and whose turn it is."
+   },
+   "name": "rfis",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "طلبات الاعتماد وقراراتها.",
+    "en": "Submittals and their decisions."
+   },
+   "name": "submittals",
+   "phone": false
+  }
+ ],
+ "procurement": [
+  {
+   "caption": {
+    "ar": "طلبات الشراء بعد مقارنتها بالميزانية.",
+    "en": "Requests to buy, checked against the budget."
+   },
+   "name": "requisitions",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "طلب واحد مع كمياته وأمر شرائه.",
+    "en": "One request with its quantities and its order."
+   },
+   "name": "requisition",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "أوامر الشراء لكل المشاريع.",
+    "en": "Purchase orders of all projects."
+   },
+   "name": "purchase-orders",
+   "phone": false
+  }
+ ],
+ "products": [
+  {
+   "caption": {
+    "ar": "المنتجات والخدمات مع أسعارها.",
+    "en": "Products and services with their prices."
+   },
+   "name": "products",
+   "phone": false
+  }
+ ],
+ "project-overview": [
+  {
+   "caption": {
+    "ar": "مشروع واحد مع ميزانيته والتزاماته والخطوات التالية.",
+    "en": "One project with its budget, commitments and next steps."
+   },
+   "name": "project-overview",
+   "phone": false
+  }
+ ],
+ "project-stock": [
+  {
+   "caption": {
+    "ar": "المخزون الذي يملكه كل مشروع حسب المكان.",
+    "en": "Stock that each project holds, by place."
+   },
+   "name": "project-stock",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "طلب استخدام مخزون مشروع آخر مع سببه واعتماده.",
+    "en": "A request to use stock of another project, with its reason and approval."
+   },
+   "name": "project-stock-release",
+   "phone": false
+  }
+ ],
+ "projects": [
+  {
+   "caption": {
+    "ar": "سجل المشاريع.",
+    "en": "The project register."
+   },
+   "name": "projects",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "ميزانية كل مشروع وتكلفته والتكلفة المتوقعة.",
+    "en": "Budget, cost and forecast of every project."
+   },
+   "name": "portfolio-health",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "يوميات الموقع حسب اليوم والمشروع.",
+    "en": "Site diaries by day and project."
+   },
+   "name": "site-diaries",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "يوم واحد: الأفراد والمعدات والطقس والأحداث.",
+    "en": "One day: people, plant, weather and events."
+   },
+   "name": "site-diary",
+   "phone": false
+  }
+ ],
+ "quality": [
+  {
+   "caption": {
+    "ar": "إجراءات الجودة والسلامة مع المسؤول وتاريخ الاستحقاق.",
+    "en": "Quality and safety actions with their owner and due date."
+   },
+   "name": "quality-cases",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "تصاريح العمل.",
+    "en": "Permits to work."
+   },
+   "name": "permits",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "الحوادث والحوادث الوشيكة.",
+    "en": "Incidents and near misses."
+   },
+   "name": "incidents",
+   "phone": false
+  }
+ ],
+ "receiving-quality": [
+  {
+   "caption": {
+    "ar": "نقطة مراقبة: ما يُفحص، ولأي منتجات، ومن يفحص، وبأي سرعة.",
+    "en": "A control point: what to check, for which products, who checks and how fast."
+   },
+   "name": "receiving-point",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "كل توريد بانتظار الفحص مع آخر موعد له.",
+    "en": "Every delivery waiting for a check, with its last hour."
+   },
+   "name": "receiving-checks",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "فحص واحد: الإجابات والقياسات والكمية المرفوضة.",
+    "en": "One check: the answers, the measurements and the rejected quantity."
+   },
+   "name": "receiving-check",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "يرى أمين المخزن القائمة نفسها ويعرف ما لا يجوز استخدامه بعد.",
+    "en": "The storekeeper sees the same list and knows what may not be used yet."
+   },
+   "name": "stock-for-check",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "البضاعة المرفوضة مع القرار وما بقي مفتوحاً.",
+    "en": "Rejected goods, with the decision and what is still open."
+   },
+   "name": "rejections",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "رفض واحد من السبب إلى الإشعار الدائن أو البديل.",
+    "en": "One rejection from the reason to the credit note or the replacement."
+   },
+   "name": "rejection",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "أدوات القياس مع تواريخ معايرتها.",
+    "en": "Measuring tools with their calibration dates."
+   },
+   "name": "gauges",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "كم ورّد كل مورّد وكم رُفض منه.",
+    "en": "How much each supplier delivered and how much was rejected."
+   },
+   "name": "supplier-quality",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "المواد العائدة من الإتلاف والوحدات المفككة.",
+    "en": "Material that comes back from scrap and dismantled units."
+   },
+   "name": "recoveries",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "ما تم استرداده وقيمته والمخزن الذي يدخل إليه.",
+    "en": "What was recovered, its value and the store it goes to."
+   },
+   "name": "recovery",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "تكلفة البضاعة المرفوضة والإصلاحات حسب الشهر والسبب.",
+    "en": "What failed goods and repairs cost, by month and cause."
+   },
+   "name": "quality-costs",
+   "phone": false
+  }
+ ],
+ "reference": [
+  {
+   "caption": {
+    "ar": "مكتبة التوثيق داخل التطبيق.",
+    "en": "The documentation library inside the application."
+   },
+   "name": "documentation",
+   "phone": false
+  }
+ ],
+ "reports": [
+  {
+   "caption": {
+    "ar": "الميزانية والالتزامات والتكلفة الفعلية حسب النوع.",
+    "en": "Budget, commitment and actual cost by type."
+   },
+   "name": "cost-by-type",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "كل بند تكلفة في المشروع مع مصدره.",
+    "en": "Every cost line of a project with its source."
+   },
+   "name": "cost-ledger",
+   "phone": false
+  }
+ ],
+ "sales": [
+  {
+   "caption": {
+    "ar": "عروض الأسعار وحالتها.",
+    "en": "Quotations and their status."
+   },
+   "name": "quotations",
+   "phone": false
+  }
+ ],
+ "schedule": [
+  {
+   "caption": {
+    "ar": "أنشطة البرنامج الزمني مع التواريخ المخططة والفعلية.",
+    "en": "Activities from the programme, with planned and actual dates."
+   },
+   "name": "schedule",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "ملفات البرنامج الزمني المستوردة.",
+    "en": "Programme files that were imported."
+   },
+   "name": "schedule-imports",
+   "phone": false
+  }
+ ],
+ "stores": [
+  {
+   "caption": {
+    "ar": "التوريدات المستلمة في الموقع.",
+    "en": "Deliveries received on site."
+   },
+   "name": "site-receipts",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "المواد المطلوبة والمصروفة للعمل.",
+    "en": "Material asked for and issued to the work."
+   },
+   "name": "material-requests",
+   "phone": false
+  }
+ ],
+ "subcontracts": [
+  {
+   "caption": {
+    "ar": "عقود الباطن.",
+    "en": "Subcontract agreements."
+   },
+   "name": "subcontracts",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "أمر واحد لمقاول باطن مع بنود عمله.",
+    "en": "One subcontract order with its work items."
+   },
+   "name": "subcontract",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "الأعمال التي أنجزها كل مقاول باطن خلال الشهر.",
+    "en": "Work that each subcontractor finished in the month."
+   },
+   "name": "service-entries",
+   "phone": false
+  }
+ ],
+ "training": [
+  {
+   "caption": {
+    "ar": "التدريب التعريفي والشهادات مع تاريخ انتهائها.",
+    "en": "Inductions and certificates, with the date they end."
+   },
+   "name": "training",
+   "phone": false
+  }
+ ],
+ "wip-adjustments": [
+  {
+   "caption": {
+    "ar": "الأعمال قيد التنفيذ: المستحق والمفوتر والفرق بينهما.",
+    "en": "Work in progress: earned, billed and the difference."
+   },
+   "name": "wip-schedule",
+   "phone": false
+  }
+ ],
+ "workshop-curing": [
+  {
+   "caption": {
+    "ar": "جداول أدخلها المهندس. والأرقام أمثلة فقط.",
+    "en": "Schedules that the engineer entered. The numbers are examples."
+   },
+   "name": "curing-plans",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "الوحدات قيد المعالجة اليوم وما يليها.",
+    "en": "Units that are curing today and what comes next."
+   },
+   "name": "curings",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "وحدة واحدة من الصب إلى نهاية المعالجة.",
+    "en": "One unit from casting to the end of curing."
+   },
+   "name": "curing",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "الاختبارات المستحقة والمتأخرة والمنتهية.",
+    "en": "Tests that are due, late and finished."
+   },
+   "name": "strength-tests",
+   "phone": false
+  }
+ ],
+ "workshop-cutting": [
+  {
+   "caption": {
+    "ar": "خطط القص وكم تستخدم كل خطة من المادة.",
+    "en": "Cutting plans and how much material each one uses."
+   },
+   "name": "cutting-plans",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "قصّات كل قضيب وبقايا القص التي تُحفظ.",
+    "en": "The cuts of each bar and the offcuts that are kept."
+   },
+   "name": "cutting-plan",
+   "phone": false
+  }
+ ],
+ "workshop-methods": [
+  {
+   "caption": {
+    "ar": "التصاميم القياسية مع طريقة تصنيع كل منتج.",
+    "en": "Standard designs, with how each product is made."
+   },
+   "name": "designs",
+   "phone": false
+  }
+ ],
+ "workshop-quality": [
+  {
+   "caption": {
+    "ar": "كل فحوص الورشة المفتوحة والمنتهية.",
+    "en": "All checks of the workshop, open and finished."
+   },
+   "name": "workshop-checks",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "إصلاح مع مواده والفحص الجديد.",
+    "en": "A repair, its materials and the new check."
+   },
+   "name": "rework",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "وحدة قُبلت كما هي مع سبب المهندس.",
+    "en": "A unit accepted as it is, with the reason of the engineer."
+   },
+   "name": "concession",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "كم وحدة تنجح من أول فحص.",
+    "en": "How many units pass at the first check."
+   },
+   "name": "first-pass",
+   "phone": false
+  }
+ ],
+ "workshop-screen": [
+  {
+   "caption": {
+    "ar": "شاشة الورشة على جهاز لوحي.",
+    "en": "The workshop screen on a tablet."
+   },
+   "name": "workshop-screen",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "الشاشة نفسها على الهاتف.",
+    "en": "The same screen on a phone."
+   },
+   "name": "workshop-screen-phone",
+   "phone": true
+  }
+ ],
+ "workshop-tools": [
+  {
+   "caption": {
+    "ar": "القوالب والأدوات مع الاستخدامات المتبقية.",
+    "en": "Moulds and tools with the uses that are left."
+   },
+   "name": "tools",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "قالب واحد: منتجاته واستخداماته وصيانته.",
+    "en": "One mould: its products, its uses and its services."
+   },
+   "name": "tool",
+   "phone": false
+  }
+ ],
+ "workspace": [
+  {
+   "caption": {
+    "ar": "لوحة المتابعة: ما يحتاج انتباهاً اليوم وقائمة مهامك.",
+    "en": "The dashboard: what needs attention today and your own to-do list."
+   },
+   "name": "home",
+   "phone": false
+  }
+ ]
+}

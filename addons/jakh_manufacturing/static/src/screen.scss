@@ -1,0 +1,75 @@
+// The workshop screen is used with gloves, on a tablet or a phone: large targets and one column.
+.jakh-workshop {
+    padding: 20px clamp(12px, 3vw, 40px) 60px;
+    background: #f4f7f6;
+    color: #20333b;
+    font-size: 16px;
+    > * { max-width: 1100px; margin-inline: auto; }
+    label { display: block; font-weight: 600; margin-bottom: 14px; }
+    label > .form-control, label > .form-select { margin-top: 6px; font-weight: 400; }
+    .btn-lg { min-height: 60px; font-size: 20px; padding-inline: 26px; }
+    h1 { font-size: 26px; font-weight: 650; margin: 0; }
+    h2 { font-size: 21px; font-weight: 650; }
+}
+.jakh-workshop-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 14px;
+    margin-bottom: 18px;
+    h1 { flex: 1 0 100%; }
+    label { margin: 0; flex: 1 1 220px; }
+    .btn { min-height: 48px; }
+    .form-control, .form-select { min-height: 48px; background-color: #fff; border: 1px solid #b9cac7; padding-inline: 12px; }
+}
+.jakh-workshop-card {
+    background: #fff;
+    border: 1px solid #d5e0de;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    .form-control, .form-select { border: 1px solid #b9cac7; padding-inline: 12px; background-color: #fff; }
+}
+.jakh-workshop-list { display: grid; gap: 12px; }
+.jakh-workshop-row {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    min-height: 84px;
+    padding: 16px 18px;
+    text-align: start;
+    background: #fff;
+    color: inherit;
+    border: 1px solid #d5e0de;
+    border-inline-start: 8px solid #b9cac7;
+    border-radius: 12px;
+    &:focus-visible { outline: 3px solid #146e65; outline-offset: 2px; }
+}
+.jakh-workshop-running { border-inline-start-color: #2e7d4f; }
+.jakh-workshop-row-title { display: flex; justify-content: space-between; gap: 10px; font-size: 19px; }
+.jakh-workshop-product { font-size: 19px; }
+.jakh-workshop-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px 18px;
+    dt { color: #5c7076; font-weight: 500; font-size: 14px; }
+    dd { margin: 0; overflow-wrap: anywhere; }
+}
+.jakh-workshop-note { white-space: pre-line; background: #eef5f3; border-radius: 10px; padding: 12px; }
+.jakh-workshop-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; .btn { flex: 1 1 160px; } }
+.jakh-workshop-choices { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.jakh-workshop-question {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 280px);
+    gap: 10px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e3ebe9;
+    .form-select { grid-column: 2; }
+    @media (max-width: 600px) { grid-template-columns: 1fr; .form-select { grid-column: 1; } }
+}
+.jakh-workshop-label { font-weight: 600; }
+.jakh-workshop-fail { margin: 14px 0; summary { min-height: 44px; padding: 10px 0; font-weight: 600; cursor: pointer; } }
+.jakh-workshop-check { font-weight: 600; }
+.jakh-workshop-material li { display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid #e3ebe9; > span:first-child { flex: 1; } }
+.jakh-workshop-empty { background: #fff; border-radius: 12px; padding: 24px; text-align: center; }

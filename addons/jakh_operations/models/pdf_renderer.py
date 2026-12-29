@@ -42,6 +42,7 @@ JAKH_REPORTS = frozenset({
     'jakh_operations.cost_snapshot_document',
     'jakh_operations.month_end_pack_document',
     'jakh_operations.wip_schedule_document',
+    'jakh_operations.quality_rejection_document',
 })
 ENGINE = 'jakh_chromium'
 CSP = ("default-src 'none'; script-src 'none'; connect-src 'none'; object-src 'none'; "

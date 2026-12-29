@@ -3,6 +3,11 @@
 
 **Decision — hold release.** An isolated fabrication workflow for five trades works from an approved BOQ allocation to site acceptance. Version 20.0.14.0.0 completes every item the owner listed. What remains needs engineers, tax and payroll specialists, a real server and the owner's approval. Nothing was published, enrolled or deployed. All figures and names are synthetic. This is an engineering worktree based on 65a71de775bbb9e5b38c9088259af8b8ed4154e4. The patch contains changes relative to that revision. Apply it in a clean isolated checkout with git apply --check before git apply. No dependencies or credentials are included.
 
+> **Now part of the standard product (29 December 2026).** The sections below are the dated record of the separate trial.
+> Since then the module moved to `addons/jakh_manufacturing` and every new customer receives it. Old paths such as
+> `scripts/pilot_addons/` and commands that stage the trial are history. See `handover/programme-2026-12-29/README.md`
+> for the present state and `docs/walkthrough/en/06-workshop.md` for how to use it.
+
 ## Revision 20.0.14.1.0
 
 **Project account and kept stock in the standard ERP.** A site issue now charges the project account, and the supplier's bill no longer does. A company can keep stock for the project it was bought for; another project then needs a release. That setting is off by default. Workshop orders and batch loans follow the same rule. Details are in [the handover](../project-stock-2026-12-29/README.md), the evidence in the test log of [CONTINUATION.md](CONTINUATION.md). The server package was not rebuilt for this version.

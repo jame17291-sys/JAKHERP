@@ -183,6 +183,8 @@ class FieldDemo:
         receipt.write({'delivery_note_ref': number,
                        'photo_ids': [Command.link(self.photo(engineer, receipt, number + '.jpg', note).id)]})
         receipt.line_ids.write({'received_qty': quantity})
+        if receipt.line_ids.filtered(lambda line: line.received_qty < line.expected_qty):
+            receipt.notes = 'The supplier delivers the rest next week.'
         receipt.action_submit()
         if validate:
             receipt.with_env(self.person_env('storekeeper')).action_validate()

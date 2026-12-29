@@ -38,6 +38,7 @@ TIMEZONE = 'Asia/Dubai'
 WEEK = 7
 PO_OPEN = ['draft', 'sent', 'to approve', 'purchase']
 REQUEST_OPEN = ['draft', 'submitted', 'approved']
+CURING_OPEN = [('state', 'in', ['curing', 'failed'])]
 # (model, date field, domain): the open items whose date looks ahead. A model or field that is not
 # installed is skipped.
 OPEN_DATES = (
@@ -60,6 +61,28 @@ OPEN_DATES = (
     ('jakh.material.request', 'required_date', [('state', 'in', REQUEST_OPEN)]),
     ('jakh.purchase.request', 'required_date', [('state', 'in', REQUEST_OPEN)]),
     ('jakh.equipment.request', 'required_date', [('state', 'in', REQUEST_OPEN)]),
+    # Quality and the workshop (29 December 2026). Work in hand moves with its start, so a unit cast yesterday stays
+    # cast this week and a running operation does not collect weeks of time.
+    ('jakh.quality.check', 'due_at', [('state', '=', 'waiting')]),
+    ('jakh.quality.rejection', 'due_date', [('state', '!=', 'done')]),
+    ('jakh.quality.gauge', 'calibrated_on', []),
+    ('jakh.quality.gauge', 'valid_until', []),
+    ('mrp.production', 'date_start', [('state', 'not in', ['done', 'cancel'])]),
+    ('mrp.production', 'date_finished', [('state', 'not in', ['done', 'cancel'])]),
+    ('mrp.production', 'date_deadline', [('state', 'not in', ['done', 'cancel'])]),
+    ('mrp.workorder', 'date_start', [('state', 'not in', ['done', 'cancel'])]),
+    ('mrp.workorder', 'date_finished', [('state', 'not in', ['done', 'cancel'])]),
+    ('mrp.workcenter.productivity', 'date_start', [('date_end', '=', False)]),
+    ('jakh.fabrication.custody', 'due_on', [('state', '=', 'out')]),
+    ('jakh.fabrication.waste', 'permit_until', []),
+    ('jakh.curing', 'cast_at', CURING_OPEN),
+    ('jakh.curing', 'strip_from', CURING_OPEN),
+    ('jakh.curing', 'cure_until', CURING_OPEN),
+    ('jakh.curing', 'next_test', []),
+    ('jakh.curing.test', 'due_at', [('curing_id.state', 'in', ['curing', 'failed'])]),
+    ('jakh.curing.test', 'due_at', [('state', '=', 'waiting')]),
+    ('jakh.curing.test', 'tested_at', [('curing_id.state', 'in', ['curing', 'failed'])]),
+    ('jakh.curing.reading', 'at', [('curing_id.state', 'in', ['curing', 'failed'])]),
 )
 
 
@@ -93,7 +116,8 @@ class DemoCalendar(models.AbstractModel):
                 continue
             if any(term[0].split('.')[0] not in Model._fields for term in domain):
                 continue
-            items[(model, field_name)] = Model.search(domain + [(field_name, '!=', False)])
+            key, records = (model, field_name), Model.search(domain + [(field_name, '!=', False)])
+            items[key] = (items[key] | records) if key in items else records
         for model, spec in self._registered().items():
             if model not in self.env:
                 continue

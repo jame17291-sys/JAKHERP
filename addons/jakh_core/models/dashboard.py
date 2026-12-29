@@ -9,6 +9,7 @@ from odoo.exceptions import AccessError, ValidationError
 # Designation preset -> role centre family. A family without an installed
 # provider falls back to the shared overview.
 ROLE_FAMILIES = {
+    'production_manager': 'production', 'production_operator': 'production',
     'cfo': 'finance_exec', 'director': 'leadership',
     'project_manager': 'projects', 'planner': 'projects',
     'commercial_manager': 'commercial', 'quantity_surveyor': 'commercial',
@@ -28,6 +29,7 @@ ROLE_FAMILIES = {
 def role_family_labels(env):
     _ = env._
     return {'leadership': _('Directors and leadership'), 'finance_exec': _('Finance executive'),
+            'production': _('Fabrication workshop'),
             'projects': _('Project management'), 'commercial': _('Commercial and quantity surveying'),
             'tendering': _('Tendering and estimating'), 'procurement': _('Procurement'), 'stores': _('Stores'),
             'site': _('Site engineering'), 'quality_docs': _('Quality, HSE and documents'),

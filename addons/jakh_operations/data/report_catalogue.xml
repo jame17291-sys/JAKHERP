@@ -332,4 +332,22 @@
     <field name="home_menu_id" ref="menu_data_quality"/><field name="display">list</field>
     <field name="level">both</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field><field name="owner_group_id" ref="jakh_core.group_finance"/>
   </record>
+  <record id="report_q15" model="jakh.report.catalogue">
+    <field name="code">Q15</field><field name="name">Quality of suppliers</field><field name="section">site_quality</field>
+    <field name="purpose">How much of each supplier's goods passed the check at the receiving deck.</field>
+    <field name="audience">Quality, procurement, Director</field>
+    <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_quality'), ref('jakh_core.group_manager'), ref('jakh_core.group_procurement'), ref('jakh_core.group_auditor')])]"/>
+    <field name="home_menu_id" ref="menu_supplier_quality"/><field name="display">graph,pivot,list</field><field name="exports">xlsx</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field><field name="owner_group_id" ref="jakh_core.group_quality"/>
+    <field name="kpi_notes" type="html"><p>Accepted (%) = accepted quantity ÷ checked quantity of each check, averaged. Higher is better.</p></field>
+  </record>
+  <record id="report_q16" model="jakh.report.catalogue">
+    <field name="code">Q16</field><field name="name">Cost of poor quality</field><field name="section">project_cost</field>
+    <field name="purpose">Goods written off, workshop scrap and repairs, less the value that was recovered.</field>
+    <field name="audience">Finance, auditors, Director</field>
+    <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_finance'), ref('jakh_core.group_manager'), ref('jakh_core.group_auditor')])]"/>
+    <field name="home_menu_id" ref="menu_quality_costs"/><field name="display">graph,pivot,list</field><field name="exports">xlsx</field>
+    <field name="level">both</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field><field name="owner_group_id" ref="jakh_core.group_finance"/>
+    <field name="kpi_notes" type="html"><p>A loss is positive. Value that came back into the store is negative. Supplier credits and labour that was not posted as a loss are left out. Lower is better.</p></field>
+  </record>
 </odoo>

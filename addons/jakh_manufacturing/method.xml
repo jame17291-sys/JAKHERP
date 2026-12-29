@@ -1,0 +1,86 @@
+<odoo>
+  <record id="bom_form_method" model="ir.ui.view">
+    <field name="name">mrp.bom.form.method</field>
+    <field name="model">mrp.bom</field>
+    <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="before">
+        <header>
+          <field name="can_approve_design" invisible="1"/>
+          <button name="action_submit_design" type="object" string="Submit the design" class="btn-primary" invisible="not id or jakh_method not in ('order', 'stock') or design_state != 'draft'" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>
+          <button name="action_approve_design" type="object" string="Approve the design" class="btn-primary" invisible="not can_approve_design"/>
+          <button name="action_change_design" type="object" string="Change the design" invisible="jakh_method not in ('order', 'stock') or design_state == 'draft'" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager" confirm="Open this design again? New orders wait until it is approved."/>
+          <field name="design_state" widget="statusbar" invisible="jakh_method not in ('order', 'stock')"/>
+        </header>
+      </xpath>
+      <xpath expr="//field[@name='code']" position="after">
+        <field name="jakh_method" widget="radio" invisible="type != 'normal'" readonly="design_state != 'draft'"/>
+        <field name="design_reference" invisible="jakh_method not in ('order', 'stock')" readonly="design_state != 'draft'"/>
+        <field name="jakh_minimum" invisible="jakh_method != 'stock'"/><field name="jakh_maximum" invisible="jakh_method != 'stock'"/>
+        <field name="jakh_warehouse_id" invisible="jakh_method != 'stock'" options="{'no_create': True}"/>
+        <field name="design_submitted_by" invisible="not design_submitted_by"/>
+        <field name="design_approved_by" invisible="not design_approved_by"/><field name="design_approved_at" invisible="not design_approved_at"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="design_list" model="ir.ui.view">
+    <field name="name">mrp.bom.list.design</field>
+    <field name="model">mrp.bom</field>
+    <field name="priority">90</field>
+    <field name="arch" type="xml">
+      <list decoration-warning="design_state == 'review'">
+        <field name="product_tmpl_id"/><field name="code" optional="show"/><field name="jakh_method"/><field name="design_reference" optional="show"/>
+        <field name="jakh_minimum" optional="show" invisible="jakh_method != 'stock'"/><field name="jakh_maximum" optional="show" invisible="jakh_method != 'stock'"/>
+        <field name="design_approved_by" optional="show"/>
+        <field name="design_state" widget="badge" decoration-success="design_state == 'approved'" decoration-warning="design_state == 'review'"/>
+      </list>
+    </field>
+  </record>
+  <record id="bom_search_method" model="ir.ui.view">
+    <field name="name">mrp.bom.search.method</field>
+    <field name="model">mrp.bom</field>
+    <field name="inherit_id" ref="mrp.view_mrp_bom_filter"/>
+    <field name="arch" type="xml">
+      <xpath expr="//search" position="inside">
+        <separator/>
+        <filter name="design_review" string="Designs waiting for approval" domain="[('jakh_method', 'in', ('order', 'stock')), ('design_state', '=', 'review')]"/>
+        <filter name="by_method" string="How it is made" context="{'group_by': 'jakh_method'}"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="action_designs" model="ir.actions.act_window">
+    <field name="name">Standard designs</field>
+    <field name="res_model">mrp.bom</field>
+    <field name="view_mode">list,form</field>
+    <field name="view_id" ref="design_list"/>
+    <field name="domain">[('jakh_method', 'in', ('order', 'stock'))]</field>
+    <field name="context">{'default_jakh_method': 'order'}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No standard product yet</p><p>Add the products that the workshop makes to order or keeps in stock. The technical office approves each design once.</p></field>
+  </record>
+  <menuitem id="menu_designs" name="Standard designs" parent="menu_workshop" action="action_designs" sequence="3" groups="group_production,jakh_core.group_technical,jakh_core.group_manager"/>
+  <record id="production_form_method" model="ir.ui.view">
+    <field name="name">mrp.production.form.method</field>
+    <field name="model">mrp.production</field>
+    <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='bom_id']" position="after">
+        <field name="jakh_method" invisible="not jakh_method"/>
+        <field name="jakh_material_request_id" invisible="not jakh_material_request_id"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="material_request_form_made" model="ir.ui.view">
+    <field name="name">jakh.material.request.form.made</field>
+    <field name="model">jakh.material.request</field>
+    <field name="inherit_id" ref="jakh_operations.material_request_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header/button[@name='action_prepare_shortage']" position="before">
+        <button name="action_make" string="Make in the workshop" type="object" invisible="state != 'approved' or not can_be_made or shortage_quantity &lt;= in_production" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_manufacturing.group_production"/>
+      </xpath>
+      <xpath expr="//field[@name='shortage_quantity']" position="after">
+        <field name="can_be_made" invisible="1"/><field name="in_production" invisible="not in_production"/>
+        <field name="production_ids" widget="many2many_tags" readonly="1" invisible="not production_ids" groups="mrp.group_mrp_user,stock.group_stock_user"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

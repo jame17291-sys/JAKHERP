@@ -6,6 +6,11 @@ websocket-client==1.9.0 --hash=sha256:af248a825037ef591efbf6ed20cc5faa03d3b47b9e
 # Official PyPI universal wheel; verified 23 December 2026.
 pypdf==7.2.0 --hash=sha256:5edb9b033dd55cecead9303370e6854c1a3b979669bde1c46024cde0228405b1
 
+# Barcodes and QR codes on printed documents. The engine asks for this library only on Windows, because the Linux packages it
+# expects bring their own copy; the JAKH image does not have those packages. Official PyPI wheels for CPython 3.12: Linux x86_64,
+# Linux aarch64 and macOS arm64; verified 29 December 2026.
+rl-renderPM==4.0.3 --hash=sha256:b1bfaa95daa4a302958bd5afc0d7ec260fb10c3667e228ff4ab6f78e7dd6e78f --hash=sha256:85c3549ff58c7dfbd92dc2286f41ac2e0715f04d397cdee37a1b7ad22132fea9 --hash=sha256:c34a8a90c1938f0c80af9eba156267b2ec14000e2a902da26ff7a703b1626816
+
 # Claude page review (31 October 2026): the official Anthropic Python SDK and its dependencies,
 # each released at least two weeks before it was pinned. Official PyPI wheel checksums for
 # CPython 3.12 on Linux x86_64 and aarch64 (image, CI) and macOS arm64 (development). idna replaces the

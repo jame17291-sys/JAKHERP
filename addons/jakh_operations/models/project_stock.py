@@ -26,6 +26,12 @@ ASKERS = ['group_manager', 'group_project_manager', 'group_procurement', 'group_
 Right = namedtuple('Right', 'own open')
 
 
+def next_step(env):
+    """The next number in the order in which movements and releases were completed. Their times are kept to the second only."""
+    env.cr.execute("SELECT nextval('jakh_stock_step')")
+    return env.cr.fetchone()[0]
+
+
 class ResCompany(models.Model):
     _inherit = 'res.company'
 
@@ -58,7 +64,8 @@ class ProjectStock(models.Model):
     _auto = False
     _order = 'project_id, product_id, id'
     _depends = {
-        'stock.move': ['company_id', 'purchase_line_id', 'jakh_material_request_id', 'jakh_material_return_id'],
+        'stock.move': ['company_id', 'purchase_line_id', 'jakh_material_request_id', 'jakh_material_return_id',
+                       'jakh_quality_rejection_id', 'jakh_step'],
         'stock.move.line': ['move_id', 'product_id', 'lot_id', 'owner_id', 'location_id', 'location_dest_id', 'quantity_product_uom',
                             'state', 'date'],
         'stock.quant': ['product_id', 'lot_id', 'owner_id', 'location_id', 'quantity'],
@@ -67,9 +74,10 @@ class ProjectStock(models.Model):
         'jakh.purchase.request.line': ['request_id'],
         'jakh.purchase.request': ['project_id'],
         'jakh.wbs': ['project_id'],
+        'jakh.quality.rejection': ['project_id'],
         'jakh.material.request': ['project_id'],
         'jakh.project.stock.release': ['state', 'company_id', 'from_project_id', 'to_project_id', 'product_id', 'lot_id', 'location_id',
-                                       'quantity', 'approved_at'],
+                                       'quantity', 'approved_at', 'step'],
         'project.project': ['jakh_warehouse_id', 'jakh_workflow_closed'],
         'product.product': ['product_tmpl_id'],
         'product.template': ['is_storable', 'categ_id'],
@@ -92,7 +100,7 @@ class ProjectStock(models.Model):
         return f"""
             SELECT line.id::bigint * 16 + {number} AS id, move.company_id, {project} AS project_id, line.product_id, line.lot_id,
                    {place}.warehouse_id, CASE WHEN {place}.warehouse_id IS NULL THEN {place}.id END AS location_id,
-                   {sign} line.quantity_product_uom AS quantity, line.date AS at"""
+                   {sign} line.quantity_product_uom AS quantity, line.date AS at, move.jakh_step AS step"""
 
     @api.model
     def _movements(self):
@@ -106,7 +114,7 @@ class ProjectStock(models.Model):
         select = self._line_columns
         release = """SELECT release.id::bigint * 16 + %s AS id, release.company_id, release.%s AS project_id, release.product_id, release.lot_id,
                    place.warehouse_id, CASE WHEN place.warehouse_id IS NULL THEN place.id END AS location_id,
-                   %s release.quantity AS quantity, release.approved_at AS at
+                   %s release.quantity AS quantity, release.approved_at AS at, release.step
               FROM jakh_project_stock_release release JOIN stock_location place ON place.id = release.location_id
              WHERE release.state = 'approved' AND release.%s IS NOT NULL"""
         bought = """
@@ -130,6 +138,10 @@ class ProjectStock(models.Model):
             select(4, 'site.project_id', 'source', '-') + lines + " JOIN site ON site.warehouse_id = target.warehouse_id WHERE " + moved,
             select(5, 'site.project_id', 'target', '') + lines + " JOIN site ON site.warehouse_id = source.warehouse_id WHERE " + moved
             + " AND NOT EXISTS (SELECT 1 FROM site other WHERE other.warehouse_id = target.warehouse_id)",
+            # Written off by a quality decision.
+            select(12, 'rejected.project_id', 'source', '-') + lines
+            + " JOIN jakh_quality_rejection rejected ON rejected.id = move.jakh_quality_rejection_id WHERE " + done
+            + " AND source.usage = 'internal' AND target.usage = 'inventory'",
             release % (6, 'from_project_id', '-', 'from_project_id'),
             release % (7, 'to_project_id', '', 'to_project_id'),
         )]
@@ -145,7 +157,7 @@ class ProjectStock(models.Model):
             ), movement AS NOT MATERIALIZED (%(movements)s
             ), running AS NOT MATERIALIZED (
                 SELECT *, SUM(quantity) OVER (PARTITION BY company_id, project_id, product_id, lot_id, warehouse_id, location_id
-                                              ORDER BY at, quantity DESC, id ROWS UNBOUNDED PRECEDING) AS balance
+                                              ORDER BY at, step NULLS FIRST, quantity DESC, id ROWS UNBOUNDED PRECEDING) AS balance
                   FROM movement
             ), held AS NOT MATERIALIZED (
                 -- Using more than it held leaves a project with nothing, not with a debt that its next delivery repays.
@@ -183,13 +195,21 @@ class ProjectStock(models.Model):
         """({(project id, lot id): quantity kept}, {lot id: on hand}, {lot id: reserved}, the store's locations), read now."""
         self.env.flush_all()
         warehouse = location.warehouse_id
-        places = self.env['stock.location'].sudo().search([('warehouse_id', '=', warehouse.id), ('usage', '=', 'internal')]) if warehouse else location
+        places = self.env['stock.location'].sudo().search([('warehouse_id', '=', warehouse.id), ('usage', '=', 'internal'),
+                                                            ('jakh_quality_hold', '=', False)]) if warehouse else location
         kept, hand, reserved = defaultdict(float), defaultdict(float), defaultdict(float)
         # Grouped, so the product's own movements are read once. Reading rows by their number would go through the whole history.
         for project, lot, quantity in self.sudo()._read_group(
                 [('product_id', '=', product.id), ('company_id', '=', location.company_id.id), ('warehouse_id', '=', warehouse.id),
                  ('location_id', '=', False if warehouse else location.id)], ['project_id', 'lot_id'], ['quantity:sum']):
             kept[project.id, lot.id] = quantity
+        # Goods that wait for a quality decision are not on hand yet, so they are not taken from anyone either.
+        for model, states in (('jakh.quality.check', ('waiting',)), ('jakh.quality.rejection', ('open', 'proposed', 'return', 'rework'))):
+            for project, lot, quantity in self.env[model].sudo()._read_group(
+                    [('product_id', '=', product.id), ('warehouse_id', '=', warehouse.id), ('state', 'in', states), ('project_id', '!=', False)],
+                    ['project_id', 'lot_id'], ['quantity:sum']) if warehouse else ():
+                if (project.id, lot.id) in kept:
+                    kept[project.id, lot.id] = max(0, kept[project.id, lot.id] - quantity)
         for lot, quantity, taken in self.env['stock.quant'].sudo()._read_group(
                 [('product_id', '=', product.id), ('location_id', 'in', places.ids), ('owner_id', '=', False)],
                 ['lot_id'], ['quantity:sum', 'reserved_quantity:sum']):
@@ -219,6 +239,12 @@ class ProjectStock(models.Model):
 
 class StockMove(models.Model):
     _inherit = 'stock.move'
+
+    jakh_step = fields.Integer(string='Order of completion', readonly=True, copy=False)
+
+    def init(self):
+        super().init()
+        self.env.cr.execute('CREATE SEQUENCE IF NOT EXISTS jakh_stock_step AS integer')
 
     def _jakh_taking_project(self):
         """The project that takes this stock, empty when it is no project's, or None when the movement is not checked."""
@@ -265,7 +291,10 @@ class StockMove(models.Model):
                     key = move.product_id, location.warehouse_id or location
                     if key not in before:
                         before[key] = Stock._state(move.product_id, location)
+        # Taken first, so movements that this one starts come after it.
+        step = next_step(self.env)
         result = super()._action_done(cancel_backorder=cancel_backorder)
+        result.sudo().filtered(lambda move: move.state == 'done' and not move.jakh_step).jakh_step = step
         for move in result & checked:
             project, unit = move._jakh_taking_project(), move.product_id.uom_id
             for (location, lot), lines in move.move_line_ids.filtered(lambda line: not line.owner_id).grouped(
@@ -354,11 +383,12 @@ class ProjectStockRelease(models.Model):
     submitted_at = fields.Datetime(string='Asked on', readonly=True, copy=False)
     approved_by = fields.Many2one('res.users', string='Decided by', readonly=True, copy=False)
     approved_at = fields.Datetime(string='Decided on', readonly=True, copy=False)
+    step = fields.Integer(string='Order of completion', readonly=True, copy=False)
     decision_note = fields.Char(string='Decision note', copy=False)
     can_decide = fields.Boolean(compute='_compute_can_decide')
     _positive = models.Constraint('CHECK(quantity > 0)', 'Enter a quantity above zero.')
     _two_projects = models.Constraint('CHECK(from_project_id != to_project_id)', 'Choose another project.')
-    _server_fields = {'name', 'company_id', 'state', 'submitted_by', 'submitted_at', 'approved_by', 'approved_at'}
+    _server_fields = {'name', 'company_id', 'state', 'submitted_by', 'submitted_at', 'approved_by', 'approved_at', 'step'}
     _jakh_audit_fields = ('from_project_id', 'to_project_id', 'product_id', 'lot_id', 'location_id', 'quantity', 'reason')
 
     @api.depends('product_id', 'location_id', 'lot_id', 'from_project_id', 'state')
@@ -520,7 +550,7 @@ class ProjectStockRelease(models.Model):
             (row.from_project_id | row.to_project_id).sudo()._jakh_assert_open()
             lock_records(row.product_id.sudo(), touch=True)
             row.sudo()._check_held()
-            row._transition(state='approved', approved_by=self.env.uid, approved_at=fields.Datetime.now())
+            row._transition(state='approved', approved_by=self.env.uid, approved_at=fields.Datetime.now(), step=next_step(self.env))
             row.sudo().activity_ids.unlink()
         return True
 

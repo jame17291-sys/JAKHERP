@@ -1,0 +1,234 @@
+<odoo>
+  <record id="quality_point_form_workshop" model="ir.ui.view">
+    <field name="name">jakh.quality.point.form.workshop</field>
+    <field name="model">jakh.quality.point</field>
+    <field name="inherit_id" ref="jakh_operations.quality_point_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='partner_ids']" position="after">
+        <field name="workcenter_ids" widget="many2many_tags" invisible="stage != 'operation'" options="{'no_create': True}"/>
+        <field name="operation_name" invisible="stage != 'operation'"/>
+      </xpath>
+      <xpath expr="//field[@name='separate_person']" position="before"><field name="operator_checks" invisible="stage != 'operation'"/></xpath>
+      <xpath expr="//field[@name='separate_person']" position="attributes"><attribute name="invisible">stage == 'operation' and operator_checks</attribute></xpath>
+    </field>
+  </record>
+  <record id="quality_check_form_workshop" model="ir.ui.view">
+    <field name="name">jakh.quality.check.form.workshop</field>
+    <field name="model">jakh.quality.check</field>
+    <field name="inherit_id" ref="jakh_operations.quality_check_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header/button[@name='action_complete']" position="attributes"><attribute name="groups">jakh_core.group_quality,jakh_core.group_manager,mrp.group_mrp_user</attribute></xpath>
+      <xpath expr="//header/button[@name='action_reject_all']" position="attributes"><attribute name="groups">jakh_core.group_quality,jakh_core.group_manager,mrp.group_mrp_user</attribute></xpath>
+      <xpath expr="//sheet/div[hasclass('alert-info')]" position="attributes"><attribute name="invisible">state != 'waiting' or stage == 'operation'</attribute></xpath>
+      <xpath expr="//sheet/div[hasclass('alert-info')]" position="after">
+        <field name="stage" invisible="1"/>
+        <div class="alert alert-info" role="status" invisible="state != 'waiting' or stage != 'operation' or previous_id">This operation cannot be finished until its check is passed.</div>
+        <div class="alert alert-warning" role="status" invisible="state != 'waiting' or stage != 'operation' or not previous_id">The last check of this operation failed. Correct the work, describe what was done, then check again.</div>
+      </xpath>
+      <xpath expr="//field[@name='picking_id']" position="after">
+        <field name="production_id" invisible="not production_id" groups="mrp.group_mrp_user,stock.group_stock_user"/>
+        <field name="workorder_id" invisible="not workorder_id" groups="mrp.group_mrp_user"/>
+        <field name="workcenter_id" invisible="not workcenter_id" groups="mrp.group_mrp_user,jakh_core.group_manager,jakh_core.group_technical"/>
+      </xpath>
+      <xpath expr="//field[@name='target_location_id']" position="attributes"><attribute name="invisible">stage == 'operation'</attribute></xpath>
+      <xpath expr="//field[@name='hold_location_id']" position="attributes"><attribute name="invisible">state != 'waiting' or stage == 'operation'</attribute></xpath>
+      <xpath expr="//field[@name='evidence_ids']/.." position="before">
+        <group invisible="stage != 'operation' or not previous_id"><field name="correction" readonly="state != 'waiting'" required="stage == 'operation' and previous_id"/></group>
+      </xpath>
+    </field>
+  </record>
+  <record id="quality_check_list_workshop" model="ir.ui.view">
+    <field name="name">jakh.quality.check.list.workshop</field>
+    <field name="model">jakh.quality.check</field>
+    <field name="inherit_id" ref="jakh_operations.quality_check_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='name']" position="after"><field name="stage" optional="show"/></xpath>
+      <xpath expr="//field[@name='picking_id']" position="after">
+        <field name="production_id" optional="hide" groups="mrp.group_mrp_user,stock.group_stock_user"/>
+        <field name="workorder_id" optional="show" groups="mrp.group_mrp_user"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="quality_check_search_workshop" model="ir.ui.view">
+    <field name="name">jakh.quality.check.search.workshop</field>
+    <field name="model">jakh.quality.check</field>
+    <field name="inherit_id" ref="jakh_operations.quality_check_search"/>
+    <field name="arch" type="xml">
+      <xpath expr="//filter[@name='checked_on']" position="before">
+        <filter name="arrival" string="Arriving goods" domain="[('stage', '=', 'receipt')]"/>
+        <filter name="workshop" string="Workshop" domain="[('stage', 'in', ('operation', 'finished'))]"/><separator/>
+      </xpath>
+      <xpath expr="//filter[@name='by_supplier']" position="before"><filter name="by_stage" string="When" context="{'group_by': 'stage'}"/></xpath>
+    </field>
+  </record>
+  <record id="action_workshop_checks" model="ir.actions.act_window">
+    <field name="name">Workshop checks</field>
+    <field name="res_model">jakh.quality.check</field>
+    <field name="view_mode">list,kanban,form</field>
+    <field name="domain">[('stage', 'in', ('operation', 'finished'))]</field>
+    <field name="context">{'search_default_waiting': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nothing waits for a check</p><p>A check starts when an operation starts, or when goods are finished, if a quality control point covers them.</p></field>
+  </record>
+  <record id="first_pass_graph" model="ir.ui.view">
+    <field name="name">jakh.quality.check.first.pass.graph</field><field name="model">jakh.quality.check</field><field name="priority">90</field>
+    <field name="arch" type="xml"><graph type="bar" stacked="0"><field name="checked_at" interval="week"/><field name="stage"/><field name="pass_rate" type="measure"/></graph></field>
+  </record>
+  <record id="first_pass_pivot" model="ir.ui.view">
+    <field name="name">jakh.quality.check.first.pass.pivot</field><field name="model">jakh.quality.check</field><field name="priority">90</field>
+    <field name="arch" type="xml"><pivot><field name="workcenter_id" type="row"/><field name="product_id" type="row"/><field name="checked_at" interval="month" type="col"/><field name="pass_rate" type="measure"/></pivot></field>
+  </record>
+  <record id="action_first_pass" model="ir.actions.act_window">
+    <field name="name">First-time pass rate</field>
+    <field name="res_model">jakh.quality.check</field>
+    <field name="view_mode">graph,pivot,list,form</field>
+    <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'graph', 'view_id': ref('first_pass_graph')}), (0, 0, {'view_mode': 'pivot', 'view_id': ref('first_pass_pivot')}), (0, 0, {'view_mode': 'list'}), (0, 0, {'view_mode': 'form'})]"/>
+    <field name="domain">[('stage', 'in', ('operation', 'finished')), ('state', '=', 'done'), ('first_time', '=', True)]</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No finished checks yet</p><p>Shows how much of the workshop's work passes its first check. Checks after a correction are left out, so a repaired unit does not hide the first result.</p></field>
+  </record>
+  <menuitem id="menu_first_pass" name="First-time pass rate" parent="menu_workshop" action="action_first_pass" sequence="35" groups="group_production,jakh_core.group_quality,jakh_core.group_manager"/>
+  <menuitem id="menu_workshop_checks" name="Workshop checks" parent="menu_workshop" action="action_workshop_checks" sequence="5" groups="mrp.group_mrp_user,jakh_core.group_quality,jakh_core.group_manager"/>
+
+  <record id="quality_rejection_form_workshop" model="ir.ui.view">
+    <field name="name">jakh.quality.rejection.form.workshop</field>
+    <field name="model">jakh.quality.rejection</field>
+    <field name="inherit_id" ref="jakh_operations.quality_rejection_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='project_id']" position="after"><field name="production_id" invisible="not production_id" groups="mrp.group_mrp_user,stock.group_stock_user"/></xpath>
+    </field>
+  </record>
+  <record id="quality_recovery_form_workshop" model="ir.ui.view">
+    <field name="name">jakh.quality.recovery.form.workshop</field>
+    <field name="model">jakh.quality.recovery</field>
+    <field name="inherit_id" ref="jakh_operations.quality_recovery_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='rejection_id']" position="after"><field name="scrap_id" invisible="not scrap_id" groups="jakh_manufacturing.group_viewer"/></xpath>
+    </field>
+  </record>
+
+  <record id="workorder_list_quality" model="ir.ui.view">
+    <field name="name">mrp.workorder.list.quality</field>
+    <field name="model">mrp.workorder</field>
+    <field name="inherit_id" ref="mrp.mrp_production_workorder_tree_editable_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//button[@name='button_finish']" position="after">
+        <field name="quality_state" widget="badge" optional="show" decoration-success="quality_state == 'passed'" decoration-danger="quality_state == 'failed'" decoration-warning="quality_state == 'waiting'" invisible="quality_state == 'none'"/>
+        <button name="action_quality_check" type="object" title="Quality check" class="btn-secondary px-2" icon="fa-check-square-o" invisible="quality_state == 'none' or production_state in ('draft', 'cancel')"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="workorder_form_quality" model="ir.ui.view">
+    <field name="name">mrp.workorder.form.quality</field>
+    <field name="model">mrp.workorder</field>
+    <field name="inherit_id" ref="mrp.mrp_production_workorder_form_view_inherit"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="before">
+        <header>
+          <button name="action_quality_check" type="object" string="Quality check" class="btn-primary" invisible="quality_state not in ('waiting', 'failed') or production_state in ('draft', 'cancel')"/>
+          <field name="quality_state" invisible="1"/>
+        </header>
+      </xpath>
+    </field>
+  </record>
+  <record id="production_form_quality" model="ir.ui.view">
+    <field name="name">mrp.production.form.quality</field>
+    <field name="model">mrp.production</field>
+    <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_quality_checks" type="object" class="oe_stat_button" icon="fa-check-square-o" invisible="not quality_check_count">
+          <field name="quality_check_count" widget="statinfo" string="Quality checks"/>
+        </button>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="concession_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.concession.form</field>
+    <field name="model">jakh.fabrication.concession</field>
+    <field name="arch" type="xml">
+      <form delete="0" duplicate="0">
+        <header>
+          <button name="action_approve" type="object" string="Accept as it is" class="btn-primary" invisible="not id or not can_decide" confirm="Accept this unit although it differs from the drawing?"/>
+          <button name="action_refuse" type="object" string="Refuse" invisible="not id or not can_decide"/>
+          <field name="state" widget="statusbar" statusbar_visible="requested,approved"/>
+        </header>
+        <sheet>
+          <field name="can_decide" invisible="1"/><field name="choice_lots" invisible="1"/>
+          <div class="alert alert-info" role="status" invisible="not id or state != 'approved'">The inspector can now pass this unit with these measurements. A later repair needs a new decision.</div>
+          <group>
+            <group>
+              <field name="release_id" readonly="id"/>
+              <field name="project_id" invisible="not id"/>
+              <field name="lot_id" readonly="id" domain="[('id', 'in', choice_lots)]" options="{'no_create': True, 'no_create_edit': True}"/>
+            </group>
+            <group invisible="not id">
+              <field name="create_uid" string="Requested by"/>
+              <field name="decided_by" invisible="not decided_by"/><field name="decided_at" invisible="not decided_at"/>
+              <field name="decision_note" readonly="state != 'requested'"/>
+            </group>
+          </group>
+          <group>
+            <field name="deviation" readonly="id"/><field name="reason" readonly="id"/><field name="condition" readonly="id"/>
+            <field name="evidence_ids" widget="many2many_binary" readonly="state != 'requested'"/>
+          </group>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="concession_list" model="ir.ui.view">
+    <field name="name">jakh.fabrication.concession.list</field>
+    <field name="model">jakh.fabrication.concession</field>
+    <field name="arch" type="xml">
+      <list create="0" delete="0" decoration-warning="state == 'requested'" decoration-muted="state == 'refused'">
+        <field name="lot_id"/><field name="release_id"/><field name="project_id" optional="show"/><field name="deviation"/>
+        <field name="decided_by" optional="show"/><field name="decided_at" optional="hide"/><field name="state" widget="badge"/>
+      </list>
+    </field>
+  </record>
+  <record id="concession_search" model="ir.ui.view">
+    <field name="name">jakh.fabrication.concession.search</field>
+    <field name="model">jakh.fabrication.concession</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="lot_id"/><field name="release_id"/><field name="project_id"/><field name="deviation"/>
+        <filter name="waiting" string="Waiting for the engineer" domain="[('state', '=', 'requested')]"/>
+        <filter name="accepted" string="Accepted as it is" domain="[('state', '=', 'approved')]"/><separator/>
+        <filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_concessions" model="ir.actions.act_window">
+    <field name="name">Units accepted as they are</field>
+    <field name="res_model">jakh.fabrication.concession</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No unit was accepted with a deviation</p><p>Open a fabrication batch and choose Accept as it is. An engineer decides.</p></field>
+  </record>
+  <menuitem id="menu_concessions" name="Units accepted as they are" parent="menu_workshop" action="action_concessions" sequence="21" groups="group_viewer"/>
+  <record id="release_form_concession" model="ir.ui.view">
+    <field name="name">jakh.fabrication.release.form.concession</field>
+    <field name="model">jakh.fabrication.release</field>
+    <field name="inherit_id" ref="release_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header/button[@name='action_rework']" position="after">
+        <button name="action_concession" type="object" string="Accept as it is" groups="jakh_core.group_quality,jakh_core.group_manager,jakh_manufacturing.group_production" invisible="state not in ('work', 'released') or accepted_by or not pending"/>
+      </xpath>
+      <xpath expr="//page[@name='rework']" position="after">
+        <page string="Units accepted as they are" name="concessions" invisible="not concessions">
+          <field name="concessions"><list create="0" delete="0" edit="0"><field name="lot_id"/><field name="deviation"/><field name="decided_by"/><field name="state" widget="badge"/></list></field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+  <record id="scrap_form_route" model="ir.ui.view">
+    <field name="name">jakh.fabrication.scrap.form.route</field>
+    <field name="model">jakh.fabrication.scrap</field>
+    <field name="inherit_id" ref="scrap_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='cause']" position="before"><field name="route" readonly="id" widget="radio"/></xpath>
+      <xpath expr="//header/button[@name='action_shortage']" position="before">
+        <button name="action_open_recovery" type="object" string="Recovered material" invisible="not recovery_ids" groups="jakh_core.group_quality,jakh_core.group_storekeeper,jakh_core.group_manager,jakh_core.group_finance,jakh_manufacturing.group_production"/>
+      </xpath>
+      <xpath expr="//field[@name='waste_ids']" position="after"><field name="recovery_ids" widget="many2many_tags" invisible="not recovery_ids" groups="jakh_core.group_quality,jakh_core.group_storekeeper,jakh_core.group_manager,jakh_core.group_finance,jakh_manufacturing.group_production"/></xpath>
+    </field>
+  </record>
+</odoo>

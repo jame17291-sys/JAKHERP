@@ -24,6 +24,7 @@ msgstr "تخصيصات إجازات بانتظار الاعتماد"
 
 #. module: jakh_resources
 #. odoo-python
+#: model:ir.model,name:jakh_resources.model_hr_attendance
 #: model:ir.ui.menu,name:hr_attendance.menu_hr_attendance_root
 #: code:addons/jakh_resources/models/my_team.py:0
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__attendance_id
@@ -276,6 +277,7 @@ msgid "The WBS must belong to the timesheet project."
 msgstr "يجب أن يتبع هيكل تجزئة العمل مشروع الجدول الزمني."
 
 #. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_hr_leave
 #: model:ir.ui.menu,name:hr_holidays.menu_hr_holidays_root
 msgid "Time Off"
 msgstr "الإجازات"
@@ -364,6 +366,7 @@ msgid "Vehicles"
 msgstr "المركبات"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_timesheets_analysis_report__jakh_wbs_id
 #: model:ir.model.fields,field_description:jakh_resources.field_account_analytic_line__jakh_wbs_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_timesheet_search_wbs
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__wbs_id
@@ -537,6 +540,8 @@ msgstr "آليات محجوزة عليها عطل مفتوح"
 msgid "Equipment hour-meter reading"
 msgstr "قراءة عداد ساعات المعدة"
 
+#: model:ir.model,name:jakh_resources.model_res_company
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__company_id
 #. module: jakh_resources
@@ -1077,6 +1082,7 @@ msgstr "إرجاع القطع غير المستخدمة"
 msgid "Repair parts"
 msgstr "قطع الإصلاح"
 
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_form
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__total
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_maintenance_part_list
@@ -1281,6 +1287,7 @@ msgid "Repair parts waiting for stores"
 msgstr "قطع إصلاح بانتظار المخازن"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_account_bank_statement_line__jakh_asset_id
 #: model:ir.model,name:jakh_resources.model_jakh_fixed_asset
 #: model:ir.model.fields,field_description:jakh_resources.field_account_move__jakh_asset_id
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_asset_id
@@ -1299,6 +1306,7 @@ msgid "Dispose of a fixed asset"
 msgstr "استبعاد أصل ثابت"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_leave_accrual_plan__name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__name
@@ -1311,6 +1319,7 @@ msgid "Name"
 msgstr "الاسم"
 
 #. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__equipment_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.search_jakh_maintenance_part
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
@@ -1393,6 +1402,7 @@ msgstr "حساب مصروف الإهلاك"
 msgid "Journal"
 msgstr "اليومية"
 
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__status
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__state
@@ -1436,6 +1446,7 @@ msgid "Status"
 msgstr "الحالة"
 
 #. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_search
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fixed_asset__state__draft
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__state__draft
@@ -1902,11 +1913,13 @@ msgid "Fleet & Vehicles"
 msgstr "الأسطول والمركبات"
 
 #. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_search
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
 msgid "Acquired"
 msgstr "تاريخ الاقتناء"
 
 #. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_search
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
 msgid "Acquired (month)"
 msgstr "تاريخ الاقتناء (شهرياً)"
@@ -1918,6 +1931,7 @@ msgid "Request"
 msgstr "الطلب"
 
 #. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_search
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
 msgid "Running"
 msgstr "قيد الإهلاك"
@@ -2248,6 +2262,7 @@ msgid "Temporary facility"
 msgstr "منشأة مؤقتة"
 
 #. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_fleet_vehicle
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__vehicle
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__vehicle
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__tracking_class__vehicle
@@ -3405,6 +3420,7 @@ msgstr "مستأجرة من الخارج وغير محجوزة"
 msgid "Scrapped"
 msgstr "مُكهّنة"
 
+#: model:ir.model,name:jakh_resources.model_project_project
 #: code:addons/jakh_resources/data/dashboards/D3.osheet.json:0
 #. module: jakh_resources
 #. odoo-javascript
@@ -3846,6 +3862,7 @@ msgid "No internal rate cards yet"
 msgstr "لا توجد بطاقات أسعار داخلية بعد"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__notes
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__note
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__note_count
@@ -4895,6 +4912,9 @@ msgstr "ساعات العمل"
 
 #. module: jakh_resources
 #. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+#: code:addons/jakh_resources/models/labour_costing.py:0
+#: code:addons/jakh_resources/models/payroll_trueup.py:0
 #: code:addons/jakh_resources/models/resource_charges.py:0
 msgid "id"
 msgstr "المعرّف"
@@ -5373,6 +5393,7 @@ msgid "Damaged beyond fair wear"
 msgstr "تالف بما يتجاوز الاستهلاك العادي"
 
 #. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_maintenance_part__uom_id
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer_line__uom_id
 #: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writeoff__uom_id
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__uom_id
@@ -5651,6 +5672,8 @@ msgid "Movement"
 msgstr "الحركة"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__my_activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__my_activity_date_deadline
@@ -5679,6 +5702,7 @@ msgstr "يحتاج موافقة المشروع المُسلِّم"
 
 #. module: jakh_resources
 #. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
 #: code:addons/jakh_resources/models/returnables.py:0
 #: code:addons/jakh_resources/models/transfers.py:0
 #: code:addons/jakh_resources/models/equipment_requests.py:0
@@ -6842,6 +6866,11 @@ msgid "A returnable item, or a tool lent to projects. Consumables are issued thr
 msgstr "مادة قابلة للإرجاع، أو عدة تُعار للمشاريع. تُصرف المواد المستهلكة عبر طلب مواد للموقع."
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_needaction
@@ -6868,6 +6897,10 @@ msgstr "إجراء مطلوب"
 
 #. module: jakh_resources
 #. odoo-python
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__activity_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__activity_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__activity_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__activity_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_ids
@@ -6884,6 +6917,10 @@ msgid "Activities"
 msgstr "الأنشطة"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__activity_exception_decoration
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__activity_exception_decoration
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__activity_exception_decoration
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_exception_decoration
@@ -6899,6 +6936,10 @@ msgid "Activity Exception Decoration"
 msgstr "زخرفة استثناء النشاط"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__activity_plans_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__activity_plans_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__activity_plans_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_plans_ids
@@ -6914,6 +6955,10 @@ msgid "Activity Plans"
 msgstr "خطط الأنشطة"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__activity_state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__activity_state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__activity_state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__activity_state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_state
@@ -6929,6 +6974,10 @@ msgid "Activity State"
 msgstr "حالة النشاط"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__activity_type_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__activity_type_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__activity_type_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_type_icon
@@ -6989,6 +7038,11 @@ msgid "At least"
 msgstr "على الأقل"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_attachment_count
@@ -7180,6 +7234,29 @@ msgid "Construction Director: purchase or lease"
 msgstr "مدير الإنشاءات: شراء أو إيجار"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_diary_cause_change__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment_line__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_shortfall__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_early_return__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown_line__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__create_uid
@@ -7231,6 +7308,29 @@ msgid "Created by"
 msgstr "أنشئ بواسطة"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_diary_cause_change__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment_line__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_shortfall__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_early_return__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown_line__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__create_date
@@ -7299,6 +7399,83 @@ msgid "Deliver to a building or zone of the request's project."
 msgstr "سلّم إلى مبنى أو منطقة من مشروع الطلب."
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_account_analytic_line__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_account_move__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle_model_brand__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_applicant__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_attendance__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee_public__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_expense__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_leave__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_leave_accrual_plan__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_time_rule__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_ir_binary__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_ir_module_module__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_access_preset__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_approval_rule__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_cost_snapshot__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_dashboard__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_data_quality_issue__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_diary_cause_change__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_my_team__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment_line__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_shortfall__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_project_actual_feed__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_project_contract_line__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_project_control_entry__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_purchase_request__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_purchase_request_line__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_assignment__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_early_return__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown_line__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_resource__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_mail_activity_plan__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment_category__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_request__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_product_category__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_project_project__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_res_company__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_res_users__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_stock_location__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_stock_move__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_stock_quant__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_survey_question__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_survey_question_answer__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_survey_survey__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_timesheets_analysis_report__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__display_name
@@ -7407,6 +7584,11 @@ msgid "External cost"
 msgstr "التكلفة الخارجية"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_follower_ids
@@ -7432,6 +7614,11 @@ msgid "Followers"
 msgstr "المتابعون"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_partner_ids
@@ -7534,6 +7721,11 @@ msgid "Fulfilment"
 msgstr "التنفيذ"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__has_message
@@ -7571,6 +7763,83 @@ msgid "Hire, leases, borrowing fees and purchases at the expected price."
 msgstr "الاستئجار والإيجارات ورسوم الاستعارة والمشتريات بالسعر المتوقع."
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_account_analytic_line__id
+#: model:ir.model.fields,field_description:jakh_resources.field_account_move__id
+#: model:ir.model.fields,field_description:jakh_resources.field_account_move_line__id
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle__id
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle_model_brand__id
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_applicant__id
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_attendance__id
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__id
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee_public__id
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_expense__id
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_leave__id
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_leave_accrual_plan__id
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_time_rule__id
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__id
+#: model:ir.model.fields,field_description:jakh_resources.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:jakh_resources.field_ir_attachment__id
+#: model:ir.model.fields,field_description:jakh_resources.field_ir_binary__id
+#: model:ir.model.fields,field_description:jakh_resources.field_ir_module_module__id
+#: model:ir.model.fields,field_description:jakh_resources.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_access_preset__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_approval_rule__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_cost_snapshot__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_dashboard__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_data_quality_issue__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_diary_cause_change__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_my_team__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment_line__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_shortfall__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_project_actual_feed__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_project_contract_line__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_project_control_entry__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_purchase_request__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_purchase_request_line__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_assignment__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_early_return__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown_line__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_resource__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__id
+#: model:ir.model.fields,field_description:jakh_resources.field_mail_activity_plan__id
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__id
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment_category__id
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_request__id
+#: model:ir.model.fields,field_description:jakh_resources.field_product_category__id
+#: model:ir.model.fields,field_description:jakh_resources.field_project_project__id
+#: model:ir.model.fields,field_description:jakh_resources.field_purchase_order__id
+#: model:ir.model.fields,field_description:jakh_resources.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:jakh_resources.field_res_company__id
+#: model:ir.model.fields,field_description:jakh_resources.field_res_config_settings__id
+#: model:ir.model.fields,field_description:jakh_resources.field_res_users__id
+#: model:ir.model.fields,field_description:jakh_resources.field_stock_location__id
+#: model:ir.model.fields,field_description:jakh_resources.field_stock_move__id
+#: model:ir.model.fields,field_description:jakh_resources.field_stock_quant__id
+#: model:ir.model.fields,field_description:jakh_resources.field_survey_question__id
+#: model:ir.model.fields,field_description:jakh_resources.field_survey_question_answer__id
+#: model:ir.model.fields,field_description:jakh_resources.field_survey_survey__id
+#: model:ir.model.fields,field_description:jakh_resources.field_timesheets_analysis_report__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__id
@@ -7628,6 +7897,10 @@ msgid "ID"
 msgstr "المعرّف"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__activity_exception_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__activity_exception_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__activity_exception_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_exception_icon
@@ -7643,6 +7916,12 @@ msgid "Icon"
 msgstr "الأيقونة"
 
 #. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__activity_exception_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer__activity_exception_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fixed_asset__activity_exception_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writeoff__activity_exception_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_assignment__activity_exception_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_course__activity_exception_icon
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__activity_exception_icon
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__activity_exception_icon
 #: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__activity_exception_icon
@@ -7656,6 +7935,24 @@ msgid "Icon to indicate an exception activity."
 msgstr "أيقونة تدل على نشاط استثنائي."
 
 #. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_camp__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_document_renewal__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_review__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_final_settlement__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fixed_asset__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_health_insurance__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_midday_flag__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_provision__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writedown__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writeoff__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_assignment__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_course__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_transport_route__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_wps_exclusion__message_needaction
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_needaction
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_needaction
 #: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__message_needaction
@@ -7668,6 +7965,42 @@ msgid "If checked, new messages require your attention."
 msgstr "إذا كان محددًا، فهناك رسائل جديدة تحتاج إلى انتباهك."
 
 #. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_camp__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_camp__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_document_renewal__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_document_renewal__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_review__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_review__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_final_settlement__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_final_settlement__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fixed_asset__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fixed_asset__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_health_insurance__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_health_insurance__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_midday_flag__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_midday_flag__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_provision__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_provision__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writedown__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writedown__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writeoff__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writeoff__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_assignment__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_assignment__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_course__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_course__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_transport_route__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_transport_route__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_wps_exclusion__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_wps_exclusion__message_has_sms_error
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_has_error
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_has_sms_error
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_has_error
@@ -7703,6 +8036,11 @@ msgid "Internal hire"
 msgstr "الاستئجار الداخلي"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_is_follower
@@ -7751,6 +8089,29 @@ msgid "Kind"
 msgstr "النوع"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_diary_cause_change__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment_line__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_shortfall__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_early_return__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown_line__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__write_uid
@@ -7802,6 +8163,29 @@ msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_diary_cause_change__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment_line__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_shortfall__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_early_return__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown_line__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__write_date
@@ -7888,6 +8272,12 @@ msgid "Machine or item on an equipment and tool request"
 msgstr "آلة أو مادة في طلب معدات وأدوات"
 
 #. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__activity_type_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer__activity_type_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fixed_asset__activity_type_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writeoff__activity_type_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_assignment__activity_type_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_course__activity_type_icon
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__activity_type_icon
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__activity_type_icon
 #: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__activity_type_icon
@@ -7901,6 +8291,11 @@ msgid "Material Symbols icon e.g. checklist"
 msgstr "أيقونة Material Symbols مثل checklist"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_has_error
@@ -7926,6 +8321,11 @@ msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسالة"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_ids
@@ -7980,6 +8380,10 @@ msgid "Needs the plant team's consent"
 msgstr "يحتاج موافقة فريق الآليات والمعدات"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__activity_calendar_event_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__activity_calendar_event_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__activity_calendar_event_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_calendar_event_id
@@ -7995,6 +8399,10 @@ msgid "Next Activity Calendar Event"
 msgstr "حدث التقويم للنشاط التالي"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_date_deadline
@@ -8010,6 +8418,10 @@ msgid "Next Activity Deadline"
 msgstr "الموعد النهائي للنشاط التالي"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__activity_summary
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__activity_summary
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__activity_summary
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__activity_summary
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_summary
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_summary
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_summary
@@ -8025,6 +8437,10 @@ msgid "Next Activity Summary"
 msgstr "ملخص النشاط التالي"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__activity_type_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__activity_type_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__activity_type_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__activity_type_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_type_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_type_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_type_id
@@ -8093,6 +8509,11 @@ msgid "Nothing on %s is left for you to fulfil: the plant team fulfils machines,
 msgstr "لم يبقَ في %s ما تنفّذه: ينفّذ فريق الآليات والمعدات الآليات، وتنفّذ المخازن العدد والمواد."
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_needaction_counter
@@ -8118,6 +8539,11 @@ msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_has_error_counter
@@ -8143,6 +8569,24 @@ msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
 #. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_camp__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_document_renewal__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_review__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_final_settlement__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fixed_asset__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_health_insurance__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_midday_flag__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_provision__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writedown__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writeoff__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_assignment__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_course__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_transport_route__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_wps_exclusion__message_needaction_counter
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_needaction_counter
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_needaction_counter
 #: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__message_needaction_counter
@@ -8155,6 +8599,24 @@ msgid "Number of messages requiring action"
 msgstr "عدد الرسائل التي تتطلب إجراء"
 
 #. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_camp__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_document_renewal__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_review__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_final_settlement__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fixed_asset__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_health_insurance__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_midday_flag__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_provision__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writedown__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writeoff__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_assignment__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_course__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_transport_route__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_wps_exclusion__message_has_error_counter
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_has_error_counter
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_has_error_counter
 #: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__message_has_error_counter
@@ -8316,6 +8778,11 @@ msgid "Raised from the site diary of %s."
 msgstr "أُنشئ من يومية الموقع بتاريخ %s."
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__rating_ids
@@ -8389,6 +8856,10 @@ msgid "Requisitions for a request are raised by its Fulfil."
 msgstr "تُنشأ طلبات الشراء للطلب من إجراء التنفيذ فيه."
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__activity_user_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__activity_user_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__activity_user_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__activity_user_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_user_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_user_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_user_id
@@ -8409,6 +8880,11 @@ msgid "Return for changes"
 msgstr "إعادة لإجراء تغييرات"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_has_sms_error
@@ -8477,6 +8953,12 @@ msgid "Specification"
 msgstr "المواصفات"
 
 #. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__activity_state
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer__activity_state
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fixed_asset__activity_state
+#: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writeoff__activity_state
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_assignment__activity_state
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_course__activity_state
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__activity_state
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__activity_state
 #: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__activity_state
@@ -8642,6 +9124,12 @@ msgid "Transfers for a request are raised by its Fulfil."
 msgstr "تُنشأ عمليات النقل للطلب من إجراء التنفيذ فيه."
 
 #. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fixed_asset__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writeoff__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_assignment__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_resources.field_jakh_training_course__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__activity_exception_decoration
@@ -11279,6 +11767,7 @@ msgstr "التعيين"
 
 #. module: jakh_resources
 #. odoo-javascript
+#: model:ir.model,name:jakh_resources.model_hr_employee
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__employee_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__employee_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
@@ -11548,6 +12037,7 @@ msgstr "لا يرتبط حسابك بسجل موظف في %(company)s، لذا �
 
 #. module: jakh_resources
 #. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
 #: code:addons/jakh_resources/models/my_team.py:0
 msgid "Contract"
 msgstr "العقد"
@@ -11580,6 +12070,7 @@ msgstr "المطالبات: %(count)s"
 
 #. module: jakh_resources
 #. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
 #: code:addons/jakh_resources/models/my_team.py:0
 msgid "Versions: %(count)s"
 msgstr "الإصدارات: %(count)s"
@@ -11658,12 +12149,14 @@ msgstr "المبلغ المطالب به: %(amount)s"
 
 #. module: jakh_resources
 #. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
 #: code:addons/jakh_resources/models/my_team.py:0
 msgid "%(type)s since %(date)s"
 msgstr "%(type)s منذ %(date)s"
 
 #. module: jakh_resources
 #. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
 #: code:addons/jakh_resources/models/my_team.py:0
 msgid "until %(date)s"
 msgstr "حتى %(date)s"
@@ -11724,6 +12217,7 @@ msgstr "مصروف: %(name)s، %(amount)s (%(state)s)"
 
 #. module: jakh_resources
 #. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
 #: code:addons/jakh_resources/models/my_team.py:0
 msgid "Equipment and devices · %(name)s"
 msgstr "المعدات والأجهزة · %(name)s"
@@ -11742,12 +12236,14 @@ msgstr "المركبات · %(name)s"
 
 #. module: jakh_resources
 #. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
 #: code:addons/jakh_resources/models/my_team.py:0
 msgid "Contract history · %(name)s"
 msgstr "سجل العقود · %(name)s"
 
 #. module: jakh_resources
 #. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
 #: code:addons/jakh_resources/models/my_team.py:0
 msgid "Contract version from %(date)s"
 msgstr "إصدار العقد من %(date)s"
@@ -11766,6 +12262,7 @@ msgstr "الجداول الزمنية · %(name)s"
 
 #. module: jakh_resources
 #. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
 #: code:addons/jakh_resources/models/my_team.py:0
 msgid "Training · %(name)s"
 msgstr "التدريب · %(name)s"
@@ -11862,6 +12359,7 @@ msgstr "يتبع %s"
 
 #. module: jakh_resources
 #. odoo-javascript
+#: code:addons/jakh_resources/static/src/employee_360.js:0
 #: code:addons/jakh_resources/static/src/my_team.js:0
 msgid "No records match for your access."
 msgstr "لا توجد سجلات مطابقة ضمن صلاحياتك."
@@ -11916,6 +12414,7 @@ msgstr "لا أحد يطابق هذا العرض."
 
 #. module: jakh_resources
 #. odoo-javascript
+#: code:addons/jakh_resources/static/src/employee_360.xml:0
 #: code:addons/jakh_resources/static/src/my_team.xml:0
 msgid "Nothing you may read for this person yet."
 msgstr "لا يوجد ما يمكنك قراءته لهذا الشخص بعد."
@@ -11934,6 +12433,7 @@ msgstr "الأفراد"
 
 #. module: jakh_resources
 #. odoo-javascript
+#: code:addons/jakh_resources/static/src/employee_360.xml:0
 #: code:addons/jakh_resources/static/src/my_team.xml:0
 msgid "Recent history"
 msgstr "السجل الأخير"
@@ -15331,6 +15831,7 @@ msgstr ""
 
 #. module: jakh_resources
 #. odoo-python
+#: code:addons/jakh_resources/models/payroll.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
 #: code:addons/jakh_resources/models/payroll_wps.py:0
@@ -15412,6 +15913,7 @@ msgstr "قبول اختبار المزود"
 
 #. module: jakh_resources
 #. odoo-python
+#: code:addons/jakh_resources/models/payroll.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
 #: code:addons/jakh_resources/models/payroll_wps.py:0
@@ -15579,6 +16081,7 @@ msgstr "تُحفظ إعدادات وملفات حماية الأجور لأغر�
 
 #. module: jakh_resources
 #. odoo-python
+#: model:ir.ui.menu,name:jakh_resources.menu_wps_company
 #: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
 #: code:addons/jakh_resources/models/payroll_wps.py:0
@@ -15589,6 +16092,7 @@ msgstr "مزودو حماية الأجور للشركات"
 
 #. module: jakh_resources
 #. odoo-python
+#: model:ir.model,name:jakh_resources.model_jakh_wps_company
 #: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
 #: code:addons/jakh_resources/models/payroll_wps.py:0
@@ -15598,6 +16102,7 @@ msgstr "إعدادات مزود حماية الأجور للشركة"
 
 #. module: jakh_resources
 #. odoo-python
+#: model:ir.model,name:jakh_resources.model_jakh_wps_export
 #: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
 #: code:addons/jakh_resources/models/payroll_wps.py:0
@@ -15730,6 +16235,7 @@ msgstr "بصمة الملف"
 
 #. module: jakh_resources
 #. odoo-python
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_wps_company_company_unique
 #: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
 #: code:addons/jakh_resources/models/payroll_wps.py:0
@@ -15739,6 +16245,7 @@ msgstr "اختر إعداد مزود حماية أجور واحداً لكل ش�
 
 #. module: jakh_resources
 #. odoo-python
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_wps_export_production_unique
 #: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
 #: code:addons/jakh_resources/models/payroll_wps.py:0
@@ -15794,16 +16301,19 @@ msgid "Choose a Saudi time-off plan for the Saudi company."
 msgstr "اختر خطة إجازات سعودية للشركة السعودية."
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__programme
 #: model:ir.model.fields,field_description:jakh_resources.field_res_company__jakh_workforce_program
 msgid "Workforce programme"
 msgstr "برنامج توطين الوظائف"
 
 #. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__res_company__jakh_workforce_program__ae
 #: model:ir.model.fields.selection,name:jakh_resources.selection__res_company__jakh_workforce_program__AE
 msgid "Emiratisation"
 msgstr "التوطين في الإمارات"
 
 #. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__res_company__jakh_workforce_program__sa
 #: model:ir.model.fields.selection,name:jakh_resources.selection__res_company__jakh_workforce_program__SA
 msgid "Saudization (Nitaqat)"
 msgstr "السعودة (نطاقات)"
@@ -15880,12 +16390,14 @@ msgid "Programme"
 msgstr "البرنامج"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_qiwa_reference
 #: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_qiwa_reference
 #: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
 msgid "Qiwa contract reference"
 msgstr "مرجع العقد في قوى"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_qiwa_documented_on
 #: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_qiwa_documented_on
 #: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
 msgid "Documented in Qiwa on"
@@ -17007,6 +17519,7 @@ msgstr "حماية الأجور"
 
 #. module: jakh_resources
 #. odoo-python
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_wage_late_step_day_positive
 #: code:addons/jakh_resources/models/payroll_payment.py:0
 msgid "A step starts on a day of the month after the payroll month."
 msgstr "يبدأ الإجراء في يوم من الشهر التالي لشهر الرواتب."
@@ -18371,6 +18884,7 @@ msgid "Document renewal checklist step"
 msgstr "خطوة في قائمة تحقق تجديد المستند"
 
 #. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.document_renewal_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_checklist_item__document
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__document
 msgid "Document"
@@ -18619,6 +19133,7 @@ msgid "The checklist of a closed renewal is kept as it was."
 msgstr "تُحفظ قائمة التحقق لتجديد مغلق كما هي."
 
 #. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_settings_form
 #: model:ir.model,name:jakh_resources.model_jakh_midday_break
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__midday_break_ids
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
@@ -20756,3 +21271,177 @@ msgstr "تنتهي التغطية بعد بدايتها."
 #: code:addons/jakh_resources/models/health_insurance.py:0
 msgid "The premium cannot be negative."
 msgstr "لا يمكن أن يكون القسط سالباً."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_fixed_asset_equipment_once
+msgid "A machine has one fixed asset."
+msgstr "لكل آلة أصل ثابت واحد."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_site_resource_equipment_once
+msgid "A machine has one plant register entry."
+msgstr "لكل آلة قيد واحد في سجل المعدات."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_hr_employee_portal_user_once
+msgid "A phone sign-in belongs to one employee."
+msgstr "تسجيل الدخول بالهاتف يخص موظفاً واحداً."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_equipment_meter_reading_booking_once
+msgid "A project booking adds its hours to the meter once."
+msgstr "يضيف حجز المشروع ساعاته إلى العداد مرة واحدة."
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.document_renewal_action
+msgid ""
+"A renewal opens by itself when a visa, work permit, Emirates ID, passport or"
+" health insurance comes within the first alert day."
+msgstr ""
+"يُفتح التجديد تلقائياً عندما تدخل التأشيرة أو تصريح العمل أو الهوية "
+"الإماراتية أو جواز السفر أو التأمين الصحي ضمن أول يوم تنبيه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__acceptance_evidence
+msgid "Acceptance Evidence"
+msgstr "إثبات القبول"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__acceptance_reference
+msgid "Acceptance Reference"
+msgstr "مرجع القبول"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__accepted_fingerprint
+msgid "Accepted Fingerprint"
+msgstr "البصمة المقبولة"
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_document_alert_day_days_positive
+msgid "An alert comes a number of days before the expiry."
+msgstr "يصدر التنبيه قبل الانتهاء بعدد من الأيام."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_midday_flag_attendance_once
+msgid "An attendance is flagged once."
+msgstr "يُعلَّم سجل الحضور مرة واحدة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_contract_country
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_contract_country
+msgid "Country Code"
+msgstr "رمز الدولة"
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_document_alert_day_days_unique
+msgid "Each alert day is listed once."
+msgstr "يُدرج كل يوم تنبيه مرة واحدة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_workforce_localization__assessment_scope
+msgid ""
+"Economic activity, establishment or occupation group in the official "
+"assessment."
+msgstr "النشاط الاقتصادي أو المنشأة أو مجموعة المهن في التقييم الرسمي."
+
+#. module: jakh_resources
+#: model:ir.module.module,summary:base.module_jakh_resources
+msgid ""
+"Employees, time off, attendance, WBS timesheets, plant, fleet and purchase "
+"agreements in JAKH navigation"
+msgstr ""
+"الموظفون والإجازات والحضور والجداول الزمنية والمعدات والأسطول واتفاقيات "
+"الشراء في قوائم JAKH"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_workforce_localization__reported_rate
+msgid "Enter the rate shown by the authority for this scope."
+msgstr "أدخل النسبة التي تعرضها الجهة الرسمية لهذا النطاق."
+
+#. module: jakh_resources
+#: model:ir.module.module,shortdesc:base.module_jakh_resources
+msgid "JAKH People, Plant and Time"
+msgstr "الأفراد والمعدات والوقت في JAKH"
+
+#. module: jakh_resources
+#: model:ir.actions.server,name:jakh_resources.cron_document_alerts_ir_actions_server
+msgid "JAKH: document renewal alerts"
+msgstr "JAKH: تنبيهات تجديد المستندات"
+
+#. module: jakh_resources
+#: model:ir.actions.server,name:jakh_resources.cron_open_due_services_ir_actions_server
+msgid "JAKH: open services due by hour meter"
+msgstr "JAKH: فتح الصيانة المستحقة حسب عداد الساعات"
+
+#. module: jakh_resources
+#: model:ir.actions.server,name:jakh_resources.cron_prepare_depreciation_ir_actions_server
+msgid "JAKH: prepare depreciation entries"
+msgstr "JAKH: إعداد قيود الإهلاك"
+
+#. module: jakh_resources
+#: model:ir.actions.server,name:jakh_resources.cron_wage_due_alerts_ir_actions_server
+msgid "JAKH: wage payment alerts"
+msgstr "JAKH: تنبيهات دفع الأجور"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.document_renewal_action
+msgid "No document to renew"
+msgstr "لا يوجد مستند للتجديد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "Not on hire yet, so there are no days to check bills against."
+msgstr "لم تبدأ مدة الإيجار بعد، فلا توجد أيام لمطابقة الفواتير معها."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__production_key
+msgid "Production Key"
+msgstr "مفتاح الإنتاج"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_workforce_localization__reported_target
+msgid "Record the target in the units shown by the authority."
+msgstr "سجّل المستهدف بالوحدات التي تعرضها الجهة الرسمية."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_workforce_localization__authority_reference
+msgid "Reference for the assessment from the relevant authority portal."
+msgstr "مرجع التقييم من بوابة الجهة المختصة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.returnable_writeoff_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_form
+msgid "Reject this record?"
+msgstr "رفض هذا السجل؟"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_contract_country
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_contract_country
+msgid ""
+"The ISO country code in two chars. \n"
+"You can use this field for quick search."
+msgstr ""
+"رمز ISO للدولة من حرفين. \n"
+"يمكنك استخدام هذا الحقل للبحث السريع."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_workforce_localization_assessment_per_scope
+msgid "This establishment and scope already have an assessment on that date."
+msgstr "لهذه المنشأة وهذا النطاق تقييم في التاريخ نفسه."
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_hr_time_rule
+msgid "Time Rule"
+msgstr "قاعدة الوقت"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_workforce_localization
+msgid "Workforce Localization Assessment"
+msgstr "تقييم توطين القوى العاملة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__wps_snapshot
+msgid "Wps Snapshot"
+msgstr "لقطة حماية الأجور"

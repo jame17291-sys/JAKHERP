@@ -66,7 +66,19 @@ half-done; every earlier module still there; JAKH addons at the new versions; ac
 access, invoices and record counts unchanged; group memberships changed only by the new apps' own
 groups; every stored attachment unchanged. The live result must equal the rehearsal's.
 
+## Sample records of the new screens
+
+After the upgrade checks, the tool adds the sample records of screens that are new since the last
+release to the upgraded copy (`scripts/demo_workshop.py` for quality and the
+workshop, `scripts/demo_people_and_contracts.py` for people, payroll, letters and control). It runs in a container
+without a network, as the platform owner, and a second container then reads every example back. The
+step is refused, and the release with it, when an earlier invoice, account, sign-in, company or
+group membership changes, when a new account could sign in, or when a screen of the walkthrough has
+too few examples. Running a release again finds the records there and adds nothing.
+
+To see which menus have no example at all, run `scripts/check_demo_coverage.py` on a private copy;
+it only reads.
+
 ## Not covered
 
-Sample data for the new HR screens (they start empty), the website, CRM and the customer
-servers. Statements about compliance, payroll or WPS are unaffected by a demo release.
+The website, CRM and the customer servers. Statements about compliance, payroll or WPS are unaffected by a demo release.

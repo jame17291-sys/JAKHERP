@@ -47,6 +47,8 @@
   <t t-name="jakh_core.DocumentationArticle">
     <section><h3 t-out="this.labels.purpose"/><p t-out="this.article.purpose"/></section>
     <section><h3 t-out="this.labels.steps"/><ol class="jakh-doc-workflow"><li t-foreach="this.article.steps" t-as="step" t-key="step_index" t-out="step"/></ol></section>
+    <section t-if="this.article.pictures and this.article.pictures.length"><h3 t-out="this.labels.pictures"/><p class="text-muted" t-out="this.labels.pictureNote"/>
+      <figure class="jakh-doc-figure" t-foreach="this.article.pictures" t-as="picture" t-key="picture.src"><a t-att-href="picture.src" target="_blank" rel="noopener"><img t-att-src="picture.src" t-att-alt="picture.caption" t-att-class="{'is-phone': picture.phone}" loading="lazy"/></a><figcaption t-out="picture.caption"/></figure></section>
     <section class="jakh-doc-note"><h3 t-out="this.labels.checks"/><ul><li t-foreach="this.article.checks" t-as="check" t-key="check_index" t-out="check"/></ul></section>
     <section><h3 t-out="this.labels.terms"/><ul><li t-foreach="this.article.terms" t-as="term" t-key="term_index" t-out="term"/></ul></section>
     <section><h3 t-out="this.labels.related"/><ul class="jakh-doc-related"><li t-foreach="this.articleScreens" t-as="screen" t-key="screen.id"><button type="button" t-on-click="() => this.chooseScreen(screen.id)"><span t-out="screen.title"/><small t-out="screen.path"/></button></li></ul></section>

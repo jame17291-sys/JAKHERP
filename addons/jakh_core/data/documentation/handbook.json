@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewed_on": "2026-11-18",
+  "reviewed_on": "2026-12-29",
   "articles": [
     {
       "key": "workspace",
@@ -78,7 +78,8 @@
         "crm.team.member",
         "crm.tag",
         "crm.activity.report",
-        "jakh.tender.clarification"
+        "jakh.tender.clarification",
+        "jakh.crm.import"
       ],
       "purpose": {
         "en": "Use the opportunity and tender registers to preserve the invitation, client, bid decision and commercial history before an awarded project exists. Clarifications are questions and answers linked to the tender, not approved scope changes on an existing contract.",
@@ -139,7 +140,8 @@
         "jakh.estimate.building",
         "jakh.boq.import.batch",
         "jakh.boq.import.file",
-        "jakh.boq.import.row"
+        "jakh.boq.import.row",
+        "jakh.estimate.version"
       ],
       "purpose": {
         "en": "A tender study builds a cost and selling baseline from quantities, resource costs, indirect allocations, overhead and profit. Approval freezes its business basis. Award handover creates linked sales, project, WBS and contract records rather than a second independent budget.",
@@ -400,7 +402,8 @@
         "jakh.material.request.batch",
         "jakh.material.request",
         "jakh.material.return",
-        "jakh.project.material.use"
+        "jakh.project.material.use",
+        "jakh.production.readiness"
       ],
       "purpose": {
         "en": "Physical stock movements, site acknowledgements and job-cost movements must remain linked. A site photo documents delivery; stores validation completes the stock movement. Consumable material is issued to work, while returnable tools and equipment follow the custody/loan workflow.",
@@ -452,6 +455,134 @@
           "تحدد الدفعة أو الرقم التسلسلي البضاعة المتتبعة، ويجمع الطرد البضاعة فعلياً.",
           "تتبع تكلفة الصرف تقييم المخزون الأصلي.",
           "لا يجوز أن تتجاوز كمية الإرجاع المتبقي القابل للإرجاع من الصرف الأصلي."
+        ]
+      }
+    },
+    {
+      "key": "receiving-quality",
+      "title": {
+        "en": "Quality check when goods arrive",
+        "ar": "فحص الجودة عند وصول البضاعة"
+      },
+      "models": [
+        "jakh.quality.point",
+        "jakh.quality.check",
+        "jakh.quality.rejection",
+        "jakh.quality.recovery",
+        "jakh.quality.gauge",
+        "jakh.quality.cost"
+      ],
+      "purpose": {
+        "en": "Goods wait in the receiving area until somebody checks them. What passes goes to the store. What fails goes to quarantine, and a decision closes both the stock and the money.",
+        "ar": "تنتظر البضاعة في منطقة الاستلام حتى يفحصها أحد. ما ينجح يدخل المخزن. وما يُرفض يذهب إلى الحجر، ثم يقفل قرارٌ واحد المخزون والحساب معاً."
+      },
+      "steps": {
+        "en": [
+          "In Quality control points, say what to check, for which products or suppliers, who checks, and how many hours they have.",
+          "Receive the delivery as usual. A check opens by itself for each product that has a control point.",
+          "Open Goods waiting for a check, answer the questions, enter the rejected quantity, and choose Complete the check.",
+          "For rejected goods, choose Move to quarantine and open the rejection. It has a last day for the decision.",
+          "Choose one decision: return for a credit, return for a replacement, correct it here, accept as it is, recycle, dismantle, or throw away.",
+          "Choose Ask for approval. Another person approves. To accept goods as they are, an engineer must approve.",
+          "When the supplier collects the goods, choose Goods have left. Stock goes down and the supplier is asked for the credit or the replacement.",
+          "Accounts chooses Prepare the credit note and posts it. If nothing was billed yet, the bill is limited to the accepted quantity."
+        ],
+        "ar": [
+          "في نقاط مراقبة الجودة، حدد ما يُفحص، ولأي منتجات أو مورّدين، ومن يفحص، وكم ساعة لديه.",
+          "استلم التوريد كالمعتاد. يُفتح فحص تلقائياً لكل منتج له نقطة مراقبة.",
+          "افتح بضاعة بانتظار الفحص وأجب عن الأسئلة وأدخل الكمية المرفوضة، ثم اختر إكمال الفحص.",
+          "للبضاعة المرفوضة اختر نقل إلى الحجر وافتح سجل الرفض. وله آخر موعد للقرار.",
+          "اختر قراراً واحداً: إرجاع مقابل إشعار دائن، أو إرجاع مقابل بديل، أو تصحيح هنا، أو قبول كما هي، أو إعادة تدوير، أو تفكيك، أو التخلص منها.",
+          "اختر طلب الاعتماد. ويعتمد شخص آخر. ولقبول البضاعة كما هي يجب أن يعتمد مهندس.",
+          "عندما يأخذ المورّد البضاعة اختر غادرت البضاعة. ينقص المخزون ويُطلب من المورّد الإشعار الدائن أو البديل.",
+          "يختار المحاسب إعداد الإشعار الدائن ويرحّله. وإن لم تصدر فاتورة بعد، تقتصر الفاتورة على الكمية المقبولة."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Rejected goods cannot be issued to a project or used in the workshop.",
+          "A check that needs a measuring tool refuses a tool whose calibration has ended.",
+          "The person who received the goods cannot check them when the control point asks for somebody else.",
+          "Goods that stay in quarantine after the last day remind the person who decides."
+        ],
+        "ar": [
+          "لا يمكن صرف البضاعة المرفوضة إلى مشروع أو استخدامها في الورشة.",
+          "يرفض الفحص الذي يحتاج أداة قياس أي أداة انتهت معايرتها.",
+          "لا يستطيع من استلم البضاعة أن يفحصها إذا طلبت نقطة المراقبة شخصاً آخر.",
+          "تُذكّر البضاعة الباقية في الحجر بعد آخر موعد الشخصَ الذي يقرر."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Quarantine: a stock location that no order can take from.",
+          "Recovered material: scrap metal, reusable parts or crushed concrete that goes back to the store with a value.",
+          "Cost of poor quality: what failed goods and repairs cost, by cause and supplier.",
+          "Control point: the rule that says what to check and when."
+        ],
+        "ar": [
+          "الحجر: موقع مخزون لا يأخذ منه أي أمر.",
+          "المواد المستردة: خردة معدنية أو أجزاء صالحة أو خرسانة مكسّرة تعود إلى المخزن بقيمة.",
+          "تكلفة ضعف الجودة: ما كلفته البضاعة المرفوضة والإصلاحات حسب السبب والمورّد.",
+          "نقطة المراقبة: القاعدة التي تحدد ما يُفحص ومتى."
+        ]
+      }
+    },
+    {
+      "key": "project-stock",
+      "title": {
+        "en": "Stock kept for one project",
+        "ar": "المخزون المحفوظ لمشروع واحد"
+      },
+      "models": [
+        "jakh.project.stock",
+        "jakh.project.stock.release"
+      ],
+      "purpose": {
+        "en": "Material bought for a project can be kept for that project. Another project gets it only after the holder agrees.",
+        "ar": "يمكن حفظ المواد المشتراة لمشروع لذلك المشروع وحده. ولا يأخذها مشروع آخر إلا بعد موافقة صاحبها."
+      },
+      "steps": {
+        "en": [
+          "Turn on the setting that keeps stock for the project it was bought for.",
+          "Receive the purchase as usual. The project on the order becomes the holder of the stock.",
+          "Open Stock kept for projects to see what each project holds, and where.",
+          "When another project needs it, open Releases of project stock, write the quantity and the reason, and choose Ask for approval.",
+          "The manager of the holding project, or a Director, chooses Release stock or Refuse.",
+          "Issue the material. Its cost goes to the project that uses it."
+        ],
+        "ar": [
+          "فعّل إعداد حفظ المخزون للمشروع الذي اشتُري له.",
+          "استلم الشراء كالمعتاد. يصبح المشروع المذكور في الأمر صاحب المخزون.",
+          "افتح المخزون المحفوظ للمشاريع لترى ما يملكه كل مشروع وأين.",
+          "إذا احتاجه مشروع آخر، افتح الإفراج عن مخزون المشاريع واكتب الكمية والسبب واختر طلب الاعتماد.",
+          "يختار مدير المشروع صاحب المخزون أو المدير الإفراج عن المخزون أو رفض.",
+          "اصرف المواد. وتذهب تكلفتها إلى المشروع الذي يستخدمها."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A person cannot release stock to their own request.",
+          "Stock with no holder is free for every project.",
+          "The quantity to release cannot be more than the holder has."
+        ],
+        "ar": [
+          "لا يستطيع أحد الإفراج عن مخزون لطلب قدّمه بنفسه.",
+          "المخزون الذي لا صاحب له متاح لكل المشاريع.",
+          "لا تتجاوز الكمية المفرج عنها ما يملكه صاحبها."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Holder: the project the stock was bought for.",
+          "Release: permission to use stock that belongs to another project.",
+          "Held quantity: what a project still has in the store.",
+          "Free stock: stock with no holder."
+        ],
+        "ar": [
+          "صاحب المخزون: المشروع الذي اشتُري له.",
+          "الإفراج: إذن باستخدام مخزون يخص مشروعاً آخر.",
+          "الكمية المحفوظة: ما بقي للمشروع في المخزن.",
+          "المخزون الحر: مخزون لا صاحب له."
         ]
       }
     },
@@ -524,7 +655,8 @@
         "jakh.subcontract.service.reversal",
         "jakh.subcontract.amendment",
         "jakh.subcontract.payment.certificate",
-        "jakh.subcontract.cash.document"
+        "jakh.subcontract.cash.document",
+        "jakh.subcontract.application"
       ],
       "purpose": {
         "en": "The subcontract workflow separates ordered work, accepted service, certified value, supplier billing and payment. Finance terms govern advance and retention. Corrections and amendments keep the original accepted quantities and commitments traceable.",
@@ -711,7 +843,10 @@
         "jakh.client.response",
         "jakh.payment.application",
         "jakh.project.party",
-        "jakh.ball.in.court"
+        "jakh.ball.in.court",
+        "jakh.supplier.submission",
+        "jakh.supplier.remittance",
+        "jakh.advance.recovery"
       ],
       "purpose": {
         "en": "RFIs, Engineer submittals, client responses and payment applications share controlled project and party context. The ball-in-court register tracks who must respond and when. Portal access is limited to enrolled parties, projects and permitted documents.",
@@ -835,7 +970,10 @@
         "maintenance.equipment",
         "jakh.resource.assignment",
         "jakh.equipment.rate",
-        "jakh.equipment.request"
+        "jakh.equipment.request",
+        "jakh.equipment.whereabouts",
+        "jakh.fleet.fine",
+        "jakh.fleet.accident"
       ],
       "purpose": {
         "en": "The plant register identifies the physical machine or crew and its ownership/costing source. Approved rate cards price internal hire. A booking allocates capacity to a project and WBS for a definite period; it is distinct from the machine’s physical transfer.",
@@ -1082,7 +1220,8 @@
         "jakh.mobilisation.plan",
         "jakh.mobilisation.template",
         "jakh.mobilisation.item",
-        "jakh.demobilisation.return"
+        "jakh.demobilisation.return",
+        "jakh.mobilisation.asset"
       ],
       "purpose": {
         "en": "Mobilisation translates project setup into required people, facilities, plant, procurement and evidence. Its plan and templates organise work; approved orders, bookings and transfers remain the actual execution sources. Demobilisation closes physical and financial exposure.",
@@ -1149,7 +1288,8 @@
         "fleet.vehicle.model",
         "fleet.vehicle.model.brand",
         "fleet.vehicle.tag",
-        "fleet.vehicle.model.category"
+        "fleet.vehicle.model.category",
+        "jakh.maintenance.part"
       ],
       "purpose": {
         "en": "Maintenance preserves the machine’s identity, scheduled service, breakdown history and parts usage. Fleet adds vehicle, driver, odometer, service and contract tracking. A service record documents work; associated stock and accounting still follow their native transactions.",
@@ -1270,6 +1410,158 @@
           "خطة الاستحقاق جدول قواعد للرصيد وليست غياباً معتمداً.",
           "يختلف مستوى المهارة عن الشهادة المؤرخة.",
           "يحدد التقويم وقت العمل ويؤثر في التخطيط وحساب الكميات."
+        ]
+      }
+    },
+    {
+      "key": "payroll",
+      "title": {
+        "en": "Payroll, provisions and final settlements",
+        "ar": "الرواتب والمخصصات والتسويات النهائية"
+      },
+      "models": [
+        "jakh.payroll",
+        "jakh.payroll.slip",
+        "jakh.payroll.provision",
+        "jakh.final.settlement",
+        "jakh.wps.company",
+        "jakh.wps.exclusion",
+        "jakh.labour.trueup",
+        "jakh.labour.trueup.line",
+        "jakh.payroll.labour.report",
+        "jakh.employee.recharge",
+        "jakh.attendance.booking"
+      ],
+      "purpose": {
+        "en": "One HR manager prepares the month, a second one approves it, and Finance posts it. The same three steps apply to a final settlement.",
+        "ar": "يُعدّ أحد مديري الموارد البشرية الشهر، ويعتمده مدير آخر، ثم ترحّله المالية. وتنطبق الخطوات الثلاث نفسها على التسوية النهائية."
+      },
+      "steps": {
+        "en": [
+          "Open Payroll settings once. Choose the accounts, the overtime rates, the midday break and the day wages are due.",
+          "Create the payroll of the month and choose Check before preparing. The list names each record that stops the month and how to correct it.",
+          "Choose Prepare payslips. Basic wage, allowances, overtime, unpaid days and approved recoveries are taken from their own records.",
+          "A second HR manager chooses Approve payroll. Finance chooses Post payroll accrual, and Record payment after the wages are paid.",
+          "Generate a test WPS file and send it to your provider. A production file opens only after Finance records that the provider accepted the test.",
+          "Open Monthly provisions, calculate gratuity and leave salary for the month, and let Finance post them.",
+          "When somebody leaves, open Final settlements, enter the last day and any notice not worked, and choose Calculate and send for approval.",
+          "Choose Spread payroll cost to move the posted payroll to the projects by timesheet hours. Finance accepts each project cost."
+        ],
+        "ar": [
+          "افتح إعدادات الرواتب مرة واحدة. اختر الحسابات ومعدلات العمل الإضافي واستراحة منتصف النهار ويوم استحقاق الأجور.",
+          "أنشئ رواتب الشهر واختر فحص قبل الإعداد. تذكر القائمة كل سجل يوقف الشهر وطريقة تصحيحه.",
+          "اختر إعداد كشوف الرواتب. يؤخذ الأجر الأساسي والبدلات والعمل الإضافي والأيام غير المدفوعة والاستردادات المعتمدة من سجلاتها.",
+          "يختار مدير موارد بشرية آخر اعتماد الرواتب. وتختار المالية ترحيل استحقاق الرواتب، ثم تسجيل الدفع بعد صرف الأجور.",
+          "أنشئ ملف اختبار حماية الأجور وأرسله إلى مزود الخدمة. لا يتاح ملف الإنتاج إلا بعد أن تسجل المالية قبول المزود للاختبار.",
+          "افتح المخصصات الشهرية واحسب مكافأة نهاية الخدمة وراتب الإجازة للشهر، ثم ترحّلها المالية.",
+          "عند مغادرة موظف، افتح التسويات النهائية وأدخل آخر يوم وأيام الإنذار غير المشغولة، ثم اختر احسب وأرسل للاعتماد.",
+          "اختر توزيع تكلفة الرواتب لنقل الرواتب المرحّلة إلى المشاريع حسب ساعات الجداول الزمنية. وتقبل المالية تكلفة كل مشروع."
+        ]
+      },
+      "checks": {
+        "en": [
+          "The person who prepares a payroll cannot approve or post it.",
+          "Everybody on the active list needs a contract for the month. Archive a person who left after the settlement is posted.",
+          "The system calculates from your settings and contracts. Check rates and limits with your own adviser before the first real month.",
+          "A worker left out of WPS needs a reason and the document that proves it."
+        ],
+        "ar": [
+          "لا يستطيع من أعدّ الرواتب أن يعتمدها أو يرحّلها.",
+          "يحتاج كل موظف نشط إلى عقد يغطي الشهر. أرشف من غادر بعد ترحيل تسويته.",
+          "يحسب النظام من إعداداتكم وعقودكم. راجعوا المعدلات والحدود مع مستشاركم قبل أول شهر فعلي.",
+          "يحتاج العامل المستثنى من نظام حماية الأجور إلى سبب ومستند يثبته."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Provision: money kept aside each month for what employees have earned but not received.",
+          "Test file: marked as not for payment.",
+          "Recovery: money taken back from wages, such as an advance, with the consent it needs.",
+          "WPS: the wage protection system that pays wages through an approved agent."
+        ],
+        "ar": [
+          "المخصص: مبلغ يُحتجز كل شهر لما استحقه الموظفون ولم يستلموه بعد.",
+          "ملف الاختبار: يحمل عبارة تفيد بأنه ليس للدفع.",
+          "الاسترداد: مبلغ يُخصم من الأجر، مثل سلفة، مع الموافقة اللازمة.",
+          "نظام حماية الأجور: نظام تُدفع به الأجور عبر وكيل معتمد."
+        ]
+      }
+    },
+    {
+      "key": "people-care",
+      "title": {
+        "en": "Housing, insurance, documents and reviews",
+        "ar": "السكن والتأمين والمستندات والتقييمات"
+      },
+      "models": [
+        "jakh.camp",
+        "jakh.transport.route",
+        "jakh.housing.assignment",
+        "jakh.housing.recharge",
+        "jakh.housing.recharge.line",
+        "jakh.health.insurance",
+        "jakh.document.renewal",
+        "jakh.document.alert.day",
+        "jakh.document.checklist.item",
+        "jakh.employee.review",
+        "jakh.midday.flag",
+        "jakh.emiratisation.year",
+        "jakh.emiratisation.check",
+        "jakh.workforce.localization",
+        "hr.applicant",
+        "hr.talent.pool",
+        "hr.recruitment.stage"
+      ],
+      "purpose": {
+        "en": "Everything HR follows for a worker after hiring: where the worker sleeps, how they reach the site, and which document ends soon.",
+        "ar": "كل ما تتابعه الموارد البشرية للعامل بعد التعيين: أين يسكن، وكيف يصل إلى الموقع، وأي مستند ينتهي قريباً."
+      },
+      "steps": {
+        "en": [
+          "In Recruitment, move each applicant through the stages. When you create the employee, the onboarding steps start.",
+          "In Housing and transport, add the camp with its beds and the bus with its seats. Finance enters the monthly cost.",
+          "Give each worker a bed and a seat with a start date. At month end Finance chooses Recharge to projects.",
+          "Enter each health cover and choose Activate. The end date appears on the employee and in the visa renewal.",
+          "Open Document renewals every week. A renewal opens by itself before the expiry date, with an owner and a list of steps. Enter the new date and choose Renewed.",
+          "Write the probation review before the probation ends, and a yearly review after that. Choose Complete to lock it.",
+          "Open Midday break in summer. For each person who worked in the break, give the reason and choose Allowed exception or Not allowed.",
+          "Enter the Emiratisation figures of the year from the official notice, then run the check to see how many positions are missing."
+        ],
+        "ar": [
+          "في التوظيف، انقل كل متقدم عبر المراحل. وعند إنشاء سجل الموظف تبدأ خطوات الالتحاق.",
+          "في السكن والنقل، أضف سكن العمال مع أسرّته والحافلة مع مقاعدها. وتُدخل المالية التكلفة الشهرية.",
+          "خصّص لكل عامل سريراً ومقعداً مع تاريخ بداية. وفي نهاية الشهر تختار المالية التحميل على المشاريع.",
+          "أدخل كل تغطية صحية واختر تفعيل. يظهر تاريخ الانتهاء على الموظف وفي تجديد التأشيرة.",
+          "افتح تجديد المستندات كل أسبوع. يُفتح التجديد تلقائياً قبل تاريخ الانتهاء مع مسؤول وقائمة خطوات. أدخل التاريخ الجديد واختر تم التجديد.",
+          "اكتب تقييم فترة التجربة قبل نهايتها، ثم تقييماً سنوياً بعدها. اختر إكمال لقفله.",
+          "افتح استراحة منتصف النهار في الصيف. لكل من عمل خلالها اكتب السبب واختر استثناء مسموح أو غير مسموح.",
+          "أدخل أرقام التوطين للسنة من الإشعار الرسمي، ثم شغّل الفحص لمعرفة عدد الوظائف الناقصة."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Empty beds and seats are not charged to a project. They stay a company cost.",
+          "A review records an opinion only. It does not end a contract.",
+          "The Emiratisation check counts your records. The official assessment is the one that applies."
+        ],
+        "ar": [
+          "لا تُحمَّل الأسرّة والمقاعد الشاغرة على أي مشروع. وتبقى تكلفة على الشركة.",
+          "يسجل التقييم رأياً فقط. ولا ينهي أي عقد.",
+          "يعدّ فحص التوطين سجلاتكم. والتقييم الرسمي هو المعتمد."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Cover: one health insurance policy for one employee.",
+          "Alert day: how many days before the expiry date the owner is told.",
+          "Recharge: moving the monthly cost of beds and seats to the projects of the workers.",
+          "Renewal: the work to replace a document before it ends."
+        ],
+        "ar": [
+          "التغطية: وثيقة تأمين صحي واحدة لموظف واحد.",
+          "يوم التنبيه: عدد الأيام قبل الانتهاء التي يُبلَّغ فيها المسؤول.",
+          "التحميل: نقل التكلفة الشهرية للأسرّة والمقاعد إلى مشاريع العمال.",
+          "التجديد: العمل اللازم لاستبدال مستند قبل انتهائه."
         ]
       }
     },
@@ -1471,7 +1763,8 @@
         "account.account",
         "account.journal.group",
         "account.cash.rounding",
-        "account.analytic.distribution.model"
+        "account.analytic.distribution.model",
+        "jakh.vat.return.summary"
       ],
       "purpose": {
         "en": "Accounting records posted financial facts. Construction documents supply their governed quantities, accounts and project links. Drafting, approval, posting, paying and reconciling must not be confused; a posted invoice is not automatically paid.",
@@ -1657,7 +1950,15 @@
         "jakh.report.schedule",
         "jakh.report.delivery",
         "jakh.report.inbox",
-        "spreadsheet.dashboard"
+        "spreadsheet.dashboard",
+        "jakh.prelims.recovery",
+        "jakh.project.cost.analysis",
+        "jakh.construction.report.line",
+        "jakh.cost.snapshot.line",
+        "jakh.cost.snapshot.type",
+        "jakh.report.catalogue",
+        "jakh.project.control.entry",
+        "jakh.month.end.pack"
       ],
       "purpose": {
         "en": "Reports answer defined questions over source facts; dashboards and snapshots do not create those facts. The Reports hub groups available reports by purpose, audience and output. Live lists, stored portfolio summaries and approved month-end snapshots have different refresh and locking behaviour.",
@@ -1800,7 +2101,9 @@
       },
       "models": [
         "jakh.integration.binding",
-        "jakh.integration.event"
+        "jakh.integration.event",
+        "jakh.excel.transfer",
+        "jakh.mcp.implementation"
       ],
       "purpose": {
         "en": "Integration mappings bind specialist source references to reviewed JAKH project/WBS scope. Incoming events retain identity and digest for deduplication. Accepted business records are created through normal progress or actual-cost workflows, not by directly editing a report.",
@@ -1860,7 +2163,9 @@
         "calendar.event",
         "mail.activity.type",
         "project.tags",
-        "project.role"
+        "project.role",
+        "jakh.meeting.recording.consent",
+        "jakh.meeting.recording.notice"
       ],
       "purpose": {
         "en": "Use discussions for team communication, calendar for scheduled events, tasks for work ownership and activities for document follow-up. Meeting recording is a separately controlled consent and capture workflow; a calendar invitation is not recording consent.",
@@ -2043,7 +2348,16 @@
       },
       "models": [
         "jakh.ai.review",
-        "jakh.mcp.grant"
+        "jakh.mcp.grant",
+        "jakh.assistant.audit",
+        "jakh.assistant.fact",
+        "jakh.assistant.job.version",
+        "jakh.assistant.job.version.evaluation",
+        "jakh.assistant.message",
+        "jakh.assistant.nightly.run",
+        "jakh.assistant.policy",
+        "jakh.assistant.proposal",
+        "jakh.assistant.source"
       ],
       "purpose": {
         "en": "AI assistance is an optional reviewed service connection. A review uses the allowed current context and requires the configured consent and evidence boundaries. Suggestions do not approve business documents, alter posted facts or certify correctness.",
@@ -2707,6 +3021,131 @@
           "يبقى قبول الاستلام والصرف والتركيب واعتماد الاستشاري أحداثاً منفصلة قابلة للتتبع.",
           "الرصيد المتبقي السالب للموازنة مؤشر تجاوز؛ أما القيود المحاسبية السالبة فتُفسر بحسب معنى المعاملة.",
           "يحتفظ إصدار الوثيقة المضبوط بالمراجع ووقت الاعتماد الفعلي؛ ولا يُعد مرجع جدول البيانات وحده دليلاً على الاعتماد."
+        ]
+      }
+    },
+    {
+      "key": "correspondence",
+      "title": {
+        "en": "Letters, transmittals and samples",
+        "ar": "الرسائل والإرساليات والعينات"
+      },
+      "models": [
+        "jakh.project.correspondence",
+        "jakh.correspondence.policy",
+        "jakh.assistant.notice.clause"
+      ],
+      "purpose": {
+        "en": "One register for each letter, drawing issue and sample of a project, with its number, its answer and its evidence.",
+        "ar": "سجل واحد لكل رسالة وإصدار مخططات وعينة في المشروع، مع رقمه وجوابه ودليله ومن المسؤول عنه."
+      },
+      "steps": {
+        "en": [
+          "Add the parties of the project first: client, engineer, consultants and suppliers.",
+          "Open Project correspondence, choose the type, the sender or the recipients, and the original reference. Attach the letter or the email.",
+          "Give the letter an owner and a due date when it needs an answer. Choose Register now to give it a number and lock it.",
+          "Choose Record Reply on the original letter to file the answer. The letter then shows as answered.",
+          "Send drawings with a transmittal. Choose the exact revisions, and send it to the portal when the recipient has access.",
+          "Send a sample with a sample number and a due date. File the decision of the engineer as a reply.",
+          "When a type needs approval, set its steps in Correspondence approval steps and choose Request Approval before registering."
+        ],
+        "ar": [
+          "أضف أطراف المشروع أولاً: المالك والمهندس والاستشاريين والمورّدين.",
+          "افتح مراسلات المشروع واختر النوع والمرسل أو المستلمين والمرجع الأصلي. وأرفق الرسالة أو البريد.",
+          "حدد مسؤولاً وتاريخ استحقاق إذا كانت الرسالة تحتاج جواباً. ثم اختر تسجيل الآن لتأخذ رقماً وتُقفل.",
+          "اختر تسجيل رد على الرسالة الأصلية لحفظ الجواب. وعندها تظهر الرسالة على أنها مُجابة.",
+          "أرسل المخططات بإرسالية. اختر الإصدارات نفسها، وأرسلها إلى البوابة إذا كان للمستلم حساب.",
+          "أرسل العينة برقم وتاريخ استحقاق. واحفظ قرار المهندس كرد.",
+          "إذا احتاج نوع ما إلى موافقة، حدد خطواته في خطوات الموافقة على المراسلات واختر طلب الموافقة قبل التسجيل."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A registered letter cannot be changed. File a reply or a new letter.",
+          "A transmittal takes revisions that are past draft, one for each document.",
+          "The person who writes a letter cannot approve it."
+        ],
+        "ar": [
+          "لا يمكن تغيير رسالة مسجلة. احفظ رداً أو رسالة جديدة.",
+          "تقبل الإرسالية الإصدارات التي تجاوزت المسودة، إصداراً واحداً لكل مستند.",
+          "لا يستطيع كاتب الرسالة اعتمادها."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Transmittal: the record that says which drawing revisions were sent, to whom and when.",
+          "Original reference: the number that the sender wrote on the letter.",
+          "Party: a company that takes part in the project.",
+          "Sample request: a sample sent to the engineer for a decision."
+        ],
+        "ar": [
+          "الإرسالية: سجل يوضح أي إصدارات مخططات أُرسلت ولمن ومتى.",
+          "المرجع الأصلي: الرقم الذي كتبه المرسل على الرسالة.",
+          "الطرف: شركة تشارك في المشروع.",
+          "طلب اعتماد عينة: عينة تُرسل إلى المهندس لاتخاذ قرار."
+        ]
+      }
+    },
+    {
+      "key": "health-check",
+      "title": {
+        "en": "Health check of the company data",
+        "ar": "فحص سلامة بيانات الشركة"
+      },
+      "models": [
+        "jakh.health.run",
+        "jakh.health.acceptance",
+        "jakh.data.quality.issue",
+        "jakh.ledger.reconciliation",
+        "jakh.audit.event",
+        "jakh.lock.dates"
+      ],
+      "purpose": {
+        "en": "A read-only check that looks for risky access, waiting approvals and figures that do not agree. It never corrects anything by itself.",
+        "ar": "فحص للقراءة فقط يبحث عن صلاحيات خطرة وموافقات متأخرة وأرقام لا تتطابق. ولا يصحح شيئاً من تلقاء نفسه."
+      },
+      "steps": {
+        "en": [
+          "Open Health Check and choose Start check. It also runs on the first day of each month.",
+          "Read the summary, then open each check that found something. Start with the highest severity.",
+          "Open the record named in the finding and correct it with its own normal steps.",
+          "When a finding is right but you decide to live with it, choose Accept risk. Give a reason and an end date.",
+          "Run it again after the corrections. Each finding shows whether it is new, changed or unchanged.",
+          "Save the PDF or the Excel file for your meeting."
+        ],
+        "ar": [
+          "افتح فحص السلامة واختر بدء الفحص. ويعمل أيضاً في أول يوم من كل شهر.",
+          "اقرأ الملخص ثم افتح كل فحص وجد شيئاً. وابدأ بالأعلى خطورة.",
+          "افتح السجل المذكور في النتيجة وصحّحه بخطواته العادية.",
+          "إذا كانت النتيجة صحيحة وقررت قبولها، اختر قبول المخاطرة. واذكر السبب وتاريخ الانتهاء.",
+          "أعد الفحص بعد التصحيح. وتبيّن كل نتيجة إن كانت جديدة أو متغيرة أو كما هي.",
+          "احفظ ملف PDF أو Excel لاجتماعكم."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A Construction Director or a system administrator can start it.",
+          "A check marked Could not check is not a pass. Ask your administrator to look at it.",
+          "A changed record opens its accepted risk again."
+        ],
+        "ar": [
+          "يستطيع مدير الإنشاءات أو مسؤول النظام بدءه.",
+          "الفحص الذي تعذّر إجراؤه ليس ناجحاً. اطلب من مسؤول النظام مراجعته.",
+          "إذا تغيّر السجل تُفتح المخاطرة المقبولة من جديد."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Accepted risk: a finding that a Director accepted until a date.",
+          "Finding: one record that the check noticed.",
+          "Severity: how much harm the finding can do.",
+          "Cleared: findings of the last run that are gone now."
+        ],
+        "ar": [
+          "المخاطرة المقبولة: نتيجة قبلها المدير حتى تاريخ محدد.",
+          "النتيجة: سجل واحد لاحظه الفحص.",
+          "الخطورة: مقدار الضرر الذي قد تسببه النتيجة.",
+          "تمت معالجتها: نتائج الفحص السابق التي لم تعد موجودة."
         ]
       }
     }

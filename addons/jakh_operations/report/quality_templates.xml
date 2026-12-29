@@ -1,0 +1,56 @@
+<odoo>
+  <!-- What the supplier needs to act: which goods, what was wrong, the measured answers, photos and what is asked for. No cost. -->
+  <template id="quality_rejection_page">
+    <t t-call="web.external_layout"><t t-set="o" t-value="o.with_context(lang=lang)"/><t t-set="facts" t-value="o._supplier_facts()"/>
+      <div class="page" t-att-dir="'rtl' if (lang or '').startswith('ar') else 'ltr'" style="font-size:12px;text-align:start;">
+        <h2>Report of rejected goods <bdi t-field="o.name"/></h2>
+        <table class="table table-sm"><tbody>
+          <tr t-if="o.partner_id"><th style="width:32%">Supplier</th><td><span t-field="o.partner_id"/></td></tr>
+          <tr t-if="facts['order']"><th>Purchase order</th><td><bdi t-out="facts['order']"/></td></tr>
+          <tr t-if="facts['receipt']"><th>Receipt</th><td><bdi t-out="facts['receipt']"/></td></tr>
+          <tr t-if="facts['received']"><th>Received on</th><td><span t-out="facts['received']" t-options="{'widget': 'date'}"/></td></tr>
+          <tr t-if="o.project_id"><th>Project</th><td><span t-field="o.project_id"/></td></tr>
+          <tr><th style="width:32%">Product</th><td><span t-field="o.product_id"/></td></tr>
+          <tr t-if="o.lot_id"><th>Lot</th><td><bdi t-field="o.lot_id"/></td></tr>
+          <tr><th>Rejected quantity</th><td><bdi><span t-field="o.quantity"/> <span t-field="o.uom_id"/></bdi></td></tr>
+          <tr><th>Reason for rejection</th><td><span t-field="o.cause"/></td></tr>
+          <tr t-if="o.decision and o.approved_at"><th>What we ask for</th><td><span t-field="o.decision"/></td></tr>
+          <tr t-if="o.delivery_reference"><th>Delivery note of the return</th><td><bdi t-field="o.delivery_reference"/></td></tr>
+        </tbody></table>
+        <h4>What was found</h4><p style="white-space:pre-wrap;" t-out="o.note"/>
+        <t t-if="facts['answers']"><h4>Answers outside the limits</h4>
+          <table class="table table-sm"><thead><tr><th>Question</th><th>Standard or clause</th><th>Accepted</th><th>Found</th><th>Measuring tool</th></tr></thead>
+            <tbody><tr t-foreach="facts['answers']" t-as="line"><td t-out="line['question']"/><td t-out="line['clause']"/><td><bdi t-out="line['limits']"/></td><td><bdi t-out="line['found']"/></td><td t-out="line['gauge']"/></tr></tbody></table></t>
+        <t t-if="facts['photos']"><h4>Photos</h4>
+          <div><img t-foreach="facts['photos']" t-as="photo" t-att-src="photo" alt="Photo" style="max-width:48%;max-height:80mm;margin:1mm;"/></div></t>
+        <p>Please confirm this report and tell us how the cause will be corrected.</p>
+      </div>
+    </t>
+  </template>
+  <template id="quality_rejection_document"><t t-call="web.html_container"><t t-foreach="docs" t-as="o">
+    <t t-set="lang" t-value="o._supplier_language()"/><t t-call="jakh_operations.quality_rejection_page" t-lang="lang"/>
+  </t></t></template>
+  <record id="report_quality_rejection" model="ir.actions.report">
+    <field name="name">Report of rejected goods</field><field name="model">jakh.quality.rejection</field><field name="report_type">qweb-pdf</field>
+    <field name="report_name">jakh_operations.quality_rejection_document</field>
+    <field name="print_report_name">'JAKH-rejected-goods-%s' % (object.name or object.id)</field>
+    <field name="binding_model_id" ref="model_jakh_quality_rejection"/><field name="binding_view_types">form</field>
+  </record>
+
+  <record id="quality_cost_list" model="ir.ui.view"><field name="name">jakh.quality.cost.list</field><field name="model">jakh.quality.cost</field><field name="arch" type="xml">
+    <list action="action_open_source" type="object"><field name="date"/><field name="kind"/><field name="product_id"/><field name="project_id" optional="show"/><field name="partner_id" optional="show"/>
+      <field name="currency_id" column_invisible="1"/><field name="amount" sum="Total"/></list></field></record>
+  <record id="quality_cost_pivot" model="ir.ui.view"><field name="name">jakh.quality.cost.pivot</field><field name="model">jakh.quality.cost</field><field name="arch" type="xml">
+    <pivot><field name="kind" type="row"/><field name="date" interval="month" type="col"/><field name="amount" type="measure"/></pivot></field></record>
+  <record id="quality_cost_graph" model="ir.ui.view"><field name="name">jakh.quality.cost.graph</field><field name="model">jakh.quality.cost</field><field name="arch" type="xml">
+    <graph type="bar" stacked="1"><field name="date" interval="month"/><field name="kind"/><field name="amount" type="measure"/></graph></field></record>
+  <record id="quality_cost_search" model="ir.ui.view"><field name="name">jakh.quality.cost.search</field><field name="model">jakh.quality.cost</field><field name="arch" type="xml">
+    <search><field name="product_id"/><field name="project_id"/><field name="partner_id"/>
+      <filter name="by_date" string="Date" date="date"/>
+      <filter name="by_kind" string="Cost" context="{'group_by': 'kind'}"/><filter name="by_product" string="Product" context="{'group_by': 'product_id'}"/>
+      <filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="by_supplier" string="Supplier" context="{'group_by': 'partner_id'}"/></search></field></record>
+  <record id="action_quality_costs" model="ir.actions.act_window"><field name="name">Cost of poor quality</field><field name="res_model">jakh.quality.cost</field><field name="view_mode">graph,pivot,list</field>
+    <field name="search_view_id" ref="quality_cost_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No cost of poor quality</p><p>Losses appear here when rejected or scrapped goods are written off. Credits from suppliers are not a loss and are not shown.</p></field></record>
+  <menuitem id="menu_quality_costs" name="Cost of poor quality" parent="jakh_assurance.menu_site_analysis" action="action_quality_costs" sequence="16" groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
+</odoo>

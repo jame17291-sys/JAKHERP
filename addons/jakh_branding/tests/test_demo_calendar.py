@@ -104,3 +104,15 @@ class TestDemoCalendar(TransactionCase):
         demo.unlink()
         self.assertFalse(self.Calendar._keep_current(today=datetime.date(2026, 11, 24))['records'].get('jakh.approval.delegation.date_from'),
                          'a registered record that no longer exists is skipped')
+
+    def test_quality_dates_move_and_both_rules_of_one_date_count(self):
+        """A date may have more than one rule (a strength test of a closed unit still looks ahead)."""
+        if 'jakh.quality.gauge' not in self.env:
+            self.skipTest('Operations is not installed')
+        gauge = self.env['jakh.quality.gauge'].create({'name': 'Tape', 'serial': 'CAL-1', 'calibrated_on': '2026-10-01', 'valid_until': '2026-11-20'})
+        rules = (('project.task', 'date_deadline', [('id', '=', self.open_task.id)]), ('project.task', 'date_deadline', [('id', '=', self.done_task.id)]),
+                 ('jakh.quality.gauge', 'valid_until', []))
+        with patch('odoo.addons.jakh_branding.models.demo_calendar.OPEN_DATES', rules):
+            self.assertEqual(self.Calendar._open_items()[('project.task', 'date_deadline')], self.open_task | self.done_task)
+            self.Calendar._start(ANCHOR, today=ANCHOR + datetime.timedelta(days=10))
+        self.moved(gauge, 'valid_until', datetime.date(2026, 11, 20), 7)

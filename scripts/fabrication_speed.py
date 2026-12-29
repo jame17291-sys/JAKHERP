@@ -12,7 +12,7 @@ from pathlib import Path
 
 import odoo.addons.jakh_manufacturing as addon
 
-sys.path.insert(0, str(Path(addon.__path__[0]).resolve().parents[1]))
+sys.path.insert(0, str(Path(addon.__path__[0]).resolve().parents[1] / 'scripts'))
 from fabrication_race_harness import prepare  # noqa: E402
 
 from odoo import Command, fields  # noqa: E402

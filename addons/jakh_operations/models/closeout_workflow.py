@@ -247,7 +247,7 @@ class ContractCashDocument(models.Model):
 class AccountMoveContractCash(models.Model):
     _inherit = 'account.move'
 
-    jakh_payment_due = fields.Boolean(compute='_compute_jakh_payment_due', groups=FINANCIAL)
+    jakh_payment_due = fields.Boolean('Payment due', compute='_compute_jakh_payment_due', groups=FINANCIAL)
 
     @api.depends('state', 'amount_residual', 'currency_id')
     def _compute_jakh_payment_due(self):

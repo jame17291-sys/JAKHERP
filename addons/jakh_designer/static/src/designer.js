@@ -261,6 +261,7 @@ export class JakhFormDesigner extends Component {
         });
     }
     // Preview: the blank layout, or the saved draft on a real record (read-only, this administrator only).
+    previewChoice(event) { return this.previewRecord(Number(event.target.value)); }
     async previewRecord(resId = false) {
         return this.run(async () => {
             const result = await this.orm.call('jakh.designer.design', 'preview_design', [this.state.design.id, resId]);

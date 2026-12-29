@@ -293,6 +293,7 @@ msgid "Acknowledged"
 msgstr "تم الإقرار"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__message_needaction
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__message_needaction
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_needaction
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_needaction
@@ -302,12 +303,14 @@ msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_policy__active
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_party__state__active
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_party_member__state__active
 msgid "Active"
 msgstr "نشط"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__activity_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_ids
@@ -316,6 +319,7 @@ msgid "Activities"
 msgstr "الأنشطة"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_exception_decoration
@@ -324,6 +328,7 @@ msgid "Activity Exception Decoration"
 msgstr "زخرفة استثناء النشاط"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_plans_ids
@@ -332,6 +337,7 @@ msgid "Activity Plans"
 msgstr "خطط النشاط"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__activity_state
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_state
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_state
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_state
@@ -340,6 +346,7 @@ msgid "Activity State"
 msgstr "حالة النشاط"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_type_icon
@@ -550,6 +557,7 @@ msgid "Appointment Reference"
 msgstr "مرجع التعيين"
 
 #. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_correspondence_decision__decision__approved
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_variation
 msgid "Approve"
 msgstr "موافقة"
@@ -560,6 +568,8 @@ msgid "Approve as signatory"
 msgstr "اعتماد كمفوَّض بالتوقيع"
 
 #. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_correspondence_approval__state__approved
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__sample_decision__approved
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_client_response__decision__approved
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__approval_state__approved
 #: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
@@ -635,6 +645,7 @@ msgid "Attach the scanned letter as a PDF or an image."
 msgstr "أرفق الخطاب الممسوح ضوئياً كملف PDF أو صورة."
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_attachment_count
@@ -706,6 +717,7 @@ msgid "C: revise and resubmit"
 msgstr "C: يُعدَّل ويُعاد تقديمه"
 
 #. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.form_correspondence_decision
 #: model_terms:ir.ui.view,arch_db:jakh_portal.external_access_form
 #: model_terms:ir.ui.view,arch_db:jakh_portal.member_revoke_form
 #: model_terms:ir.ui.view,arch_db:jakh_portal.response_record_form
@@ -736,6 +748,7 @@ msgid "Change"
 msgstr "التغيير"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__change_event_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__change_event_id
 msgid "Change Event"
 msgstr "حدث التغيير"
@@ -931,6 +944,8 @@ msgstr ""
 "عليها بالأيام التقويمية: تحقق منه مقابل العقد."
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__comment
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_decision__comment
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__comment
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__comment
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__comment
@@ -969,6 +984,10 @@ msgid "Comments (required when not accepted)"
 msgstr "الملاحظات (مطلوبة عند عدم القبول)"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_policy__company_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__company_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__company_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__company_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_ball_in_court__company_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__company_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_portal_item__company_id
@@ -1074,6 +1093,13 @@ msgid "Court Since"
 msgstr "لدى الطرف منذ"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__create_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_decision__create_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_policy__create_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__create_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__create_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__create_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_transmittal_ack__create_uid
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__create_uid
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_external_access__create_uid
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_member_revoke__create_uid
@@ -1091,6 +1117,13 @@ msgid "Created by"
 msgstr "أنشئ بواسطة"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__create_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_decision__create_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_policy__create_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__create_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__create_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__create_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_transmittal_ack__create_date
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__create_date
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_external_access__create_date
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_member_revoke__create_date
@@ -1158,6 +1191,7 @@ msgid "Days late"
 msgstr "أيام التأخير"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_decision__decision
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__decision
 #: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
 #: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_home
@@ -1165,6 +1199,7 @@ msgid "Decision"
 msgstr "القرار"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__description
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__description
 msgid "Description"
 msgstr "الوصف"
@@ -1189,6 +1224,15 @@ msgid "Disciplines"
 msgstr "التخصصات"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_fetchmail_server__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_decision__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_policy__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_transmittal_ack__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_project_task__display_name
 #: model:ir.model.fields,field_description:jakh_portal.field_account_move__display_name
 #: model:ir.model.fields,field_description:jakh_portal.field_ir_actions_report__display_name
 #: model:ir.model.fields,field_description:jakh_portal.field_ir_attachment__display_name
@@ -1476,6 +1520,7 @@ msgid "First opened in the portal by"
 msgstr "فُتح أولاً في البوابة من قِبل"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_follower_ids
@@ -1485,6 +1530,7 @@ msgid "Followers"
 msgstr "المتابعون"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_partner_ids
@@ -1589,6 +1635,7 @@ msgid "Guarantees issued to the Employer"
 msgstr "الضمانات الصادرة لصاحب العمل"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__has_message
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__has_message
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__has_message
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__has_message
@@ -1598,6 +1645,15 @@ msgid "Has Message"
 msgstr "يحتوي على رسالة"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_fetchmail_server__id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_decision__id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_policy__id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_transmittal_ack__id
+#: model:ir.model.fields,field_description:jakh_portal.field_project_task__id
 #: model:ir.model.fields,field_description:jakh_portal.field_account_move__id
 #: model:ir.model.fields,field_description:jakh_portal.field_ir_actions_report__id
 #: model:ir.model.fields,field_description:jakh_portal.field_ir_attachment__id
@@ -1631,6 +1687,7 @@ msgid "ID"
 msgstr "المُعرف"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_exception_icon
@@ -1639,6 +1696,7 @@ msgid "Icon"
 msgstr "الأيقونة"
 
 #. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_project_correspondence__activity_exception_icon
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__activity_exception_icon
 #: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__activity_exception_icon
 #: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__activity_exception_icon
@@ -1647,6 +1705,7 @@ msgid "Icon to indicate an exception activity."
 msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
 
 #. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_project_correspondence__message_needaction
 #: model:ir.model.fields,help:jakh_portal.field_jakh_project_party__message_needaction
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__message_needaction
 #: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__message_needaction
@@ -1656,6 +1715,8 @@ msgid "If checked, new messages require your attention."
 msgstr "إذا كان محددًا، فهناك رسائل جديدة تتطلب انتباهك."
 
 #. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_project_correspondence__message_has_error
+#: model:ir.model.fields,help:jakh_portal.field_jakh_project_correspondence__message_has_sms_error
 #: model:ir.model.fields,help:jakh_portal.field_jakh_project_party__message_has_error
 #: model:ir.model.fields,help:jakh_portal.field_jakh_project_party__message_has_sms_error
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__message_has_error
@@ -1696,6 +1757,7 @@ msgid "Invoices"
 msgstr "فواتير العملاء"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__message_is_follower
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__message_is_follower
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_is_follower
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_is_follower
@@ -1737,6 +1799,8 @@ msgid "Job title"
 msgstr "المسمى الوظيفي"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_policy__kind
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__reply_to_kind
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__kind
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__kind
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_response_record__kind
@@ -1752,6 +1816,13 @@ msgid "Language"
 msgstr "اللغة"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__write_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_decision__write_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_policy__write_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__write_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__write_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__write_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_transmittal_ack__write_uid
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__write_uid
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_external_access__write_uid
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_member_revoke__write_uid
@@ -1769,6 +1840,13 @@ msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__write_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_decision__write_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_policy__write_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__write_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__write_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__write_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_transmittal_ack__write_date
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__write_date
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_external_access__write_date
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_member_revoke__write_date
@@ -1841,6 +1919,7 @@ msgid ""
 msgstr "قام به مسؤول يعرض شخصية تجريبية، وليس الطرف نفسه."
 
 #. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_project_correspondence__activity_type_icon
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__activity_type_icon
 #: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__activity_type_icon
 #: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__activity_type_icon
@@ -1849,6 +1928,7 @@ msgid "Material Symbols icon e.g. checklist"
 msgstr "أيقونة من مكتبة الرموز، مثل قائمة التحقق"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__message_has_error
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__message_has_error
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_has_error
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_has_error
@@ -1858,6 +1938,7 @@ msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسالة"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__message_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__message_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_ids
@@ -1887,6 +1968,7 @@ msgid "Month"
 msgstr "الشهر"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__my_activity_date_deadline
@@ -1932,6 +2014,8 @@ msgid "NCRs"
 msgstr "تقارير عدم المطابقة"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_policy__name
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__name
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__name
 msgid "Name"
@@ -1970,6 +2054,7 @@ msgid "New party company"
 msgstr "شركة الطرف الجديد"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_calendar_event_id
@@ -1978,6 +2063,7 @@ msgid "Next Activity Calendar Event"
 msgstr "الفعالية التالية في تقويم الأنشطة"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_date_deadline
@@ -1986,6 +2072,7 @@ msgid "Next Activity Deadline"
 msgstr "الموعد النهائي للنشاط التالي"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__activity_summary
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_summary
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_summary
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_summary
@@ -1994,6 +2081,7 @@ msgid "Next Activity Summary"
 msgstr "ملخص النشاط التالي"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__activity_type_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_type_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_type_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_type_id
@@ -2151,6 +2239,7 @@ msgid "Number"
 msgstr "الرقم"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_needaction_counter
@@ -2160,6 +2249,7 @@ msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_has_error_counter
@@ -2169,6 +2259,7 @@ msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
 #. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_project_correspondence__message_needaction_counter
 #: model:ir.model.fields,help:jakh_portal.field_jakh_project_party__message_needaction_counter
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__message_needaction_counter
 #: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__message_needaction_counter
@@ -2178,6 +2269,7 @@ msgid "Number of messages requiring action"
 msgstr "عدد الرسائل التي تتطلب إجراءً"
 
 #. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_project_correspondence__message_has_error_counter
 #: model:ir.model.fields,help:jakh_portal.field_jakh_project_party__message_has_error_counter
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__message_has_error_counter
 #: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__message_has_error_counter
@@ -2398,6 +2490,7 @@ msgid "Paid"
 msgstr "مدفوعة"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_transmittal_ack__party_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__party_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_external_access__party_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party_member__party_id
@@ -2606,6 +2699,11 @@ msgid "Progress"
 msgstr "التقدم"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_policy__project_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__project_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__project_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_search
 #: model:ir.model,name:jakh_portal.model_project_project
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_ball_in_court__project_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__project_id
@@ -2777,6 +2875,7 @@ msgid "Raise change event"
 msgstr "إنشاء حدث تغيير"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__rating_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__rating_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__rating_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__rating_ids
@@ -2807,6 +2906,8 @@ msgid "Received on"
 msgstr "تاريخ الاستلام"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__record_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_decision__record_id
 #: model_terms:ir.ui.view,arch_db:jakh_portal.response_record_form
 msgid "Record"
 msgstr "تسجيل"
@@ -2872,9 +2973,13 @@ msgstr "الرقم المرجعي"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_ball_in_court__item_type
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_response_record__res_model
 #: model_terms:ir.ui.view,arch_db:jakh_portal.ball_in_court_search
-#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_form
 msgid "Register"
 msgstr "السجل"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_form
+msgid "Register now"
+msgstr "تسجيل الآن"
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.application_form
@@ -2883,6 +2988,7 @@ msgid "Reject"
 msgstr "رفض"
 
 #. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__sample_decision__rejected
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_client_response__decision__rejected
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_subcontract_application__state__rejected
 #: model_terms:ir.ui.view,arch_db:jakh_portal.application_search
@@ -2941,6 +3047,7 @@ msgid "Responsible"
 msgstr "المسؤول"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__activity_user_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_user_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_user_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_user_id
@@ -3101,6 +3208,7 @@ msgid "Role"
 msgstr "الدور"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_has_sms_error
@@ -3255,6 +3363,7 @@ msgid "Status"
 msgstr "الحالة"
 
 #. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_project_correspondence__activity_state
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__activity_state
 #: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__activity_state
 #: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__activity_state
@@ -3392,6 +3501,8 @@ msgstr "قدّم مراجعة الوثيقة في السجل أولاً: يرا�
 
 #. module: jakh_portal
 #. odoo-python
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__submittal_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__submittal_id
 #: code:addons/jakh_portal/controllers/views.py:0
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__submittal_id
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_ball_in_court__item_type__submittal
@@ -3776,11 +3887,13 @@ msgid "To resubmit (C or D)"
 msgstr "للإعادة (C أو D)"
 
 #. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_correspondence_approval__state__pending
 #: model_terms:ir.ui.view,arch_db:jakh_portal.application_search
 msgid "To review"
 msgstr "للمراجعة"
 
 #. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_project_correspondence__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__activity_exception_decoration
@@ -4547,6 +4660,7 @@ msgid "Match the installation project, WBS and location."
 msgstr "يجب مطابقة مشروع التركيب وبند هيكل تجزئة العمل والموقع."
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_transmittal_ack__member_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__member_id
 msgid "Member"
 msgstr "عضو جهة المشروع"
@@ -4984,6 +5098,7 @@ msgid "Submit supplier responses through the portal."
 msgstr "قدم ردود المورد من خلال البوابة."
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__supplier
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_external_access__new_role__supplier
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_party__role__supplier
 msgid "Supplier"
@@ -5628,6 +5743,8 @@ msgid "Outgoing"
 msgstr "صادر"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_transmittal_ack__correspondence_id
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_correspondence_policy__kind__letter
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__kind__letter
 #: model_terms:ir.ui.view,arch_db:jakh_portal.project_change_correspondence
 #: model_terms:ir.ui.view,arch_db:jakh_portal.project_rfi_correspondence
@@ -5637,16 +5754,20 @@ msgid "Correspondence"
 msgstr "المراسلات"
 
 #. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_correspondence_policy__kind__transmittal
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__kind__transmittal
 msgid "Transmittal"
 msgstr "إرسالية مستندات"
 
 #. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_correspondence_policy__kind__sample
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__kind__sample
 msgid "Sample request"
 msgstr "طلب اعتماد عينة"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__reply_ids
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_correspondence_policy__kind__reply
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__kind__reply
 msgid "Reply"
 msgstr "رد"
@@ -5864,6 +5985,7 @@ msgid "In approval"
 msgstr "قيد الموافقة"
 
 #. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_correspondence_approval__state__rejected
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__approval_state__rejected
 msgid "Returned for changes"
 msgstr "أُعيد للتعديل"
@@ -6417,3 +6539,295 @@ msgstr "طلبات اعتماد العينات"
 #: model:ir.ui.menu,name:jakh_portal.menu_correspondence_policy
 msgid "Correspondence approval steps"
 msgstr "خطوات الموافقة على المراسلات"
+
+#. module: jakh_portal
+#: model:ir.model.constraint,message:jakh_portal.constraint_jakh_correspondence_approval_step_once
+msgid "A review step can only appear once per round."
+msgstr "تظهر خطوة المراجعة مرة واحدة فقط في كل جولة."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__acknowledgement_ids
+msgid "Acknowledgement"
+msgstr "الإقرار بالاستلام"
+
+#. module: jakh_portal
+#: model:ir.model.constraint,message:jakh_portal.constraint_jakh_correspondence_policy_one_order
+msgid "Active steps must have distinct sequence numbers."
+msgstr "يجب أن تختلف أرقام ترتيب الخطوات النشطة."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.response_record_form
+msgid "Answer, as written in the letter"
+msgstr "الجواب كما ورد في الرسالة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__approval_round
+msgid "Approval Round"
+msgstr "جولة الموافقة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__approval_state
+msgid "Approval State"
+msgstr "حالة الموافقة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__approval_step_ids
+msgid "Approval Step"
+msgstr "خطوة الموافقة"
+
+#. module: jakh_portal
+#: model:ir.model.constraint,message:jakh_portal.constraint_jakh_correspondence_policy_one_user
+msgid "Assign different people to active steps."
+msgstr "عيّن أشخاصاً مختلفين للخطوات النشطة."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_form
+msgid ""
+"Attach the original email, letter or delivery evidence in the chatter before"
+" registering."
+msgstr ""
+"أرفق البريد أو الرسالة الأصلية أو إثبات التسليم في المحادثة قبل التسجيل."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__can_review
+msgid "Can Review"
+msgstr "يستطيع المراجعة"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_correspondence_approval__state__cancelled
+msgid "Cancelled"
+msgstr "ملغى"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__capture_digest
+msgid "Capture Digest"
+msgstr "بصمة الالتقاط"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__case_id
+msgid "Case"
+msgstr "الحالة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__cc_party_ids
+msgid "Cc"
+msgstr "نسخة إلى"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Check"
+msgstr "الفحص"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.response_record_form
+msgid "Copy the answer or the review comments from the letter"
+msgstr "انسخ الجواب أو تعليقات المراجعة من الرسالة"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_jakh_correspondence_approval
+msgid "Correspondence Approval Decision"
+msgstr "قرار الموافقة على المراسلة"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_jakh_correspondence_policy
+msgid "Correspondence Approval Policy Step"
+msgstr "خطوة في سياسة الموافقة على المراسلات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__decided_at
+msgid "Decided At"
+msgstr "وقت القرار"
+
+#. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_assurance_case__mir_companion_ids
+msgid ""
+"Each lot keeps its own decision and stock release. Select other inspections "
+"from the same receipt for the PDF."
+msgstr ""
+"لكل دفعة قرارها وإذن استخدامها. اختر فحوصاً أخرى من الاستلام نفسه لملف PDF."
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__channel__email
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_inspection_checkpoint__result__fail
+msgid "Fail"
+msgstr "راسب"
+
+#. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_mar_item__evidence_reference
+msgid "File name, certificate number or sample ID in the controlled revision."
+msgstr "اسم الملف أو رقم الشهادة أو رقم العينة في الإصدار المضبوط."
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_jakh_inspection_checkpoint
+msgid "Inspection checklist item"
+msgstr "بند في قائمة الفحص"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__channel__letter
+msgid "Letter"
+msgstr "رسالة"
+
+#. module: jakh_portal
+#: model:ir.actions.report,name:jakh_portal.action_print_mar
+msgid "Material Approval Request (MAR)"
+msgstr "طلب اعتماد مواد (MAR)"
+
+#. module: jakh_portal
+#: model:ir.actions.report,name:jakh_portal.action_print_mir
+msgid "Material Inspection Request (MIR)"
+msgstr "طلب فحص مواد (MIR)"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_jakh_mar_item
+msgid "Material proposed for approval"
+msgstr "المادة المقترحة للاعتماد"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_inspection_checkpoint__result__na
+msgid "Not applicable"
+msgstr "لا ينطبق"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Observation"
+msgstr "الملاحظة"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__channel__other
+msgid "Other"
+msgstr "أخرى"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_inspection_checkpoint__result__pass
+msgid "Pass"
+msgstr "ناجح"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_inspection_checkpoint__result__pending
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__portal_file_ids
+msgid "Portal File"
+msgstr "ملف البوابة"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_jakh_correspondence_decision
+msgid "Record a Correspondence Approval Decision"
+msgstr "تسجيل قرار الموافقة على المراسلة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.application_form
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_submission_form
+msgid "Reject this record?"
+msgstr "رفض هذا السجل؟"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__note
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Remarks"
+msgstr "ملاحظات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__reply_to_id
+msgid "Reply To"
+msgstr "رد على"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__requested_by
+msgid "Requested By"
+msgstr "طلبه"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__result
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Result"
+msgstr "النتيجة"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_correspondence_decision__decision__rejected
+msgid "Return for changes"
+msgstr "إرجاع للتعديل"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__rfi_id
+msgid "Rfi"
+msgstr "طلب المعلومات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__round
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_decision__round
+msgid "Round"
+msgstr "الجولة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__sequence
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_policy__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: jakh_portal
+#: model:ir.model.constraint,message:jakh_portal.constraint_jakh_project_correspondence_unique_number
+msgid "The correspondence number must be unique."
+msgstr "يجب ألا يتكرر رقم المراسلة."
+
+#. module: jakh_portal
+#: model:ir.model.constraint,message:jakh_portal.constraint_jakh_project_correspondence_unique_email
+msgid "This email has already been filed on this project."
+msgstr "هذا البريد محفوظ من قبل في هذا المشروع."
+
+#. module: jakh_portal
+#: model:ir.model.constraint,message:jakh_portal.constraint_jakh_transmittal_ack_party_once
+msgid "This party has already acknowledged the transmittal."
+msgstr "سبق أن أقر هذا الطرف باستلام الإرسالية."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__recipient_ids
+msgid "To"
+msgstr "إلى"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_jakh_transmittal_ack
+msgid "Transmittal Acknowledgement"
+msgstr "الإقرار باستلام الإرسالية"
+
+#. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_fetchmail_server__jakh_correspondence_project_id
+msgid ""
+"Use a dedicated incoming mailbox for this project. Messages become "
+"correspondence drafts."
+msgstr ""
+"استخدم صندوق بريد وارد خاصاً بهذا المشروع. تتحول الرسائل إلى مسودات مراسلات."
+
+#. module: jakh_portal
+#: model:ir.model.constraint,message:jakh_portal.constraint_jakh_correspondence_policy_positive_order
+msgid "Use a positive step number."
+msgstr "استخدم رقم خطوة موجباً."
+
+#. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_assurance_case__work_request
+msgid ""
+"Use for work such as reinforcement or formwork that has no linked material "
+"installation."
+msgstr "يُستخدم لأعمال مثل حديد التسليح أو الشدة التي لا ترتبط بتركيب مواد."
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_correspondence_approval__state__waiting
+msgid "Waiting"
+msgstr "بالانتظار"
+
+#. module: jakh_portal
+#: model:ir.actions.report,name:jakh_portal.action_print_wir
+msgid "Work Inspection Request (WIR)"
+msgstr "طلب فحص أعمال (WIR)"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_project_task
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__task_id
+msgid "Task"
+msgstr "المهمة"
