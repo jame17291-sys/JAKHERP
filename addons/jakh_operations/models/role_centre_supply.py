@@ -33,6 +33,14 @@ class Dashboard(models.AbstractModel):
             'diaries_draft': (self.env._('Site diaries in preparation'), 'jakh.site.diary', [('state', '=', 'draft')], 'jakh_operations.action_site_diaries'),
             'site_receipts_waiting': (self.env._('Site receipts waiting for stores'), 'jakh.site.receipt', [('state', '=', 'submitted')], 'jakh_operations.action_site_receipts'),
             'site_receipts_draft': (self.env._('Site receipts not yet sent to stores'), 'jakh.site.receipt', [('state', '=', 'draft')], 'jakh_operations.action_site_receipts'),
+            'quality_checks': (self.env._('Goods waiting for a quality check'), 'jakh.quality.check', [('state', '=', 'waiting')], 'jakh_operations.action_quality_checks'),
+            'quality_checks_late': (self.env._('Quality checks that are late'), 'jakh.quality.check', [('state', '=', 'waiting'), ('due_at', '<', now)], 'jakh_operations.action_quality_checks'),
+            'rejections_open': (self.env._('Rejected goods to decide'), 'jakh.quality.rejection', [('state', '=', 'open')], 'jakh_operations.action_quality_rejections'),
+            'rejections_proposed': (self.env._('Decisions on rejected goods to approve'), 'jakh.quality.rejection', [('state', '=', 'proposed')], 'jakh_operations.action_quality_rejections'),
+            'rejections_return': (self.env._('Rejected goods to send back'), 'jakh.quality.rejection', [('state', '=', 'return')], 'jakh_operations.action_quality_rejections'),
+            'rejections_supplier': (self.env._('Rejected goods to settle with suppliers'), 'jakh.quality.rejection', [('state', '=', 'settling')], 'jakh_operations.action_quality_rejections'),
+            'rejections_repeated': (self.env._('Repeated rejections without a corrective action'), 'jakh.quality.rejection', [('repeated', '=', True), ('case_id', '=', False)], 'jakh_operations.action_quality_rejections'),
+            'gauges_expired': (self.env._('Measuring tools with an expired calibration'), 'jakh.quality.gauge', [('expired', 'in', [True])], 'jakh_operations.action_quality_gauges'),
             'snags_open': (self.env._('Open snags and defects'), 'jakh.assurance.case', [('kind', '=', 'snag'), ('state', 'not in', ['closed', 'cancelled'])], 'jakh_assurance.action_snags'),
         })
         return rows
@@ -93,7 +101,7 @@ class Dashboard(models.AbstractModel):
                      'series': self._jakh_monthly_series([(self.env._('Orders placed'), 'purchase.order',
                                                            scope + [('state', 'in', ['purchase', 'done'])], 'date_approve', 'amount_untaxed', 1)], period)}
         reminder_keys = ['requisitions_submitted', 'requisitions_approved', 'rfqs', 'po_late', 'service_entries', 'subcontract_certificates',
-                         'material_requests_submitted']
+                         'material_requests_submitted', 'rejections_proposed', 'rejections_supplier']
         return {
             'kpis': [kpi for kpi in kpis if kpi], 'gauges': [gauge for gauge in gauges if gauge], 'chart': chart,
             'reminders': self._jakh_reminders(self._jakh_supply_pick(reminder_keys), scope),
@@ -139,7 +147,8 @@ class Dashboard(models.AbstractModel):
         return {
             'kpis': [kpi for kpi in kpis if kpi], 'gauges': [gauge for gauge in gauges if gauge], 'chart': chart,
             'reminders': self._jakh_reminders(self._jakh_supply_pick([
-                'site_receipts_waiting', 'receipts_today', 'transfers_late', 'material_requests_approved', 'material_returns', 'po_late']), scope),
+                'site_receipts_waiting', 'receipts_today', 'quality_checks', 'rejections_return', 'transfers_late', 'material_requests_approved',
+                'material_returns', 'po_late']), scope),
             'reports': self._jakh_reports([
                 (self.env._('Receipts'), 'stock.action_picking_tree_incoming'),
                 (self.env._('All transfers'), 'stock.action_picking_tree_all'),
@@ -260,7 +269,7 @@ class Dashboard(models.AbstractModel):
                 chart = {'key': 'severity', 'label': self.env._('Open cases by severity'), 'kind': 'bars', 'unit': 'count',
                          'series': [{'label': self.env._('Open cases'),
                                      'points': [{'label': labels[key], 'value': groups.get(key, 0)} for key in ('low', 'medium', 'high', 'critical')]}]}
-            reminder_keys = ['cases_critical', 'cases_overdue', 'cases_resolved', 'cases_open', 'diaries_submitted']
+            reminder_keys = ['quality_checks_late', 'quality_checks', 'rejections_open', 'rejections_repeated', 'gauges_expired', 'cases_critical', 'cases_overdue', 'cases_resolved', 'cases_open', 'diaries_submitted']
         return {
             'kpis': [kpi for kpi in kpis if kpi], 'gauges': [gauge for gauge in gauges if gauge], 'chart': chart,
             'reminders': self._jakh_reminders(self._jakh_supply_pick(reminder_keys), scope),

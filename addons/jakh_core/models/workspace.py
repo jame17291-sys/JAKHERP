@@ -94,7 +94,7 @@ REPORTS_MOVED_OUT = (
     'jakh_operations.menu_variations', 'jakh_assurance.menu_case_analysis', 'jakh_assurance.menu_document_reports',
     'account.menu_action_move_journal_line_form',
 )
-_PROCUREMENT = ('jakh_operations.menu_purchase_requests', 'purchase.menu_purchase_root',
+_PROCUREMENT = ('jakh_operations.menu_purchase_requests', 'jakh_operations.menu_quality_rejections_stores', 'purchase.menu_purchase_root',
                 'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns',
                 'jakh_operations.menu_project_stock', 'jakh_operations.menu_project_stock_releases',
                 'jakh_operations.menu_subcontract_amendments', 'jakh_operations.menu_ses', 'jakh_operations.menu_landed_costs', 'contacts.menu_contacts',
@@ -104,7 +104,8 @@ _PROCUREMENT = ('jakh_operations.menu_purchase_requests', 'purchase.menu_purchas
 _CONTRACT_ADMIN = ('jakh_portal.menu_rfis', 'jakh_portal.menu_submittals', 'jakh_portal.menu_ball_in_court')
 _STORES = ('stock.menu_stock_root', 'jakh_operations.menu_site_receipts', 'jakh_operations.menu_material_batches',
            'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns', 'jakh_operations.menu_material_use',
-           'jakh_operations.menu_project_stock', 'jakh_operations.menu_project_stock_releases', STORES_ANALYSIS)
+           'jakh_operations.menu_project_stock', 'jakh_operations.menu_project_stock_releases',
+           'jakh_operations.menu_quality_checks_stores', 'jakh_operations.menu_quality_rejections_stores', STORES_ANALYSIS)
 
 # A relocated register keeps the visible scope of an existing workspace. Resolve
 # successors at menu-load time so customer selections are neither rewritten nor

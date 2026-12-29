@@ -37,6 +37,9 @@ from . import cost_snapshot
 from . import approval_bindings
 from . import stores
 from . import project_stock
+from . import quality_points
+from . import quality_check
+from . import quality_rejection
 from . import cost_allocation
 from . import late_prices
 from . import landed_costs

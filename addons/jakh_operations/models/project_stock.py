@@ -183,13 +183,21 @@ class ProjectStock(models.Model):
         """({(project id, lot id): quantity kept}, {lot id: on hand}, {lot id: reserved}, the store's locations), read now."""
         self.env.flush_all()
         warehouse = location.warehouse_id
-        places = self.env['stock.location'].sudo().search([('warehouse_id', '=', warehouse.id), ('usage', '=', 'internal')]) if warehouse else location
+        places = self.env['stock.location'].sudo().search([('warehouse_id', '=', warehouse.id), ('usage', '=', 'internal'),
+                                                            ('jakh_quality_hold', '=', False)]) if warehouse else location
         kept, hand, reserved = defaultdict(float), defaultdict(float), defaultdict(float)
         # Grouped, so the product's own movements are read once. Reading rows by their number would go through the whole history.
         for project, lot, quantity in self.sudo()._read_group(
                 [('product_id', '=', product.id), ('company_id', '=', location.company_id.id), ('warehouse_id', '=', warehouse.id),
                  ('location_id', '=', False if warehouse else location.id)], ['project_id', 'lot_id'], ['quantity:sum']):
             kept[project.id, lot.id] = quantity
+        # Goods that wait for a quality decision are not on hand yet, so they are not taken from anyone either.
+        for model, states in (('jakh.quality.check', ('waiting',)), ('jakh.quality.rejection', ('open', 'proposed', 'return'))):
+            for project, lot, quantity in self.env[model].sudo()._read_group(
+                    [('product_id', '=', product.id), ('warehouse_id', '=', warehouse.id), ('state', 'in', states), ('project_id', '!=', False)],
+                    ['project_id', 'lot_id'], ['quantity:sum']) if warehouse else ():
+                if (project.id, lot.id) in kept:
+                    kept[project.id, lot.id] = max(0, kept[project.id, lot.id] - quantity)
         for lot, quantity, taken in self.env['stock.quant'].sudo()._read_group(
                 [('product_id', '=', product.id), ('location_id', 'in', places.ids), ('owner_id', '=', False)],
                 ['lot_id'], ['quantity:sum', 'reserved_quantity:sum']):

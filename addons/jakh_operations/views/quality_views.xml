@@ -1,0 +1,206 @@
+<odoo>
+  <record id="quality_gauge_list" model="ir.ui.view"><field name="name">jakh.quality.gauge.list</field><field name="model">jakh.quality.gauge</field><field name="arch" type="xml">
+    <list decoration-danger="expired"><field name="name"/><field name="serial"/><field name="kept_by" optional="show"/><field name="laboratory" optional="hide"/><field name="certificate" optional="show"/>
+      <field name="calibrated_on" optional="show"/><field name="valid_until"/><field name="expired" column_invisible="1"/></list></field></record>
+  <record id="quality_gauge_search" model="ir.ui.view"><field name="name">jakh.quality.gauge.search</field><field name="model">jakh.quality.gauge</field><field name="arch" type="xml">
+    <search><field name="name"/><field name="serial"/><field name="certificate"/>
+      <filter name="expired" string="Calibration expired" domain="[('expired', 'in', [True])]"/>
+      <filter name="archived" string="Archived" domain="[('active', '=', False)]"/></search></field></record>
+  <record id="quality_gauge_form" model="ir.ui.view"><field name="name">jakh.quality.gauge.form</field><field name="model">jakh.quality.gauge</field><field name="arch" type="xml">
+    <form><sheet>
+      <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/><field name="active" invisible="1"/><field name="expired" invisible="1"/>
+      <div class="alert alert-danger" role="alert" invisible="not expired">The calibration has expired. This tool cannot be used in a quality check until it is calibrated again.</div>
+      <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="e.g. Digital caliper 150 mm"/></h1></div>
+      <group><group><field name="serial"/><field name="kept_by"/><field name="company_id" groups="base.group_multi_company"/></group>
+        <group><field name="calibrated_on"/><field name="valid_until"/><field name="laboratory"/><field name="certificate"/>
+          <field name="certificate_ids" widget="many2many_binary"/></group></group>
+    </sheet><chatter/></form></field></record>
+  <record id="action_quality_gauges" model="ir.actions.act_window"><field name="name">Measuring tools</field><field name="res_model">jakh.quality.gauge</field><field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add your first measuring tool</p><p>A tool whose calibration has expired cannot be used in a quality check.</p></field></record>
+
+  <record id="quality_point_list" model="ir.ui.view"><field name="name">jakh.quality.point.list</field><field name="model">jakh.quality.point</field><field name="arch" type="xml">
+    <list><field name="sequence" widget="handle"/><field name="name"/><field name="stage"/><field name="applies_to"/><field name="responsible_id" optional="show"/><field name="hours_to_check" optional="show"/><field name="active" widget="boolean_toggle" optional="show"/></list></field></record>
+  <record id="quality_point_search" model="ir.ui.view"><field name="name">jakh.quality.point.search</field><field name="model">jakh.quality.point</field><field name="arch" type="xml">
+    <search><field name="name"/><field name="product_ids"/><field name="category_ids"/><field name="partner_ids"/>
+      <filter name="archived" string="Switched off" domain="[('active', '=', False)]"/>
+      <filter name="by_stage" string="When" context="{'group_by': 'stage'}"/></search></field></record>
+  <record id="quality_point_form" model="ir.ui.view"><field name="name">jakh.quality.point.form</field><field name="model">jakh.quality.point</field><field name="arch" type="xml">
+    <form><sheet>
+      <widget name="web_ribbon" title="Switched off" bg_color="text-bg-danger" invisible="active"/><field name="active" invisible="1"/>
+      <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="e.g. Steel plates on arrival"/></h1></div>
+      <group>
+        <group string="What it covers"><field name="stage"/><field name="product_ids" widget="many2many_tags"/><field name="category_ids" widget="many2many_tags"/>
+          <field name="partner_ids" widget="many2many_tags" invisible="stage != 'receipt'"/><field name="applies_to"/>
+          <field name="company_id" groups="base.group_multi_company"/></group>
+        <group string="Who and when"><field name="responsible_id"/><field name="separate_person"/><field name="photo_required"/><field name="hours_to_check"/><field name="days_to_decide"/></group>
+      </group>
+      <div class="text-muted" invisible="product_ids or category_ids or partner_ids">Without products, categories or suppliers this point covers all goods. When several points fit, the closest one is used: the product, then its category, then the supplier.</div>
+      <group><field name="instructions" placeholder="Tell the inspector what to look at"/></group>
+      <notebook><page string="Questions" name="questions">
+        <field name="line_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="kind"/>
+          <field name="minimum" readonly="kind not in ('minimum', 'between')"/><field name="maximum" readonly="kind not in ('maximum', 'between')"/>
+          <field name="unit"/><field name="clause"/><field name="required"/><field name="gauge_required"/></list></field>
+        <div class="text-muted">Limits come from the responsible engineer. The system never suggests one.</div>
+      </page></notebook>
+    </sheet><chatter/></form></field></record>
+  <record id="action_quality_points" model="ir.actions.act_window"><field name="name">Quality control points</field><field name="res_model">jakh.quality.point</field><field name="view_mode">list,form</field>
+    <field name="context">{'active_test': False}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nothing is checked yet</p><p>Add a control point to hold goods until quality has checked them.</p></field></record>
+
+  <record id="quality_check_list" model="ir.ui.view"><field name="name">jakh.quality.check.list</field><field name="model">jakh.quality.check</field><field name="arch" type="xml">
+    <list create="false" decoration-danger="state == 'waiting' and due_at &lt; current_date">
+      <header><button name="action_pass_selected" type="object" string="Accept all selected" groups="jakh_core.group_quality,jakh_core.group_manager"/></header>
+      <field name="name"/><field name="product_id"/><field name="lot_id" optional="show"/><field name="partner_id" optional="show"/><field name="project_id" optional="show"/><field name="picking_id" optional="show"/>
+      <field name="quantity" digits="[16, 2]"/><field name="rejected_quantity" digits="[16, 2]" optional="show"/><field name="uom_id"/><field name="due_at" optional="show"/><field name="received_by" optional="hide"/><field name="checked_by" optional="hide"/>
+      <field name="point_id" optional="hide"/><field name="cause" optional="hide"/>
+      <field name="result" widget="badge" decoration-success="result == 'pass'" decoration-warning="result == 'part'" decoration-danger="result == 'fail'"/>
+      <field name="state" widget="badge" decoration-info="state == 'waiting'" decoration-success="state == 'done'"/></list></field></record>
+  <record id="quality_check_kanban" model="ir.ui.view"><field name="name">jakh.quality.check.kanban</field><field name="model">jakh.quality.check</field><field name="arch" type="xml">
+    <kanban create="false"><templates><t t-name="card">
+      <div class="d-flex justify-content-between"><field name="name" class="fw-bold"/><field name="state" widget="badge" decoration-info="state == 'waiting'" decoration-success="state == 'done'"/></div>
+      <field name="product_id"/><field name="lot_id"/><div><field name="quantity" digits="[16, 2]"/> <field name="uom_id"/></div><field name="partner_id" class="text-muted"/>
+    </t></templates></kanban></field></record>
+  <record id="quality_check_search" model="ir.ui.view"><field name="name">jakh.quality.check.search</field><field name="model">jakh.quality.check</field><field name="arch" type="xml">
+    <search><field name="name"/><field name="product_id"/><field name="lot_id"/><field name="partner_id"/><field name="project_id"/><field name="picking_id"/>
+      <filter name="waiting" string="Waiting for the check" domain="[('state', '=', 'waiting')]"/>
+      <filter name="rejected" string="With rejected goods" domain="[('result', 'in', ('part', 'fail'))]"/><separator/>
+      <filter name="checked_on" date="checked_at" string="Checked on"/>
+      <filter name="by_supplier" string="Supplier" context="{'group_by': 'partner_id'}"/><filter name="by_product" string="Product" context="{'group_by': 'product_id'}"/>
+      <filter name="by_category" string="Product category" context="{'group_by': 'category_id'}"/><filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/>
+      <filter name="by_cause" string="Reason for rejection" context="{'group_by': 'cause'}"/><filter name="by_point" string="Control point" context="{'group_by': 'point_id'}"/></search></field></record>
+  <record id="quality_check_form" model="ir.ui.view"><field name="name">jakh.quality.check.form</field><field name="model">jakh.quality.check</field><field name="arch" type="xml">
+    <form create="false"><header>
+      <button name="action_complete" type="object" string="Complete the check" class="btn-primary" invisible="state != 'waiting'" groups="jakh_core.group_quality,jakh_core.group_manager"/>
+      <button name="action_reject_all" type="object" string="Reject everything" invisible="state != 'waiting' or rejected_quantity == quantity" groups="jakh_core.group_quality,jakh_core.group_manager"/>
+      <field name="state" widget="statusbar"/>
+    </header><sheet>
+      <div class="oe_button_box" name="button_box"><button name="action_open_rejections" type="object" class="oe_stat_button" icon="fa-ban" invisible="not rejection_count"><field name="rejection_count" widget="statinfo" string="Rejected goods"/></button></div>
+      <field name="failed" invisible="1"/>
+      <div class="oe_title"><h1><field name="name"/></h1><field name="result" widget="badge" decoration-success="result == 'pass'" decoration-warning="result == 'part'" decoration-danger="result == 'fail'" invisible="not result"/></div>
+      <div class="alert alert-info" role="status" invisible="state != 'waiting'">These goods wait in the inspection place. Nobody can use them until this check is complete.</div>
+      <div class="alert alert-warning" role="alert" invisible="state != 'waiting' or not failed">An answer is outside the limits. Enter the rejected quantity.</div>
+      <group>
+        <group><field name="product_id"/><field name="lot_id" invisible="not lot_id"/><field name="owner_id" invisible="not owner_id"/><field name="partner_id" invisible="not partner_id"/><field name="project_id" invisible="not project_id"/><field name="picking_id" invisible="not picking_id"/><field name="point_id"/></group>
+        <group><field name="quantity"/><field name="uom_id"/><field name="rejected_quantity" readonly="state != 'waiting'"/><field name="accepted_quantity"/>
+          <field name="hold_location_id" invisible="state != 'waiting'"/><field name="target_location_id"/><field name="received_by"/><field name="due_at" invisible="state != 'waiting'"/>
+          <field name="checked_by" invisible="not checked_by"/><field name="checked_at" invisible="not checked_at"/></group>
+      </group>
+      <group invisible="not instructions"><field name="instructions" readonly="1"/></group>
+      <field name="line_ids" readonly="state != 'waiting'" invisible="not line_ids"><list create="false" delete="false" editable="bottom" decoration-danger="outcome == 'fail'">
+        <field name="kind" column_invisible="1"/><field name="company_id" column_invisible="1"/><field name="gauge_required" column_invisible="1"/>
+        <field name="name"/><field name="limits"/><field name="answer" invisible="kind != 'yes_no'"/>
+        <field name="value" invisible="kind not in ('minimum', 'maximum', 'between')"/><field name="measured" invisible="kind not in ('minimum', 'maximum', 'between')" optional="hide"/>
+        <field name="gauge_id" invisible="kind not in ('minimum', 'maximum', 'between')" options="{'no_create': True}"/>
+        <field name="text" invisible="kind != 'record'"/><field name="clause" optional="show"/>
+        <field name="outcome" widget="badge" decoration-success="outcome == 'ok'" decoration-danger="outcome == 'fail'"/></list>
+        <form><group><field name="kind" invisible="1"/><field name="company_id" invisible="1"/><field name="gauge_required" invisible="1"/><field name="name"/><field name="limits"/><field name="answer" widget="radio" invisible="kind != 'yes_no'"/>
+          <field name="value" invisible="kind not in ('minimum', 'maximum', 'between')"/><field name="measured" invisible="kind not in ('minimum', 'maximum', 'between')"/>
+          <field name="gauge_id" invisible="kind not in ('minimum', 'maximum', 'between')" options="{'no_create': True}"/>
+          <field name="text" invisible="kind != 'record'"/><field name="clause"/><field name="outcome"/></group></form></field>
+      <group string="Rejected goods" invisible="not rejected_quantity">
+        <field name="cause" readonly="state != 'waiting'" required="rejected_quantity != 0"/><field name="note" readonly="state != 'waiting'" required="rejected_quantity != 0"/></group>
+      <group><field name="evidence_ids" widget="many2many_binary" readonly="state != 'waiting'"/></group>
+    </sheet><chatter/></form></field></record>
+  <record id="quality_check_pivot" model="ir.ui.view"><field name="name">jakh.quality.check.pivot</field><field name="model">jakh.quality.check</field><field name="arch" type="xml">
+    <pivot><field name="partner_id" type="row"/><field name="product_id" type="row"/><field name="pass_rate" type="measure"/><field name="quantity" type="measure"/><field name="rejected_quantity" type="measure"/></pivot></field></record>
+  <record id="quality_check_graph" model="ir.ui.view"><field name="name">jakh.quality.check.graph</field><field name="model">jakh.quality.check</field><field name="arch" type="xml">
+    <graph type="bar"><field name="partner_id"/><field name="pass_rate" type="measure"/></graph></field></record>
+  <record id="action_quality_checks" model="ir.actions.act_window"><field name="name">Quality checks</field><field name="res_model">jakh.quality.check</field><field name="view_mode">list,kanban,form</field>
+    <field name="context">{'search_default_waiting': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nothing waits for a check</p><p>A check starts by itself when goods arrive that a quality control point covers.</p></field></record>
+  <record id="action_supplier_quality" model="ir.actions.act_window"><field name="name">Quality of suppliers</field><field name="res_model">jakh.quality.check</field><field name="view_mode">graph,pivot,list</field>
+    <field name="domain">[('state', '=', 'done'), ('partner_id', '!=', False)]</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No completed checks yet</p></field></record>
+
+  <record id="quality_rejection_list" model="ir.ui.view"><field name="name">jakh.quality.rejection.list</field><field name="model">jakh.quality.rejection</field><field name="arch" type="xml">
+    <list decoration-danger="late"><field name="late" column_invisible="1"/><field name="name"/><field name="product_id"/><field name="lot_id" optional="show"/><field name="quantity" digits="[16, 2]"/><field name="uom_id"/><field name="partner_id" optional="show"/>
+      <field name="project_id" optional="hide"/><field name="cause"/><field name="decision" optional="show"/><field name="settlement" optional="show"/><field name="due_date" optional="show"/><field name="repeated" optional="hide"/>
+      <field name="loss_amount" optional="hide" sum="Loss"/><field name="company_currency_id" column_invisible="1"/>
+      <field name="state" widget="badge" decoration-danger="state == 'open'" decoration-info="state in ('proposed', 'return', 'settling')" decoration-success="state == 'done'"/></list></field></record>
+  <record id="quality_rejection_kanban" model="ir.ui.view"><field name="name">jakh.quality.rejection.kanban</field><field name="model">jakh.quality.rejection</field><field name="arch" type="xml">
+    <kanban default_group_by="state" records_draggable="false" group_create="false"><templates><t t-name="card">
+      <div class="d-flex justify-content-between"><field name="name" class="fw-bold"/><field name="due_date" class="text-muted"/></div>
+      <field name="product_id"/><div><field name="quantity" digits="[16, 2]"/> <field name="uom_id"/></div><field name="partner_id" class="text-muted"/><field name="decision"/><field name="settlement"/>
+    </t></templates></kanban></field></record>
+  <record id="quality_rejection_search" model="ir.ui.view"><field name="name">jakh.quality.rejection.search</field><field name="model">jakh.quality.rejection</field><field name="arch" type="xml">
+    <search><field name="name"/><field name="product_id"/><field name="lot_id"/><field name="partner_id"/><field name="project_id"/><field name="delivery_reference"/>
+      <filter name="not_closed" string="Not closed" domain="[('state', '!=', 'done')]"/>
+      <filter name="to_approve" string="Waiting for approval" domain="[('state', '=', 'proposed')]"/>
+      <filter name="to_return" string="To send back" domain="[('state', '=', 'return')]"/>
+      <filter name="with_supplier" string="With the supplier" domain="[('state', '=', 'settling')]"/>
+      <filter name="late" string="Late" domain="[('late', 'in', [True])]"/>
+      <filter name="repeated" string="Happens again and again" domain="[('repeated', '=', True)]"/><separator/>
+      <filter name="created_on" date="create_date" string="Date"/>
+      <filter name="by_supplier" string="Supplier" context="{'group_by': 'partner_id'}"/><filter name="by_product" string="Product" context="{'group_by': 'product_id'}"/>
+      <filter name="by_cause" string="Reason for rejection" context="{'group_by': 'cause'}"/><filter name="by_decision" string="Decision" context="{'group_by': 'decision'}"/><filter name="by_state" string="Status" context="{'group_by': 'state'}"/></search></field></record>
+  <record id="quality_rejection_form" model="ir.ui.view"><field name="name">jakh.quality.rejection.form</field><field name="model">jakh.quality.rejection</field><field name="arch" type="xml">
+    <form><header>
+      <button name="action_quarantine" type="object" string="Move to quarantine" class="btn-primary" invisible="state != 'draft'"/>
+      <button name="action_propose" type="object" string="Ask for approval" class="btn-primary" invisible="state != 'open'"/>
+      <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="not can_approve"/>
+      <button name="action_refuse" type="object" string="Refuse" invisible="not can_approve"/>
+      <button name="action_send_back" type="object" string="Goods have left" class="btn-primary" invisible="state != 'return'" groups="jakh_core.group_storekeeper,jakh_core.group_procurement,jakh_core.group_manager"/>
+      <button name="action_prepare_credit" type="object" string="Prepare the credit note" class="btn-primary" invisible="settlement != 'credit_due'" groups="jakh_core.group_finance,jakh_core.group_ap_clerk,jakh_core.group_manager"/>
+      <button name="action_change_to_credit" type="object" string="Take a credit instead" invisible="settlement != 'replacement'" groups="jakh_core.group_procurement,jakh_core.group_manager" confirm="The replacement will no longer be expected. What is still missing is credited instead."/>
+      <button name="action_corrective" type="object" string="Start a corrective action" invisible="state == 'draft' or case_id" groups="jakh_core.group_quality,jakh_core.group_manager"/>
+      <field name="state" widget="statusbar" statusbar_visible="open,proposed,return,settling,done"/>
+    </header><sheet>
+      <field name="can_approve" invisible="1"/><field name="tracking" invisible="1"/><field name="late" invisible="1"/>
+      <div class="oe_button_box" name="button_box">
+        <button name="action_open_check" type="object" class="oe_stat_button" icon="fa-check-square-o" string="Quality check" invisible="not check_id"/>
+        <button name="action_open_receipt" type="object" class="oe_stat_button" icon="fa-truck" string="Receipt" invisible="not receipt_move_id" groups="stock.group_stock_user"/>
+        <button name="action_open_order" type="object" class="oe_stat_button" icon="fa-shopping-cart" string="Purchase order" invisible="not order_id" groups="jakh_core.group_financial"/>
+        <button name="action_open_credits" type="object" class="oe_stat_button" icon="fa-money" string="Credit notes" invisible="not credit_ids" groups="account.group_account_invoice,account.group_account_readonly,jakh_core.group_finance,jakh_core.group_ap_clerk"/>
+      </div>
+      <div class="oe_title"><h1><field name="name"/></h1></div>
+      <div class="alert alert-danger" role="alert" invisible="not late">These goods wait too long for the next step.</div>
+      <div class="alert alert-warning" role="alert" invisible="not repeated or case_id">This product of this supplier was rejected several times within six months. Start a corrective action.</div>
+      <div class="alert alert-info" role="status" invisible="settlement != 'credit_due'">The goods are back at the supplier. Finance prepares the credit note of the bill that charged them.</div>
+      <div class="alert alert-info" role="status" invisible="settlement != 'credit_draft'">The credit note is a draft. Posting it closes this case.</div>
+      <div class="alert alert-info" role="status" invisible="settlement != 'replacement'">A receipt waits for the replacement. Its arrival closes this case.</div>
+      <group>
+        <group string="The goods"><field name="product_id" readonly="state != 'draft'"/><field name="lot_id" readonly="state != 'draft'" invisible="tracking == 'none' and not lot_id" options="{'no_create': True}"/>
+          <field name="quantity" readonly="state != 'draft'"/><field name="uom_id"/><field name="source_location_id" readonly="state != 'draft'" required="state == 'draft'" invisible="state != 'draft' and not source_location_id" options="{'no_create': True}"/>
+          <field name="receipt_move_id" readonly="state != 'draft'" options="{'no_create': True}" invisible="state != 'draft'" groups="stock.group_stock_user"/>
+          <field name="location_id" invisible="not location_id"/><field name="partner_id" invisible="not partner_id"/><field name="order_id" invisible="not order_id"/>
+          <field name="project_id" options="{'no_create': True}"/><field name="company_id" groups="base.group_multi_company"/></group>
+        <group string="The decision" invisible="state == 'draft'"><field name="decision" readonly="state != 'open'"/><field name="decision_reason" readonly="state != 'open'"/><field name="due_date"/>
+          <field name="proposed_by" invisible="not proposed_by"/><field name="approved_by" invisible="not approved_by"/><field name="approved_at" invisible="not approved_at"/>
+          <field name="refusal" readonly="state != 'proposed'" invisible="state != 'proposed' and not refusal"/>
+          <label for="split_quantity" invisible="state != 'open' or tracking == 'serial'"/>
+          <div class="d-flex" invisible="state != 'open' or tracking == 'serial'"><field name="split_quantity" class="me-2"/><button name="action_split" type="object" string="Split off" class="btn-secondary"/></div>
+          <field name="split_from_id" invisible="not split_from_id"/></group>
+      </group>
+      <group>
+        <group string="What was found"><field name="cause" readonly="state != 'draft'"/><field name="note" readonly="state != 'draft'"/><field name="case_id" invisible="not case_id"/><field name="repeated" invisible="1"/></group>
+        <group string="How it is settled" invisible="state not in ('return', 'settling', 'done')"><field name="settlement"/>
+          <field name="delivery_reference" readonly="state != 'return'" required="state == 'return'" invisible="decision not in ('credit', 'replace')"/><field name="return_picking_id" invisible="not return_picking_id"/>
+          <field name="replacement_picking_id" invisible="not replacement_picking_id"/><field name="replaced_quantity" invisible="not replacement_picking_id"/>
+          <field name="credit_quantity" invisible="not credit_quantity"/><field name="company_currency_id" invisible="1"/><field name="loss_amount" invisible="not loss_amount"/><field name="credit_ids" invisible="1"/>
+          <field name="closed_at" invisible="not closed_at"/></group>
+      </group>
+      <group><field name="evidence_ids" widget="many2many_binary" readonly="state == 'done'"/></group>
+    </sheet><chatter/></form></field></record>
+  <record id="quality_rejection_pivot" model="ir.ui.view"><field name="name">jakh.quality.rejection.pivot</field><field name="model">jakh.quality.rejection</field><field name="arch" type="xml">
+    <pivot><field name="partner_id" type="row"/><field name="cause" type="row"/><field name="decision" type="col"/><field name="quantity" type="measure"/></pivot></field></record>
+  <record id="quality_rejection_graph" model="ir.ui.view"><field name="name">jakh.quality.rejection.graph</field><field name="model">jakh.quality.rejection</field><field name="arch" type="xml">
+    <graph type="bar"><field name="cause"/></graph></field></record>
+  <record id="action_quality_rejections" model="ir.actions.act_window"><field name="name">Rejected goods</field><field name="res_model">jakh.quality.rejection</field><field name="view_mode">list,kanban,form,pivot,graph</field>
+    <field name="context">{'search_default_not_closed': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No rejected goods</p><p>Rejected deliveries appear here by themselves. Add goods that are found damaged in the store.</p></field></record>
+
+  <menuitem id="menu_quality_checks" name="Quality checks" parent="jakh_assurance.menu_quality_control" action="action_quality_checks" sequence="5" groups="jakh_core.group_quality,jakh_core.group_manager,jakh_core.group_technical,jakh_core.group_project_manager"/>
+  <menuitem id="menu_quality_rejections" name="Rejected goods" parent="jakh_assurance.menu_quality_control" action="action_quality_rejections" sequence="7" groups="jakh_core.group_quality,jakh_core.group_manager,jakh_core.group_technical,jakh_core.group_project_manager"/>
+  <menuitem id="menu_quality_points" name="Quality control points" parent="jakh_assurance.menu_quality_control" action="action_quality_points" sequence="80" groups="jakh_core.group_quality,jakh_core.group_manager"/>
+  <menuitem id="menu_quality_gauges" name="Measuring tools" parent="jakh_assurance.menu_quality_control" action="action_quality_gauges" sequence="85" groups="jakh_core.group_quality,jakh_core.group_manager"/>
+  <menuitem id="menu_supplier_quality" name="Quality of suppliers" parent="jakh_assurance.menu_site_analysis" action="action_supplier_quality" sequence="15" groups="jakh_core.group_quality,jakh_core.group_manager,jakh_core.group_procurement,jakh_core.group_auditor"/>
+  <menuitem id="menu_quality_checks_stores" name="Goods waiting for a check" parent="jakh_core.menu_area_stores" action="action_quality_checks" sequence="5" groups="jakh_core.group_storekeeper,jakh_core.group_procurement,jakh_core.group_manager"/>
+  <menuitem id="menu_quality_rejections_stores" name="Rejected goods" parent="jakh_core.menu_area_stores" action="action_quality_rejections" sequence="6" groups="jakh_core.group_storekeeper,jakh_core.group_procurement,jakh_core.group_finance,jakh_core.group_ap_clerk,jakh_core.group_manager"/>
+
+  <record id="picking_quality_form" model="ir.ui.view"><field name="name">stock.picking.quality.form</field><field name="model">stock.picking</field><field name="inherit_id" ref="stock.view_picking_form"/><field name="arch" type="xml">
+    <xpath expr="//div[@name='button_box']" position="inside">
+      <button name="action_open_jakh_checks" type="object" class="oe_stat_button" icon="fa-check-square-o" invisible="not jakh_check_count"><field name="jakh_check_count" widget="statinfo" string="Quality checks"/></button></xpath>
+    <xpath expr="//sheet" position="inside"><field name="jakh_check_waiting" invisible="1"/></xpath>
+    <xpath expr="//div[@name='button_box']" position="before"><div class="alert alert-info" role="status" invisible="not jakh_check_waiting">Goods of this receipt wait for their quality check. They cannot be used yet.</div></xpath>
+  </field></record>
+</odoo>

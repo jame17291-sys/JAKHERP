@@ -117,6 +117,11 @@
           <field name="jakh_keep_project_stock"/>
         </setting>
       </block>
+      <block title="Quality of deliveries" name="jakh_quality">
+        <setting help="When a supplier's product is rejected this often within six months, quality is asked to start a corrective action. Zero switches this off.">
+          <field name="jakh_quality_repeat"/>
+        </setting>
+      </block>
     </xpath>
   </field></record>
 
