@@ -195,11 +195,13 @@ The live demo does not change before step 6. Details and the first-time setup ar
 
 ### First rehearsal on the server, 29 December 2026
 
-Steps 1 to 4 passed. The rehearsal of `2e7a043` stopped on the copy and the live demo was not changed. Do not start a release of that commit. Three faults were found and corrected:
+Steps 1 to 4 passed. The rehearsal of `2e7a043` stopped on the copy and the live demo was not changed. Do not start a release of that commit. Three faults were found there and corrected:
 
 - **Posted supplier bills.** The upgrade moves the project name from the bill of stocked material to its issue. Bills of material that was requested for a project are protected, and the upgrade was refused. It now has the permission for this one correction. Amounts, accounts, dates and project cost stay the same.
 - **Sample records.** The release tool added two sets in one process, and the second refuses to start while the first has a connection open. Each now has its own process.
 - **An access right.** A sample job applicant made the sample director an interviewer, and Odoo then gave that account an extra access group. The sample HR manager, who has the right already, is the interviewer now.
+
+The code review found a fourth, between midnight and 4 AM in Dubai: an approved building allocation counted as "current" by the day of the person who clicks. A colleague whose account has no time zone was still on the day before, and the site acceptance was refused. An approved allocation is never dated in the future, so it is now in force for everybody. The same change makes the approval of a second allocation see the first one at every hour.
 
 Checked afterwards on a sample company built with the code of the live release (`abbebd3`): 172 modules became 183 with the clean package and the release tool's own module list, steps and comparisons. Invoices, journal lines, project cost entries, accounts and 247 files were unchanged by the upgrade, and the upgraded copy was saved and loaded again with the same content. A new test repeats the refusal on the earlier code and passes now.
 

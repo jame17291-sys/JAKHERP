@@ -139,6 +139,25 @@ class TestBoqLocationBudget(TransactionCase):
         self._approve(allowed)
         self.assertEqual(allowed.unallocated_wbs_budget, 300)
 
+    def test_the_approved_plan_is_in_force_for_people_who_are_still_on_the_day_before(self):
+        """25 hours apart, so at any moment the plan's date is still tomorrow for the second person."""
+        self.manager.tz = 'Pacific/Kiritimati'
+        original = self._approve(self._plan(date=fields.Date.context_today(self.Plans.with_context(tz='Pacific/Kiritimati'))))
+        finance = new_test_user(self.env, login='boq.allocation.finance', groups='jakh_core.group_finance', tz='Pacific/Pago_Pago')
+        late = self.Plans.with_user(finance)
+        self.assertLess(fields.Date.context_today(late), original.date)
+        self.assertEqual(late._latest(self.project)[self.boq.id], original)
+        # Finance still sees the plan in force: a second plan must replace it, and its budget is counted.
+        today = fields.Date.context_today(late)
+        second = self._plan(date=today)
+        second.action_submit()
+        with self.assertRaisesRegex(UserError, 'Replace the latest approved'):
+            second.with_user(finance).action_approve()
+        other = self._plan(rows=((3, 150), (2, 150)), contract_line_id=self.boq2.id, date=today)
+        other.action_submit()
+        with self.assertRaisesRegex(UserError, 'cannot exceed the original WBS budget'):
+            other.with_user(finance).action_approve()
+
     def test_same_date_reviewed_replacement_order_is_approval_not_draft_creation(self):
         replacement = self._plan(rows=((4, 300), (6, 700)))
         original = self._approve(self._plan())

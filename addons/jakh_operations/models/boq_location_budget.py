@@ -92,10 +92,17 @@ class BoqLocationBudget(models.Model):
                 raise ValidationError(_('An allocation replacement must retain its BOQ and follow the approved source date.'))
 
     @api.model
-    def _latest(self, project, as_of):
-        """One accepted plan per BOQ, under the caller's current access rights."""
+    def _latest(self, project, as_of=None):
+        """One accepted plan per BOQ, under the caller's current access rights.
+
+        Without a date, the plans in force now. An approved plan is never dated in the future, so the
+        caller's own day must not decide: people in other time zones may still be on the day before.
+        """
         project.check_access('read')
-        plans = self.search([('project_id', '=', project.id), ('state', '=', 'approved'), ('date', '<=', as_of)], order='date desc,approved_revision desc,id desc')
+        domain = [('project_id', '=', project.id), ('state', '=', 'approved')]
+        if as_of:
+            domain.append(('date', '<=', as_of))
+        plans = self.search(domain, order='date desc,approved_revision desc,id desc')
         latest = {}
         for plan in plans:
             latest.setdefault(plan.contract_line_id.id, plan)
@@ -112,8 +119,7 @@ class BoqLocationBudget(models.Model):
         self.ensure_one()
         budget = Decimal(str(self.wbs_id.budget_amount))
         candidate = sum((Decimal(str(line.budget_amount)) for line in self.line_ids), Decimal(0))
-        plans = self.search([('wbs_id', '=', self.wbs_id.id), ('state', '=', 'approved'),
-                             ('date', '<=', fields.Date.context_today(self))],
+        plans = self.search([('wbs_id', '=', self.wbs_id.id), ('state', '=', 'approved')],
                             order='date,approved_revision,id')
         breakpoints = sorted({self.date, *(plan.date for plan in plans if plan.date >= self.date)})
         latest_amounts = {}
@@ -179,7 +185,7 @@ class BoqLocationBudget(models.Model):
                 raise UserError(_('Approve a submitted allocation against an active contract and released WBS.'))
             lock_records(plan.wbs_id, budget=True, touch=True)
             plan._check_scope(); remainder = plan._validate_quantities()
-            latest = self._latest(plan.project_id, fields.Date.context_today(plan))
+            latest = self._latest(plan.project_id)
             old = latest.get(plan.contract_line_id.id)
             if old and plan.replaces_id != old:
                 raise UserError(_('Replace the latest approved BOQ allocation explicitly; stale or overlapping plans cannot be approved.'))
