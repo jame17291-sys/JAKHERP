@@ -136,10 +136,14 @@ class TestScrap(DesignationCase):
         good, rejection = self.rejected_batch(spare=1)
         power = new_test_user(self.env, login='fab.stock', groups='stock.group_stock_manager,mrp.group_mrp_manager')
         moves = self.env['stock.move'].with_user(power)
+
+        def place(lot):
+            return self.quants.search([('lot_id', '=', lot.id), ('location_id.usage', '=', 'internal'), ('quantity', '>', 0)]).location_id.ensure_one()
+        self.assertEqual(place(rejection.lot_id).jakh_quality_hold, 'quarantine')
         for lot, values in ((rejection.lot_id, dict()), (good, dict()), (self.heat, dict(production_id=self.order.id))):
             with self.subTest(lot=lot.name), self.assertRaises(UserError), self.cr.savepoint():
                 moves.create(dict(values, product_id=lot.product_id.id, uom_id=lot.product_id.uom_id.id, quantity=1,
-                                  lot_ids=[Command.set(lot.ids)], is_scrap=True, location_id=self.stock.id,
+                                  lot_ids=[Command.set(lot.ids)], is_scrap=True, location_id=place(lot).id,
                                   location_dest_id=self.env.company.scrap_location_id.id)).action_scrap()
         with self.assertRaises(UserError), self.cr.savepoint():
             self.transfer(rejection.lot_id, 1)
@@ -147,7 +151,7 @@ class TestScrap(DesignationCase):
         with self.assertRaises(UserError), self.cr.savepoint():
             moves.with_context(_fabrication_scrap=rejection.lot_id.id).create(dict(
                 product_id=self.panel.id, uom_id=self.panel.uom_id.id, quantity=1, is_scrap=True,
-                lot_ids=[Command.set(rejection.lot_id.ids)], location_id=self.stock.id,
+                lot_ids=[Command.set(rejection.lot_id.ids)], location_id=place(rejection.lot_id).id,
                 location_dest_id=self.env.company.scrap_location_id.id)).action_scrap()
 
     def test_a_spoiled_component_is_replaced_and_inspected_again(self):

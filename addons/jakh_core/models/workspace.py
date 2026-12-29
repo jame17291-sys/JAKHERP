@@ -105,7 +105,7 @@ _CONTRACT_ADMIN = ('jakh_portal.menu_rfis', 'jakh_portal.menu_submittals', 'jakh
 _STORES = ('stock.menu_stock_root', 'jakh_operations.menu_site_receipts', 'jakh_operations.menu_material_batches',
            'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns', 'jakh_operations.menu_material_use',
            'jakh_operations.menu_project_stock', 'jakh_operations.menu_project_stock_releases',
-           'jakh_operations.menu_quality_checks_stores', 'jakh_operations.menu_quality_rejections_stores', STORES_ANALYSIS)
+           'jakh_operations.menu_quality_checks_stores', 'jakh_operations.menu_quality_rejections_stores', 'jakh_operations.menu_quality_recoveries', STORES_ANALYSIS)
 
 # A relocated register keeps the visible scope of an existing workspace. Resolve
 # successors at menu-load time so customer selections are neither rewritten nor

@@ -140,16 +140,19 @@
       <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="not can_approve"/>
       <button name="action_refuse" type="object" string="Refuse" invisible="not can_approve"/>
       <button name="action_send_back" type="object" string="Goods have left" class="btn-primary" invisible="state != 'return'" groups="jakh_core.group_storekeeper,jakh_core.group_procurement,jakh_core.group_manager"/>
+      <button name="action_corrected" type="object" string="Corrected, check again" class="btn-primary" invisible="state != 'rework'"/>
       <button name="action_prepare_credit" type="object" string="Prepare the credit note" class="btn-primary" invisible="settlement != 'credit_due'" groups="jakh_core.group_finance,jakh_core.group_ap_clerk,jakh_core.group_manager"/>
       <button name="action_change_to_credit" type="object" string="Take a credit instead" invisible="settlement != 'replacement'" groups="jakh_core.group_procurement,jakh_core.group_manager" confirm="The replacement will no longer be expected. What is still missing is credited instead."/>
       <button name="action_corrective" type="object" string="Start a corrective action" invisible="state == 'draft' or case_id" groups="jakh_core.group_quality,jakh_core.group_manager"/>
-      <field name="state" widget="statusbar" statusbar_visible="open,proposed,return,settling,done"/>
+      <field name="state" widget="statusbar" statusbar_visible="open,proposed,settling,done"/>
     </header><sheet>
       <field name="can_approve" invisible="1"/><field name="tracking" invisible="1"/><field name="late" invisible="1"/>
       <div class="oe_button_box" name="button_box">
         <button name="action_open_check" type="object" class="oe_stat_button" icon="fa-check-square-o" string="Quality check" invisible="not check_id"/>
         <button name="action_open_receipt" type="object" class="oe_stat_button" icon="fa-truck" string="Receipt" invisible="not receipt_move_id" groups="stock.group_stock_user"/>
         <button name="action_open_order" type="object" class="oe_stat_button" icon="fa-shopping-cart" string="Purchase order" invisible="not order_id" groups="jakh_core.group_financial"/>
+        <button name="action_open_recovery" type="object" class="oe_stat_button" icon="fa-recycle" string="Recovered material" invisible="not recovery_ids"/>
+        <button name="action_open_rechecks" type="object" class="oe_stat_button" icon="fa-repeat" string="Checked again" invisible="not recheck_ids"/>
         <button name="action_open_credits" type="object" class="oe_stat_button" icon="fa-money" string="Credit notes" invisible="not credit_ids" groups="account.group_account_invoice,account.group_account_readonly,jakh_core.group_finance,jakh_core.group_ap_clerk"/>
       </div>
       <div class="oe_title"><h1><field name="name"/></h1></div>
@@ -173,7 +176,9 @@
       </group>
       <group>
         <group string="What was found"><field name="cause" readonly="state != 'draft'"/><field name="note" readonly="state != 'draft'"/><field name="case_id" invisible="not case_id"/><field name="repeated" invisible="1"/></group>
-        <group string="How it is settled" invisible="state not in ('return', 'settling', 'done')"><field name="settlement"/>
+        <group string="How it is settled" invisible="state not in ('return', 'rework', 'settling', 'done')"><field name="settlement"/>
+          <field name="recovery_ids" invisible="1"/><field name="recheck_ids" invisible="1"/>
+          <field name="correction" readonly="state != 'rework'" invisible="decision != 'rework'"/>
           <field name="delivery_reference" readonly="state != 'return'" required="state == 'return'" invisible="decision not in ('credit', 'replace')"/><field name="return_picking_id" invisible="not return_picking_id"/>
           <field name="replacement_picking_id" invisible="not replacement_picking_id"/><field name="replaced_quantity" invisible="not replacement_picking_id"/>
           <field name="credit_quantity" invisible="not credit_quantity"/><field name="company_currency_id" invisible="1"/><field name="loss_amount" invisible="not loss_amount"/><field name="credit_ids" invisible="1"/>
@@ -189,6 +194,28 @@
     <field name="context">{'search_default_not_closed': 1}</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No rejected goods</p><p>Rejected deliveries appear here by themselves. Add goods that are found damaged in the store.</p></field></record>
 
+  <record id="quality_recovery_list" model="ir.ui.view"><field name="name">jakh.quality.recovery.list</field><field name="model">jakh.quality.recovery</field><field name="arch" type="xml">
+    <list create="false" delete="false"><field name="name"/><field name="kind"/><field name="product_id"/><field name="lot_id" optional="show"/><field name="quantity" digits="[16, 2]"/><field name="uom_id"/><field name="project_id" optional="hide"/>
+      <field name="done_at" optional="show"/><field name="value" optional="hide" sum="Value recovered"/><field name="company_currency_id" column_invisible="1"/>
+      <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'done'"/></list></field></record>
+  <record id="quality_recovery_search" model="ir.ui.view"><field name="name">jakh.quality.recovery.search</field><field name="model">jakh.quality.recovery</field><field name="arch" type="xml">
+    <search><field name="name"/><field name="product_id"/><field name="lot_id"/><field name="project_id"/><filter name="to_do" string="To do" domain="[('state', '=', 'draft')]"/>
+      <filter name="by_kind" string="What happens" context="{'group_by': 'kind'}"/><filter name="by_product" string="Product" context="{'group_by': 'product_id'}"/></search></field></record>
+  <record id="quality_recovery_form" model="ir.ui.view"><field name="name">jakh.quality.recovery.form</field><field name="model">jakh.quality.recovery</field><field name="arch" type="xml">
+    <form create="false" delete="false"><header>
+      <button name="action_done" type="object" string="Put into the store" class="btn-primary" invisible="state != 'draft'"/><field name="state" widget="statusbar"/>
+    </header><sheet><div class="oe_title"><h1><field name="name"/></h1></div>
+      <div class="alert alert-info" role="status" invisible="state != 'draft'">These goods are written off already. Enter what can still be used. It goes where the put-away rules of the store send it.</div>
+      <group><group><field name="kind"/><field name="product_id"/><field name="lot_id" invisible="not lot_id"/><field name="quantity"/><field name="uom_id"/></group>
+        <group><field name="rejection_id" invisible="not rejection_id"/><field name="project_id" invisible="not project_id"/><field name="warehouse_id"/><field name="company_currency_id" invisible="1"/><field name="value" invisible="state != 'done'"/>
+          <field name="done_by" invisible="not done_by"/><field name="done_at" invisible="not done_at"/></group></group>
+      <field name="line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="tracking" column_invisible="1"/><field name="product_id"/><field name="lot_id" readonly="tracking == 'none'"/><field name="expected" column_invisible="parent.kind == 'recycle'"/><field name="quantity"/><field name="uom_id"/><field name="location_id" column_invisible="parent.state != 'done'"/></list></field>
+      <group><field name="note" readonly="state != 'draft'"/></group>
+    </sheet><chatter/></form></field></record>
+  <record id="action_quality_recoveries" model="ir.actions.act_window"><field name="name">Recovered material</field><field name="res_model">jakh.quality.recovery</field><field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nothing to recover</p><p>A document starts here when rejected goods are recycled or dismantled.</p></field></record>
+
+  <menuitem id="menu_quality_recoveries" name="Recovered material" parent="jakh_core.menu_area_stores" action="action_quality_recoveries" sequence="7" groups="jakh_core.group_storekeeper,jakh_core.group_quality,jakh_core.group_manager,jakh_core.group_finance"/>
   <menuitem id="menu_quality_checks" name="Quality checks" parent="jakh_assurance.menu_quality_control" action="action_quality_checks" sequence="5" groups="jakh_core.group_quality,jakh_core.group_manager,jakh_core.group_technical,jakh_core.group_project_manager"/>
   <menuitem id="menu_quality_rejections" name="Rejected goods" parent="jakh_assurance.menu_quality_control" action="action_quality_rejections" sequence="7" groups="jakh_core.group_quality,jakh_core.group_manager,jakh_core.group_technical,jakh_core.group_project_manager"/>
   <menuitem id="menu_quality_points" name="Quality control points" parent="jakh_assurance.menu_quality_control" action="action_quality_points" sequence="80" groups="jakh_core.group_quality,jakh_core.group_manager"/>

@@ -1,0 +1,94 @@
+<odoo>
+  <record id="cutting_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.cutting.form</field>
+    <field name="model">jakh.fabrication.cutting</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_calculate" type="object" string="Calculate the plan" class="btn-primary" invisible="not id or state != 'draft'" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>
+          <button name="action_release" type="object" string="Send to the workshop" class="btn-primary" invisible="state != 'planned' or missing" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>
+          <button name="action_calculate" type="object" string="Calculate again" invisible="state != 'planned'" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>
+          <button name="action_cut" type="object" string="Cut as planned" class="btn-primary" invisible="state != 'released'" groups="mrp.group_mrp_user,jakh_core.group_technical,jakh_core.group_manager"/>
+          <button name="%(jakh_manufacturing.print_cutting)d" type="action" string="Print" invisible="state in ('draft', 'cancelled')"/>
+          <button name="action_load_offcuts" type="object" string="Add offcuts from stock" invisible="not id or state not in ('draft', 'planned') or kind != 'bar'" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>
+          <button name="action_reopen" type="object" string="Take back" invisible="state != 'released'" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>
+          <button name="action_cancel" type="object" string="Cancel" invisible="not id or state in ('done', 'cancelled')" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,planned,released,done"/>
+        </header>
+        <sheet>
+          <div class="alert alert-warning" role="alert" invisible="not missing">These pieces have no place yet. Add bars or sheets and calculate again. <field name="missing" class="d-block"/></div>
+          <div class="oe_title"><h1><field name="title" readonly="state not in ('draft', 'planned')" placeholder="For example: frames for level 2"/></h1><field name="name" invisible="name == '/'"/></div>
+          <group>
+            <group>
+              <field name="release_id" readonly="state not in ('draft', 'planned')" options="{'no_create': True}"/><field name="project_id" invisible="not project_id"/>
+              <field name="product_id" readonly="state not in ('draft', 'planned')" options="{'no_create': True}"/><field name="kind" widget="radio" readonly="state not in ('draft', 'planned')"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+            </group>
+            <group>
+              <field name="units" readonly="state not in ('draft', 'planned')"/><field name="kerf_mm" readonly="state not in ('draft', 'planned')"/>
+              <field name="trim_mm" readonly="state not in ('draft', 'planned')"/><field name="keep_mm" readonly="state not in ('draft', 'planned')" invisible="kind != 'bar'"/>
+              <field name="released_by" invisible="not released_by"/><field name="done_by" invisible="not done_by"/><field name="done_at" invisible="not done_at"/>
+            </group>
+          </group>
+          <group string="Result" invisible="not bar_ids">
+            <group><field name="new_count"/><field name="old_count"/><field name="yield_pct"/></group>
+            <group><field name="stock_total"/><field name="parts_total"/><field name="kept_total" invisible="kind != 'bar'"/><field name="loss_total"/></group>
+          </group>
+          <notebook>
+            <page string="Pieces" name="pieces">
+              <field name="piece_ids" readonly="state not in ('draft', 'planned')"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="length_mm"/><field name="width_mm" column_invisible="parent.kind != 'sheet'"/><field name="quantity"/><field name="may_turn" column_invisible="parent.kind != 'sheet'"/></list></field>
+            </page>
+            <page string="Bars or sheets to use" name="stock">
+              <field name="stock_ids" readonly="state not in ('draft', 'planned')"><list editable="bottom"><field name="is_offcut"/><field name="lot_id" options="{'no_create': True}"/><field name="length_mm"/><field name="width_mm" column_invisible="parent.kind != 'sheet'"/><field name="available"/><field name="name" optional="hide"/></list></field>
+              <p class="text-muted">Enter zero for as many as needed. Offcuts are used first when that saves new material.</p>
+            </page>
+            <page string="Plan" name="plan" invisible="not bar_ids">
+              <field name="drawing"/>
+              <field name="bar_ids"><list create="0" delete="0" edit="0"><field name="number"/><field name="is_offcut"/><field name="lot_id" optional="show"/><field name="length_mm"/><field name="width_mm" column_invisible="parent.kind != 'sheet'"/><field name="summary"/><field name="kept" column_invisible="parent.kind != 'bar'"/></list></field>
+            </page>
+          </notebook>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="cutting_list" model="ir.ui.view">
+    <field name="name">jakh.fabrication.cutting.list</field>
+    <field name="model">jakh.fabrication.cutting</field>
+    <field name="arch" type="xml">
+      <list decoration-muted="state == 'cancelled'" decoration-warning="missing"><field name="missing" column_invisible="True"/><field name="name"/><field name="title"/><field name="product_id"/><field name="release_id" optional="show"/><field name="project_id" optional="hide"/><field name="new_count"/><field name="old_count" optional="show"/><field name="yield_pct"/><field name="state" widget="badge" decoration-success="state == 'done'"/></list>
+    </field>
+  </record>
+  <record id="cutting_search" model="ir.ui.view">
+    <field name="name">jakh.fabrication.cutting.search</field>
+    <field name="model">jakh.fabrication.cutting</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name" filter_domain="['|', ('name', 'ilike', self), ('title', 'ilike', self)]"/><field name="product_id"/><field name="release_id"/><field name="project_id"/>
+        <filter name="open" string="Not cut yet" domain="[('state', 'in', ('draft', 'planned', 'released'))]"/><filter name="workshop" string="In the workshop" domain="[('state', '=', 'released')]"/><separator/>
+        <filter name="by_product" string="Material" context="{'group_by': 'product_id'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_cuttings" model="ir.actions.act_window">
+    <field name="name">Cutting plans</field>
+    <field name="res_model">jakh.fabrication.cutting</field>
+    <field name="view_mode">list,form,pivot,graph</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No cutting plan yet</p><p>List the pieces of one unit and the bars or sheets you have. The system divides them and uses offcuts first.</p></field>
+  </record>
+  <menuitem id="menu_cuttings" name="Cutting plans" parent="menu_workshop" action="action_cuttings" sequence="4" groups="group_viewer,mrp.group_mrp_user"/>
+  <record id="release_form_workshop_tools" model="ir.ui.view">
+    <field name="name">jakh.fabrication.release.form.workshop.tools</field>
+    <field name="model">jakh.fabrication.release</field>
+    <field name="inherit_id" ref="release_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header/button[@name='action_rework']" position="before">
+        <button name="action_print_labels" type="object" string="Print unit labels" invisible="state not in ('work', 'released')" groups="stock.group_stock_user,mrp.group_mrp_user,jakh_core.group_quality"/>
+      </xpath>
+      <xpath expr="//notebook" position="inside">
+        <page string="Cutting plans" name="cutting" invisible="trade not in ('aluminium', 'steel', 'joinery')">
+          <field name="cutting_ids" context="{'default_release_id': id}"><list edit="0" delete="0" create="0"><field name="name"/><field name="title"/><field name="product_id"/><field name="new_count"/><field name="yield_pct"/><field name="state" widget="badge"/></list></field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

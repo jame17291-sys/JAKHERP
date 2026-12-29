@@ -7,6 +7,8 @@ One person proposes what happens and another one approves it. Then the goods and
 - Return for replacement: the goods go back and a new receipt waits for the replacement. Its arrival closes the case. If it never
   comes, the case is changed to a credit.
 - Accept as it is: an engineer or a Director takes responsibility, and the goods go to their shelf.
+- Correct it here: the goods stay in quarantine until they are corrected, and are then checked again.
+- Recycle: the goods are scrapped, and the material that is recovered enters the store without value.
 - Scrap: the company bears the loss, so Finance or a Director approves it. The native scrap movement posts it.
 
 Damage that is found later in the store starts here as well: the goods are first moved to quarantine.
@@ -25,14 +27,18 @@ from .quality_points import _QUALITY_MOVE
 
 REPORTERS = ['group_quality', 'group_storekeeper', 'group_procurement', 'group_project_manager', 'group_manager']
 DECISIONS = [('credit', 'Return to the supplier for a credit'), ('replace', 'Return to the supplier for a replacement'),
-             ('concession', 'Accept as it is'), ('scrap', 'Scrap at our cost')]
+             ('rework', 'Correct it here, then check again'), ('concession', 'Accept as it is'),
+             ('recycle', 'Scrap and recycle the material'), ('scrap', 'Throw away at our cost')]
 # Who approves each decision. The person who proposed it never does.
 APPROVERS = {'credit': ['group_procurement', 'group_manager'], 'replace': ['group_procurement', 'group_manager'],
-             'concession': ['group_technical', 'group_manager'], 'scrap': ['group_finance', 'group_manager']}
+             'rework': ['group_quality', 'group_technical', 'group_manager'], 'concession': ['group_technical', 'group_manager'],
+             'recycle': ['group_finance', 'group_manager'], 'scrap': ['group_finance', 'group_manager']}
 BUYERS = ['group_procurement', 'group_manager']
 SENDERS = ['group_storekeeper', 'group_procurement', 'group_manager']
 FINANCE = ['group_finance', 'group_ap_clerk', 'group_manager']
-OPEN = ('open', 'proposed', 'return', 'settling')
+CORRECTORS = ['group_quality', 'group_storekeeper', 'group_technical', 'group_manager']
+SCRAPPED = ('scrap', 'recycle')
+OPEN = ('open', 'proposed', 'return', 'rework', 'settling')
 
 
 class ResCompany(models.Model):
@@ -83,7 +89,7 @@ class QualityRejection(models.Model):
     evidence_ids = fields.Many2many('ir.attachment', 'jakh_quality_rejection_file_rel', 'rejection_id', 'attachment_id',
                                     string='Photos and documents')
     state = fields.Selection([('draft', 'Draft'), ('open', 'Decision needed'), ('proposed', 'Waiting for approval'), ('return', 'To send back'),
-                              ('settling', 'With the supplier'), ('done', 'Closed')], default='draft', required=True, readonly=True,
+                              ('rework', 'Being corrected'), ('settling', 'With the supplier'), ('done', 'Closed')], default='draft', required=True, readonly=True,
                              copy=False, tracking=True, string='Status', index=True)
     due_date = fields.Date(string='Decide before', readonly=True, copy=False)
     late = fields.Boolean(compute='_compute_late', search='_search_late')
@@ -107,7 +113,11 @@ class QualityRejection(models.Model):
                                    help='What the supplier had billed and is no longer owed, in the unit of the order.')
     credit_ids = fields.One2many('account.move', 'jakh_quality_rejection_id', string='Credit notes', readonly=True,
                                  groups='account.group_account_invoice,account.group_account_readonly,jakh_core.group_finance,jakh_core.group_ap_clerk')
-    settlement = fields.Selection([('return', 'To send back'), ('credit_due', 'Credit note to prepare'), ('credit_draft', 'Credit note to post'),
+    recovery_ids = fields.One2many('jakh.quality.recovery', 'rejection_id', string='Recovered material', readonly=True)
+    recheck_ids = fields.One2many('jakh.quality.check', 'corrected_id', string='Checks after correction', readonly=True)
+    correction = fields.Text(string='What was corrected', copy=False)
+    settlement = fields.Selection([('return', 'To send back'), ('rework', 'Being corrected'), ('checked_again', 'Checked again'),
+                                   ('recovery', 'Material to recover'), ('recovered', 'Material recovered'), ('credit_due', 'Credit note to prepare'), ('credit_draft', 'Credit note to post'),
                                    ('replacement', 'Waiting for the replacement'), ('not_billed', 'Nothing had been billed'),
                                    ('credited', 'Credited'), ('replaced', 'Replaced'), ('accepted', 'Accepted'), ('scrapped', 'Scrapped')],
                                   compute='_compute_settlement', compute_sudo=True)
@@ -157,16 +167,18 @@ class QualityRejection(models.Model):
             arrived = row.stock_move_ids.filtered(lambda move: move.state == 'done' and move.location_id.usage == 'supplier')
             row.replaced_quantity = sum(line.quantity_product_uom for line in arrived.move_line_ids)
             row.settlement = False
-            if row.state == 'return':
-                row.settlement = 'return'
+            if row.state in ('return', 'rework'):
+                row.settlement = row.state
             elif row.state in ('settling', 'done'):
                 if row.decision == 'replace':
                     row.settlement = 'replaced' if row.uom_id.compare(row.replaced_quantity, row.quantity) >= 0 else 'replacement'
                 elif row.decision == 'credit':
                     row.settlement = ('not_billed' if not row.credit_quantity else 'credited' if row._to_credit() <= 0
                                       else 'credit_draft' if row.credit_ids.filtered(lambda bill: bill.state == 'draft') else 'credit_due')
+                elif row.recovery_ids:
+                    row.settlement = 'recovered' if set(row.recovery_ids.mapped('state')) == {'done'} else 'recovery'
                 else:
-                    row.settlement = {'concession': 'accepted', 'scrap': 'scrapped'}.get(row.decision)
+                    row.settlement = {'concession': 'accepted', 'scrap': 'scrapped', 'rework': 'checked_again'}.get(row.decision)
 
     def _to_credit(self, drafts=False):
         """What the supplier still has to credit, in the unit of the order."""
@@ -184,7 +196,7 @@ class QualityRejection(models.Model):
     @api.model_create_multi
     def create(self, values_list):
         refuse_read_only(self.env)
-        require_role(self.env, REPORTERS)
+        self._require(REPORTERS)
         # A new form sends every field it shows, empty ones too.
         values_list = [{key: value for key, value in values.items() if value or key in self._found} for values in values_list]
         if any(set(values) - self._found - {'company_id'} for values in values_list) or has_server_defaults(
@@ -206,9 +218,9 @@ class QualityRejection(models.Model):
         plain = {'message_follower_ids', 'activity_ids', 'message_ids'}
         allowed = {'draft': self._found, 'open': {'decision', 'decision_reason', 'split_quantity', 'evidence_ids', 'project_id', 'case_id'},
                    'proposed': {'refusal', 'evidence_ids', 'case_id', 'project_id'}, 'return': {'delivery_reference', 'evidence_ids', 'case_id', 'project_id'},
-                   'settling': {'evidence_ids', 'case_id', 'project_id'}, 'done': {'case_id', 'project_id'}}
+                   'rework': {'correction', 'evidence_ids', 'case_id', 'project_id'}, 'settling': {'evidence_ids', 'case_id', 'project_id'}, 'done': {'case_id', 'project_id'}}
         if set(values) - plain:
-            require_role(self.env, REPORTERS + ['group_technical', 'group_finance'])
+            self._require(REPORTERS + ['group_technical', 'group_finance'])
         for row in self:
             if set(values) - plain - allowed[row.state]:
                 raise UserError(_('This cannot be changed at this stage.'))
@@ -242,6 +254,9 @@ class QualityRejection(models.Model):
     def _set(self, **values):
         super(QualityRejection, self.sudo()).write(values)
 
+    def _require(self, roles):
+        require_role(self.env, roles)
+
     def _log(self, step, **details):
         for row in self:
             self.env['jakh.audit.event']._append(row.company_id, 'quality_rejection.' + step, row, {
@@ -259,7 +274,7 @@ class QualityRejection(models.Model):
         row = self._new({
             'company_id': source.company_id.id, 'check_id': source.id, 'product_id': source.product_id.id, 'lot_id': source.lot_id.id,
             'owner_id': source.owner_id.id, 'quantity': quantity, 'location_id': place.id, 'warehouse_id': source.warehouse_id.id,
-            'receipt_move_id': source.receipt_line_id.move_id.id, 'project_id': source.project_id.id, 'cause': source.cause, 'note': source.note,
+            'receipt_move_id': source.receipt_line_id.move_id.id if source.stage == 'receipt' else False, 'project_id': source.project_id.id, 'cause': source.cause, 'note': source.note,
             'state': 'open', 'due_date': fields.Date.context_today(source) + timedelta(days=source.point_id.days_to_decide)})
         files = [file.copy({'res_model': row._name, 'res_id': row.id}).id for file in source.evidence_ids]
         row._set(evidence_ids=[Command.set(files)])
@@ -304,7 +319,7 @@ class QualityRejection(models.Model):
         """Shared start of every action: one record, the right person, the right moment."""
         self.ensure_one()
         refuse_read_only(self.env)
-        require_role(self.env, roles)
+        self._require(roles)
         self.check_access('read')
         lock_records(self.sudo(), touch=True)
         if self.state != state:
@@ -358,10 +373,13 @@ class QualityRejection(models.Model):
         if row.cause == 'missing' and row.decision == 'concession':
             raise UserError(_('Missing goods cannot be accepted.'))
 
+    def _approver_groups(self):
+        return APPROVERS[self.decision]
+
     def _approvers(self):
         self.ensure_one()
         people = self.env['res.users'].sudo()
-        for name in APPROVERS[self.decision]:
+        for name in self._approver_groups():
             group = self.env.ref('jakh_core.' + name).sudo()
             people = group.user_ids.filtered(lambda user: user.active and not user.share and self.company_id in user.company_ids
                                              and self.with_user(user)._may_approve())
@@ -373,7 +391,7 @@ class QualityRejection(models.Model):
         self.ensure_one()
         user = self.env.user
         return bool(self.decision) and user != self.proposed_by and not (user.jakh_access_managed and user.jakh_access_readonly) and any(
-            user.has_group('jakh_core.' + name) for name in APPROVERS[self.decision])
+            user.has_group('jakh_core.' + name) for name in self._approver_groups())
 
     def action_approve(self):
         for row in self:
@@ -427,7 +445,44 @@ class QualityRejection(models.Model):
         self._quality_move(row.quantity, row.location_id, target, jakh_quality_rejection_id=row.id)._trigger_assign()
         self._close()
 
+    def _carry_out_rework(self):
+        self._set(state='rework')
+        self._remind(_('Correct rejected goods'), self._senders())
+
+    def action_corrected(self):
+        """The goods are checked again by the same rule, from where they are."""
+        for row in self:
+            row._step('rework', CORRECTORS, _('These goods are not being corrected.'))
+            if not (row.correction or '').strip():
+                raise UserError(_('Describe what was corrected.'))
+            source = row.sudo()
+            earlier = source.check_id
+            stage = earlier.stage or 'receipt'
+            point = self.env['jakh.quality.point']._find(stage, source.company_id, source.product_id, source.partner_id) or earlier.point_id
+            if not point:
+                raise UserError(_('No quality control point covers these goods, so nobody can check them again.'))
+            self.env['jakh.quality.check'].with_user(self.env.uid)._start(point, {
+                'product_id': source.product_id.id, 'lot_id': source.lot_id.id, 'owner_id': source.owner_id.id, 'quantity': source.quantity,
+                'partner_id': source.partner_id.id, 'project_id': source.project_id.id, 'warehouse_id': source.warehouse_id.id,
+                'receipt_line_id': earlier.receipt_line_id.id, 'purchase_line_id': source.purchase_line_id.id,
+                'hold_location_id': source.location_id.id, 'target_location_id': (earlier.target_location_id or source.source_location_id).id,
+                'previous_id': earlier.id, 'corrected_id': source.id, **row._recheck_values()})
+            row._close()
+        return True
+
+    def _recheck_values(self):
+        return {}
+
+    def _carry_out_recycle(self):
+        self._write_off()
+        self._set(state='settling')
+        self.env['jakh.quality.recovery']._open(self, 'recycle')
+
     def _carry_out_scrap(self):
+        self._write_off()
+        self._close()
+
+    def _write_off(self):
         row = self.sudo()
         company = row.company_id
         move = self._quality_move(row.quantity, row.location_id, company.scrap_location_id, is_scrap=True, jakh_quality_rejection_id=row.id)
@@ -436,7 +491,6 @@ class QualityRejection(models.Model):
                 and journal.state != 'posted'):
             raise UserError(_('Set an expense account on the scrap location before posting this cost.'))
         self._set(loss_amount=loss)
-        self._close()
 
     def _carry_out_credit(self):
         self._set(state='return')
@@ -580,8 +634,8 @@ class QualityRejection(models.Model):
     def _settle(self):
         """Close what the supplier has settled. Called when a replacement arrives or a credit note is posted."""
         for row in self.sudo().filtered(lambda item: item.state == 'settling'):
-            row.invalidate_recordset(['settlement', 'replaced_quantity'])
-            if row.settlement in ('replaced', 'credited'):
+            row.invalidate_recordset(['settlement', 'replaced_quantity', 'recovery_ids'])
+            if row.settlement in ('replaced', 'credited', 'recovered'):
                 row.with_env(self.env)._close()
 
     def action_open_receipt(self):
@@ -595,6 +649,14 @@ class QualityRejection(models.Model):
     def action_open_check(self):
         self.ensure_one()
         return form_action(self.check_id)
+
+    def action_open_recovery(self):
+        self.ensure_one()
+        return form_action(self.recovery_ids[-1:])
+
+    def action_open_rechecks(self):
+        self.ensure_one()
+        return self._open_records('jakh.quality.check', self.recheck_ids, _('Quality checks'))
 
     def action_corrective(self):
         """A non-conformance report for the supplier, filled in from this record."""

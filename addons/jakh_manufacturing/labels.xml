@@ -1,0 +1,85 @@
+<odoo>
+  <record id="paper_label" model="report.paperformat">
+    <field name="name">Workshop label 100 × 60 mm</field><field name="format">custom</field><field name="page_width">100</field><field name="page_height">60</field><field name="orientation">Portrait</field>
+    <field name="margin_top">3</field><field name="margin_bottom">3</field><field name="margin_left">3</field><field name="margin_right">3</field><field name="header_line" eval="False"/><field name="header_spacing">0</field><field name="dpi">96</field>
+  </record>
+  <template id="label_box">
+    <div t-attf-style="page-break-inside:avoid;#{'' if last else 'page-break-after:always;'}font-family:sans-serif;color:#000" t-att-dir="'rtl' if o.env.lang == 'ar_001' else 'ltr'">
+      <table style="width:100%;border:0"><tr>
+        <td style="width:40mm;vertical-align:top;border:0;padding:0"><img t-att-src="o._jakh_label_image()" style="width:38mm;height:38mm" alt="QR"/></td>
+        <td style="vertical-align:top;border:0;padding:0 2mm;font-size:12px;line-height:1.3"><t t-out="0"/></td>
+      </tr></table>
+    </div>
+  </template>
+  <template id="lot_label">
+    <t t-call="web.basic_layout"><t t-foreach="docs" t-as="o">
+      <t t-set="facts" t-value="o._jakh_label_facts()"/>
+      <t t-call="jakh_manufacturing.label_box"><t t-set="last" t-value="o_last"/>
+        <div style="font-size:20px;font-weight:bold"><bdi t-field="o.name"/></div>
+        <div t-if="facts['mark']" style="font-size:15px;font-weight:bold"><bdi t-out="facts['mark']"/></div>
+        <div t-field="o.product_id"/><div t-if="facts['drawing']"><bdi t-out="facts['drawing']"/></div><div t-if="facts['project']" t-out="facts['project']"/>
+        <div t-if="facts['mass']"><bdi><t t-out="'%g' % facts['mass']"/> kg</bdi></div><div t-field="o.company_id" t-if="o.company_id"/>
+      </t>
+    </t></t>
+  </template>
+  <template id="tool_label">
+    <t t-call="web.basic_layout"><t t-foreach="docs" t-as="o">
+      <t t-call="jakh_manufacturing.label_box"><t t-set="last" t-value="o_last"/>
+        <div style="font-size:22px;font-weight:bold"><bdi t-field="o.code"/></div><div style="font-size:15px" t-field="o.name"/><div t-field="o.kind"/><div t-field="o.place"/><div t-field="o.company_id"/>
+      </t>
+    </t></t>
+  </template>
+  <template id="centre_label">
+    <t t-call="web.basic_layout"><t t-foreach="docs" t-as="o">
+      <t t-call="jakh_manufacturing.label_box"><t t-set="last" t-value="o_last"/><div style="font-size:22px;font-weight:bold" t-field="o.name"/><div t-if="o.code"><bdi t-field="o.code"/></div></t>
+    </t></t>
+  </template>
+  <template id="place_label">
+    <t t-call="web.basic_layout"><t t-foreach="docs" t-as="o">
+      <t t-call="jakh_manufacturing.label_box"><t t-set="last" t-value="o_last"/><div style="font-size:18px;font-weight:bold" t-field="o.complete_name"/></t>
+    </t></t>
+  </template>
+  <template id="job_card">
+    <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
+      <div class="page" t-att-dir="'rtl' if o.env.lang == 'ar_001' else 'ltr'">
+        <table style="width:100%;border:0"><tr>
+          <td style="border:0"><h2>Job card · <bdi t-field="o.name"/></h2><p style="font-size:16px"><span t-field="o.product_id"/> · <strong><span t-field="o.product_qty"/> <span t-field="o.uom_id"/></strong></p>
+            <p t-if="o.lot_producing_ids">Lots: <bdi t-out="', '.join(o.lot_producing_ids.mapped('name'))"/></p></td>
+          <td style="border:0;width:40mm"><img t-att-src="o._jakh_label_image()" style="width:36mm;height:36mm" alt="QR"/></td>
+        </tr></table>
+        <table class="table table-sm">
+          <thead><tr><th>Operation</th><th>Work centre</th><th>Planned start</th><th>Minutes</th><th>Scan to open</th></tr></thead>
+          <tbody><tr t-foreach="o.workorder_ids" t-as="work" style="page-break-inside:avoid">
+            <td><strong t-field="work.name"/><div t-if="work.operation_id.jakh_instructions" t-field="work.operation_id.jakh_instructions"/></td><td><span t-field="work.workcenter_id"/></td><td><span t-if="work.leave_id" t-field="work.date_start"/></td>
+            <td><t t-out="round(work.duration_expected)"/></td><td><img t-att-src="work._jakh_label_image()" style="width:24mm;height:24mm" alt="QR"/></td>
+          </tr></tbody>
+        </table>
+        <table class="table table-sm"><thead><tr><th>Material</th><th class="text-end">Quantity</th></tr></thead>
+          <tbody><tr t-foreach="o.move_raw_ids.filtered(lambda move: move.state != 'cancel')" t-as="move"><td><span t-field="move.product_id"/></td><td class="text-end"><span t-field="move.product_uom_qty"/> <span t-field="move.uom_id"/></td></tr></tbody></table>
+      </div>
+    </t></t></t>
+  </template>
+  <template id="cutting_sheet">
+    <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
+      <div class="page" t-att-dir="'rtl' if o.env.lang == 'ar_001' else 'ltr'">
+        <h2>Cutting plan · <bdi t-field="o.name"/></h2>
+        <p><span t-field="o.title"/> · <span t-field="o.product_id"/><t t-if="o.release_id"> · <bdi t-field="o.release_id"/></t></p>
+        <table class="table table-sm"><thead><tr><th>Saw blade (mm)</th><th>Trim at each edge (mm)</th><th>New bars or sheets</th><th>Offcuts used</th><th>Material used well (%)</th></tr></thead>
+          <tbody><tr><td><span t-field="o.kerf_mm"/></td><td><span t-field="o.trim_mm"/></td><td><span t-field="o.new_count"/></td><td><span t-field="o.old_count"/></td><td><span t-field="o.yield_pct"/></td></tr></tbody></table>
+        <div t-foreach="o._patterns()" t-as="pattern" style="page-break-inside:avoid;margin-bottom:12px">
+          <div style="font-size:12px"><strong>No. <bdi t-out="', '.join(str(number) for number in pattern[0])"/></strong> · <bdi t-out="pattern[1]._caption(len(pattern[0]))"/></div>
+          <t t-out="pattern[1]._picture()"/>
+        </div>
+        <p style="margin-top:20px">Cut by: ______________________ &#160; Date: ______________</p>
+      </div>
+    </t></t></t>
+  </template>
+  <record id="print_lot_labels" model="ir.actions.report"><field name="name">Unit labels (QR)</field><field name="model">stock.lot</field><field name="binding_model_id" ref="stock.model_stock_lot"/><field name="binding_type">report</field><field name="report_type">qweb-pdf</field><field name="report_name">jakh_manufacturing.lot_label</field><field name="paperformat_id" ref="paper_label"/></record>
+  <record id="print_tool_labels" model="ir.actions.report"><field name="name">Tool labels (QR)</field><field name="model">jakh.fabrication.tool</field><field name="binding_model_id" ref="model_jakh_fabrication_tool"/><field name="binding_type">report</field><field name="report_type">qweb-pdf</field><field name="report_name">jakh_manufacturing.tool_label</field><field name="paperformat_id" ref="paper_label"/></record>
+  <record id="print_centre_labels" model="ir.actions.report"><field name="name">Work centre labels (QR)</field><field name="model">mrp.workcenter</field><field name="binding_model_id" ref="mrp.model_mrp_workcenter"/><field name="binding_type">report</field><field name="report_type">qweb-pdf</field><field name="report_name">jakh_manufacturing.centre_label</field><field name="paperformat_id" ref="paper_label"/></record>
+  <record id="print_place_labels" model="ir.actions.report"><field name="name">Storage place labels (QR)</field><field name="model">stock.location</field><field name="binding_model_id" ref="stock.model_stock_location"/><field name="binding_type">report</field><field name="report_type">qweb-pdf</field><field name="report_name">jakh_manufacturing.place_label</field><field name="paperformat_id" ref="paper_label"/></record>
+  <record id="print_job_card" model="ir.actions.report"><field name="name">Job card (QR)</field><field name="model">mrp.production</field><field name="binding_model_id" ref="mrp.model_mrp_production"/><field name="binding_type">report</field><field name="report_type">qweb-pdf</field><field name="report_name">jakh_manufacturing.job_card</field><field name="paperformat_id" ref="jakh_operations.paperformat_construction_control"/></record>
+  <record id="print_cutting" model="ir.actions.report"><field name="name">Cutting plan</field><field name="model">jakh.fabrication.cutting</field><field name="binding_model_id" ref="model_jakh_fabrication_cutting"/><field name="binding_type">report</field><field name="report_type">qweb-pdf</field><field name="report_name">jakh_manufacturing.cutting_sheet</field><field name="paperformat_id" ref="jakh_operations.paperformat_construction_control"/></record>
+  <record id="action_screen" model="ir.actions.client"><field name="name">Workshop screen</field><field name="tag">jakh_workshop_screen</field><field name="path">workshop</field></record>
+  <menuitem id="menu_screen" name="Workshop screen" parent="menu_workshop" action="action_screen" sequence="1" groups="mrp.group_mrp_user"/>
+</odoo>

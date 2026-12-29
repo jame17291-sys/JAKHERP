@@ -63,6 +63,12 @@ class Dashboard(models.AbstractModel):
             'stopped': _('Work centres stopped now'),
             'operations': _('Operations ready to start'),
             'running': _('Operations in progress'),
+            'tools': _('Moulds and tools to service'),
+            'tests': _('Strength tests due'),
+            'curing_failed': _('Units with a failed strength test'),
+            'designs': _('Standard designs to approve'),
+            'concessions': _('Units to accept as they are'),
+            'operation_checks': _('Workshop checks waiting'),
         }
         rows = {
             'making': (RELEASE, [('state', '=', 'work')], batch),
@@ -91,6 +97,13 @@ class Dashboard(models.AbstractModel):
             'stopped': ('jakh.fabrication.stoppage', [('ended_on', '=', False)], M + 'action_stoppages'),
             'operations': ('mrp.workorder', [('state', '=', 'ready')], 'mrp.mrp_workorder_todo'),
             'running': ('mrp.workorder', [('state', '=', 'progress')], 'mrp.mrp_workorder_todo'),
+            'tools': ('jakh.fabrication.tool', [('state', '=', 'ready'), ('due', '=', True)], M + 'action_tools'),
+            'tests': ('jakh.curing.test', [('state', '=', 'waiting'), ('curing_id.state', 'in', ('curing', 'failed')),
+                                           ('due_at', '<=', fields.Datetime.now())], M + 'action_curing_tests'),
+            'curing_failed': ('jakh.curing', [('state', '=', 'failed')], M + 'action_curings'),
+            'designs': ('mrp.bom', [('jakh_method', 'in', ('order', 'stock')), ('design_state', '=', 'review')], M + 'action_designs'),
+            'concessions': ('jakh.fabrication.concession', [('state', '=', 'requested')], M + 'action_concessions'),
+            'operation_checks': ('jakh.quality.check', [('state', '=', 'waiting'), ('stage', 'in', ('operation', 'finished'))], M + 'action_workshop_checks'),
         }
         return [(labels[key], *rows[key]) for key in keys]
 
@@ -104,7 +117,7 @@ class Dashboard(models.AbstractModel):
     @api.model
     def _jakh_role_centre_quality_docs(self, period):
         return self._with_fabrication(super()._jakh_role_centre_quality_docs(period), 'components', 'to_inspect', 'receiving', 'to_rework',
-                                      'notices', 'recalled')
+                                      'operation_checks', 'tests', 'curing_failed', 'notices', 'recalled')
 
     @api.model
     def _jakh_role_centre_stores(self, period):
@@ -124,11 +137,11 @@ class Dashboard(models.AbstractModel):
 
     @api.model
     def _jakh_role_centre_projects(self, period):
-        return self._with_fabrication(super()._jakh_role_centre_projects(period), 'review', 'change', 'rework', 'sharing', 'site', 'late')
+        return self._with_fabrication(super()._jakh_role_centre_projects(period), 'review', 'change', 'designs', 'concessions', 'rework', 'sharing', 'site', 'late')
 
     @api.model
     def _jakh_role_centre_leadership(self, period):
-        return self._with_fabrication(super()._jakh_role_centre_leadership(period), 'late', 'notices', 'recalled')
+        return self._with_fabrication(super()._jakh_role_centre_leadership(period), 'concessions', 'late', 'notices', 'recalled')
 
     @api.model
     def _jakh_role_centre_procurement(self, period):
@@ -136,7 +149,8 @@ class Dashboard(models.AbstractModel):
 
     @api.model
     def _jakh_role_centre_site(self, period):
-        return self._with_fabrication(super()._jakh_role_centre_site(period), 'site')
+        engineer = ('designs', 'concessions', 'curing_failed') if self.env.user.has_group('jakh_core.group_technical') else ()
+        return self._with_fabrication(super()._jakh_role_centre_site(period), *engineer, 'site')
 
     @api.model
     def _jakh_role_centre_production(self, period):
@@ -172,7 +186,8 @@ class Dashboard(models.AbstractModel):
             chart = {'key': 'quality', 'label': _('Units passed and rejected by month'), 'kind': 'bars', 'unit': 'count', 'series': self._jakh_monthly_series([
                 (_('Passed'), lots, scope + passed, 'create_date', 'quantity', 1),
                 (_('Rejected'), lots, scope + [('result', '=', 'reject')], 'create_date', 'quantity', 1)], period)}
-            keys = ['late', 'components', 'to_inspect', 'to_replace', 'to_rework', 'change', 'stopped', 'away', 'notices', 'recalled']
+            keys = ['late', 'components', 'to_inspect', 'to_replace', 'to_rework', 'operation_checks', 'curing_failed', 'tools', 'change', 'stopped', 'away',
+                    'notices', 'recalled']
         return {
             'kpis': [kpi for kpi in kpis if kpi], 'gauges': gauges, 'chart': chart,
             'reminders': self._jakh_reminders(self._fabrication_rows(*keys), scope),

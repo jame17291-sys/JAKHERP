@@ -1,0 +1,120 @@
+<odoo>
+  <record id="tool_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.tool.form</field>
+    <field name="model">jakh.fabrication.tool</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_service" type="object" string="Start its service" class="btn-primary" invisible="not id or state != 'ready'" groups="jakh_manufacturing.group_production,jakh_core.group_manager"/>
+          <button name="action_service" type="object" string="Open its service" class="btn-primary" invisible="state != 'service'" groups="jakh_manufacturing.group_production,jakh_core.group_manager"/>
+          <button name="action_retire" type="object" string="Take out of use" invisible="not id or state == 'retired'" groups="jakh_manufacturing.group_production,jakh_core.group_manager" confirm="Take this tool out of use? Its history stays."/>
+          <button name="action_return_to_use" type="object" string="Use it again" invisible="state != 'retired'" groups="jakh_manufacturing.group_production,jakh_core.group_manager"/>
+          <button name="%(jakh_manufacturing.print_tool_labels)d" type="action" string="Print its label" invisible="not id"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <field name="due" invisible="1"/><field name="worn" invisible="1"/><field name="occupied" invisible="1"/>
+          <div class="alert alert-warning" role="status" invisible="not due or state != 'ready'">This tool needs its service.</div>
+          <div class="alert alert-warning" role="status" invisible="not worn or state == 'retired'">This tool passed its expected life. Check it, or take it out of use.</div>
+          <div class="alert alert-info" role="status" invisible="not occupied">A unit is still curing in this mould.</div>
+          <div class="oe_title"><h1><field name="name" placeholder="For example: column mould 600 × 600"/></h1></div>
+          <group>
+            <group>
+              <field name="code"/><field name="kind"/><field name="product_ids" widget="many2many_tags" options="{'no_create': True}"/>
+              <field name="workcenter_id" options="{'no_create': True}"/><field name="place"/><field name="responsible_id" options="{'no_create': True}"/>
+              <field name="company_id" groups="base.group_multi_company"/>
+            </group>
+            <group>
+              <field name="units_per_use"/><field name="acquired_on"/><field name="opening_uses" readonly="use_ids"/><field name="life"/>
+              <field name="service_every"/><field name="service_days"/><field name="stop_when_due"/>
+            </group>
+          </group>
+          <group string="Wear">
+            <group><field name="uses"/><field name="uses_since"/><field name="uses_left" invisible="not service_every"/></group>
+            <group><field name="last_service_on"/><field name="next_service_on" invisible="not next_service_on"/></group>
+          </group>
+          <notebook>
+            <page string="Services" name="services"><field name="service_ids"><list create="0" delete="0" edit="0"><field name="done_on"/><field name="work"/><field name="uses_at"/><field name="done_by"/><field name="state" widget="badge"/></list></field></page>
+            <page string="Uses" name="uses"><field name="use_ids"><list create="0" delete="0" edit="0"><field name="create_date" string="Used on"/><field name="production_id" groups="mrp.group_mrp_user,stock.group_stock_user"/><field name="product_id"/><field name="units"/><field name="times"/><field name="used_by"/></list></field></page>
+            <page string="Photos and remarks" name="files"><group><field name="photo_ids" widget="many2many_binary"/><field name="note"/></group></page>
+          </notebook>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="tool_list" model="ir.ui.view">
+    <field name="name">jakh.fabrication.tool.list</field>
+    <field name="model">jakh.fabrication.tool</field>
+    <field name="arch" type="xml">
+      <list decoration-warning="due and state == 'ready'" decoration-muted="state == 'retired'">
+        <field name="code"/><field name="name"/><field name="kind"/><field name="workcenter_id" optional="show"/><field name="place" optional="show"/>
+        <field name="uses"/><field name="uses_left" optional="show" invisible="not service_every"/><field name="next_service_on" optional="show"/>
+        <field name="service_every" column_invisible="True"/>
+        <field name="due" widget="boolean" string="Service is due"/><field name="occupied" optional="show"/><field name="state" widget="badge" decoration-success="state == 'ready'" decoration-warning="state == 'service'"/>
+      </list>
+    </field>
+  </record>
+  <record id="tool_search" model="ir.ui.view">
+    <field name="name">jakh.fabrication.tool.search</field>
+    <field name="model">jakh.fabrication.tool</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name" filter_domain="['|', ('code', 'ilike', self), ('name', 'ilike', self)]"/><field name="product_ids"/><field name="workcenter_id"/><field name="place"/>
+        <filter name="due" string="Service is due" domain="[('due', '=', True), ('state', '=', 'ready')]"/>
+        <filter name="curing" string="Holds a unit that cures" domain="[('occupied', '=', True)]"/><separator/>
+        <filter name="ready" string="Ready" domain="[('state', '=', 'ready')]"/><filter name="service" string="Being serviced" domain="[('state', '=', 'service')]"/>
+        <separator/><filter name="inactive" string="Archived" domain="[('active', '=', False)]"/><separator/>
+        <filter name="by_kind" string="Type" context="{'group_by': 'kind'}"/><filter name="by_centre" string="Work centre" context="{'group_by': 'workcenter_id'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_tools" model="ir.actions.act_window">
+    <field name="name">Moulds and tools</field>
+    <field name="res_model">jakh.fabrication.tool</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No mould or tool yet</p><p>Give each mould a number and print its label. The system counts its uses and says when it needs a service.</p></field>
+  </record>
+  <menuitem id="menu_tools" name="Moulds and tools" parent="menu_workshop" action="action_tools" sequence="6" groups="group_viewer,mrp.group_mrp_user"/>
+  <record id="tool_service_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.tool.service.form</field>
+    <field name="model">jakh.fabrication.tool.service</field>
+    <field name="arch" type="xml">
+      <form create="0" delete="0" duplicate="0">
+        <header>
+          <button name="action_done" type="object" string="Service is done" class="btn-primary" invisible="state != 'open'" groups="jakh_manufacturing.group_production,jakh_core.group_manager"/>
+          <field name="state" widget="statusbar" statusbar_visible="open,done"/>
+        </header>
+        <sheet>
+          <div class="alert alert-info" role="status" invisible="state != 'open'">Nobody can use this tool until its service is done.</div>
+          <group><group><field name="tool_id"/><field name="started_by"/></group><group><field name="done_by" invisible="not done_by"/><field name="done_on" invisible="not done_on"/><field name="uses_at" invisible="state != 'done'"/></group></group>
+          <group><field name="work" readonly="state != 'open'" placeholder="For example: cleaned, new seals, size checked"/><field name="result" widget="radio" readonly="state != 'open'"/><field name="file_ids" widget="many2many_binary" readonly="state != 'open'"/></group>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="operation_form_tool" model="ir.ui.view">
+    <field name="name">mrp.routing.workcenter.form.jakh</field>
+    <field name="model">mrp.routing.workcenter</field>
+    <field name="inherit_id" ref="mrp.mrp_routing_workcenter_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//group[@name='workorder']" position="inside"><field name="needs_tool"/><field name="curing_plan_id"/></xpath>
+      <xpath expr="//group[@name='workorder']/.." position="after"><group><field name="jakh_instructions" placeholder="What the operator must know. The workshop screen shows this text."/></group></xpath>
+    </field>
+  </record>
+  <record id="workorder_list_tool" model="ir.ui.view">
+    <field name="name">mrp.workorder.list.tool</field>
+    <field name="model">mrp.workorder</field>
+    <field name="inherit_id" ref="mrp.mrp_production_workorder_tree_editable_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='workcenter_id']" position="after"><field name="tool_id" optional="hide" readonly="state in ('done', 'cancel')" options="{'no_create': True}"/></xpath>
+    </field>
+  </record>
+  <record id="workorder_form_tool" model="ir.ui.view">
+    <field name="name">mrp.workorder.form.tool</field>
+    <field name="model">mrp.workorder</field>
+    <field name="inherit_id" ref="mrp.mrp_production_workorder_form_view_inherit"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='workcenter_id']" position="after"><field name="needs_tool" invisible="1"/><field name="tool_id" readonly="state in ('done', 'cancel')" options="{'no_create': True}"/></xpath>
+    </field>
+  </record>
+</odoo>

@@ -27,10 +27,13 @@ class QualityStock(models.AbstractModel):
     _description = 'Goods under a quality decision'
 
     def _quality_move(self, quantity, source, target, **values):
-        """One finished movement of exactly these goods. ``quantity`` is in the product's own unit."""
         self.ensure_one()
         row = self.sudo()
-        product, lot, owner = row.product_id, row.lot_id, row.owner_id
+        return self._move_goods(row.company_id, row.name, row.product_id, row.lot_id, row.owner_id, quantity, source, target, **values)
+
+    @api.model
+    def _move_goods(self, company, name, product, lot, owner, quantity, source, target, **values):
+        """One finished movement of exactly these goods. ``quantity`` is in the product's own unit."""
         # Wait for anyone who counts these goods. Odoo skips a locked row and would go below zero.
         quants = self.env['stock.quant'].sudo().search([('product_id', '=', product.id), ('location_id', '=', source.id),
                                                         ('lot_id', '=', lot.id), ('owner_id', '=', owner.id)])
@@ -40,19 +43,19 @@ class QualityStock(models.AbstractModel):
             raise UserError(_('%(place)s no longer holds this quantity. Count the stock first.', place=source.display_name))
         unit = values.pop('unit', product.uom_id)
         clean = {key: value for key, value in self.env.context.items() if not key.startswith('default_')}
-        moves = self.env['stock.move'].sudo().with_company(row.company_id).with_context(clean, _jakh_quality_move=_QUALITY_MOVE)
+        moves = self.env['stock.move'].sudo().with_company(company).with_context(clean, _jakh_quality_move=_QUALITY_MOVE)
         lines, left = [], quantity
         for quant in quants.filtered(lambda item: item.quantity > 0):
             taken = product.uom_id.round(min(left, quant.quantity))
             if product.uom_id.compare(taken, 0) > 0:
                 lines.append(Command.create({
-                    'product_id': product.id, 'uom_id': unit.id, 'company_id': row.company_id.id, 'picked': True,
+                    'product_id': product.id, 'uom_id': unit.id, 'company_id': company.id, 'picked': True,
                     'quantity': product.uom_id._compute_quantity(taken, unit, rounding_method='HALF-UP'), 'lot_id': lot.id, 'owner_id': owner.id,
                     'package_id': quant.package_id.id, 'location_id': source.id, 'location_dest_id': target.id,
                     'picking_id': values.get('picking_id')}))
                 left -= taken
         move = moves.create({
-            'product_id': product.id, 'uom_id': unit.id, 'company_id': row.company_id.id, 'origin': row.name,
+            'product_id': product.id, 'uom_id': unit.id, 'company_id': company.id, 'origin': name, 'reference': name,
             'product_uom_qty': product.uom_id._compute_quantity(quantity, unit, rounding_method='HALF-UP'),
             'location_id': source.id, 'location_dest_id': target.id, 'move_line_ids': lines, **values})
         if move.is_scrap:
@@ -92,7 +95,10 @@ class QualityCheck(models.Model):
     project_id = fields.Many2one('project.project', readonly=True, ondelete='restrict', index='btree_not_null')
     warehouse_id = fields.Many2one('stock.warehouse', string='Store', readonly=True, ondelete='restrict')
     picking_id = fields.Many2one(related='receipt_line_id.move_id.picking_id', string='Receipt', store=True)
-    receipt_line_id = fields.Many2one('stock.move.line', string='Receipt line', readonly=True, ondelete='restrict', index='btree_not_null')
+    previous_id = fields.Many2one('jakh.quality.check', string='Earlier check', readonly=True, ondelete='restrict', index='btree_not_null')
+    corrected_id = fields.Many2one('jakh.quality.rejection', string='Corrected goods', readonly=True, ondelete='restrict', index='btree_not_null')
+    first_time = fields.Boolean(string='First check', compute='_compute_first_time', store=True)
+    receipt_line_id = fields.Many2one('stock.move.line', string='Stock line', readonly=True, ondelete='restrict', index='btree_not_null')
     purchase_line_id = fields.Many2one('purchase.order.line', readonly=True, ondelete='restrict', groups='jakh_core.group_financial')
     hold_location_id = fields.Many2one('stock.location', string='Where it waits', readonly=True, ondelete='restrict')
     target_location_id = fields.Many2one('stock.location', string='Goes to when it passes', readonly=True, ondelete='restrict')
@@ -118,6 +124,7 @@ class QualityCheck(models.Model):
     rejection_count = fields.Integer(compute='_compute_rejection_count')
     _share = models.Constraint('CHECK(quantity > 0 AND rejected_quantity >= 0 AND rejected_quantity <= quantity)',
                                'The rejected quantity lies between zero and the quantity to check.')
+    dest_move_ids = fields.Many2many('stock.move', 'jakh_quality_check_dest_rel', 'check_id', 'move_id', string='Movements that wait', readonly=True)
     _editable = {'rejected_quantity', 'cause', 'note', 'evidence_ids', 'line_ids'}
     _jakh_audit_fields = ('rejected_quantity', 'cause', 'note')
 
@@ -125,6 +132,11 @@ class QualityCheck(models.Model):
     def _compute_accepted(self):
         for row in self:
             row.accepted_quantity = row.quantity - row.rejected_quantity
+
+    @api.depends('previous_id', 'corrected_id')
+    def _compute_first_time(self):
+        for row in self:
+            row.first_time = not row.previous_id and not row.corrected_id
 
     @api.depends('line_ids.outcome')
     def _compute_failed(self):
@@ -148,7 +160,8 @@ class QualityCheck(models.Model):
         if set(values) - self._editable - {'message_follower_ids', 'activity_ids', 'message_ids'}:
             raise AccessError(_('The quality check sets this itself.'))
         if set(values) & self._editable:
-            require_role(self.env, INSPECTORS)
+            for row in self:
+                row._require_inspector()
             if self.filtered(lambda row: row.state != 'waiting'):
                 raise UserError(_('This check is complete.'))
         result = super().write(values)
@@ -158,6 +171,9 @@ class QualityCheck(models.Model):
 
     def unlink(self):
         raise UserError(_('Quality checks are kept as evidence.'))
+
+    def _require_inspector(self):
+        require_role(self.env, INSPECTORS)
 
     def _set(self, **values):
         super(QualityCheck, self.sudo()).write(values)
@@ -176,6 +192,9 @@ class QualityCheck(models.Model):
         return self.sudo().browse(row.id)
 
     # ------------------------------------------------------------ decide
+
+    def _separate_person(self):
+        return self.point_id.sudo().separate_person
 
     def _check_answers(self):
         self.ensure_one()
@@ -204,13 +223,13 @@ class QualityCheck(models.Model):
     def action_complete(self):
         """Accept and reject as entered, and move both parts at once."""
         refuse_read_only(self.env)
-        require_role(self.env, INSPECTORS)
         for row in self:
+            row._require_inspector()
             row.check_access('write')
             lock_records(row, touch=True)
             if row.state != 'waiting':
                 raise UserError(_('This check is complete.'))
-            if row.point_id.sudo().separate_person and row.received_by == self.env.user:
+            if row._separate_person() and row.received_by == self.env.user:
                 raise UserError(_('You recorded this yourself. Someone else checks it.'))
             row._check_answers()
             rejected = row.rejected_quantity if not row.uom_id.is_zero(row.rejected_quantity) else 0
@@ -230,14 +249,19 @@ class QualityCheck(models.Model):
         row = self.sudo()
         if self.uom_id.compare(accepted, 0) > 0:
             receipt = row.receipt_line_id.move_id
-            move = self._quality_move(accepted, row.hold_location_id, row.target_location_id, warehouse_id=row.warehouse_id.id,
-                                      picking_type_id=receipt.picking_type_id.id, forecasted_location_id=receipt.forecasted_location_id.id)
+            # A delivery or an order that these goods were made or bought for still gets them. Once some are rejected, it may
+            # take other stock.
+            waiting = row.dest_move_ids.filtered(lambda move: move.state not in ('done', 'cancel'))
+            if rejected:
+                waiting, _free = self.env['stock.move'].sudo(), waiting.write({'procure_method': 'make_to_stock'})
+            move = self._quality_move(accepted, row.hold_location_id, row.target_location_id, move_dest_ids=[Command.set(waiting.ids)], jakh_quality_rejection_id=row.corrected_id.id,
+                                      warehouse_id=row.warehouse_id.id, picking_type_id=receipt.picking_type_id.id, forecasted_location_id=receipt.forecasted_location_id.id)
             row._set(accepted_move_id=move.id)
             move._trigger_assign()  # Whoever waits for these goods can now have them.
         if rejected:
             place = row.warehouse_id._jakh_quality_place('quarantine')
-            move = self._quality_move(rejected, row.hold_location_id, place)
-            row._set(rejected_move_id=move.id)
+            if place != row.hold_location_id:
+                row._set(rejected_move_id=self._quality_move(rejected, row.hold_location_id, place).id)
             self.env['jakh.quality.rejection']._from_check(self, rejected, place)
 
     def action_pass_selected(self):
@@ -347,7 +371,8 @@ class QualityCheckLine(models.Model):
         refuse_read_only(self.env)
         if set(values) - self._editable:
             raise AccessError(_('The questions come from the control point.'))
-        require_role(self.env, INSPECTORS)
+        for row in self.check_id:
+            row._require_inspector()
         lock_records(self.check_id, touch=True)
         if self.check_id.filtered(lambda check: check.state != 'waiting'):
             raise UserError(_('This check is complete.'))
@@ -372,6 +397,16 @@ class StockMoveLine(models.Model):
             raise UserError(_('%(goods)s: goods in a quality hold move only through their quality check or rejection.',
                               goods=held[0].product_id.display_name))
 
+    def _jakh_quality_case(self):
+        """Why these goods are checked on arrival: the moment, the partner and the project. Nothing: they are not checked."""
+        move = self.move_id
+        if move.location_id.usage != 'supplier' or lent_product(move.product_id):
+            return None
+        order_line = move.purchase_line_id
+        partner = move.picking_id.partner_id or move.partner_id or order_line.order_id.partner_id
+        return 'receipt', partner.commercial_partner_id, (
+            order_line.jakh_request_line_id.request_id.project_id or order_line.jakh_wbs_id.project_id), {'purchase_line_id': order_line.id}
+
     def _jakh_hold_for_check(self):
         """Send what must be checked to the inspection place. Returns what each line needs once it is done."""
         plan = {}
@@ -379,24 +414,28 @@ class StockMoveLine(models.Model):
             return plan
         for move, lines in self.filtered(lambda line: line.quantity > 0 and line.state not in ('done', 'cancel')).grouped('move_id').items():
             product = move.product_id
-            if (not move or move.location_id.usage != 'supplier' or move.location_dest_id.usage != 'internal' or move.is_scrap
-                    or move.is_inventory or not product.is_storable or lent_product(product)):
+            if not move or move.location_dest_id.usage != 'internal' or move.is_scrap or move.is_inventory or not product.is_storable:
                 continue
-            partner = move.picking_id.partner_id or move.partner_id
-            point = self.env['jakh.quality.point']._find('receipt', move.company_id, product, partner)
+            case = lines.sudo()._jakh_quality_case()
+            point = case and self.env['jakh.quality.point']._find(case[0], move.company_id, product, case[1])
             if not point:
                 continue
+            _stage, partner, project, links = case
             store = move.location_dest_id.warehouse_id
             if not store:
                 raise UserError(_('%(place)s belongs to no store, so its goods cannot wait for their quality check.',
                                   place=move.location_dest_id.display_name))
             targets = {line.id: line.location_dest_id.id for line in lines}
+            waiting = move.sudo().move_dest_ids.filtered(lambda item: item.state not in ('done', 'cancel') and item.location_id.usage == 'internal')
+            if waiting:
+                links = dict(links, dest_move_ids=[Command.set(waiting.ids)])
+                move.sudo().move_dest_ids = [Command.unlink(item.id) for item in waiting]
             place = store._jakh_quality_place('inspection')
             move.sudo().location_dest_id = place.id
             # Opened for the check, so the outer package ends here.
             lines.sudo().write({'location_dest_id': place.id, 'result_package_id': False})
             for line in lines:
-                plan[line.id] = (point, place, store, partner, targets[line.id])
+                plan[line.id] = (point, place, store, partner, project, links, targets[line.id])
         return plan
 
     def _action_done(self):
@@ -404,17 +443,13 @@ class StockMoveLine(models.Model):
         plan = self._jakh_hold_for_check()
         result = super()._action_done()
         for line in self.browse(plan).exists():
-            point, place, store, partner, target = plan[line.id]
-            line.sudo()._jakh_start_check(point, place, store, partner, target)
+            line.sudo()._jakh_start_check(*plan[line.id])
         return result
 
-    def _jakh_start_check(self, point, place, store, partner, target):
+    def _jakh_start_check(self, point, place, store, partner, project, links, target):
         self.ensure_one()
-        order_line = self.move_id.purchase_line_id
-        project = (order_line.jakh_request_line_id.request_id.project_id or order_line.jakh_wbs_id.project_id
-                   or self.env['project.project']._jakh_store_owner(store))
+        project = project or self.env['project.project']._jakh_store_owner(store)
         self.env['jakh.quality.check'].with_user(self.env.uid)._start(point, {
             'product_id': self.product_id.id, 'lot_id': self.lot_id.id, 'owner_id': self.owner_id.id, 'quantity': self.quantity_product_uom,
-            'partner_id': (partner.commercial_partner_id or order_line.order_id.partner_id.commercial_partner_id).id,
-            'project_id': project.id, 'warehouse_id': store.id, 'receipt_line_id': self.id, 'purchase_line_id': order_line.id,
-            'hold_location_id': place.id, 'target_location_id': target})
+            'partner_id': partner.id, 'project_id': project.id, 'warehouse_id': store.id, 'receipt_line_id': self.id,
+            'hold_location_id': place.id, 'target_location_id': target, **links})

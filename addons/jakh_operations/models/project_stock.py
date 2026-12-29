@@ -58,7 +58,8 @@ class ProjectStock(models.Model):
     _auto = False
     _order = 'project_id, product_id, id'
     _depends = {
-        'stock.move': ['company_id', 'purchase_line_id', 'jakh_material_request_id', 'jakh_material_return_id'],
+        'stock.move': ['company_id', 'purchase_line_id', 'jakh_material_request_id', 'jakh_material_return_id',
+                       'jakh_quality_rejection_id'],
         'stock.move.line': ['move_id', 'product_id', 'lot_id', 'owner_id', 'location_id', 'location_dest_id', 'quantity_product_uom',
                             'state', 'date'],
         'stock.quant': ['product_id', 'lot_id', 'owner_id', 'location_id', 'quantity'],
@@ -67,6 +68,7 @@ class ProjectStock(models.Model):
         'jakh.purchase.request.line': ['request_id'],
         'jakh.purchase.request': ['project_id'],
         'jakh.wbs': ['project_id'],
+        'jakh.quality.rejection': ['project_id'],
         'jakh.material.request': ['project_id'],
         'jakh.project.stock.release': ['state', 'company_id', 'from_project_id', 'to_project_id', 'product_id', 'lot_id', 'location_id',
                                        'quantity', 'approved_at'],
@@ -130,6 +132,10 @@ class ProjectStock(models.Model):
             select(4, 'site.project_id', 'source', '-') + lines + " JOIN site ON site.warehouse_id = target.warehouse_id WHERE " + moved,
             select(5, 'site.project_id', 'target', '') + lines + " JOIN site ON site.warehouse_id = source.warehouse_id WHERE " + moved
             + " AND NOT EXISTS (SELECT 1 FROM site other WHERE other.warehouse_id = target.warehouse_id)",
+            # Written off by a quality decision.
+            select(12, 'rejected.project_id', 'source', '-') + lines
+            + " JOIN jakh_quality_rejection rejected ON rejected.id = move.jakh_quality_rejection_id WHERE " + done
+            + " AND source.usage = 'internal' AND target.usage = 'inventory'",
             release % (6, 'from_project_id', '-', 'from_project_id'),
             release % (7, 'to_project_id', '', 'to_project_id'),
         )]
@@ -192,7 +198,7 @@ class ProjectStock(models.Model):
                  ('location_id', '=', False if warehouse else location.id)], ['project_id', 'lot_id'], ['quantity:sum']):
             kept[project.id, lot.id] = quantity
         # Goods that wait for a quality decision are not on hand yet, so they are not taken from anyone either.
-        for model, states in (('jakh.quality.check', ('waiting',)), ('jakh.quality.rejection', ('open', 'proposed', 'return'))):
+        for model, states in (('jakh.quality.check', ('waiting',)), ('jakh.quality.rejection', ('open', 'proposed', 'return', 'rework'))):
             for project, lot, quantity in self.env[model].sudo()._read_group(
                     [('product_id', '=', product.id), ('warehouse_id', '=', warehouse.id), ('state', 'in', states), ('project_id', '!=', False)],
                     ['project_id', 'lot_id'], ['quantity:sum']) if warehouse else ():

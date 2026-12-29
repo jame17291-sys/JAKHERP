@@ -321,6 +321,53 @@ class TestReceivingQuality(QualityCase):
             self.decide(row, 'scrap', self.finance)
         self.assertEqual(self.on_hand('quarantine'), 2)
 
+    def test_correct_and_check_again(self):
+        row = self.reject(self.buy(10, 10), 2)
+        self.decide(row, 'rework', self.engineer)
+        self.assertEqual((row.state, row.settlement, self.on_hand('quarantine')), ('rework', 'rework', 2))
+        with self.assertRaisesRegex(UserError, self.words('Describe what was corrected')):
+            row.with_user(self.keeper).action_corrected()
+        row.with_user(self.keeper).correction = 'Straightened'
+        row.with_user(self.keeper).action_corrected()
+        check = row.recheck_ids
+        self.assertEqual((row.state, row.settlement, check.state, check.quantity, check.first_time), ('done', 'checked_again', 'waiting', 2, False))
+        # It fails once more, is corrected again, and then passes.
+        again = self.reject(self.env['purchase.order'], 2, check=check)
+        self.assertEqual((self.on_hand('quarantine'), again.state), (2, 'open'))
+        self.decide(again, 'rework', self.engineer)
+        again.with_user(self.keeper).correction = 'Replaced a part'
+        again.with_user(self.keeper).action_corrected()
+        again.recheck_ids.action_complete()
+        self.assertEqual((self.free(), self.on_hand('quarantine'), self.steel.total_value), (10, 0, 100))
+
+    def test_recycle(self):
+        """The loss is posted, and the recovered material goes to the place its put-away rule gives."""
+        self.company.scrap_location_id.valuation_account_id = self.expense
+        order = self.buy(10, 10)
+        self.bill(order)
+        row = self.decide(self.reject(order, 2), 'recycle', self.finance)
+        self.assertEqual((row.state, row.settlement, row.sudo().loss_amount), ('settling', 'recovery', 20))
+        yard = self.env['stock.location'].create({'name': 'Recycling yard', 'location_id': self.store.id, 'usage': 'internal'})
+        metal = self.env['product.product'].create({'name': 'Scrap metal', 'type': 'consu', 'is_storable': True, 'categ_id': self.category.id,
+                                                    'uom_id': self.env.ref('uom.product_uom_kgm').id})
+        self.env['stock.putaway.rule'].create({'product_id': metal.id, 'location_in_id': self.store.id, 'location_out_id': yard.id})
+        paper = row.recovery_ids.with_user(self.keeper)
+        with self.assertRaisesRegex(UserError, self.words('Enter what was recovered')):
+            paper.action_done()
+        with self.assertRaises(AccessError):
+            paper.state = 'done'
+        with Form(paper) as form, form.line_ids.new() as line:
+            line.product_id, line.quantity = self.steel, 1
+        with self.assertRaisesRegex(UserError, self.words('without value')):
+            paper.action_done()
+        paper.line_ids.write({'product_id': metal.id, 'quantity': 35})
+        paper.action_done()
+        self.assertEqual((paper.line_ids.location_id, self.env['stock.quant']._get_available_quantity(metal, yard)), (yard, 35))
+        self.assertEqual((row.state, row.settlement, paper.sudo().value, metal.total_value), ('done', 'recovered', 0, 0))
+        self.assertEqual((self.ledger(self.expense), self.ledger(self.inventory)), (20, 80))
+        with self.assertRaises(UserError):
+            paper.line_ids.quantity = 1
+
     def test_split(self):
         row = self.reject(self.buy(10, 10), 5)
         row.split_quantity = 2

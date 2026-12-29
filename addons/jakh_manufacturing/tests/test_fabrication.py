@@ -520,8 +520,11 @@ class TestFabrication(FabricationCase):
             before_rejection = {name: self.env[name].search_count([]) for name in ledgers}
             decide(2,'reject','NCR2')
             self.env.flush_all()
-            self.assertEqual(before_rejection, {name: self.env[name].search_count([]) for name in ledgers})
-            self.assertEqual(quant._get_available_quantity(panel, stock, lot_id=lots[2], strict=True), 1)
+            # The rejected unit is set aside in the workshop. Nothing else moves, and nothing is posted.
+            self.assertEqual(dict(before_rejection, **{'stock.move': before_rejection['stock.move'] + 1}),
+                             {name: self.env[name].search_count([]) for name in ledgers})
+            aside = self.env['stock.quant'].search([('lot_id', '=', lots[2].id), ('location_id.usage', '=', 'internal'), ('quantity', '>', 0)])
+            self.assertEqual((aside.quantity, aside.location_id.location_id), (1, stock))
             with self.assertRaises(UserError):
                 decide(1,'pass','QC11')
             cleared = decide(1,'pass','QC11','RW-1')

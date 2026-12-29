@@ -365,6 +365,8 @@ EXCLUDED = {
     'jakh.quality.point.line': 'Questions of a quality rule, entered with it',
     'jakh.quality.check': 'Evidence: a check starts by itself when goods arrive',
     'jakh.quality.check.line': 'Evidence: the answers of a quality check',
+    'jakh.quality.recovery': 'Follows the decision on rejected goods and moves stock',
+    'jakh.quality.recovery.line': 'Entered with the recovered material',
     'jakh.quality.rejection': 'Rejected goods: every step moves stock or money and is approved on screen',
     'jakh.project.stock': 'Report of the stock kept for projects, worked out from stock movements',
     'jakh.project.stock.release': 'Stores: a request to use the stock of another project; approval stays on screen',

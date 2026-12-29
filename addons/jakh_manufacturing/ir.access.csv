@@ -168,3 +168,103 @@ custody_scope,Subcontractor goods scope,jakh.fabrication.custody,,crud,"[('compa
 custody_readonly,Read-only staff move no goods,jakh.fabrication.custody,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 custody_receipt_viewer,Returns from subcontractors,jakh.fabrication.custody.receipt,group_viewer,r,
 custody_receipt_scope,Subcontractor return scope,jakh.fabrication.custody.receipt,,crud,"[('custody_id', 'access', 'read')]"
+concession_viewer,Units accepted as they are,jakh.fabrication.concession,group_viewer,r,
+concession_quality,"Ask to accept a unit as it is, quality",jakh.fabrication.concession,jakh_core.group_quality,cru,
+concession_production,"Ask to accept a unit as it is, production",jakh.fabrication.concession,group_production,cru,
+concession_manager,"Ask to accept a unit as it is, manager",jakh.fabrication.concession,jakh_core.group_manager,cru,
+concession_technical,Decide on units accepted as they are,jakh.fabrication.concession,jakh_core.group_technical,ru,
+concession_scope,Concession scope,jakh.fabrication.concession,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
+concession_readonly,Read-only staff decide no concession,jakh.fabrication.concession,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+quality_check_production,Quality check for production management,jakh.quality.check,group_production,ru,
+quality_answer_production,Quality answer for production management,jakh.quality.check.line,group_production,ru,
+quality_rejection_production,Quality rejection for production management,jakh.quality.rejection,group_production,crud,
+quality_recovery_production,Quality recovery for production management,jakh.quality.recovery,group_production,ru,
+quality_recovered_production,Quality recovered for production management,jakh.quality.recovery.line,group_production,crud,
+quality_point_production,Quality point for production management,jakh.quality.point,group_production,r,
+quality_question_production,Quality question for production management,jakh.quality.point.line,group_production,r,
+quality_gauge_production,Quality gauge for production management,jakh.quality.gauge,group_production,r,
+quality_check_operator,Operation checks for operators,jakh.quality.check,mrp.group_mrp_user,ru,"[('stage', '=', 'operation')]"
+quality_answer_operator,Answers of operation checks for operators,jakh.quality.check.line,mrp.group_mrp_user,ru,"[('check_id.stage', '=', 'operation')]"
+quality_point_operator,Control points for operators,jakh.quality.point,mrp.group_mrp_user,r,
+quality_question_operator,Questions for operators,jakh.quality.point.line,mrp.group_mrp_user,r,
+quality_gauge_operator,Measuring tools for operators,jakh.quality.gauge,mrp.group_mrp_user,r,
+design_mrp_bom_technical,Standard designs for technical,mrp.bom,jakh_core.group_technical,r,
+design_mrp_bom_manager,Standard designs for manager,mrp.bom,jakh_core.group_manager,r,
+design_mrp_bom_line_technical,Standard designs for technical,mrp.bom.line,jakh_core.group_technical,r,
+design_mrp_bom_line_manager,Standard designs for manager,mrp.bom.line,jakh_core.group_manager,r,
+design_mrp_bom_byproduct_technical,Standard designs for technical,mrp.bom.byproduct,jakh_core.group_technical,r,
+design_mrp_bom_byproduct_manager,Standard designs for manager,mrp.bom.byproduct,jakh_core.group_manager,r,
+design_mrp_routing_workcenter_technical,Standard designs for technical,mrp.routing.workcenter,jakh_core.group_technical,r,
+design_mrp_routing_workcenter_manager,Standard designs for manager,mrp.routing.workcenter,jakh_core.group_manager,r,
+design_mrp_workcenter_technical,Standard designs for technical,mrp.workcenter,jakh_core.group_technical,r,
+design_mrp_workcenter_manager,Standard designs for manager,mrp.workcenter,jakh_core.group_manager,r,
+demand_production,Site demands for production management,jakh.material.request,group_production,r,
+tool_viewer,Moulds and tools for viewer,jakh.fabrication.tool,group_viewer,r,
+tool_operator,Moulds and tools for operator,jakh.fabrication.tool,mrp.group_mrp_user,r,
+tool_production,Moulds and tools for production,jakh.fabrication.tool,group_production,crud,
+tool_manager,Moulds and tools for manager,jakh.fabrication.tool,jakh_core.group_manager,crud,
+tool_scope,Mould and tool scope,jakh.fabrication.tool,,crud,"[('company_id', 'in', company_ids)]"
+tool_readonly,Read-only staff change no tool,jakh.fabrication.tool,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+tool_use_viewer,Uses of tools for viewer,jakh.fabrication.tool.use,group_viewer,r,
+tool_use_operator,Uses of tools for operator,jakh.fabrication.tool.use,mrp.group_mrp_user,r,
+tool_use_scope,Tool use scope,jakh.fabrication.tool.use,,crud,"[('company_id', 'in', company_ids)]"
+tool_service_viewer,Services of tools for viewer,jakh.fabrication.tool.service,group_viewer,r,
+tool_service_production,Services of tools for production,jakh.fabrication.tool.service,group_production,ru,
+tool_service_manager,Services of tools for manager,jakh.fabrication.tool.service,jakh_core.group_manager,ru,
+tool_service_scope,Tool service scope,jakh.fabrication.tool.service,,crud,"[('company_id', 'in', company_ids)]"
+tool_service_readonly,Read-only staff change no service,jakh.fabrication.tool.service,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+curing_plan_viewer,Curing schedules for viewer,jakh.curing.plan,group_viewer,r,
+curing_plan_operator,Curing schedules for operator,jakh.curing.plan,mrp.group_mrp_user,r,
+curing_plan_technical,Curing schedules for technical,jakh.curing.plan,jakh_core.group_technical,crud,
+curing_plan_manager,Curing schedules for manager,jakh.curing.plan,jakh_core.group_manager,crud,
+curing_plan_scope,Curing schedules scope,jakh.curing.plan,,crud,"[('company_id', 'in', company_ids)]"
+curing_plan_readonly,Read-only staff change no schedule,jakh.curing.plan,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+curing_plan_line_viewer,Tests of curing schedules for viewer,jakh.curing.plan.line,group_viewer,r,
+curing_plan_line_operator,Tests of curing schedules for operator,jakh.curing.plan.line,mrp.group_mrp_user,r,
+curing_plan_line_technical,Tests of curing schedules for technical,jakh.curing.plan.line,jakh_core.group_technical,crud,
+curing_plan_line_manager,Tests of curing schedules for manager,jakh.curing.plan.line,jakh_core.group_manager,crud,
+curing_plan_line_scope,Tests of curing schedules scope,jakh.curing.plan.line,,crud,"[('company_id', 'in', company_ids)]"
+curing_plan_line_readonly,Read-only staff change no schedule,jakh.curing.plan.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+curing_viewer,Curing records for viewer,jakh.curing,group_viewer,r,
+curing_operator,Curing records for operator,jakh.curing,mrp.group_mrp_user,r,
+curing_quality,Curing records for quality,jakh.curing,jakh_core.group_quality,ru,
+curing_production,Curing records for production,jakh.curing,group_production,ru,
+curing_manager,Curing records for manager,jakh.curing,jakh_core.group_manager,ru,
+curing_scope,Curing scope,jakh.curing,,crud,"[('company_id', 'in', company_ids), '|', ('project_id', '=', False), ('project_id', 'access', 'read')]"
+curing_readonly,Read-only staff change no curing record,jakh.curing,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+curing_test_viewer,Strength tests for viewer,jakh.curing.test,group_viewer,r,
+curing_test_operator,Strength tests for operator,jakh.curing.test,mrp.group_mrp_user,r,
+curing_test_quality,Strength tests for quality,jakh.curing.test,jakh_core.group_quality,ru,
+curing_test_manager,Strength tests for manager,jakh.curing.test,jakh_core.group_manager,ru,
+curing_test_scope,Strength test scope,jakh.curing.test,,crud,"[('company_id', 'in', company_ids), '|', ('project_id', '=', False), ('project_id', 'access', 'read')]"
+curing_test_readonly,Read-only staff change no test,jakh.curing.test,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+curing_reading_viewer,Curing temperatures for viewer,jakh.curing.reading,group_viewer,r,
+curing_reading_operator,Curing temperatures for operator,jakh.curing.reading,mrp.group_mrp_user,crud,
+curing_reading_quality,Curing temperatures for quality,jakh.curing.reading,jakh_core.group_quality,crud,
+curing_reading_manager,Curing temperatures for manager,jakh.curing.reading,jakh_core.group_manager,crud,
+curing_reading_scope,Curing temperature scope,jakh.curing.reading,,crud,"[('company_id', 'in', company_ids), ('curing_id', 'access', 'read')]"
+curing_reading_readonly,Read-only staff change no temperature,jakh.curing.reading,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+cutting_viewer,Cutting plans for viewer,jakh.fabrication.cutting,group_viewer,r,
+cutting_operator,Cutting plans for operator,jakh.fabrication.cutting,mrp.group_mrp_user,r,
+cutting_production,Cutting plans for production,jakh.fabrication.cutting,group_production,crud,
+cutting_technical,Cutting plans for technical,jakh.fabrication.cutting,jakh_core.group_technical,crud,
+cutting_manager,Cutting plans for manager,jakh.fabrication.cutting,jakh_core.group_manager,crud,
+cutting_scope,Cutting plan scope,jakh.fabrication.cutting,,crud,"[('company_id', 'in', company_ids), '|', ('project_id', '=', False), ('project_id', 'access', 'read')]"
+cutting_readonly,Read-only staff change no cutting plan,jakh.fabrication.cutting,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+cutting_piece_viewer,Pieces to cut for viewer,jakh.fabrication.cutting.piece,group_viewer,r,
+cutting_piece_operator,Pieces to cut for operator,jakh.fabrication.cutting.piece,mrp.group_mrp_user,r,
+cutting_piece_production,Pieces to cut for production,jakh.fabrication.cutting.piece,group_production,crud,
+cutting_piece_technical,Pieces to cut for technical,jakh.fabrication.cutting.piece,jakh_core.group_technical,crud,
+cutting_piece_manager,Pieces to cut for manager,jakh.fabrication.cutting.piece,jakh_core.group_manager,crud,
+cutting_piece_scope,Pieces to cut scope,jakh.fabrication.cutting.piece,,crud,"[('company_id', 'in', company_ids), ('plan_id', 'access', 'read')]"
+cutting_piece_readonly,Read-only staff change no cutting list,jakh.fabrication.cutting.piece,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+cutting_stock_viewer,Bars and sheets to cut for viewer,jakh.fabrication.cutting.stock,group_viewer,r,
+cutting_stock_operator,Bars and sheets to cut for operator,jakh.fabrication.cutting.stock,mrp.group_mrp_user,r,
+cutting_stock_production,Bars and sheets to cut for production,jakh.fabrication.cutting.stock,group_production,crud,
+cutting_stock_technical,Bars and sheets to cut for technical,jakh.fabrication.cutting.stock,jakh_core.group_technical,crud,
+cutting_stock_manager,Bars and sheets to cut for manager,jakh.fabrication.cutting.stock,jakh_core.group_manager,crud,
+cutting_stock_scope,Bars and sheets to cut scope,jakh.fabrication.cutting.stock,,crud,"[('company_id', 'in', company_ids), ('plan_id', 'access', 'read')]"
+cutting_stock_readonly,Read-only staff change no cutting list,jakh.fabrication.cutting.stock,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+cutting_bar_viewer,Results of cutting plans for viewer,jakh.fabrication.cutting.bar,group_viewer,r,
+cutting_bar_operator,Results of cutting plans for operator,jakh.fabrication.cutting.bar,mrp.group_mrp_user,r,
+cutting_bar_scope,Cutting result scope,jakh.fabrication.cutting.bar,,crud,"[('company_id', 'in', company_ids), ('plan_id', 'access', 'read')]"

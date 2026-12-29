@@ -151,7 +151,7 @@ class QualityPoint(models.Model):
             row.applies_to = _('%(goods)s from %(suppliers)s', goods=what, suppliers=', '.join(suppliers[:3]) + (
                 '…' if len(suppliers) > 3 else '')) if suppliers else what
 
-    def _rank(self, product, partner):
+    def _rank(self, product, partner, **facts):
         """How closely this point fits, or None when it does not."""
         self.ensure_one()
         if self.partner_ids and partner.commercial_partner_id not in self.partner_ids.commercial_partner_id:
@@ -168,11 +168,11 @@ class QualityPoint(models.Model):
         return goods, bool(self.partner_ids), -self.sequence, -self.id
 
     @api.model
-    def _find(self, stage, company, product, partner=None):
+    def _find(self, stage, company, product, partner=None, **facts):
         """The active point that fits best. Read as superuser: a storekeeper cannot skip a check by not seeing its rule."""
         partner = partner or self.env['res.partner']
         ranked = [(rank, row) for row in self.sudo().search([('stage', '=', stage), ('company_id', '=', company.id)])
-                  if (rank := row._rank(product.sudo(), partner.sudo())) is not None]
+                  if (rank := row._rank(product.sudo(), partner.sudo(), **facts)) is not None]
         return max(ranked, key=lambda pair: pair[0])[1] if ranked else self.sudo().browse()
 
     def _people(self):

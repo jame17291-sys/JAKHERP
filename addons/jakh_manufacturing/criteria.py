@@ -176,7 +176,7 @@ class MeasuredRelease(models.Model):
                     raise UserError(_('Measure "%(name)s" for lot %(lot)s before release.', name=criterion.name, lot=lot.name))
                 if latest.rework_id != rework:
                     raise UserError(_('Lot %(lot)s was reworked. Record "%(name)s" again.', lot=lot.name, name=criterion.name))
-                if not latest.accepted:
+                if not latest.accepted and not self._accepted_as_is(lot, latest.create_date):
                     raise UserError(_('"%(name)s" of lot %(lot)s is outside the approved limits.',
                                       name=criterion.name, lot=lot.name))
 

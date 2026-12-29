@@ -775,3 +775,24 @@ quality_rejection_manager,Rejected goods for manager,jakh.quality.rejection,jakh
 quality_rejection_company,Rejected goods company scope,jakh.quality.rejection,,crud,"[('company_id', 'in', company_ids)]"
 quality_rejection_project,Rejected goods project scope,jakh.quality.rejection,,crud,"['|', ('project_id', '=', False), ('project_id', 'access', 'read')]"
 managed_readonly_jakh_quality_rejection,managed readonly jakh quality rejection,jakh.quality.rejection,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+quality_recovery_quality,Recovered material for quality,jakh.quality.recovery,jakh_core.group_quality,ru,
+quality_recovery_storekeeper,Recovered material for storekeeper,jakh.quality.recovery,jakh_core.group_storekeeper,ru,
+quality_recovery_manager,Recovered material for manager,jakh.quality.recovery,jakh_core.group_manager,ru,
+quality_recovery_project_manager,Recovered material for project manager,jakh.quality.recovery,jakh_core.group_project_manager,r,
+quality_recovery_technical,Recovered material for technical,jakh.quality.recovery,jakh_core.group_technical,r,
+quality_recovery_procurement,Recovered material for procurement,jakh.quality.recovery,jakh_core.group_procurement,r,
+quality_recovery_finance,Recovered material for finance,jakh.quality.recovery,jakh_core.group_finance,r,
+quality_recovery_auditor,Recovered material for auditor,jakh.quality.recovery,jakh_core.group_auditor,r,
+quality_recovery_company,Recovered material company scope,jakh.quality.recovery,,crud,"[('company_id', 'in', company_ids)]"
+quality_recovery_project,Recovered material project scope,jakh.quality.recovery,,crud,"['|', ('project_id', '=', False), ('project_id', 'access', 'read')]"
+managed_readonly_jakh_quality_recovery,managed readonly recovered material,jakh.quality.recovery,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+quality_recovered_quality,Recovered items for quality,jakh.quality.recovery.line,jakh_core.group_quality,crud,
+quality_recovered_storekeeper,Recovered items for storekeeper,jakh.quality.recovery.line,jakh_core.group_storekeeper,crud,
+quality_recovered_manager,Recovered items for manager,jakh.quality.recovery.line,jakh_core.group_manager,crud,
+quality_recovered_project_manager,Recovered items for project manager,jakh.quality.recovery.line,jakh_core.group_project_manager,r,
+quality_recovered_technical,Recovered items for technical,jakh.quality.recovery.line,jakh_core.group_technical,r,
+quality_recovered_procurement,Recovered items for procurement,jakh.quality.recovery.line,jakh_core.group_procurement,r,
+quality_recovered_finance,Recovered items for finance,jakh.quality.recovery.line,jakh_core.group_finance,r,
+quality_recovered_auditor,Recovered items for auditor,jakh.quality.recovery.line,jakh_core.group_auditor,r,
+quality_recovered_scope,Recovered items follow their document,jakh.quality.recovery.line,,crud,"[('recovery_id', 'access', 'read')]"
+managed_readonly_jakh_quality_recovery_line,managed readonly recovered items,jakh.quality.recovery.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"

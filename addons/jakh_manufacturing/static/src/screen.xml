@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="jakh_manufacturing.WorkshopScreen">
+    <main class="jakh-workshop jakh-scroll-root o_action" tabindex="-1">
+      <header class="jakh-workshop-head">
+        <h1>Workshop screen</h1>
+        <label class="jakh-workshop-centre"><span>Work centre</span>
+          <select class="form-select" t-att-disabled="this.state.busy" t-on-change="(ev) => this.changeCentre(ev)">
+            <option t-foreach="this.state.data.centres" t-as="centre" t-key="centre.id" t-att-value="centre.id" t-att-selected="this.state.data.centre and centre.id === this.state.data.centre.id" t-out="centre.name"/>
+          </select>
+        </label>
+        <label class="jakh-workshop-scan"><span>Scan a label</span>
+          <input type="text" class="form-control" autocomplete="off" placeholder="Scan or type an order number" t-model="this.state.code" t-on-keydown="(ev) => this.onCode(ev)"/>
+        </label>
+        <button t-if="this.camera" type="button" class="btn btn-outline-primary" t-att-disabled="this.state.busy" t-on-click="() => this.scan()">Use the camera</button>
+        <button t-if="!this.state.work and !this.state.stopping and this.state.data.centre and !this.state.data.stopped" type="button" class="btn btn-outline-danger" t-on-click="() => this.state.stopping = true">Report a stop</button>
+      </header>
+      <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error"/>
+      <div t-if="this.state.message" class="alert alert-success" role="status" t-out="this.state.message"/>
+      <div t-if="this.state.data.stopped" class="alert alert-warning" role="status">
+        <strong>This work centre is stopped.</strong> <t t-out="this.state.data.stopped.reason"/>: <t t-out="this.state.data.stopped.note"/>. Expected back: <bdi t-out="this.state.data.stopped.until"/>
+      </div>
+      <p t-if="this.state.loading" role="status">Loading the work…</p>
+      <p t-elif="!this.state.data.centre" class="jakh-workshop-empty">No work centre is set up yet, or you may not see one.</p>
+
+      <section t-elif="this.state.stopping" class="jakh-workshop-card">
+        <h2>Report a stop</h2>
+        <div class="jakh-workshop-choices" role="group" aria-label="Reason">
+          <button t-foreach="this.state.data.reasons" t-as="reason" t-key="reason.id" type="button" class="btn btn-lg btn-outline-secondary" t-att-class="{ active: this.state.reason === reason.id }" t-att-aria-pressed="this.state.reason === reason.id ? 'true' : 'false'" t-on-click="() => this.state.reason = reason.id" t-out="reason.name"/>
+        </div>
+        <label>What happened<input type="text" class="form-control form-control-lg" t-model="this.state.stopNote"/></label>
+        <label>Hours until work can go on<input type="number" min="0.5" step="0.5" class="form-control form-control-lg" t-model="this.state.hours"/></label>
+        <div class="jakh-workshop-buttons">
+          <button type="button" class="btn btn-lg btn-danger" t-att-disabled="this.state.busy or !this.state.reason or !this.state.stopNote.trim()" t-on-click="() => this.reportStop()">Stop this work centre</button>
+          <button type="button" class="btn btn-lg btn-outline-secondary" t-on-click="() => this.close()">Back</button>
+        </div>
+      </section>
+
+      <t t-elif="this.state.work">
+        <t t-set="work" t-value="this.state.work"/>
+        <section class="jakh-workshop-card">
+          <button type="button" class="btn btn-outline-secondary mb-3" t-on-click="() => { this.close(); this.load(this.state.data.centre.id); }">All operations</button>
+          <h2><t t-out="work.name"/> <span class="badge" t-att-class="work.state === 'progress' ? 'text-bg-success' : 'text-bg-light'" t-out="this.stateLabel[work.state]"/></h2>
+          <p class="jakh-workshop-product"><t t-out="work.product"/> · <strong><bdi t-out="work.quantity"/> <t t-out="work.uom"/></strong></p>
+          <dl class="jakh-workshop-facts">
+            <div><dt>Order</dt><dd><bdi t-out="work.order"/></dd></div>
+            <div t-if="work.project"><dt>Project</dt><dd t-out="work.project"/></div>
+            <div t-if="work.mark"><dt>Mark</dt><dd><bdi t-out="work.mark"/></dd></div>
+            <div t-if="work.drawing"><dt>Drawing</dt><dd><bdi t-out="work.drawing"/></dd></div>
+            <div t-if="work.lots"><dt>Lots</dt><dd><bdi t-out="work.lots"/></dd></div>
+            <div><dt>Time</dt><dd t-out="this.minutes(work)"/></div>
+          </dl>
+          <p t-if="work.instructions" class="jakh-workshop-note" t-out="work.instructions"/>
+
+          <div t-if="work.tools.length or work.needs_tool" class="jakh-workshop-tool">
+            <label>Mould or tool
+              <select class="form-select form-select-lg" t-on-change="(ev) => this.state.tool = Number(ev.target.value)">
+                <option value="0">None</option>
+                <option t-if="work.tool and !work.tools.some((tool) => tool.id === work.tool.id)" t-att-value="work.tool.id" t-att-selected="this.state.tool === work.tool.id" t-out="work.tool.name"/>
+                <option t-foreach="work.tools" t-as="tool" t-key="tool.id" t-att-value="tool.id" t-att-selected="this.state.tool === tool.id"><t t-out="tool.name"/><t t-if="tool.warning"> · <t t-out="tool.warning"/></t></option>
+              </select>
+            </label>
+            <p t-if="work.needs_tool and !this.state.tool" class="text-danger">Choose the mould or tool, or scan its label.</p>
+          </div>
+
+          <div class="jakh-workshop-buttons">
+            <button t-if="!work.mine" type="button" class="btn btn-lg btn-success" t-att-disabled="this.state.busy or this.state.data.stopped" t-on-click="() => this.step('start')">Start</button>
+            <button t-else="" type="button" class="btn btn-lg btn-warning" t-att-disabled="this.state.busy" t-on-click="() => this.step('pause')">Pause</button>
+            <button type="button" class="btn btn-lg btn-primary" t-att-disabled="this.state.busy or this.checkBlocks or work.state !== 'progress'" t-on-click="() => this.step('finish')">Finish</button>
+          </div>
+        </section>
+
+        <section t-if="work.check.state !== 'none'" class="jakh-workshop-card">
+          <h2>Quality check</h2>
+          <p class="jakh-workshop-check" t-att-class="{ 'text-success': work.check.state === 'passed', 'text-danger': work.check.state === 'failed' }" t-out="this.checkLabel(work.check)"/>
+          <p t-if="work.check.earlier">Last time: <t t-out="work.check.earlier"/></p>
+          <p t-if="!work.check.id and work.check.state !== 'passed'" class="text-muted">The check opens when you start.</p>
+          <p t-elif="work.check.open and !work.check.mine" class="text-muted">The inspector does this check. <bdi t-out="work.check.name"/></p>
+          <t t-elif="work.check.open">
+            <p t-if="work.check.instructions" class="jakh-workshop-note" t-out="work.check.instructions"/>
+            <div t-foreach="work.check.lines" t-as="line" t-key="line.id" class="jakh-workshop-question">
+              <span class="jakh-workshop-label"><t t-out="line.name"/><t t-if="line.required"> *</t><small t-if="line.limits" class="d-block text-muted">Accepted: <bdi t-out="line.limits"/></small></span>
+              <div t-if="line.kind === 'yes_no'" class="btn-group" role="group" t-att-aria-label="line.name">
+                <button type="button" class="btn btn-lg btn-outline-success" t-att-class="{ active: this.state.answers[line.id].value === 'yes' }" t-att-aria-pressed="this.state.answers[line.id].value === 'yes' ? 'true' : 'false'" t-on-click="() => this.setAnswer(line, 'yes')">Yes</button>
+                <button type="button" class="btn btn-lg btn-outline-danger" t-att-class="{ active: this.state.answers[line.id].value === 'no' }" t-att-aria-pressed="this.state.answers[line.id].value === 'no' ? 'true' : 'false'" t-on-click="() => this.setAnswer(line, 'no')">No</button>
+              </div>
+              <input t-else="" class="form-control form-control-lg" t-att-inputmode="line.kind === 'record' ? 'text' : 'decimal'" t-att-aria-label="line.name" t-att-value="this.state.answers[line.id].value" t-on-input="(ev) => this.setAnswer(line, ev.target.value)"/>
+              <select t-if="line.needs_gauge" class="form-select form-select-lg" aria-label="Measuring tool" t-on-change="(ev) => this.setGauge(line, ev.target.value)">
+                <option value="0">Measuring tool</option>
+                <option t-foreach="work.check.gauges" t-as="gauge" t-key="gauge.id" t-att-value="gauge.id" t-att-selected="this.state.answers[line.id].gauge === gauge.id" t-out="gauge.name"/>
+              </select>
+            </div>
+            <label t-if="work.check.again">What was corrected<input type="text" class="form-control form-control-lg" t-model="this.state.correction"/></label>
+            <details class="jakh-workshop-fail">
+              <summary>Something is wrong</summary>
+              <label>Cause
+                <select class="form-select form-select-lg" t-on-change="(ev) => this.state.cause = ev.target.value">
+                  <option value="">Choose</option>
+                  <option t-foreach="work.check.causes" t-as="cause" t-key="cause.key" t-att-value="cause.key" t-att-selected="this.state.cause === cause.key" t-out="cause.name"/>
+                </select>
+              </label>
+              <label>What is wrong<input type="text" class="form-control form-control-lg" t-model="this.state.note"/></label>
+              <p t-if="work.check.photo" class="text-muted">A photo is needed. Open the full check to add it.</p>
+              <button type="button" class="btn btn-lg btn-danger" t-att-disabled="this.state.busy or !this.state.cause or !this.state.note.trim()" t-on-click="() => this.saveCheck('fail')">Not in order</button>
+            </details>
+            <div class="jakh-workshop-buttons">
+              <button type="button" class="btn btn-lg btn-success" t-att-disabled="this.state.busy" t-on-click="() => this.saveCheck('pass')">In order</button>
+              <button type="button" class="btn btn-lg btn-outline-secondary" t-on-click="() => this.openCheck()">Open the full check</button>
+            </div>
+          </t>
+        </section>
+
+        <section t-foreach="work.plans" t-as="plan" t-key="plan.id" class="jakh-workshop-card">
+          <h2>Cutting plan</h2>
+          <p><bdi t-out="plan.name"/></p>
+          <div class="jakh-workshop-plan" t-out="this.picture(plan)"/>
+          <div class="jakh-workshop-buttons"><button type="button" class="btn btn-lg btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.confirmCut(plan)">Cut as planned</button></div>
+        </section>
+
+        <section t-if="work.components.length" class="jakh-workshop-card">
+          <h2>Material</h2>
+          <ul class="jakh-workshop-material list-unstyled">
+            <li t-foreach="work.components" t-as="component" t-key="component_index"><span t-out="component.name"/><strong><bdi t-out="component.quantity"/> <t t-out="component.uom"/></strong><span class="badge" t-att-class="component.ready ? 'text-bg-success' : 'text-bg-warning'"><t t-if="component.ready">In stock</t><t t-else="">Missing</t></span></li>
+          </ul>
+        </section>
+      </t>
+
+      <t t-else="">
+        <p t-if="!this.state.data.work.length" class="jakh-workshop-empty">Nothing is open at this work centre.</p>
+        <div class="jakh-workshop-list">
+          <button t-foreach="this.state.data.work" t-as="work" t-key="work.id" type="button" class="jakh-workshop-row" t-att-class="{ 'jakh-workshop-running': work.state === 'progress' }" t-att-disabled="this.state.busy" t-on-click="() => this.choose(work.id)">
+            <span class="jakh-workshop-row-title"><strong t-out="work.name"/><span class="badge" t-att-class="work.state === 'progress' ? 'text-bg-success' : work.state === 'ready' ? 'text-bg-primary' : 'text-bg-light'" t-out="this.stateLabel[work.state]"/></span>
+            <span><t t-out="work.product"/> · <bdi t-out="work.quantity"/> <t t-out="work.uom"/></span>
+            <span class="text-muted"><bdi t-out="work.order"/><t t-if="work.project"> · <t t-out="work.project"/></t><t t-if="work.planned"> · <bdi t-out="work.planned"/></t></span>
+          </button>
+        </div>
+      </t>
+    </main>
+  </t>
+</templates>

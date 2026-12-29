@@ -38,6 +38,7 @@ class Dashboard(models.AbstractModel):
             'rejections_open': (self.env._('Rejected goods to decide'), 'jakh.quality.rejection', [('state', '=', 'open')], 'jakh_operations.action_quality_rejections'),
             'rejections_proposed': (self.env._('Decisions on rejected goods to approve'), 'jakh.quality.rejection', [('state', '=', 'proposed')], 'jakh_operations.action_quality_rejections'),
             'rejections_return': (self.env._('Rejected goods to send back'), 'jakh.quality.rejection', [('state', '=', 'return')], 'jakh_operations.action_quality_rejections'),
+            'recoveries_open': (self.env._('Recovered material to record'), 'jakh.quality.recovery', [('state', '=', 'draft')], 'jakh_operations.action_quality_recoveries'),
             'rejections_supplier': (self.env._('Rejected goods to settle with suppliers'), 'jakh.quality.rejection', [('state', '=', 'settling')], 'jakh_operations.action_quality_rejections'),
             'rejections_repeated': (self.env._('Repeated rejections without a corrective action'), 'jakh.quality.rejection', [('repeated', '=', True), ('case_id', '=', False)], 'jakh_operations.action_quality_rejections'),
             'gauges_expired': (self.env._('Measuring tools with an expired calibration'), 'jakh.quality.gauge', [('expired', 'in', [True])], 'jakh_operations.action_quality_gauges'),
@@ -147,7 +148,7 @@ class Dashboard(models.AbstractModel):
         return {
             'kpis': [kpi for kpi in kpis if kpi], 'gauges': [gauge for gauge in gauges if gauge], 'chart': chart,
             'reminders': self._jakh_reminders(self._jakh_supply_pick([
-                'site_receipts_waiting', 'receipts_today', 'quality_checks', 'rejections_return', 'transfers_late', 'material_requests_approved',
+                'site_receipts_waiting', 'receipts_today', 'quality_checks', 'rejections_return', 'recoveries_open', 'transfers_late', 'material_requests_approved',
                 'material_returns', 'po_late']), scope),
             'reports': self._jakh_reports([
                 (self.env._('Receipts'), 'stock.action_picking_tree_incoming'),

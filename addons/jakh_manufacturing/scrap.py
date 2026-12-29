@@ -181,10 +181,14 @@ class Scrap(models.Model):
             ('location_id', '=', location.id), ('id', '!=', but)])
         return sum(quants.mapped('quantity')) - sum(waiting.mapped('quantity')) - sum(picked.mapped('quantity_product_uom'))
 
+    @api.model
+    def _asked_fields(self):
+        return {'release_id', 'kind', 'inspection_id', 'product_id', 'lot_id', 'quantity', 'cause', 'note', 'custody_id'}
+
     @api.model_create_multi
     def create(self, vals_list):
         refuse_read_only(self.env)
-        allowed = {'release_id', 'kind', 'inspection_id', 'product_id', 'lot_id', 'quantity', 'cause', 'note', 'custody_id'}
+        allowed = self._asked_fields()
         rows = self.browse()
         for vals in vals_list:
             if set(vals) - allowed or any('default_' + name in self.env.context for name in set(self._fields) - allowed):
