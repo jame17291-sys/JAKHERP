@@ -117,7 +117,7 @@ You asked for failed goods to go to scrap. I advise the quarantine step in betwe
 |---|---|
 | Latest `main`: whole-system tests, website, CRM and gateway | Passed |
 | Removing the module from a copy | Passed on the version before steps 2 to 5, not repeated: fabrication is now part of the product. No tables, fields or records of it stay behind |
-| All product tests on a clean installation | Passed: 1,874 tests in English and the same 1,874 in Arabic, no failure |
+| All product tests on a clean installation | Passed: 1,846 tests in English and the same tests again in Arabic, no failure |
 | Backup and restore | Passed. The full sample company was restored as a separate system. All 1,252 tables and 325 stored files were identical |
 | Access rights by role | Passed. Compared with the previous version nobody lost access. Management, technical, quality and workshop roles can also read a few workshop records. Portal users and employees without a role reach none of the new records. Only finance, managers and the platform owner see the cost of poor quality |
 | Upgrade from the previous version | Passed on a test system, with the same access rights as a new installation |
