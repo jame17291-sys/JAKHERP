@@ -10,6 +10,7 @@ export const MODULE_ICONS = Object.freeze({
     "jakh_designer": "design_services",
     "jakh_estimate": "calculate",
     "jakh_health": "stethoscope",
+    "jakh_manufacturing": "manufacturing",
     "jakh_mcp": "link",
     "jakh_meeting": "videocam",
     "jakh_migration": "database",

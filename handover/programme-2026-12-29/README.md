@@ -1,7 +1,8 @@
 # The whole picture: fabrication, quality and the demo release
 
 29 December 2026. This is the working plan. It lists what exists, what you asked for, what is missing and what I suggest at each step.
-**Built** means in `main` and tested on synthetic data. **Building** means I have started. **Next** means agreed and not started. **You** means only you or your team can do it.
+**Built** means in `main` and tested on synthetic data. **Building** means I have started. **Next** means agreed and not started. **You** means only you can do it.
+All suggestions below were accepted by the owner on 29 December 2026 and are part of the work. Section 5 lists the decisions taken for the questions that depend on people.
 Nothing in this plan is on demo.jakh.net yet.
 
 ## 1. Where we stand
@@ -9,7 +10,8 @@ Nothing in this plan is on demo.jakh.net yet.
 | Part | Status |
 |---|---|
 | Fabrication workshop from the Codex handover (28 December) | Built, in `main` since pull request 70 |
-| Late supplier prices, project account at site issue, stock kept for its project | Built, in `main`. The last one is off until your storekeepers agree |
+| Fabrication as part of the one standard product (step 1) | Built on 29 December. Checks and result in section 6 |
+| Late supplier prices, project account at site issue, stock kept for its project | Built, in `main`. The last one is off until a company switches it on |
 | Quality at receiving and in production | Partly there. Largest gap, first in line |
 | Make to order, make to stock | Next. Today every batch is project work with approved drawings |
 | Five workshop features (moulds, curing, labels, operator screen, cutting plans) | Next |
@@ -149,15 +151,24 @@ Every app and menu is compared with its article in English and Arabic. Steps are
 | Training | Two hours for each role with their own guide before going live |
 | Tax invoices, payroll and wage files | Need your specialists' approval before any customer relies on them |
 
-## 5. What only you or your team can decide
+## 5. Decisions taken for now
 
-| Question | Who | Holds up |
+On 29 December 2026 the owner handed these decisions over. There is no separate team yet, and no real customer is expected before March 2027.
+These are working assumptions for the demo and for new databases. All numbers are invented examples. They can be changed in the settings.
+
+| Question | Assumed | Before a real customer relies on it |
 |---|---|---|
-| Test ages, strengths and tolerances | Responsible engineer | Real use of curing and limits. Not the building work |
-| Labour, machine and overhead rates | Finance | Real product costs |
-| Switch on stock kept for its project | Storekeepers | That setting only |
-| Local rule for waste carriers and permits | HSE officer | Real waste transfers |
-| Time and person for the server steps | You | The demo release |
+| Test ages, strengths and tolerances | Demo examples only, marked as examples. Concrete tests at 7 and 28 days. A customer database starts without limits | The customer's responsible engineer enters and approves the limits |
+| Labour, machine and overhead rates | Round example rates in the demo. A customer database starts without rates | The customer's finance team enters its own rates |
+| Stock kept for its project | On in the demo, so it can be shown. Off in a customer database until switched on | The customer chooses during set-up |
+| Waste carriers and permits | An example carrier in the demo. The permit number is required on every transfer | The customer checks the rule of its own municipality |
+| Tax, e-invoicing and payroll points | No new claim is made | A qualified adviser checks them |
+| Release rhythm | One release a month: demo first, then a rehearsal on a copy, then customers. Urgent corrections sooner | Nothing |
+| Minimum and maximum stock | Examples in the demo for a few items | The customer enters its own |
+| Trial of the operator screen | I test it myself at tablet and phone size | One day with two real operators at the first customer |
+| Role training | A short guide per role, and one week before a customer goes live | Dates agreed with that customer |
+
+One thing stays with the owner: running the server steps. The project rules keep the live server out of my reach. I prepare a short list of commands and rehearse them first.
 
 ## 6. Order of work
 

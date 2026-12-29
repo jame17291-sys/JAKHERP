@@ -8,7 +8,7 @@ from pathlib import Path
 
 import odoo.addons.jakh_manufacturing as addon
 
-sys.path.insert(0, str(Path(addon.__path__[0]).resolve().parents[1]))
+sys.path.insert(0, str(Path(addon.__path__[0]).resolve().parents[1] / 'scripts'))
 from odoo import Command  # noqa: E402
 from odoo.addons.jakh_manufacturing.tests.test_custody import CustodyCase  # noqa: E402
 from odoo.addons.jakh_manufacturing.tests.test_notice import NoticeCase  # noqa: E402

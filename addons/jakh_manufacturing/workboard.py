@@ -184,22 +184,6 @@ class Dashboard(models.AbstractModel):
             'notice': _('Active company only. Quantities are in each product’s own unit.'),
         }
 
-    @api.model
-    def _jakh_role_choices(self):
-        """The registry of role dashboards is shared by every tenant. The name of this one is translated here."""
-        rows = super()._jakh_role_choices()
-        for row in rows:
-            if row['family'] == 'production':
-                row['label'] = self.env._('Fabrication workshop')
-        return rows
-
-    @api.model
-    def _jakh_role_centre(self, period=None):
-        centre = super()._jakh_role_centre(period)
-        if centre and centre['family'] == 'production' and self.env.context.get('jakh_role_view'):
-            centre['title'] = self.env._('Fabrication workshop')
-        return centre
-
 
 class WorkboardRelease(models.Model):
     _inherit = 'jakh.fabrication.release'

@@ -8251,6 +8251,12 @@ msgstr "المديرون والإدارة العليا"
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/dashboard.py:0
+msgid "Fabrication workshop"
+msgstr "ورشة التصنيع"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
 msgid "Finance executive"
 msgstr "الإدارة المالية التنفيذية"
 
