@@ -55,7 +55,7 @@ function securityHeaders(download) {
 function routeRegistry(root) {
   // Built from scripts/site-routes.mjs; runtime ships no build tooling/content DB.
   const manifest = JSON.parse(readFileSync(resolve(root, 'site-routes.json'), 'utf8'));
-  if (manifest.schema !== 1 || manifest.origin !== 'https://jakh.net' || manifest.pages?.length !== 80
+  if (manifest.schema !== 1 || manifest.origin !== 'https://jakh.net' || manifest.pages?.length !== 72
       || JSON.stringify(manifest.signInHrefs) !== JSON.stringify({ portal: 'https://my.jakh.net/portal/', ops: 'https://ops.jakh.net/', demo: 'https://demo.jakh.net/web/login' })
       || manifest.unknownMarketingStatus !== 404 || !Array.isArray(manifest.redirects)) throw new Error('Build the reviewed public route registry before serving.');
   const pages = new Map(), redirects = new Map(), ids = new Set();
@@ -74,6 +74,10 @@ function routeRegistry(root) {
   }
   // Retired What's new page (27 November 2026) forwards to the Platform page.
   for (const locale of ['en', 'ar']) for (const from of [`/${locale}/whats-new`, `/${locale}/whats-new/`, `/${locale}/whats-new/index.html`]) expectedAliases.set(from, `/${locale}/platform/`);
+  // Retired country pages (29 December 2026) forward to the homepage in the same language.
+  for (const locale of ['en', 'ar']) for (const page of ['gcc-contractors', 'saudi-arabia', 'egypt', 'middle-east']) {
+    for (const from of [`/${locale}/${page}`, `/${locale}/${page}/`, `/${locale}/${page}/index.html`]) expectedAliases.set(from, `/${locale}/`);
+  }
   for (const item of manifest.redirects) {
     if (item.status !== 308 || !pages.has(item.to) || !/^\/[a-z0-9./-]*$/.test(item.from)
         || item.from.includes('..') || redirects.has(item.from) || pages.has(item.from)

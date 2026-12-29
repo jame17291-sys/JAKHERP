@@ -253,7 +253,7 @@ img[srcset]{max-width:min(100%,1280px);height:auto}
 .pricing-ladder .ladder-total{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
 @media(max-width:1100px){.pricing-teaser{grid-template-columns:1fr;gap:26px}}
 @media(max-width:640px){.pricing-teaser{padding-bottom:48px}.pricing-ladder{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pricing-ladder li{padding:16px 13px}.pricing-ladder strong bdi{font-size:28px}}
-/* Menu section headings (27 November 2026): Product and Countries in the Platform menu. */
+/* Menu section heading (27 November 2026): Product in the Platform menu. */
 .nav-dropdown .nav-heading{margin:0;padding:12px 15px 4px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .nav-dropdown .nav-heading:not(:first-child){margin-top:6px;border-top:1px solid var(--line);padding-top:14px}
 html[dir=rtl] .nav-dropdown .nav-heading{letter-spacing:0}
