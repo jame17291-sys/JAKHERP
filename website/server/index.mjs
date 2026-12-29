@@ -11,13 +11,24 @@ const MIME = {
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.webp': 'image/webp', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8',
+  '.mp4': 'video/mp4', '.vtt': 'text/vtt; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8', '.woff2': 'font/woff2', '.csv': 'text/csv; charset=utf-8',
 };
 // Vite's generated JS/CSS bundles use an eight-character content hash. Public
 // images keep stable names, so they must not inherit an immutable asset policy.
 const FINGERPRINTED_BUNDLE = /^\/assets\/[^/]+-[A-Za-z0-9_-]{8}\.(?:js|css|woff2)$/;
-// Product screenshots carry their capture date (product-portfolio-20261115-1280.webp) and are never overwritten.
-const DATED_IMAGE = /^\/assets\/[a-z0-9-]+-20\d{6}(?:-\d+)?\.webp$/;
+// Product screenshots, videos and subtitles carry their date (product-portfolio-20261115-1280.webp) and are never overwritten.
+const DATED_MEDIA = /^\/assets\/[a-z0-9-]+-20\d{6}(?:-\d+)?\.(?:webp|mp4|vtt)$/;
+// Browsers fetch a video in parts, and Safari plays one only from a server that answers byte ranges (R37).
+const RANGED = /\.mp4$/;
+function byteRange(header, size) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec((header || '').trim());
+  if (!match || !match[1] && !match[2]) return null; // Absent, several parts or another unit: answer the whole file.
+  const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+  const end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+  if (match[1] && match[2] && Number(match[2]) < start) return null;
+  return start < size && !(match[1] === '' && Number(match[2]) === 0) ? { start, end } : 'unsatisfiable';
+}
 const COMPRESSIBLE = /\.(?:html|js|css|json|svg|txt|xml|csv)$/;
 // These public examples are downloads, not canonical pages or an HTML directory.
 const PUBLIC_DOWNLOADS = new Set([
@@ -162,27 +173,35 @@ export function createLandingServer({ env = process.env, transport, intake, chat
           return;
         }
         const { info, encoding } = selected;
-        const etag = `W/"${info.size.toString(16)}-${info.mtimeMs.toString(16)}-${encoding}"`;
+        const ranged = RANGED.test(target);
+        const etag = `${ranged ? '' : 'W/'}"${info.size.toString(16)}-${info.mtimeMs.toString(16)}-${encoding}"`;
         const headers = {
           'Content-Type': MIME[extname(target)] || 'application/octet-stream',
           'Content-Length': info.size,
           ...securityHeaders(download),
           'Cache-Control': routes.pages.has(path)
             ? 'public, max-age=0, s-maxage=300, must-revalidate'
-            : FINGERPRINTED_BUNDLE.test(path) || DATED_IMAGE.test(path) ? 'public, max-age=31536000, immutable' : 'no-cache',
+            : FINGERPRINTED_BUNDLE.test(path) || DATED_MEDIA.test(path) ? 'public, max-age=31536000, immutable' : 'no-cache',
           ETag: etag,
           ...(download ? { 'X-Robots-Tag': 'noindex, follow' } : {}),
           ...(download && extname(path) === '.csv' ? { 'Content-Disposition': `attachment; filename="${path.slice('/downloads/'.length)}"` } : {}),
           ...(COMPRESSIBLE.test(target) ? { Vary: 'Accept-Encoding' } : {}),
           ...(encoding !== 'identity' ? { 'Content-Encoding': encoding } : {}),
+          ...(ranged ? { 'Accept-Ranges': 'bytes' } : {}),
         };
         if ((req.headers['if-none-match'] || '').split(',').some(value => value.trim() === etag || value.trim() === '*')) {
           delete headers['Content-Length'];
           res.writeHead(304, headers); res.end(); return;
         }
-        res.writeHead(200, headers);
+        const validator = req.headers['if-range'];
+        const range = ranged && req.method === 'GET' && (!validator || validator === etag) ? byteRange(req.headers.range, info.size) : null;
+        if (range === 'unsatisfiable') {
+          res.writeHead(416, { 'Content-Range': `bytes */${info.size}`, 'Cache-Control': 'no-store' }); res.end(); return;
+        }
+        if (range) Object.assign(headers, { 'Content-Range': `bytes ${range.start}-${range.end}/${info.size}`, 'Content-Length': range.end - range.start + 1 });
+        res.writeHead(range ? 206 : 200, headers);
         if (req.method === 'HEAD') return res.end();
-        const stream = createReadStream(selected.file);
+        const stream = createReadStream(selected.file, range || {});
         stream.on('error', () => res.destroy());
         stream.pipe(res);
       } catch {

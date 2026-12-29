@@ -5,7 +5,7 @@
     "locale": "en",
     "kind": "home",
     "key": "home",
-    "title": "Construction ERP for UAE, Saudi Arabia & Egypt | JAKH ERP",
+    "title": "Construction ERP for UAE & Saudi Arabia | JAKH ERP",
     "description": "Bilingual construction ERP for contractors in the Middle East and Egypt. Manage BOQs, budgets, certificates, retention and payroll from tender to handover."
   },
   {
@@ -184,7 +184,7 @@
     "locale": "ar",
     "kind": "home",
     "key": "home",
-    "title": "برنامج مقاولات للإمارات والسعودية ومصر | JAKH ERP",
+    "title": "برنامج مقاولات للإمارات والسعودية | JAKH ERP",
     "description": "نظام إدارة شركات المقاولات في الشرق الأوسط ومصر بالعربية والإنجليزية. تابع جداول الكميات والميزانيات والمستخلصات والاحتجاز والرواتب من المناقصة إلى التسليم."
   },
   {
@@ -203,7 +203,7 @@
     "kind": "workflow-hub",
     "key": "solutions",
     "title": "مسارات عمل ERP للمقاولات",
-    "description": "استكشف خمسة مسارات مترابطة في JAKH: المناقصات والتقدير، والمشاريع والعقود، والمشتريات والموقع، والمستخلصات والتغييرات، ورقابة التكلفة والمالية."
+    "description": "استكشف خمسة مسارات مترابطة في JAKH: المناقصات والتقدير، والمشاريع والعقود، والمشتريات والموقع، والمستخلصات وأوامر التغيير، ورقابة التكلفة والمالية."
   },
   {
     "id": "ar.implementation",
@@ -221,7 +221,7 @@
     "kind": "resource-index",
     "key": "resources",
     "title": "أدلة المقاولات: جداول الكميات والتكاليف والمستخلصات",
-    "description": "اقرأ أدلة عملية عن التقدير وتسليم المشروع والميزانية والمواد والمستخلصات والتغييرات والمحتجزات، مع أمثلة خيالية موضحة."
+    "description": "اقرأ أدلة عملية عن التقدير وتسليم المشروع والميزانية والمواد والمستخلصات وأوامر التغيير والمحتجزات، مع أمثلة خيالية موضحة."
   },
   {
     "id": "ar.demo",
@@ -352,8 +352,8 @@
     "locale": "ar",
     "kind": "article",
     "key": "article.owner-variations-final-account",
-    "title": "تغييرات العميل حتى الحساب الختامي",
-    "description": "تتبع تغييرات العميل من النطاق والتسعير إلى القياس المعتمد والفوترة والتحصيل والحساب الختامي المنضبط للمشروع.",
+    "title": "أوامر تغيير العميل حتى الحساب الختامي",
+    "description": "تتبع أوامر تغيير العميل من النطاق والتسعير إلى القياس المعتمد والفوترة والتحصيل والحساب الختامي المنضبط للمشروع.",
     "workflowId": "commercial-certificates-variations",
     "articleSlug": "owner-variations-final-account"
   },
@@ -464,7 +464,7 @@
     "locale": "ar",
     "kind": "article",
     "key": "article.variation-billing-register",
-    "title": "سجل فوترة التغييرات: من الاعتماد إلى التحصيل",
+    "title": "سجل فوترة أوامر التغيير: من الاعتماد إلى التحصيل",
     "description": "أنشئ سجل متابعة لأوامر التغيير يميز العرض والاعتماد والقياس والفاتورة والتحصيل، مع تسوية الفروق ومنع تكرار قيمة العمل.",
     "articleSlug": "variation-billing-register",
     "workflowId": "commercial-certificates-variations"

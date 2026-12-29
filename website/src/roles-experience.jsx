@@ -1,7 +1,7 @@
 import { ArrowRightIcon, BriefcaseIcon, CalculatorIcon, ChartLineUpIcon, CloudIcon, EyeIcon, HandshakeIcon, HardHatIcon, IdentificationBadgeIcon, PackageIcon, ReceiptIcon, TagIcon, TranslateIcon, UserCircleIcon } from '@phosphor-icons/react';
 import { pageById } from '../scripts/site-routes.mjs';
 import { DESIGNATION_PRESET_COUNT, NEXT_RELEASE_LIVE } from './release-status.js';
-import { screenImage } from './screens.js';
+import { ScreenPicture } from './screen-picture.jsx';
 
 const url = (locale, key) => pageById(`${locale}.${key}`).path;
 const word = (locale, en, ar) => locale === 'ar' ? ar : en;
@@ -73,7 +73,7 @@ function RoleGroup({ group, locale }) {
       <ul className="role-tasks">{group.tasks.map(([en, arabic, next]) => <li key={en}><span>{ar ? arabic : en}</span>{next && <Soon locale={locale}/>}</li>)}</ul>
       {group.workflow && <a className="text-link" href={url(locale, `workflow.${group.workflow}`)}>{word(locale, 'See the workflow', 'شاهد مسار العمل')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a>}
     </div>
-    {group.image && <figure className="product-figure"><img {...screenImage(group.image.name, locale, '(max-width: 900px) 100vw, 50vw')} loading="lazy" decoding="async" alt={group.image.alt[ar ? 1 : 0]}/><figcaption><span>{word(locale, 'Illustrative demo data', 'بيانات تجريبية توضيحية')}</span></figcaption></figure>}
+    {group.image && <figure className="product-figure"><ScreenPicture name={group.image.name} locale={locale} sizes={'(max-width: 900px) 100vw, 50vw'} loading="lazy" decoding="async" alt={group.image.alt[ar ? 1 : 0]}/><figcaption><span>{word(locale, 'Illustrative demo data', 'بيانات تجريبية توضيحية')}</span></figcaption></figure>}
   </article>;
 }
 

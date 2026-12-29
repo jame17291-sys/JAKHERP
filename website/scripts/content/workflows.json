@@ -130,7 +130,7 @@
     "id": "commercial-certificates-variations",
     "title": {
       "en": "Certificates, variations and closeout",
-      "ar": "المستخلصات والتغييرات والإقفال"
+      "ar": "المستخلصات وأوامر التغيير والإقفال"
     },
     "modules": [
       "contracts",

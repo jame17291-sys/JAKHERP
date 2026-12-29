@@ -29,7 +29,7 @@ test('pricing lists the hosting requirements and the JAKH-run server model in bo
     assert.equal(section.match(/<dt>/g).length, 8);
     for (const word of locale === 'en' ? ['Server', 'Storage', 'Speed', 'Location', 'Backups', 'Cost'] : ['الخادم', 'التخزين', 'السرعة', 'الموقع', 'النسخ الاحتياطية', 'التكلفة'])
       assert.ok(section.includes(`<dt>${word}</dt>`), word);
-    assert.match(section, locale === 'en' ? /You pay Google\. JAKH runs your server\./ : /تدفع لـ Google، وتشغّل JAKH خادمك\./);
+    assert.match(section, locale === 'en' ? /You pay Google\. JAKH runs your server\./ : /تدفع لـ Google، وتشغّل JAKH خادم شركتك\./);
     assert.match(section, locale === 'en' ? /Access to the server itself stays with JAKH/ : /يبقى الدخول إلى الخادم نفسه لدى JAKH/);
     assert.match(section, locale === 'en' ? /Your data stays yours/ : /بياناتك ملك لك/);
   }
@@ -46,8 +46,8 @@ test('no page says the customer holds the server or that JAKH installs on the cu
 
 test('titles lead with buyer search terms, stay short and demos are 45 minutes', async () => {
   const byId = Object.fromEntries(ROUTES.map(route => [route.id, route]));
-  assert.match(byId['en.home'].title, /^Construction ERP for UAE, Saudi Arabia & Egypt/);
-  assert.match(byId['ar.home'].title, /^برنامج مقاولات للإمارات والسعودية ومصر/);
+  assert.match(byId['en.home'].title, /^Construction ERP for UAE & Saudi Arabia/);
+  assert.match(byId['ar.home'].title, /^برنامج مقاولات للإمارات والسعودية \|/);
   assert.match(byId['en.workflow.cost-control-finance-reporting'].title, /^Construction Accounting/);
   assert.match(byId['ar.workflow.cost-control-finance-reporting'].title, /^برنامج محاسبة مقاولات/);
   for (const route of ROUTES) {
