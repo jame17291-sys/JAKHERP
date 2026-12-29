@@ -78,7 +78,8 @@ class ContractCurrentBOQ(models.Model):
     def _compute_boq_values(self):
         for contract in self:
             original = sum(line.quantity * line.unit_price for line in contract.line_ids)
-            changes = self.env['jakh.project.variation'].search([
+            # A planner sees contract values and may not open the variations behind them.
+            changes = self.env['jakh.project.variation'].sudo().search([
                 ('contract_id', '=', contract.id), ('variation_type', '=', 'owner'),
                 ('state', 'in', ['approved', 'certified']),
             ])

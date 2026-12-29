@@ -1,0 +1,11 @@
+<odoo>
+  <!-- The balance is the sum of journal items: only for readers of the ledger. -->
+  <record id="account_balance_for_ledger_readers" model="ir.ui.view">
+    <field name="name">account.account.form.jakh.balance</field>
+    <field name="model">account.account</field>
+    <field name="inherit_id" ref="account.view_account_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//button[.//field[@name='current_balance']]" position="attributes"><attribute name="groups">account.group_account_invoice,account.group_account_readonly</attribute></xpath>
+    </field>
+  </record>
+</odoo>

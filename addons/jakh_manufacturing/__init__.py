@@ -1,4 +1,4 @@
-from . import access, demand, release, inspection, report, control, workshop, lots, revision, recall, notice, replacement, parts, share, capacity, posted, loss, scrap, rework, relabel, reversal, criteria, waste, cost, correction, payroll, sharing, keeping, custody, quality, method, tooling, curing, cutting, labels, screen, workboard
+from . import access, demand, release, inspection, report, control, workshop, lots, revision, recall, notice, replacement, parts, share, capacity, posted, loss, scrap, rework, relabel, reversal, criteria, waste, cost, correction, payroll, sharing, keeping, custody, quality, method, tooling, curing, cutting, labels, screen, workboard, linked_counts
 
 
 def uninstall_hook(env):

@@ -35,3 +35,4 @@ from . import test_housing
 from . import test_emiratisation
 from . import test_hiring
 from . import test_health_insurance
+from . import test_linked_counts

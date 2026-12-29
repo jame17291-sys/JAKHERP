@@ -74,7 +74,7 @@ class Reversal(models.Model):
     def _choices(self):
         for row in self:
             batch = row.release_id
-            row.choice_orders = batch and batch._reversible_orders()
+            row.choice_orders = batch._reversible_orders() if batch else False
 
     @api.model_create_multi
     def create(self, vals_list):

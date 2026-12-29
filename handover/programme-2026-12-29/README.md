@@ -203,6 +203,20 @@ Steps 1 to 4 passed. The rehearsal of `2e7a043` stopped on the copy and the live
 
 The code review found a fourth, between midnight and 4 AM in Dubai: an approved building allocation counted as "current" by the day of the person who clicks. A colleague whose account has no time zone was still on the day before, and the site acceptance was refused. An approved allocation is never dated in the future, so it is now in force for everybody. The same change makes the approval of a second allocation see the first one at every hour.
 
+The review then opened the pages of every sample role on an upgraded demo copy: 5,806 records, 2,126 lists and 1,185 empty new forms. Some pages refused to open for some roles, all for one reason: the page also counts documents that the role may not open, and the count refused the whole page.
+
+| Who | What did not open |
+|---|---|
+| Tendering manager | Quotations and orders |
+| Payables and receivables clerks | Payments |
+| Timekeeper | Own leave and training |
+| Director, stores, quality, planner, finance, project manager | Production orders, new with this release |
+| Several roles, through a link on another page | Lots, transfers, work centres, vehicles, working schedules, sales teams, contracts, change events |
+
+Now a counter shows only what the reader may open, and the page opens. The one added right is to read the name that ties production orders together. A new scrap or reversal page opened from the list no longer stops. A loan of stock agreed in the workshop now keeps its order when it is approved in the same second as the delivery.
+
+After the correction one message is left, and it is correct: four sample people have no employee record, so they cannot enter an expense.
+
 Checked afterwards on a sample company built with the code of the live release (`abbebd3`): 172 modules became 183 with the clean package and the release tool's own module list, steps and comparisons. Invoices, journal lines, project cost entries, accounts and 247 files were unchanged by the upgrade, and the upgraded copy was saved and loaded again with the same content. A new test repeats the refusal on the earlier code and passes now.
 
 Merge the correction first. Then repeat steps 3 to 6 with the new commit.

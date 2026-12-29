@@ -33,6 +33,13 @@ order_pm,Project production orders for project managers,mrp.production,jakh_core
 order_finance,Project production orders for finance,mrp.production,jakh_core.group_finance,r,"[('project_id', 'access', 'read')]"
 order_planner,Project production orders for planners,mrp.production,jakh_core.group_planner,r,"[('project_id', 'access', 'read')]"
 order_auditor,Production orders for auditors,mrp.production,jakh_core.group_auditor,r,"[('project_id', 'access', 'read')]"
+order_link_quality,Linked production orders for quality,mrp.production.group,jakh_core.group_quality,r,
+order_link_pm,Linked production orders for project managers,mrp.production.group,jakh_core.group_project_manager,r,
+order_link_finance,Linked production orders for finance,mrp.production.group,jakh_core.group_finance,r,
+order_link_planner,Linked production orders for planners,mrp.production.group,jakh_core.group_planner,r,
+order_link_auditor,Linked production orders for auditors,mrp.production.group,jakh_core.group_auditor,r,
+order_link_stores,Linked production orders for stores,mrp.production.group,stock.group_stock_user,r,
+order_link_sales,Linked production orders for sales,mrp.production.group,sales_team.group_sale_salesman,r,
 lot_quality,Lots for quality decisions,stock.lot,jakh_core.group_quality,r,
 lot_pm,Lots for project managers,stock.lot,jakh_core.group_project_manager,r,
 lot_finance,Lots for finance,stock.lot,jakh_core.group_finance,r,

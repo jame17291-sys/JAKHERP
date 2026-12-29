@@ -244,6 +244,14 @@ class TestProjectStock(KeptStockCase):
         self.in_one_second()
         self.assertEqual((self.kept(), self.kept(self.other)), (1, 2))
 
+    def test_a_loan_from_the_workshop_keeps_its_order_too(self):
+        """Counted before the delivery, a loan of the same second would leave the lender with everything."""
+        self.buy(20, 10, jakh_wbs_id=self.wbs.id)
+        self.env['jakh.project.stock.release'].with_user(self.director)._grant(
+            self.project, self.other, self.steel, self.store, 8, 'Agreed by two managers', self.asker)
+        self.in_one_second()
+        self.assertEqual((self.kept(), self.kept(self.other)), (12, 8))
+
     def test_a_closed_project_holds_nothing(self):
         self.buy(10, 10, jakh_wbs_id=self.wbs.id)
         self.env.flush_all()

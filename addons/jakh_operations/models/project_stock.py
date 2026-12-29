@@ -505,7 +505,8 @@ class ProjectStockRelease(models.Model):
                 row = model.create({'from_project_id': giver.id, 'to_project_id': taker.id, 'product_id': product.id, 'lot_id': key,
                                     'location_id': location.id, 'quantity': part, 'reason': reason})
                 now = fields.Datetime.now()
-                row._transition(state='approved', submitted_by=asked_by.id, submitted_at=now, approved_by=self.env.uid, approved_at=now)
+                row._transition(state='approved', submitted_by=asked_by.id, submitted_at=now, approved_by=self.env.uid,
+                                approved_at=now, step=next_step(self.env))
                 rows, quantity = rows | row, quantity - part
         return rows
 

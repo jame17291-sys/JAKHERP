@@ -103,7 +103,7 @@ class Scrap(models.Model):
             product = row.product_id.with_company(row.company_id)
             source = row.lot_id if product.lot_valuated and row.lot_id else product
             row.estimate = 0 if row.state == 'posted' else source.standard_price * row.quantity
-            row.needs_finance = not row.currency_id.is_zero(row.estimate)
+            row.needs_finance = bool(row.currency_id) and not row.currency_id.is_zero(row.estimate)
 
     @api.depends('product_id', 'kind', 'state', 'quantity', 'release_id.scraps.state')
     def _rates(self):

@@ -139,6 +139,7 @@
     <field name="name">Reversed production</field>
     <field name="res_model">jakh.fabrication.reversal</field>
     <field name="view_mode">list,form</field>
+    <field name="context">{'create': False}</field>
     <field name="search_view_id" ref="reversal_search"/>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No production was reversed</p><p>Open a batch and choose "Reverse production" on its Production and cost page.</p></field>
   </record>

@@ -12,6 +12,8 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
+from odoo.addons.jakh_core.tests.forms import open_form
+
 
 _logger = logging.getLogger(__name__)
 DENIED = (AccessError, UserError, ValidationError)
@@ -482,3 +484,48 @@ class TestGranularAccessRoles(TransactionCase):
         report = self.env['jakh.project.control.report'].with_user(self.auditor).create({'project_id': self.project.id})
         report.action_generate()
         self.assertTrue(report.line_ids, 'Read-only business access still permits private report output')
+
+    def test_forms_open_for_readers_who_may_not_open_what_they_count(self):
+        """A form that counts documents its reader may not open still opens, and counts only what the reader may open."""
+        finance, tendering = self._employee('cfo'), self._employee('tendering_manager')
+        order, measured = self.env['sale.order'].create([{'partner_id': self.partner.id, 'company_id': self.company.id,
+            'user_id': tendering.id, 'project_id': project.id, 'order_line': [Command.create({
+                'product_id': self.service.id, 'product_uom_qty': 1, 'price_unit': 100})]} for project in (self.excluded, self.project)])
+        order.action_confirm()
+        order.order_line.qty_delivered = 1
+        invoice = order._create_invoices()
+        self.env['jakh.project.contract'].with_user(self.manager).create({**self._contract_values('Measured order'), 'sale_order_id': measured.id})
+        self.assertFalse(self.env['jakh.contract.cash.document'].with_user(tendering).has_access('read'))
+        self.assertEqual(open_form(measured, tendering)['jakh_process_contract_count'], 1)
+        # Finance reads the invoice; the storekeeper reads the order without it.
+        director = open_form(order, self.manager)
+        self.assertEqual((director['invoice_count'], director['project_count']), (1, 1))
+        self.assertFalse(invoice.with_user(self.storekeeper).has_access('read'))
+        self.assertEqual(open_form(order, self.storekeeper)['invoice_count'], 0)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            order.with_user(self.storekeeper)._action_cancel()
+        self.assertEqual((order.state, invoice.state), ('sale', 'draft'))
+
+        for clerk, partner_type in ((self.ap_clerk, 'supplier'), (self.ar_clerk, 'customer')):
+            payment = self._payment(partner_type)
+            payment.action_post()
+            self.assertEqual(open_form(payment, clerk)['amount'], 25)
+
+        product = self.env['product.product'].create({'name': 'Role lot item', 'is_storable': True, 'tracking': 'lot'})
+        lot = self.env['stock.lot'].create({'name': 'ROLE-LOT', 'product_id': product.id, 'company_id': self.company.id})
+        self.assertFalse(self.env['stock.move'].with_user(self.planner).has_access('read'))
+        self.assertEqual(open_form(lot, self.planner)['purchase_order_count'], 0)
+
+        # The balance of an account is the ledger's: whoever may not read journal items opens the account without it.
+        self.assertNotIn('current_balance', open_form(self.income, self.commercial))
+        self.assertIn('current_balance', open_form(self.income, finance))
+
+    def test_a_planner_sees_the_revised_value_and_an_engineer_the_number_of_variations(self):
+        event = self.env['jakh.change.event'].with_user(self.manager).create({'title': 'Role change', 'description': 'Instructed on site', 'project_id': self.project.id})
+        variation = self.env['jakh.project.variation'].with_user(self.manager).create({'name': 'Role variation',
+            'contract_id': self.contract.id, 'project_id': self.project.id, 'wbs_id': self.wbs.id, 'variation_type': 'owner',
+            'description': 'Instructed on site', 'quantity': 1, 'uom_id': self.unit.id, 'unit_price': 250, 'change_event_id': event.id})
+        self.env.cr.execute("UPDATE jakh_project_variation SET state = 'approved' WHERE id = %s", [variation.id])
+        contract = open_form(self.contract, self.planner)
+        self.assertEqual((contract['original_contract_value'], contract['current_contract_value']), (1000, 1250))
+        self.assertEqual(open_form(event, self._employee('site_engineer'))['variation_count'], 1)

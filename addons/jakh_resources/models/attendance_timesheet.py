@@ -29,6 +29,9 @@ class EmployeeSite(models.Model):
 
     jakh_site_wbs_id = fields.Many2one(
         'jakh.wbs', string='Site work package', groups=OFFICERS, tracking=True, check_company=True,
+        # Not read along with other fields: an attendance officer outside HR reads people by their public profile,
+        # which has no such field, and could not open their own leave or training.
+        prefetch=False,
         domain="[('state', '=', 'released')]",
         help='The released WBS line this worker is on now. New attendance is booked to it; an attendance officer '
              'can change it on each attendance.')
