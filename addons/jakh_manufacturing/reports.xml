@@ -39,4 +39,28 @@
     <field name="home_menu_id" ref="menu_custodies"/><field name="display">list</field><field name="exports">xlsx</field>
     <field name="level">both</field><field name="frequency">live</field><field name="plan_status">build</field>
   </record>
+  <record id="report_w06" model="jakh.report.catalogue">
+    <field name="code">W06</field><field name="name">First-time pass rate</field><field name="section">site_quality</field>
+    <field name="audience">Production and quality teams</field>
+    <field name="purpose">How much of the workshop's work passes its first quality check, by week and work centre.</field>
+    <field name="group_ids" eval="[(6, 0, [ref('group_production'), ref('jakh_core.group_quality'), ref('jakh_core.group_manager')])]"/>
+    <field name="home_menu_id" ref="menu_first_pass"/><field name="display">graph,pivot,list</field><field name="exports">xlsx</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_w07" model="jakh.report.catalogue">
+    <field name="code">W07</field><field name="name">Strength tests</field><field name="section">site_quality</field>
+    <field name="audience">Quality, production and technical teams</field>
+    <field name="purpose">Cube and strength tests that are due, late, passed or failed.</field>
+    <field name="group_ids" eval="[(6, 0, [ref('group_viewer')])]"/>
+    <field name="home_menu_id" ref="menu_curing_tests"/><field name="display">list</field><field name="exports">xlsx</field>
+    <field name="level">both</field><field name="frequency">live</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_w08" model="jakh.report.catalogue">
+    <field name="code">W08</field><field name="name">Moulds and tools</field><field name="section">site_quality</field>
+    <field name="audience">Production teams</field>
+    <field name="purpose">Moulds with their uses, what is left of their life and what needs a service.</field>
+    <field name="group_ids" eval="[(6, 0, [ref('group_viewer')])]"/>
+    <field name="home_menu_id" ref="menu_tools"/><field name="display">list</field><field name="exports">xlsx</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="plan_status">build</field>
+  </record>
 </odoo>

@@ -33,11 +33,11 @@ class FabricationAddonTests(unittest.TestCase):
                     stored.add(name)
                     if 'mail.thread' in parents and 'state' in values:
                         tracked.add(name)
-        prefix = 'jakh.fabrication.'
+        prefix = ('jakh.fabrication.', 'jakh.curing')
         excluded = runpy.run_path(str(ROOT / 'addons/jakh_core/excel_registry.py'))['EXCLUDED']
         self.assertEqual(stored, {name for name in excluded if name.startswith(prefix)})
         history = (ROOT / 'addons/jakh_core/chatter_history.py').read_text()
-        self.assertEqual(tracked, set(re.findall(r"'(jakh\.fabrication\.[a-z._]+)'", history)))
+        self.assertEqual(tracked, set(re.findall(r"'(jakh\.(?:fabrication\.|curing)[a-z._]*)'", history)))
 
     def test_workshop_guide_matches_the_screens(self):
         """Both languages stay paired, and every bold label is the exact label a person sees."""

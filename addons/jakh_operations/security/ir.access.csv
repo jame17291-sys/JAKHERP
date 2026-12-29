@@ -796,3 +796,7 @@ quality_recovered_finance,Recovered items for finance,jakh.quality.recovery.line
 quality_recovered_auditor,Recovered items for auditor,jakh.quality.recovery.line,jakh_core.group_auditor,r,
 quality_recovered_scope,Recovered items follow their document,jakh.quality.recovery.line,,crud,"[('recovery_id', 'access', 'read')]"
 managed_readonly_jakh_quality_recovery_line,managed readonly recovered items,jakh.quality.recovery.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+quality_cost_manager,Cost of poor quality for directors,jakh.quality.cost,jakh_core.group_manager,r,
+quality_cost_finance,Cost of poor quality for finance,jakh.quality.cost,jakh_core.group_finance,r,
+quality_cost_auditor,Cost of poor quality for auditors,jakh.quality.cost,jakh_core.group_auditor,r,
+quality_cost_scope,Cost of poor quality scope,jakh.quality.cost,,r,"[('company_id', 'in', company_ids), '|', ('project_id', '=', False), ('project_id', 'access', 'read')]"

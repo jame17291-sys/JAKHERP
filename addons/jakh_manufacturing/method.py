@@ -187,7 +187,7 @@ class Design(models.Model):
     def action_open_orders(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': _('Production orders'), 'res_model': 'mrp.production', 'view_mode': 'list,form',
-                'domain': [('bom_id', '=', self.id)], 'context': {'default_bom_id': self.id}}
+                'views': [(False, 'list'), (False, 'form')], 'domain': [('bom_id', '=', self.id)], 'context': {'default_bom_id': self.id}}
 
 
 class DesignRule(models.Model):
@@ -287,7 +287,7 @@ class SiteDemand(models.Model):
     def action_open_production(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': _('Production orders'), 'res_model': 'mrp.production', 'view_mode': 'list,form',
-                'domain': [('jakh_material_request_id', '=', self.id)]}
+                'views': [(False, 'list'), (False, 'form')], 'domain': [('jakh_material_request_id', '=', self.id)]}
 
 
 class MadeStock(models.Model):

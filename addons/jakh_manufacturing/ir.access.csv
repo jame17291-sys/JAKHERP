@@ -198,6 +198,7 @@ design_mrp_routing_workcenter_technical,Standard designs for technical,mrp.routi
 design_mrp_routing_workcenter_manager,Standard designs for manager,mrp.routing.workcenter,jakh_core.group_manager,r,
 design_mrp_workcenter_technical,Standard designs for technical,mrp.workcenter,jakh_core.group_technical,r,
 design_mrp_workcenter_manager,Standard designs for manager,mrp.workcenter,jakh_core.group_manager,r,
+design_mrp_workcenter_quality,Work centres for control points,mrp.workcenter,jakh_core.group_quality,r,
 demand_production,Site demands for production management,jakh.material.request,group_production,r,
 tool_viewer,Moulds and tools for viewer,jakh.fabrication.tool,group_viewer,r,
 tool_operator,Moulds and tools for operator,jakh.fabrication.tool,mrp.group_mrp_user,r,

@@ -6,6 +6,7 @@ scrap sales stay in accounting. Finance links the posted line, once, and nothing
 import math
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
+from odoo.tools import SQL
 from odoo.addons.jakh_operations.models.procurement import lock_records, refuse_read_only
 from .access import authorise, require_fabrication
 from .scrap import MONEY
@@ -13,7 +14,8 @@ from .scrap import MONEY
 
 HANDLERS = ['group_storekeeper', 'group_production', 'group_quality', 'group_manager']
 FACTS = {'project_id', 'date', 'stream', 'route', 'mass_kg', 'carrier_id', 'destination', 'manifest', 'permit', 'permit_until',
-         'note', 'scrap_ids'}
+         'note', 'scrap_ids', 'rejection_ids'}
+GONE = ('scrap', 'recycle', 'dismantle')  # Decisions after which rejected goods leave as waste.
 LINKS = {'sale_line_id', 'bill_line_id'}
 
 
@@ -46,6 +48,8 @@ class Waste(models.Model):
     note = fields.Char(string='Remarks')
     scrap_ids = fields.Many2many('jakh.fabrication.scrap', 'jakh_fab_waste_scrap_rel', 'waste_id', 'scrap_id',
                                  check_company=True, string='Scrap records')
+    rejection_ids = fields.Many2many('jakh.quality.rejection', 'jakh_fab_waste_rejection_rel', 'waste_id', 'rejection_id',
+                                     check_company=True, string='Rejected goods')
     state = fields.Selection([('draft', 'Preparing'), ('dispatched', 'Collected'), ('closed', 'Closed'),
                               ('cancelled', 'Cancelled')], default='draft', required=True, readonly=True, tracking=True, string='Stage')
     dispatched_by = fields.Many2one('res.users', readonly=True, string='Handed over by')
@@ -122,6 +126,13 @@ class Waste(models.Model):
             if any(item.state != 'posted' or row.project_id and item.project_id != row.project_id
                    or item.waste_ids.filtered(lambda other: other != row and other.state != 'cancelled') for item in row.scrap_ids):
                 raise UserError(_('Choose scrapped items of this project that are not on another transfer.'))
+
+        if row.rejection_ids:
+            self.rejection_ids.check_access('read')
+            lock_records(row.rejection_ids, touch=True)
+            if any(item.decision not in GONE or item.state != 'done' or row.project_id and item.project_id != row.project_id
+                   or item.waste_ids.filtered(lambda other: other != row and other.state != 'cancelled') for item in row.rejection_ids):
+                raise UserError(_('Choose rejected goods of this project that were thrown away or recycled and are not on another transfer.'))
 
     @api.onchange('carrier_id')
     def _known_permit(self):
@@ -211,3 +222,31 @@ class Waste(models.Model):
         if self.state not in ('draft', 'dispatched') or self.sale_line_id or self.bill_line_id:
             raise UserError(_('A closed or invoiced transfer stays on record.'))
         return self._set(dict(state='cancelled'))
+
+
+class WasteRejection(models.Model):
+    _inherit = 'jakh.quality.rejection'
+
+    waste_ids = fields.Many2many('jakh.fabrication.waste', 'jakh_fab_waste_rejection_rel', 'rejection_id', 'waste_id', readonly=True, copy=False,
+                                 string='Waste transfers')
+
+
+class WorkshopCost(models.Model):
+    _inherit = 'jakh.quality.cost'
+    _depends = {
+        'jakh.fabrication.scrap': ['company_id', 'project_id', 'product_id', 'posted_on', 'cost', 'state'],
+        'jakh.fabrication.loss': ['company_id', 'project_id', 'production_id', 'date', 'posted_amount', 'state'],
+        'mrp.production': ['product_id'],
+    }
+
+    kind = fields.Selection(selection_add=[('scrap', 'Scrapped in the workshop'), ('loss', 'Repairs and reversed orders')])
+
+    @api.model
+    def _sources(self):
+        return [*super()._sources(), SQL("""
+            SELECT id::bigint * 8 + 2, company_id, project_id, product_id, NULL::integer, posted_on::date, 'scrap', 'jakh.fabrication.scrap', id, cost
+              FROM jakh_fabrication_scrap WHERE state = 'posted' AND cost != 0"""), SQL("""
+            SELECT loss.id::bigint * 8 + 3, loss.company_id, loss.project_id, made.product_id, NULL::integer, loss.date, 'loss', 'jakh.fabrication.loss',
+                   loss.id, loss.posted_amount
+              FROM jakh_fabrication_loss loss JOIN mrp_production made ON made.id = loss.production_id
+             WHERE loss.state = 'posted' AND loss.posted_amount != 0""")]

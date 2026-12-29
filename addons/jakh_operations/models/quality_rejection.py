@@ -18,6 +18,7 @@ from datetime import timedelta
 from odoo import Command, _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.fields import Domain
+from odoo.tools.image import image_data_uri, image_process
 
 from odoo.addons.jakh_assurance.models.documents import claim_photos
 from odoo.addons.jakh_core.workflow import has_server_defaults
@@ -637,6 +638,30 @@ class QualityRejection(models.Model):
             row.invalidate_recordset(['settlement', 'replaced_quantity', 'recovery_ids'])
             if row.settlement in ('replaced', 'credited', 'recovered'):
                 row.with_env(self.env)._close()
+
+    def _supplier_language(self):
+        """The report is written for the supplier, in the supplier's language when this system has it."""
+        installed = dict(self.env['res.lang'].get_installed())
+        wanted = self.sudo().partner_id.lang
+        return wanted if self.partner_id and wanted in installed else self.env.lang or 'en_US'
+
+    def _supplier_facts(self):
+        """What the printed report shows besides the record itself. Never a price or a cost."""
+        self.ensure_one()
+        self.check_access('read')
+        row = self.sudo()
+        picking = row.receipt_move_id.picking_id
+        answers = [{
+            'question': line.name, 'clause': line.clause or '', 'limits': line.limits or '', 'gauge': line.gauge_id.display_name or '',
+            'found': (dict(line._fields['answer']._description_selection(self.env)).get(line.answer) if line.kind == 'yes_no'
+                      else line.text if line.kind == 'record' else f'{line.value:g} {line.unit or ""}'.strip()) or '',
+        } for line in row.check_id.line_ids if line.outcome == 'fail']
+        photos = []
+        for file in row.evidence_ids | row.check_id.evidence_ids:
+            if (file.mimetype or '') in ('image/jpeg', 'image/png', 'image/webp') and len(photos) < 6:
+                photos.append(image_data_uri(image_process(file.raw.content if hasattr(file.raw, 'content') else file.raw, size=(1000, 1000), output_format='JPEG')))
+        return {'order': row.order_id.name, 'receipt': picking.name, 'received': picking.date_done and fields.Datetime.context_timestamp(row, picking.date_done).date(),
+                'answers': answers, 'photos': photos}
 
     def action_open_receipt(self):
         self.ensure_one()

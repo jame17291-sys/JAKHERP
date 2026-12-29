@@ -192,8 +192,15 @@ class TestCuring(ToolCase):
             Inspection.create(passed)
         for test in row.test_ids.filtered(lambda test: test.needed_for != 'deliver'):
             self.result(test, 50)
+        self.release.sudo()._set_change({'strength_ref': False, 'lift_ref': False, 'cast_at': False, 'cure_at': False})
+        with self.assertRaises(UserError), self.cr.savepoint():
+            Inspection.create(passed)  # Seven days of curing are not over.
+        self.age(row, 8)
         Inspection.create(passed)
         self.assertEqual(self.release.cleared, 10)
+        # The curing record gave its facts. The 28 day test is still open.
+        lifting = row.test_ids.filtered(lambda test: test.needed_for == 'lift')
+        self.assertEqual((self.release.lift_ref, self.release.cast_at, self.release.cure_at), (lifting.reference, row.cast_at, row.cure_until))
 
     def test_reminders_and_temperatures(self):
         self.schedule()

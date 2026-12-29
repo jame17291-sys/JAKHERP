@@ -94,6 +94,7 @@ jobs:
           node tests/test_list_alignment_frontend.mjs
           node tests/test_locked_files_frontend.mjs
           node tests/test_my_team_frontend.mjs
+          node tests/test_workshop_screen_frontend.mjs
           node tests/test_project_overview_frontend.mjs
           node tests/test_project_workspace_frontend.mjs
           node tests/test_report_hub_frontend.mjs

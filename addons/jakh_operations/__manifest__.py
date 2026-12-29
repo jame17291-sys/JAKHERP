@@ -1,7 +1,7 @@
 {
     'name': 'JAKH Contracting Operations',
     'description': 'Connected contracting operations: approved project budgets, subcontract service acceptance, posted resource costs, controlled advances and retention, reporting and final accounts.',
-    'version': '20.0.6.32.0',
+    'version': '20.0.6.33.0',
     'author': 'JAKH',
     'license': 'LGPL-3',
     # sale_project (installed with sales and projects; already loaded before this module): the project form's sales
@@ -19,7 +19,7 @@
         'views/reporting_workflow_views.xml', 'views/closeout_workflow_views.xml', 'views/site_controls_views.xml', 'views/site_receipt_views.xml', 'views/snag_scope_views.xml', 'views/drawing_views.xml',
         'views/subcontract_cash_workflow_views.xml', 'views/construction_dimensions_views.xml',
         'views/material_workflow_views.xml', 'views/integration_mapping_views.xml',
-        'views/material_return_views.xml', 'views/project_stock_views.xml', 'views/quality_views.xml',
+        'views/material_return_views.xml', 'views/project_stock_views.xml', 'views/quality_views.xml', 'report/quality_templates.xml',
         'views/certificate_completion_views.xml', 'views/contract_revision_views.xml',
         'views/boq_location_budget_views.xml',
         'views/construction_reporting_views.xml', 'report/construction_control_templates.xml',

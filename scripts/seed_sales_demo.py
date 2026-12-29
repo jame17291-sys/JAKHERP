@@ -381,6 +381,7 @@ class SalesDemo(Demo):
                             'retention_percent': 10, 'retention_cap': round(estimate.sell_amount * 0.05, -2),
                             'retention_account_id': self.retention.id, 'recovery_percent': 10,
                             'advance_cap': round(estimate.sell_amount * 0.10, -2), 'advance_account_id': self.advance.id,
+                            'recovery_tax_ids': [Command.set(self.vat_sale.ids)],  # VAT is charged after the advance is recovered.
                             'certificate_review_policy': 'technical_commercial_finance',
                             **({'tax_ids': [Command.set(self.vat_sale.ids)]} if self.vat_sale else {})})
             contract.line_ids.write({'discipline_id': self.discipline.id})

@@ -154,6 +154,8 @@
           <group>
             <field name="scrap_ids" widget="many2many_tags" readonly="state != 'draft'" options="{'no_create': True, 'no_create_edit': True}"
                    domain="[('state', '=', 'posted'), ('waste_ids', 'not any', [('state', '!=', 'cancelled')])]"/>
+            <field name="rejection_ids" widget="many2many_tags" readonly="state != 'draft'" options="{'no_create': True, 'no_create_edit': True}"
+                   domain="[('state', '=', 'done'), ('decision', 'in', ['scrap', 'recycle', 'dismantle']), ('waste_ids', 'not any', [('state', '!=', 'cancelled')])]"/>
           </group>
           <group invisible="not id" groups="jakh_core.group_finance,jakh_core.group_auditor">
             <group>

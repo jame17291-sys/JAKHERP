@@ -228,7 +228,8 @@ class Resources:
             raise RecoveryRejected('The standard paid, sick and compensatory time-off types are missing.')
         employees = list(self.employees.values())
         allocations = env['hr.leave.allocation']
-        for year in (self.today.year - 1, self.today.year):
+        # The holidays asked for below lie up to six weeks ahead, so near the end of a year the next one is needed too.
+        for year in range(self.today.year - 1, (self.today + timedelta(days=45)).year + 1):
             with demo.at(datetime(year, 1, 4).date()):
                 batch = env['hr.leave.allocation'].create([{
                     'name': 'Annual leave %d' % year, 'employee_id': employee.id, 'work_entry_type_id': annual.id,
@@ -259,6 +260,7 @@ class Resources:
             requester, manager = (self._person(user) for user in (employee.user_id or employee.leave_manager_id, employee.leave_manager_id))
             start = _monday(self.today + timedelta(days=10 + index * 7))
             days = _working_days(start, (10, 5, 3, 5)[index], False)
+            days = [day for day in days if day.year == start.year]
             requested = self.today - timedelta(days=4 - index)
             leave = self._leave(employee, annual, days, 'Annual leave', requested=requested, env=requester)
             if first_level:

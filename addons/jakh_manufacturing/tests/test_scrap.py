@@ -268,6 +268,8 @@ class TestScrap(DesignationCase):
         self.assertEqual(landfill.diverted_kg, 0)
         # The transfer itself never touches stock, journals or project cost.
         self.assertEqual(self.balance(self.loss), 200)
+        lost = self.env['jakh.quality.cost'].with_user(self.finance).search([('source_model', '=', request._name), ('source_id', '=', request.id)])
+        self.assertEqual((lost.kind, lost.amount, lost.project_id), ('scrap', 200, self.project))
         for user in (self.store, self.quality, self.production, self.finance, self.staff('auditor')):
             Form(note.with_user(user))
             Form(request.with_user(user))

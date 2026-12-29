@@ -490,3 +490,36 @@ class TestReceivingQualityLots(QualityCase):
         note.invoice_date = fields.Date.today()
         note.with_user(self.finance).action_post()
         self.check(tower=0, stock=60)
+
+
+@tagged('post_install', '-at_install', 'jakh')
+class TestQualityReports(QualityCase):
+    def test_the_supplier_report_shows_facts_and_no_cost(self):
+        row = self.reject(self.buy(10, 1234), 2)
+        photo = self.env['ir.attachment'].create({'name': 'photo.png', 'raw': PIXEL, 'res_model': row._name, 'res_id': row.id})
+        row.sudo().evidence_ids = photo
+        Report = self.env['ir.actions.report']
+        name = 'jakh_operations.quality_rejection_document'
+        html = Report.with_user(self.inspector)._render_qweb_html(name, row.ids)[0].decode()
+        for text in (row.name, row.sudo().order_id.name, self.steel.name, 'data:image/'):
+            self.assertIn(text, html)
+        self.assertNotIn('1234', html.replace(',', ''))
+        self.env['res.lang']._activate_lang('ar_001')
+        self.vendor.lang = 'ar_001'
+        self.assertIn('dir="rtl"', Report._render_qweb_html(name, row.ids)[0].decode())
+        self.assertIn(name, Report._jakh_governed_reports())
+
+    def test_the_cost_of_poor_quality(self):
+        self.company.scrap_location_id.valuation_account_id = self.expense
+        Cost = self.env['jakh.quality.cost'].with_user(self.manager)
+        row = self.decide(self.reject(self.buy(10, 10), 2), 'scrap', self.finance)
+        self.assertEqual(row.sudo().loss_amount, 20)
+        self.env.flush_all()
+        cost = Cost.search([('product_id', '=', self.steel.id)])
+        self.assertEqual((cost.kind, cost.amount, cost.partner_id, cost.action_open_source()['res_id']), ('rejected', 20, self.vendor, row.id))
+        self.assertEqual(Cost._read_group([('product_id', '=', self.steel.id)], [], ['amount:sum']), [(20,)])
+        for user in (self.inspector, self.keeper, self.buyer):
+            with self.assertRaises(AccessError):
+                self.env['jakh.quality.cost'].with_user(user).search([])
+        credit = self.decide(self.reject(self.buy(10, 10), 2), 'credit', self.buyer)
+        self.assertNotIn(credit.id, Cost.search([('kind', '=', 'rejected')]).mapped('source_id'))

@@ -231,14 +231,15 @@ class Curing(models.Model):
         return True
 
     def _give_evidence(self):
-        """Fill what nobody entered in the workshop record of the batch."""
+        """Fill what nobody entered in the workshop record of the batch. The person at work has this right already."""
         order = self.sudo().production_id
         batch = order._fabrication_releases()[:1]
         if not batch or any(order[name] for name in order._fabrication_links()) or batch.state != 'work':
             return
         passed = self.test_ids.filtered(lambda test: test.state == 'pass').sorted('due_at')
         lifting = passed.filtered(lambda test: test.needed_for in ('strip', 'lift'))[-1:]
-        found = {'mould': self.sudo().tool_id.code, 'cast_at': self.cast_at, 'cure_at': self.closed_at,
+        cured = self.closed_at or self.cure_until <= fields.Datetime.now() and self.cure_until
+        found = {'mould': self.sudo().tool_id.code, 'cast_at': self.cast_at, 'cure_at': cured,
                  'strength_ref': passed[-1:].reference, 'lift_ref': (lifting or passed[-1:]).reference}
         batch._set_change({name: value for name, value in found.items() if value and not batch[name]})
 
@@ -443,7 +444,11 @@ class CuredInspection(models.Model):
 
     def _require_evidence(self, holder, lots):
         """A lot passes only with the strength that it needs for lifting."""
-        self.env['jakh.curing']._require_strength(self._origins(lots) | lots, ['strip', 'lift'])
+        Curing, cured = self.env['jakh.curing'], self._origins(lots) | lots
+        Curing._require_strength(cured, ['strip', 'lift'])
+        # What the curing record knows is not typed again. Tests for the record, such as 28 days, may still be open.
+        for row in Curing._of_lots(cured) if cured else Curing:
+            row._give_evidence()
         return super()._require_evidence(holder, lots)
 
 
