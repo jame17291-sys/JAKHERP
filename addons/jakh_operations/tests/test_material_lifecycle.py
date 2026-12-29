@@ -3,6 +3,7 @@ from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
+from .test_late_prices import an_hour_passes, bill_late, receive_unbilled
 from .test_material_completion import TestMaterialCompletion
 from odoo.addons.jakh_core.models.access_setup import _APPLY_TOKEN
 
@@ -352,6 +353,50 @@ class TestMaterialLifecycle(TransactionCase):
             arabic = self.env['jakh.material.installation'].with_user(self.manager).with_context(lang=language).get_view(view_type='form')['arch']
             if language == 'ar_001':
                 self.assertIn('تسجيل التركيب', arabic)
+
+    def test_a_late_supplier_price_reaches_the_scrap_loss(self):
+        """The bill comes before or after Finance records the loss. Either way the project pays the billed price once."""
+        for early in (True, False):
+            with self.subTest(early=early), self.cr.savepoint() as savepoint:
+                self.category.property_cost_method = 'average'
+                store = self.env['stock.lot'].create({'name': 'ML-OTHER', 'product_id': self.product.id, 'company_id': self.company.id})
+                plan = self._approve(self._plan())
+                demand, incoming, release = self._receipt(plan)
+                release.with_user(self.approver).action_release()
+                order = receive_unbilled(self.env, self.product, 4, 10, store)
+                issue = self._issue(demand); issue._action_done()
+                an_hour_passes(self.env, self.product)
+                item = self._installation(plan, issue, release); item.action_install()
+                returned = self._return_document(issue, quantity=1)
+                returned.action_approve()
+                picking = self.env['stock.picking'].with_user(self.manager).browse(returned.action_prepare_picking()['res_id'])
+                picking.move_ids.write({'quantity': 1, 'picked': True})
+                picking.move_ids.move_line_ids.write({'lot_id': release.lot_id.id})
+                picking.move_ids._action_done()
+                an_hour_passes(self.env, self.product)
+                self.company.scrap_location_id.write({'valuation_account_id': self.expense.id})
+                scrap = self.env['stock.move'].with_user(self.manager).create({
+                    'product_id': self.product.id, 'uom_id': self.product.uom_id.id, 'quantity': 1, 'product_uom_qty': 1,
+                    'company_id': self.company.id, 'location_id': self.store.id, 'location_dest_id': self.company.scrap_location_id.id,
+                    'lot_ids': [Command.set(release.lot_id.ids)]})
+                scrap.action_scrap()
+                an_hour_passes(self.env, self.product)
+                item.write({'removal_reason': 'Broken glazing', 'disposition': 'scrap', 'disposition_line_id': scrap.move_line_ids.id})
+                item.action_remove()
+                if early:
+                    bill_late(self.env, order, 20, self.approver)
+                item.action_record_scrap_cost()
+                if not early:
+                    bill_late(self.env, order, 20, self.approver)
+                costs = self.env['jakh.project.control.entry'].sudo().search([
+                    ('project_id', '=', self.project.id), ('entry_type', '=', 'actual_cost')])
+                # Four at 10 and four at 20 cost 15 each: four issued, one returned, that one scrapped.
+                self.assertEqual((sum(costs.mapped('amount')), sum(costs.filtered(lambda row: row.cost_source == 'loss').mapped('amount'))), (60, 15))
+                expense = self.env['account.move.line'].search([('account_id', '=', self.expense.id), ('parent_state', '=', 'posted')])
+                self.assertEqual(sum(expense.mapped('balance')), 60)
+                account = self.env['account.analytic.line'].sudo().search([('account_id', '=', self.project.sudo().account_id.id)])
+                self.assertEqual(-sum(account.mapped('amount')), 60 if self.project.sudo().account_id else 0)
+                savepoint.rollback()
 
     def test_return_then_native_scrap_reconciles_project_loss_once(self):
         plan = self._approve(self._plan())

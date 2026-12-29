@@ -17,6 +17,7 @@ class TestConstructionReporting(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         cls.env['res.lang']._activate_lang('ar_001')
         cls.manager = new_test_user(cls.env, login='construction.reporting.manager', groups='jakh_core.group_manager')
         cls.technical = new_test_user(cls.env, login='construction.reporting.technical', groups='jakh_core.group_technical')

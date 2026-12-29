@@ -1,0 +1,96 @@
+<odoo>
+  <record id="print_batch" model="ir.actions.report">
+    <field name="name">Fabrication trace</field>
+    <field name="model">jakh.fabrication.release</field>
+    <field name="binding_model_id" ref="model_jakh_fabrication_release"/>
+    <field name="binding_type">report</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">jakh_manufacturing.batch_trace</field>
+    <field name="paperformat_id" ref="jakh_operations.paperformat_construction_control"/>
+    <field name="group_ids" eval="[(4, ref('jakh_core.group_project_manager')), (4, ref('jakh_core.group_quality')), (4, ref('jakh_core.group_finance')), (4, ref('jakh_core.group_auditor')), (4, ref('jakh_core.group_storekeeper')), (4, ref('group_production'))]"/>
+  </record>
+  <template id="batch_trace">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-call="web.external_layout">
+          <div class="page" t-att-dir="'rtl' if o.env.lang == 'ar_001' else 'ltr'" style="font-size:11px">
+            <h2><span t-out="o.env.ref('jakh_manufacturing.print_batch').name"/> · <bdi t-field="o.mark"/></h2>
+            <p><span t-field="o.project_id"/> · <span t-field="o.demand_id"/><t t-foreach="o.extra_demand_ids" t-as="additional"> · <span t-field="additional.contract_line_id"/></t> · <bdi t-field="o.drawing"/> · <span t-field="o.state"/></p>
+            <t t-set="labels" t-value="o.fields_get(attributes=['string'])"/>
+            <t t-set="labels_measured" t-value="o.measurements.fields_get(attributes=['string'])"/>
+            <div t-if="o.recalled" style="border:2px solid #962121;color:#842020;padding:6px;margin-bottom:8px">
+              <strong t-out="labels['recalled']['string']"/> · <bdi t-field="o.recall_reference"/>
+            </div>
+            <table class="table table-sm">
+              <thead><tr>
+                <th t-foreach="['completed','cleared','pending','rejected','hours','yield_pct']" t-as="key" t-out="labels[key]['string']"/>
+              </tr></thead>
+              <tbody><tr>
+                <td><span t-field="o.completed"/></td><td><span t-field="o.cleared"/></td><td><span t-field="o.pending"/></td>
+                <td><span t-field="o.rejected"/></td><td><span t-field="o.hours"/></td><td><span t-field="o.yield_pct"/></td>
+              </tr></tbody>
+            </table>
+            <table class="table table-sm">
+              <tbody>
+                <tr t-foreach="['orders','input_lots','output_lots']" t-as="key">
+                  <th t-out="labels[key]['string']"/><td><bdi t-out="', '.join(o[key].mapped('display_name'))"/></td>
+                </tr>
+                <tr t-if="o.remnant_lots"><th t-out="labels['remnant_lots']['string']"/><td><bdi t-out="', '.join(o.remnant_lots.mapped('name'))"/> · <span t-field="o.recovered_mm"/> mm</td></tr>
+                <tr><th t-out="labels['check_reference']['string']"/><td><span t-field="o.check_reference"/></td></tr>
+                <tr><th t-out="labels['evidence']['string']"/><td><span t-field="o.evidence"/></td></tr>
+                <tr t-foreach="o.inspections" t-as="decision">
+                  <th><span t-field="decision.lot_id"/></th><td><span t-field="decision.result"/> · <span t-field="decision.reference"/> · <span t-field="decision.correction"/></td>
+                </tr>
+                <tr t-foreach="o.relabels.filtered(lambda row: row.state == 'done').sorted('id')" t-as="item">
+                  <th><span t-field="item.display_name"/></th><td><bdi t-out="', '.join(item._sources().mapped('name'))"/> → <bdi t-out="', '.join(item.line_ids.mapped('name'))"/> · <span t-field="item.reference"/> · <span t-field="item.done_by"/></td>
+                </tr>
+                <tr t-foreach="(o.transfers_in | o.transfers_out).filtered(lambda row: row.kind == 'units' and row.state == 'approved')" t-as="item">
+                  <th><bdi t-field="item.lot_id"/></th><td><span t-field="item.quantity"/> · <bdi t-field="item.source_id"/> → <bdi t-field="item.release_id"/> · <span t-field="item.check_reference"/></td>
+                </tr>
+                <tr t-foreach="o.parts" t-as="item">
+                  <th><span t-field="item.product_id"/></th><td><bdi t-field="item.production_id"/> · <span t-field="item.done"/> · <span t-field="item.check_reference"/></td>
+                </tr>
+                <tr t-foreach="o.substitutions.filtered(lambda row: not row.undone_by)" t-as="item">
+                  <th><span t-field="item.alternate_id"/></th><td><span t-field="item.quantity"/> · <span t-field="item.reason"/> · <bdi t-field="item.production_id"/></td>
+                </tr>
+                <tr t-foreach="o.measurements.sorted('id')" t-as="item">
+                  <th><bdi t-field="item.lot_id"/> · <span t-field="item.criterion_id"/></th><td><bdi><span t-field="item.value"/> <span t-field="item.unit"/></bdi> · <span t-field="item.reference"/> · <span t-out="labels_measured['accepted']['string']"/>: <span t-field="item.accepted"/></td>
+                </tr>
+                <tr t-foreach="o.reworks.filtered(lambda row: row.state == 'approved')" t-as="item">
+                  <th><span t-field="item.display_name"/></th><td><span t-field="item.quantity"/> · <span t-field="item.defect"/> · <span t-field="item.method"/> · <bdi t-field="item.production_id"/> · <span t-field="item.case_id"/></td>
+                </tr>
+                <tr t-foreach="o.replacements" t-as="item">
+                  <th><span t-field="item.display_name"/></th><td><span t-field="item.state"/> · <span t-field="item.quantity"/> · <span t-field="item.cause"/> · <span t-field="item.reason"/><t t-if="item.production_id"> · <bdi t-field="item.production_id"/> · <bdi t-out="', '.join(item.output_lots.mapped('name'))"/></t></td>
+                </tr>
+                <tr t-foreach="o.scraps.filtered(lambda row: row.state == 'posted')" t-as="item">
+                  <th><span t-field="item.display_name"/></th><td><span t-field="item.kind"/> · <span t-field="item.quantity"/> <span t-field="item.uom_id"/> · <span t-field="item.cause"/> · <span t-field="item.note"/></td>
+                </tr>
+                <tr t-foreach="o.installations" t-as="site">
+                  <th><t t-if="o.extra_demand_ids"><bdi t-field="site.issue_id.contract_line_id.code"/> · </t><span t-field="site.location_id"/></th><td><span t-field="site.quantity"/> · <span t-field="site.reference"/></td>
+                </tr>
+                <tr><th t-out="labels['accepted_by']['string']"/><td><span t-field="o.accepted_by"/></td></tr>
+              </tbody>
+            </table>
+            <table class="table table-sm" groups="jakh_core.group_finance,jakh_core.group_auditor" t-if="o.extra_demand_ids">
+              <thead><tr>
+                <th>BOQ item</th>
+                <th t-foreach="['batch_quantity','site_cost','site_gl']" t-as="key" t-out="labels[key]['string']"/>
+              </tr></thead>
+              <tbody>
+                <tr t-foreach="o._batch_cost_rows()" t-as="detail">
+                  <th><bdi t-out="detail[0]"/></th>
+                  <td t-out="detail[1]" t-options="{'widget':'float','precision': 2}"/>
+                  <td t-foreach="detail[2:]" t-as="amount" t-out="amount" t-options="{'widget':'monetary','display_currency':o.currency_id}"/>
+                </tr>
+              </tbody>
+            </table>
+            <table class="table table-sm" groups="jakh_core.group_finance,jakh_core.group_auditor">
+              <thead><tr><th t-foreach="['finished_value','site_cost','site_gl']" t-as="key" t-out="labels[key]['string']"/></tr></thead>
+              <tbody><tr><td><span t-field="o.finished_value"/></td><td><span t-field="o.site_cost"/></td><td><span t-field="o.site_gl"/></td></tr></tbody>
+            </table>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>

@@ -254,8 +254,10 @@ class PurchaseOrderLine(models.Model):
         values = super()._prepare_account_move_line(move=move)
         if self._jakh_is_direct():
             account = self.jakh_wbs_id.project_id.account_id
-            if account:
-                values['analytic_distribution'] = {str(account.id): 100}
+            # Stocked material is inventory until it is issued to site. The issue charges the project.
+            stocked = self.product_id.is_storable and self.product_id.valuation == 'real_time'
+            if account or stocked:
+                values['analytic_distribution'] = False if stocked else {str(account.id): 100}
         return values
 
 

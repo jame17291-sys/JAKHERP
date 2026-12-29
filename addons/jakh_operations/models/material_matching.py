@@ -194,8 +194,24 @@ class MaterialBill(models.Model):
                     or original.currency_id.compare_amounts(float(credited_amount), float(original_amount)) > 0):
                 raise UserError(_('Material credits cannot exceed the uncredited quantities of their original posted supplier bill.'))
 
+    def _jakh_bill_stock_as_stock(self):
+        """Material billed to inventory names no project: its issue to site charges the project. A bill prepared earlier,
+        or an order line that names the project itself, would charge it a second time."""
+        lines = self.filtered(lambda move: move.move_type in ('in_invoice', 'in_refund')).invoice_line_ids.filtered(
+            lambda line: line.analytic_distribution and line.product_id.is_storable)
+        lines = lines.filtered(lambda line: line.product_id.with_company(line.company_id).valuation == 'real_time' and line.account_id
+                               == line.product_id.with_company(line.company_id)._get_product_accounts().get('stock_valuation'))
+        accounts = {int(key) for line in lines for keys in line.analytic_distribution for key in keys.split(',') if key.isdigit()}
+        projects = set(self.env['project.project'].sudo().with_context(active_test=False).search(
+            [('account_id', 'in', list(accounts))]).account_id.ids) if accounts else set()
+        named = lines.filtered(lambda line: projects & {
+            int(key) for keys in line.analytic_distribution for key in keys.split(',') if key.isdigit()})
+        if named:
+            named.with_context(_jakh_material_bill_post=_BILL_POST).analytic_distribution = False
+
     def _post(self, soft=True):
         self._check_material_three_way_match()
+        self._jakh_bill_stock_as_stock()
         return super(MaterialBill, self.with_context(_jakh_material_bill_post=_BILL_POST))._post(soft=soft)
 
     def write(self, values):

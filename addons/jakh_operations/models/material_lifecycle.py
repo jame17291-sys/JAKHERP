@@ -10,6 +10,7 @@ import math
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.addons.jakh_core.workflow import has_server_defaults
+from .material_workflow import _MATERIAL_POST
 from .procurement import creation_parents, form_action, lock_records, refuse_read_only, require_role
 
 EDITORS = ['group_manager', 'group_project_manager', 'group_procurement', 'group_quality', 'group_technical']
@@ -582,6 +583,17 @@ class MaterialInstallation(models.Model):
                 contract=demand.contract_line_id.contract_id, contract_line=demand.contract_line_id,
                 location=row.location_id, discipline=demand.discipline_id, cost_type='material', cost_source='loss')
             entry._attach_posting(expense)
+            charged = expense.sudo()
+            # A supplier's price that arrived before this step is posted already. The project takes it with the loss.
+            later = self.env['account.move.line'].sudo().search([
+                ('stock_move_id', '=', move.id), ('parent_state', '=', 'posted'), ('move_id', '!=', journal.id)]).move_id
+            for change in later:
+                charged |= change.line_ids.filtered(
+                    lambda line, move=move, account=expense.account_id: line.stock_move_id == move and line.account_id == account)
+                move.sudo()._jakh_charge_price_change(change)
+            account = row.project_id.sudo().account_id
+            if account:
+                charged.with_context(_jakh_material_posting=_MATERIAL_POST).analytic_distribution = {str(account.id): 100}
             super(MaterialInstallation, row).write({'loss_cost_entry_id': entry.id})
         return True
 

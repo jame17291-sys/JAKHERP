@@ -4,5 +4,6 @@
     <record id="seq_cost_allocation" model="ir.sequence"><field name="name">Overhead allocation</field><field name="code">jakh.cost.allocation</field><field name="prefix">OHA-</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
     <record id="seq_landed_cost" model="ir.sequence"><field name="name">Landed cost</field><field name="code">jakh.landed.cost</field><field name="prefix">LC-</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
     <record id="seq_schedule_import" model="ir.sequence"><field name="name">Schedule import</field><field name="code">jakh.schedule.import</field><field name="prefix">SCH-</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
+    <record id="seq_project_stock_release" model="ir.sequence"><field name="name">Release of project stock</field><field name="code">jakh.project.stock.release</field><field name="prefix">PSR-</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
   </data>
 </odoo>

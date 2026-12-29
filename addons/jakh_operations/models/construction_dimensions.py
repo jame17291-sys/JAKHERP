@@ -93,7 +93,7 @@ class PurchaseOrderLine(models.Model):
                 inventory = self.product_id.with_company(self.company_id)._get_product_accounts().get('stock_valuation')
                 if not inventory:
                     raise ValidationError(_('Configure the inventory asset account before billing stocked project material.'))
-                values['account_id'] = inventory.id
+                values.update(account_id=inventory.id, analytic_distribution=False)
         return values
 
 

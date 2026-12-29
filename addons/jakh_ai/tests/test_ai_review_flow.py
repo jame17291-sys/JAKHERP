@@ -170,6 +170,7 @@ class TestAiReviewFlow(ReviewFlowCase):
         self.assertEqual(len(client.calls), 1)
 
     def test_provider_request_shape(self):
+        self.manager.lang = 'en_US'  # Paired with the Arabic requester below.
         claim = self.claim()
         queued = self.review(claim)
         client = self.provide(fake_message(json.dumps(answer())))

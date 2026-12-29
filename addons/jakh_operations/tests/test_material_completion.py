@@ -9,6 +9,7 @@ class TestMaterialCompletion(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         cls.manager = new_test_user(cls.env, login='material.completion.manager', groups='jakh_core.group_manager')
         cls.technical = new_test_user(cls.env, login='material.completion.technical', groups='jakh_core.group_technical')
         cls.company = cls.env.company

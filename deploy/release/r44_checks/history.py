@@ -19,7 +19,7 @@ r44hist_listed=('jakh.assurance.case','jakh.bank.guarantee','jakh.boq.import.bat
     'jakh.material.plan','jakh.material.request','jakh.material.request.batch','jakh.material.return','jakh.midday.flag','jakh.mobilisation.plan',
     'jakh.payment.certificate','jakh.payroll','jakh.payroll.provision','jakh.plant.fuel.issue','jakh.production.readiness','jakh.project.actual.feed','jakh.project.budget.revision',
     'jakh.project.cash.forecast','jakh.project.contract','jakh.project.final.account','jakh.project.forecast','jakh.project.party',
-    'jakh.project.schedule.progress','jakh.project.threshold.alert','jakh.project.threshold.policy','jakh.project.variation',
+    'jakh.project.schedule.progress','jakh.project.stock.release','jakh.project.threshold.alert','jakh.project.threshold.policy','jakh.project.variation',
     'jakh.purchase.request','jakh.resource.assignment','jakh.returnable.writedown','jakh.returnable.writeoff','jakh.rfi',
     'jakh.schedule.import','jakh.site.diary','jakh.site.receipt','jakh.subcontract.amendment','jakh.subcontract.application',
     'jakh.subcontract.cash.document','jakh.subcontract.finance.agreement','jakh.subcontract.payment.certificate',

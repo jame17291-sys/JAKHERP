@@ -1,0 +1,62 @@
+<odoo>
+  <record id="project_stock_list" model="ir.ui.view"><field name="name">jakh.project.stock.list</field><field name="model">jakh.project.stock</field><field name="arch" type="xml">
+    <list create="false"><field name="project_id"/><field name="product_id"/><field name="lot_id" optional="show"/><field name="warehouse_id"/><field name="location_id" optional="hide"/>
+      <field name="quantity" digits="[16, 2]"/><field name="uom_id"/><field name="own_store" optional="show"/></list></field></record>
+  <record id="project_stock_search" model="ir.ui.view"><field name="name">jakh.project.stock.search</field><field name="model">jakh.project.stock</field><field name="arch" type="xml">
+    <search><field name="project_id"/><field name="product_id"/><field name="lot_id"/><field name="warehouse_id"/>
+      <filter name="general_stores" string="In general stores" domain="[('own_store', '=', False)]"/>
+      <filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="by_product" string="Product" context="{'group_by': 'product_id'}"/>
+      <filter name="by_store" string="Store" context="{'group_by': 'warehouse_id'}"/></search></field></record>
+  <record id="action_project_stock" model="ir.actions.act_window"><field name="name">Stock kept for projects</field><field name="res_model">jakh.project.stock</field><field name="view_mode">list</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No stock is kept for a project</p><p>Material bought for one project is kept for it when the company switches this on in the Purchase settings.</p></field></record>
+  <menuitem id="menu_project_stock" name="Stock kept for projects" parent="jakh_core.menu_area_stores" action="action_project_stock" sequence="13" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_core.group_storekeeper"/>
+
+  <record id="project_stock_release_list" model="ir.ui.view"><field name="name">jakh.project.stock.release.list</field><field name="model">jakh.project.stock.release</field><field name="arch" type="xml">
+    <list><field name="name"/><field name="from_project_id"/><field name="to_project_id"/><field name="product_id"/><field name="lot_id" optional="hide"/><field name="quantity" digits="[16, 2]"/><field name="uom_id"/>
+      <field name="location_id" optional="show"/><field name="submitted_by" optional="show"/><field name="approved_by" optional="hide"/>
+      <field name="state" widget="badge" decoration-info="state == 'submitted'" decoration-success="state == 'approved'" decoration-danger="state == 'refused'"/></list></field></record>
+  <record id="project_stock_release_search" model="ir.ui.view"><field name="name">jakh.project.stock.release.search</field><field name="model">jakh.project.stock.release</field><field name="arch" type="xml">
+    <search><field name="name"/><field name="from_project_id"/><field name="to_project_id"/><field name="product_id"/>
+      <filter name="waiting" string="Awaiting approval" domain="[('state', '=', 'submitted')]"/>
+      <filter name="by_giver" string="Project that holds it" context="{'group_by': 'from_project_id'}"/><filter name="by_state" string="Status" context="{'group_by': 'state'}"/></search></field></record>
+  <record id="project_stock_release_form" model="ir.ui.view"><field name="name">jakh.project.stock.release.form</field><field name="model">jakh.project.stock.release</field><field name="arch" type="xml">
+    <form><header>
+      <button name="action_submit" type="object" string="Ask for approval" class="btn-primary" invisible="state != 'draft'"/>
+      <button name="action_approve" type="object" string="Release stock" class="btn-primary" invisible="not can_decide"/>
+      <button name="action_refuse" type="object" string="Refuse" invisible="not can_decide"/>
+      <button name="action_cancel" type="object" string="Cancel request" invisible="state not in ('draft', 'submitted')"/>
+      <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
+    </header><sheet>
+      <div class="oe_title"><h1><field name="name"/></h1></div>
+      <div class="alert alert-info" role="status" invisible="state != 'draft'">The project that uses the material pays for it when it is issued to its site. The project that gives it buys again if it still needs it.</div>
+      <group>
+        <group><field name="holder_ids" invisible="1"/><field name="can_decide" invisible="1"/><field name="tracking" invisible="1"/>
+          <field name="product_id" readonly="state != 'draft'"/>
+          <field name="location_id" readonly="state != 'draft'"/>
+          <field name="from_project_id" domain="[('id', 'in', holder_ids)]" readonly="state != 'draft'" options="{'no_create': True}"/>
+          <field name="to_project_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+          <field name="lot_id" readonly="state != 'draft'" invisible="not tracking" options="{'no_create': True}"/>
+        </group>
+        <group>
+          <field name="quantity" readonly="state != 'draft'"/><field name="uom_id"/>
+          <field name="held_quantity" invisible="state not in ('draft', 'submitted')"/>
+          <field name="company_id" groups="base.group_multi_company"/>
+          <field name="material_request_id" readonly="state != 'draft'" domain="[('project_id', '=', to_project_id)]" options="{'no_create': True}"/>
+          <field name="submitted_by" invisible="not submitted_by"/><field name="submitted_at" invisible="not submitted_at"/>
+          <field name="approved_by" invisible="not approved_by"/><field name="approved_at" invisible="not approved_at"/>
+        </group>
+      </group>
+      <group>
+        <field name="reason" readonly="state != 'draft'"/>
+        <field name="decision_note" readonly="not can_decide" invisible="not can_decide and not decision_note"/>
+      </group>
+    </sheet><chatter/></form></field></record>
+  <record id="action_project_stock_releases" model="ir.actions.act_window"><field name="name">Releases of project stock</field><field name="res_model">jakh.project.stock.release</field><field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No releases yet</p><p>Ask to use stock that another project holds, or give your project's surplus to all projects.</p></field></record>
+  <menuitem id="menu_project_stock_releases" name="Releases of project stock" parent="jakh_core.menu_area_stores" action="action_project_stock_releases" sequence="14" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_core.group_storekeeper"/>
+
+  <record id="material_request_kept_form" model="ir.ui.view"><field name="name">jakh.material.request.kept.form</field><field name="model">jakh.material.request</field><field name="inherit_id" ref="jakh_operations.material_request_form"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='available_quantity']" position="after"><field name="kept_quantity" invisible="kept_quantity == 0"/></xpath>
+    <xpath expr="//button[@name='action_prepare_issue']" position="after"><button name="action_use_project_stock" string="Ask to use project stock" type="object" invisible="state != 'approved' or kept_quantity == 0 or shortage_quantity == 0" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_core.group_storekeeper"/></xpath>
+  </field></record>
+</odoo>

@@ -41,6 +41,7 @@ class TestSetupChecklist(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         if 'jakh_view_as_demo' not in cls.env['res.users']._fields:
             raise unittest.SkipTest('View-as accounts exist with jakh_branding only')
         cls.company = cls.env.company

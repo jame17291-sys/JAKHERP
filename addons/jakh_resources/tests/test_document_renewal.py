@@ -40,7 +40,7 @@ class TestDocumentRenewal(TransactionCase):
 
     def digests(self, user):
         return self.env['mail.message'].sudo().search_count([
-            ('partner_ids', 'in', user.partner_id.ids), ('subject', '=', 'Document renewals')])
+            ('partner_ids', 'in', user.partner_id.ids), ('subject', '=', ('تجديد المستندات' if user.lang == 'ar_001' else 'Document renewals'))])
 
     def test_alerts_at_each_alert_day_and_on_expiry(self):
         worker = self.worker('Visa', visa_expire=TODAY + timedelta(days=80), hr_responsible_id=self.officer.id,

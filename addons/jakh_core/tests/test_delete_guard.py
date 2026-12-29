@@ -22,6 +22,7 @@ class DeleteGuardCase(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         context = {'no_reset_password': True, 'mail_create_nolog': True}
         groups = 'base.group_user,sales_team.group_sale_salesman_all_leads,project.group_project_user'
         cls.user = new_test_user(cls.env, login='r44.delete.user', groups=groups, context=context)

@@ -49,9 +49,9 @@ class TestPortalLeaks(PortalCase):
         self.login(self.client_user)
         overview = self.url_open('/my/jakh/projects/%s' % self.project.id).text
         self.assertIn(variation_value, overview)
-        self.assertIn('Original contract sum', overview)
+        self.assertIn(('قيمة العقد الأصلية' if self.client_user.lang == 'ar_001' else 'Original contract sum'), overview)
         self.assertNotIn('planned value', overview.lower(), 'progress is shown as percentages only')
-        self.assertIn('Planned today', overview)
+        self.assertIn(('المخطط حتى اليوم' if self.client_user.lang == 'ar_001' else 'Planned today'), overview)
         for user in (self.pmc_user, self.engineer_user, self.mep_user):
             self.login(user)
             for url in ('/my/jakh/projects/%s' % self.project.id, '/my/jakh/variations/%s' % self.variation.id,

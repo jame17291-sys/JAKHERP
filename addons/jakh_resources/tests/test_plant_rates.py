@@ -29,6 +29,7 @@ class TestPlantRates(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         cls.company = cls.env.company
         context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
         companies = {'company_id': cls.company.id, 'company_ids': [Command.set(cls.company.ids)]}
@@ -254,10 +255,10 @@ class TestPlantRates(TransactionCase):
                 'site_reference': 'QA plot', 'actual_cost': 1})
         # Finance, who reads bookings but does not edit them, sets the actual cost through its dialog, with a reason.
         action = booking.with_user(self.finance).action_jakh_change_actual_cost()
-        Dialog = self.env['jakh.resource.cost.override'].with_user(self.finance).with_context(action['context'])
+        Dialog = self.env['jakh.resource.cost.override'].with_user(self.finance).with_context(action['context'], lang=self.env.lang)
         with self.assertRaises(UserError), self.cr.savepoint():
             Dialog.create({'actual_cost': 700, 'reason': '   '}).action_apply()
-        with self.assertRaisesRegex(ValidationError, 'cannot be negative'), self.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, ('لا يمكن أن تكون التكلفة الفعلية للحجز' if self.env.lang == 'ar_001' else 'cannot be negative')), self.cr.savepoint():
             Dialog.create({'actual_cost': -500, 'reason': 'QA credit from the supplier'}).action_apply()
         Dialog.create({'actual_cost': 700, 'reason': 'QA agreed with the supplier'}).action_apply()
         booking.invalidate_recordset()

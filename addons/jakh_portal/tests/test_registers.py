@@ -62,7 +62,7 @@ class TestContractRegisters(PortalCase):
         self.assertEqual((official.user_id, official.party_id, official.member_id), (self.engineer_user, self.engineer, self.engineer_member))
         self.assertEqual(sorted(official.attachment_ids.mapped('mimetype')), ['application/pdf', 'image/png'])
         self.assertFalse(any(official.attachment_ids.mapped('public')))
-        self.assertEqual(rfi.activity_ids.filtered(lambda activity: 'answered' in activity.summary).user_id, self.manager)
+        self.assertEqual(rfi.activity_ids.filtered(lambda activity: ('ردّ' if self.manager.lang == 'ar_001' else 'answered') in activity.summary).user_id, self.manager)
         self.assertEqual(self.post('/my/jakh/rfis/%s/answer' % rfi.id, {'comment': 'Again'}).status_code, 404, 'one official answer')
         pdf = official.attachment_ids.filtered(lambda attachment: attachment.mimetype == 'application/pdf')
         download = self.url_open('/my/jakh/files/%s' % pdf.id)
@@ -333,6 +333,7 @@ class TestContractRegisters(PortalCase):
 
     def test_internal_follow_ups_use_the_readers_language(self):
         self.env['res.lang']._activate_lang('ar_001')
+        self.manager.lang = 'en_US'
         self.engineer_user.write({'lang': 'ar_001'})
         self.login(self.engineer_user)
         self.post('/my/jakh/rfis/%s/answer' % self.rfi.id, {'comment': 'The schedule governs.'})

@@ -112,6 +112,11 @@
           <field name="jakh_salvage_credit"/>
         </setting>
       </block>
+      <block title="Stock bought for a project" name="jakh_project_stock">
+        <setting help="On: material bought for one project is issued to another only after the project that holds it, or a Director, releases it. Off: any project may use any stock.">
+          <field name="jakh_keep_project_stock"/>
+        </setting>
+      </block>
     </xpath>
   </field></record>
 

@@ -1,0 +1,255 @@
+<odoo>
+  <record id="scrap_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.scrap.form</field>
+    <field name="model">jakh.fabrication.scrap</field>
+    <field name="arch" type="xml">
+      <form delete="0" duplicate="0">
+        <header>
+          <button name="action_post" type="object" string="Scrap and post cost" class="btn-primary" groups="jakh_core.group_finance" invisible="not id or state != 'requested' or not needs_finance" confirm="Remove this quantity from stock and post its cost?"/>
+          <button name="action_post" type="object" string="Approve scrap" class="btn-primary" groups="jakh_core.group_finance,jakh_core.group_storekeeper,jakh_core.group_quality,jakh_core.group_manager" invisible="not id or state != 'requested' or needs_finance" confirm="Remove this quantity from stock?"/>
+          <button name="action_refuse" type="object" string="Refuse scrap" groups="jakh_core.group_finance" invisible="not id or state != 'requested' or not needs_finance"/>
+          <button name="action_refuse" type="object" string="Refuse scrap" groups="jakh_core.group_finance,jakh_core.group_storekeeper,jakh_core.group_quality,jakh_core.group_manager" invisible="not id or state != 'requested' or needs_finance"/>
+          <button name="action_shortage" type="object" string="Buy the component again" groups="jakh_core.group_manager" invisible="state != 'posted' or kind != 'component'"/>
+          <field name="state" widget="statusbar" statusbar_visible="requested,posted"/>
+        </header>
+        <sheet>
+          <field name="needs_finance" invisible="1"/>
+          <div class="alert alert-info" role="status" invisible="not id or state != 'requested' or not needs_finance">This stock has a value. Finance chooses who bears the cost and posts the scrap.</div>
+          <group>
+            <group>
+              <field name="choice_products" invisible="1"/><field name="choice_lots" invisible="1"/>
+              <field name="release_id"/>
+              <field name="project_id" invisible="not id"/>
+              <field name="kind" readonly="id" widget="radio"/>
+              <field name="inspection_id" readonly="id" invisible="kind != 'reject'" required="kind == 'reject'"
+                     options="{'no_create': True, 'no_create_edit': True}" domain="[('release_id', '=', release_id), ('result', '=', 'reject')]"/>
+              <field name="product_id" readonly="id or kind != 'component'" force_save="1" options="{'no_create': True, 'no_create_edit': True}"
+                     domain="[('id', 'in', choice_products)]"/>
+              <field name="lot_id" readonly="id or kind == 'reject'" force_save="1" required="kind != 'component'"
+                     options="{'no_create': True, 'no_create_edit': True}" domain="[('id', 'in', choice_lots)]"/>
+              <label for="quantity"/>
+              <div class="d-flex gap-2"><field name="quantity" readonly="id" class="oe_inline"/><field name="uom_id" class="oe_inline"/></div>
+              <field name="cause" readonly="id"/>
+              <field name="note" readonly="id"/>
+            </group>
+            <group invisible="not id">
+              <field name="currency_id" invisible="1"/>
+              <field name="estimate" invisible="state != 'requested'"/>
+              <field name="usual" invisible="not usual or not needs_finance or state != 'requested'"/>
+              <field name="charge" readonly="not id or state != 'requested'" invisible="not needs_finance and not charge"/>
+              <field name="decision_note" readonly="not id or state != 'requested'"/>
+              <field name="decided_by" invisible="not decided_by"/>
+              <field name="posted_on" invisible="not posted_on"/>
+              <field name="cost" invisible="state != 'posted'"/>
+              <field name="move_id" invisible="not move_id"/>
+              <field name="entry_id" invisible="not entry_id"/>
+              <field name="shortage_id" invisible="not shortage_id"/>
+              <field name="scrap_rate" invisible="kind != 'component'"/>
+              <field name="allowance" invisible="kind != 'component'"/>
+              <field name="over_allowance" invisible="not over_allowance"/>
+              <field name="waste_ids" widget="many2many_tags" invisible="not waste_ids"/>
+              <field name="create_uid" string="Requested by"/>
+            </group>
+          </group>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="scrap_list" model="ir.ui.view">
+    <field name="name">jakh.fabrication.scrap.list</field>
+    <field name="model">jakh.fabrication.scrap</field>
+    <field name="arch" type="xml">
+      <list create="0" delete="0" decoration-warning="state == 'requested'" decoration-muted="state == 'refused'">
+        <field name="release_id"/><field name="kind"/><field name="lot_id"/><field name="state" widget="badge"/>
+        <field name="quantity"/><field name="uom_id"/><field name="cause"/>
+        <field name="currency_id" column_invisible="True"/><field name="cost" sum="Posted cost" optional="show"/><field name="charge" optional="hide"/>
+        <field name="create_date" string="Requested on" widget="date" optional="hide"/><field name="project_id" optional="hide"/>
+        <field name="product_id" optional="hide"/><field name="note" optional="hide"/><field name="over_allowance" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="scrap_kanban" model="ir.ui.view">
+    <field name="name">jakh.fabrication.scrap.kanban</field>
+    <field name="model">jakh.fabrication.scrap</field>
+    <field name="arch" type="xml">
+      <kanban create="0" quick_create="false" records_draggable="false"><templates><t t-name="card">
+        <div class="d-flex justify-content-between"><field name="lot_id" class="fw-bold"/><field name="state" widget="badge" decoration-warning="state == 'requested'"/></div>
+        <div><field name="kind"/> · <field name="quantity"/> <field name="uom_id"/></div>
+        <div class="text-muted"><field name="cause"/> · <field name="release_id"/></div>
+      </t></templates></kanban>
+    </field>
+  </record>
+  <record id="scrap_pivot" model="ir.ui.view">
+    <field name="name">jakh.fabrication.scrap.pivot</field>
+    <field name="model">jakh.fabrication.scrap</field>
+    <field name="arch" type="xml"><pivot><field name="cause" type="row"/><field name="kind" type="col"/><field name="cost" type="measure"/></pivot></field>
+  </record>
+  <record id="scrap_graph" model="ir.ui.view">
+    <field name="name">jakh.fabrication.scrap.graph</field>
+    <field name="model">jakh.fabrication.scrap</field>
+    <field name="arch" type="xml"><graph type="bar"><field name="cause"/><field name="kind"/></graph></field>
+  </record>
+  <record id="scrap_search" model="ir.ui.view">
+    <field name="name">jakh.fabrication.scrap.search</field>
+    <field name="model">jakh.fabrication.scrap</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="product_id"/><field name="lot_id"/><field name="release_id"/><field name="project_id"/><field name="note"/>
+        <filter name="waiting" string="Awaiting decision" domain="[('state', '=', 'requested')]"/>
+        <filter name="posted" string="Scrapped" domain="[('state', '=', 'posted')]"/>
+        <separator/>
+        <filter name="to_collect" string="Not collected yet" domain="[('state', '=', 'posted'), ('waste_ids', 'not any', [('state', '!=', 'cancelled')])]"/>
+        <separator/>
+        <filter name="by_cause" string="Cause" context="{'group_by': 'cause'}"/>
+        <filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/>
+        <filter name="by_trade" string="Trade" context="{'group_by': 'trade'}"/>
+        <filter name="by_product" string="Product" context="{'group_by': 'product_id'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_scraps" model="ir.actions.act_window">
+    <field name="name">Scrap records</field>
+    <field name="res_model">jakh.fabrication.scrap</field>
+    <field name="view_mode">list,kanban,form,pivot,graph</field>
+    <field name="search_view_id" ref="scrap_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No scrap recorded</p><p>Open a fabrication batch and choose Record scrap.</p></field>
+  </record>
+
+  <record id="waste_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.waste.form</field>
+    <field name="model">jakh.fabrication.waste</field>
+    <field name="arch" type="xml">
+      <form delete="0" duplicate="0">
+        <header>
+          <button name="action_dispatch" type="object" string="Confirm collection" class="btn-primary" invisible="not id or state != 'draft'"
+                  groups="jakh_core.group_storekeeper,jakh_manufacturing.group_production,jakh_core.group_quality,jakh_core.group_manager"/>
+          <button name="action_close" type="object" string="Check and close" class="btn-primary" invisible="state != 'dispatched'" groups="jakh_core.group_quality"/>
+          <button name="action_cancel" type="object" string="Cancel transfer" invisible="not id or state not in ('draft','dispatched')"
+                  groups="jakh_core.group_quality,jakh_core.group_manager" confirm="Cancel this waste transfer?"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,dispatched,closed"/>
+        </header>
+        <sheet>
+          <div class="alert alert-info" role="status" invisible="state != 'dispatched'">Attach the signed transfer note or weighbridge ticket. A quality officer then closes the transfer.</div>
+          <group>
+            <group>
+              <field name="company_id" invisible="1"/>
+              <field name="date" readonly="state != 'draft'"/>
+              <field name="stream" readonly="state != 'draft'"/>
+              <field name="route" readonly="state != 'draft'"/>
+              <field name="mass_kg" readonly="state != 'draft'"/>
+              <field name="diverted_kg"/>
+              <field name="project_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            </group>
+            <group>
+              <field name="carrier_id" readonly="state != 'draft'"/>
+              <field name="manifest" readonly="state != 'draft'"/>
+              <field name="permit" readonly="state != 'draft'" required="stream == 'hazardous'"/>
+              <field name="permit_until" readonly="state != 'draft'" required="stream == 'hazardous'"/>
+              <field name="destination" readonly="state != 'draft'"/>
+              <field name="note" readonly="state != 'draft'"/>
+              <field name="dispatched_by" invisible="not dispatched_by"/>
+              <field name="closed_by" invisible="not closed_by"/>
+            </group>
+          </group>
+          <group>
+            <field name="scrap_ids" widget="many2many_tags" readonly="state != 'draft'" options="{'no_create': True, 'no_create_edit': True}"
+                   domain="[('state', '=', 'posted'), ('waste_ids', 'not any', [('state', '!=', 'cancelled')])]"/>
+          </group>
+          <group invisible="not id" groups="jakh_core.group_finance,jakh_core.group_auditor">
+            <group>
+              <field name="currency_id" invisible="1"/>
+              <field name="sale_line_id" invisible="route != 'sale'" readonly="not id or state == 'cancelled'" options="{'no_create': True}"
+                     domain="[('parent_state', '=', 'posted'), ('move_id.move_type', '=', 'out_invoice'), ('display_type', '=', 'product'), ('partner_id', 'child_of', carrier_id)]"/>
+              <field name="sale_amount" invisible="route != 'sale'"/>
+            </group>
+            <group>
+              <field name="bill_line_id" readonly="not id or state == 'cancelled'" options="{'no_create': True}"
+                     domain="[('parent_state', '=', 'posted'), ('move_id.move_type', '=', 'in_invoice'), ('display_type', '=', 'product'), ('partner_id', 'child_of', carrier_id)]"/>
+              <field name="haulage_cost"/>
+            </group>
+          </group>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="waste_list" model="ir.ui.view">
+    <field name="name">jakh.fabrication.waste.list</field>
+    <field name="model">jakh.fabrication.waste</field>
+    <field name="arch" type="xml">
+      <list delete="0" decoration-warning="state == 'dispatched'" decoration-muted="state == 'cancelled'">
+        <field name="date"/><field name="manifest"/><field name="stream"/><field name="route"/>
+        <field name="mass_kg" sum="Net weight (kg)"/><field name="state" widget="badge"/>
+        <field name="diverted_kg" sum="Kept out of landfill (kg)" optional="show"/>
+        <field name="carrier_id" optional="hide"/><field name="project_id" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="waste_kanban" model="ir.ui.view">
+    <field name="name">jakh.fabrication.waste.kanban</field>
+    <field name="model">jakh.fabrication.waste</field>
+    <field name="arch" type="xml">
+      <kanban quick_create="false" records_draggable="false"><templates><t t-name="card">
+        <div class="d-flex justify-content-between"><field name="manifest" class="fw-bold"/><field name="state" widget="badge" decoration-warning="state == 'dispatched'"/></div>
+        <div><field name="stream"/> · <field name="route"/></div>
+        <div class="d-flex text-muted"><div class="me-2">Net weight (kg)</div><field name="mass_kg"/></div>
+        <field name="date" class="text-muted"/>
+      </t></templates></kanban>
+    </field>
+  </record>
+  <record id="waste_pivot" model="ir.ui.view">
+    <field name="name">jakh.fabrication.waste.pivot</field>
+    <field name="model">jakh.fabrication.waste</field>
+    <field name="arch" type="xml"><pivot><field name="stream" type="row"/><field name="route" type="col"/><field name="mass_kg" type="measure"/></pivot></field>
+  </record>
+  <record id="waste_graph" model="ir.ui.view">
+    <field name="name">jakh.fabrication.waste.graph</field>
+    <field name="model">jakh.fabrication.waste</field>
+    <field name="arch" type="xml"><graph type="bar" stacked="1"><field name="stream"/><field name="route"/><field name="mass_kg" type="measure"/></graph></field>
+  </record>
+  <record id="waste_search" model="ir.ui.view">
+    <field name="name">jakh.fabrication.waste.search</field>
+    <field name="model">jakh.fabrication.waste</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="manifest"/><field name="carrier_id"/><field name="project_id"/>
+        <filter name="open" string="Waiting for evidence" domain="[('state', '=', 'dispatched')]"/>
+        <filter name="active_rows" string="Not cancelled" domain="[('state', '!=', 'cancelled')]"/>
+        <separator/>
+        <filter name="by_stream" string="Waste type" context="{'group_by': 'stream'}"/>
+        <filter name="by_route" string="Where it goes" context="{'group_by': 'route'}"/>
+        <filter name="by_month" string="Month" context="{'group_by': 'date:month'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_waste" model="ir.actions.act_window">
+    <field name="name">Waste transfers</field>
+    <field name="res_model">jakh.fabrication.waste</field>
+    <field name="view_mode">list,kanban,form,pivot,graph</field>
+    <field name="context">{'search_default_active_rows': 1}</field>
+    <field name="search_view_id" ref="waste_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No waste transfers yet</p><p>Record each collection with its weight, carrier and transfer note.</p></field>
+  </record>
+
+  <record id="offcut_list" model="ir.ui.view">
+    <field name="name">stock.quant.fabrication.offcuts</field>
+    <field name="model">stock.quant</field>
+    <field name="priority">99</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0" default_order="quantity desc">
+        <field name="product_id"/><field name="lot_id"/><field name="location_id"/>
+        <field name="quantity" string="Length in stock"/><field name="reserved_quantity" string="Reserved"/><field name="uom_id"/>
+      </list>
+    </field>
+  </record>
+  <record id="action_offcuts" model="ir.actions.server">
+    <field name="name">Reusable offcuts</field>
+    <field name="model_id" ref="model_jakh_fabrication_release"/>
+    <field name="state">code</field>
+    <field name="group_ids" eval="[(4, ref('group_viewer'))]"/>
+    <field name="code">action = model.action_offcuts()</field>
+  </record>
+  <menuitem id="menu_scrap" name="Scrap and waste" parent="jakh_core.menu_area_projects" sequence="28" groups="group_viewer"/>
+  <menuitem id="menu_scraps" name="Scrap records" parent="menu_scrap" action="action_scraps" sequence="10"/>
+  <menuitem id="menu_offcuts" name="Reusable offcuts" parent="menu_scrap" action="action_offcuts" sequence="20" groups="stock.group_stock_user,jakh_core.group_quality,jakh_core.group_project_manager,jakh_core.group_planner"/>
+  <menuitem id="menu_waste" name="Waste transfers" parent="menu_scrap" action="action_waste" sequence="30"/>
+</odoo>

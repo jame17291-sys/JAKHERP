@@ -1,0 +1,138 @@
+<odoo>
+  <record id="notice_line_list" model="ir.ui.view">
+    <field name="name">jakh.fabrication.notice.line.list</field>
+    <field name="model">jakh.fabrication.notice.line</field>
+    <field name="arch" type="xml">
+      <list create="0" delete="0" multi_edit="1" editable="bottom" decoration-danger="decision == 'remove'" decoration-success="decision == 'clear'">
+        <header>
+          <button name="action_clear" type="object" string="Safe to use" groups="jakh_core.group_quality"/>
+          <button name="action_remove" type="object" string="Take out of use" groups="jakh_core.group_quality"/>
+        </header>
+        <field name="state" column_invisible="1"/>
+        <field name="notice_id" optional="show"/><field name="lot_id"/><field name="product_id"/><field name="release_id" optional="show"/><field name="project_id" optional="show"/>
+        <field name="on_hand"/><field name="on_site"/><field name="uom_id" optional="hide"/><field name="on_hold"/>
+        <field name="evidence" readonly="state != 'open' or decision"/><field name="removal_reference" readonly="state != 'open' or decision == 'clear'"/>
+        <field name="decision"/><field name="decided_by" optional="show"/>
+      </list>
+    </field>
+  </record>
+  <record id="notice_line_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.notice.line.form</field>
+    <field name="model">jakh.fabrication.notice.line</field>
+    <field name="arch" type="xml">
+      <form create="0" delete="0" duplicate="0">
+        <header>
+          <button name="action_clear" type="object" string="Safe to use" class="btn-primary" groups="jakh_core.group_quality" invisible="state != 'open' or decision == 'clear'"/>
+          <button name="action_remove" type="object" string="Take out of use" groups="jakh_core.group_quality" invisible="state != 'open' or decision == 'remove'"/>
+          <field name="state" widget="statusbar" statusbar_visible="open,closed"/>
+        </header>
+        <sheet><group>
+          <group><field name="lot_id"/><field name="product_id"/><field name="release_id"/><field name="project_id"/><field name="on_hand"/><field name="on_site"/><field name="on_hold"/></group>
+          <group><field name="notice_id"/><field name="evidence" readonly="state != 'open' or decision"/>
+            <field name="removal_reference" readonly="state != 'open' or decision == 'clear'"/><field name="decision"/>
+            <field name="decided_by" invisible="not decided_by"/><field name="decided_on" invisible="not decided_on"/></group>
+        </group></sheet>
+      </form>
+    </field>
+  </record>
+  <record id="notice_line_search" model="ir.ui.view">
+    <field name="name">jakh.fabrication.notice.line.search</field>
+    <field name="model">jakh.fabrication.notice.line</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="lot_id"/><field name="product_id"/><field name="release_id"/><field name="notice_id"/>
+        <filter name="waiting" string="Waiting for a decision" domain="[('decision', '=', False), ('notice_id.state', '=', 'open')]"/>
+        <filter name="removing" string="Take out of use" domain="[('decision', '=', 'remove')]"/>
+        <filter name="by_product" string="Product" context="{'group_by': 'product_id'}"/>
+        <filter name="by_release" string="Fabrication release" context="{'group_by': 'release_id'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="notice_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.notice.form</field>
+    <field name="model">jakh.fabrication.notice</field>
+    <field name="arch" type="xml">
+      <form delete="0" duplicate="0">
+        <header>
+          <button name="action_raise" type="object" string="Place on hold" class="btn-primary" groups="jakh_core.group_quality,jakh_core.group_manager" invisible="state != 'draft'" confirm="Hold these lots and everything made from them, in every project?"/>
+          <button name="action_lots" type="object" string="Decide lots" class="btn-primary" invisible="state != 'open'"/>
+          <button name="action_find" type="object" string="Look for more lots" groups="jakh_core.group_quality,jakh_core.group_manager" invisible="state != 'open'"/>
+          <button name="action_close" type="object" string="Close recall" groups="jakh_core.group_manager" invisible="state != 'open'"/>
+          <button name="action_cancel" type="object" string="Cancel" groups="jakh_core.group_quality,jakh_core.group_manager" invisible="not id or state != 'draft'"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,open,closed"/>
+        </header>
+        <sheet>
+          <div class="alert alert-danger" role="alert" invisible="state != 'open'">These lots are on hold in every project. Declare each one safe, or return it to the supplier, scrap it or remove it from site.</div>
+          <div class="alert alert-warning" role="status" invisible="not hidden_lots"><label for="hidden_lots" class="fw-bold"/> · <field name="hidden_lots" class="oe_inline"/></div>
+          <group>
+            <group>
+              <field name="supplier_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+              <field name="reference" readonly="state != 'draft'"/><field name="reason" readonly="state != 'draft'"/>
+              <field name="choice_lots" invisible="1"/>
+              <field name="lot_ids" widget="many2many_tags" readonly="state != 'draft'" domain="[('id', 'in', choice_lots)]" options="{'no_create': True}"/>
+            </group>
+            <group>
+              <field name="waiting" invisible="state != 'open'"/>
+              <field name="raised_by" invisible="not raised_by"/><field name="raised_on" invisible="not raised_on"/>
+              <field name="conclusion" invisible="state in ('draft', 'cancelled')" readonly="state != 'open'"/>
+              <field name="credit_ids" widget="many2many_tags" invisible="state in ('draft', 'cancelled')" domain="[('move_type', '=', 'in_refund'), ('state', '=', 'posted'), ('commercial_partner_id', '=', supplier_id)]" options="{'no_create': True}"/>
+              <field name="closed_by" invisible="not closed_by"/><field name="closed_on" invisible="not closed_on"/>
+            </group>
+          </group>
+          <field name="line_ids" readonly="1" invisible="state in ('draft', 'cancelled')"><list create="0" delete="0" decoration-danger="decision == 'remove'" decoration-success="decision == 'clear'">
+            <field name="lot_id"/><field name="decision"/><field name="on_hold"/><field name="on_hand"/><field name="on_site"/><field name="product_id"/>
+            <field name="release_id" optional="show"/><field name="project_id" optional="show"/><field name="evidence" optional="show"/><field name="decided_by" optional="show"/>
+          </list></field>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="notice_list" model="ir.ui.view">
+    <field name="name">jakh.fabrication.notice.list</field>
+    <field name="model">jakh.fabrication.notice</field>
+    <field name="arch" type="xml">
+      <list delete="0" decoration-danger="state == 'open'" decoration-muted="state == 'cancelled'">
+        <field name="reference"/><field name="supplier_id"/><field name="reason"/><field name="lot_ids" widget="many2many_tags"/><field name="waiting"/>
+        <field name="raised_by" optional="show"/><field name="raised_on" optional="show"/><field name="state" widget="badge"/>
+      </list>
+    </field>
+  </record>
+  <record id="notice_search" model="ir.ui.view">
+    <field name="name">jakh.fabrication.notice.search</field>
+    <field name="model">jakh.fabrication.notice</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="reference"/><field name="supplier_id"/>
+        <field name="lot_ids" string="Lot" filter_domain="['|', ('lot_ids.name', 'ilike', self), ('line_ids.lot_id.name', 'ilike', self)]"/>
+        <filter name="open" string="On hold" domain="[('state', '=', 'open')]"/>
+        <filter name="by_supplier" string="Supplier" context="{'group_by': 'supplier_id'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_notices" model="ir.actions.act_window">
+    <field name="name">Supplier recalls</field>
+    <field name="res_model">jakh.fabrication.notice</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="notice_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No supplier recalled a lot</p><p>Enter the supplier's notice and its lots. Every unit made from them is found and held.</p></field>
+  </record>
+  <menuitem id="menu_notices" name="Supplier recalls" parent="menu_workshop" action="action_notices" sequence="28" groups="group_viewer"/>
+
+  <record id="release_form_notice" model="ir.ui.view">
+    <field name="name">jakh.fabrication.release.form.notice</field>
+    <field name="model">jakh.fabrication.release</field>
+    <field name="inherit_id" ref="release_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet/div[1]" position="after">
+        <div class="alert alert-danger" role="alert" invisible="not open_notices"><label for="open_notices" class="fw-bold"/> · <field name="open_notices" class="oe_inline"/></div>
+      </xpath>
+      <xpath expr="//page[@name='rework']" position="before">
+        <page string="Supplier recalls" name="notices" invisible="not notice_lines">
+          <field name="notice_lines"><list create="0" delete="0" edit="0" decoration-danger="decision == 'remove'" decoration-success="decision == 'clear'">
+            <field name="notice_id"/><field name="lot_id"/><field name="on_hand"/><field name="on_site"/><field name="evidence"/><field name="decision"/><field name="decided_by"/>
+          </list></field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

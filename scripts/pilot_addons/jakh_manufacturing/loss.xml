@@ -1,0 +1,146 @@
+<odoo>
+  <record id="loss_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.loss.form</field>
+    <field name="model">jakh.fabrication.loss</field>
+    <field name="arch" type="xml">
+      <form create="0" delete="0" duplicate="0">
+        <header>
+          <button name="action_post" type="object" string="Post loss" class="btn-primary" groups="jakh_core.group_finance" invisible="state != 'open'" confirm="Post this cost as a loss?"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="alert alert-info" role="status" invisible="state != 'open'">This work added cost and no value. Say who bears it. The units keep the value they had.</div>
+          <group>
+            <group>
+              <field name="release_id"/><field name="project_id"/><field name="rework_id" invisible="not rework_id"/>
+              <field name="reversal_id" invisible="not reversal_id"/><field name="production_id"/><field name="reason"/>
+              <field name="currency_id" invisible="1"/><field name="amount"/>
+            </group>
+            <group>
+              <field name="usual" invisible="not usual"/><field name="charge" readonly="state != 'open'"/>
+              <field name="note" readonly="state != 'open'" required="state == 'open' and charge and usual and charge != usual"/>
+              <field name="date" readonly="state != 'open'"/>
+              <field name="account_id" invisible="not account_id"/><field name="journal_id" invisible="not journal_id"/>
+              <field name="posted_by" invisible="not posted_by"/><field name="posted_on" invisible="not posted_on"/>
+            </group>
+          </group>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="loss_list" model="ir.ui.view">
+    <field name="name">jakh.fabrication.loss.list</field>
+    <field name="model">jakh.fabrication.loss</field>
+    <field name="arch" type="xml">
+      <list create="0" delete="0" decoration-warning="state == 'open'">
+        <field name="release_id"/><field name="project_id" optional="show"/><field name="display_name" string="Loss"/><field name="reason" optional="show"/>
+        <field name="amount" sum="Total"/><field name="charge"/><field name="date" optional="show"/><field name="currency_id" column_invisible="True"/>
+        <field name="state" widget="badge" decoration-success="state == 'posted'" decoration-warning="state == 'open'"/>
+      </list>
+    </field>
+  </record>
+  <record id="loss_search" model="ir.ui.view">
+    <field name="name">jakh.fabrication.loss.search</field>
+    <field name="model">jakh.fabrication.loss</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="release_id"/><field name="project_id"/><field name="production_id"/>
+        <filter name="open" string="Waiting for Finance" domain="[('state', '=', 'open')]"/>
+        <separator/>
+        <filter name="project" string="Charged to the project" domain="[('charge', '=', 'project')]"/>
+        <filter name="company" string="Charged to the company" domain="[('charge', '=', 'company')]"/>
+        <filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/>
+        <filter name="by_month" string="Month" context="{'group_by': 'date:month'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_losses" model="ir.actions.act_window">
+    <field name="name">Repair and reversal losses</field>
+    <field name="res_model">jakh.fabrication.loss</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="loss_search"/>
+    <field name="context">{'search_default_open': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No loss is waiting</p><p>The cost of a repair or of reversed production appears here for a decision.</p></field>
+  </record>
+  <menuitem id="menu_losses" name="Repair and reversal losses" parent="menu_workshop" action="action_losses" sequence="55" groups="jakh_core.group_finance,jakh_core.group_auditor"/>
+
+  <record id="settings_fabrication" model="ir.ui.view">
+    <field name="name">res.config.settings.jakh.fabrication</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="mrp.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//app[@name='mrp']" position="inside">
+        <block title="Fabrication policies" name="jakh_fabrication">
+          <setting string="Cost of rework" help="What a repair costs is a loss, or part of the unit's value.">
+            <field name="fabrication_rework_cost" widget="radio"/>
+          </setting>
+          <setting string="Cost corrections" help="Above this amount, one finance user prepares a correction and another posts it.">
+            <field name="fabrication_solo_limit"/>
+          </setting>
+        </block>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="reversal_form" model="ir.ui.view">
+    <field name="name">jakh.fabrication.reversal.form</field>
+    <field name="model">jakh.fabrication.reversal</field>
+    <field name="arch" type="xml">
+      <form delete="0" duplicate="0">
+        <header>
+          <button name="action_post" type="object" string="Approve and reverse" class="btn-primary" groups="jakh_core.group_finance" invisible="not id or state != 'requested'" confirm="Take these units out of stock and return their components?"/>
+          <button name="action_refuse" type="object" string="Refuse" groups="jakh_core.group_finance" invisible="not id or state != 'requested'"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="alert alert-info" role="status" invisible="id">Use this only when every component can be used again. Units that cannot be taken apart are rejected and scrapped.</div>
+          <group>
+            <group>
+              <field name="release_id" readonly="1" force_save="1"/><field name="choice_orders" invisible="1"/>
+              <field name="production_id" readonly="id" domain="[('id', 'in', choice_orders)]" options="{'no_create': True, 'no_open': True}"/>
+              <field name="reason" readonly="id"/><field name="cause" readonly="id"/><field name="note" readonly="id"/>
+            </group>
+            <group invisible="not id">
+              <field name="product_id"/><field name="lot_ids" widget="many2many_tags"/><field name="quantity"/>
+              <field name="usual"/><field name="charge" readonly="not id or state != 'requested'"/>
+              <field name="decision_note" readonly="not id or state != 'requested'"/>
+              <field name="decided_by" invisible="not decided_by"/><field name="posted_on" invisible="not posted_on"/>
+              <field name="new_order_id" invisible="not new_order_id"/>
+            </group>
+          </group>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="reversal_list" model="ir.ui.view">
+    <field name="name">jakh.fabrication.reversal.list</field>
+    <field name="model">jakh.fabrication.reversal</field>
+    <field name="arch" type="xml">
+      <list create="0" delete="0" decoration-warning="state == 'requested'" decoration-muted="state == 'refused'">
+        <field name="release_id"/><field name="project_id" optional="show"/><field name="production_id"/><field name="lot_ids" widget="many2many_tags"/>
+        <field name="quantity"/><field name="reason"/><field name="note" optional="show"/><field name="create_uid" string="Requested by" optional="show"/>
+        <field name="decided_by" optional="show"/><field name="new_order_id" optional="show"/>
+        <field name="state" widget="badge" decoration-success="state == 'posted'" decoration-warning="state == 'requested'"/>
+      </list>
+    </field>
+  </record>
+  <record id="reversal_search" model="ir.ui.view">
+    <field name="name">jakh.fabrication.reversal.search</field>
+    <field name="model">jakh.fabrication.reversal</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="release_id"/><field name="production_id"/><field name="lot_ids"/>
+        <filter name="open" string="Awaiting decision" domain="[('state', '=', 'requested')]"/>
+        <filter name="by_reason" string="Reason" context="{'group_by': 'reason'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_reversals" model="ir.actions.act_window">
+    <field name="name">Reversed production</field>
+    <field name="res_model">jakh.fabrication.reversal</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="reversal_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No production was reversed</p><p>Open a batch and choose "Reverse production" on its Production and cost page.</p></field>
+  </record>
+  <menuitem id="menu_reversals" name="Reversed production" parent="menu_workshop" action="action_reversals" sequence="25" groups="group_viewer"/>
+</odoo>

@@ -53,6 +53,7 @@ class PortalCase(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         cls.company = cls.env.company
         cls.manager = cls.user('portal.manager', 'jakh_core.group_manager')
         cls.controller = cls.user('portal.controller', 'jakh_core.group_document_controller')

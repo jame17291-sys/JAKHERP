@@ -2979,7 +2979,7 @@ msgstr "لا تتوفر أرقام ضمن صلاحياتك الحالية."
 #: code:addons/jakh_core/static/src/dashboard.js:0
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Target"
-msgstr "معرّف السجل المرتبط"
+msgstr "المستهدف"
 
 #. module: jakh_core
 #. odoo-javascript

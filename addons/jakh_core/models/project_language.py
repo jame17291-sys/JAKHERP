@@ -62,7 +62,9 @@ def fill_default_wording(records, field_name, terms, languages=None):
             if values and values <= known:
                 missing = {lang: text for lang, text in wording.items() if stored.get(lang) != text}
                 if missing:
-                    record.update_field_translations(field_name, missing)
+                    # Updating just the fallback language can discard an identical
+                    # Arabic default cached during Arabic-first stage creation.
+                    record.update_field_translations(field_name, dict(wording))
                     changed += 1
                 break
     return changed

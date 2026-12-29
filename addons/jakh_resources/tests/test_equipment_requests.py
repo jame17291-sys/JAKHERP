@@ -36,6 +36,7 @@ class TestEquipmentRequests(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         # Keep company-wide totals and routing independent of pre-existing demo records.
         company = cls.env['res.company'].create({'name': 'QA ' + cls.__name__, 'currency_id': cls.env.company.currency_id.id})
         cls.env = cls.env(context=dict(cls.env.context, allowed_company_ids=company.ids))

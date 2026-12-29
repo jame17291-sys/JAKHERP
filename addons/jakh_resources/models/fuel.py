@@ -211,6 +211,11 @@ class StockMove(models.Model):
             raise AccessError(self.env._('A stock move keeps the fuel issue it was made for.'))
         return super().write(values)
 
+    def _jakh_price_changed(self):
+        super()._jakh_price_changed()
+        for move in self.filtered('jakh_fuel_issue_id'):
+            move.jakh_fuel_issue_id.sudo().write({'cost': abs(move.value)})
+
 
 class MaintenanceEquipment(models.Model):
     _inherit = 'maintenance.equipment'

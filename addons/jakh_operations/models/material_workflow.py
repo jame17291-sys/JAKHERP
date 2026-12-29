@@ -237,7 +237,7 @@ class MaterialRequest(models.Model):
         if quantity <= 0 or self.uom_id.compare(quantity, self.remaining_quantity) > 0:
             raise UserError(_('The issue quantity cannot exceed remaining approved site demand.'))
         if self.uom_id.compare(quantity, self.available_quantity) > 0:
-            raise UserError(_('Insufficient unreserved stock. Prepare shortage procurement or a smaller partial issue.'))
+            raise UserError(self._jakh_short_of_stock())
         account = self.consumption_location_id.valuation_account_id
         product_accounts = self.product_id.with_company(self.company_id)._get_product_accounts()
         if (self.product_id.valuation != 'real_time' or not account
@@ -265,6 +265,9 @@ class MaterialRequest(models.Model):
         if picking.state != 'assigned':
             raise UserError(_('Stock could not be fully reserved. Refresh availability and retry.'))
         return form_action(picking)
+
+    def _jakh_short_of_stock(self):
+        return _('Insufficient unreserved stock. Prepare shortage procurement or a smaller partial issue.')
 
     def action_prepare_return(self):
         self.ensure_one(); self.check_access('read')
@@ -394,13 +397,23 @@ class StockMove(models.Model):
         if self.jakh_material_request_id:
             for line in values:
                 line['stock_move_id'] = self.id
+        # The project is charged when its stock is used, never when the supplier bills it.
+        project, cost_account = self._jakh_charged_project()
+        if project.account_id:
+            for line in values:
+                if line['account_id'] == cost_account.id:
+                    line['analytic_distribution'] = {str(project.account_id.id): 100}
         return values
 
-    def _get_analytic_distribution(self):
+    def _jakh_charged_project(self):
+        """(project, cost account) that this movement charges through its own journal, both empty when it charges none."""
         self.ensure_one()
-        request = self.jakh_material_request_id
-        account = request.project_id.account_id
-        return {str(account.id): 100} if account else super()._get_analytic_distribution()
+        request = self.sudo().jakh_material_request_id
+        return request.project_id, request.consumption_location_id.valuation_account_id
+
+    def _create_analytic_move(self):
+        """The journal charges the project. Odoo's own entry for a transfer would charge it a second time."""
+        return super(StockMove, self.filtered(lambda move: not move._jakh_charged_project()[0]))._create_analytic_move()
 
     def _get_value_from_returns(self, quantity):
         # A return at assessed value (decision 9) comes back at the share of its issue's value Finance approved: its

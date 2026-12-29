@@ -15,6 +15,7 @@ class TestViewAs(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
         context = {'no_reset_password': True, 'mail_create_nolog': True}
         cls.admin_user = new_test_user(cls.env, login='qa.viewas.admin', password='qa.viewas.admin.pass',
                                        groups='base.group_system,jakh_core.group_manager', context=context,
@@ -56,7 +57,7 @@ class TestViewAs(HttpCase):
         self.assertFalse(demo.has_group('base.group_system'))
         info = self.session_info()
         self.assertEqual(info['uid'], demo.id)
-        self.assertEqual((info['jakh_view_as']['active'], info['jakh_view_as']['preset']), (True, 'Chief Financial Officer (CFO)'))
+        self.assertEqual((info['jakh_view_as']['active'], info['jakh_view_as']['preset']), (True, ('المدير المالي' if demo.lang == 'ar_001' else 'Chief Financial Officer (CFO)')))
         self.assertEqual(self.events('view_as.start'), started + 1)
         with self.assertRaises(JsonRpcException, msg='A demonstration user cannot switch again'):
             self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'director'})

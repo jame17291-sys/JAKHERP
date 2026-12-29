@@ -5,6 +5,11 @@ from odoo.tests.common import new_test_user
 
 @tagged('post_install', '-at_install', 'jakh')
 class TestConstructionSetup(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, lang=cls.env.user.lang))
+
     def test_new_project_and_cost_centre_follow_current_company(self):
         if 'allow_timesheets' not in self.env['project.project']._fields:
             self.skipTest('Native timesheets are required for automatic cost centre creation')

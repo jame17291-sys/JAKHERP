@@ -18,6 +18,7 @@ from datetime import date, datetime, time, timedelta
 from freezegun import freeze_time
 
 from odoo import Command
+from odoo.addons.jakh_operations.tests.test_late_prices import an_hour_passes, bill_late, receive_unbilled
 from odoo.exceptions import AccessError, UserError
 from odoo.modules.module import get_module_path
 from odoo.tests import Form, TransactionCase, tagged
@@ -333,6 +334,23 @@ class TestPlantReports(TransactionCase):
         self.assertEqual(round(gauges['utilisation'], 2), 70.83)
 
     # ------------------------------------------------------------------ Q06 recovery and Q07 cost by machine (financial only)
+
+    def test_a_late_supplier_price_reaches_the_fuel_of_a_machine(self):
+        diesel, _filter, warehouse = self.stock_setup()
+        category = diesel.categ_id.copy({'name': 'QA new diesel', 'property_cost_method': 'average'})
+        diesel = self.env['product.product'].create({'name': 'QA new diesel', 'type': 'consu', 'is_storable': True, 'categ_id': category.id})
+        order = receive_unbilled(self.env, diesel, 1000, 3)
+        self.card(resource_id=self.crane.jakh_resource_ids.id, includes_fuel=True)
+        self.booking(self.crane, operator_mode='own', operator_employee_id=self.certified.id).with_user(self.pm).action_approve()
+        issue = self.env['jakh.plant.fuel.issue'].with_user(self.stores).create({
+            'equipment_id': self.crane.id, 'product_id': diesel.id, 'quantity': 200})
+        issue.with_user(self.stores).action_jakh_issue()
+        an_hour_passes(self.env, diesel)
+        facts = self.Entry.search_count([])
+        bill_late(self.env, order, 3.5, self.finance)
+        self.assertEqual((issue.sudo().cost, self.Entry.search_count([])), (700, facts))
+        spent = self.env['account.move.line'].search([('account_id', '=', self.repairs_expense.id), ('parent_state', '=', 'posted')])
+        self.assertEqual(sum(spent.mapped('balance')), 700)
 
     def test_recovery_against_ownership_cost_is_for_financial_roles_only(self):
         diesel, filter_, warehouse = self.stock_setup()

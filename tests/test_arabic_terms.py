@@ -48,6 +48,13 @@ class TestArabicTerms(unittest.TestCase):
         menu = {entry.msgstr for _, entry in entries() if entry.msgid in ('WBS', 'WBS & Budgets', 'WBS & budgets', 'Work in progress by WBS')}
         self.assertTrue(menu and all('هيكل تجزئة العمل' in name for name in menu), menu)
 
+    def test_the_dashboard_target_is_a_goal_not_a_record(self):
+        """The gauge took the Arabic of the integration log's "Target", which holds the number of a linked record."""
+        core = {entry.msgid: entry.msgstr for path, entry in entries() if path.startswith('addons/jakh_core/')}
+        self.assertEqual(core['Target'], 'المستهدف')
+        # The label a screen reader speaks for the same gauge uses the same word.
+        self.assertIn('المستهدف %(target)s', core['%(label)s: %(value)s, target %(target)s'])
+
 
 if __name__ == '__main__':
     unittest.main()

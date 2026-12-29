@@ -96,6 +96,7 @@ REPORTS_MOVED_OUT = (
 )
 _PROCUREMENT = ('jakh_operations.menu_purchase_requests', 'purchase.menu_purchase_root',
                 'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns',
+                'jakh_operations.menu_project_stock', 'jakh_operations.menu_project_stock_releases',
                 'jakh_operations.menu_subcontract_amendments', 'jakh_operations.menu_ses', 'jakh_operations.menu_landed_costs', 'contacts.menu_contacts',
                 'jakh_portal.supplier_submission_menu', 'jakh_operations.menu_material_plans',
                 PROCUREMENT_ANALYSIS, HIRE_INS)
@@ -103,7 +104,7 @@ _PROCUREMENT = ('jakh_operations.menu_purchase_requests', 'purchase.menu_purchas
 _CONTRACT_ADMIN = ('jakh_portal.menu_rfis', 'jakh_portal.menu_submittals', 'jakh_portal.menu_ball_in_court')
 _STORES = ('stock.menu_stock_root', 'jakh_operations.menu_site_receipts', 'jakh_operations.menu_material_batches',
            'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns', 'jakh_operations.menu_material_use',
-           STORES_ANALYSIS)
+           'jakh_operations.menu_project_stock', 'jakh_operations.menu_project_stock_releases', STORES_ANALYSIS)
 
 # A relocated register keeps the visible scope of an existing workspace. Resolve
 # successors at menu-load time so customer selections are neither rewritten nor
@@ -165,6 +166,7 @@ DEFAULT_WORKSPACES = {
                         'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_purchase_requests',
                         'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_use',
                         'jakh_operations.menu_material_plans',
+                        'jakh_operations.menu_project_stock', 'jakh_operations.menu_project_stock_releases',
                         'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', 'jakh_operations.menu_actual_feeds',
                         'jakh_resources.menu_labour_charge', WHERE_IS, 'jakh_operations.menu_site_resources', RATE_CARDS,
                         HIRE_CHARGES, DIARY_PLANT_HOURS, TRANSFERS, RETURNABLES_ON_SITE, WRITE_OFFS, EQUIPMENT_REQUESTS, HIRE_INS,

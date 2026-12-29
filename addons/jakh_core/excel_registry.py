@@ -330,6 +330,8 @@ EXCLUDED = {
     'jakh.report.catalogue': 'The report catalogue, shipped by each module with its reports',
     'jakh.project.cost.analysis': 'Report over WBS budgets and the project-control ledger',
     'jakh.project.portfolio.summary': 'Portfolio figures refreshed from project control every hour',
+    'jakh.project.stock': 'Report of the stock kept for projects, worked out from stock movements',
+    'jakh.project.stock.release': 'Stores: a request to use the stock of another project; approval stays on screen',
     'jakh.ledger.reconciliation': 'Report comparing posted project cost with the project-control ledger',
     'jakh.data.quality.issue': 'Report of records cost reports cannot classify',
     'jakh.vat.return.summary': 'Report of tax-tagged journal items by VAT return box',
