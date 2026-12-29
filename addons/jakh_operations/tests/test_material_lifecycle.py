@@ -394,6 +394,8 @@ class TestMaterialLifecycle(TransactionCase):
                 self.assertEqual((sum(costs.mapped('amount')), sum(costs.filtered(lambda row: row.cost_source == 'loss').mapped('amount'))), (60, 15))
                 expense = self.env['account.move.line'].search([('account_id', '=', self.expense.id), ('parent_state', '=', 'posted')])
                 self.assertEqual(sum(expense.mapped('balance')), 60)
+                account = self.env['account.analytic.line'].sudo().search([('account_id', '=', self.project.sudo().account_id.id)])
+                self.assertEqual(-sum(account.mapped('amount')), 60 if self.project.sudo().account_id else 0)
                 savepoint.rollback()
 
     def test_return_then_native_scrap_reconciles_project_loss_once(self):

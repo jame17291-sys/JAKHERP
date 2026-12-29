@@ -428,12 +428,16 @@
         "en": [
           "Issuing from the wrong location or project can misstate both stock and cost. Check project attribution before validation, not after posting.",
           "An assessed-value return needs the permitted salvage policy and independent finance approval; it is not an arbitrary stock adjustment.",
-          "Lot and package masters do not create stock quantities. A batch groups transfers for handling; each transfer still has its own validation and traceability."
+          "Lot and package masters do not create stock quantities. A batch groups transfers for handling; each transfer still has its own validation and traceability.",
+          "Material charges its project when it is issued to site, never when the supplier bills it. The project's account and project control then show the same cost.",
+          "Where the company keeps stock for the project it was bought for, another project uses it only after the holding project's manager or a Director releases it. The project that uses the material pays for it."
         ],
         "ar": [
           "الصرف من موقع أو مشروع خاطئ يؤثر في المخزون والتكلفة، لذا راجع الربط قبل الاعتماد لا بعد الترحيل.",
           "يتطلب الإرجاع بالقيمة المقيمة سياسة مسموحة واعتماداً مالياً مستقلاً، وليس تسوية مخزون عشوائية.",
-          "إنشاء الدفعات والطرود لا ينشئ كميات. وتجمع الدفعة التشغيلية التحويلات دون إلغاء اعتماد كل تحويل وتتبعّه."
+          "إنشاء الدفعات والطرود لا ينشئ كميات. وتجمع الدفعة التشغيلية التحويلات دون إلغاء اعتماد كل تحويل وتتبعّه.",
+          "تُحمَّل المواد على مشروعها عند صرفها إلى الموقع، لا عند ورود فاتورة المورد. وبذلك يُظهر حساب المشروع وضبط المشروع التكلفة نفسها.",
+          "إذا كانت الشركة تحفظ المخزون للمشروع الذي اشتُري له، فلا يستخدمه مشروع آخر إلا بعد أن يفرج عنه مدير المشروع المالك أو أحد المديرين. ويتحمل المشروع المستخدِم تكلفته."
         ]
       },
       "terms": {

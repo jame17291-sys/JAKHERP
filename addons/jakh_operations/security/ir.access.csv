@@ -694,3 +694,20 @@ material_decision_auditor,material_decision auditor,jakh.material.installation.d
 material_decision_company,material_decision company,jakh.material.installation.decision,,crud,"[('company_id', 'in', company_ids)]"
 material_decision_parent,material_decision parent scope,jakh.material.installation.decision,,crud,"[('installation_id', 'access', 'read')]"
 material_decision_readonly,material_decision managed readonly,jakh.material.installation.decision,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+project_stock_release_manager,Directors decide releases of project stock,jakh.project.stock.release,jakh_core.group_manager,crud,
+project_stock_release_pm,Project managers ask for and decide releases of project stock,jakh.project.stock.release,jakh_core.group_project_manager,crud,
+project_stock_release_procurement,Procurement asks for releases of project stock,jakh.project.stock.release,jakh_core.group_procurement,crud,
+project_stock_release_storekeeper,Storekeepers ask for releases of project stock,jakh.project.stock.release,jakh_core.group_storekeeper,crud,
+project_stock_release_finance,Finance reads releases of project stock,jakh.project.stock.release,jakh_core.group_finance,r,
+auditor_read_jakh_project_stock_release,auditor read jakh project stock release,jakh.project.stock.release,jakh_core.group_auditor,r,
+project_stock_release_company,Releases of project stock company scope,jakh.project.stock.release,,crud,"[('company_id', 'in', company_ids)]"
+project_stock_release_project,Releases of project stock project scope,jakh.project.stock.release,,crud,"['|', ('from_project_id', 'access', 'read'), ('to_project_id', 'access', 'read')]"
+managed_readonly_jakh_project_stock_release,managed readonly jakh project stock release,jakh.project.stock.release,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+project_stock_manager,Directors read stock kept for projects,jakh.project.stock,jakh_core.group_manager,r,
+project_stock_project_manager,Project managers read stock kept for projects,jakh.project.stock,jakh_core.group_project_manager,r,
+project_stock_procurement,Procurement reads stock kept for projects,jakh.project.stock,jakh_core.group_procurement,r,
+project_stock_storekeeper,Storekeepers read stock kept for projects,jakh.project.stock,jakh_core.group_storekeeper,r,
+project_stock_finance,Finance reads stock kept for projects,jakh.project.stock,jakh_core.group_finance,r,
+project_stock_auditor,auditor read stock kept for projects,jakh.project.stock,jakh_core.group_auditor,r,
+project_stock_company,Stock kept for projects company scope,jakh.project.stock,,r,"[('company_id', 'in', company_ids)]"
+project_stock_project,Stock kept for projects project scope,jakh.project.stock,,r,"[('project_id', 'access', 'read')]"

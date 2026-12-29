@@ -255,7 +255,7 @@ class TestPlantRates(TransactionCase):
                 'site_reference': 'QA plot', 'actual_cost': 1})
         # Finance, who reads bookings but does not edit them, sets the actual cost through its dialog, with a reason.
         action = booking.with_user(self.finance).action_jakh_change_actual_cost()
-        Dialog = self.env['jakh.resource.cost.override'].with_user(self.finance).with_context(action['context'])
+        Dialog = self.env['jakh.resource.cost.override'].with_user(self.finance).with_context(action['context'], lang=self.env.lang)
         with self.assertRaises(UserError), self.cr.savepoint():
             Dialog.create({'actual_cost': 700, 'reason': '   '}).action_apply()
         with self.assertRaisesRegex(ValidationError, ('لا يمكن أن تكون التكلفة الفعلية للحجز' if self.env.lang == 'ar_001' else 'cannot be negative')), self.cr.savepoint():

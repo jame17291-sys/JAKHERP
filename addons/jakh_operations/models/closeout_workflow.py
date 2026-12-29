@@ -499,6 +499,8 @@ class ProjectFinalAccount(models.Model):
             ('jakh.contract.boq.revision', [('contract_id.project_id', '=', project.id), ('state', 'in', ['draft', 'submitted'])]),
             ('jakh.material.request', [('project_id', '=', project.id), ('state', 'not in', ['done', 'cancelled'])]),
             ('jakh.material.return', [('project_id', '=', project.id), ('state', 'in', ['draft', 'submitted', 'approved'])]),
+            ('jakh.project.stock.release', ['|', ('from_project_id', '=', project.id), ('to_project_id', '=', project.id),
+                                            ('state', 'in', ['draft', 'submitted'])]),
             ('jakh.project.variation', [('project_id', '=', project.id), ('state', 'in', ['draft', 'submitted', 'priced'])]),
             ('jakh.purchase.request', [('project_id', '=', project.id), ('state', 'in', ['draft', 'submitted', 'approved'])]),
             ('jakh.subcontract.service.entry', [('project_id', '=', project.id), ('state', 'in', ['draft', 'submitted'])]),

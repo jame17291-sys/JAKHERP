@@ -36,6 +36,7 @@ from . import change_control
 from . import cost_snapshot
 from . import approval_bindings
 from . import stores
+from . import project_stock
 from . import cost_allocation
 from . import late_prices
 from . import landed_costs

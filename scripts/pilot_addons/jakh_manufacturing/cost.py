@@ -316,39 +316,17 @@ class CostedMove(models.Model):
         return changed
 
     def _get_account_move_line_vals(self):
-        """Tie each journal item to its movement, and charge the project where the cost reaches it."""
+        """Tie each journal item to its movement. The ERP already does that for a delivery to site, and charges the project."""
         values = super()._get_account_move_line_vals()
-        if self._fabrication_site():
-            request = self.sudo().jakh_material_request_id
-            self._charge_project(values, request.project_id, request.consumption_location_id.valuation_account_id)
-        elif self._fabrication_orders()._controlled():
+        if not self.jakh_material_request_id and self._fabrication_orders()._controlled():
             for line in values:
                 line['stock_move_id'] = self.id
         return values
 
-    def _charge_project(self, values, project, account):
-        if project.account_id:
-            for line in values:
-                if line['account_id'] == account.id:
-                    line['analytic_distribution'] = {str(project.account_id.id): 100}
-
     def _create_analytic_move(self):
         """Components enter a stocked unit. Its delivery charges the project, through the journal."""
         stocked = self.filtered(lambda move: move.raw_material_production_id.sudo()._stocked())
-        return super(CostedMove, self - stocked - self._fabrication_site())._create_analytic_move()
-
-
-class PurchaseLine(models.Model):
-    _inherit = 'purchase.order.line'
-
-    def _prepare_account_move_line(self, move=False):
-        """The ERP names the project on every requisition bill. A batch's components are stock, and the project is
-        charged when the finished units are delivered. Naming it here as well would charge the project twice."""
-        values = super()._prepare_account_move_line(move=move)
-        request = self.jakh_request_line_id.request_id
-        if request and self.product_id.is_storable and self.product_id.valuation == 'real_time' and request._for_fabrication():
-            values['analytic_distribution'] = False
-        return values
+        return super(CostedMove, self - stocked)._create_analytic_move()
 
 
 class PurchaseRequest(models.Model):

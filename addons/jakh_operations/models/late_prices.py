@@ -211,7 +211,9 @@ class StockMove(models.Model):
             return [(line.account_id.id, line.analytic_distribution) for line in (debit, credit)]
         # Worth nothing when it was posted, or a movement whose journal items do not name it.
         credit, debit = self._get_account_move_line_vals()
-        return [(line['account_id'], line.get('analytic_distribution')) for line in (debit, credit)]
+        charged = self._jakh_cost_fact().account_move_line_id
+        return [(line['account_id'], charged.analytic_distribution if charged.account_id.id == line['account_id']
+                 else line.get('analytic_distribution')) for line in (debit, credit)]
 
     @api.model
     def _jakh_post_price_changes(self, before, documents, date):
@@ -239,9 +241,11 @@ class StockMove(models.Model):
         journals = [move.account_move_id for move in changes]
         lines = []
         for move, amount in changes.items():
+            # A closed project takes no more cost, on its account either.
+            closed_project = move._jakh_cost_fact().project_id.jakh_workflow_closed
             for (account, analytic), balance in zip(move._jakh_cost_accounts(), (amount, -amount)):
                 lines.append(Command.create({
-                    'account_id': account, 'balance': balance, 'analytic_distribution': analytic or False, 'stock_move_id': move.id,
+                    'account_id': account, 'balance': balance, 'analytic_distribution': not closed_project and analytic or False, 'stock_move_id': move.id,
                     'product_id': move.product_id.id, 'name': '%s - %s' % (move.reference or move.display_name, move.product_id.name)}))
         entry = self.env['account.move'].sudo().with_company(company).with_context(_jakh_material_posting=_MATERIAL_POST).create({
             'move_type': 'entry', 'company_id': company.id, 'line_ids': lines,
@@ -255,13 +259,18 @@ class StockMove(models.Model):
         """The document that charged this movement to a project."""
         return self
 
+    def _jakh_cost_fact(self):
+        """The entry that first charged this movement to a project, if any did."""
+        source = self._jakh_cost_source()
+        return self.env['jakh.project.control.entry'].sudo().search([
+            ('source_model', '=', source._name), ('source_id', '=', source.id), ('entry_type', '=', 'actual_cost')], order='id', limit=1)
+
     def _jakh_charge_price_change(self, entry):
         """Charge the difference where the original cost went. Returns [(project, amount)] when that project is closed."""
         self.ensure_one()
         source = self._jakh_cost_source()
         entries = self.env['jakh.project.control.entry'].sudo().with_company(entry.company_id)
-        original = entries.search([('source_model', '=', source._name), ('source_id', '=', source.id),
-                                   ('entry_type', '=', 'actual_cost')], order='id', limit=1)
+        original = self._jakh_cost_fact().with_env(entries.env)
         if not original:
             return []
         account = original.account_move_line_id.account_id.id or self._jakh_cost_accounts()[bool(self.is_in)][0]

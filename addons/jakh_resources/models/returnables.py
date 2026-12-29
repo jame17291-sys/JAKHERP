@@ -331,10 +331,9 @@ class StockMove(models.Model):
             raise AccessError(self.env._('Write-offs of returnable items move their items themselves.'))
         return super().create(values_list)
 
-    def _get_analytic_distribution(self):
-        self.ensure_one()
-        account = self.jakh_writeoff_id.project_id.account_id
-        return {str(account.id): 100} if account else super()._get_analytic_distribution()
+    def _jakh_charged_project(self):
+        lost = self.sudo().jakh_writeoff_id
+        return (lost.project_id, self.location_dest_id.valuation_account_id) if lost else super()._jakh_charged_project()
 
     def _jakh_cost_source(self):
         return self.jakh_writeoff_id or super()._jakh_cost_source()

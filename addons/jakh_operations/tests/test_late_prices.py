@@ -7,7 +7,7 @@ import importlib.util
 from datetime import timedelta
 
 from odoo import Command, fields
-from odoo.addons.jakh_operations.models import late_prices
+from odoo.addons.jakh_operations.models import late_prices, material_workflow
 from odoo.exceptions import AccessError
 from odoo.modules.module import get_module_path
 from odoo.tests import TransactionCase, tagged
@@ -115,10 +115,10 @@ class LatePriceCase(TransactionCase):
         return self.env['stock.lot'].search([('name', '=', name), ('product_id', '=', self.steel.id)]) or self.env['stock.lot'].create({
             'name': name, 'product_id': self.steel.id, 'company_id': self.company.id})
 
-    def buy(self, quantity, price, lot='L1'):
+    def buy(self, quantity, price, lot='L1', **line):
         order = self.env['purchase.order'].create({
             'partner_id': self.vendor.id,
-            'order_line': [Command.create({'product_id': self.steel.id, 'product_qty': quantity, 'price_unit': price, 'tax_ids': [Command.clear()]})]})
+            'order_line': [Command.create({'product_id': self.steel.id, 'product_qty': quantity, 'price_unit': price, 'tax_ids': [Command.clear()], **line})]})
         order.button_confirm()
         move = order.picking_ids.move_ids
         move.write({'quantity': quantity, 'picked': True})
@@ -193,14 +193,21 @@ class LatePriceCase(TransactionCase):
         return self.company.currency_id.round(sum(self.env['jakh.project.control.entry'].sudo().search([
             ('project_id', '=', (project or self.project).id), ('entry_type', '=', 'actual_cost')]).mapped('amount')))
 
-    def check(self, tower, stock, villa=0):
-        """The projects' cost, the consumption account, the stock value and the inventory account."""
+    def on_account(self, project=None):
+        """What the project's own account shows."""
+        lines = self.env['account.analytic.line'].sudo().search([('account_id', '=', (project or self.project).sudo().account_id.id)])
+        return self.company.currency_id.round(-sum(lines.mapped('amount')))
+
+    def check(self, tower, stock, villa=0, unbilled=0):
+        """The projects' cost and accounts, the consumption account, the stock value and the inventory account, which holds
+        received stock once its supplier has billed it."""
         self.env.flush_all()
         self.env.invalidate_all()
         self.assertEqual((self.cost(), self.cost(self.other)), (tower, villa), 'Project cost')
+        self.assertEqual((self.on_account(), self.on_account(self.other)), (tower, villa), 'Project account')
         self.assertEqual(self.ledger(self.expense), self.company.currency_id.round(tower + villa), 'Consumption account')
         self.assertEqual(self.company.currency_id.round(self.steel.total_value), stock, 'Stock value')
-        self.assertEqual(self.ledger(self.inventory), stock, 'Inventory account')
+        self.assertEqual(self.ledger(self.inventory), stock - unbilled, 'Inventory account')
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -398,6 +405,7 @@ class TestLatePrices(LatePriceCase):
         bill = self.bill(order, 12)
         self.env.invalidate_all()
         self.assertEqual((self.cost(), self.cost(self.other)), (40, 60))
+        self.assertEqual((self.on_account(), self.on_account(self.other)), (40, 60))
         self.assertEqual((self.ledger(self.expense), self.ledger(self.inventory), issue.value), (108, 12, -48))
         self.assertIn(self.project.display_name, ''.join(map(str, bill.sudo().message_ids.mapped('body'))))
 
@@ -466,6 +474,64 @@ class TestLatePrices(LatePriceCase):
         landed.action_compute()
         landed.action_post()
         self.check(tower=150, stock=150)
+
+    def test_the_issue_charges_the_project_and_the_bill_does_not(self):
+        order = self.buy(10, 10, jakh_wbs_id=self.wbs.id)
+        bill = self.bill(order)
+        self.assertEqual((bill.sudo().invoice_line_ids.account_id, bill.sudo().invoice_line_ids.analytic_distribution or {}), (self.inventory, {}))
+        self.check(tower=0, stock=100)
+        issue = self.issue(4)
+        self.check(tower=40, stock=60)
+        self.assertEqual({line.account_id: line.analytic_distribution or {} for line in issue.account_move_id.line_ids},
+                         {self.expense: {str(self.project.sudo().account_id.id): 100}, self.inventory: {}})
+        self.give_back(issue, 1)
+        self.check(tower=30, stock=70)
+        report = self.env['jakh.ledger.reconciliation'].search([('project_id', '=', self.project.id)])
+        self.assertEqual((report.gl_cost, report.ledger_cost, report.status), (30, 30, 'matched'))
+
+    def test_a_bill_never_charges_the_project_for_stock(self):
+        """Also not when the order or the draft bill names the project, or when it is credited afterwards."""
+        charge = {str(self.project.sudo().account_id.id): 100}
+        order = self.buy(10, 10, analytic_distribution=charge)
+        bill = self.bill(order, post=False)
+        bill.sudo().invoice_line_ids.analytic_distribution = charge
+        bill.action_post()
+        self.issue(4)
+        self.check(tower=40, stock=60)
+        self.credit(bill, 10)
+        self.check(tower=40, stock=60, unbilled=100)
+
+    def test_odoo_transfer_costs_are_not_added(self):
+        """Odoo can charge a project for a transfer by itself. The journal of the issue has charged it already."""
+        self.bill(self.buy(10, 10))
+        self.store.warehouse_id.int_type_id.analytic_costs = True
+        self.issue(4)
+        self.check(tower=40, stock=60)
+
+    def test_the_upgrade_moves_the_charge_from_the_bill_to_the_issue(self):
+        project = {str(self.project.sudo().account_id.id): 100}
+        order = self.buy(10, 10)
+        issue = self.issue(4)
+        bill = self.bill(order, 12)
+        draft = self.bill(self.buy(10, 12), post=False)
+        self.check(tower=48, stock=192, unbilled=120)
+        # As it was before: the bill names the project, and the issue and its price difference do not.
+        token = {'_jakh_material_posting': material_workflow._MATERIAL_POST}
+        (bill | draft).sudo().invoice_line_ids.analytic_distribution = project
+        self.env['account.move.line'].search([('stock_move_id', '=', issue.id)]).with_context(**token).analytic_distribution = False
+        self.assertEqual(self.on_account(), 120)
+        amounts = self.env['account.move.line'].search_read([], ['balance', 'account_id', 'date', 'move_id'])
+        path = get_module_path('jakh_operations') + '/migrations/20.0.6.31.0/end-migrate.py'
+        spec = importlib.util.spec_from_file_location('charge_project', path)
+        script = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(script)
+        for _run in range(2):
+            script.migrate(self.env.cr, '20.0.6.30.0')
+            self.check(tower=48, stock=192, unbilled=120)
+            self.assertFalse(any((bill | draft).sudo().invoice_line_ids.mapped('analytic_distribution')))
+        self.assertEqual(self.env['account.move.line'].search_read([], ['balance', 'account_id', 'date', 'move_id']), amounts)
+        self.issue(1)
+        self.check(tower=60, stock=180, unbilled=120)
 
     def test_other_edits_of_a_posted_issue_are_still_refused(self):
         order = self.buy(10, 10)

@@ -320,6 +320,49 @@ class TestSharing(SharingCase):
 
 
 @tagged('post_install', '-at_install', 'jakh')
+class TestKeptStock(SharingCase):
+    """The company keeps stock for the project it was bought for."""
+
+    def setUp(self):
+        super().setUp()
+        self.env.company.jakh_keep_project_stock = True
+
+    def kept(self, batch, product):
+        self.env.invalidate_all()
+        return sum(self.env['jakh.project.stock'].search([
+            ('project_id', '=', batch.sudo().project_id.id), ('product_id', '=', product.id)]).mapped('quantity'))
+
+    def reserved(self, order):
+        return sum(order.sudo().move_raw_ids.filtered(lambda move: move.product_id == self.profile).mapped('quantity'))
+
+    def test_the_workshop_respects_it(self):
+        self.buy(self.fitting, 14, 10)
+        self.receive(self.env_manager['jakh.purchase.request'].browse(self.release.action_shortage()['res_id']))
+        self.assertEqual((self.kept(self.first, self.profile), self.kept(self.second, self.profile)), (20, 0))
+        self.work_on(self.second)
+        order = self.start()
+        order.action_assign()
+        self.assertEqual(self.reserved(order), 0)
+        # An order outside every project cannot take it either.
+        loose = self.env['mrp.production'].create(dict(product_id=self.panel.id, bom_id=self.bom.id, product_qty=1))
+        loose.move_raw_ids.filtered(lambda move: move.product_id == self.profile)._action_confirm()
+        self.assertFalse(sum(loose.move_raw_ids.filtered(lambda move: move.product_id == self.profile).mapped('quantity')))
+        self.assertFalse(loose.project_id)
+        # A loan that two managers agreed releases it, and names the lots.
+        request = self.ask(kind='component', product_id=self.profile.id, source_id=self.first.id, quantity=8, lot_id=False)
+        request.with_user(self.approver).action_approve()
+        release = self.env['jakh.project.stock.release'].search([('product_id', '=', self.profile.id)])
+        self.assertEqual((release.state, release.quantity, bool(release.lot_id), release.approved_by, release.submitted_by),
+                         ('approved', 8, True, self.approver, self.manager))
+        self.assertEqual((self.kept(self.first, self.profile), self.kept(self.second, self.profile)), (12, 8))
+        order.action_assign()
+        self.assertEqual(self.reserved(order), 8)
+        self.finish(self.make(order, 'PC-T2', 4))
+        self.assertEqual((self.kept(self.first, self.profile), self.kept(self.second, self.profile)), (12, 0))
+        self.accept_at_site(self.second.output_lots)
+
+
+@tagged('post_install', '-at_install', 'jakh')
 class TestSharingArabic(TestSharing):
     language = 'ar_001'
     allow_inherited_tests_method = True

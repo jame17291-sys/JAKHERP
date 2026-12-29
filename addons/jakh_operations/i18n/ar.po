@@ -131,6 +131,7 @@ msgstr "الحساب"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_needaction
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_needaction
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_needaction
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__message_needaction
 msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
@@ -180,6 +181,7 @@ msgstr "لا يمكن تعديل كميات العقد النشط وسياسته
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__activity_ids
 #: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_import_form
 #: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_activity_count
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__activity_ids
 msgid "Activities"
 msgstr "الأنشطة"
 
@@ -209,6 +211,7 @@ msgstr "الأنشطة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__activity_exception_decoration
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "زخرفة استثناء النشاط"
 
@@ -238,6 +241,7 @@ msgstr "زخرفة استثناء النشاط"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__activity_plans_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__activity_plans_ids
 msgid "Activity Plans"
 msgstr "خطط النشاط"
 
@@ -267,6 +271,7 @@ msgstr "خطط النشاط"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__activity_state
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__activity_state
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__activity_state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__activity_state
 msgid "Activity State"
 msgstr "حالة النشاط"
 
@@ -296,6 +301,7 @@ msgstr "حالة النشاط"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__activity_type_icon
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "أيقونة نوع النشاط"
 
@@ -539,6 +545,7 @@ msgstr "مرفق"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__message_attachment_count
 msgid "Attachment Count"
 msgstr "عدد المرفقات"
 
@@ -590,6 +597,7 @@ msgstr "ألغِ طلب الشراء المعتمد بدلاً من حذف بن�
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_request_batch__state__cancelled
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_landed_cost__state__cancelled
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__advance_state__cancelled
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_stock_release__state__cancelled
 msgid "Cancelled"
 msgstr "ملغى"
 
@@ -732,6 +740,8 @@ msgstr "الرمز"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__company_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__company_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -935,6 +945,7 @@ msgstr "أنشئ أوامر الشراء المرتبطة من خلال طلب �
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__create_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__create_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__create_uid
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -997,6 +1008,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__create_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__create_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__create_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -1267,6 +1279,8 @@ msgstr "لا يمكن أن تتجاوز الخصومات إجمالي الفتر
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__display_name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__display_name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__display_name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock__display_name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -1326,6 +1340,7 @@ msgstr "خصم موثّق"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__advance_state__draft
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__draft
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_payment_certificate__progress__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_stock_release__state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -1420,6 +1435,7 @@ msgstr "تقرير مالي"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__message_follower_ids
 msgid "Followers"
 msgstr "المتابعين"
 
@@ -1452,6 +1468,7 @@ msgstr "المتابعين"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "المتابعين (الشركاء)"
 
@@ -1512,6 +1529,7 @@ msgstr "لا يمكن تعديل صفوف دفتر الأستاذ المُنشأ
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__has_message
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__has_message
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__has_message
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
 
@@ -1600,6 +1618,8 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock__id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -1629,6 +1649,7 @@ msgstr "المُعرف"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__activity_exception_icon
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__activity_exception_icon
 msgid "Icon"
 msgstr "الأيقونة"
 
@@ -1658,6 +1679,7 @@ msgstr "الأيقونة"
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_payment_certificate__activity_exception_icon
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_entry__activity_exception_icon
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_reversal__activity_exception_icon
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_stock_release__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
 
@@ -1690,6 +1712,7 @@ msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_entry__message_needaction
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_reversal__message_needaction
 #: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__message_needaction
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_stock_release__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك رؤيتها."
 
@@ -1750,6 +1773,8 @@ msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك �
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_reversal__message_has_sms_error
 #: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__message_has_error
 #: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__message_has_sms_error
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_stock_release__message_has_error
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_stock_release__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
 
@@ -1817,6 +1842,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_is_follower
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_is_follower
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_is_follower
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
 
@@ -1911,6 +1937,7 @@ msgstr "التسمية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__write_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__write_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__write_uid
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -1973,6 +2000,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__write_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__write_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__write_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -2031,6 +2059,7 @@ msgstr "مرجع خطة المواد"
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_payment_certificate__activity_type_icon
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_entry__activity_type_icon
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_reversal__activity_type_icon
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_stock_release__activity_type_icon
 msgid "Material Symbols icon e.g. checklist"
 msgstr "أيقونة من مكتبة الرموز، مثل قائمة التحقق"
 
@@ -2095,6 +2124,7 @@ msgstr "لا يمكن نقل القياسات بين المستخلصات."
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_has_error
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_has_error
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_has_error
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__message_has_error
 msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسائل"
 
@@ -2127,6 +2157,7 @@ msgstr "خطأ في تسليم الرسائل"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__message_ids
 msgid "Messages"
 msgstr "الرسائل"
 
@@ -2166,6 +2197,7 @@ msgstr "بند الحركة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__my_activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "الموعد النهائي لنشاطاتي"
 
@@ -2257,6 +2289,7 @@ msgstr "طلب شراء جديد"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__activity_calendar_event_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
 msgstr "الفعالية التالية في تقويم الأنشطة"
 
@@ -2286,6 +2319,7 @@ msgstr "الفعالية التالية في تقويم الأنشطة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "الموعد النهائي للنشاط التالي"
 
@@ -2315,6 +2349,7 @@ msgstr "الموعد النهائي للنشاط التالي"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__activity_summary
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__activity_summary
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__activity_summary
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__activity_summary
 msgid "Next Activity Summary"
 msgstr "ملخص النشاط التالي"
 
@@ -2344,6 +2379,7 @@ msgstr "ملخص النشاط التالي"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__activity_type_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__activity_type_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__activity_type_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__activity_type_id
 msgid "Next Activity Type"
 msgstr "نوع النشاط التالي"
 
@@ -2383,6 +2419,7 @@ msgstr "غير مستحق"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__message_needaction_counter
 msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
@@ -2415,6 +2452,7 @@ msgstr "عدد الإجراءات"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__message_has_error_counter
 msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
@@ -2447,6 +2485,7 @@ msgstr "عدد الأخطاء"
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_entry__message_needaction_counter
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_reversal__message_needaction_counter
 #: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__message_needaction_counter
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_stock_release__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
 
@@ -2479,6 +2518,7 @@ msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_entry__message_has_error_counter
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_reversal__message_has_error_counter
 #: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__message_has_error_counter
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_stock_release__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
 
@@ -2677,6 +2717,9 @@ msgstr "يجب على إدارة المشتريات اختيار مورد وتس
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch_line__product_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__product_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__product_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock__product_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__product_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_stock_search
 msgid "Product"
 msgstr "الصنف"
 
@@ -2781,6 +2824,7 @@ msgstr "الصنف"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__project_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__project_id
 #: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_stock_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -2852,6 +2896,8 @@ msgstr "يجب ألا تكون الكميات وأسعار الوحدات سال
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch_line__quantity
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_cost__hire_quantity
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock__quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__quantity
 msgid "Quantity"
 msgstr "الكمية"
 
@@ -2890,6 +2936,7 @@ msgstr "لا يمكن نقل بنود الكميات بين طلبات الشر�
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__rating_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__rating_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__rating_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
 
@@ -3003,6 +3050,7 @@ msgstr "المبلغ المحجوز"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__activity_user_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__activity_user_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__activity_user_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__activity_user_id
 msgid "Responsible User"
 msgstr "المستخدم المسؤول"
 
@@ -3102,6 +3150,7 @@ msgstr "الإصدار"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسائل النصية القصيرة"
 
@@ -3167,6 +3216,7 @@ msgstr "الرصيد بإشارته"
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_payment_certificate__activity_state
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_entry__activity_state
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_reversal__activity_state
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_stock_release__activity_state
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
@@ -3384,6 +3434,7 @@ msgstr "ميزان المراجعة"
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_payment_certificate__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_entry__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_reversal__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_stock_release__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "نوع النشاط المستثنى في السجل."
 
@@ -3950,6 +4001,8 @@ msgstr "التغييرات"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.ses_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.subcontract_amendment_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.variation_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_stock_release__state__submitted
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_stock_release_search
 msgid "Awaiting approval"
 msgstr "بانتظار الاعتماد"
 
@@ -8136,6 +8189,7 @@ msgstr "جاهز لاعتماد العملية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__reason
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__reason
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__reason
 msgid "Reason"
 msgstr "السبب"
 
@@ -8827,6 +8881,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__state
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__state
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wip_policy__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__state
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_stock_release_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -9378,6 +9434,8 @@ msgstr "البيانات غير كافية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__uom_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__uom_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__uom_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock__uom_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__uom_id
 msgid "Unit"
 msgstr "الوحدة"
 
@@ -10804,6 +10862,8 @@ msgstr "القرار"
 
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_jakh_material_request__uom_id
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_stock__uom_id
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_stock_release__uom_id
 msgid "Default unit of measure used for all stock operations."
 msgstr "وحدة القياس الافتراضية المستخدمة لجميع عمليات المخزون."
 
@@ -11168,6 +11228,7 @@ msgstr "أقل من"
 #: model:ir.model.fields,field_description:jakh_operations.field_purchase_order_line__jakh_location_id
 #: model:ir.model.fields,field_description:jakh_operations.field_stock_move__jakh_location_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__location_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock__location_id
 msgid "Location"
 msgstr "الموقع"
 
@@ -15293,6 +15354,7 @@ msgstr "التأخيرات والتعطلات"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_bank_guarantee__state__released
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_stock_release__state__approved
 msgid "Released"
 msgstr "مُفرج عنه"
 
@@ -17036,6 +17098,7 @@ msgstr "المطالبات"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__name
 msgid "Number"
 msgstr "الرقم"
 
@@ -26348,6 +26411,8 @@ msgstr "حركة استلام الدفعة أو الرقم التسلسلي"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__lot_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__lot_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock__lot_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__lot_id
 msgid "Lot"
 msgstr "الدفعة"
 
@@ -27791,6 +27856,7 @@ msgstr "بند التكاليف الإضافية"
 #: model:ir.model.fields,field_description:jakh_operations.field_stock_picking__jakh_material_request_id
 #: model:ir.model.fields,field_description:jakh_operations.field_stock_move__jakh_material_request_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__material_request_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__material_request_id
 msgid "Material request"
 msgstr "طلب مواد"
 
@@ -27903,3 +27969,339 @@ msgstr "المشروع %(project)s مغلق، لذلك لم يُضف %(amount)s 
 #, python-format
 msgid "%(value)s for %(quantity)s %(unit)s sent back to the supplier, at the billed price"
 msgstr "%(value)s مقابل %(quantity)s %(unit)s أُعيدت إلى المورد، بسعر الفاتورة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "%(person)s asks to use stock kept for %(project)s."
+msgstr "يطلب %(person)s استخدام مخزون محفوظ لمشروع %(project)s."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "%(project)s holds only %(left)s %(unit)s of this that it has not reserved."
+msgstr "لا يملك مشروع %(project)s من هذا الصنف سوى %(left)s %(unit)s غير محجوزة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "A release of project stock is decided by its workflow."
+msgstr "يُبتّ في الإفراج عن مخزون المشروع من خلال خطوات اعتماده."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "Any project may use any stock in this company. No release is needed."
+msgstr "يمكن لأي مشروع استخدام أي مخزون في هذه الشركة. لا حاجة إلى إفراج."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_stock_release_form
+msgid "Ask for approval"
+msgstr "طلب الاعتماد"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_kept_form
+msgid "Ask to use project stock"
+msgstr "طلب استخدام مخزون مشروع آخر"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_project_stock_releases
+msgid "Ask to use stock that another project holds, or give your project's surplus to all projects."
+msgstr "اطلب استخدام مخزون يملكه مشروع آخر، أو أتح فائض مشروعك لجميع المشاريع."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__submitted_by
+msgid "Asked by"
+msgstr "طلبه"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__submitted_at
+msgid "Asked on"
+msgstr "تاريخ الطلب"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__can_decide
+msgid "Can Decide"
+msgstr "يمكنه البتّ"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_stock_release_form
+msgid "Cancel request"
+msgstr "إلغاء الطلب"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "Choose a lot of this product."
+msgstr "اختر دفعة من هذا المنتج."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "Choose a store of this company."
+msgstr "اختر مخزنًا تابعًا لهذه الشركة."
+
+#. module: jakh_operations
+#: model:ir.model.constraint,message:jakh_operations.constraint_jakh_project_stock_release_two_projects
+msgid "Choose another project."
+msgstr "اختر مشروعًا آخر."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "Choose the lot."
+msgstr "اختر الدفعة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__approved_by
+msgid "Decided by"
+msgstr "بتّ فيه"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__approved_at
+msgid "Decided on"
+msgstr "تاريخ البتّ"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__decision_note
+msgid "Decision note"
+msgstr "ملاحظة القرار"
+
+#. module: jakh_operations
+#: model:ir.model.constraint,message:jakh_operations.constraint_jakh_project_stock_release_positive
+msgid "Enter a quantity above zero."
+msgstr "أدخل كمية أكبر من صفر."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__held_quantity
+msgid "Held and not reserved"
+msgstr "المملوك وغير المحجوز"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__holder_ids
+msgid "Holder"
+msgstr "المشاريع المالكة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_stock_search
+msgid "In general stores"
+msgstr "في المخازن العامة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock__own_store
+msgid "In its own site store"
+msgstr "في مخزن موقعه"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_material_request__kept_quantity
+msgid "In this store and not reserved, but bought for or released to other projects."
+msgstr "موجود في هذا المخزن وغير محجوز، لكنه اشتُري لمشاريع أخرى أو أُفرج عنه لها."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_res_company__jakh_keep_project_stock
+#: model:ir.model.fields,field_description:jakh_operations.field_res_config_settings__jakh_keep_project_stock
+msgid "Keep stock for the project it was bought for"
+msgstr "حفظ المخزون للمشروع الذي اشتُري له"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "Keep what was asked and decided. Only a draft can be deleted."
+msgstr "احتفظ بما طُلب وما تقرّر. يمكن حذف المسودة فقط."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock__project_id
+msgid "Kept for"
+msgstr "محفوظ لمشروع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__kept_quantity
+msgid "Kept for other projects"
+msgstr "محفوظ لمشاريع أخرى"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_stock_release__to_project_id
+msgid "Leave empty to let any project use it."
+msgstr "اتركه فارغًا ليتمكن أي مشروع من استخدامه."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_project_stock
+msgid "Material bought for one project is kept for it when the company switches this on in the Purchase settings."
+msgstr "تُحفظ المواد المشتراة لمشروع معيّن له عندما تفعّل الشركة ذلك في إعدادات المشتريات."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_project_stock_releases
+msgid "No releases yet"
+msgstr "لا توجد طلبات إفراج بعد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "No stock in this store is kept for other projects, or this request is not approved."
+msgstr "لا يوجد في هذا المخزن مخزون محفوظ لمشاريع أخرى، أو أن هذا الطلب غير معتمد."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_project_stock
+msgid "No stock is kept for a project"
+msgstr "لا يوجد مخزون محفوظ لمشروع"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_settings_budget
+#: model:ir.model.fields,help:jakh_operations.field_res_company__jakh_keep_project_stock
+#: model:ir.model.fields,help:jakh_operations.field_res_config_settings__jakh_keep_project_stock
+msgid "On: material bought for one project is issued to another only after the project that holds it, or a Director, releases it. Off: any project may use any stock."
+msgstr "مفعّل: لا تُصرف المواد المشتراة لمشروع إلى مشروع آخر إلا بعد أن يفرج عنها المشروع المالك لها أو أحد المديرين. غير مفعّل: يمكن لأي مشروع استخدام أي مخزون."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "Only %(left)s %(unit)s is free for this project. Another %(kept)s %(unit)s is kept for other projects: ask to use it, or buy the shortage."
+msgstr "المتاح لهذا المشروع %(left)s %(unit)s فقط. وهناك %(kept)s %(unit)s محفوظة لمشاريع أخرى: اطلب استخدامها أو اشترِ النقص."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "Only %(left)s %(unit)s of %(product)s in %(store)s can be used here. The rest is kept for other projects. Ask to use it first."
+msgstr "يمكن استخدام %(left)s %(unit)s فقط من %(product)s في %(store)s هنا. الباقي محفوظ لمشاريع أخرى. اطلب استخدامه أولًا."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "Only a draft can be changed."
+msgstr "يمكن تعديل المسودة فقط."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_stock__location_id
+msgid "Only for a location outside every store."
+msgstr "فقط لموقع خارج جميع المخازن."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "Only stocked material that is issued to site can be released. Items on loan are transferred."
+msgstr "يمكن الإفراج فقط عن المواد المخزنية التي تُصرف إلى الموقع. أما الأصناف المعارة فتُنقل."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__from_project_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_stock_release_search
+msgid "Project that holds it"
+msgstr "المشروع المالك"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__to_project_id
+msgid "Project that uses it"
+msgstr "المشروع المستخدِم"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "Record why the request is refused."
+msgstr "سجّل سبب رفض الطلب."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_stock_release_form
+msgid "Refuse"
+msgstr "رفض"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_stock_release__state__refused
+msgid "Refused"
+msgstr "مرفوض"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_project_stock_release
+msgid "Release of project stock"
+msgstr "إفراج عن مخزون مشروع"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "Release project stock"
+msgstr "الإفراج عن مخزون المشروع"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_stock_release_form
+msgid "Release stock"
+msgstr "الإفراج عن المخزون"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_project_stock_releases
+#: model:ir.ui.menu,name:jakh_operations.menu_project_stock_releases
+msgid "Releases of project stock"
+msgstr "الإفراج عن مخزون المشاريع"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_settings_budget
+msgid "Stock bought for a project"
+msgstr "المخزون المشترى لمشروع"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_project_stock
+#: model:ir.model,name:jakh_operations.model_jakh_project_stock
+#: model:ir.ui.menu,name:jakh_operations.menu_project_stock
+msgid "Stock kept for projects"
+msgstr "المخزون المحفوظ للمشاريع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock__warehouse_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__location_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_stock_search
+msgid "Store"
+msgstr "المخزن"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "Submit a draft with its reason."
+msgstr "أرسل مسودة مع ذكر سببها."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_stock_release__tracking
+msgid "Technical field holding the tracking method. False on a storable product means it's tracked by quantity only."
+msgstr "حقل تقني يحمل طريقة التتبع. إذا كان فارغًا لمنتج مخزني فإنه يُتتبع بالكمية فقط."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "The manager of the project that holds the stock, or a Director, decides. The person who asked cannot."
+msgstr "يبتّ في الطلب مدير المشروع المالك للمخزون أو أحد المديرين، ولا يجوز ذلك لمن قدّم الطلب."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "The material request belongs to another project."
+msgstr "طلب المواد يخص مشروعًا آخر."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "The person who asked can cancel a request that is not decided yet."
+msgstr "يمكن لمن قدّم الطلب إلغاؤه ما لم يُبتّ فيه."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_stock_release_form
+msgid "The project that uses the material pays for it when it is issued to its site. The project that gives it buys again if it still needs it."
+msgstr "يتحمل المشروع المستخدِم تكلفة المواد عند صرفها إلى موقعه. ويشتري المشروع الذي أعطاها بديلًا عنها إذا كان لا يزال بحاجة إليها."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "This is the project's own site store. Choose the project that uses the stock, or move the stock to a general store first."
+msgstr "هذا مخزن موقع المشروع نفسه. اختر المشروع الذي سيستخدم المخزون، أو انقل المخزون إلى مخزن عام أولًا."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "This request has already been decided."
+msgstr "سبق البتّ في هذا الطلب."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__tracking
+msgid "Tracking Method"
+msgstr "طريقة التتبع"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_stock.py:0
+msgid "Use stock of another project"
+msgstr "استخدام مخزون مشروع آخر"

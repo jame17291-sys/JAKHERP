@@ -1,7 +1,7 @@
 # JAKH Manufacturing · Continuation checklist and decision log
 
 Started 28 December 2026 on `manufacturing/isolated-pilot`, from staged tree `81ad5552` (58 files) on base `65a71de7`.
-Local only. Nothing has been committed, pushed, published, enrolled or deployed. All figures and names are synthetic.
+Source only, on its own branch. Nothing has been published, enrolled or deployed. All figures and names are synthetic.
 
 Status words: **Done** means built and its named tests passed in English and Arabic. **Building** means work has started.
 **Open** means not started. **Owner** means a policy or engineering decision is needed. A skipped test is not a pass.
@@ -190,6 +190,14 @@ the accounting reference. They do not replace advice on local tax, payroll law o
 | D66 | Fuel issues, lost returnable items and recorded scrap losses follow the price too | They store the same cost |
 | D67 | Fabrication batches keep their own cost check with two Finance users | A batch mixes material, labour and overhead; D35 stays as it is |
 | D68 | Manual edits of a posted issue are still refused | Only a supplier's document may change its cost |
+| D69 | Material charges its project when it is issued to site, not when the supplier bills it | Stock is an asset until it is used; IAS 2. Project account and project control then agree |
+| D70 | The upgrade moves the project account on posted journals. No amount, ledger account or date changes | Otherwise material billed before and issued after the upgrade would be charged twice |
+| D71 | Keeping stock for its project is a company setting that starts off | It changes daily work in the stores; the storekeepers have to agree first |
+| D72 | What a project holds is worked out from the stock movements. There is no second stock record | Nothing can drift apart |
+| D73 | The manager of the project that holds the stock, or a Director, decides. Never the person who asked | Two-person control |
+| D74 | No money moves with a release. The project that uses the material pays on issue | One charge, at one point |
+| D75 | A closed project holds nothing. An open request blocks the final closing | Leftover stock must not stay blocked for ever |
+| D76 | An approved loan between batches writes the same release record | One rule for the store and the workshop |
 
 ## Policy questions and how they were settled
 
@@ -246,12 +254,12 @@ The comparison also showed multi-currency and price-list options. They come from
 
 ## Findings in the standard ERP, for the owner
 
-Found while testing against synthetic data. On 29 December 2026 the owner approved correcting the supplier bill problem. It is corrected for every customer, with or without fabrication (G33 to G38, D62 to D68). The owner then approved the Arabic word on the dashboards (G39). The points below were not approved and are unchanged.
+Found while testing against synthetic data. On 29 December 2026 the owner approved correcting the supplier bill problem. It is corrected for every customer, with or without fabrication (G33 to G38, D62 to D68). The owner then approved the Arabic word on the dashboards (G39). The owner later approved the last two points as well (D69 to D76). They are described in [project stock](../project-stock-2026-12-29/README.md).
 
-| Finding | Effect | Suggested next step |
+| Finding | Effect | Now |
 |---|---|---|
-| Ordinary site issues carry no project account on their journal | The project account and project control differ until the bill arrives. The cost is not counted twice | Decide whether both must always agree |
-| Material bought for one project is not protected from an ordinary site issue of another project | One project can use what another project paid for | Decide whether to reserve it |
+| Ordinary site issues carried no project account on their journal | The project account and project control differed until the bill arrived | Corrected: the issue charges the project account, the bill does not |
+| Material bought for one project was not protected from a site issue of another project | One project could use what another had paid for | Built as a company setting, off until the storekeepers agree |
 
 **What the correction does not do.** Differences that were lost before the upgrade are not searched for or posted. The normal stock closing shows them. A later supplier document can also bring some of them up. Exchange rate and tax rules are Odoo's and did not change.
 
@@ -277,6 +285,8 @@ a simple operator screen for starting, stopping and recording output; an automat
 | 29 Dec 2026 | Four regression groups on 20.0.14.0.1 with the standard ERP correction | 1,733 passed, 1 failed; fixed | 1,732 passed, 1 failed, 1 skipped; fixed |
 | 29 Dec 2026 | The failed test again: loose steel and a batch on one bill | 1 passed | 1 passed |
 | 29 Dec 2026 | Core group after the Arabic correction | 351 passed | 350 passed, 1 skipped |
+| 29 Dec 2026 | 20.0.14.1.0, project account and kept stock: every native test with fabrication (183 modules) | 1,842 passed after a rerun | 1,842 passed after a rerun |
+| 29 Dec 2026 | The same on a standard customer without fabrication (172 modules) | 1,413 passed after a rerun | 1,413 passed after a rerun |
 
 | Date | Check that does not depend on language | Result |
 |---|---|---|
@@ -313,9 +323,16 @@ a simple operator screen for starting, stopping and recording output; an automat
 | 29 Dec 2026 | 20.0.14.0.1: server package | Two identical builds; three customers signed in: with fabrication, without, and with it added later |
 | 29 Dec 2026 | After the Arabic correction: seven dashboards opened in both languages | All 15 gauges show the right word in each language |
 | 29 Dec 2026 | After the Arabic correction: portable suite and frontend scripts | 1,625 passed, 15 skipped, 0 failed; 42 frontend passed |
+| 29 Dec 2026 | 20.0.14.1.0: portable suite and frontend scripts | 1,626 passed, 14 skipped, 0 failed; 42 frontend passed |
+| 29 Dec 2026 | 20.0.14.1.0: seven two-user races | All left one consistent result. Three are new: two issues of the last free stock, one release approved twice, a release against an issue |
+| 29 Dec 2026 | 20.0.14.1.0: upgrade from the previous version, and new empty installations | 0 errors with fabrication (183 modules) and without (172). The new setting is off in both |
+| 29 Dec 2026 | 20.0.14.1.0: speed over 150,000 stock movements and 200 products | Checking one product 0.08 s; the whole list of kept stock 0.7 s. The first version took 0.9 s for one product and was corrected |
+| 29 Dec 2026 | 20.0.14.1.0: new screens at 1,440 and 390 pixels in both languages | Lists, release form and material request reviewed by eye at both sizes, the setting at 1,440 only. Quantity and unit overlapped on a phone; corrected |
 
 The three failures of the first run were untranslated shortcut names, short help pages and a report list that did not know the new reports (G31, G32).
 The one failure of the final run was a test that expected the old Arabic word for "Cause". Afterwards only that word and a blank line at the end of two test files changed. Those tests passed again.
 The races, the new installation, the removal and the access comparison ran before the corrections of G31 and G32, which changed names, help text and tests only. The package check then repeated a new installation on the corrected files.
 The files of 20.0.14.0.0 had the fingerprint `9602fd4a978cd530cf3fe2325759af88587e2d0e9fc4ab198a98efaa0f90909f` (SHA-256 over the checksums of `addons` and the optional addon).
 The files of 20.0.14.0.1 have the fingerprint `5444c8a957de5fc0cb6489e1b53dc91726584bbb306109c2edba3bdcd811d5cd` by the same method. The one failure of its regression was a mistake in a new test, which was added while the run was under way. After it only that test changed. No screen changed, so the screen check was not repeated.
+
+**About the last run (20.0.14.1.0).** It ran on Linux in a cloud container. The first pass showed one real gap: three Arabic entries were missing from the fabrication catalogue. They were added and the test passes. One Arabic test of plant rates opened a dialog without a language, which a browser never does, and failed on the old code too; the test now passes the language. The other failures came from the test setup (helper scripts that were not beside the staged copy, and the optional addon being visible to a standard customer). Those tests were run again with the setup corrected and passed. A backup and restore, the removal, the access comparison and the server package were not repeated for this version.

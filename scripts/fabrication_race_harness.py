@@ -20,8 +20,9 @@ REFUSED = (UserError, AccessError, ValidationError)
 def prepare(env, kind):
     """The tests' own fixture, kept in this disposable database instead of rolled back."""
     socket = Path(os.environ['PGHOST']).resolve()
-    if (not __debug__ or not re.fullmatch('mfg_run_(race[0-9]?|load)', env.cr.dbname) or socket.parent != Path('/private/tmp')
-            or not socket.name.startswith('jakh-mfg.') or not (socket / 'SYNTHETIC_ACCEPTANCE').is_file()):
+    if (not __debug__ or not re.fullmatch('mfg_run_(race[0-9]?|load)', env.cr.dbname)
+            or socket.parent not in (Path('/private/tmp'), Path('/tmp')) or not socket.name.startswith('jakh-mfg.')
+            or not (socket / 'SYNTHETIC_ACCEPTANCE').is_file()):
         raise RuntimeError('Only run on the disposable local clone made for this check.')
     env.cr.execute('SELECT inet_server_addr()')
     if env.cr.fetchone() != (None,) or tools.config['db_host'] != str(socket):

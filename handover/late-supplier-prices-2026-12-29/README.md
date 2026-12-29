@@ -1,5 +1,5 @@
 # Supplier prices that arrive after the goods were used
-29 December 2026 · source only, not committed, published or deployed · all figures synthetic
+29 December 2026 · source only, not deployed · all figures synthetic
 
 **The problem.** Goods are valued at the order price until the supplier bills them. When some had already been issued to site, a bill at another price was refused. In other cases it was accepted and the difference never reached the project.
 

@@ -62,6 +62,8 @@ export const MENU_ICONS = Object.freeze({
     "jakh_operations.menu_purchase_requests": "list_alt",
     "jakh_operations.menu_material_requests": "inventory_2",
     "jakh_operations.menu_material_returns": "undo",
+    "jakh_operations.menu_project_stock": "inventory_2",
+    "jakh_operations.menu_project_stock_releases": "swap_horiz",
     "jakh_operations.menu_site_receipts": "local_shipping",
     "jakh_operations.menu_plant_register": "manufacturing",
     "jakh_operations.menu_resource_assignments": "event_available",

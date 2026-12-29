@@ -1490,6 +1490,7 @@ msgstr "قيود المشتريات"
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_relabel_line__id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_reversal__id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_transfer__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_project_stock__id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_res_company__id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_res_config_settings__id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_stock_location__id
@@ -1686,6 +1687,7 @@ msgstr "إذا كان محدداً، فهناك رسائل جديدة تحتاج
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_relabel_line__display_name
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_reversal__display_name
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_transfer__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_project_stock__display_name
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_res_company__display_name
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_stock_location__display_name
@@ -6965,3 +6967,8 @@ msgstr "بعض هذه الوحدات لدى مقاول باطن. افحصها ب
 #: code:addons/jakh_manufacturing/custody.py:0
 msgid "Goods of this batch are still at a subcontractor. Record their return or loss first."
 msgstr "ما زالت مواد من دفعة التصنيع هذه لدى مقاول باطن. سجّل إعادتها أو فقدها أولاً."
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_project_stock
+msgid "Stock kept for projects"
+msgstr "المخزون المحفوظ للمشاريع"
