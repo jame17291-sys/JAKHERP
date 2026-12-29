@@ -54,11 +54,13 @@ LOCK_PATH = 'deploy/rtlcss/package-lock.json'
 WEBSITE_RUNTIME_MANIFESTS = {'package.json', 'package-lock.json'}
 WEBSITE_NPM_CONFIG = PurePosixPath('website/.npmrc')
 WEBSITE_PRECOMPRESSED = PurePosixPath('website/public/assets')
-# The ten walkthrough videos the owner approved, with their subtitles (website R37, 29 December 2026). They show the
+# The ten walkthrough videos the owner approved, with their subtitles (website R37, 29 December 2026; the
+# subtitles' second cut is R38's). They show the
 # demo company's fictional records. Any other video needs its own review, so the names are listed.
 WEBSITE_VIDEOS = {'video-%s-%s' % (name, ending) for name in (
     'meet-jakh', 'certified-paid', 'final-cost', 'ai-review', 'payroll-wps', 'price-tender', 'stores',
-    'commercial-cash', 'quality-hse', 'trace-items') for ending in ('20261229.mp4', 'en-20261229.vtt', 'ar-20261229.vtt')}
+    'commercial-cash', 'quality-hse', 'trace-items') for ending in (
+        '20261229.mp4', 'en-20261229.vtt', 'ar-20261229.vtt', 'en-20261229-2.vtt', 'ar-20261229-2.vtt')}
 # Reviewed source-only spreadsheet definitions, never exported customer workbooks.
 DASHBOARD_TEMPLATES = {
     PurePosixPath('addons/jakh_operations/data/dashboards/' + code + '.osheet.json')

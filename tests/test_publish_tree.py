@@ -89,7 +89,8 @@ class TestPublicationCandidate(unittest.TestCase):
                    'website/deploy/runtime/package-lock.json', 'website/public/assets/index-a1.js.br',
                    'website/public/assets/index-a1.css.gz', 'gateway/nginx.conf',
                    'gateway/marketing-routes.conf', 'handover/operations/pending-review/fixes.patch',
-                   'website/public/assets/video-meet-jakh-20261229.mp4', 'website/public/assets/video-stores-ar-20261229.vtt']
+                   'website/public/assets/video-meet-jakh-20261229.mp4', 'website/public/assets/video-stores-ar-20261229.vtt',
+                   'website/public/assets/video-stores-ar-20261229-2.vtt']
         for path in allowed:
             self.assertIsNone(publish.path_rejection(path), path)
         self.assertIsNone(publish.path_rejection('website/deploy/runtime', directory=True))

@@ -286,7 +286,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - R35 retains R34's main JS (`index-BMLjaA1V.js`) and reads its parent image from R34's receipts on the server
   (`accepted_parent` in `deploy/release/website_release_r35.py`). Before the release after R35, retain R35's main JS (`index-CYwGRaVi.js`).
 
-## No Countries section and no country pages (owner, 29 December 2026; prepared as website release R36, not live until the owner runs it)
+## No Countries section and no country pages (owner, 29 December 2026; prepared as website release R36, live since 29 December 2026)
 - Owner: "remove this section from the website fully, not needed", with a picture of the menu's Countries section, then "Remove
   the pages too". The Platform menu keeps its Product links; the United Arab Emirates, Saudi Arabia, Egypt and Middle East pages
   are gone in both languages (72 pages, 176 redirects). This supersedes the Saudi page of 22 November and the regional pages of R34.
@@ -297,7 +297,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - R36 retains R35's main JS and vendor chunk and reads its parent image from R35's receipts (`accepted_parent` in
   `deploy/release/website_release_r36.py`). Before the release after R36, retain R36's main JS and vendor chunk (`index-BWdyAA1H.js`, `vendor-Y1CFmdPF.js`).
 
-## Videos, easier demo form and small faults (owner, 29 December 2026; prepared as website release R37, not live until the owner runs it)
+## Videos, easier demo form and small faults (owner, 29 December 2026; prepared as website release R37, live since 29 December 2026)
 - Owner, choosing from the website review: "Videos, demo form, small faults". No page is added or removed (72 pages, 176 redirects).
 - Videos: the ten approved walkthroughs are self-hosted (`public/assets/video-*-20261229.*`, 720x1280 H.264, under 4 MB each) and
   placed by `PAGE_VIDEOS` in `src/product-video.jsx`. They stay in English (owner, 19 December: "stick only to english"); Arabic pages
@@ -313,3 +313,12 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Arabic: "أوامر التغيير" for variations, "التنفيذ" for Implementation and "خادم شركتك" for "your server" ("خادمك" reads as "your servant").
 - R37 retains R36's main JS, vendor chunk and stylesheet and reads its parent image from R36's receipts (`accepted_parent` in
   `deploy/release/website_release_r37.py`), so R36 must be live first. Before the release after R37, retain R37's main JS and stylesheet.
+
+## Clear subtitles and a large play button (owner, 29 December 2026; prepared as website release R38, not live until the owner runs it)
+- Owner, after the live check of R37: "Fix both". The videos show their spoken English words near the bottom, and the first subtitles
+  covered them. Every cue now has `line:0`, in the strip above the video's own heading that stays empty (8.9% of the height). Two lines
+  of the `::cue` sizes in `redesign.css` just fit it at 290, 240 and 232 px, so check that strip before a larger size or a new cut.
+- Subtitle files carry `SUBTITLE_STAMP` (`20261229-2`) in `src/product-video.jsx`; the first cut stays for cached pages.
+- `VideoPlayer` lays one button over the picture, down to the browser's own controls. It leaves on play and returns at the end.
+- R38 retains R37's main JS and stylesheet and reads its parent image from R37's receipts (`accepted_parent` in
+  `deploy/release/website_release_r38.py`). Before the release after R38, retain R38's main JS and stylesheet.
