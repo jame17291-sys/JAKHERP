@@ -4,6 +4,7 @@ Material bought at one price is received, and part of it is issued to a project.
 price, credits part of it or charges more. Three records must say the same afterwards: the stock value, the accounts
 and the project's cost. The journals and cost entries posted before stay as they were; the difference is a new pair."""
 import importlib.util
+import json
 from datetime import timedelta
 
 from odoo import Command, fields
@@ -508,6 +509,13 @@ class TestLatePrices(LatePriceCase):
         self.issue(4)
         self.check(tower=40, stock=60)
 
+    def charge_the_project_when_used(self):
+        path = get_module_path('jakh_operations') + '/migrations/20.0.6.31.0/end-migrate.py'
+        spec = importlib.util.spec_from_file_location('charge_project', path)
+        script = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(script)
+        script.migrate(self.env.cr, '20.0.6.30.0')
+
     def test_the_upgrade_moves_the_charge_from_the_bill_to_the_issue(self):
         project = {str(self.project.sudo().account_id.id): 100}
         order = self.buy(10, 10)
@@ -521,17 +529,35 @@ class TestLatePrices(LatePriceCase):
         self.env['account.move.line'].search([('stock_move_id', '=', issue.id)]).with_context(**token).analytic_distribution = False
         self.assertEqual(self.on_account(), 120)
         amounts = self.env['account.move.line'].search_read([], ['balance', 'account_id', 'date', 'move_id'])
-        path = get_module_path('jakh_operations') + '/migrations/20.0.6.31.0/end-migrate.py'
-        spec = importlib.util.spec_from_file_location('charge_project', path)
-        script = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(script)
         for _run in range(2):
-            script.migrate(self.env.cr, '20.0.6.30.0')
+            self.charge_the_project_when_used()
             self.check(tower=48, stock=192, unbilled=120)
             self.assertFalse(any((bill | draft).sudo().invoice_line_ids.mapped('analytic_distribution')))
         self.assertEqual(self.env['account.move.line'].search_read([], ['balance', 'account_id', 'date', 'move_id']), amounts)
         self.issue(1)
         self.check(tower=60, stock=180, unbilled=120)
+
+    def test_the_upgrade_reaches_the_posted_bills_of_requested_material(self):
+        """A posted bill of material that was requested for a project is sealed. The rehearsal on the demo's own data stopped on it."""
+        request = self.env['jakh.purchase.request'].with_user(self.manager).create({
+            'name': 'Late price requisition', 'project_id': self.project.id, 'wbs_id': self.wbs.id,
+            'material_plan_reference': 'Synthetic plan', 'supplier_id': self.vendor.id,
+            'line_ids': [Command.create({'name': 'Steel', 'product_id': self.steel.id, 'quantity': 10, 'uom_id': self.steel.uom_id.id})]})
+        order = self.buy(10, 10)
+        line = self.bill(order, 10).sudo().invoice_line_ids
+        # As a release before this one left it: the order line of the requisition, and the project on the posted bill.
+        self.env.flush_all()
+        self.env.cr.execute('UPDATE purchase_order_line SET jakh_request_line_id = %s WHERE id = %s', [request.line_ids.id, order.order_line.id])
+        self.env.cr.execute('UPDATE account_move_line SET analytic_distribution = %s WHERE id = %s',
+                            [json.dumps({str(self.project.sudo().account_id.id): 100}), line.id])
+        self.env.invalidate_all()
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            line.analytic_distribution = False
+        self.charge_the_project_when_used()
+        self.assertFalse(line.analytic_distribution)
+        self.assertEqual((line.balance, line.parent_state), (100, 'posted'))
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            line.analytic_distribution = {str(self.project.sudo().account_id.id): 100}
 
     def test_other_edits_of_a_posted_issue_are_still_refused(self):
         order = self.buy(10, 10)

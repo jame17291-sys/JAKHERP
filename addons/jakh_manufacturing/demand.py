@@ -48,7 +48,7 @@ class Allocation(models.Model):
         self = self.sudo()  # noqa: PLW0642
         lock_records(self.wbs_id, budget=True)
         self.project_id._jakh_assert_open()
-        current = self._latest(self.project_id, fields.Date.context_today(self))
+        current = self._latest(self.project_id)
         if (self.company_id != self.env.company or self.state != 'approved'
                 or self.contract_id.state != 'active' or self.wbs_id.state != 'released'
                 or self.allocated_quantity <= 0 or current.get(self.contract_line_id.id) != self):

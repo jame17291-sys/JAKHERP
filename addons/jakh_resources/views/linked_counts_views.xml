@@ -1,0 +1,16 @@
+<odoo>
+  <!-- HR may open a vehicle, and only the fleet roles its contracts, services, drivers and readings. -->
+  <record id="vehicle_counters_for_fleet" model="ir.ui.view">
+    <field name="name">fleet.vehicle.form.jakh.counters</field>
+    <field name="model">fleet.vehicle</field>
+    <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//button[@name='open_assignation_logs']" position="attributes"><attribute name="groups">fleet.fleet_group_user</attribute></xpath>
+      <xpath expr="(//button[@name='return_action_to_open'])[1]" position="attributes"><attribute name="groups">fleet.fleet_group_user</attribute></xpath>
+      <xpath expr="(//button[@name='return_action_to_open'])[2]" position="attributes"><attribute name="groups">fleet.fleet_group_user</attribute></xpath>
+      <xpath expr="(//button[@name='return_action_to_open'])[3]" position="attributes"><attribute name="groups">fleet.fleet_group_user</attribute></xpath>
+      <xpath expr="(//button[@name='return_action_to_open'])[4]" position="attributes"><attribute name="groups">fleet.fleet_group_user</attribute></xpath>
+      <xpath expr="(//button[@name='return_action_to_open'])[5]" position="attributes"><attribute name="groups">fleet.fleet_group_user</attribute></xpath>
+    </field>
+  </record>
+</odoo>

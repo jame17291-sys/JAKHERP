@@ -332,8 +332,12 @@ class SaleOrderProcessNavigation(models.Model):
         self.ensure_one()
         # Measured invoices intentionally do not fabricate sale_line_ids or
         # change native sales invoicing quantities; they are contract evidence.
-        return ['|', ('jakh_certificate_id.contract_id.sale_order_id', '=', self.id),
-                ('jakh_cash_document_id.contract_id.sale_order_id', '=', self.id)]
+        # The documents are found as superuser and named by number: a tendering manager may not open an advance, and
+        # which invoices show is decided by the rights on the invoices.
+        contracts = self.env['jakh.project.contract'].sudo().search([('sale_order_id', '=', self.id)]).ids
+        found = {name: self.env[self.env['account.move']._fields[name].comodel_name].sudo().search(
+            [('contract_id', 'in', contracts)]).ids for name in ('jakh_certificate_id', 'jakh_cash_document_id')}
+        return ['|'] + [(name, 'in', ids) for name, ids in found.items()]
 
     def action_jakh_process_contracts(self):
         return _action(self, 'jakh.project.contract', self.env._('Project contracts'), [('sale_order_id', '=', self.id)], financial=True)

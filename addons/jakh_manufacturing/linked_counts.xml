@@ -1,0 +1,14 @@
+<odoo>
+  <!-- The figures of a work centre come from the work orders and time logs, which only production roles may open. -->
+  <record id="work_centre_figures" model="ir.ui.view">
+    <field name="name">mrp.workcenter.form.jakh.figures</field>
+    <field name="model">mrp.workcenter</field>
+    <field name="inherit_id" ref="mrp.mrp_workcenter_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//button[.//field[@name='oee']]" position="attributes"><attribute name="groups">mrp.group_mrp_user</attribute></xpath>
+      <xpath expr="//button[.//field[@name='blocked_time']]" position="attributes"><attribute name="groups">mrp.group_mrp_user</attribute></xpath>
+      <xpath expr="//button[.//field[@name='performance']]" position="attributes"><attribute name="groups">mrp.group_mrp_user</attribute></xpath>
+      <xpath expr="//button[.//field[@name='workcenter_load']]" position="attributes"><attribute name="groups">mrp.group_mrp_user</attribute></xpath>
+    </field>
+  </record>
+</odoo>

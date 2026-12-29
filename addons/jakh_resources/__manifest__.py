@@ -1,6 +1,6 @@
 {
     'name': 'JAKH People, Plant and Time',
-    'version': '20.0.1.53.5',
+    'version': '20.0.1.53.6',
     'category': 'Construction',
     'summary': 'Employees, time off, attendance, WBS timesheets, plant, fleet and purchase agreements in JAKH navigation',
     'author': 'JAKH',
@@ -37,7 +37,7 @@
              'views/emiratisation_views.xml',
              # Hiring through Odoo's recruitment app, onboarding plans started on hire, employee reviews (HR-23).
              'data/onboarding_plan_data.xml', 'views/hiring_views.xml',
-             'views/health_insurance_views.xml'],
+             'views/health_insurance_views.xml', 'views/linked_counts_views.xml'],
     'assets': {
         # The attendance kiosk device page (its own bundle): no vendor logo (R40).
         'hr_attendance.assets_public_attendance': ['jakh_resources/static/src/kiosk_identity.xml'],'web.assets_backend': ['jakh_resources/static/src/onboarding_icons.xml', 'jakh_resources/static/src/employee_avatar.js', 'jakh_resources/static/src/employee_avatar.xml',

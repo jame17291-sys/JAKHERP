@@ -91,3 +91,13 @@ class CrmLead(models.Model):
 
     def action_jakh_linked_projects(self):
         return self._jakh_open_linked('project.project', _('Awarded projects'))
+
+
+class SalesTeamMember(models.Model):
+    _inherit = 'crm.team.member'
+
+    def _get_lead_from_date(self, date_from, active_test=False):
+        # An invoice or survey links to its sales team: a reader without rights to leads opens it, without lead counts.
+        if self.env['crm.lead'].has_access('read'):
+            return super()._get_lead_from_date(date_from, active_test=active_test)
+        return {}

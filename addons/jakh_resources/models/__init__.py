@@ -60,3 +60,4 @@ from . import housing
 from . import emiratisation_check
 from . import hiring
 from . import health_insurance
+from . import linked_counts

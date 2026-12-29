@@ -78,14 +78,15 @@ class ChangeEvent(models.Model):
     @api.depends('variation_ids.state', 'variation_ids.amount', 'variation_ids.estimated_cost', 'variation_ids.effect')
     def _compute_totals(self):
         for row in self:
+            # Written once each: the count is for everyone, and reading a value back needs the Financial Data role.
             variations = row.variation_ids.filtered(lambda v: v.state not in ('rejected',)).sudo()
             sign = lambda v: -1 if v.effect == 'omission' else 1
             owner = variations.filtered(lambda v: v.variation_type == 'owner')
-            row.client_value = sum(sign(v) * v.amount for v in owner)
+            value = row.client_value = sum(sign(v) * v.amount for v in owner)
             row.client_value_approved = sum(sign(v) * v.amount for v in owner if v.state in APPROVED)
-            row.cost_estimate = (sum(sign(v) * v.estimated_cost for v in owner)
-                                 + sum(sign(v) * v.amount for v in variations if v.variation_type == 'subcontract'))
-            row.margin = row.client_value - row.cost_estimate
+            cost = row.cost_estimate = (sum(sign(v) * v.estimated_cost for v in owner)
+                                        + sum(sign(v) * v.amount for v in variations if v.variation_type == 'subcontract'))
+            row.margin = value - cost
             row.variation_count = len(row.variation_ids)
 
     @api.model_create_multi

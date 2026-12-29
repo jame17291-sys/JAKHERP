@@ -186,7 +186,11 @@ class CountryCase(SharingCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        (cls.manager | cls.approver | cls.inspector).tz = cls.zone
+        (cls.manager | cls.pm | cls.approver | cls.inspector | cls.operator | cls.receiver).tz = cls.zone
+
+    def setUp(self):
+        super().setUp()
+        (self.finance | self.clerk).tz = self.zone  # A colleague left on UTC is a day behind after midnight.
 
 
 @tagged('post_install', '-at_install', 'jakh')

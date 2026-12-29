@@ -1,4 +1,6 @@
 """The ERP's own designations, applied through Manage Employee Access, must fit the workflow."""
+from freezegun import freeze_time
+
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import Form, tagged
@@ -288,10 +290,11 @@ class TestDesignations(DesignationCase):
         order = order.with_user(production)
         order.write(dict(lot_producing_ids=[Command.set(lot.ids)], qty_producing=4))
         order._set_qty_producing()
-        for work in order.workorder_ids.with_user(operator):
-            work.button_start()
-            work.duration = 48
-            work.button_finish()
+        with freeze_time(fields.Datetime.now()):  # A second that passes between the two buttons is paid as well.
+            for work in order.workorder_ids.with_user(operator):
+                work.button_start()
+                work.duration = 48
+                work.button_finish()
         with self.assertRaises((AccessError, UserError)), self.cr.savepoint():
             order.with_user(operator).button_mark_done()
         order.button_mark_done()
