@@ -3,8 +3,6 @@ from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
 
-from .role_centre import CONTROL
-
 
 class Dashboard(models.AbstractModel):
     _inherit = 'jakh.dashboard'

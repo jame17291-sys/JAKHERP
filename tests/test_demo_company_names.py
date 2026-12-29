@@ -78,12 +78,10 @@ def warehouses_renamed(before):
 
 
 class DemoCompanyNames(unittest.TestCase):
-    def test_the_owner_decision_pairs_and_the_release_copy_agree(self):
+    def test_the_owner_decision_pairs(self):
         scope = namespace()
         self.assertEqual(scope['RENAMES'], (('sales_demo', 'JAKH Contracting LLC', 'Sandstone Contracting LLC'),
                                             ('main_company', 'My Company', 'Sandstone Fit-Out LLC')))
-        import update_public_speed_names as release
-        self.assertEqual(release.RENAMES, scope['RENAMES'])
         self.assertEqual(scope['KEY'], 'jakh.sales_demo.company_names')
         self.assertEqual(scope['renamed']('My Company, Site Office'), 'Sandstone Fit-Out LLC, Site Office')
         self.assertEqual(scope['renamed']('Sandstone Fit-Out LLC'), 'Sandstone Fit-Out LLC', 'idempotent')

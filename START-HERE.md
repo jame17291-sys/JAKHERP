@@ -4,6 +4,13 @@
 
 Check the latest dated entry in [the release record](deploy/CURRENT-RELEASE.md) for the deployed revision. The [HR rollout](docs/HR-ROLLOUT.md) maps the merged HR work to its verification steps.
 
+## Old release scripts removed — 29 December 2026
+
+The one-time scripts of the R19–R45 demo releases, their server clean-ups and the role-centre image
+(`deploy/release/run_public_*`, `update_public_*`, `deploy/cleanup/*`, `deploy/role-centre/`, their tests and
+copies) were removed on 29 December 2026 at the owner's request: each had already run or been replaced by
+`deploy/release/run_demo_release.sh`. Older notes still name them; Git history keeps them. Never run them again.
+
 ## Historical demo snapshot at 17 December 2026
 
 Owner's read-only check: the running demo app is `jakh-demo-main-amd64-20261217-c7d6f177-pf11-live`, and its module

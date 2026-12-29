@@ -73,14 +73,3 @@ def search_results(tool_use_id, groups, total=None):
         return {'type': 'tool_result', 'tool_use_id': tool_use_id,
                 'content': [{'type': 'text', 'text': 'No rows match.'}]}, ids
     return {'type': 'tool_result', 'tool_use_id': tool_use_id, 'content': blocks}, ids
-
-
-def figures_from(result):
-    """All text in a tool result, for the number check."""
-    texts = []
-    for block in result.get('content') or []:
-        if block.get('type') == 'text':
-            texts.append(block.get('text', ''))
-        elif block.get('type') == 'search_result':
-            texts += [part.get('text', '') for part in block.get('content') or []]
-    return '\n'.join(texts)

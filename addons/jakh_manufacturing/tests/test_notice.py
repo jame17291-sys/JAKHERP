@@ -1,6 +1,6 @@
 """A supplier recalls a heat. Everything made from it is found, held and decided."""
 from odoo import Command
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError
 from odoo.tests import Form, tagged
 from odoo.tests.common import new_test_user
 from .test_relabel import RelabelCase

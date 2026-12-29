@@ -9,7 +9,7 @@ project cost. One reclass journal moves the charges from the bill accounts to st
 or the product cost accounts.
 """
 from odoo import api, fields, models, _
-from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.exceptions import AccessError, UserError
 
 from .late_prices import reprice
 from .procurement import FINANCIAL, lock_records, require_role

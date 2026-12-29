@@ -12,7 +12,7 @@ import html
 import io
 import re
 
-from odoo import api, fields, models
+from odoo import models
 
 from ..lib import policy as policy_lib
 from ..lib import results as results_lib
@@ -113,11 +113,6 @@ class AssistantTools(models.AbstractModel):
                     raise ToolRefused(self.env._('The filter value %s is not valid for %s.', raw, field)) from error
             domain.append((field, op, converted if op == 'in' else converted[0]))
         return domain
-
-    def _project_domain(self, project_field, project_id):
-        if project_id is None or not project_field:
-            return []
-        return [(project_field, '=', project_id)]
 
     def _search(self, Model, domain, readable, types, limit, tool_use_id, origin='record_text'):
         total = Model.search_count(domain)

@@ -38,8 +38,6 @@ def fraud_flag(env, company, asker, text, where=''):
                    'change by phone with a known contact before anyone edits them. What was asked: %(text)s',
                    name=asker.name, where=where, text=(text or '')[:500]))
 
-LETTER_KINDS = ('letter', 'notice')
-
 
 class AssistantActionTools(models.AbstractModel):
     _inherit = 'jakh.assistant.tools'

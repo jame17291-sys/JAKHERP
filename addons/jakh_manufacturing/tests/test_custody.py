@@ -1,6 +1,6 @@
 """Units and components sent to a subcontractor and back."""
 from odoo import Command, fields
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError
 from odoo.tests import Form, tagged
 from odoo.tests.common import new_test_user
 from .test_relabel import RelabelCase

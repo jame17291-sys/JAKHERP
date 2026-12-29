@@ -10,7 +10,6 @@ The assistant reaches JAKH only through these typed tools. Rules enforced here, 
   (rule 1). ``check_registry`` also fails on any such property, at any depth.
 - Every schema is strict: ``additionalProperties: false`` and every property required, so the
   model's input always validates (tools are sent with ``strict: true``).
-- Read tools may run in parallel; draft, propose and change tools run one at a time.
 """
 import copy
 
@@ -35,7 +34,6 @@ ALLOWED_EFFECTS = frozenset({'read', 'create_draft', 'create_proposal', 'write_f
 # Property names that would let tool input choose who or which company a call acts for.
 IDENTITY_PROPERTIES = frozenset({'company', 'company_id', 'company_ids', 'user', 'user_id', 'user_ids', 'uid',
                                  'acting_user', 'as_user', 'tenant', 'tenant_id', 'allowed_company_ids'})
-PARALLEL_KINDS = frozenset({'read', 'display'})
 SURFACES = ('ask', 'job', 'watch', 'site', 'settings')
 
 RECORD_TYPES = ['project', 'contract', 'partner', 'cost_line', 'boq_item']
@@ -196,14 +194,13 @@ _SPEC = {
 
 
 def registry():
-    """name -> {kind, effects, surfaces, parallel, definition}. A fresh copy each call."""
+    """name -> {kind, effects, surfaces, definition}. A fresh copy each call."""
     tools = {}
     for name, (kind, effects, surfaces, description, properties) in _SPEC.items():
         tools[name] = {
             'kind': kind,
             'effects': set(effects),
             'surfaces': tuple(surfaces),
-            'parallel': kind in PARALLEL_KINDS,
             'definition': {'name': name, 'description': description, 'strict': True,
                            'input_schema': _object(copy.deepcopy(properties))},
         }
@@ -276,11 +273,6 @@ def definitions(surface, disabled_tools=()):
     disabled = set(disabled_tools)
     return [copy.deepcopy(tool['definition']) for name, tool in sorted(registry().items())
             if surface in tool['surfaces'] and name not in disabled]
-
-
-def runs_in_parallel(name):
-    tool = registry().get(name)
-    return bool(tool and tool['parallel'])
 
 
 _TYPES = {'string': str, 'integer': int, 'number': (int, float), 'boolean': bool, 'array': list, 'object': dict,

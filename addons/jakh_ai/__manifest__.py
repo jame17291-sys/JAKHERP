@@ -1,6 +1,6 @@
 {
     'name': 'JAKH AI Review',
-    'version': '20.0.1.4.5',
+    'version': '20.0.1.4.6',
     'category': 'Construction',
     'summary': 'An AI review button on every screen: fixed checks in code, then a summary and ranked risks by Claude, '
                'read-only, as the signed-in person',

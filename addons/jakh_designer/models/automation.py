@@ -34,11 +34,10 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, MissingError, UserError, ValidationError
 from odoo.tools.misc import format_date, format_datetime
 
-from .reporting import NUMERIC_TYPES, link_path
+from .reporting import link_path
 
 LEGACY_KEYS = {'trigger', 'watch_field', 'action', 'field', 'value', 'summary'}
 TRIGGERS = ('create', 'save', 'status', 'approval', 'date')
-EVENT_TRIGGERS = ('create', 'save', 'status', 'approval')
 ACTIONS = ('todo', 'note', 'email', 'set', 'warning', 'block', 'create', 'submit')
 CONDITION_OPERATORS = {'=', '!=', 'ilike', '>', '>=', '<', '<=', 'set', 'not_set', 'within_days', 'days_ago'}
 MAX_ACTIVE = 25
@@ -66,8 +65,6 @@ TEMPLATES = {
     'purchase.order': ('purchase.email_template_edi_purchase', 'purchase.email_template_edi_purchase_done',
                        'purchase.email_template_edi_purchase_reminder'),
 }
-# Linked records a rule may create (reviewed list): a task in the record's project.
-CREATE_TARGETS = ('task',)
 # Record types whose rules only schedule to-dos, post notes or warn: accounting is never changed by a rule.
 READ_ONLY_MODELS = {'account.move'}
 FAILURES = [
@@ -848,7 +845,6 @@ class JakhDesignerAutomation(models.Model):
                         delattr(ModelClass, name)
         super()._unregister_hook()
 
-
     @api.model
     @api.ormcache()
     def _jakh_event_models(self):
@@ -1170,11 +1166,11 @@ class JakhDesignerAutomationReceipt(models.Model):
     actor_id = fields.Many2one('res.users', string='Started by', readonly=True)
     reason = fields.Selection(REASONS, readonly=True)
     _delivery_unique = models.Constraint('UNIQUE(rule_id, resource_id, token)', 'This trigger was already processed.')
+
     @api.model_create_multi
     def create(self, values): raise AccessError(self.env._('Automation history is controlled.'))
     def write(self, values): raise AccessError(self.env._('Automation history is immutable.'))
     def unlink(self): raise AccessError(self.env._('Automation history is immutable.'))
-
 
 
 class Base(models.AbstractModel):

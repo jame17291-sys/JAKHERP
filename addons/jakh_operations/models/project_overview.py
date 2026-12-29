@@ -14,11 +14,10 @@ from odoo.exceptions import AccessError, ValidationError
 from odoo.fields import Domain
 
 from . import project_health
-from .procurement import FINANCIAL, REPORT_READ_ROLES, require_role
+from .procurement import FINANCIAL, REPORT_READ_ROLES
 
 OVERVIEW_LIMIT = 500
 DEMO_MARKER = 'DEMO ONLY'
-LINE_RULES = ('overrun', 'forecast_below_actual', 'cpi', 'spi')
 
 
 def _act_window(name, model, domain, views=('list', 'form'), context=None):
@@ -433,4 +432,3 @@ class ProjectOverview(models.Model):
                            'actual_cost': row['actual_cost'], 'forecast_final_cost': row['forecast_final_cost'],
                            'problems': described['problems']})
         return result
-

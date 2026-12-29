@@ -24,7 +24,6 @@ from odoo.addons.jakh_assurance.models.documents import claim_photos
 from odoo.addons.jakh_core.workflow import has_server_defaults
 from .procurement import form_action, lock_records, refuse_read_only, require_role
 from .quality_check import CAUSES
-from .quality_points import _QUALITY_MOVE
 
 REPORTERS = ['group_quality', 'group_storekeeper', 'group_procurement', 'group_project_manager', 'group_manager']
 DECISIONS = [('credit', 'Return to the supplier for a credit'), ('replace', 'Return to the supplier for a replacement'),
@@ -38,7 +37,6 @@ BUYERS = ['group_procurement', 'group_manager']
 SENDERS = ['group_storekeeper', 'group_procurement', 'group_manager']
 FINANCE = ['group_finance', 'group_ap_clerk', 'group_manager']
 CORRECTORS = ['group_quality', 'group_storekeeper', 'group_technical', 'group_manager']
-SCRAPPED = ('scrap', 'recycle')
 OPEN = ('open', 'proposed', 'return', 'rework', 'settling')
 
 

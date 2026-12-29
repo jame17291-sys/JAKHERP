@@ -20,7 +20,7 @@ that a contracts lead must sign off (JA-20).
 
 A company with no confirmed clauses or no new events makes no API call that night.
 """
-from datetime import datetime, time, timedelta
+from datetime import datetime, timedelta
 import json
 import logging
 from zoneinfo import ZoneInfo

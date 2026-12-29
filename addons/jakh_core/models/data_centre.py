@@ -9,7 +9,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools.binary import BinaryBytes
 
-from ..excel_registry import EXCLUDED, GROUPS, NATIVE_DATA_ENTRY, OTHER_IMPORTERS, PLANNED, SHEETS
+from ..excel_registry import EXCLUDED, GROUPS, OTHER_IMPORTERS, PLANNED
 
 
 class DataCentre(models.AbstractModel):
@@ -53,7 +53,6 @@ class DataCentre(models.AbstractModel):
         for name, reason in {**PLANNED, **OTHER_IMPORTERS, **EXCLUDED}.items():
             if name not in self.env or name in covered or not self.env[name].has_access('read'):
                 continue
-            model = self.env[name]
             paths.append({'key': name, 'engine': 'guided', 'title': self.env['ir.model']._get(name).name,
                 'models': [name], 'mode': 'workflow' if name in EXCLUDED else 'guided',
                 'area': self._area(name), 'detail': (self.env._('Use the normal business screen and its required approvals. A dedicated workbook is not yet available.')
@@ -234,9 +233,9 @@ class DataImportJob(models.Model):
             raise UserError(self.env._('Create a new job for another import.'))
         engine = self._engine_record()
         try:
-            summary, errors, notes, result, issues = self._execute(engine, False)
+            summary, errors, _notes, result, issues = self._execute(engine, False)
         except (UserError, ValueError) as error:
-            summary, errors, notes = {}, [str(error)], []
+            summary, errors = {}, [str(error)]
             result, issues = str(error), [{'sheet': '', 'row': 0, 'field': '', 'message': str(error)}]
         nonempty = any(any(counts.values()) for counts in summary.values())
         super().write({'state': 'attention' if errors or not nonempty else 'previewed', 'reviewed': False,

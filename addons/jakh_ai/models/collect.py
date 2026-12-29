@@ -31,7 +31,7 @@ from odoo.addons.jakh_mcp.models.tools import SECRET, TECHNICAL_FIELDS, TECHNICA
 
 from ..lib import checks as C
 from ..lib import uae_calendar
-from ..lib.registry import FAMILIES, LIST_TYPES, VIEW_TYPES, allowed, resolve
+from ..lib.registry import VIEW_TYPES, resolve
 
 MAX_FIELDS = 60
 MAX_TABLES = 3

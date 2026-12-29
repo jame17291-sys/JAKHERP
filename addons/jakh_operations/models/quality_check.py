@@ -7,12 +7,11 @@ the shelf the put-away rules chose when it arrived, what failed goes to quaranti
 from datetime import timedelta
 
 from odoo import Command, _, api, fields, models
-from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.exceptions import AccessError, UserError
 
 from odoo.addons.jakh_assurance.models.documents import claim_photos
-from odoo.addons.jakh_core.workflow import has_server_defaults
 from .procurement import form_action, lock_records, refuse_read_only, require_role
-from .quality_points import _QUALITY_MOVE, KINDS, MEASURED, quality_move
+from .quality_points import _QUALITY_MOVE, KINDS, quality_move
 from .stores import lent_product
 
 INSPECTORS = ['group_quality', 'group_manager']

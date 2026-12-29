@@ -31,7 +31,6 @@ As the platform owner (never superuser), demonstration database and sales-demo c
 mail. Accounting facts are compared before and after: only the due dates of open invoices and bills may
 change. Default rolls back. Recorded in jakh.sales_demo.demo_test_fixes_20261218.v1; a replay changes nothing.
 """
-from datetime import timedelta
 import json
 from unittest.mock import patch
 

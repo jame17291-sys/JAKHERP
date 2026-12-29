@@ -4,7 +4,6 @@ import io
 
 from openpyxl import Workbook, load_workbook
 
-from odoo import Command
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user

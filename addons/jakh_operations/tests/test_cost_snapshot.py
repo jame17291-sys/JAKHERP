@@ -1,7 +1,7 @@
 """Month-end cost snapshots and period movement (30 October 2026)."""
 from datetime import date
 
-from odoo import Command, fields
+from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user

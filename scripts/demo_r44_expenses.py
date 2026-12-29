@@ -46,7 +46,7 @@ changes nothing. verify() is read-only and ends with a replay.
 import json
 import random
 from collections import Counter, defaultdict
-from datetime import date, timedelta
+from datetime import timedelta
 from unittest.mock import patch
 
 from dateutil.relativedelta import relativedelta

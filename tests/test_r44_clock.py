@@ -1,15 +1,13 @@
-"""R44 activity clock (jakh_branding models/activity_clock.py, scripts/demo_r44_clock.py, deploy/release/r44_checks/clock.py):
+"""R44 activity clock (jakh_branding models/activity_clock.py, scripts/demo_r44_clock.py):
 static boundaries. Native behaviour: jakh_branding test_activity_clock; panel: tests/test_activity_clock_frontend.mjs."""
 import ast
 from pathlib import Path
-import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / 'addons/jakh_branding/models/activity_clock.py'
 CONTROLLER = ROOT / 'addons/jakh_branding/controllers/activity_clock.py'
 PHASE = ROOT / 'scripts/demo_r44_clock.py'
-CHECK = ROOT / 'deploy/release/r44_checks/clock.py'
 
 
 def function(tree, name):
@@ -66,23 +64,6 @@ class R44ActivityClock(unittest.TestCase):
             body = function(tree, helper)
             for term in ('.write(', '.create(', 'set_str', 'UPDATE ', '.commit(', 'commit=True'):
                 self.assertNotIn(term, body, (helper, term))
-
-    def test_acceptance_is_read_only_and_prefixed(self):
-        scope = {}
-        exec(CHECK.read_text(), scope)
-        check = scope['CHECK']
-        tree = ast.parse(check)
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
-                self.assertTrue(node.id.startswith('r44clk_') or node.id == 'r44_clock', node.id)
-        for term in ('.create(', '.write(', '.unlink(', 'set_str', 'set_param', '.commit(', 'UPDATE ', 'INSERT ', 'DELETE '):
-            self.assertNotIn(term, check, term)
-        self.assertTrue(check.rstrip().endswith('env.cr.rollback()'))
-        self.assertIn('env.invalidate_all()', check)
-        self.assertIn('r44_clock = {', check)
-        self.assertGreaterEqual(check.count("'Activity clock"), 6)
-        self.assertNotIn('demo_r44_clock', check, 'never depends on the clock phase')
-        self.assertNotIn('jakh.sales_demo.r44_clock', check)
 
 
 if __name__ == '__main__':

@@ -13,7 +13,7 @@ Mobilisation. Preliminaries recovery (M03) reads the ledger and lives with the c
   lost or damaged, on the company's local days, with whether it happened once the project's demobilisation had
   started. Quantities only: stores and the plant team read it beside project managers.
 """
-from odoo import api, fields, models
+from odoo import fields, models
 from odoo.tools import SQL
 
 from odoo.addons.jakh_core.models.foundation import PRELIMS_HEADINGS

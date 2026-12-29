@@ -1,6 +1,5 @@
 """R44 `setup`: the project set-up checklist laid out as one card per step, View-as accounts refused on a
-project team, the demo phase (scripts/demo_r44_setup.py) and its release acceptance
-(deploy/release/r44_checks/setup.py). Native behaviour: jakh_workflow test_setup_checklist."""
+project team, and the demo phase (scripts/demo_r44_setup.py). Native behaviour: jakh_workflow test_setup_checklist."""
 import ast
 from pathlib import Path
 import subprocess
@@ -9,7 +8,6 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 PHASE = ROOT / 'scripts/demo_r44_setup.py'
-CHECK = ROOT / 'deploy/release/r44_checks/setup.py'
 VIEW = 'addons/jakh_workflow/views/onboarding_views.xml'
 STYLE = ROOT / 'addons/jakh_workflow/static/src/onboarding.scss'
 BASE = '3d87c47'  # R44's base commit: the form as the owner saw it
@@ -48,7 +46,7 @@ class SetupChecklistLayout(unittest.TestCase):
 
     def test_stylesheet_is_bundled_mirrors_and_fits_phones(self):
         manifest = ast.literal_eval((ROOT / 'addons/jakh_workflow/__manifest__.py').read_text())
-        self.assertEqual(manifest['version'], '20.0.2.12.3')
+        self.assertEqual(manifest['version'], '20.0.2.12.4')
         self.assertEqual(manifest['assets'], {'web.assets_backend': ['jakh_workflow/static/src/onboarding.scss']})
         style = STYLE.read_text()
         self.assertNotRegex(style, r'(?<![-\w])(margin|padding|border)-(left|right)\b|(?<![-\w])(left|right)\s*:|text-align:\s*(left|right)')
@@ -83,27 +81,6 @@ class DemoR44Setup(unittest.TestCase):
             for term in ('.write(', '.create(', 'set_str', 'UPDATE ', '.commit('):
                 self.assertNotIn(term, body, (helper, term))
         self.assertIn("line.role == 'project_manager' and plain(manager)", function(tree, 'person_for'), "the project's actual manager")
-
-
-class SetupAcceptance(unittest.TestCase):
-    def test_read_only_and_prefixed(self):
-        scope = {}
-        exec(CHECK.read_text(), scope)
-        check = scope['CHECK']
-        compile(check, 'setup-check', 'exec')
-        self.assertTrue(check.rstrip().endswith('}'))
-        self.assertIn('env.cr.rollback()', check)
-        self.assertRegex(check, r'(?m)^r44_setup=\{')
-        for term in ('.create(', '.write(', '.unlink(', 'set_str', 'set_param', '.commit(', 'UPDATE ', 'INSERT ', 'DELETE '):
-            self.assertNotIn(term, check)
-        names = {node.id for node in ast.walk(ast.parse(check)) if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store)}
-        self.assertEqual({name for name in names if not name.startswith('r44setup_')}, {'r44_setup'})
-        asserts = [node for node in ast.walk(ast.parse(check)) if isinstance(node, ast.Assert)]
-        self.assertGreaterEqual(len(asserts), 8)
-        for node in asserts:
-            self.assertIn('R44 set-up checklist', ast.unparse(node.msg), 'every assertion names the feature')
-        self.assertNotIn('import odoo', check)
-        self.assertNotIn('from odoo', check)
 
 
 if __name__ == '__main__':

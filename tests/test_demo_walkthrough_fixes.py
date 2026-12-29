@@ -1,5 +1,5 @@
 """R43's demo phase (scripts/demo_walkthrough_fixes.py): demo only, as the platform owner, offline, no mail,
-history never rewritten. Native behaviour: jakh_branding test_demo_walkthrough_fixes and tests/native_r43_rehearsal.py."""
+history never rewritten. Native behaviour: jakh_branding test_demo_walkthrough_fixes."""
 import ast
 import re
 from pathlib import Path

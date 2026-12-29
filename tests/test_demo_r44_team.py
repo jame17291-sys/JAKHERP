@@ -1,15 +1,13 @@
-"""R44 "My team": the demo phase (scripts/demo_r44_team.py) and the read-only acceptance (deploy/release/r44_checks/team.py).
+"""R44 "My team": the demo phase (scripts/demo_r44_team.py).
 
 Static checks: demo only, as the platform owner, offline, no mail, accounting never touched, verification and acceptance
 read-only. Native behaviour: jakh_resources test_my_team (page, smart button, plant figure, demo helpers)."""
 import ast
 from pathlib import Path
-import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'scripts/demo_r44_team.py'
-CHECK = ROOT / 'deploy/release/r44_checks/team.py'
 
 
 def tree():
@@ -70,25 +68,6 @@ class DemoR44Team(unittest.TestCase):
             text = function(helper)
             for term in ('.write(', '.create(', 'set_str', '.commit(', '_do_approve', 'action_submit'):
                 self.assertNotIn(term, text, (helper, term))
-
-    def test_acceptance_is_read_only_and_prefixed(self):
-        scope = {}
-        exec(compile(CHECK.read_text(), str(CHECK), 'exec'), scope)
-        check = scope['CHECK']
-        compile(check, 'team-check', 'exec')
-        for term in ('.write(', '.create(', '.unlink(', '.commit(', 'set_param', 'set_str', 'sudo().write', 'UPDATE ', 'INSERT ', 'DELETE '):
-            self.assertNotIn(term, check)
-        self.assertIn('env.cr.rollback()', check)
-        self.assertIn('env.invalidate_all()', check)
-        self.assertIn("'20.0.1.22.0'", check)
-        self.assertTrue(check.strip().splitlines()[-1].endswith("'read_only': True}"))
-        assigned = {node.id for node in ast.walk(ast.parse(check)) if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store)}
-        self.assertEqual({name for name in assigned if not name.startswith('r44team_')}, {'r44_team'})
-        for message in re.findall(r"assert [^\n]+?, \\?\s*'([^']+)'", check):
-            self.assertTrue(message.startswith('team:'), message)
-        manifest = ast.literal_eval((ROOT / 'addons/jakh_resources/__manifest__.py').read_text())
-        # This check keeps its historical R44 pin; later source must retain at least that version.
-        self.assertGreaterEqual(tuple(map(int, manifest['version'].split('.'))), (20, 0, 1, 22, 0))
 
     def test_page_has_no_menu_and_owns_its_scrolling(self):
         views = (ROOT / 'addons/jakh_resources/views/my_team_views.xml').read_text()

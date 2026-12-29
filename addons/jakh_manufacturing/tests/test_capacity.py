@@ -1,7 +1,7 @@
 """Shifts, stoppages, moved work and the weekly load."""
 from datetime import timedelta
 from odoo import Command, fields
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError
 from odoo.tests import tagged
 from .test_parts import PartCase
 

@@ -1,11 +1,10 @@
-"""R44 budget examples: the demo phase (scripts/demo_r44_budgets.py) and the read-only acceptance
-(deploy/release/r44_checks/budgets.py).
+"""R44 budget examples: the demo phase (scripts/demo_r44_budgets.py).
 
 Static checks: demo only, as the platform owner, offline, no mail, accounting and project control never touched (no
 approval of a budget revision, cost forecast or cash forecast and no posting of an overhead allocation, which would
 write them), every decision through the engine's own actions, verification and acceptance read-only, UAE calendar,
 Arabic for the location names it adds. The phase was applied and verified natively on a synthetic demo copy seeded
-like the live one (tests/native_r44_rehearsal.py), after every earlier R44 phase."""
+like the live one, after every earlier R44 phase."""
 import ast
 from pathlib import Path
 import re
@@ -14,7 +13,6 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'scripts/demo_r44_budgets.py'
-CHECK = ROOT / 'deploy/release/r44_checks/budgets.py'
 
 
 def tree():
@@ -164,23 +162,6 @@ class DemoR44Budgets(unittest.TestCase):
         finally:
             sys.path.pop(0)
         self.assertTrue(callable(uae_calendar.require_covered) and callable(uae_calendar.working_day))
-
-    def test_acceptance_is_read_only_and_prefixed(self):
-        scope = {}
-        exec(compile(CHECK.read_text(), str(CHECK), 'exec'), scope)
-        check = scope['CHECK']
-        compile(check, 'budgets-check', 'exec')
-        for term in ('.write(', '.create(', '.unlink(', '.commit(', 'set_param', 'set_str', 'sudo().write', 'UPDATE ', 'INSERT ', 'DELETE ',
-                     'action_submit()', 'action_approve()', 'action_reject()', 'action_post()', 'action_compute()'):
-            self.assertNotIn(term, check)
-        self.assertIn('env.cr.rollback()', check)
-        self.assertIn('env.invalidate_all()', check)
-        self.assertNotIn('r44_budgets.v1', check, 'the acceptance never depends on the demo phase')
-        self.assertTrue(check.strip().splitlines()[-1].endswith("'read_only':True}"))
-        assigned = {node.id for node in ast.walk(ast.parse(check)) if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store)}
-        self.assertEqual({name for name in assigned if not name.startswith('r44bud_')}, {'r44_budgets'})
-        for message in re.findall(r"assert [^\n]+?, \\?\s*'([^']+)'", check):
-            self.assertTrue(message.startswith('budgets:'), message)
 
 
 if __name__ == '__main__':

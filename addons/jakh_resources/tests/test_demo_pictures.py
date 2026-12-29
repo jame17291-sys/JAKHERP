@@ -7,7 +7,6 @@ phase on the copy of the live data.
 """
 import os
 import importlib
-import io
 from pathlib import Path
 import sys
 

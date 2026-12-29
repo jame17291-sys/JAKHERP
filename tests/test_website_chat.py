@@ -1,6 +1,5 @@
 """Turning the website assistant on: one private key setting, same image, nothing else, never printed."""
 import importlib.util
-import json
 from pathlib import Path
 import tempfile
 import unittest

@@ -1,6 +1,6 @@
 """Lots split, numbered and joined before they are judged."""
 from odoo import Command
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError
 from odoo.tests import Form, tagged
 from .test_reversal import LossCase
 

@@ -1,16 +1,14 @@
-"""R44's delegation demo phase (scripts/demo_r44_delegation.py) and acceptance (deploy/release/r44_checks/delegation.py):
+"""R44's delegation demo phase (scripts/demo_r44_delegation.py):
 demo only, as the platform owner, offline, no mail, accounting never touched, other delegations never changed,
 verification and acceptance read-only. Native behaviour: jakh_operations test_approval_delegation, jakh_branding
 test_demo_calendar and a seeded rehearsal (handover of the feature)."""
 import ast
 from datetime import date, timedelta
 from pathlib import Path
-import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'scripts/demo_r44_delegation.py'
-CHECK = ROOT / 'deploy/release/r44_checks/delegation.py'
 
 
 def tree():
@@ -92,21 +90,6 @@ class DemoDelegation(unittest.TestCase):
                 self.assertNotIn(term, body, (helper, term))
         self.assertEqual([line.strip() for line in code.splitlines() if 'raise ' in line], ["raise UserError('Delegation demo: %s' % message)"],
                          'every refusal goes through fail(), which names the feature')
-
-    def test_acceptance_is_read_only(self):
-        namespace = {}
-        exec(compile(CHECK.read_text(), str(CHECK), 'exec'), namespace)
-        check = namespace['CHECK']
-        ast.parse(check)
-        for term in ('.create(', '.write(', '.unlink(', 'set_str', 'set_bool', 'set_param', '.commit(', 'UPDATE ', 'INSERT ', 'DELETE '):
-            self.assertNotIn(term, check)
-        self.assertIn('env.cr.rollback()', check)
-        self.assertTrue(check.rstrip().splitlines()[-1].endswith("'read_only':True}"))
-        assigned = {node.id for node in ast.walk(ast.parse(check)) if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store)}
-        self.assertEqual({name for name in assigned if not name.startswith('r44dl_')}, {'r44_delegation'})
-        for message in re.findall(r"assert .*?, '([^']*)'", check):
-            self.assertTrue(message.startswith('Delegation'), message)
-        self.assertNotIn('jakh.sales_demo.r44_delegation', check, 'the acceptance never depends on the demo phase')
 
 
 if __name__ == '__main__':

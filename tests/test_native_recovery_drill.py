@@ -1,8 +1,5 @@
 """Recovery rehearsal safety tests: no real PostgreSQL or customer HTTP access."""
 import ast
-import configparser
-import io
-import json
 import os
 from pathlib import Path
 import stat

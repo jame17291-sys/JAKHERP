@@ -1,5 +1,4 @@
-"""R45 demo pictures: the drawing (scripts/demo_r45_drawing.py), the demo phase (scripts/demo_r45_pictures.py) and the
-read-only acceptance (deploy/release/r45_checks/pictures.py).
+"""R45 demo pictures: the drawing (scripts/demo_r45_drawing.py), the demo phase (scripts/demo_r45_pictures.py).
 
 The drawing is tested directly (Pillow only): deterministic, small PNGs without text or metadata, every motif, mark and
 vehicle type drawable, nothing fetched. The phase and the acceptance are checked statically: demonstration database
@@ -18,7 +17,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / 'scripts'
 DRAWING = SCRIPTS / 'demo_r45_drawing.py'
 SOURCE = SCRIPTS / 'demo_r45_pictures.py'
-CHECK = ROOT / 'deploy/release/r45_checks/pictures.py'
 
 try:
     from PIL import Image
@@ -260,54 +258,6 @@ class NeutralCarMakes(unittest.TestCase):
             import PIL
             if PIL.__version__ == '10.2.0':   # the runtime's Pillow (Python 3.12): the file is exactly the generator's output
                 self.assertEqual(data, drawing().make_icon(128))
-
-    def test_release_candidate(self):
-        tree_ = ast.parse((ROOT / 'deploy/release/r45_pictures_candidate.py').read_text())
-        values = {target.id: ast.literal_eval(node.value) for node in tree_.body if isinstance(node, ast.Assign)
-                  for target in node.targets if isinstance(target, ast.Name)}
-        self.assertEqual(values['VERSION_CHANGES'], {'jakh_resources': '20.0.1.23.0'})
-        self.assertLessEqual(set(values['NEW_FILES']), set(values['FILES']))
-        for path in values['FILES'] + values['DEMO_TOOLS'] + (values['ACCEPTANCE'],):
-            self.assertTrue((ROOT / path).is_file(), path)
-        self.assertEqual(values['PARENT_SOURCE'], '05cb28f0308b1c6ca18db9d8478280b5a876145a')
-
-
-class Acceptance(unittest.TestCase):
-    def test_read_only_prefixed_and_compiles(self):
-        scope = {}
-        exec(compile(CHECK.read_text(), str(CHECK), 'exec'), scope)
-        check = scope['CHECK']
-        compile(check, 'pictures-check', 'exec')
-        for term in ('.write(', '.create(', '.unlink(', '.commit(', 'set_param', 'set_str', 'UPDATE ', 'INSERT ', 'DELETE '):
-            self.assertNotIn(term, check)
-        self.assertIn('env.cr.rollback()', check)
-        self.assertTrue(check.strip().splitlines()[-1].endswith("'read_only': True}"))
-        parsed = ast.parse(check)
-        assigned = {node.id for node in ast.walk(parsed) if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store)}
-        assigned |= {node.name for node in ast.walk(parsed) if isinstance(node, ast.FunctionDef)}
-        assigned |= {alias.asname for node in ast.walk(parsed) if isinstance(node, (ast.Import, ast.ImportFrom)) for alias in node.names}
-        self.assertEqual({name for name in assigned if not name.startswith('r45pic_')}, {'r45_pictures'})
-        for message in re.findall(r"assert [^\n]+?, \\?\s*'([^']+)'", check):
-            self.assertTrue(message.startswith('pictures:'), message)
-        self.assertIn("'jakh.sales_demo.r45_pictures.v1'", check)
-        self.assertIn("'fleet/data/fleet_cars_data.xml'", check)
-        self.assertIn("r45pic_counts['car_maker_logos'] = len(r45pic_trademarks)", check)
-        self.assertIn('assert not r45pic_trademarks', check)
-        self.assertIn("r45pic_resources.latest_version == '20.0.1.23.0'", check)
-        self.assertNotIn("logo after the demo phase", check, 'car makes hold before and after the demo phase')
-
-    def test_acceptance_and_phase_agree(self):
-        """The acceptance recognises the same placeholder and the same size limit as the phase."""
-        scope = {}
-        exec(compile(CHECK.read_text(), str(CHECK), 'exec'), scope)
-        check = scope['CHECK']
-        phase = SOURCE.read_text()
-        pattern = re.search(r"PLACEHOLDER = re\.compile\(\n(.*?)\)\n", phase, re.S).group(1)
-        for line in (part.strip() for part in pattern.splitlines()):
-            self.assertIn(line.rstrip(')'), check)
-        self.assertIn('r45pic_limit = 60 * 1024', check)
-        if Image:
-            self.assertEqual(drawing().LIMIT, 60 * 1024)
 
 
 if __name__ == '__main__':

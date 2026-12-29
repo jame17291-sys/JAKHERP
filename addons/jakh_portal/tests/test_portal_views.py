@@ -1,6 +1,5 @@
 """Read models hand templates plain values only, never a recordset, and the owner figures follow
 the engine's own rules; synthetic DB only."""
-from datetime import timedelta
 
 from odoo import Command, fields
 from odoo.models import BaseModel

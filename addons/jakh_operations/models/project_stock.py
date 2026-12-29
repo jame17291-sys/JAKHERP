@@ -19,7 +19,7 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import SQL
 
 from odoo.addons.jakh_core.workflow import has_server_defaults
-from .procurement import form_action, lock_records, refuse_read_only, require_role
+from .procurement import lock_records, refuse_read_only, require_role
 from .stores import LENT_CLASSES, lent_product
 
 ASKERS = ['group_manager', 'group_project_manager', 'group_procurement', 'group_storekeeper']
@@ -574,6 +574,3 @@ class ProjectStockRelease(models.Model):
             row._transition(state='cancelled')
             row.sudo().activity_ids.unlink()
         return True
-
-    def action_open_request(self):
-        return form_action(self.material_request_id)

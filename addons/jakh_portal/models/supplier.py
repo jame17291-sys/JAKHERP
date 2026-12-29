@@ -222,7 +222,6 @@ class SupplierRemittance(models.Model):
                     or not bill._get_reconciled_payments()):
                 raise UserError(_('Share proof only for a posted supplier bill with a reconciled payment.'))
             from odoo.tools.mimetypes import guess_mimetype
-            import base64
             if len(row.proof.content) > 20 * 1024 * 1024 or guess_mimetype(row.proof.content) not in ('application/pdf', 'image/png', 'image/jpeg'):
                 raise UserError(_('Payment evidence must be a PDF, PNG or JPEG file.'))
             super(SupplierRemittance, row).write({'state': 'published', 'published_by': self.env.uid, 'published_at': fields.Datetime.now()})

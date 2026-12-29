@@ -19,9 +19,8 @@ class HealthInsurance(unittest.TestCase):
                 if ',%s,' % MODEL in line]
         self.assertEqual({row[3] for row in rows}, {'hr.group_hr_user', ''}, 'HR officers, and the company rule')
 
-    def test_it_is_in_the_document_history_and_its_acceptance_list(self):
-        for path in ('addons/jakh_core/chatter_history.py', 'deploy/release/r44_checks/history.py'):
-            self.assertIn("'%s'" % MODEL, (ROOT / path).read_text(), path)
+    def test_it_is_in_the_document_history(self):
+        self.assertIn("'%s'" % MODEL, (ROOT / 'addons/jakh_core/chatter_history.py').read_text())
         self.assertIn("'%s'" % MODEL, (ROOT / 'addons/jakh_core/excel_registry.py').read_text())
 
     def test_the_visa_checklist_checks_the_insurance(self):

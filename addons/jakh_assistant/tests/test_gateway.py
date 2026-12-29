@@ -7,7 +7,6 @@ from odoo import fields
 from odoo.exceptions import AccessError
 from odoo.tests import tagged
 
-from ..lib import results as results_lib
 from ..lib import tools as tools_lib
 from .common import AssistantCase
 

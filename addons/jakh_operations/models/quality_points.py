@@ -7,10 +7,10 @@ the most specific one is used: the product first, then its category, then the su
 Only the people who are responsible for quality enter limits. The software never suggests one.
 """
 from odoo import _, api, fields, models
-from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.exceptions import AccessError, ValidationError
 
 from odoo.addons.jakh_assurance.models.documents import claim_photos
-from .procurement import lock_records, refuse_read_only, require_role
+from .procurement import lock_records
 
 EDITORS = ['group_quality', 'group_manager']
 HOLDS = [('inspection', 'Waiting for its quality check'), ('quarantine', 'Quarantine')]

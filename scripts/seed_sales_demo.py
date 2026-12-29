@@ -424,7 +424,6 @@ class SalesDemo(Demo):
         # and creation order are not trade identifiers.
         trade, code = {'villas': (0, 'MEP'), 'tower': (5, 'SUB'), 'warehouse': (0, 'MEP'),
                        'school': (4, 'JOI'), 'retail': (2, 'FIN')}[job['spec']['key']]
-        technical, procurement = self.actor_env('technical'), self.actor_env('procurement')
         package = job['wbs_list'].filtered(lambda row: row.cost_code_id == self.codes[code])
         package.ensure_one()
         self.use_wbs(job, package)
@@ -491,7 +490,7 @@ class SalesDemo(Demo):
 
     def month(self, job, month):
         """One month of work on a job: progress, costs, measurement, billing and controls."""
-        spec, months = job['spec'], job['spec']['months']
+        months = job['spec']['months']
         day = working_day(min(job['start'] + relativedelta(months=month, day=20), self.real_today - timedelta(days=1)))
         done, previous = _curve(month, months), _curve(month - 1, months)
         if job['spec']['risk']:
@@ -499,7 +498,6 @@ class SalesDemo(Demo):
         increment = max(done - previous, 0)
         if increment <= 0:
             return
-        director, finance, pm = self.actor_env('director'), self.actor_env('finance'), self.actor_env('project_manager')
         # Materials alternate between the two largest work packages; plant and crews work on every package.
         self.use_wbs(job, job['wbs_list'][month % min(2, len(job['wbs_list']))])
         with self.at(day - timedelta(days=12)):

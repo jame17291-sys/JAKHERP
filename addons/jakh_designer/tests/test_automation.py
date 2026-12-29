@@ -211,7 +211,7 @@ class TestAutomationR44(TransactionCase):
         other_project = self.env['project.project'].create({'name': 'Flow other project', 'company_id': self.company.id})
         conditions = [{'field': 'project_id.display_name', 'operator': '=', 'value': self.project.id, 'label': self.project.name},
                       {'field': 'kind', 'operator': 'set', 'value': True}]
-        rule = self.rule('jakh.document', self.spec({'kind': 'create'}, [
+        self.rule('jakh.document', self.spec({'kind': 'create'}, [
             self.todo('For the project manager', {'type': 'field', 'field': 'project_id.user_id'}, days=2)], conditions))
         matching = self.document('LINK-1')
         elsewhere = self.env['jakh.document'].create({'name': 'Elsewhere', 'code': 'FLOW-LINK-2', 'project_id': other_project.id})

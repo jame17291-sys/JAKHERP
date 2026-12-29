@@ -1,5 +1,5 @@
 """Make to order, make to stock, and one design for one project."""
-from odoo import Command, fields
+from odoo import Command
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import Form, tagged
 from .test_quality import QualityCase

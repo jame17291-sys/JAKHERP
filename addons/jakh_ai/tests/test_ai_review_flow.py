@@ -7,7 +7,7 @@ import time
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from odoo import Command, fields
+from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 
