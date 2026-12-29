@@ -54,6 +54,11 @@ LOCK_PATH = 'deploy/rtlcss/package-lock.json'
 WEBSITE_RUNTIME_MANIFESTS = {'package.json', 'package-lock.json'}
 WEBSITE_NPM_CONFIG = PurePosixPath('website/.npmrc')
 WEBSITE_PRECOMPRESSED = PurePosixPath('website/public/assets')
+# The ten walkthrough videos the owner approved, with their subtitles (website R37, 29 December 2026). They show the
+# demo company's fictional records. Any other video needs its own review, so the names are listed.
+WEBSITE_VIDEOS = {'video-%s-%s' % (name, ending) for name in (
+    'meet-jakh', 'certified-paid', 'final-cost', 'ai-review', 'payroll-wps', 'price-tender', 'stores',
+    'commercial-cash', 'quality-hse', 'trace-items') for ending in ('20261229.mp4', 'en-20261229.vtt', 'ar-20261229.vtt')}
 # Reviewed source-only spreadsheet definitions, never exported customer workbooks.
 DASHBOARD_TEMPLATES = {
     PurePosixPath('addons/jakh_operations/data/dashboards/' + code + '.osheet.json')
@@ -119,6 +124,8 @@ def path_rejection(path, *, directory=False):
         return None
     if (relative.parent == WEBSITE_PRECOMPRESSED and relative.suffix in {'.gz', '.br'}
             and relative.stem.endswith(('.js', '.css'))):
+        return None
+    if relative.parent == WEBSITE_PRECOMPRESSED and relative.name in WEBSITE_VIDEOS:
         return None
     if len(parts) == 2 and parts[0] == 'gateway' and relative.suffix == '.conf':
         return None

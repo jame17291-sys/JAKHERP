@@ -21,7 +21,7 @@ export const buyerContent = {
         {
           "heading": "Information you choose to send",
           "paragraphs": [
-            "Both forms ask for your name, email address and company. A demo request can also include an optional country, company size, workflow and message. The contact form asks for a topic and message so we can respond to your question.",
+            "Both forms ask for your name, email address and company. A demo request can also include an optional phone or WhatsApp number, preferred day, country, company size, workflow and message. The contact form asks for a topic and message so we can respond to your question.",
             "Use the form to describe your requirements. Please leave out passwords, access tokens, bank details and confidential employee or customer records."
           ]
         },
@@ -46,7 +46,7 @@ export const buyerContent = {
           "paragraphs": [
             "Ask JAKH offers ready answers based on this website and public workflow summaries from JAKH ERP Documentation. Choosing a topic or a ready answer, and the suggestions shown while you type, stay in your browser: nothing is sent. Only if you choose “Ask free AI”, your question can be answered by an AI model using public guidance. AI answers can contain mistakes.",
             "When you choose “Ask free AI”, your question, recent AI messages and the page you are reading are sent to Cloudflare Workers AI with selected excerpts from the public website, ready answers and public workflow summaries. The private ERP handbook is not sent. Cloudflare processes the request under its terms. If the free allowance is unavailable, the ready answers and contact form remain available. JAKH does not save chat conversations: your browser keeps the current one until you close the tab or start a new chat.",
-            "Please don’t type personal, confidential or payment information in the chat. To be contacted by the team, use the DEMO request or contact form. The same IP-address-based counter limits how many questions can be asked."
+            "Please don’t type personal, confidential or payment information in the chat. To be contacted by the team, use the demo request or contact form. The same IP-address-based counter limits how many questions can be asked."
           ]
         },
         {
@@ -149,7 +149,7 @@ export const buyerContent = {
         {
           "heading": "المعلومات التي تختار إرسالها",
           "paragraphs": [
-            "يطلب النموذجان الاسم والبريد الإلكتروني والشركة. ويمكن أن يتضمن طلب العرض الدولة وحجم الشركة ومسار العمل ورسالة، وكلها اختيارية. ويطلب نموذج التواصل الموضوع والرسالة لنتمكن من الرد على سؤالك.",
+            "يطلب النموذجان الاسم والبريد الإلكتروني والشركة. ويمكن أن يتضمن طلب العرض رقم هاتف أو واتساب واليوم المفضل والدولة وحجم الشركة ومسار العمل ورسالة، وكلها اختيارية. ويطلب نموذج التواصل الموضوع والرسالة لنتمكن من الرد على سؤالك.",
             "استخدم النموذج لشرح احتياجاتك، وتجنب إرسال كلمات المرور أو رموز الوصول أو البيانات المصرفية أو سجلات الموظفين والعملاء السرية."
           ]
         },

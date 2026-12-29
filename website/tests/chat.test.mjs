@@ -35,9 +35,9 @@ test('the privacy notice explains the assistant in English and Arabic', async ()
   assert.match(en, /sent to Cloudflare Workers AI/);
   assert.match(en, /stay in your browser: nothing is sent/);
   assert.match(en, /JAKH does not save chat conversations/);
-  assert.match(en, /Last updated: 3 December 2026/);
+  assert.match(en, /Last updated: 29 December 2026/);
   assert.match(ar, /مساعد الموقع \(المحادثة\)/);
-  assert.match(ar, /آخر تحديث: 3 ديسمبر 2026/);
+  assert.match(ar, /آخر تحديث: 29 ديسمبر 2026/);
 });
 
 test('the built knowledge covers every English page and approved FAQ answers, and stays private', async () => {

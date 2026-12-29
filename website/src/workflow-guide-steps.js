@@ -118,7 +118,7 @@ export const WORKFLOW_GUIDE_STEPS = {
       'Use the certificate’s prepare-lines action. Enter cumulative quantities on eligible original and approved variation lines, then compare prior certification and this period’s value.',
       'Review deductions and submit through the applicable approval stages. Create the invoice from the approved certificate and record collection separately.'],
     ['افتح العقد وتحقق من جدول الكميات والعملة وتاريخ قطع القياس وشروط المحتجزات واسترداد الدفعات المقدمة.',
-      'استخدم إجراء تجهيز بنود المستخلص. أدخل الكميات التراكمية للبنود الأصلية والتغييرات المعتمدة المؤهلة ثم قارن المستخلصات السابقة بقيمة الفترة.',
+      'استخدم إجراء تجهيز بنود المستخلص. أدخل الكميات التراكمية للبنود الأصلية وأوامر التغيير المعتمدة المؤهلة ثم قارن المستخلصات السابقة بقيمة الفترة.',
       'راجع الاستقطاعات وأرسل المستخلص عبر مراحل الاعتماد المعمول بها. أنشئ الفاتورة من المستخلص المعتمد وسجّل التحصيل على حدة.'],
   ],
   variation: [
@@ -127,7 +127,7 @@ export const WORKFLOW_GUIDE_STEPS = {
       'Route the variation for approval. Keep its status visible through measurement, certification and billing so approved changes can be reconciled with the final account.'],
     ['سجّل التوجيه أو الرسم أو طلب المعلومات الذي تسبب في التغيير مع التاريخ والنطاق والأثر الأولي على التكلفة والمدة.',
       'أنشئ أمر التغيير على العقد والمشروع وحزمة العمل والطرف والوحدة المناسبة. سجّل أساس التقييم والأدلة الداعمة.',
-      'أرسل التغيير للاعتماد. تابع حالته خلال القياس والمستخلص والفوترة حتى يسهل مطابقة التغييرات المعتمدة مع الحساب الختامي.'],
+      'أرسل التغيير للاعتماد. تابع حالته خلال القياس والمستخلص والفوترة حتى يسهل مطابقة أوامر التغيير المعتمدة مع الحساب الختامي.'],
   ],
   rfi: [
     ['Select the project and check that the Engineer or consultant is configured for its portal. Create an RFI with a subject and responsible person.',

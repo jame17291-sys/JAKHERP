@@ -2,10 +2,10 @@ import { firstTouch } from './attribution.mjs';
 const entry = typeof window === 'undefined' ? undefined : firstTouch(window);
 
 // Keep the existing mail/API contract while making the demo note optional.
-export function prepareDemoMessage(message, workflow = '', contact = false, country = '') {
+export function prepareDemoMessage(message, workflow = '', contact = false, country = '', day = '') {
   const note = typeof message === 'string' ? message.trim() : '';
   if (contact) return note;
-  const lines = [workflow && `Workflow: ${workflow}`, country && `Country: ${country}`].filter(Boolean);
+  const lines = [workflow && `Workflow: ${workflow}`, country && `Country: ${country}`, day && `Preferred day: ${day}`].filter(Boolean);
   const context = lines.length ? `${lines.join('\n')}\n\n` : '';
   return `Request for a JAKH product demonstration.\n\n${context}${note}`.trim();
 }

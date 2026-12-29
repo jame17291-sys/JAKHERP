@@ -2,6 +2,7 @@ import { ORIGIN, alternateFor, pageById, ROUTES } from './site-routes.mjs';
 import { LOWEST_PACK_RATE_USD, SOFTWARE_PRICE_USD, SOFTWARE_PRICE_UNIT, USER_PACKS } from './commercial-offer.mjs';
 import { copy } from '../src/site-copy.js';
 import { guideCovers } from '../src/guide-covers.js';
+import { pageLabel } from '../src/page-labels.js';
 
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const jsonForHtml = value => JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
@@ -29,15 +30,14 @@ export function shareImage(route) {
 // owner's personal profiles (owner, 15 November 2026).
 export const COMPANY_PROFILES = Object.freeze(['https://www.youtube.com/@JAKHERP', 'https://www.tiktok.com/@erpjakh']);
 
-// The breadcrumb trail uses the same short labels as the visible breadcrumbs (Home, Resources,
-// Solutions), not each parent page's full search title.
+// The breadcrumb trail uses the same short labels as the visible breadcrumbs, not each page's search title.
 function breadcrumbs(route) {
   const labels = copy[route.locale];
   const trail = [{ name: labels.home, item: canonicalFor(pageById(`${route.locale}.home`)) }];
   if (route.kind === 'article') trail.push({ name: labels.resources, item: canonicalFor(pageById(`${route.locale}.resources`)) });
   if (route.kind === 'partner-agreement') trail.push({ name: labels.partners, item: canonicalFor(pageById(`${route.locale}.partners`)) });
   if (route.kind === 'workflow') trail.push({ name: labels.solutions, item: canonicalFor(pageById(`${route.locale}.solutions`)) });
-  if (route.key !== 'home') trail.push({ name: route.title, item: canonicalFor(route) });
+  if (route.key !== 'home') trail.push({ name: pageLabel(route), item: canonicalFor(route) });
   return trail.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb }));
 }
 

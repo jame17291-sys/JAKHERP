@@ -1,7 +1,9 @@
 import { ArrowRightIcon, CameraIcon, CheckCircleIcon, ClipboardTextIcon, EnvelopeSimpleIcon, EyeIcon, FileTextIcon, FileXlsIcon, FirstAidKitIcon, HandshakeIcon, HardHatIcon, ListChecksIcon, LockIcon, PackageIcon, PaperPlaneTiltIcon, SealCheckIcon, ShieldCheckIcon, SparkleIcon, WarningIcon } from '@phosphor-icons/react';
 import { pageById } from '../scripts/site-routes.mjs';
 import { PlantSection } from './plant-experience.jsx';
-import { fullScreen, screenImage } from './screens.js';
+import { fullScreen } from './screens.js';
+import { ScreenPicture } from './screen-picture.jsx';
+import { PAGE_VIDEOS, ProductVideo } from './product-video.jsx';
 
 // Website R14 (15 November 2026). Every statement below follows evidence recorded for the live
 // R34 demo or an earlier live release; see handover/website-value-review-2026-11-15/README.md.
@@ -36,8 +38,8 @@ export const CAPABILITY_PAGES = {
         ['Follow the status of each application.', 'متابعة حالة كل طلب.'],
         ['Your team still accepts and certifies the work itself.', 'ويواصل فريقك قبول الأعمال واعتماد مستخلصاتها بنفسه.'],
       ] },
-      { icon: HandshakeIcon, title: ['Owners and clients', 'الملاك والعملاء'], body: ['Share certificates and variations, not your whole system.', 'شارك المستخلصات والتغييرات، لا نظامك كله.'], points: [
-        ['Review the certificates and variations you send, and respond online.', 'مراجعة المستخلصات والتغييرات التي ترسلها، والرد عليها إلكترونياً.'],
+      { icon: HandshakeIcon, title: ['Owners and clients', 'الملاك والعملاء'], body: ['Share certificates and variations, not your whole system.', 'شارك المستخلصات وأوامر التغيير، لا نظامك كله.'], points: [
+        ['Review the certificates and variations you send, and respond online.', 'مراجعة المستخلصات وأوامر التغيير التي ترسلها، والرد عليها إلكترونياً.'],
         ['See site photos from their project.', 'الاطلاع على صور الموقع الخاصة بمشروعهم.'],
         ['Print the client payment certificate in English or Arabic.', 'طباعة مستخلص الدفع للعميل بالعربية أو الإنجليزية.'],
       ] },
@@ -49,7 +51,7 @@ export const CAPABILITY_PAGES = {
       ['Responses and draft bills are reviewed by your team. Approval, posting and payment stay internal steps.', 'يراجع فريقك الردود ومسودات الفواتير، وتبقى الاعتمادات والترحيل والدفع خطوات داخلية.'],
       ['In the demo, switch to a supplier or consultant view to see exactly what they see.', 'في العرض التجريبي، انتقل إلى واجهة المورد أو الاستشاري لترى ما يراه بالضبط.'],
     ],
-    related: [['quality-documents', 'Quality, HSE & documents', 'الجودة والسلامة والمستندات'], ['workflow.commercial-certificates-variations', 'Certificates & variations', 'المستخلصات والتغييرات'], ['workflow.procurement-site-operations', 'Procurement & site', 'المشتريات والموقع']],
+    related: [['quality-documents', 'Quality, HSE & documents', 'الجودة والسلامة والمستندات'], ['workflow.commercial-certificates-variations', 'Certificates & variations', 'المستخلصات وأوامر التغيير'], ['workflow.procurement-site-operations', 'Procurement & site', 'المشتريات والموقع']],
     demo: 'commercial-certificates-variations',
   },
   'data-migration': {
@@ -151,7 +153,7 @@ function DocumentControlSection({ locale }) {
 
 function Arrow() { return <ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/>; }
 function Figure({ locale, figure, labels }) {
-  return <figure className="product-figure capability-figure"><img {...screenImage(figure.name, locale)} loading="eager" decoding="async" alt={pick(locale, figure.alt)}/><figcaption><span>{labels.demoData}</span><a href={fullScreen(figure.name, locale)} target="_blank" rel="noopener noreferrer">{labels.viewFull}</a></figcaption></figure>;
+  return <figure className="product-figure capability-figure"><ScreenPicture name={figure.name} locale={locale} loading="eager" decoding="async" alt={pick(locale, figure.alt)}/><figcaption><span>{labels.demoData}</span><a href={fullScreen(figure.name, locale)} target="_blank" rel="noopener noreferrer">{labels.viewFull}</a></figcaption></figure>;
 }
 
 export function CapabilityContent({ page, labels }) {
@@ -159,6 +161,7 @@ export function CapabilityContent({ page, labels }) {
   return <>
     {page.key === 'quality-documents' && <DocumentControlSection locale={locale}/>}
     {content.figure && <section className="container capability-hero-figure"><Figure locale={locale} figure={content.figure} labels={labels}/></section>}
+    {PAGE_VIDEOS[page.key] && <ProductVideo name={PAGE_VIDEOS[page.key]} locale={locale}/>}
     {content.steps && <section id={content.stepsId} className="process-section"><div className="container">{content.stepsTitle && <h2 className="visually-hidden">{pick(locale, content.stepsTitle)}</h2>}<ol className="capability-steps">{content.steps.map(([title, body], index) => <li key={title[0]}><span className="step-number">{String(index + 1).padStart(2, '0')}</span><h3>{pick(locale, title)}</h3><p>{pick(locale, body)}</p></li>)}</ol></div></section>}
     {content.groups && <section className="container plant-section capability-groups">{content.groupsTitle && <h2 className="visually-hidden">{pick(locale, content.groupsTitle)}</h2>}<div className="plant-grid">{content.groups.map(({ icon: Icon, title, body, points }) => <article key={title[0]}><Icon size={28} aria-hidden="true"/><h3>{pick(locale, title)}</h3><p>{pick(locale, body)}</p><ul className="plant-points">{points.map(point => <li key={point[0]}>{pick(locale, point)}</li>)}</ul></article>)}</div></section>}
     {content.controls && <section className="container capability-section"><div><p className="eyebrow">{locale === 'ar' ? 'الضوابط' : 'CONTROLS'}</p><h2>{pick(locale, content.controlTitle)}</h2></div><ul className="capability-list">{content.controls.map(item => <li key={item[0]}>{locale === 'ar' ? <LockIcon size={24}/> : <ShieldCheckIcon size={24}/>}<span>{pick(locale, item)}</span></li>)}</ul></section>}
@@ -170,7 +173,7 @@ export function CapabilityContent({ page, labels }) {
 export function PlantPage({ page, labels }) {
   const locale = page.locale;
   return <>
-    <section className="container capability-hero-figure"><figure className="product-figure capability-figure"><img {...screenImage('plant', locale)} loading="eager" decoding="async" alt={locale === 'ar' ? 'لوحة الآليات والمعدات في JAKH ببيانات توضيحية' : 'JAKH plant and equipment dashboard with fictional records'}/><figcaption><span>{labels.demoData}</span><a href={fullScreen('plant', locale)} target="_blank" rel="noopener noreferrer">{labels.viewFull}</a></figcaption></figure></section>
+    <section className="container capability-hero-figure"><figure className="product-figure capability-figure"><ScreenPicture name="plant" locale={locale} loading="eager" decoding="async" alt={locale === 'ar' ? 'لوحة الآليات والمعدات في JAKH ببيانات توضيحية' : 'JAKH plant and equipment dashboard with fictional records'}/><figcaption><span>{labels.demoData}</span><a href={fullScreen('plant', locale)} target="_blank" rel="noopener noreferrer">{labels.viewFull}</a></figcaption></figure></section>
     <PlantSection locale={locale}/>
     <section className="container connected-pages"><h2>{locale === 'ar' ? 'صفحات مرتبطة' : 'Related pages'}</h2><div><a className="text-link" href={url(locale, 'workflow.procurement-site-operations')}>{locale === 'ar' ? 'المشتريات والموقع' : 'Procurement & site'}<Arrow/></a><a className="text-link" href={url(locale, 'workflow.cost-control-finance-reporting')}>{locale === 'ar' ? 'رقابة التكلفة والمالية' : 'Cost control & finance'}<Arrow/></a><a className="text-link" href={`${url(locale, 'roles')}#supply`}>{locale === 'ar' ? 'المسميات الوظيفية والصلاحيات' : 'Job titles and access'}<Arrow/></a></div></section>
   </>;
@@ -253,6 +256,7 @@ export function MaterialLifecycleSection({ locale }) {
   return <section className="container plant-section material-lifecycle" id="material-lifecycle">
     <div className="plant-heading"><p className="eyebrow">{locale === 'ar' ? 'دورة حياة المواد' : 'MATERIAL LIFECYCLE'}</p><h2>{locale === 'ar' ? 'من كمية جدول الكميات إلى البند المركّب والمفحوص.' : 'From the BOQ quantity to the installed, inspected item.'}</h2><p>{locale === 'ar' ? 'للمواد التي تحتاج إلى تتبع دقيق، مثل النوافذ أو المعدات، تابع كل بند من الكمية المعتمدة إلى التركيب والفحص.' : 'For materials that need close tracking, such as windows or equipment, follow each item from the approved quantity to installation and inspection.'}</p></div>
     <ol className="capability-steps">{MATERIAL_STEPS.map(([title, body], index) => <li key={title[0]}><span className="step-number">{String(index + 1).padStart(2, '0')}</span><h3>{pick(locale, title)}</h3><p>{pick(locale, body)}</p></li>)}</ol>
+    <ProductVideo name="trace-items" locale={locale} nested/>
     <div className="capability-teaser"><div><h3>{locale === 'ar' ? 'الآليات والمعدات والأسطول' : 'Plant, equipment and fleet'}</h3><p>{locale === 'ar' ? 'احجز الآليات للمشروع، وتابع الصيانة حسب عداد الساعات والإصلاحات والمركبات والأصول الثابتة.' : 'Book plant to the job, and follow servicing by hour meter, repairs, vehicles and fixed assets.'}</p></div><a className="text-link" href={url(locale, 'plant-equipment')}>{locale === 'ar' ? 'تعرّف على الآليات والمعدات' : 'See plant and equipment'}<Arrow/></a></div>
   </section>;
 }

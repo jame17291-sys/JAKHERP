@@ -78,7 +78,7 @@ export const WORKFLOW_TOPICS = [
   { id: 'workflow-contracts', title: ['Contracts, site & quality', 'العقود والموقع والجودة'], questions: [
     row('payment-certificate', ['How do I prepare a client payment certificate?', 'كيف أعدّ مستخلص دفع للعميل؟'], [
       'Check the contract, BOQ, currency, retention and advance recovery settings. Use the certificate’s prepare-lines action, then enter cumulative measurement on eligible original and approved variation lines.',
-      'راجع العقد وجدول الكميات والعملة وإعدادات المحتجزات واسترداد الدفعة المقدمة. استخدم إجراء تجهيز بنود المستخلص، ثم أدخل القياس التراكمي للبنود الأصلية وبنود التغييرات المعتمدة المؤهلة.',
+      'راجع العقد وجدول الكميات والعملة وإعدادات المحتجزات واسترداد الدفعة المقدمة. استخدم إجراء تجهيز بنود المستخلص، ثم أدخل القياس التراكمي للبنود الأصلية وبنود أوامر التغيير المعتمدة المؤهلة.',
     ], 'ipc payment certificate cumulative measurement progress billing retainage retention مستخلص مستخلصات دفع قياس تراكمي محتجزات', 'resources/progress-payment-certificates', 'contract',
       ['payment certificate', 'client certificate', 'IPC', 'cumulative measurement', 'مستخلص دفع', 'مستخلص العميل', 'المستخلص المرحلي', 'مستخلص مرحلي', 'مستخلصا مرحليا', 'القياس التراكمي', 'interim claim', 'measured work on an interim claim', 'الأعمال المقاسة في مستخلص']),
     row('variation', ['How do I register a variation or change order?', 'كيف أسجل أمر تغيير؟'], [

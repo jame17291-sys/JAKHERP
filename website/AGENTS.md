@@ -296,3 +296,20 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
   page) and the market names in titles and copy. The old pages' CSS rules stay, so R36 serves R35's CSS file unchanged.
 - R36 retains R35's main JS and vendor chunk and reads its parent image from R35's receipts (`accepted_parent` in
   `deploy/release/website_release_r36.py`). Before the release after R36, retain R36's main JS and vendor chunk (`index-BWdyAA1H.js`, `vendor-Y1CFmdPF.js`).
+
+## Videos, easier demo form and small faults (owner, 29 December 2026; prepared as website release R37, not live until the owner runs it)
+- Owner, choosing from the website review: "Videos, demo form, small faults". No page is added or removed (72 pages, 176 redirects).
+- Videos: the ten approved walkthroughs are self-hosted (`public/assets/video-*-20261229.*`, 720x1280 H.264, under 4 MB each) and
+  placed by `PAGE_VIDEOS` in `src/product-video.jsx`. They stay in English (owner, 19 December: "stick only to english"); Arabic pages
+  switch Arabic subtitles on. Never autoplay, never embed YouTube (the page policy allows own files only), and never overwrite a dated
+  file: give a new cut a new date. `server/index.mjs` answers byte ranges for `.mp4`; Safari does not play a video without them.
+- Phones: `ScreenPicture` shows a close-up of each product picture up to 640 px wide. The crops are `CLOSE_UPS` in `src/screens.js`, cut by
+  `node scripts/make-closeups.mjs`. The Arabic estimate shows its record details, because its amounts sit too far from their labels to fit.
+- Header: "Request a demo" (as everywhere else; it was "DEMO request") and "Contact us". "Become a partner" left the header and the phone
+  menu; "Partner programme" stays in the footer, which now also has "Contact us". This replaces the header choice of 3 December 2026.
+- Demo form: an optional phone or WhatsApp number (the server's existing `phone` field) and an optional preferred day (in the message
+  text, like the country). This replaces "phone stays off the form" of 15 November 2026. The privacy notice names both.
+- Breadcrumbs, visible and in the search data, use the short names in `src/page-labels.js`. The home title no longer names Egypt.
+- Arabic: "أوامر التغيير" for variations, "التنفيذ" for Implementation and "خادم شركتك" for "your server" ("خادمك" reads as "your servant").
+- R37 retains R36's main JS, vendor chunk and stylesheet and reads its parent image from R36's receipts (`accepted_parent` in
+  `deploy/release/website_release_r37.py`), so R36 must be live first. Before the release after R37, retain R37's main JS and stylesheet.
