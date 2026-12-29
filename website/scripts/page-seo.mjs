@@ -25,6 +25,10 @@ export function shareImage(route) {
     : { url: ORIGIN + DEFAULT_SHARE.path, alt: DEFAULT_SHARE.alt[route.locale] };
 }
 
+// JAKH's own channels, so search engines can tie them to jakh.net. Company accounts only: never the
+// owner's personal profiles (owner, 15 November 2026).
+export const COMPANY_PROFILES = Object.freeze(['https://www.youtube.com/@JAKHERP', 'https://www.tiktok.com/@erpjakh']);
+
 // The breadcrumb trail uses the same short labels as the visible breadcrumbs (Home, Resources,
 // Solutions), not each parent page's full search title.
 function breadcrumbs(route) {
@@ -41,7 +45,7 @@ export function structuredData(route) {
   const canonical = canonicalFor(route);
   const organization = `${ORIGIN}/#organization`, website = `${ORIGIN}/#website`;
   const graph = [
-    { '@type': 'Organization', '@id': organization, name: 'JAKH Enterprises', alternateName: ['JAKH', 'JAKH ERP'], url: ORIGIN, logo: `${ORIGIN}/assets/jakh-brand.svg`, contactPoint: { '@type': 'ContactPoint', contactType: 'sales and enquiries', url: `${ORIGIN}/${route.locale}/contact/`, availableLanguage: ['English','Arabic'] } },
+    { '@type': 'Organization', '@id': organization, name: 'JAKH Enterprises', alternateName: ['JAKH', 'JAKH ERP'], url: ORIGIN, logo: `${ORIGIN}/assets/jakh-brand.svg`, sameAs: [...COMPANY_PROFILES], contactPoint: { '@type': 'ContactPoint', contactType: 'sales and enquiries', url: `${ORIGIN}/${route.locale}/contact/`, availableLanguage: ['English','Arabic'] } },
     { '@type': 'SoftwareApplication', '@id': `${ORIGIN}/#software`, name: 'JAKH ERP', applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser', url: `${ORIGIN}/${route.locale}/platform/`, description: 'Construction ERP for estimating, project budgets, procurement, materials, plant, certificates, variations, portals and cost reporting, in English and Arabic.', inLanguage: ['en','ar'], screenshot: `${ORIGIN}/assets/product-portfolio-20261115-1280.webp`, publisher: { '@id': organization }, featureList: ['BOQ estimating','Estimate-to-project handover','Procurement and material lifecycle','Plant, equipment and fleet','Certificates and retention','Variations and cost forecasting','Supplier, consultant, subcontractor and client portals','Quality, HSE and document control','Excel import with review','HR, payroll and WPS','Multi-company management','English and Arabic RTL interface'] },
     { '@type': 'WebSite', '@id': website, name: 'JAKH ERP', alternateName: 'JAKH construction ERP', url: ORIGIN, inLanguage: ['en', 'ar'], publisher: { '@id': organization } },
     { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: route.title,

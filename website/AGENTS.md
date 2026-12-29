@@ -272,3 +272,16 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
   no-copying or licence clause: the 13 JAKH modules are still marked LGPL-3, which a closed licence must replace first.
 - `tests/seo-r23.test.mjs` now fails any page that says the customer owns or holds the server.
 - Before the next website release after R32, retain R32's main JS (`index-5Yr-7MJm.js`) as R31's was. Every change, before and after: `docs/website-hosting-wording-2026-12-17.md`.
+
+## Search fixes (28 December 2026; prepared as website release R35, not live until the owner runs it)
+- The full product name "JAKH ERP" stays at the end of the home, Egypt and Middle East titles and in the homepage introduction, so a
+  search for the product by name can find the site.
+- The guides on tender handover, progress payment certificates and committed cost open with a short definition. A guide's `title`
+  and `metaDescription` in `articles.json` must match `route-data.json`.
+- `COMPANY_PROFILES` in `scripts/page-seo.mjs` lists JAKH's own YouTube and TikTok channels for search engines. The owner's personal
+  information rule stands: never add a personal profile.
+- Dated screenshots (`...-YYYYMMDD-WIDTH.webp`) are cached for a year: a new capture needs a new date in its name.
+- Arabic pages preload both Noto Sans Arabic weights (`arabicFontPreloads` in `scripts/prerender.mjs`), so text does not move when
+  the font arrives. After the release, measure `/ar/pricing/` on mobile again: its layout shift was 0.134 on R34 (keep it under 0.1).
+- R35 retains R34's main JS (`index-BMLjaA1V.js`) and reads its parent image from R34's receipts on the server
+  (`accepted_parent` in `deploy/release/website_release_r35.py`). Before the release after R35, retain R35's main JS (`index-CYwGRaVi.js`).

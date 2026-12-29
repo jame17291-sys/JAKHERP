@@ -16,6 +16,8 @@ const MIME = {
 // Vite's generated JS/CSS bundles use an eight-character content hash. Public
 // images keep stable names, so they must not inherit an immutable asset policy.
 const FINGERPRINTED_BUNDLE = /^\/assets\/[^/]+-[A-Za-z0-9_-]{8}\.(?:js|css|woff2)$/;
+// Product screenshots carry their capture date (product-portfolio-20261115-1280.webp) and are never overwritten.
+const DATED_IMAGE = /^\/assets\/[a-z0-9-]+-20\d{6}(?:-\d+)?\.webp$/;
 const COMPRESSIBLE = /\.(?:html|js|css|json|svg|txt|xml|csv)$/;
 // These public examples are downloads, not canonical pages or an HTML directory.
 const PUBLIC_DOWNLOADS = new Set([
@@ -163,7 +165,7 @@ export function createLandingServer({ env = process.env, transport, intake, chat
           ...securityHeaders(download),
           'Cache-Control': routes.pages.has(path)
             ? 'public, max-age=0, s-maxage=300, must-revalidate'
-            : FINGERPRINTED_BUNDLE.test(path) ? 'public, max-age=31536000, immutable' : 'no-cache',
+            : FINGERPRINTED_BUNDLE.test(path) || DATED_IMAGE.test(path) ? 'public, max-age=31536000, immutable' : 'no-cache',
           ETag: etag,
           ...(download ? { 'X-Robots-Tag': 'noindex, follow' } : {}),
           ...(download && extname(path) === '.csv' ? { 'Content-Disposition': `attachment; filename="${path.slice('/downloads/'.length)}"` } : {}),

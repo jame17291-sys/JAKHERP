@@ -159,8 +159,8 @@
   },
   {
     "slug": "tender-to-project-handover",
-    "title": "Tender to project handover checklist",
-    "metaDescription": "A practical contractor handover checklist linking the approved estimate, commercial BOQ, project WBS, responsibilities and open assumptions.",
+    "title": "Tender handover checklist: from tender to project",
+    "metaDescription": "What tender handover is and what to transfer: a contractor checklist linking the approved estimate, commercial BOQ, project WBS, owners and open points.",
     "lead": "Winning a tender changes the questions the team must answer. The estimator explains how the offer was priced; the project manager must turn that decision into controlled work. A useful handover preserves the approved numbers and the reasoning behind them, with responsibility for every unresolved point.",
     "readingMinutes": 4,
     "language": "en",
@@ -178,6 +178,13 @@
       }
     ],
     "sections": [
+      {
+        "heading": "What is tender handover?",
+        "paragraphs": [
+          "Tender handover is the point after award when the estimating team passes a won job to the people who will deliver it. It covers the approved estimate, the contract BOQ, the pricing assumptions, supplier and subcontractor quotations, and every question that is still open.",
+          "A tender handover meeting usually brings together the estimator, the project manager, procurement, the commercial team and finance. The checklist below covers what each of them needs before the first order is placed."
+        ]
+      },
       {
         "heading": "Treat handover as a decision point",
         "paragraphs": [
@@ -257,6 +264,13 @@
     ],
     "sections": [
       {
+        "heading": "ما المقصود بتسليم العطاء؟",
+        "paragraphs": [
+          "تسليم العطاء هو المرحلة التي تلي الترسية، حين ينقل فريق التقدير المشروع إلى الفريق الذي سينفذه. يشمل التسليم الدراسة المعتمدة وجدول كميات العقد وافتراضات التسعير وعروض الموردين ومقاولي الباطن وكل سؤال لم يُحسم بعد.",
+          "يجمع اجتماع التسليم عادة مهندس التقدير ومدير المشروع والمشتريات والفريق التجاري والمالية. توضح القائمة التالية ما يحتاجه كل منهم قبل إصدار أول أمر شراء."
+        ]
+      },
+      {
         "heading": "عامل التسليم كنقطة قرار",
         "paragraphs": [
           "مجلد ملفات العطاء ليس تسليماً كاملاً بمفرده. اجمع التقدير والتنفيذ والمشتريات والشؤون التجارية والمالية حول أساس الترسية نفسه. وضح ما قُبل وما تغير أثناء التفاوض والافتراضات التي بقيت مفتوحة. يحتاج كل موضوع غير محسوم إلى مسؤول وموعد مراجعة، حتى لا ينتقل إلى الموقع كأنه حقيقة متفق عليها.",
@@ -315,8 +329,8 @@
   },
   {
     "slug": "construction-budget-commitment-actual-forecast",
-    "title": "Budget, commitment, actual and forecast",
-    "metaDescription": "Understand construction budget, committed cost, posted actuals and forecast final cost, with a worked example that avoids double counting.",
+    "title": "Budget vs commitment vs actual cost in construction",
+    "metaDescription": "What committed cost means in construction, how it differs from budget, actual and forecast final cost, and a worked example that avoids double counting.",
     "lead": "A project can be within its purchasing budget and still be heading for a loss. It can also show low posted costs while substantial work has already been received. A useful cost review separates the approved allowance, commitments, actual costs and the latest forecast, then explains how the numbers connect.",
     "readingMinutes": 4,
     "language": "en",
@@ -334,6 +348,12 @@
       }
     ],
     "sections": [
+      {
+        "heading": "What is committed cost in construction?",
+        "paragraphs": [
+          "Committed cost is money the project has already agreed to spend through purchase orders and subcontracts, whether or not the bill has arrived. The budget is what you are allowed to spend, actual cost is what has been posted, and the forecast is what the work is expected to cost by the end."
+        ]
+      },
       {
         "heading": "Give each number a specific job",
         "paragraphs": [
@@ -412,6 +432,12 @@
       }
     ],
     "sections": [
+      {
+        "heading": "ما المقصود بالتكلفة الملتزم بها؟",
+        "paragraphs": [
+          "التكلفة الملتزم بها هي مبالغ اتفق المشروع على إنفاقها من خلال أوامر الشراء وعقود مقاولي الباطن، سواء وصلت فاتورتها أم لا. الميزانية هي المسموح بإنفاقه، والتكلفة الفعلية هي ما رُحِّل، والتوقع هو ما يُنتظر أن يكلفه العمل عند اكتماله."
+        ]
+      },
       {
         "heading": "حدد وظيفة كل رقم",
         "paragraphs": [
@@ -1076,10 +1102,16 @@
   {
     "slug": "progress-payment-certificates",
     "language": "en",
-    "title": "Progress payment certificates: cumulative to net",
-    "metaDescription": "Prepare a progress payment certificate from cumulative quantities, prior approvals and contract deductions, with a fictional gross-to-net example.",
+    "title": "Progress payment certificate: how to prepare one",
+    "metaDescription": "What a progress payment certificate is and how to prepare one from cumulative quantities, prior approvals and deductions, with a gross-to-net example.",
     "lead": "The current payment claim is easier to explain when it starts with work measured to date and shows what has already been certified. A clean certificate separates cumulative quantity, the current period, contractual deductions and the invoice finance will post. That separation makes the review useful to project and accounts teams.",
     "sections": [
+      {
+        "heading": "What is a progress payment certificate?",
+        "paragraphs": [
+          "A progress payment certificate, also called an interim payment certificate or IPC, states the value of work accepted up to a date and the amount due for the current period. It starts from cumulative measured quantities, takes off what was certified before, then applies retention, advance recovery and any other deduction the contract allows."
+        ]
+      },
       {
         "heading": "Agree the assessment basis and cut-off",
         "paragraphs": [
@@ -1159,6 +1191,12 @@
     "metaDescription": "أعد مستخلص الدفعة المرحلية من الكميات التراكمية والاعتمادات السابقة والاستقطاعات، مع مثال خيالي لتسوية الإجمالي والصافي.",
     "lead": "تسهل مراجعة المطالبة الحالية حين تبدأ بالأعمال المقاسة حتى التاريخ وتوضح ما سبق اعتماده. يفصل المستخلص الواضح الكمية التراكمية وحركة الفترة والاستقطاعات والفاتورة التي سترحلها المالية. بذلك يستطيع فريق المشروع والحسابات تفسير الرقم نفسه من مصدره.",
     "sections": [
+      {
+        "heading": "ما هو المستخلص المرحلي؟",
+        "paragraphs": [
+          "المستخلص المرحلي، أو مستخلص الدفعة الجارية، مستند يبين قيمة الأعمال المقبولة حتى تاريخ محدد والمبلغ المستحق عن الفترة الحالية. يبدأ من الكميات التراكمية المقاسة، ثم يُخصم ما سبق اعتماده، وتُطبَّق بعده المحتجزات واسترداد الدفعة المقدمة وأي استقطاع آخر يسمح به العقد."
+        ]
+      },
       {
         "heading": "حدد أساس التقييم وتاريخ القطع",
         "paragraphs": [
