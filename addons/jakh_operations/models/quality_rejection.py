@@ -719,8 +719,8 @@ class StockPicking(models.Model):
     _inherit = 'stock.picking'
 
     jakh_check_ids = fields.One2many('jakh.quality.check', 'picking_id', string='Quality checks', readonly=True)
-    jakh_check_count = fields.Integer(compute='_compute_jakh_checks')
-    jakh_check_waiting = fields.Integer(compute='_compute_jakh_checks')
+    jakh_check_count = fields.Integer('Quality checks', compute='_compute_jakh_checks')
+    jakh_check_waiting = fields.Integer('Checks to complete', compute='_compute_jakh_checks')
 
     @api.depends('jakh_check_ids.state')
     def _compute_jakh_checks(self):

@@ -91,6 +91,9 @@ msgid "Panel mark"
 msgstr "رمز اللوح"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__width_mm
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_piece__width_mm
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__width_mm
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__width_mm
 msgid "Width (mm)"
 msgstr "العرض (مم)"
@@ -107,6 +110,10 @@ msgid "Total area (m²)"
 msgstr "المساحة الإجمالية (م²)"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__production_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_use__production_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_check__production_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_rejection__production_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__production_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__production_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_part__production_id
@@ -116,6 +123,7 @@ msgid "Production order"
 msgstr "أمر الإنتاج"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__design_approved_by
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__approved_by
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_revision__approved_by
 msgid "Approved by"
@@ -132,6 +140,7 @@ msgid "Inspection reference"
 msgstr "مرجع الفحص"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__state
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__state
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.release_search
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__state
@@ -223,6 +232,8 @@ msgid "Fabrication releases"
 msgstr "أذونات التصنيع"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__release_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__release_id
 #: model:ir.model,name:jakh_manufacturing.model_jakh_fabrication_release
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_inspection__release_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_installation__release_id
@@ -416,6 +427,7 @@ msgid "Receive the component order before inspection."
 msgstr "استلم طلبية المكونات قبل الفحص."
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__lot_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_inspection__lot_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_lot__lot_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_measurement__lot_id
@@ -464,6 +476,8 @@ msgid "Pending inspection"
 msgstr "بانتظار الفحص"
 
 #. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/quality.py:0
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__rejected
 msgid "Rejected units"
 msgstr "الوحدات المرفوضة"
@@ -678,6 +692,14 @@ msgid "Supply the workshop record before release."
 msgstr "أدخل سجل الورشة قبل الإفراج."
 
 #. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__project_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__project_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__project_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.concession_search
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_search
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.demand_form
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.demand_list
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.release_form
@@ -737,6 +759,19 @@ msgid "Unit"
 msgstr "الوحدة"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__company_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__company_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan_line__company_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_reading__company_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__company_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__company_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__company_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__company_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_piece__company_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__company_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__company_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__company_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_use__company_id
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.demand_form
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.demand_list
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_demand__company_id
@@ -787,12 +822,14 @@ msgid "Work breakdown"
 msgstr "هيكل تجزئة العمل"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__tested_by
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.release_form
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.measurement_list
 msgid "Recorded by"
 msgstr "سجله"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__tested_at
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.release_form
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.measurement_list
 msgid "Recorded on"
@@ -1059,6 +1096,7 @@ msgid "Mould reference"
 msgstr "مرجع القالب"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__cast_at
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__cast_at
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__cast_at
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_workshop__cast_at
@@ -1265,6 +1303,8 @@ msgid "Lift recall hold"
 msgstr "رفع حجز الاستدعاء"
 
 #. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_form
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_form
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.recall_form
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.custody_form
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.notice_form
@@ -1424,6 +1464,29 @@ msgid "Purchase entries"
 msgstr "قيود المشتريات"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan_line__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_reading__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_piece__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_use__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_labelled__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_request__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_check__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_cost__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_point__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_recovery__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_recovery_line__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_rejection__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_workshop_screen__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_stock_rule__id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_ir_access__id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_ir_actions_report__id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_boq_location_budget__id
@@ -1507,6 +1570,19 @@ msgid "Checked Lines"
 msgstr "البنود المفحوصة"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__create_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__create_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan_line__create_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_reading__create_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__create_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__create_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__create_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__create_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_piece__create_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__create_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__create_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__create_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_use__create_date
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_demand__create_date
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_inspection__create_date
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_installation__create_date
@@ -1543,6 +1619,8 @@ msgid "Created on"
 msgstr "أنشئ في"
 
 #. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__cause
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.replacement_search
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__cause
@@ -1553,6 +1631,12 @@ msgid "Cause"
 msgstr "سبب الخلل"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__message_needaction_counter
@@ -1570,6 +1654,12 @@ msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_curing__message_needaction_counter
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_curing_plan__message_needaction_counter
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_concession__message_needaction_counter
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_cutting__message_needaction_counter
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_tool__message_needaction_counter
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_tool_service__message_needaction_counter
 #: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_release__message_needaction_counter
 #: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_replacement__message_needaction_counter
 #: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_scrap__message_needaction_counter
@@ -1587,6 +1677,12 @@ msgid "Number of messages requiring action"
 msgstr "عدد الرسائل التي تتطلب إجراء"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__message_needaction
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__message_needaction
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__message_needaction
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__message_needaction
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__message_needaction
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__message_needaction
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__message_needaction
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__message_needaction
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__message_needaction
@@ -1604,6 +1700,12 @@ msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_curing__message_needaction
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_curing_plan__message_needaction
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_concession__message_needaction
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_cutting__message_needaction
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_tool__message_needaction
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_tool_service__message_needaction
 #: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_release__message_needaction
 #: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_replacement__message_needaction
 #: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_scrap__message_needaction
@@ -1621,6 +1723,29 @@ msgid "If checked, new messages require your attention."
 msgstr "إذا كان محدداً، فهناك رسائل جديدة تحتاج إلى انتباهك."
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan_line__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_reading__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_piece__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_use__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_labelled__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_request__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_check__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_cost__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_point__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_recovery__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_recovery_line__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_rejection__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_workshop_screen__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_stock_rule__display_name
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_ir_access__display_name
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_ir_actions_report__display_name
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_boq_location_budget__display_name
@@ -1700,6 +1825,19 @@ msgid "Units to replace"
 msgstr "الوحدات المطلوب استبدالها"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__write_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__write_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan_line__write_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_reading__write_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__write_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__write_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__write_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__write_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_piece__write_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__write_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__write_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__write_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_use__write_date
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_demand__write_date
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_inspection__write_date
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_installation__write_date
@@ -1736,6 +1874,12 @@ msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__message_partner_ids
@@ -1753,6 +1897,19 @@ msgid "Followers (Partners)"
 msgstr "المتابعون (الشركاء)"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__write_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__write_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan_line__write_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_reading__write_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__write_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__write_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__write_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__write_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_piece__write_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__write_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__write_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__write_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_use__write_uid
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_demand__write_uid
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_inspection__write_uid
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_installation__write_uid
@@ -1789,6 +1946,12 @@ msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__message_has_error_counter
@@ -1806,6 +1969,12 @@ msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_curing__message_has_error_counter
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_curing_plan__message_has_error_counter
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_concession__message_has_error_counter
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_cutting__message_has_error_counter
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_tool__message_has_error_counter
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_tool_service__message_has_error_counter
 #: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_release__message_has_error_counter
 #: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_replacement__message_has_error_counter
 #: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_scrap__message_has_error_counter
@@ -1823,6 +1992,19 @@ msgid "Number of messages with delivery error"
 msgstr "عدد الرسائل التي تعذر تسليمها"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__create_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__create_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan_line__create_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_reading__create_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__create_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__create_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__create_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__create_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_piece__create_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__create_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__create_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__create_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_use__create_uid
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_demand__create_uid
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_inspection__create_uid
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_installation__create_uid
@@ -1859,6 +2041,7 @@ msgid "Created by"
 msgstr "أنشئ بواسطة"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__decided_by
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__decided_by
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__decided_by
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_rework__decided_by
@@ -1869,6 +2052,12 @@ msgid "Decided by"
 msgstr "صاحب القرار"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__message_follower_ids
@@ -1891,6 +2080,12 @@ msgid "Uom"
 msgstr "وحدة القياس"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__message_attachment_count
@@ -1914,6 +2109,12 @@ msgid "Signature"
 msgstr "بصمة الإصدار"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__message_is_follower
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__message_is_follower
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__message_is_follower
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__message_is_follower
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__message_is_follower
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__message_is_follower
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__message_is_follower
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__message_is_follower
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__message_is_follower
@@ -1937,6 +2138,12 @@ msgid "Rejection"
 msgstr "قرار الرفض"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__message_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__message_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__message_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__message_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__message_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__message_ids
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__message_ids
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__message_ids
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__message_ids
@@ -1954,6 +2161,12 @@ msgid "Messages"
 msgstr "الرسائل"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__message_has_error
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__message_has_error
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__message_has_error
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__message_has_error
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__message_has_error
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__message_has_error
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__message_has_error
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__message_has_error
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__message_has_error
@@ -1971,6 +2184,18 @@ msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسالة"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_curing__message_has_error
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_curing__message_has_sms_error
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_curing_plan__message_has_error
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_curing_plan__message_has_sms_error
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_concession__message_has_error
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_concession__message_has_sms_error
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_cutting__message_has_error
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_cutting__message_has_sms_error
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_tool__message_has_error
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_tool__message_has_sms_error
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_tool_service__message_has_error
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_tool_service__message_has_sms_error
 #: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_release__message_has_error
 #: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_release__message_has_sms_error
 #: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_replacement__message_has_error
@@ -2001,6 +2226,7 @@ msgid "If checked, some messages have a delivery error."
 msgstr "إذا كان محدداً، فقد تعذر تسليم بعض الرسائل."
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__decision_note
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__decision_note
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__decision_note
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_rework__decision_note
@@ -2023,6 +2249,12 @@ msgid "Currency"
 msgstr "العملة"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__message_has_sms_error
@@ -2059,6 +2291,12 @@ msgid "WBS"
 msgstr "هيكل تجزئة العمل"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__rating_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__rating_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__rating_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__rating_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__rating_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__rating_ids
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__rating_ids
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__rating_ids
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__rating_ids
@@ -2081,6 +2319,12 @@ msgid "Recall Log"
 msgstr "سجل الاستدعاء"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__has_message
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__has_message
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__has_message
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__has_message
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__has_message
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__has_message
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__has_message
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_replacement__has_message
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__has_message
@@ -2098,6 +2342,8 @@ msgid "Has Message"
 msgstr "يحتوي على رسالة"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_piece__sequence
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__sequence
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_recall__sequence
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_criterion__sequence
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_rework_step__sequence
@@ -2129,6 +2375,11 @@ msgid "Handling or storage"
 msgstr "المناولة أو التخزين"
 
 #. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__product_id
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_search
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.job_card
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_replacement__cause__material
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_scrap__cause__material
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_rework_material__product_id
@@ -2138,6 +2389,7 @@ msgid "Material"
 msgstr "المواد"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__mrp_bom__design_state__approved
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_replacement__state__approved
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.replacement_search
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_rework__state__approved
@@ -2161,6 +2413,7 @@ msgid "Drawing or specification"
 msgstr "المخطط أو المواصفات"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_concession__state__refused
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_replacement__state__refused
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_scrap__state__refused
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_rework__state__refused
@@ -2170,6 +2423,7 @@ msgid "Refused"
 msgstr "مرفوض"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_tool__kind__other
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_replacement__cause__other
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_scrap__cause__other
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_reversal__cause__other
@@ -2356,6 +2610,7 @@ msgid "Scrap records"
 msgstr "سجلات الإتلاف"
 
 #. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.job_card
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__quantity
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_custody__quantity
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_custody_receipt__quantity
@@ -2386,6 +2641,9 @@ msgid "Posted scrap cost"
 msgstr "تكلفة الإتلاف المرحّلة"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_reading__note
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__note
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_waste__note
 msgid "Remarks"
 msgstr "ملاحظات"
@@ -2434,6 +2692,9 @@ msgid "Collected on"
 msgstr "تاريخ الاستلام"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__product_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__product_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_use__product_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__product_id
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.scrap_search
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_adjustment_line__product_id
@@ -2473,6 +2734,9 @@ msgid "Carrier permit reference"
 msgstr "مرجع تصريح الناقل"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__lot_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__lot_id
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_search
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__lot_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_custody__lot_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_notice_line__lot_id
@@ -2516,6 +2780,7 @@ msgid "Waste type"
 msgstr "نوع المخلفات"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__choice_lots
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__choice_lots
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_lot__choice_lots
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_measurement__choice_lots
@@ -2547,6 +2812,7 @@ msgid "Taken from"
 msgstr "أُخذ من"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_rejection__waste_ids
 #: model:ir.actions.act_window,name:jakh_manufacturing.action_waste
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__waste_ids
 #: model:ir.ui.menu,name:jakh_manufacturing.menu_waste
@@ -2596,6 +2862,8 @@ msgid "Default unit of measure used for all stock operations."
 msgstr "وحدة القياس الافتراضية المستخدمة لجميع عمليات المخزون."
 
 #. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__note
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_stoppage__note
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_reversal__note
@@ -2608,6 +2876,10 @@ msgid "Cables and pipes"
 msgstr "كابلات وأنابيب"
 
 #. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/cutting.py:0
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__is_offcut
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__is_offcut
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_scrap__kind__offcut
 msgid "Offcut"
 msgstr "بقايا قص"
@@ -2686,6 +2958,9 @@ msgid "Concrete"
 msgstr "خرسانة"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_curing__state__cancelled
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_cutting__state__cancelled
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_tool_service__state__cancelled
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_waste__state__cancelled
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_rework__state__cancelled
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_custody__state__cancelled
@@ -2811,6 +3086,7 @@ msgid "This stock has a value. Finance chooses who bears the cost and posts the 
 msgstr "لهذا المخزون قيمة. تحدد المالية من يتحمل التكلفة وترحّل الإتلاف."
 
 #. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.concession_form
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.scrap_form
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.reversal_list
 msgid "Requested by"
@@ -3226,6 +3502,7 @@ msgid "Review the sales permissions on manufacturing orders before continuing."
 msgstr "راجع صلاحيات المبيعات على أوامر الإنتاج قبل المتابعة."
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__design_submitted_by
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__submitted_by
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_revision__submitted_by
 msgid "Submitted by"
@@ -3402,6 +3679,8 @@ msgid "Lot records"
 msgstr "سجلات الدفعات"
 
 #. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_stoppage__loss_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_substitution__reason
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.stoppage_search
@@ -3648,6 +3927,7 @@ msgid "Rework cost"
 msgstr "تكلفة إعادة العمل"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__design_approved_at
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__approved_on
 msgid "Approved on"
 msgstr "تاريخ الاعتماد"
@@ -3668,6 +3948,9 @@ msgid "In other batches"
 msgstr "في دفعات أخرى"
 
 #. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_request__production_ids
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_revision__order_ids
 msgid "Production orders"
 msgstr "أوامر الإنتاج"
@@ -3719,6 +4002,12 @@ msgid "Units planned"
 msgstr "الوحدات المخططة"
 
 #. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__workcenter_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_check__workcenter_id
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.job_card
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_search
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_load__workcenter_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_rework_step__workcenter_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_stoppage__workcenter_id
@@ -3749,6 +4038,7 @@ msgid "Earlier requisitions"
 msgstr "طلبات شراء سابقة"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__units
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_part__quantity
 msgid "Units to make"
 msgstr "الوحدات المطلوب تصنيعها"
@@ -3849,6 +4139,7 @@ msgid "Repair operations"
 msgstr "عمليات الإصلاح"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_use__units
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_part__done
 msgid "Units made"
 msgstr "الوحدات المنجزة"
@@ -3902,6 +4193,10 @@ msgid "Component move"
 msgstr "حركة المكوّن"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__workorder_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_use__workorder_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_check__workorder_id
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.job_card
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_rework_step__name
 msgid "Operation"
 msgstr "العملية"
@@ -3998,6 +4293,8 @@ msgid "This work centre is already stopped."
 msgstr "مركز العمل هذا متوقف بالفعل."
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_cutting__state__released
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_search
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.rework_search
 msgid "In the workshop"
 msgstr "في الورشة"
@@ -4127,6 +4424,7 @@ msgid "Components not inspected"
 msgstr "مكونات لم تُفحص"
 
 #. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.quality_check_search_workshop
 #: model:ir.ui.menu,name:jakh_manufacturing.menu_workshop
 msgid "Workshop"
 msgstr "الورشة"
@@ -4687,6 +4985,7 @@ msgid "What the posted stock movements are worth now."
 msgstr "القيمة الحالية لحركات المخزون المرحّلة."
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_cost__kind
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_adjustment_line__kind
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cost__kind
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cost_search
@@ -4778,6 +5077,7 @@ msgid "Left in work in progress"
 msgstr "المتبقي في الإنتاج تحت التشغيل"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_cutting__state__draft
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_adjustment__state__draft
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.adjustment_search
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_custody__state__draft
@@ -5165,6 +5465,8 @@ msgid "Losses waiting for Finance"
 msgstr "خسائر بانتظار المالية"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_tool_service__result__retire
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_form
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_notice_line__decision__remove
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.notice_line_form
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.notice_line_list
@@ -5261,6 +5563,7 @@ msgid "Completed order"
 msgstr "الأمر المكتمل"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__decided_at
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_notice_line__decided_on
 msgid "Decided on"
 msgstr "تاريخ القرار"
@@ -5339,6 +5642,7 @@ msgid "Lots taken back"
 msgstr "الدفعات المستردة"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__quantity
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_reversal__quantity
 msgid "Units"
 msgstr "الوحدات"
@@ -5441,6 +5745,7 @@ msgid "Stock from other batches"
 msgstr "مخزون من دفعات تصنيع أخرى"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__closed_by
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_notice__closed_by
 msgid "Closed by"
 msgstr "أغلقه"
@@ -5540,6 +5845,7 @@ msgid "Overdue"
 msgstr "متأخر"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__closed_at
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_notice__closed_on
 msgid "Closed on"
 msgstr "تاريخ الإغلاق"
@@ -5563,6 +5869,8 @@ msgid "IAS 2 keeps abnormal cost out of stock. Applies to rework orders approved
 msgstr "يُبقي معيار المحاسبة الدولي 2 التكلفة غير العادية خارج المخزون. ينطبق على أوامر إعادة العمل المعتمدة من الآن فصاعداً."
 
 #. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_notice__reason
 msgid "What is wrong"
 msgstr "موضع الخلل"
@@ -5606,6 +5914,7 @@ msgid "Units given to other batches"
 msgstr "وحدات مُنحت لدفعات تصنيع أخرى"
 
 #. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_rejection__decision
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_notice_line__decision
 msgid "Decision"
 msgstr "القرار"
@@ -5630,6 +5939,8 @@ msgid "Receiving inspection"
 msgstr "فحص الاستلام"
 
 #. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_notice_line__on_hand
 msgid "In stock"
 msgstr "في المخزون"
@@ -5884,6 +6195,7 @@ msgid "Approve sharing"
 msgstr "اعتماد المشاركة"
 
 #. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.concession_form
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.reversal_form
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.transfer_form
 msgid "Refuse"
@@ -6481,6 +6793,7 @@ msgstr "الوحدات المقبولة والمرفوضة حسب الشهر"
 
 #. module: jakh_manufacturing
 #. odoo-python
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__mrp_workorder__quality_state__passed
 #: code:addons/jakh_manufacturing/workboard.py:0
 msgid "Passed"
 msgstr "مقبولة"
@@ -6972,3 +7285,2713 @@ msgstr "ما زالت مواد من دفعة التصنيع هذه لدى مقا
 #: model:ir.model,name:jakh_manufacturing.model_jakh_project_stock
 msgid "Stock kept for projects"
 msgstr "المخزون المحفوظ للمشاريع"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.js:0
+msgid "%(done)s of %(planned)s minutes"
+msgstr "%(done)s من %(planned)s دقيقة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/quality.py:0
+msgid "%(goods)s, at %(places)s"
+msgstr "%(goods)s، في %(places)s"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/quality.py:0
+msgid ""
+"%(operation)s of %(order)s must pass its quality check before it is "
+"finished."
+msgstr "يجب أن تجتاز %(operation)s في %(order)s فحص الجودة قبل إنهائها."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/quality.py:0
+msgid "%(product)s: these goods contained only %(most)s %(unit)s."
+msgstr "%(product)s: احتوت هذه البضاعة على %(most)s %(unit)s فقط."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+msgid "%(quantity)s %(unit)s are made in the workshop with order %(order)s."
+msgstr "يُصنع %(quantity)s %(unit)s في الورشة بالأمر %(order)s."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "%(test)s of %(record)s is below the strength that is needed."
+msgstr "نتيجة %(test)s في %(record)s أقل من المقاومة المطلوبة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/tooling.py:0
+msgid "%(tool)s is not made for %(product)s."
+msgstr "%(tool)s غير مخصص لـ %(product)s."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.js:0
+msgid "%s is chosen."
+msgstr "تم اختيار %s."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/tooling.py:0
+msgid "%s is not ready for use."
+msgstr "%s غير جاهز للاستخدام."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/tooling.py:0
+msgid "%s needs its service first."
+msgstr "يحتاج %s إلى الصيانة أولاً."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/tooling.py:0
+msgid "%s still holds a unit that cures. Take that unit out first."
+msgstr "لا يزال %s يحمل وحدة قيد المعالجة. أخرج تلك الوحدة أولاً."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid ". Expected back:"
+msgstr ". العودة المتوقعة:"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_workshop_checks
+msgid ""
+"A check starts when an operation starts, or when goods are finished, if a "
+"quality control point covers them."
+msgstr ""
+"يبدأ الفحص عند بدء العملية أو عند اكتمال البضاعة، إذا شملتها نقطة مراقبة "
+"جودة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "A curing record starts when a casting operation is finished."
+msgstr "يبدأ سجل المعالجة عند إنهاء عملية الصب."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_mrp_routing_workcenter__curing_plan_id
+msgid "A curing record starts when this operation is finished."
+msgstr "يبدأ سجل المعالجة عند إنهاء هذه العملية."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "A photo is needed. Open the full check to add it."
+msgstr "تلزم صورة. افتح الفحص الكامل لإضافتها."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/cutting.py:0
+msgid "A plan that went to the workshop is kept."
+msgstr "تُحفظ الخطة التي أُرسلت إلى الورشة."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_curings
+msgid ""
+"A record starts when a casting operation with a curing schedule is finished."
+msgstr "يبدأ السجل عند إنهاء عملية صب لها جدول معالجة."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_cutting__keep_mm
+msgid "A shorter rest is waste."
+msgstr "القطعة المتبقية الأقصر تُعد مخلفات."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+msgid "A standard design makes a product that is kept in stock."
+msgstr "التصميم القياسي ينتج منتجاً يُحفظ في المخزون."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_form
+msgid "A unit is still curing in this mould."
+msgstr "لا تزال وحدة قيد المعالجة في هذا القالب."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/quality.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.concession_form
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.release_form_concession
+msgid "Accept as it is"
+msgstr "قبول الوحدة كما هي"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.concession_form
+msgid "Accept this unit although it differs from the drawing?"
+msgstr "هل تقبل هذه الوحدة رغم اختلافها عن المخطط؟"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_concession__state__approved
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.concession_search
+msgid "Accepted as it is"
+msgstr "مقبولة كما هي"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Accepted:"
+msgstr "المقبول:"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__active
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__activity_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__activity_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__activity_exception_decoration
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__activity_exception_decoration
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__activity_plans_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__activity_plans_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط النشاط"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__activity_state
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__activity_state
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__activity_type_icon
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__activity_type_icon
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_form
+msgid "Add offcuts from stock"
+msgstr "إضافة بقايا القص من المخزون"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+msgid "Add the components first."
+msgstr "أضف المكونات أولاً."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_designs
+msgid ""
+"Add the products that the workshop makes to order or keeps in stock. The "
+"technical office approves each design once."
+msgstr ""
+"أضف المنتجات التي تصنعها الورشة حسب الطلب أو تحفظها في المخزون. يعتمد المكتب"
+" الفني كل تصميم مرة واحدة."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan_line__age_days
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__age_days
+msgid "Age (days)"
+msgstr "العمر بالأيام"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "All operations"
+msgstr "كل العمليات"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_curing_plans
+msgid ""
+"An engineer writes how long a unit cures and which strength it needs. Then "
+"choose the schedule on the casting operation."
+msgstr ""
+"يحدد المهندس مدة معالجة الوحدة والمقاومة المطلوبة. ثم اختر الجدول في عملية "
+"الصب."
+
+#. module: jakh_manufacturing
+#: model:ir.model.constraint,message:jakh_manufacturing.constraint_jakh_fabrication_tool_code
+msgid "Another mould or tool has this number."
+msgstr "هذا الرقم مستخدم لقالب أو أداة أخرى."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+msgid "Approve a standard design"
+msgstr "اعتماد تصميم قياسي"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.bom_form_method
+msgid "Approve the design"
+msgstr "اعتماد التصميم"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+msgid "Approve the site demand before it is made in the workshop."
+msgstr "اعتمد طلب الموقع قبل تصنيعه في الورشة."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.quality_check_search_workshop
+msgid "Arriving goods"
+msgstr "البضاعة الواصلة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_tool__life
+msgid "As given by the maker or the responsible engineer."
+msgstr "كما حدده الصانع أو المهندس المسؤول."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Back"
+msgstr "رجوع"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_fabrication_cutting_bar
+msgid "Bar or sheet in a cutting plan"
+msgstr "قضيب أو لوح في خطة القص"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_fabrication_cutting_stock
+msgid "Bar or sheet to cut from"
+msgstr "قضيب أو لوح للقص منه"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_cutting__kind__bar
+msgid "Bars and profiles"
+msgstr "القضبان والمقاطع"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__stock_ids
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_form
+msgid "Bars or sheets to use"
+msgstr "القضبان أو الألواح المستخدمة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_curing_plan_line__needed_for__deliver
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_curing_test__needed_for__deliver
+msgid "Before it is delivered"
+msgstr "قبل تسليمها"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_curing_plan_line__needed_for__lift
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_curing_test__needed_for__lift
+msgid "Before it is lifted or accepted"
+msgstr "قبل رفعها أو قبولها"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_curing_plan_line__needed_for__strip
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_curing_test__needed_for__strip
+msgid "Before it leaves the mould"
+msgstr "قبل خروجها من القالب"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_request__in_production
+msgid "Being made"
+msgstr "قيد التصنيع"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__mrp_bom__design_state__draft
+msgid "Being prepared"
+msgstr "قيد الإعداد"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_tool__state__service
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_search
+msgid "Being serviced"
+msgstr "قيد الصيانة"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_form
+msgid "Calculate again"
+msgstr "إعادة الحساب"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_form
+msgid "Calculate the plan"
+msgstr "حساب الخطة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__evidence_ids
+msgid "Calculations and photos"
+msgstr "الحسابات والصور"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__can_approve_design
+msgid "Can Approve Design"
+msgstr "يمكنه اعتماد التصميم"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_request__can_be_made
+msgid "Can Be Made"
+msgstr "يمكن تصنيعه"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__can_decide
+msgid "Can Decide"
+msgstr "يمكنه البتّ"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_form
+msgid ""
+"Cancel this curing record? Do this only for a unit that was scrapped or "
+"never cast."
+msgstr "هل تلغي سجل المعالجة هذا؟ افعل ذلك فقط لوحدة أُتلفت أو لم تُصب."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.bom_form_method
+msgid "Change the design"
+msgstr "تغيير التصميم"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Choose"
+msgstr "اختر"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/quality.py:0
+msgid "Choose a lot of this batch that has no final decision yet."
+msgstr "اختر دفعة من هذه الكمية لم يصدر بشأنها قرار نهائي بعد."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/waste.py:0
+msgid ""
+"Choose rejected goods of this project that were thrown away or recycled and "
+"are not on another transfer."
+msgstr ""
+"اختر بضاعة مرفوضة من هذا المشروع تم التخلص منها أو إعادة تدويرها وليست في "
+"نقل آخر."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/screen.py:0
+msgid "Choose start, pause or finish."
+msgstr "اختر البدء أو الإيقاف المؤقت أو الإنهاء."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/tooling.py:0
+msgid "Choose the mould or tool for %s first."
+msgstr "اختر أولاً القالب أو الأداة لعملية %s."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Choose the mould or tool, or scan its label."
+msgstr "اختر القالب أو الأداة، أو امسح ملصقها."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+msgid "Choose the product variant that is kept in stock."
+msgstr "اختر متغير المنتج الذي يُحفظ في المخزون."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "Close this curing record"
+msgstr "إغلاق سجل المعالجة هذا"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/quality.py:0
+msgid "Concession for %s"
+msgstr "قبول استثنائي لـ %s"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__condition
+msgid "Conditions"
+msgstr "الشروط"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__mrp_workorder__quality_state__failed
+msgid "Correct it, then check again"
+msgstr "صحّحه ثم أعد الفحص"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_quality_cost
+msgid "Cost of poor quality"
+msgstr "تكلفة ضعف الجودة"
+
+#. module: jakh_manufacturing
+#: model:jakh.report.catalogue,purpose:jakh_manufacturing.report_w07
+msgid "Cube and strength tests that are due, late, passed or failed."
+msgstr ""
+"اختبارات المكعبات والمقاومة المستحقة أو المتأخرة أو الناجحة أو الراسبة."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__cure_until
+msgid "Cure until"
+msgstr "المعالجة حتى"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_curing__state__done
+msgid "Cured"
+msgstr "اكتملت المعالجة"
+
+#. module: jakh_manufacturing
+#: model:ir.actions.act_window,name:jakh_manufacturing.action_curings
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_reading__curing_id
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_curing__state__curing
+#: model:ir.ui.menu,name:jakh_manufacturing.menu_curing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_search
+msgid "Curing"
+msgstr "المعالجة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "Curing ends on %s"
+msgstr "تنتهي المعالجة في %s"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_form
+msgid "Curing is complete"
+msgstr "اكتملت المعالجة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "Curing is not complete yet."
+msgstr "لم تكتمل المعالجة بعد."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__place
+msgid "Curing place"
+msgstr "مكان المعالجة"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_curing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__curing_id
+msgid "Curing record"
+msgstr "سجل المعالجة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_workorder__curing_ids
+msgid "Curing records"
+msgstr "سجلات المعالجة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "Curing records are kept as evidence."
+msgstr "تُحفظ سجلات المعالجة كدليل."
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_curing_plan
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__plan_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_routing_workcenter__curing_plan_id
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_search
+msgid "Curing schedule"
+msgstr "جدول المعالجة"
+
+#. module: jakh_manufacturing
+#: model:ir.actions.act_window,name:jakh_manufacturing.action_curing_plans
+#: model:ir.ui.menu,name:jakh_manufacturing.menu_curing_plans
+msgid "Curing schedules"
+msgstr "جداول المعالجة"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_curing_reading
+msgid "Curing temperature"
+msgstr "درجة حرارة المعالجة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__summary
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_cutting__state__done
+msgid "Cut"
+msgstr "تم القص"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_form
+msgid "Cut as planned"
+msgstr "تم القص حسب الخطة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__done_by
+msgid "Cut by"
+msgstr "قصّه"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_sheet
+msgid "Cut by: ______________________   Date: ______________"
+msgstr "قصّه: ______________________   التاريخ: ______________"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__done_at
+msgid "Cut on"
+msgstr "تاريخ القص"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__cuts
+msgid "Cuts"
+msgstr "عمليات القص"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__loss_total
+msgid "Cuts and waste (mm or m²)"
+msgstr "القص والمخلفات (مم أو م²)"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+#: model:ir.actions.report,name:jakh_manufacturing.print_cutting
+#: model:ir.model,name:jakh_manufacturing.model_jakh_fabrication_cutting
+msgid "Cutting plan"
+msgstr "خطة القص"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_sheet
+msgid "Cutting plan ·"
+msgstr "خطة القص ·"
+
+#. module: jakh_manufacturing
+#: model:ir.actions.act_window,name:jakh_manufacturing.action_cuttings
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__cutting_ids
+#: model:ir.ui.menu,name:jakh_manufacturing.menu_cuttings
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.release_form_workshop_tools
+msgid "Cutting plans"
+msgstr "خطط القص"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__cure_days
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__cure_days
+msgid "Days of curing"
+msgstr "أيام المعالجة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/tooling.py:0
+msgid "Describe the work and choose its result."
+msgstr "صف العمل واختر نتيجته."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/quality.py:0
+msgid "Describe what was corrected since the last check."
+msgstr "اكتب ما تم تصحيحه منذ آخر فحص."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.bom_search_method
+msgid "Designs waiting for approval"
+msgstr "تصاميم بانتظار الاعتماد"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_tool__kind__die
+msgid "Die or cutting tool"
+msgstr "قالب ضغط أو أداة قص"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_quality_recovery__kind__dismantle
+msgid "Dismantle"
+msgstr "تفكيك"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_scrap__route__dismantle
+msgid "Dismantle and keep usable parts"
+msgstr "تفكيك والاحتفاظ بالأجزاء الصالحة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/cutting.py:0
+msgid "Divide this list. One plan holds up to %s pieces."
+msgstr "قسّم هذه القائمة. تتسع الخطة الواحدة لغاية %s قطعة."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__stop_when_due
+msgid "Do not use it when a service is due"
+msgstr "لا تستخدمها عند استحقاق الصيانة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_tool_service__state__done
+msgid "Done"
+msgstr "منجز"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__done_by
+msgid "Done by"
+msgstr "نفّذه"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__done_on
+msgid "Done on"
+msgstr "نُفّذ في"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Drawing"
+msgstr "المخطط"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__design_reference
+msgid "Drawing or data sheet"
+msgstr "المخطط أو ورقة البيانات"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_quality_point__stage__operation
+msgid "During an operation in the workshop"
+msgstr "أثناء عملية في الورشة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__previous_id
+msgid "Earlier attempt"
+msgstr "محاولة سابقة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__mrp_bom__jakh_method__project
+msgid "Engineer to order: one design for one project"
+msgstr "هندسة حسب الطلب: تصميم واحد لمشروع واحد"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/screen.py:0
+msgid "Enter a number for %s."
+msgstr "أدخل رقماً لـ %s."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/cutting.py:0
+msgid "Enter how many of these offcuts there are."
+msgstr "أدخل عدد بقايا القص المتوفرة."
+
+#. module: jakh_manufacturing
+#: model:ir.model.constraint,message:jakh_manufacturing.constraint_jakh_curing_plan_line_numbers
+#: model:ir.model.constraint,message:jakh_manufacturing.constraint_jakh_fabrication_cutting_numbers
+#: model:ir.model.constraint,message:jakh_manufacturing.constraint_jakh_fabrication_cutting_piece_sizes
+#: model:ir.model.constraint,message:jakh_manufacturing.constraint_jakh_fabrication_cutting_stock_available
+#: model:ir.model.constraint,message:jakh_manufacturing.constraint_jakh_fabrication_cutting_stock_sizes
+#: model:ir.model.constraint,message:jakh_manufacturing.constraint_jakh_fabrication_tool_limits
+msgid "Enter positive numbers."
+msgstr "أدخل أرقاماً موجبة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/cutting.py:0
+msgid ""
+"Enter the sizes of sheet offcuts yourself. The stock holds only their area."
+msgstr "أدخل مقاسات بقايا الألواح بنفسك. يسجل المخزون مساحتها فقط."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "Enter the strength and the laboratory report."
+msgstr "أدخل المقاومة وتقرير المختبر."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/cutting.py:0
+msgid "Enter the width of every piece and every sheet."
+msgstr "أدخل عرض كل قطعة وكل لوح."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "Enter when the temperature was read."
+msgstr "أدخل وقت قراءة درجة الحرارة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "Enter when the unit was cast."
+msgstr "أدخل وقت صب الوحدة."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_form
+msgid ""
+"Enter zero for as many as needed. Offcuts are used first when that saves new"
+" material."
+msgstr ""
+"أدخل صفراً لاستخدام العدد اللازم. تُستخدم بقايا القص أولاً عندما يوفر ذلك "
+"مواد جديدة."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__life
+msgid "Expected life (uses)"
+msgstr "العمر المتوقع (عدد الاستخدامات)"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__file_ids
+msgid "Files"
+msgstr "الملفات"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__jakh_maximum
+msgid "Fill the stock up to"
+msgstr "تعبئة المخزون حتى"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Finish"
+msgstr "إنهاء"
+
+#. module: jakh_manufacturing
+#: model:ir.actions.act_window,name:jakh_manufacturing.action_first_pass
+#: model:ir.ui.menu,name:jakh_manufacturing.menu_first_pass
+#: model:jakh.report.catalogue,name:jakh_manufacturing.report_w06
+msgid "First-time pass rate"
+msgstr "نسبة النجاح من أول مرة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_quality_point__operation_name
+msgid "For example \"Welding\". Leave empty for every operation."
+msgstr "مثال: «اللحام». اتركه فارغاً لكل العمليات."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_concession__condition
+msgid "For example a location or a load where this unit may be used."
+msgstr "مثال: موقع أو حمل يمكن استخدام هذه الوحدة فيه."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_plan_form
+msgid "For example: C40 with steam"
+msgstr "مثال: C40 بالبخار"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_service_form
+msgid "For example: cleaned, new seals, size checked"
+msgstr "مثال: تنظيف، حشوات جديدة، تحقق من المقاس"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_form
+msgid "For example: column mould 600 × 600"
+msgstr "مثال: قالب عمود 600 × 600"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_form
+msgid "For example: frames for level 2"
+msgstr "مثال: إطارات الطابق 2"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_curing_plan_line__needed_for__record
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_curing_test__needed_for__record
+msgid "For the record only"
+msgstr "للتوثيق فقط"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_tools
+msgid ""
+"Give each mould a number and print its label. The system counts its uses and"
+" says when it needs a service."
+msgstr ""
+"أعطِ كل قالب رقماً واطبع ملصقه. يحسب النظام استخداماته ويخبرك متى يحتاج إلى "
+"الصيانة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+msgid "Give the drawing or data sheet that this product is made to."
+msgstr "حدد المخطط أو ورقة البيانات التي يُصنع هذا المنتج وفقها."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/quality.py:0
+msgid "Give the reason for the refusal."
+msgstr "اذكر سبب الرفض."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+msgid "Give the stock levels between which this product is kept."
+msgstr "حدد مستويات المخزون التي يُحفظ هذا المنتج بينها."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid ""
+"Give the strength that is needed. It comes from the responsible engineer."
+msgstr "حدد المقاومة المطلوبة. يحددها المهندس المسؤول."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/labels.py:0
+msgid "Give the units their numbers first. Then print the labels."
+msgstr "أعطِ الوحدات أرقامها أولاً، ثم اطبع الملصقات."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__highest
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__highest
+msgid "Highest temperature (°C)"
+msgstr "أعلى درجة حرارة (°م)"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/screen.py:0
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__occupied
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_search
+msgid "Holds a unit that cures"
+msgstr "يحمل وحدة قيد المعالجة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__strip_hours
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__strip_hours
+msgid "Hours in the mould"
+msgstr "ساعات البقاء في القالب"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Hours until work can go on"
+msgstr "الساعات حتى يمكن استئناف العمل"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__jakh_method
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_production__jakh_method
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.bom_search_method
+msgid "How it is made"
+msgstr "طريقة التصنيع"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__available
+msgid "How many there are"
+msgstr "العدد المتوفر"
+
+#. module: jakh_manufacturing
+#: model:jakh.report.catalogue,purpose:jakh_manufacturing.report_w06
+msgid ""
+"How much of the workshop's work passes its first quality check, by week and "
+"work centre."
+msgstr "نسبة أعمال الورشة التي تجتاز أول فحص جودة، حسب الأسبوع ومركز العمل."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__instructions
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__instructions
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_form
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_plan_form
+msgid "How to cure"
+msgstr "طريقة المعالجة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__activity_exception_icon
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__activity_exception_icon
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_curing__activity_exception_icon
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_tool__activity_exception_icon
+#: model:ir.model.fields,help:jakh_manufacturing.field_mrp_bom__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "In order"
+msgstr "سليم"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_tool_service__state__open
+msgid "In progress"
+msgstr "قيد التنفيذ"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__acquired_on
+msgid "In use since"
+msgstr "قيد الاستخدام منذ"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_routing_workcenter__jakh_instructions
+msgid "Instructions for the operator"
+msgstr "تعليمات المشغّل"
+
+#. module: jakh_manufacturing
+#: model:ir.module.module,shortdesc:base.module_jakh_manufacturing
+msgid "JAKH Fabrication"
+msgstr "JAKH: التصنيع"
+
+#. module: jakh_manufacturing
+#: model:ir.actions.server,name:jakh_manufacturing.cron_curing_ir_actions_server
+msgid "JAKH curing and tooling reminders"
+msgstr "JAKH: تذكيرات المعالجة والقوالب"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_tool__kind__jig
+msgid "Jig or template"
+msgstr "دليل تثبيت أو قالب قياس"
+
+#. module: jakh_manufacturing
+#: model:ir.actions.report,name:jakh_manufacturing.print_job_card
+msgid "Job card (QR)"
+msgstr "بطاقة العمل (QR)"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.job_card
+msgid "Job card ·"
+msgstr "بطاقة العمل ·"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/cutting.py:0
+msgid "Keep %s mm"
+msgstr "احتفظ بـ %s مم"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/tooling.py:0
+msgid "Keep a tool that was used. Archive it instead."
+msgstr "احتفظ بالأداة التي استُخدمت. أرشفها بدلاً من حذفها."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__keep_mm
+msgid "Keep offcuts from (mm)"
+msgstr "الاحتفاظ ببقايا القص من (مم)"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__responsible_id
+msgid "Kept by"
+msgstr "في عهدة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__jakh_warehouse_id
+msgid "Kept in store"
+msgstr "محفوظ في المخزن"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__reference
+msgid "Laboratory report"
+msgstr "تقرير المختبر"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__last_service_on
+msgid "Last service"
+msgstr "آخر صيانة"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Last time:"
+msgstr "المرة السابقة:"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_tool__product_ids
+msgid "Leave empty when it can be used for every product."
+msgstr "اتركه فارغاً إذا كان يصلح لكل المنتجات."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_cutting_piece__may_turn
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_cutting_stock__may_turn
+msgid "Leave this off when the grain or the pattern has a direction."
+msgstr "اتركه غير مفعّل عندما يكون للعروق أو النقش اتجاه."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__stripped_at
+msgid "Left the mould"
+msgstr "خرجت من القالب"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__length_mm
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_piece__length_mm
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__length_mm
+msgid "Length (mm)"
+msgstr "الطول (مم)"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_tool__kind__lifting
+msgid "Lifting device"
+msgstr "أداة رفع"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_cuttings
+msgid ""
+"List the pieces of one unit and the bars or sheets you have. The system "
+"divides them and uses offcuts first."
+msgstr ""
+"أدرج قطع الوحدة الواحدة والقضبان أو الألواح المتوفرة. يقسّمها النظام ويستخدم"
+" بقايا القص أولاً."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/cutting.py:0
+msgid "List the pieces, and the bars or sheets to cut them from."
+msgstr "أدرج القطع والقضبان أو الألواح التي تُقص منها."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Loading the work…"
+msgstr "جارٍ تحميل الأعمال…"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__lot_names
+msgid "Lots"
+msgstr "الدفعات"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.job_card
+msgid "Lots:"
+msgstr "الدفعات:"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan_line__minimum
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__minimum
+msgid "Lowest strength (MPa)"
+msgstr "أدنى مقاومة (ميغاباسكال)"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__lowest
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__lowest
+msgid "Lowest temperature (°C)"
+msgstr "أدنى درجة حرارة (°م)"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.material_request_form_made
+msgid "Make in the workshop"
+msgstr "التصنيع في الورشة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__jakh_minimum
+msgid "Make more when stock falls to"
+msgstr "التصنيع عندما ينخفض المخزون إلى"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__mrp_bom__jakh_method__order
+msgid "Make to order: a standard product, made when it is needed"
+msgstr "تصنيع حسب الطلب: منتج قياسي يُصنع عند الحاجة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__mrp_bom__jakh_method__stock
+msgid "Make to stock: a standard product, kept on the shelf"
+msgstr "تصنيع للمخزون: منتج قياسي متوفر دائماً"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_piece__name
+msgid "Mark"
+msgstr "علامة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_curing__activity_type_icon
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_tool__activity_type_icon
+#: model:ir.model.fields,help:jakh_manufacturing.field_mrp_bom__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة من مكتبة الرموز، مثل قائمة التحقق"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__stock_total
+msgid "Material used (mm or m²)"
+msgstr "المواد المستخدمة (مم أو م²)"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__yield_pct
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_sheet
+msgid "Material used well (%)"
+msgstr "المواد المستغلة (%)"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_piece__may_turn
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__may_turn
+msgid "May be turned"
+msgstr "يمكن تدويرها"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__strip_from
+msgid "May leave the mould from"
+msgstr "يمكن خروجها من القالب من"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Measuring tool"
+msgstr "أداة القياس"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.job_card
+msgid "Minutes"
+msgstr "الدقائق"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Missing"
+msgstr "ناقص"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__reference
+msgid "Mix design or specification"
+msgstr "تصميم الخلطة أو المواصفة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__tool_id
+msgid "Mould"
+msgstr "القالب"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_tool__kind__mould
+msgid "Mould or formwork"
+msgstr "قالب أو شدة"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+#: model:ir.model,name:jakh_manufacturing.model_jakh_fabrication_tool
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__tool_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_use__tool_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_workorder__tool_id
+msgid "Mould or tool"
+msgstr "القالب أو الأداة"
+
+#. module: jakh_manufacturing
+#: model:ir.actions.act_window,name:jakh_manufacturing.action_tools
+#: model:ir.ui.menu,name:jakh_manufacturing.menu_tools
+#: model:jakh.report.catalogue,name:jakh_manufacturing.report_w08
+msgid "Moulds and tools"
+msgstr "القوالب والأدوات"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/workboard.py:0
+msgid "Moulds and tools to service"
+msgstr "قوالب وأدوات تحتاج إلى الصيانة"
+
+#. module: jakh_manufacturing
+#: model:jakh.report.catalogue,purpose:jakh_manufacturing.report_w08
+msgid ""
+"Moulds with their uses, what is left of their life and what needs a service."
+msgstr "القوالب مع استخداماتها وما بقي من عمرها وما يحتاج إلى الصيانة."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__my_activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__my_activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطاتي"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_routing_workcenter__needs_tool
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_workorder__needs_tool
+msgid "Needs a mould or tool"
+msgstr "تحتاج إلى قالب أو أداة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__new_count
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_sheet
+msgid "New bars or sheets"
+msgstr "قضبان أو ألواح جديدة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__activity_calendar_event_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__activity_calendar_event_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "الفعالية التالية في تقويم الأنشطة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__activity_summary
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__activity_summary
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__activity_type_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__activity_type_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__next_test
+msgid "Next test"
+msgstr "الاختبار التالي"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "No"
+msgstr "لا"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__mrp_workorder__quality_state__none
+msgid "No check needed"
+msgstr "لا يلزم فحص"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_curing_plans
+msgid "No curing schedule yet"
+msgstr "لا يوجد جدول معالجة بعد"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_cuttings
+msgid "No cutting plan yet"
+msgstr "لا توجد خطة قص بعد"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_first_pass
+msgid "No finished checks yet"
+msgstr "لا توجد فحوص منتهية بعد"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/cutting.py:0
+msgid "No free offcut of this material is in stock."
+msgstr "لا توجد بقايا قص متاحة من هذه المادة في المخزون."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_tools
+msgid "No mould or tool yet"
+msgstr "لا يوجد قالب أو أداة بعد"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/screen.py:0
+msgid "No open operation belongs to this label."
+msgstr "لا توجد عملية مفتوحة لهذا الملصق."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/quality.py:0
+msgid "No quality control point covers this operation."
+msgstr "لا تشمل هذه العملية أي نقطة مراقبة جودة."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_designs
+msgid "No standard product yet"
+msgstr "لا يوجد منتج قياسي بعد"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_curing_tests
+msgid "No strength test is waiting"
+msgstr "لا يوجد اختبار مقاومة قيد الانتظار"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_concessions
+msgid "No unit was accepted with a deviation"
+msgstr "لم تُقبل أي وحدة مع اختلاف"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "No work centre is set up yet, or you may not see one."
+msgstr "لم يُعد أي مركز عمل بعد، أو لا يمكنك رؤيته."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__number
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_sheet
+msgid "No."
+msgstr "الرقم"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_service_form
+msgid "Nobody can use this tool until its service is done."
+msgstr "لا يستطيع أحد استخدام هذه الأداة حتى تنتهي صيانتها."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "None"
+msgstr "لا يوجد"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_search
+msgid "Not cut yet"
+msgstr "لم يُقص بعد"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Not in order"
+msgstr "غير سليم"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_curings
+msgid "Nothing is curing"
+msgstr "لا توجد وحدات قيد المعالجة"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Nothing is open at this work centre."
+msgstr "لا توجد أعمال مفتوحة في مركز العمل هذا."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_workshop_checks
+msgid "Nothing waits for a check"
+msgstr "لا يوجد ما ينتظر الفحص"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__code
+msgid "Number"
+msgstr "الرقم"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__kept
+msgid "Offcut to keep (mm or m²)"
+msgstr "البقايا المحفوظة (مم أو م²)"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__kept_total
+msgid "Offcuts to keep (mm or m²)"
+msgstr "بقايا القص المحفوظة (مم أو م²)"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__old_count
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_sheet
+msgid "Offcuts used"
+msgstr "بقايا القص المستخدمة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/quality.py:0
+msgid "Only a finished unit can be dismantled."
+msgstr "يمكن تفكيك الوحدة المكتملة فقط."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+msgid ""
+"Only a standard product is approved here. A design for one project is "
+"approved with its fabrication batch."
+msgstr "يُعتمد هنا المنتج القياسي فقط. يُعتمد تصميم المشروع مع إذن تصنيعه."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "Only a weak result is tested again, once."
+msgstr "يُعاد اختبار النتيجة الضعيفة فقط، ولمرة واحدة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/quality.py:0
+msgid ""
+"Only goods made in the workshop can be dismantled. Choose another decision."
+msgstr "يمكن تفكيك البضاعة المصنوعة في الورشة فقط. اختر قراراً آخر."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_concessions
+msgid ""
+"Open a fabrication batch and choose Accept as it is. An engineer decides."
+msgstr "افتح إذن التصنيع واختر «قبول الوحدة كما هي». القرار للمهندس."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.js:0
+msgid "Open an operation that uses %s first."
+msgstr "افتح أولاً عملية تستخدم %s."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_form
+msgid "Open its service"
+msgstr "فتح الصيانة"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Open the full check"
+msgstr "فتح الفحص الكامل"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.bom_form_method
+msgid "Open this design again? New orders wait until it is approved."
+msgstr "هل تعيد فتح هذا التصميم؟ تنتظر الأوامر الجديدة حتى يُعتمد."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_point__operation_name
+msgid "Operation name contains"
+msgstr "اسم العملية يحتوي على"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Order"
+msgstr "الأمر"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_tool__state__retired
+msgid "Out of use"
+msgstr "خارج الاستخدام"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_reading__outside
+msgid "Outside the limits"
+msgstr "خارج الحدود"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__worn
+msgid "Past its expected life"
+msgstr "تجاوز عمره المتوقع"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__file_ids
+msgid "Photos and certificates"
+msgstr "الصور والشهادات"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__photo_ids
+msgid "Photos and drawings"
+msgstr "الصور والمخططات"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_form
+msgid "Photos and remarks"
+msgstr "الصور والملاحظات"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__drawing
+msgid "Picture of the plan"
+msgstr "رسم الخطة"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_fabrication_cutting_piece
+msgid "Piece to cut"
+msgstr "قطعة للقص"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__piece_ids
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_form
+msgid "Pieces"
+msgstr "القطع"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__parts_total
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__parts
+msgid "Pieces (mm or m²)"
+msgstr "القطع (مم أو م²)"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_piece__quantity
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__quantity
+msgid "Pieces in one unit"
+msgstr "عدد القطع في الوحدة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__missing
+msgid "Pieces without a place"
+msgstr "قطع بلا مكان"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan_line__plan_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__bar_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_bar__plan_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_piece__plan_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_stock__plan_id
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_form
+msgid "Plan"
+msgstr "الخطة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_cutting__state__planned
+msgid "Planned"
+msgstr "مخططة"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.job_card
+msgid "Planned start"
+msgstr "البداية المخططة"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_form
+msgid "Print"
+msgstr "طباعة"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_form
+msgid "Print its label"
+msgstr "طباعة الملصق"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.release_form_workshop_tools
+msgid "Print unit labels"
+msgstr "طباعة ملصقات الوحدات"
+
+#. module: jakh_manufacturing
+#: model:jakh.report.catalogue,audience:jakh_manufacturing.report_w06
+msgid "Production and quality teams"
+msgstr "فرق الإنتاج والجودة"
+
+#. module: jakh_manufacturing
+#: model:jakh.report.catalogue,audience:jakh_manufacturing.report_w08
+msgid "Production teams"
+msgstr "فرق الإنتاج"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.job_card
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.label_box
+msgid "QR"
+msgstr "QR"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_workorder__quality_state
+msgid "Quality"
+msgstr "الجودة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_production__quality_check_count
+msgid "Quality Check Count"
+msgstr "عدد فحوص الجودة"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+#: model:ir.model,name:jakh_manufacturing.model_jakh_quality_check
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.workorder_form_quality
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.workorder_list_quality
+msgid "Quality check"
+msgstr "فحص الجودة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/quality.py:0
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_production__quality_check_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_workorder__quality_check_ids
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.production_form_quality
+msgid "Quality checks"
+msgstr "فحوص الجودة"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_quality_point
+msgid "Quality control point"
+msgstr "نقطة مراقبة الجودة"
+
+#. module: jakh_manufacturing
+#: model:jakh.report.catalogue,audience:jakh_manufacturing.report_w07
+msgid "Quality, production and technical teams"
+msgstr "فرق الجودة والإنتاج والمكتب الفني"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_reading__at
+msgid "Read at"
+msgstr "وقت القراءة"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.js:0
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_tool__state__ready
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_search
+msgid "Ready"
+msgstr "جاهز"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_tool_service__result__ready
+msgid "Ready for use"
+msgstr "جاهز للاستخدام"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_form
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_test_list
+msgid "Record"
+msgstr "السجل"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_labelled
+msgid "Record with a printed QR label"
+msgstr "سجل له ملصق QR مطبوع"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_quality_recovery_line
+msgid "Recovered item"
+msgstr "بند مسترد"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_quality_recovery
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__recovery_ids
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.scrap_form_route
+msgid "Recovered material"
+msgstr "المواد المستردة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_scrap__route__recycle
+msgid "Recycle the material"
+msgstr "إعادة تدوير المادة"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_quality_rejection
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_waste__rejection_ids
+msgid "Rejected goods"
+msgstr "البضاعة المرفوضة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__released_by
+msgid "Released by"
+msgstr "سلّمه"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_quality_cost__kind__loss
+msgid "Repairs and reversed orders"
+msgstr "الإصلاحات والأوامر المعكوسة"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Report a stop"
+msgstr "الإبلاغ عن توقف"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__activity_user_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__activity_user_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__state
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__result
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_form
+msgid "Result"
+msgstr "النتيجة"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.js:0
+msgid "Running"
+msgstr "قيد التشغيل"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__kerf_mm
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_sheet
+msgid "Saw blade (mm)"
+msgstr "سماكة شفرة المنشار (مم)"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Scan a label"
+msgstr "امسح ملصقاً"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/screen.py:0
+msgid "Scan an operation, an order, a unit, a mould or a work centre."
+msgstr "امسح ملصق عملية أو أمر أو وحدة أو قالب أو مركز عمل."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Scan or type an order number"
+msgstr "امسح أو اكتب رقم الأمر"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.job_card
+msgid "Scan to open"
+msgstr "امسح للفتح"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_quality_rejection__decision__dismantle
+msgid "Scrap and keep usable parts"
+msgstr "إتلاف مع الاحتفاظ بالأجزاء الصالحة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_recovery__scrap_id
+msgid "Scrap record"
+msgstr "سجل الإتلاف"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "Scrap these units first. Their curing record closes after that."
+msgstr "أتلف هذه الوحدات أولاً، وبعدها يُغلق سجل معالجتها."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_quality_cost__kind__scrap
+msgid "Scrapped in the workshop"
+msgstr "متلف في الورشة"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_form
+msgid "Send to the workshop"
+msgstr "إرسال إلى الورشة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__service_days
+msgid "Service after (days)"
+msgstr "الصيانة بعد (أيام)"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__service_every
+msgid "Service after (uses)"
+msgstr "الصيانة بعد (عدد الاستخدامات)"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__next_service_on
+msgid "Service before"
+msgstr "الصيانة قبل"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_service_form
+msgid "Service is done"
+msgstr "تمت الصيانة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/screen.py:0
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__due
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_list
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_search
+msgid "Service is due"
+msgstr "الصيانة مستحقة"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_fabrication_tool_service
+msgid "Service of a mould or tool"
+msgstr "صيانة قالب أو أداة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/tooling.py:0
+msgid "Service this mould or tool"
+msgstr "صيانة هذا القالب أو الأداة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__service_ids
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_form
+msgid "Services"
+msgstr "الخدمات"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_cutting__kind__sheet
+msgid "Sheets and boards"
+msgstr "الألواح والصفائح"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_mrp_routing_workcenter__jakh_instructions
+msgid "Shown on the workshop screen."
+msgstr "يظهر على شاشة الورشة."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_first_pass
+msgid ""
+"Shows how much of the workshop's work passes its first check. Checks after a"
+" correction are left out, so a repaired unit does not hide the first result."
+msgstr ""
+"يبيّن نسبة أعمال الورشة التي تجتاز أول فحص. لا تشمل الفحوص بعد التصحيح، لئلا"
+" تخفي الوحدة المصلحة النتيجة الأولى."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_production__jakh_material_request_id
+msgid "Site demand"
+msgstr "احتياجات الموقع"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_material_request
+msgid "Site material demand and issue"
+msgstr "طلب مواد الموقع وصرفها"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/cutting.py:0
+msgid "Some pieces have no place yet. Add bars or sheets and calculate again."
+msgstr "لا يوجد مكان لبعض القطع بعد. أضف قضباناً أو ألواحاً وأعد الحساب."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+msgid "Someone else approves this design."
+msgstr "يعتمد هذا التصميم شخص آخر."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/quality.py:0
+msgid "Someone else decides this."
+msgstr "يبتّ في هذا شخص آخر."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Something is wrong"
+msgstr "هناك خلل"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan_line__specimens
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__specimens
+msgid "Specimens"
+msgstr "العينات"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__design_state
+msgid "Standard design"
+msgstr "التصميم القياسي"
+
+#. module: jakh_manufacturing
+#: model:ir.actions.act_window,name:jakh_manufacturing.action_designs
+#: model:ir.ui.menu,name:jakh_manufacturing.menu_designs
+msgid "Standard designs"
+msgstr "التصاميم القياسية"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/workboard.py:0
+msgid "Standard designs to approve"
+msgstr "تصاميم قياسية بانتظار الاعتماد"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Start"
+msgstr "ابدأ"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_form
+msgid "Start its service"
+msgstr "بدء الصيانة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__started_by
+msgid "Started by"
+msgstr "بدأه"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__state
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__state
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__state
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__state
+msgid "Status"
+msgstr "الحالة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_curing__activity_state
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_tool__activity_state
+#: model:ir.model.fields,help:jakh_manufacturing.field_mrp_bom__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الأنشطة المعتمدة على الحالة\n"
+"المتأخرة: تاريخ الاستحقاق مر\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"المخطط: الأنشطة المستقبلية."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_search
+msgid "Still in the mould"
+msgstr "لا تزال في القالب"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_stock_rule
+msgid "Stock Rule"
+msgstr "قاعدة المخزون"
+
+#. module: jakh_manufacturing
+#: model:ir.model.constraint,message:jakh_manufacturing.constraint_mrp_bom_levels
+msgid "Stock levels cannot be below zero."
+msgstr "لا يمكن أن تقل مستويات المخزون عن الصفر."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Stop this work centre"
+msgstr "إيقاف مركز العمل هذا"
+
+#. module: jakh_manufacturing
+#: model:ir.actions.report,name:jakh_manufacturing.print_place_labels
+msgid "Storage place labels (QR)"
+msgstr "ملصقات أماكن التخزين (QR)"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__strength
+msgid "Strength (MPa)"
+msgstr "المقاومة (ميغاباسكال)"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_curing_test
+msgid "Strength test"
+msgstr "اختبار المقاومة"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_curing_plan_line
+msgid "Strength test in a curing schedule"
+msgstr "اختبار مقاومة في جدول المعالجة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+#: code:addons/jakh_manufacturing/tests/test_tools.py:0
+msgid "Strength test: %s"
+msgstr "اختبار المقاومة: %s"
+
+#. module: jakh_manufacturing
+#: model:ir.actions.act_window,name:jakh_manufacturing.action_curing_tests
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__test_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan__line_ids
+#: model:ir.ui.menu,name:jakh_manufacturing.menu_curing_tests
+#: model:jakh.report.catalogue,name:jakh_manufacturing.report_w07
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_form
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_plan_form
+msgid "Strength tests"
+msgstr "اختبارات المقاومة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "Strength tests come from the curing schedule."
+msgstr "تأتي اختبارات المقاومة من جدول المعالجة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/workboard.py:0
+msgid "Strength tests due"
+msgstr "اختبارات المقاومة المستحقة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_curing__state__failed
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_search
+msgid "Strength too low"
+msgstr "المقاومة منخفضة جداً"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_curing_test__state__pass
+msgid "Strong enough"
+msgstr "المقاومة كافية"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.bom_form_method
+msgid "Submit the design"
+msgstr "تقديم التصميم"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_form
+msgid "Take back"
+msgstr "سحب الطلب"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "Take the unit out of its mould first."
+msgstr "أخرج الوحدة من قالبها أولاً."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_form
+msgid "Take this tool out of use? Its history stays."
+msgstr "هل توقف استخدام هذه الأداة؟ يبقى سجلها محفوظاً."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "Take this unit out of its mould"
+msgstr "إخراج هذه الوحدة من قالبها"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__stripped_by
+msgid "Taken out by"
+msgstr "أخرجها"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_form
+msgid "Taken out of the mould"
+msgstr "أُخرجت من القالب"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_reading__temperature
+msgid "Temperature (°C)"
+msgstr "درجة الحرارة (°م)"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__reading_ids
+msgid "Temperature readings"
+msgstr "قراءات درجة الحرارة"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_form
+msgid "Temperatures"
+msgstr "درجات الحرارة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan_line__name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__name
+msgid "Test"
+msgstr "الاختبار"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_form
+msgid "Test again"
+msgstr "إعادة الاختبار"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_test_search
+msgid "Test day"
+msgstr "يوم الاختبار"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__due_at
+msgid "Test on"
+msgstr "موعد الاختبار"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid ""
+"The casting time cannot change after a test or after the unit left its "
+"mould."
+msgstr "لا يمكن تغيير وقت الصب بعد إجراء اختبار أو بعد خروج الوحدة من قالبها."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.js:0
+msgid "The check is passed."
+msgstr "اجتاز الفحص."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "The check opens when you start."
+msgstr "يُفتح الفحص عند البدء."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.actions.act_window,help:jakh_manufacturing.action_curing_tests
+msgid "The curing schedule of each unit says which tests it needs."
+msgstr "يحدد جدول معالجة كل وحدة الاختبارات التي تحتاجها."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.js:0
+msgid "The cutting plan is recorded as done."
+msgstr "سُجل تنفيذ خطة القص."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+msgid ""
+"The design of %s is not approved yet. Ask the technical office to approve "
+"it."
+msgstr "تصميم %s غير معتمد بعد. اطلب من المكتب الفني اعتماده."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_mrp_bom__design_reference
+msgid "The document and revision that this standard product is made to."
+msgstr "المستند والمراجعة اللذان يُصنع هذا المنتج القياسي وفقهما."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/tooling.py:0
+msgid "The first count cannot change after the tool was used."
+msgstr "لا يمكن تغيير العدد الأول بعد استخدام الأداة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "The highest temperature must be above the lowest one."
+msgstr "يجب أن تكون أعلى درجة حرارة أكبر من أدنى درجة."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.concession_form
+msgid ""
+"The inspector can now pass this unit with these measurements. A later repair"
+" needs a new decision."
+msgstr ""
+"يستطيع المفتش الآن قبول هذه الوحدة بهذه القياسات. يحتاج أي إصلاح لاحق إلى "
+"قرار جديد."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "The inspector does this check."
+msgstr "يجري المفتش هذا الفحص."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.js:0
+msgid "The last check failed. Correct the work, then check again."
+msgstr "لم يجتز العمل آخر فحص. صحّحه ثم أعد الفحص."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.quality_check_form_workshop
+msgid ""
+"The last check of this operation failed. Correct the work, describe what was"
+" done, then check again."
+msgstr "لم تجتز هذه العملية آخر فحص. صحّح العمل واكتب ما تم، ثم أعد الفحص."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_cutting__units
+msgid "The list of pieces is for one unit."
+msgstr "قائمة القطع مخصصة لوحدة واحدة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/tooling.py:0
+msgid "The mould or tool of a finished operation cannot change."
+msgstr "لا يمكن تغيير القالب أو الأداة لعملية منتهية."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.js:0
+msgid "The operation is finished."
+msgstr "انتهت العملية."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_point__operator_checks
+msgid "The operator may do this check"
+msgstr "يمكن للمشغّل إجراء هذا الفحص"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/cutting.py:0
+msgid "The plan is calculated by the system."
+msgstr "يحسب النظام الخطة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/cutting.py:0
+msgid "The plan went to the workshop."
+msgstr "أُرسلت الخطة إلى الورشة."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.js:0
+msgid "The quality check is passed."
+msgstr "اجتاز فحص الجودة."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_plan_form
+msgid ""
+"The responsible engineer enters these times and strengths. The system gives "
+"no value of its own."
+msgstr ""
+"يُدخل المهندس المسؤول هذه الأوقات والمقاومات. لا يعطي النظام أي قيمة من "
+"عنده."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.js:0
+msgid "The result is recorded."
+msgstr "سُجلت النتيجة."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.js:0
+msgid "The stoppage is reported."
+msgstr "تم الإبلاغ عن التوقف."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+msgid "The store and the orders that are open cover this demand."
+msgstr "يغطي المخزن والأوامر المفتوحة هذا الطلب."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_form
+msgid ""
+"The strength is too low. Keep this unit back. Test it again, or let quality "
+"and an engineer decide."
+msgstr ""
+"المقاومة منخفضة جداً. احتجز هذه الوحدة. أعد اختبارها، أو دع الجودة والمهندس "
+"يقرران."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "The strength test \"%(test)s\" of %(record)s has no result yet."
+msgstr "لا توجد نتيجة بعد لاختبار المقاومة «%(test)s» في %(record)s."
+
+#. module: jakh_manufacturing
+#: model:ir.model.constraint,message:jakh_manufacturing.constraint_jakh_curing_plan_times
+msgid "The time in the mould cannot be longer than the curing time."
+msgstr "لا يمكن أن يكون وقت البقاء في القالب أطول من وقت المعالجة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+msgid "The upper stock level cannot be below the lower one."
+msgstr "لا يمكن أن يكون المستوى الأعلى للمخزون أقل من الأدنى."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+msgid ""
+"The workshop is making what is missing. Cancel its order before buying the "
+"goods."
+msgstr "تصنع الورشة ما ينقص. ألغِ أمرها قبل شراء البضاعة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+msgid "There is no approved standard design for this product."
+msgstr "لا يوجد تصميم قياسي معتمد لهذا المنتج."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_form
+msgid ""
+"These pieces have no place yet. Add bars or sheets and calculate again."
+msgstr "لا يوجد مكان لهذه القطع بعد. أضف قضباناً أو ألواحاً وأعد الحساب."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/screen.py:0
+msgid "This check no longer exists. Refresh the screen."
+msgstr "لم يعد هذا الفحص موجوداً. حدّث الشاشة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "This curing record is closed."
+msgstr "سجل المعالجة هذا مغلق."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+#: code:addons/jakh_manufacturing/method.py:0
+#: code:addons/jakh_manufacturing/quality.py:0
+msgid "This decision follows its workflow."
+msgstr "يتبع هذا القرار مسار عمله."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/quality.py:0
+msgid "This has already been decided."
+msgstr "تم البتّ في هذا بالفعل."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/screen.py:0
+msgid "This label is not known here, or you may not open it."
+msgstr "هذا الملصق غير معروف هنا، أو لا يمكنك فتحه."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.quality_check_form_workshop
+msgid "This operation cannot be finished until its check is passed."
+msgstr "لا يمكن إنهاء هذه العملية حتى تجتاز فحصها."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/screen.py:0
+msgid "This operation is closed already. Refresh the screen."
+msgstr "هذه العملية مغلقة بالفعل. حدّث الشاشة."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.js:0
+msgid "This operation needs its quality check before you finish."
+msgstr "تحتاج هذه العملية إلى فحص الجودة قبل إنهائها."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/screen.py:0
+msgid "This operation no longer exists. Refresh the screen."
+msgstr "لم تعد هذه العملية موجودة. حدّث الشاشة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/cutting.py:0
+msgid "This plan is in the workshop. Copy it to make another one."
+msgstr "هذه الخطة في الورشة. انسخها لإعداد خطة أخرى."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "This result is recorded already."
+msgstr "هذه النتيجة مسجلة بالفعل."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/tooling.py:0
+msgid "This service is recorded already."
+msgstr "هذه الصيانة مسجلة بالفعل."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/method.py:0
+msgid ""
+"This standard design is approved or waits for approval. Choose Change the "
+"design first."
+msgstr ""
+"هذا التصميم القياسي معتمد أو بانتظار الاعتماد. اختر «تغيير التصميم» أولاً."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.js:0
+msgid "This step could not be recorded."
+msgstr "تعذر تسجيل هذه الخطوة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+#: code:addons/jakh_manufacturing/cutting.py:0
+#: code:addons/jakh_manufacturing/method.py:0
+#: code:addons/jakh_manufacturing/tooling.py:0
+msgid "This step does not fit the current stage. Refresh the page."
+msgstr "لا تناسب هذه الخطوة المرحلة الحالية. حدّث الصفحة."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_form
+msgid "This tool needs its service."
+msgstr "تحتاج هذه الأداة إلى الصيانة."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_form
+msgid "This tool passed its expected life. Check it, or take it out of use."
+msgstr "تجاوزت هذه الأداة عمرها المتوقع. افحصها أو أوقف استخدامها."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/quality.py:0
+msgid "This unit belongs to a project batch. Record it there."
+msgstr "تتبع هذه الوحدة كمية لمشروع. سجّلها هناك."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/curing.py:0
+msgid "This unit stays in its mould until %s."
+msgstr "تبقى هذه الوحدة في قالبها حتى %s."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "This work centre is stopped."
+msgstr "مركز العمل هذا متوقف."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_scrap__route__dispose
+msgid "Throw away"
+msgstr "التخلص منها"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Time"
+msgstr "الوقت"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_use__times
+msgid "Times used"
+msgstr "عدد مرات الاستخدام"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_curing_test__state__fail
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_test_search
+msgid "Too weak"
+msgstr "ضعيفة جداً"
+
+#. module: jakh_manufacturing
+#: model:ir.actions.report,name:jakh_manufacturing.print_tool_labels
+msgid "Tool labels (QR)"
+msgstr "ملصقات الأدوات (QR)"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__trim_mm
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.cutting_sheet
+msgid "Trim at each edge (mm)"
+msgstr "التشذيب عند كل حافة (مم)"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__kind
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_search
+msgid "Type"
+msgstr "النوع"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_curing__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_tool__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_manufacturing.field_mrp_bom__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط المستثنى في السجل."
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_fabrication_concession
+msgid "Unit accepted as it is"
+msgstr "وحدة مقبولة كما هي"
+
+#. module: jakh_manufacturing
+#: model:ir.actions.report,name:jakh_manufacturing.print_lot_labels
+msgid "Unit labels (QR)"
+msgstr "ملصقات الوحدات (QR)"
+
+#. module: jakh_manufacturing
+#: model:ir.actions.act_window,name:jakh_manufacturing.action_concessions
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_release__concessions
+#: model:ir.ui.menu,name:jakh_manufacturing.menu_concessions
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.release_form_concession
+msgid "Units accepted as they are"
+msgstr "الوحدات المقبولة كما هي"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__curing_ids
+msgid "Units curing in it"
+msgstr "وحدات قيد المعالجة فيه"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__units_per_use
+msgid "Units made in one use"
+msgstr "الوحدات المنتجة في كل استخدام"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/workboard.py:0
+msgid "Units to accept as they are"
+msgstr "وحدات مطلوب قبولها كما هي"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/workboard.py:0
+msgid "Units with a failed strength test"
+msgstr "وحدات لم تجتز اختبار المقاومة"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_form
+msgid "Use it again"
+msgstr "إعادته إلى الاستخدام"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_fabrication_tool_use
+msgid "Use of a mould or tool"
+msgstr "استخدام قالب أو أداة"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Use the camera"
+msgstr "استخدام الكاميرا"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_use__used_by
+msgid "Used by"
+msgstr "مُستخدَم من قِبَل"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__product_ids
+msgid "Used for"
+msgstr "يُستخدم لـ"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_form
+msgid "Used on"
+msgstr "تاريخ الاستخدام"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__use_ids
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__uses
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_form
+msgid "Uses"
+msgstr "الاستخدامات"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/tooling.py:0
+msgid "Uses and services are recorded by the system."
+msgstr "يسجل النظام الاستخدامات وعمليات الصيانة."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__uses_at
+msgid "Uses at that time"
+msgstr "عدد الاستخدامات حينها"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__opening_uses
+msgid "Uses before it was recorded here"
+msgstr "عدد الاستخدامات قبل تسجيله هنا"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__uses_since
+msgid "Uses since the last service"
+msgstr "الاستخدامات منذ آخر صيانة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__uses_left
+msgid "Uses until the next service"
+msgstr "الاستخدامات المتبقية حتى الصيانة التالية"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_curing_test__state__waiting
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_test_search
+msgid "Waiting"
+msgstr "قيد الانتظار"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__mrp_bom__design_state__review
+msgid "Waiting for approval"
+msgstr "بانتظار الاعتماد"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.js:0
+msgid "Waiting for earlier work"
+msgstr "بانتظار عمل سابق"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__mrp_workorder__quality_state__waiting
+msgid "Waiting for its check"
+msgstr "بانتظار فحصها"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_concession__state__requested
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.concession_search
+msgid "Waiting for the engineer"
+msgstr "بانتظار المهندس"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.tool_form
+msgid "Wear"
+msgstr "الاستهلاك"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_recovery__kind
+msgid "What happens"
+msgstr "ما يحدث"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_scrap__route
+msgid "What happens with it"
+msgstr "ما يحدث لها"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__title
+msgid "What is cut"
+msgstr "ما يُقص"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__deviation
+msgid "What is different from the drawing"
+msgstr "الاختلاف عن المخطط"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__kind
+msgid "What is divided"
+msgstr "ما يُقسَّم"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__open_reason
+msgid "What it waits for"
+msgstr "ما ينتظره"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.operation_form_tool
+msgid "What the operator must know. The workshop screen shows this text."
+msgstr "ما يجب أن يعرفه المشغّل. يظهر هذا النص على شاشة الورشة."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "What was corrected"
+msgstr "ما تم تصحيحه"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_check__correction
+msgid "What was corrected before this check"
+msgstr "ما تم تصحيحه قبل هذا الفحص"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__work
+msgid "What was done"
+msgstr "ما الذي تم تنفيذه"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_point__stage
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.quality_check_search_workshop
+msgid "When"
+msgstr "متى"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_quality_point__stage__finished
+msgid "When goods are finished"
+msgstr "عند اكتمال البضاعة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_plan_line__needed_for
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__needed_for
+msgid "When it is needed"
+msgstr "متى يلزم"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__place
+msgid "Where it is kept"
+msgstr "مكان الحفظ"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_curing_plan__reference
+msgid "Where these times and strengths come from."
+msgstr "مصدر هذه الأوقات والمقاومات."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_concession__reason
+msgid "Why it can be used"
+msgstr "سبب إمكانية استخدامها"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_cutting__kerf_mm
+msgid "Width that each cut takes away."
+msgstr "العرض الذي يزيله كل قص."
+
+#. module: jakh_manufacturing
+#: model:ir.actions.report,name:jakh_manufacturing.print_centre_labels
+msgid "Work centre labels (QR)"
+msgstr "ملصقات مراكز العمل (QR)"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_quality_point__workcenter_ids
+msgid "Work centres"
+msgstr "مراكز العمل"
+
+#. module: jakh_manufacturing
+#: model:ir.actions.act_window,name:jakh_manufacturing.action_workshop_checks
+#: model:ir.ui.menu,name:jakh_manufacturing.menu_workshop_checks
+msgid "Workshop checks"
+msgstr "فحوص الورشة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/workboard.py:0
+msgid "Workshop checks waiting"
+msgstr "فحوص الورشة قيد الانتظار"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+#: model:ir.actions.client,name:jakh_manufacturing.action_screen
+#: model:ir.model,name:jakh_manufacturing.model_jakh_workshop_screen
+#: model:ir.ui.menu,name:jakh_manufacturing.menu_screen
+msgid "Workshop screen"
+msgstr "شاشة الورشة"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/screen.xml:0
+msgid "Yes"
+msgstr "نعم"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_cutting_stock__available
+msgid "Zero: as many as needed."
+msgstr "الصفر: حسب الحاجة."
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.lot_label
+msgid "kg"
+msgstr "كغ"

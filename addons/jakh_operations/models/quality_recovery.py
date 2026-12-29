@@ -129,7 +129,7 @@ class QualityRecoveryLine(models.Model):
 
     recovery_id = fields.Many2one('jakh.quality.recovery', required=True, readonly=True, ondelete='cascade', index=True)
     company_id = fields.Many2one(related='recovery_id.company_id', store=True)
-    state = fields.Selection(related='recovery_id.state')
+    state = fields.Selection(related='recovery_id.state', string='Status')
     kind = fields.Selection(related='recovery_id.kind')
     product_id = fields.Many2one('product.product', required=True, ondelete='restrict', domain=[('is_storable', '=', True)])
     tracking = fields.Selection(related='product_id.tracking')

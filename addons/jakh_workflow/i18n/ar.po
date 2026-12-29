@@ -61,6 +61,13 @@ msgid "Create estimate-linked contracts through approved handover."
 msgstr "أنشئ العقود المرتبطة بدراسة التكاليف من خلال التسليم المعتمد."
 
 #. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_approval_rule__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_boq_import_batch__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding_team__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_project_project__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_sale_order__display_name
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_estimate__display_name
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_contract__display_name
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_contract_line__display_name
@@ -124,6 +131,13 @@ msgstr ""
 "لا يمكن تعديل تكاليف الترسية وهويات المصدر الثابتة، حتى قبل تفعيل العقد."
 
 #. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_ir_attachment__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_approval_rule__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_boq_import_batch__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding_team__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_project_project__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_sale_order__id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_estimate__id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_contract__id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_contract_line__id
@@ -161,6 +175,7 @@ msgid "Contract BOQ measurement item"
 msgstr "بند قياس جدول كميات العقد"
 
 #. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_project_project
 #: code:addons/jakh_workflow/process_navigation:0
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__project_id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__project_id
@@ -2061,6 +2076,11 @@ msgstr "لا حاجة لخطة"
 
 #. module: jakh_workflow
 #. odoo-python
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_activate__na
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_boq__na
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_budget__na
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_project__na
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_team__na
 #: code:addons/jakh_workflow/journey.py:0
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__effective_state__na
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__state__na
@@ -3272,6 +3292,7 @@ msgid "Demobilised: the site is cleared."
 msgstr "اكتمل التسريح: أُخلي الموقع."
 
 #. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__demobilising
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_search
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__demobilising
 msgid "Demobilising"

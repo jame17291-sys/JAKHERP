@@ -315,7 +315,7 @@ class QualityCheckLine(models.Model):
 
     check_id = fields.Many2one('jakh.quality.check', required=True, readonly=True, ondelete='cascade', index=True)
     company_id = fields.Many2one(related='check_id.company_id', store=True)
-    state = fields.Selection(related='check_id.state')
+    state = fields.Selection(related='check_id.state', string='Status')
     sequence = fields.Integer(readonly=True)
     name = fields.Char(string='Question', required=True, readonly=True)
     kind = fields.Selection(KINDS, string='Answer type', required=True, readonly=True)

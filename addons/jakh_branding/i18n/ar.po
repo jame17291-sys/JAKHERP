@@ -106,6 +106,8 @@ msgid "Collapse navigation"
 msgstr "طيّ قائمة التنقل"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__company
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
 #: model:ir.model,name:jakh_branding.model_res_company
 msgid "Company"
 msgstr "الشركة"
@@ -170,6 +172,26 @@ msgstr ""
 "عوامل التصفية."
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_account_edi_ubl__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_ir_mail_server__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_ir_module_module__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_ir_sequence__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_access_setup__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_dashboard__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_demo_access__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_demo_calendar__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_demo_reset__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_vendor_name__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_view_as__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_mail_bot__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_mail_gateway_allowed__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_mail_render_mixin__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_product_document__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_res_lang__display_name
+#: model:ir.model.fields,field_description:jakh_branding.field_spreadsheet_dashboard_share__display_name
 #: model:ir.model.fields,field_description:jakh_branding.field_crm_iap_lead_mining_request__display_name
 #: model:ir.model.fields,field_description:jakh_branding.field_crm_lead__display_name
 #: model:ir.model.fields,field_description:jakh_branding.field_ir_http__display_name
@@ -273,6 +295,26 @@ msgid "Help & product information"
 msgstr "المساعدة ومعلومات المنتج"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_account_edi_ubl__id
+#: model:ir.model.fields,field_description:jakh_branding.field_discuss_channel__id
+#: model:ir.model.fields,field_description:jakh_branding.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:jakh_branding.field_ir_mail_server__id
+#: model:ir.model.fields,field_description:jakh_branding.field_ir_module_module__id
+#: model:ir.model.fields,field_description:jakh_branding.field_ir_sequence__id
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_access_setup__id
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_dashboard__id
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_demo_access__id
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_demo_calendar__id
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_demo_reset__id
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_vendor_name__id
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_view_as__id
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__id
+#: model:ir.model.fields,field_description:jakh_branding.field_mail_bot__id
+#: model:ir.model.fields,field_description:jakh_branding.field_mail_gateway_allowed__id
+#: model:ir.model.fields,field_description:jakh_branding.field_mail_render_mixin__id
+#: model:ir.model.fields,field_description:jakh_branding.field_product_document__id
+#: model:ir.model.fields,field_description:jakh_branding.field_res_lang__id
+#: model:ir.model.fields,field_description:jakh_branding.field_spreadsheet_dashboard_share__id
 #: model:ir.model.fields,field_description:jakh_branding.field_crm_iap_lead_mining_request__id
 #: model:ir.model.fields,field_description:jakh_branding.field_crm_lead__id
 #: model:ir.model.fields,field_description:jakh_branding.field_ir_http__id
@@ -317,6 +359,7 @@ msgstr "منصة JAKH للمقاولات ·"
 
 #. module: jakh_branding
 #. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_layout
 #: code:addons/jakh_branding/static/src/sidebar.xml:0
 #: model_terms:ir.ui.view,arch_db:jakh_branding.demo_page
 #: model_terms:ir.ui.view,arch_db:jakh_branding.digest_brand
@@ -425,6 +468,7 @@ msgstr "إشعار"
 
 #. module: jakh_branding
 #. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_list
 #: code:addons/jakh_branding/static/src/sidebar.xml:0
 msgid "Open"
 msgstr "فتح"
@@ -2577,6 +2621,9 @@ msgid "<span class=\"jakh-login-footer\">JAKH Contracting Platform</span>"
 msgstr "<span class=\"jakh-login-footer\">منصة JAKH للمقاولات</span>"
 
 #. module: jakh_branding
+#: model:ir.model,name:jakh_branding.model_res_lang
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__language
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
 #: model_terms:ir.ui.view,arch_db:jakh_branding.login_brand
 msgid "Language"
 msgstr "اللغة"
@@ -2734,6 +2781,7 @@ msgid "Email"
 msgstr "البريد الإلكتروني"
 
 #. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.training_course
 #: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__language__en
 msgid "English"
 msgstr "الإنجليزية"
@@ -3064,6 +3112,7 @@ msgstr "استفسارات الموقع"
 
 #. module: jakh_branding
 #. odoo-python
+#: code:addons/jakh_branding/controllers/view_as.py:0
 #: code:addons/jakh_branding/models/view_as.py:0
 msgid "View as is available to administrators on demonstration databases only."
 msgstr "ميزة «العرض بصفة» متاحة للمسؤولين في قواعد البيانات التجريبية فقط."
@@ -3100,6 +3149,7 @@ msgstr "عُد إلى حسابك أولًا قبل العرض بصفة وظيف�
 
 #. module: jakh_branding
 #. odoo-python
+#: code:addons/jakh_branding/models/view_as.py:0
 #: code:addons/jakh_branding/controllers/view_as.py:0
 msgid "That designation is not available."
 msgstr "هذه الوظيفة غير متاحة."
@@ -3154,6 +3204,7 @@ msgid "View-as demonstration user"
 msgstr "مستخدم تجريبي لميزة «العرض بصفة»"
 
 #. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.settings_view_as
 #: model:ir.model.fields,field_description:jakh_branding.field_res_config_settings__jakh_demonstration_database
 msgid "Demonstration database"
 msgstr "قاعدة بيانات تجريبية"
@@ -4315,6 +4366,7 @@ msgid "Accrual Entries"
 msgstr "قيود الاستحقاق"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__message_needaction
 #: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_needaction
 msgid "Action Needed"
 msgstr "إجراء مطلوب"
@@ -4643,6 +4695,7 @@ msgid "Attach receipts to future customer invoices"
 msgstr "إرفاق الإيصالات بفواتير العملاء المستقبلية"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__message_attachment_count
 #: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_attachment_count
 msgid "Attachment Count"
 msgstr "عدد المرفقات"
@@ -5183,12 +5236,14 @@ msgid "Create on Order"
 msgstr "الإنشاء عند الطلب"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__create_uid
 #: model:ir.model.fields,field_description:sale_edi_ubl.field_customer_product_reference__create_uid
 #: model:ir.model.fields,field_description:sale_stock.field_return_reason__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__create_date
 #: model:ir.model.fields,field_description:sale_edi_ubl.field_customer_product_reference__create_date
 #: model:ir.model.fields,field_description:sale_stock.field_return_reason__create_date
 msgid "Created on"
@@ -5707,11 +5762,13 @@ msgid "Fixed Term"
 msgstr "مدة محددة"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__message_follower_ids
 #: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_follower_ids
 msgid "Followers"
 msgstr "المتابعين"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__message_partner_ids
 #: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "المتابعين (الشركاء)"
@@ -5861,6 +5918,7 @@ msgid "Has Lines Without Result Package"
 msgstr "يتضمن بنوداً أو حركات لم يتم تعيين حزمة/طرد ناتج لها في الشحنة"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__has_message
 #: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
@@ -5945,6 +6003,7 @@ msgid "Hr Expense"
 msgstr "نفقات الموارد البشرية"
 
 #. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.module_view_kanban_jakh_icons
 #: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__activity_exception_icon
 msgid "Icon"
 msgstr "الأيقونة"
@@ -6090,6 +6149,7 @@ msgid "Is Expense Exceeding Job Position Limit"
 msgstr "المصروف يتجاوز حد المسمى الوظيفي"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__message_is_follower
 #: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
@@ -6291,12 +6351,14 @@ msgid "Last Sol Of Customer"
 msgstr "آخر بند أمر مبيعات للعميل"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__write_uid
 #: model:ir.model.fields,field_description:sale_edi_ubl.field_customer_product_reference__write_uid
 #: model:ir.model.fields,field_description:sale_stock.field_return_reason__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__write_date
 #: model:ir.model.fields,field_description:sale_edi_ubl.field_customer_product_reference__write_date
 #: model:ir.model.fields,field_description:sale_stock.field_return_reason__write_date
 msgid "Last Updated on"
@@ -6504,11 +6566,13 @@ msgid "Member of Department"
 msgstr "عضو في القسم"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__message_has_error
 #: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_has_error
 msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسائل"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__message_ids
 #: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_ids
 msgid "Messages"
 msgstr "الرسائل"
@@ -6726,6 +6790,7 @@ msgid "Number Of Hours"
 msgstr "عدد الساعات"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__message_needaction_counter
 #: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_needaction_counter
 msgid "Number of Actions"
 msgstr "عدد الإجراءات"
@@ -6751,6 +6816,7 @@ msgid "Number of assigned opportunities"
 msgstr "عدد الفرص المسندة"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__message_has_error_counter
 #: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_has_error_counter
 msgid "Number of errors"
 msgstr "عدد الأخطاء"
@@ -7225,6 +7291,7 @@ msgid "Rate"
 msgstr "المعدل"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__rating_ids
 #: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
@@ -7441,6 +7508,7 @@ msgid "SIC Group"
 msgstr "مجموعة تصنيف النشاط"
 
 #. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__message_has_sms_error
 #: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسائل النصية القصيرة"
@@ -7570,6 +7638,7 @@ msgid "September"
 msgstr "سبتمبر"
 
 #. module: jakh_branding
+#: model:ir.model,name:jakh_branding.model_ir_sequence
 #: model:ir.model.fields,field_description:hr_expense.field_hr_expense_product_job_position_limit__sequence
 #: model:ir.model.fields,field_description:purchase_requisition.field_purchase_requisition_line__sequence
 #: model:ir.model.fields,field_description:sale_stock.field_return_reason__sequence

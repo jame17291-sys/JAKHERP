@@ -78,6 +78,20 @@ class CustomerProduct(unittest.TestCase):
         self.assertNotIn('res.partner',product.EMPTY_BUSINESS_MODELS)
         self.assertNotIn('res.currency',product.EMPTY_BUSINESS_MODELS)
 
+    def test_workshop_and_quality_records_never_reach_a_customer(self):
+        """Every record kind of the workshop examples is on the list of what a new customer database must not hold."""
+        for model in ('jakh.quality.gauge', 'jakh.quality.check', 'jakh.quality.rejection', 'jakh.quality.recovery', 'jakh.fabrication.release',
+                      'jakh.fabrication.tool', 'jakh.fabrication.cutting', 'jakh.curing', 'jakh.curing.plan', 'mrp.production'):
+            self.assertIn(model, product.EMPTY_BUSINESS_MODELS)
+        workshop = (ROOT/'scripts/demo_workshop.py').read_text()
+        key = next(ast.literal_eval(n.value) for n in ast.parse(workshop).body if isinstance(n, ast.Assign) and n.targets[0].id == 'KEY')
+        self.assertIn(key, product.DEMO_PARAMETERS)
+
+    def test_a_new_customer_checks_goods_at_receiving(self):
+        source = (ROOT/'scripts/customer_product.py').read_text()
+        self.assertIn('add_receiving_check(env)', source[source.index('def apply_fresh_product_defaults'):])
+        self.assertNotRegex(source[source.index('RECEIVING_CHECK = '):source.index('AI_ENABLED = ')], r'minimum|maximum')
+
     def test_default_application_never_invokes_demo_seed_or_external_integration(self):
         source=(ROOT/'scripts/customer_product.py').read_text()
         for forbidden in ('.unlink(','.action_approve(','.action_post(','.send_mail(', 'subprocess.run('):

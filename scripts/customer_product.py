@@ -90,6 +90,33 @@ def rename_uae_taxes(env):
     return renamed
 
 
+# Every new customer starts with one rule: goods are checked before they enter the store. It names no limit; the customer's
+# quality manager adds the points and limits of its own products, or switches this one off.
+RECEIVING_CHECK = ('All goods received', 'كل البضاعة المستلمة')
+RECEIVING_QUESTIONS = (
+    ('The goods match the order and the delivery note', 'البضاعة مطابقة للأمر ولإذن التسليم'),
+    ('No visible damage', 'لا يوجد تلف ظاهر'),
+)
+
+
+def add_receiving_check(env):
+    """Give each company that has no control point the general check at receiving. Returns how many were added."""
+    Point = env['jakh.quality.point'].sudo().with_context(active_test=False, lang='en_US')
+    arabic = [code for code, _name in env['res.lang'].get_installed() if code.startswith('ar')]
+    added = 0
+    for company in env['res.company'].sudo().search([]):
+        if Point.search_count([('company_id', '=', company.id)]):
+            continue
+        point = Point.create({'name': RECEIVING_CHECK[0], 'stage': 'receipt', 'sequence': 90, 'company_id': company.id,
+                              'line_ids': [(0, 0, {'name': question, 'kind': 'yes_no'}) for question, _translation in RECEIVING_QUESTIONS]})
+        for code in arabic:
+            point.with_context(lang=code).name = RECEIVING_CHECK[1]
+            for line, (_question, translation) in zip(point.line_ids, RECEIVING_QUESTIONS, strict=True):
+                line.with_context(lang=code).name = translation
+        added += 1
+    return added
+
+
 AI_ENABLED = 'jakh_ai.enabled'
 AI_PROVIDER = 'jakh_ai.provider'
 AI_DESIGNATIONS = 'jakh_ai.designations'
@@ -107,6 +134,12 @@ EMPTY_BUSINESS_MODELS = (
     'jakh.project.party', 'jakh.project.party.member', 'jakh.client.response',
     'jakh.data.import.job', 'jakh.training.course', 'jakh.training.assignment',
     'survey.survey', 'survey.user_input', 'maintenance.request', 'stock.picking',
+    # Quality, project stock and the workshop (29 December 2026).
+    'jakh.quality.gauge', 'jakh.quality.check', 'jakh.quality.rejection', 'jakh.quality.recovery', 'jakh.project.stock.release',
+    'mrp.production', 'mrp.bom', 'mrp.workcenter', 'jakh.fabrication.release', 'jakh.fabrication.concession', 'jakh.fabrication.scrap',
+    'jakh.fabrication.rework', 'jakh.fabrication.reversal', 'jakh.fabrication.notice', 'jakh.fabrication.custody', 'jakh.fabrication.waste',
+    'jakh.fabrication.loss', 'jakh.fabrication.adjustment', 'jakh.fabrication.stoppage', 'jakh.fabrication.tool',
+    'jakh.fabrication.tool.service', 'jakh.fabrication.cutting', 'jakh.curing', 'jakh.curing.plan',
 )
 DEMO_PARAMETERS = (
     'jakh_branding.demonstration_database', 'jakh_branding.demo_accounts',
@@ -115,6 +148,7 @@ DEMO_PARAMETERS = (
     'jakh.sales_demo.feature_profile.v2', 'jakh.sales_demo.readiness.v2',
     'jakh.sales_demo.portal_walkthrough.v1', 'jakh.sales_demo.presentation_examples.v1',
     'jakh.sales_demo.supporting_examples.v1', 'jakh.sales_demo.finance_examples.v1', 'jakh.sales_demo.operational_examples.v1', 'jakh.sales_demo.review_examples.v1',
+    'jakh.sales_demo.workshop.v1',
 )
 
 
@@ -254,6 +288,7 @@ def apply_fresh_product_defaults(env, *, runtime):
             if values:
                 company.write(values)
         rename_uae_taxes(env)
+        add_receiving_check(env)
         if not store.get_bool(AI_ENABLED):
             store.set_bool(AI_ENABLED, True)
             env['jakh.audit.event']._append(env.company, 'ai.switched_on', env['ir.model']._get('jakh.ai.review'), {})

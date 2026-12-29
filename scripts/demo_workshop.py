@@ -907,6 +907,14 @@ class Workshop:
             order.action_assign()
             self.operate(order, self.jig, stop_before=self.centres[3])
         self.keep('order_running', order)
+        # The first gate is in the jig and the operator paused. Its check waits on the workshop screen and in the workshop checks.
+        with self.on(1, 5):
+            work = self.act('production_operator', order.workorder_ids.filtered(lambda row: row.workcenter_id == self.centres[3]))
+            work.tool_id = self.jig
+            work.button_start()
+        with self.on(1, 6):
+            work.button_pending()
+        self.keep('operation_running', work)
         # A site asks for kerbs, and what the store misses is made.
         with self.on(4):
             line = self.contract.line_ids.sorted('id')[1]
@@ -976,6 +984,10 @@ def run(env, *, commit=False):
     prior = params.get_str(KEY)
     if prior:
         return dict(json.loads(prior), already_present=True)
+    # The nightly reset moves open dates forward from the week they were written for. Bring that week up to today first,
+    # so the examples, which are written for today, do not move a second time.
+    if 'jakh.demo.calendar' in env:
+        env['jakh.demo.calendar'].sudo()._keep_current()
     env.flush_all()
     before = financial_baseline(env)
     mail_before = set(env['mail.mail'].sudo().search([]).ids)
