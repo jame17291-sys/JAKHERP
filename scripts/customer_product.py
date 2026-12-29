@@ -140,6 +140,11 @@ EMPTY_BUSINESS_MODELS = (
     'jakh.fabrication.rework', 'jakh.fabrication.reversal', 'jakh.fabrication.notice', 'jakh.fabrication.custody', 'jakh.fabrication.waste',
     'jakh.fabrication.loss', 'jakh.fabrication.adjustment', 'jakh.fabrication.stoppage', 'jakh.fabrication.tool',
     'jakh.fabrication.tool.service', 'jakh.fabrication.cutting', 'jakh.curing', 'jakh.curing.plan',
+    # People, pay, letters and control (30 December 2026).
+    'jakh.payroll', 'jakh.payroll.provision', 'jakh.wps.company', 'jakh.wps.exclusion', 'jakh.final.settlement', 'jakh.camp',
+    'jakh.transport.route', 'jakh.health.insurance', 'jakh.document.renewal', 'jakh.employee.review', 'jakh.midday.flag',
+    'jakh.emiratisation.year', 'jakh.workforce.localization', 'hr.applicant', 'jakh.project.correspondence', 'jakh.correspondence.policy',
+    'jakh.assistant.notice.clause', 'jakh.report.inbox', 'jakh.health.run', 'jakh.health.acceptance',
 )
 DEMO_PARAMETERS = (
     'jakh_branding.demonstration_database', 'jakh_branding.demo_accounts',
@@ -148,7 +153,7 @@ DEMO_PARAMETERS = (
     'jakh.sales_demo.feature_profile.v2', 'jakh.sales_demo.readiness.v2',
     'jakh.sales_demo.portal_walkthrough.v1', 'jakh.sales_demo.presentation_examples.v1',
     'jakh.sales_demo.supporting_examples.v1', 'jakh.sales_demo.finance_examples.v1', 'jakh.sales_demo.operational_examples.v1', 'jakh.sales_demo.review_examples.v1',
-    'jakh.sales_demo.workshop.v1',
+    'jakh.sales_demo.workshop.v1', 'jakh.sales_demo.people_contracts.v1',
 )
 
 

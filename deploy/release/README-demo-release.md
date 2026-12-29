@@ -69,7 +69,8 @@ groups; every stored attachment unchanged. The live result must equal the rehear
 ## Sample records of the new screens
 
 After the upgrade checks, the tool adds the sample records of screens that are new since the last
-release to the upgraded copy (`scripts/demo_workshop.py` and what it calls). It runs in a container
+release to the upgraded copy (`scripts/demo_workshop.py` for quality and the
+workshop, `scripts/demo_people_and_contracts.py` for people, payroll, letters and control). It runs in a container
 without a network, as the platform owner, and a second container then reads every example back. The
 step is refused, and the release with it, when an earlier invoice, account, sign-in, company or
 group membership changes, when a new account could sign in, or when a screen of the walkthrough has

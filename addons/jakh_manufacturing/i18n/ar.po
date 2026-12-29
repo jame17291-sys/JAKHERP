@@ -8919,7 +8919,7 @@ msgstr "جاهز للاستخدام"
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_form
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.curing_test_list
 msgid "Record"
-msgstr "السجل"
+msgstr "تسجيل"
 
 #. module: jakh_manufacturing
 #: model:ir.model,name:jakh_manufacturing.model_jakh_labelled

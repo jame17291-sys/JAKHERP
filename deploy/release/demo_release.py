@@ -127,10 +127,11 @@ company = json.loads(env['ir.config_parameter'].sudo().get_str('jakh.sales_demo.
 owners = env.ref('jakh_core.group_platform_owner').sudo().user_ids.filtered(
     lambda user: user.active and company in user.company_ids.ids).sorted('id')
 owner = env(user=owners[0].id, su=False, context=dict(env.context, allowed_company_ids=[company]))
-import demo_workshop
+import demo_workshop, demo_people_and_contracts
+scripts = (demo_workshop, demo_people_and_contracts)
 '''
-EXAMPLES = {'run': EXAMPLES_START + "demo_workshop.run(owner, commit=True)\nprint('JAKH EXAMPLES' + ' run DONE')\n",
-            'verify': EXAMPLES_START + "demo_workshop.verify(owner)\nprint('JAKH EXAMPLES' + ' verify DONE')\n"}
+EXAMPLES = {'run': EXAMPLES_START + "for script in scripts:\n    script.run(owner, commit=True)\n\nprint('JAKH EXAMPLES' + ' run DONE')\n",
+            'verify': EXAMPLES_START + "for script in scripts:\n    script.verify(owner)\n\nprint('JAKH EXAMPLES' + ' verify DONE')\n"}
 
 
 class Hold(RuntimeError):
@@ -773,8 +774,8 @@ def readiness(args, own_unit=None):
 
 
 def add_examples(scratch, run_name, name, image, mounts, database, work):
-    """Fill the newly added screens of the copy with sample records (scripts/demo_workshop.py), then check them in
-    a second process. The script refuses every database but the marked demonstration company, queues no mail and
+    """Fill the newly added screens of the copy with sample records (scripts/demo_workshop.py and
+    demo_people_and_contracts.py), then check them in a second process. The scripts refuse every database but the marked demonstration company, queues no mail and
     changes nothing when the examples are already there, so it is part of every release."""
     query = query_readonly(scratch, 'postgres', database)
     before = {'tables': table_facts(query), 'accounts': account_facts(query), 'modules': module_states(query)}

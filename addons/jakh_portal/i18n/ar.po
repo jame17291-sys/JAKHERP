@@ -2872,9 +2872,13 @@ msgstr "الرقم المرجعي"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_ball_in_court__item_type
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_response_record__res_model
 #: model_terms:ir.ui.view,arch_db:jakh_portal.ball_in_court_search
-#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_form
 msgid "Register"
 msgstr "السجل"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_form
+msgid "Register now"
+msgstr "تسجيل الآن"
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.application_form

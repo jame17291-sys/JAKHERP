@@ -3,13 +3,28 @@
     odoo shell -d <private copy of the demo> ... <<< "import check_demo_coverage; check_demo_coverage.report(env)"
 
 A screen without an example shows an empty page in the middle of a demonstration. The check opens every menu as the
-platform owner with the action's own filter, counts the records and changes nothing. Menus that are meant to be empty
-are listed in EXPECTED_EMPTY with the reason.
+platform owner with the action's own filter, counts the records and changes nothing. Set-up and technical menus are skipped; menus that
+are meant to be empty are listed in EXPECTED_EMPTY with the reason.
 """
 import json
 from datetime import date
 
+# Set-up lists and technical logs are not part of a walkthrough.
+SKIPPED_PATHS = ('/Configuration/', '/Settings/Technical/')
+AI = 'needs a connection to an AI service, which the demonstration does not have'
+PERSONAL = 'shows only the records of the person who is signed in'
 EXPECTED_EMPTY = {
+    'jakh_assistant.action_proposals': AI, 'jakh_assistant.action_trust_facts': AI, 'jakh_assistant.action_trust_audit': AI,
+    'jakh_assistant.action_job_versions': AI, 'jakh_assistant.action_nightly_runs': AI, 'jakh_assistant.action_answer_audit': AI,
+    'jakh_mcp.action_grants': AI, 'jakh_mcp.action_implementation': AI, 'jakh_ai.action_reviews': AI,
+    'hr_recruitment.action_hr_job_interviewer': PERSONAL, 'hr_holidays.hr_leave_action_new_request': PERSONAL,
+    'hr_holidays.hr_leave_allocation_action_my': PERSONAL, 'hr_attendance.hr_attendance_my_action': PERSONAL,
+    'jakh_operations.action_report_inbox': PERSONAL + ' (the sample directors have reports)',
+    'mail.discuss_call_history_action': 'fills after a real call',
+    'spreadsheet_dashboard.spreadsheet_dashboard_share_action_configuration_share_links': 'a public link is never shared from the demonstration',
+    'sale.action_service_material': 'costs to charge again on a sales order; projects use certificates instead',
+    'hr_skills.hr_resume_lines_training_action': 'training is shown on Training assignments',
+    'stock_landed_costs.action_stock_landed_cost': "freight and customs are shown on the company's own Landed costs screen",
 }
 
 
@@ -23,6 +38,8 @@ def empty_menus(env):
     found, unread = [], []
     for menu in owner['ir.ui.menu'].search([('action', '!=', False)]):
         action = menu.action
+        if any(part in menu.complete_name + '/' for part in SKIPPED_PATHS):
+            continue
         if action._name != 'ir.actions.act_window' or action.res_model not in owner:
             continue
         model = owner[action.res_model]
