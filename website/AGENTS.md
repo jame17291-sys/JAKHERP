@@ -273,8 +273,8 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - `tests/seo-r23.test.mjs` now fails any page that says the customer owns or holds the server.
 - Before the next website release after R32, retain R32's main JS (`index-5Yr-7MJm.js`) as R31's was. Every change, before and after: `docs/website-hosting-wording-2026-12-17.md`.
 
-## Search fixes (28 December 2026; prepared as website release R35, not live until the owner runs it)
-- The full product name "JAKH ERP" stays at the end of the home, Egypt and Middle East titles and in the homepage introduction, so a
+## Search fixes (28 December 2026; website release R35, live since 29 December 2026 08:09 UTC)
+- The full product name "JAKH ERP" stays at the end of the home titles and in the homepage introduction, so a
   search for the product by name can find the site.
 - The guides on tender handover, progress payment certificates and committed cost open with a short definition. A guide's `title`
   and `metaDescription` in `articles.json` must match `route-data.json`.
@@ -285,3 +285,12 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
   the font arrives. After the release, measure `/ar/pricing/` on mobile again: its layout shift was 0.134 on R34 (keep it under 0.1).
 - R35 retains R34's main JS (`index-BMLjaA1V.js`) and reads its parent image from R34's receipts on the server
   (`accepted_parent` in `deploy/release/website_release_r35.py`). Before the release after R35, retain R35's main JS (`index-CYwGRaVi.js`).
+
+## No Countries section and no country pages (owner, 29 December 2026; prepared as website release R36, not live until the owner runs it)
+- Owner: "remove this section from the website fully, not needed", with a picture of the menu's Countries section, then "Remove
+  the pages too". The Platform menu keeps its Product links; the United Arab Emirates, Saudi Arabia, Egypt and Middle East pages
+  are gone in both languages (72 pages, 176 redirects). This supersedes the Saudi page of 22 November and the regional pages of R34.
+- `RETIRED_COUNTRY_PAGES` in `scripts/site-routes.mjs` forwards the old addresses to the homepage in the same language, which names
+  the same markets. Keep the forwards. `tests/country-pages.test.mjs` fails if a menu, page, sitemap or Ask JAKH answer links one.
+- Unchanged: the country choices in the demo and partner forms, the Ask JAKH answer about Saudi Arabia (it now links to the Platform
+  page) and the market names in titles and copy. The old pages' CSS rules stay, so R36 serves R35's CSS file unchanged.

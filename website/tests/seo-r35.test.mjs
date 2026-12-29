@@ -1,6 +1,6 @@
-// Search fixes of 28 December 2026: the brand in regional and home titles, JAKH's own channels in the
-// organisation data, definitions at the top of three guides, reading links on the
-// Egypt and Middle East pages, and long caching for dated screenshots.
+// Search fixes of 28 December 2026: the brand in the home titles, JAKH's own channels in the organisation
+// data, definitions at the top of three guides, and long caching for dated screenshots. The country pages
+// these fixes also covered were retired on 29 December 2026 (tests/country-pages.test.mjs).
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -14,10 +14,8 @@ import { createLandingServer } from '../server/index.mjs';
 const dist = fileURLToPath(new URL('../dist/client/', import.meta.url));
 const built = id => readFile(join(dist, pageFile(pageById(id))), 'utf8');
 
-test('home and regional titles carry the product name people search for', () => {
-  for (const locale of ['en', 'ar']) for (const key of ['home', 'egypt', 'middle-east']) {
-    assert.match(pageById(`${locale}.${key}`).title, / \| JAKH ERP$/, `${locale}.${key}`);
-  }
+test('home titles carry the product name people search for', () => {
+  for (const locale of ['en', 'ar']) assert.match(pageById(`${locale}.home`).title, / \| JAKH ERP$/, locale);
 });
 
 test('the organisation lists only JAKH channels, never a personal profile', () => {
@@ -39,15 +37,6 @@ test('three guides open with the definition their title promises', async () => {
   ]) assert.ok((await built(id)).includes(`<section id="section-1"><h2>${question}</h2>`), id);
 });
 
-test('Egypt and Middle East pages link to the workflows and guides behind their claims', async () => {
-  for (const locale of ['en', 'ar']) for (const key of ['egypt', 'middle-east']) {
-    const main = (await built(`${locale}.${key}`)).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
-    for (const target of ['workflow.commercial-certificates-variations', 'people', 'article.progress-payment-certificates']) {
-      assert.ok(main.includes(`href="${pageById(`${locale}.${target}`).path}"`), `${locale}.${key} ${target}`);
-    }
-  }
-});
-
 test('dated screenshots are cached for a year; undated assets are still checked', async t => {
   const root = await mkdtemp(join(tmpdir(), 'jakh-cache-'));
   await mkdir(join(root, 'assets'));
@@ -63,15 +52,6 @@ test('dated screenshots are cached for a year; undated assets are still checked'
   const cache = async name => (await fetch(`http://127.0.0.1:${server.address().port}/assets/${name}`)).headers.get('cache-control');
   assert.equal(await cache('product-portfolio-20261115-1280.webp'), 'public, max-age=31536000, immutable');
   assert.equal(await cache('hero-construction.webp'), 'no-cache');
-});
-
-test('the Saudi wage protection source is the live ministry page, in the page language', async () => {
-  const page = '/ministry-services/services/%D8%B1%D9%81%D8%B9-';
-  for (const [id, url] of [['en.saudi', `https://www.hrsd.gov.sa/en${page}`], ['ar.saudi', `https://www.hrsd.gov.sa${page}`]]) {
-    const html = await built(id);
-    assert.ok(html.includes(url), id);
-    assert.ok(!html.includes('hrsd.gov.sa/hi/'), id);
-  }
 });
 
 test('Arabic pages ask for their two font weights early and English pages do not', async () => {

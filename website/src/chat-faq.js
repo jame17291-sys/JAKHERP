@@ -146,9 +146,9 @@ export const FAQ_TOPICS = Object.freeze([
       k: 'arabic english language languages rtl bilingual translation عربي عربية انجليزي إنجليزية لغة لغتين ترجمة' },
     { id: 'saudi', q: ['Does it work in Saudi Arabia?', 'هل يعمل في السعودية؟'],
       a: [`Yes. A Saudi company runs with the **Saudi riyal**, the Saudi chart of accounts and **15% VAT**, plus Saudi employment records. ZATCA e-invoicing (Fatoora) is set up with each registered entity during implementation and accepted separately. UAE and Saudi companies can run side by side.
-[Saudi Arabia](/en/saudi-arabia/) · [GCC contractors](/en/gcc-contractors/)`,
+[The platform](/en/platform/)`,
       `نعم. تعمل الشركة السعودية **بالريال السعودي** ودليل الحسابات السعودي و**ضريبة القيمة المضافة 15%**، مع سجلات التوظيف السعودية. يُعدّ الربط مع الفوترة الإلكترونية لدى الزكاة والضريبة (فاتورة) لكل منشأة مسجلة أثناء التنفيذ ويُقبل بشكل منفصل. ويمكن تشغيل شركات إماراتية وسعودية جنباً إلى جنب.
-[السعودية](/en/saudi-arabia/) · [مقاولو الخليج](/en/gcc-contractors/)`],
+[المنصة](/en/platform/)`],
       k: 'saudi ksa riyal zatca fatoora e-invoicing vat gcc qiwa country countries multi company السعودية سعودي ريال الزكاة فاتورة فوترة إلكترونية ضريبة الخليج دول' },
     { id: 'access', q: ['How is access controlled?', 'كيف تُدار الصلاحيات؟'],
       a: [`Give each person a **job title**: 28 ready-to-use titles cover the usual contracting roles, and access follows the role, limited to the user's company and projects. Each user can add two-step sign-in, and nobody approves two steps of the same document.

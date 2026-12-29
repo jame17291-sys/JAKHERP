@@ -367,24 +367,6 @@
     "description": "Click through six real JAKH screens with fictional data, then open the sample cost report. No form needed."
   },
   {
-    "id": "en.gcc",
-    "path": "/en/gcc-contractors/",
-    "locale": "en",
-    "kind": "regional",
-    "key": "gcc",
-    "title": "Construction ERP Software UAE: VAT, WPS & Arabic",
-    "description": "What to confirm for a UAE contractor before go-live: VAT and e-invoicing, Arabic documents, currencies, integrations and hosting requirements."
-  },
-  {
-    "id": "en.saudi",
-    "path": "/en/saudi-arabia/",
-    "locale": "en",
-    "kind": "saudi",
-    "key": "saudi",
-    "title": "Saudi Construction ERP: SAR, VAT, Qiwa & ZATCA",
-    "description": "JAKH for Saudi contractors: Saudi riyal, Saudi chart of accounts, 15% VAT, Qiwa and Nitaqat records in Arabic and English, with ZATCA e-invoicing set up for your entity."
-  },
-  {
     "id": "en.people",
     "path": "/en/people-payroll/",
     "locale": "en",
@@ -428,24 +410,6 @@
     "key": "tour",
     "title": "جولة ERP للمقاولات ونموذج تقرير التكلفة",
     "description": "تصفّح ست شاشات فعلية من JAKH ببيانات خيالية، ثم افتح نموذج تقرير التكلفة، دون تسجيل."
-  },
-  {
-    "id": "ar.gcc",
-    "path": "/ar/gcc-contractors/",
-    "locale": "ar",
-    "kind": "regional",
-    "key": "gcc",
-    "title": "برنامج مقاولات في الإمارات: الضريبة والمستندات العربية",
-    "description": "ما يجب تأكيده لشركة مقاولات في الإمارات قبل التشغيل: ضريبة القيمة المضافة والفوترة الإلكترونية والمستندات العربية والعملات والربط ومتطلبات الاستضافة."
-  },
-  {
-    "id": "ar.saudi",
-    "path": "/ar/saudi-arabia/",
-    "locale": "ar",
-    "kind": "saudi",
-    "key": "saudi",
-    "title": "نظام ERP للمقاولات في السعودية: الضريبة وقوى وفاتورة",
-    "description": "JAKH للمقاولين في السعودية: الريال السعودي ودليل الحسابات السعودي وضريبة القيمة المضافة 15% وسجلات قوى ونطاقات بالعربية والإنجليزية، مع إعداد الفوترة الإلكترونية لمنشأتك."
   },
   {
     "id": "ar.people",
@@ -732,41 +696,5 @@
     "key": "partner-agreement",
     "title": "اتفاقية شريك الإحالة لدى JAKH",
     "description": "اتفاقية شركاء الإحالة لدى JAKH بلغة واضحة: تسجيل الإحالات وعمولة 20% عن السنة الأولى وموعد الدفع وإنهاء الاتفاقية."
-  },
-  {
-    "id": "en.egypt",
-    "path": "/en/egypt/",
-    "locale": "en",
-    "kind": "egypt",
-    "key": "egypt",
-    "title": "Construction ERP for Contractors in Egypt | JAKH ERP",
-    "description": "Compare BOQ quantities, subcontractor claims, retention and project costs for Egyptian construction projects in Arabic and English. Plan a workflow review."
-  },
-  {
-    "id": "ar.egypt",
-    "path": "/ar/egypt/",
-    "locale": "ar",
-    "kind": "egypt",
-    "key": "egypt",
-    "title": "برنامج إدارة شركات المقاولات في مصر | JAKH ERP",
-    "description": "راجع جداول الكميات ومستخلصات مقاولي الباطن والاحتجاز وتكاليف المشاريع في مصر بالعربية والإنجليزية، وحدد متطلبات شركتك قبل التشغيل."
-  },
-  {
-    "id": "en.middle-east",
-    "path": "/en/middle-east/",
-    "locale": "en",
-    "kind": "middle-east",
-    "key": "middle-east",
-    "title": "Construction ERP for Middle East Contractors | JAKH ERP",
-    "description": "Review tenders, site progress and commercial approvals across Middle East contracting teams. Compare local requirements for each company before rollout."
-  },
-  {
-    "id": "ar.middle-east",
-    "path": "/ar/middle-east/",
-    "locale": "ar",
-    "kind": "middle-east",
-    "key": "middle-east",
-    "title": "نظام إدارة مشاريع المقاولات في الشرق الأوسط | JAKH ERP",
-    "description": "اربط المناقصات بتقدم الأعمال والاعتمادات المالية لشركات المقاولات في الشرق الأوسط وراجع متطلبات كل شركة قبل التشغيل."
   }
 ]
