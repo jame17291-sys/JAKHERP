@@ -29099,6 +29099,12 @@ msgid "Decided by"
 msgstr "بتّ فيه"
 
 #. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__step
+#: model:ir.model.fields,field_description:jakh_operations.field_stock_move__jakh_step
+msgid "Order of completion"
+msgstr "ترتيب الإتمام"
+
+#. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__approved_at
 msgid "Decided on"
 msgstr "تاريخ البتّ"

@@ -56,6 +56,12 @@ class KeptStockCase(LatePriceCase):
         rows = self.env['jakh.project.stock'].search([('project_id', '=', (project or self.project).id), ('product_id', '=', self.steel.id)])
         return sum((rows.filtered(lambda row: row.lot_id == lot) if lot else rows).mapped('quantity'))
 
+    def in_one_second(self):
+        """Everything so far as if it had happened within the same second."""
+        self.env.flush_all()
+        self.env.cr.execute("UPDATE stock_move_line SET date = '2026-12-01 08:00:00' WHERE product_id = %s", [self.steel.id])
+        self.env.cr.execute("UPDATE jakh_project_stock_release SET approved_at = '2026-12-01 08:00:00' WHERE product_id = %s", [self.steel.id])
+
     def ask(self, quantity, giver=None, taker=None, user=None, submit=True, **values):
         row = self.env['jakh.project.stock.release'].with_user(user or self.keeper).create(dict({
             'from_project_id': (giver or self.project).id, 'to_project_id': (self.other if taker is None else taker).id, 'product_id': self.steel.id,
@@ -225,6 +231,18 @@ class TestProjectStock(KeptStockCase):
         # Back in the general store it is still the project's.
         self.carry(5, site.lot_stock_id, self.store)
         self.assertEqual((self.kept(), self.kept(self.other)), (6, 5))
+        self.in_one_second()
+        self.assertEqual((self.kept(), self.kept(self.other)), (6, 5))
+
+    def test_movements_of_the_same_second_keep_their_order(self):
+        self.buy(10, 10)
+        self.issue(4)  # Nobody's stock, so the project owes nothing for it.
+        self.buy(6, 10, jakh_wbs_id=self.wbs.id)
+        self.ask(2).with_user(self.giver).action_approve()
+        self.issue(3)
+        self.assertEqual((self.kept(), self.kept(self.other)), (1, 2))
+        self.in_one_second()
+        self.assertEqual((self.kept(), self.kept(self.other)), (1, 2))
 
     def test_a_closed_project_holds_nothing(self):
         self.buy(10, 10, jakh_wbs_id=self.wbs.id)
