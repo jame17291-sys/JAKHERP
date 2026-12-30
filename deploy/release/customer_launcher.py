@@ -50,7 +50,8 @@ STANDARD_MODULES=frozenset({'hr','hr_holidays','hr_attendance','hr_timesheet','m
 # ---- end of release identity
 IDENT=re.compile(r'[a-z][a-z0-9_]{0,62}')
 CLEAN_RECEIPT='clean-build-receipt.json'
-WORKER_CHOICES=(0,2,3,4)
+# HTTP workers: 0 for a one-off check, 3 beside another system, or server_size.py's for a server of its own.
+WORKER_CHOICES=(0,3,5,8)
 EVENTED_PORT=8072
 # With workers, Odoo starts its evented process by re-running sys.argv[0]; the runtime's own start
 # script can (scripts/build_framework_fork.py CANONICAL_EXECUTABLE writes exactly this text).
@@ -62,6 +63,9 @@ ENTRY_TEXT=(b'#!/usr/bin/env python3\n'
  b'    main()\n')
 WORKER_LIMITS=('--limit-time-cpu','600','--limit-time-real','1200',
  '--limit-memory-soft',str(2048*1024*1024),'--limit-memory-hard',str(2560*1024*1024))
+# Each process keeps its own pool of database connections, the engine's default being up to 64: with
+# these limits every pool full at once still fits PostgreSQL's max_connections (server_size.py).
+DB_MAXCONN,DB_MAXCONN_EVENTED=16,64
 
 
 class Hold(ValueError):pass
@@ -230,7 +234,8 @@ def serve_command(facts,args):
       '--http-interface','0.0.0.0','--http-port','8069','--proxy-mode',
       '--workers',str(args.workers),'--max-cron-threads',str(args.cron_threads)]
     if args.workers:
-        command+=['--gevent-port',str(EVENTED_PORT),*WORKER_LIMITS]
+        command+=['--gevent-port',str(EVENTED_PORT),*WORKER_LIMITS,
+          '--db_maxconn',str(DB_MAXCONN),'--db_maxconn_gevent',str(DB_MAXCONN_EVENTED)]
     return command
 
 
