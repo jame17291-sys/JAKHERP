@@ -1,5 +1,54 @@
 {
  "en": {
+  "actual-feeds-1": {
+   "column:source_system": "Source System",
+   "column:amount": "Amount",
+   "column:state": "Status",
+   "css:.o_searchview_dropdown_toggler, .o_searchview": ""
+  },
+  "actual-feeds-2": {
+   "field:wbs_id": "WBS",
+   "field:quantity": "Quantity",
+   "button:action_accept": "Accept and post cost",
+   "button:action_reject": "Reject"
+  },
+  "actual-feeds-3": {
+   "field:source_system": "Source System",
+   "field:external_id": "External",
+   "field:resource_reference": "Resource Reference",
+   "field:amount": "Amount",
+   "button:action_submit": "Validate feed"
+  },
+  "all-timesheets-1": {
+   "column:employee_id": "Employee",
+   "column:jakh_wbs_id": "WBS",
+   "column:unit_amount": "Time Spent",
+   "new": "New"
+  },
+  "budget-cost-types-1": {
+   "css:.o_group_header": "Al Qudra School Fit-out 12 records 12.000000 6,930,000.00 AED",
+   "column:amount": "Budget",
+   "css:.o_search_panel": "PROJECT All Al Qudra School Fit-out 12 Crescent Tower - measured labour and handover support 2 Crescent Tower — 20-floor glazing walkthrough 2 Harbour Logistics Warehouse 16 Marina Gate Residences G+4 16 Oasis Mall Retail Fit-out (completed) 8 Palm Crest Villas — 24 villas 16 COST TYPE Material 19 Labour 19 Equipment 17 Subcontract 17",
+   "view:pivot": "Pivot"
+  },
+  "budget-revisions-1": {
+   "field:wbs_id": "WBS",
+   "field:proposed_budget": "Proposed Budget",
+   "field:reason": "Reason",
+   "button:action_submit": "Submit revision"
+  },
+  "budget-revisions-2": {
+   "field:reason": "Reason",
+   "button:action_approve": "Approve budget revision",
+   "button:action_reject": "Reject"
+  },
+  "charge-labour-1": {
+   "field:project_ids": "Projects",
+   "field:date_to": "Time up to",
+   "field:summary": "-",
+   "button:action_charge": "Charge labour"
+  },
+  "clip-my-tasks": {},
   "clip-workshop-screen": {},
   "concessions-1": {
    "column:deviation": "What is different from the drawing",
@@ -22,6 +71,19 @@
    "field:reason": "Reason",
    "field:check_ids": "-",
    "button:action_post": "Post correction"
+  },
+  "cost-forecasts-1": {
+   "field:wbs_id": "WBS",
+   "field:current_actual_cost": "Current Actual Cost",
+   "field:remaining_committed_cost": "Remaining Committed Cost",
+   "field:remaining_uncommitted_cost": "Remaining Uncommitted Cost",
+   "field:forecast_final_cost": "Forecast Final Cost",
+   "field:basis": "Basis",
+   "button:action_submit": "Submit forecast"
+  },
+  "cost-forecasts-2": {
+   "field:as_of_date": "As Of Date",
+   "field:forecast_final_cost": "Forecast Final Cost"
   },
   "curing-1": {
    "column:strip_from": "May leave the mould from",
@@ -66,6 +128,12 @@
    "field:yield_pct": "Material used well (%)",
    "tab:plan": "Plan"
   },
+  "demobilisation-returns-1": {
+   "column:kind": "What",
+   "column:quantity": "Quantity",
+   "column:destination_project_id": "Sent to",
+   "column:status": "Status"
+  },
   "fabrication-requests-1": {
    "column:remaining": "Not planned yet",
    "column:planned": "Planned in batches",
@@ -81,6 +149,40 @@
    "view:pivot": "Pivot",
    "view:list": "List"
   },
+  "forecast-analysis-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "6,791,400.00 AED",
+   "view:graph": "Graph"
+  },
+  "forecast-margins-1": {
+   "column:price_subtotal": "Sold",
+   "column:purchase_price": "Expected Cost",
+   "column:margin": "Margin",
+   "column:margin_percent": "Margin (%)"
+  },
+  "labour-charged-1": {
+   "column:quantity": "Quantity",
+   "column:amount": "Amount",
+   "column:state": "Status",
+   "row:0": "-"
+  },
+  "labour-plant-analysis-1": {
+   "css:.o_graph_renderer": "Amount Stacked",
+   "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle": "Amount",
+   "view:pivot": "Pivot"
+  },
+  "location-budgets-1": {
+   "column:contract_line_id": "BOQ item",
+   "column:allocated_quantity": "Allocated Quantity",
+   "new": "New"
+  },
+  "location-budgets-2": {
+   "field:contract_line_id": "BOQ item",
+   "field:allocation_mode": "Allocation Mode",
+   "field:line_ids": "-",
+   "field:reason": "-",
+   "button:action_fabrication_demand": "Request or open fabrication"
+  },
   "lot-numbers-1": {
    "column:reason": "Reason",
    "row:0": "-"
@@ -90,6 +192,68 @@
    "field:line_ids": "-",
    "field:reference": "Label record",
    "field:reason": "Reason"
+  },
+  "mobilisation-assets-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "2.00",
+   "view:list": "List"
+  },
+  "mobilisation-assets-2": {
+   "column:quantity": "Quantity",
+   "column:source": "Source",
+   "column:estimated_cost": "Estimated internal cost"
+  },
+  "mobilisation-plans-1": {
+   "field:project_id": "Project",
+   "field:template_id": "Template",
+   "field:wbs_id": "WBS line",
+   "field:mobilisation_date": "Mobilise on",
+   "save": "Save manually"
+  },
+  "mobilisation-plans-2": {
+   "button:action_load_template": "Load the template",
+   "column:item_ids.quantity": "Quantity",
+   "column:item_ids.wbs_id": "WBS line",
+   "column:item_ids.unit_cost": "Estimated unit cost",
+   "button:action_submit": "Submit"
+  },
+  "mobilisation-plans-3": {
+   "field:estimated_cost": "Estimated internal cost",
+   "button:action_approve": "Approve",
+   "button:action_jakh_return": "Return for changes"
+  },
+  "mobilisation-plans-4": {
+   "field:progress": "Tasks done (%)",
+   "column:task_ids.check_detail": "Found",
+   "button:action_open": "Open task",
+   "tab:requests": "Requests",
+   "button:action_mark_mobilised": "Mark mobilised"
+  },
+  "mobilisation-plans-5": {
+   "column:demob_line_ids.name": "What",
+   "column:demob_line_ids.status_detail": "Where it stands",
+   "button:action_prepare_return_transfer": "Prepare the return transfer",
+   "button:action_mark_demobilised": "Mark demobilised"
+  },
+  "mobilisation-status-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "MOB-0006 Silver Palm Boundary Walls and Gates Mobilise on 30 Dec 0 %",
+   "css:.o_kanban_group:nth-child(2) .o_kanban_header, .o_kanban_header": "Draft (2)",
+   "view:list": "List"
+  },
+  "mobilisation-templates-1": {
+   "column:name": "Template",
+   "new": "New"
+  },
+  "mobilisation-templates-2": {
+   "column:task_ids.stage": "Stage",
+   "column:task_ids.check_code": "Completed by",
+   "column:task_ids.evidence_required": "Evidence needed",
+   "column:task_ids.responsible_group_id": "Done by"
+  },
+  "mobilisation-templates-3": {
+   "column:item_ids.equipment_category_id": "Equipment category or type",
+   "column:item_ids.charge_type": "Charge",
+   "column:item_ids.preferred_source": "Preferred source"
   },
   "mrp-boms-1": {
    "new": "New",
@@ -205,9 +369,50 @@
    "field:time_efficiency": "Time Efficiency",
    "field:costs_hour": "Cost per hour"
   },
+  "my-tasks-1": {
+   "css:.o_kanban_group .o_kanban_header": "Inbox 12",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Confirm workfront and material readiness — Shopfront and finishes Oasis Mall Retail Fit-out (completed) Tomorrow"
+  },
+  "my-tasks-2": {
+   "field:date_deadline": "Deadline",
+   "tab:page_timesheets": "Timesheets",
+   "field:state": "-",
+   "css:.o-mail-Chatter-sendMessage, .o-mail-Chatter button": "Send message"
+  },
+  "my-timesheets-1": {
+   "new": "New",
+   "column:project_id": "Project",
+   "column:jakh_wbs_id": "WBS",
+   "column:name": "Description",
+   "column:unit_amount": "Time Spent"
+  },
   "offcuts-1": {
    "search:": "Search...",
    "css:.o_action_manager .o_view_controller .o_content": "Product Lot/Serial Number Location Length in stock Reserved Unit ​ ​ ​ ​"
+  },
+  "overhead-allocation-1": {
+   "field:description": "-",
+   "field:amount": "Amount to allocate",
+   "field:date_from": "From",
+   "field:basis": "Basis",
+   "button:action_compute": "Calculate shares"
+  },
+  "overhead-allocation-2": {
+   "field:line_ids": "-",
+   "field:expense_account_id": "Project overhead account",
+   "button:action_post": "Post allocation"
+  },
+  "project-cash-forecasts-1": {
+   "column:cash_direction": "Cash Direction",
+   "column:expected_date": "Expected Date",
+   "new": "New"
+  },
+  "project-cash-forecasts-2": {
+   "field:cash_direction": "Cash Direction",
+   "field:expected_date": "Expected Date",
+   "field:amount": "Amount",
+   "field:source_reference": "Source Reference",
+   "button:action_submit": "Submit forecast"
   },
   "project-cost-check-1": {
    "column:kind": "Cost",
@@ -215,6 +420,98 @@
    "column:journal_value": "In the journals",
    "column:difference": "Difference",
    "column:status": "Check"
+  },
+  "project-margins-1": {
+   "css:.o_pivot thead .o_pivot_header_cell_closed": "Al Qudra School Fit-out - Al Qudra Education Trust",
+   "css:.o_pivot table tbody th": "Total",
+   "css:.o_pivot table tbody td": "-5,788,341.75 AED",
+   "view:list": "List"
+  },
+  "project-ratings-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Administrator by Crescent Bay Developments for Fictional client feedback - handover coordination on 30 Dec, 3:20 PM Fictional demonstration feedback: clear handover pack; improve the delivery-slot communication. This is not an installation approval.",
+   "view:pivot": "Pivot"
+  },
+  "project-register-order-1": {
+   "css:.o_data_row .o_handle_cell, .o_data_row .o_row_handle": "",
+   "column:user_id": "Project Manager",
+   "button:action_view_tasks": "View Tasks",
+   "row:0": "-"
+  },
+  "project-roles-1": {
+   "new": "New",
+   "column:name": "Name",
+   "column:user_ids": "Team Members"
+  },
+  "project-set-up-1": {
+   "column:project_id": "Project",
+   "column:progress": "Progress",
+   "new": "New"
+  },
+  "project-set-up-2": {
+   "field:path": "-",
+   "field:new_project_name": "Project name",
+   "field:client_id": "Client",
+   "button:action_step_project": "Create the project"
+  },
+  "project-set-up-3": {
+   "field:step_project": "-",
+   "button:action_step_budget": "Open WBS & budgets",
+   "field:team_line_ids": "-",
+   "button:action_apply_team": "Re-apply team",
+   "field:step_mobilise": "-"
+  },
+  "project-settings-1": {
+   "css:.app_settings_block .o_setting_box, .o_setting_box": "Project Stages Track the progress of your projects",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
+  },
+  "project-tags-1": {
+   "new": "New",
+   "column:name": "Name",
+   "column:color": "Color"
+  },
+  "project-tasks-1": {
+   "column:project_id": "Project",
+   "column:user_ids": "Assignees",
+   "css:.o_searchview_dropdown_toggler, .o_searchview": "Open",
+   "new": "New"
+  },
+  "project-tasks-2": {
+   "field:name": "-",
+   "field:project_id": "Project",
+   "field:user_ids": "Assignees",
+   "field:date_deadline": "Deadline",
+   "tab:description_page": "Description"
+  },
+  "project-tasks-3": {
+   "field:child_ids": "-"
+  },
+  "project-templates-1": {
+   "row:0": "-",
+   "button:action_view_tasks": "View Tasks",
+   "new": "New"
+  },
+  "projects-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Crescent Tower - measured labour and handover support 1 Task",
+   "css:.o_kanban_group .o_kanban_header": "To Do 4",
+   "view:list": "List"
+  },
+  "projects-2": {
+   "css:.oe_button_box, .o-form-buttonbox": "Tasks 0/3 Status Set Status Timesheets 4624 Hours Burndown Chart Project overview 5 WBS / Budgets 1 Contracts More",
+   "field:user_id": "Project Manager",
+   "field:date_start": "Planned Date",
+   "tab:jakh_overview": "Overview"
+  },
+  "projects-3": {
+   "field:jakh_location_ids": "-"
+  },
+  "projects-4": {
+   "field:privacy_visibility": "-",
+   "field:allow_timesheets": "-",
+   "field:allow_milestones": "-"
+  },
+  "projects-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "Project set-up",
+   "css:.jakh-area-card li button": "Mobilisation plans"
   },
   "releases-1": {
    "new": "New",
@@ -282,6 +579,38 @@
    "tab:steps": "Repair operations",
    "tab:materials": "Repair materials",
    "field:done": "Rework finished"
+  },
+  "schedule-activities-1": {
+   "column:start": "Start",
+   "column:finish": "Finish",
+   "column:finish_variance": "Finish variance (days)",
+   "column:total_float": "Total float (days)",
+   "css:.o_searchview_dropdown_toggler, .o_searchview": ""
+  },
+  "schedule-activities-2": {
+   "field:wbs_id": "WBS line",
+   "field:percent_complete": "% complete",
+   "field:planned_finish": "Planned Finish"
+  },
+  "schedule-imports-1": {
+   "field:project_id": "Project",
+   "field:file": "Schedule file",
+   "button:action_check": "Check file"
+  },
+  "schedule-imports-2": {
+   "field:data_date": "Data date",
+   "field:summary": "-",
+   "field:create_progress": "Prepare progress updates"
+  },
+  "schedule-progress-1": {
+   "column:as_of_date": "As Of Date",
+   "column:planned_value": "Planned Value",
+   "column:earned_value": "Earned Value"
+  },
+  "schedule-progress-2": {
+   "field:progress_percent": "Progress Percent",
+   "button:action_accept": "Accept progress",
+   "button:action_reject": "Reject"
   },
   "scrap-records-1": {
    "column:kind": "What is scrapped",
@@ -368,6 +697,53 @@
    "field:line_ids": "-",
    "field:conclusion": "Conclusion"
   },
+  "task-activity-plans-1": {
+   "field:name": "Plan Name",
+   "column:template_ids.summary": "Summary",
+   "column:template_ids.responsible_type": "Assignment"
+  },
+  "task-activity-types-1": {
+   "column:name": "Name",
+   "column:delay_label": "Planned in",
+   "new": "New"
+  },
+  "task-activity-types-2": {
+   "field:name": "Name",
+   "field:default_user_id": "Default User",
+   "field:suggested_next_type_id": "Next activity"
+  },
+  "task-analysis-1": {
+   "css:.o_graph_renderer": "Count Stacked",
+   "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle": "Count",
+   "view:pivot": "Pivot View"
+  },
+  "timesheet-settings-1": {
+   "css:.o_setting_box": "Encoding Method Time unit used to record your timesheets Hours / Minutes Days / Half-Days",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
+  },
+  "timesheets-attendance-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "January 2025",
+   "css:.o_pivot thead .o_pivot_measure_row": "Attendance Time",
+   "css:.o_searchview_dropdown_toggler, .o_searchview": ""
+  },
+  "timesheets-by-billing-1": {
+   "css:.o_pivot thead .o_pivot_header_cell_closed": "Timesheets (Non-Billable)",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "472h"
+  },
+  "timesheets-by-employee-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Abdul Basit",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "8h",
+   "css:.o_searchview_dropdown_toggler, .o_searchview": ""
+  },
+  "timesheets-by-project-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "",
+   "css:.o_pivot_buttons .dropdown-toggle, .o_action .btn-primary.dropdown-toggle": "Measures"
+  },
+  "timesheets-by-task-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
+   "css:.o_pivot table tbody tr:nth-child(2) td": ""
+  },
   "tools-1": {
    "new": "New",
    "row:0": "-"
@@ -389,6 +765,25 @@
    "field:manifest": "Transfer note number",
    "field:diverted_kg": "Kept out of landfill (kg)",
    "button:action_close": "Check and close"
+  },
+  "wbs-budgets-1": {
+   "column:control_budget": "Revised budget",
+   "column:control_committed": "Committed",
+   "column:control_actual": "Actual cost",
+   "column:control_variance": "Variance",
+   "new": "New"
+  },
+  "wbs-budgets-2": {
+   "field:code": "Code",
+   "field:project_id": "Project",
+   "field:budget_amount": "Budget Amount",
+   "tab:budget_breakdown": "Budget breakdown",
+   "button:action_release": "Release WBS"
+  },
+  "wbs-budgets-3": {
+   "field:control_remaining": "Remaining to commit",
+   "field:control_forecast": "Forecast at completion",
+   "field:cost_breakdown_html": "-"
   },
   "workshop-capacity-1": {
    "css:.o_group_header .o_group_name": "Casting bed 8 records",
@@ -422,6 +817,55 @@
   }
  },
  "ar": {
+  "actual-feeds-1": {
+   "column:source_system": "النظام المصدر",
+   "column:amount": "المبلغ",
+   "column:state": "الحالة",
+   "css:.o_searchview_dropdown_toggler, .o_searchview": ""
+  },
+  "actual-feeds-2": {
+   "field:wbs_id": "هيكل تجزئة العمل",
+   "field:quantity": "الكمية",
+   "button:action_accept": "قبول التكلفة وترحيلها",
+   "button:action_reject": "رفض"
+  },
+  "actual-feeds-3": {
+   "field:source_system": "النظام المصدر",
+   "field:external_id": "المعرّف الخارجي",
+   "field:resource_reference": "مرجع المورد التشغيلي",
+   "field:amount": "المبلغ",
+   "button:action_submit": "التحقق من البيانات"
+  },
+  "all-timesheets-1": {
+   "column:employee_id": "الموظف",
+   "column:jakh_wbs_id": "هيكل تجزئة العمل",
+   "column:unit_amount": "الوقت المقضي",
+   "new": "جديد"
+  },
+  "budget-cost-types-1": {
+   "css:.o_group_header": "Al Qudra School Fit-out 12 records 12.000000 6,930,000.00 AED",
+   "column:amount": "الموازنة",
+   "css:.o_search_panel": "المشروع الكل Al Qudra School Fit-out 12 Crescent Tower - measured labour and handover support 2 Crescent Tower — 20-floor glazing walkthrough 2 Harbour Logistics Warehouse 16 Marina Gate Residences G+4 16 Oasis Mall Retail Fit-out (completed) 8 Palm Crest Villas — 24 villas 16 نوع التكلفة المواد 19 العمالة 19 المعدات 17 مقاولة من الباطن 17",
+   "view:pivot": "محور"
+  },
+  "budget-revisions-1": {
+   "field:wbs_id": "هيكل تجزئة العمل",
+   "field:proposed_budget": "الميزانية المقترحة",
+   "field:reason": "السبب",
+   "button:action_submit": "تقديم التعديل"
+  },
+  "budget-revisions-2": {
+   "field:reason": "السبب",
+   "button:action_approve": "اعتماد تعديل الميزانية",
+   "button:action_reject": "رفض"
+  },
+  "charge-labour-1": {
+   "field:project_ids": "المشاريع",
+   "field:date_to": "الوقت حتى",
+   "field:summary": "-",
+   "button:action_charge": "تحميل العمالة"
+  },
+  "clip-my-tasks": {},
   "clip-workshop-screen": {},
   "concessions-1": {
    "column:deviation": "الاختلاف عن المخطط",
@@ -444,6 +888,19 @@
    "field:reason": "السبب",
    "field:check_ids": "-",
    "button:action_post": "ترحيل التصحيح"
+  },
+  "cost-forecasts-1": {
+   "field:wbs_id": "هيكل تجزئة العمل",
+   "field:current_actual_cost": "التكلفة الفعلية الحالية",
+   "field:remaining_committed_cost": "التكلفة المتبقية للالتزامات",
+   "field:remaining_uncommitted_cost": "تكلفة الأعمال المتبقية غير المتعاقد عليها",
+   "field:forecast_final_cost": "التكلفة النهائية المتوقعة",
+   "field:basis": "الأساس",
+   "button:action_submit": "تقديم التوقع"
+  },
+  "cost-forecasts-2": {
+   "field:as_of_date": "حتى تاريخ",
+   "field:forecast_final_cost": "التكلفة النهائية المتوقعة"
   },
   "curing-1": {
    "column:strip_from": "يمكن خروجها من القالب من",
@@ -488,6 +945,12 @@
    "field:yield_pct": "المواد المستغلة (%)",
    "tab:plan": "الخطة"
   },
+  "demobilisation-returns-1": {
+   "column:kind": "البند",
+   "column:quantity": "الكمية",
+   "column:destination_project_id": "أُرسلت إلى",
+   "column:status": "الحالة"
+  },
   "fabrication-requests-1": {
    "column:remaining": "غير مخطط بعد",
    "column:planned": "مخطط في دفعات",
@@ -503,6 +966,40 @@
    "view:pivot": "محور",
    "view:list": "القائمة"
   },
+  "forecast-analysis-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "6,791,400.00 AED",
+   "view:graph": "الرسم البياني"
+  },
+  "forecast-margins-1": {
+   "column:price_subtotal": "Sold",
+   "column:purchase_price": "التكلفة المتوقعة",
+   "column:margin": "الهامش",
+   "column:margin_percent": "الهامش (%)"
+  },
+  "labour-charged-1": {
+   "column:quantity": "الكمية",
+   "column:amount": "المبلغ",
+   "column:state": "الحالة",
+   "row:0": "-"
+  },
+  "labour-plant-analysis-1": {
+   "css:.o_graph_renderer": "المبلغ مكدسة",
+   "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle": "المبلغ",
+   "view:pivot": "محور"
+  },
+  "location-budgets-1": {
+   "column:contract_line_id": "بند جدول الكميات",
+   "column:allocated_quantity": "الكمية الموزعة",
+   "new": "جديد"
+  },
+  "location-budgets-2": {
+   "field:contract_line_id": "بند جدول الكميات",
+   "field:allocation_mode": "طريقة التوزيع",
+   "field:line_ids": "-",
+   "field:reason": "-",
+   "button:action_fabrication_demand": "طلب التصنيع أو فتح الطلب"
+  },
   "lot-numbers-1": {
    "column:reason": "السبب",
    "row:0": "-"
@@ -512,6 +1009,68 @@
    "field:line_ids": "-",
    "field:reference": "سجل الملصقات",
    "field:reason": "السبب"
+  },
+  "mobilisation-assets-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "2.00",
+   "view:list": "القائمة"
+  },
+  "mobilisation-assets-2": {
+   "column:quantity": "الكمية",
+   "column:source": "المصدر",
+   "column:estimated_cost": "التكلفة الداخلية التقديرية"
+  },
+  "mobilisation-plans-1": {
+   "field:project_id": "المشروع",
+   "field:template_id": "القالب",
+   "field:wbs_id": "بند هيكل تجزئة العمل",
+   "field:mobilisation_date": "التعبئة في",
+   "save": "الحفظ يدوياً"
+  },
+  "mobilisation-plans-2": {
+   "button:action_load_template": "تحميل القالب",
+   "column:item_ids.quantity": "الكمية",
+   "column:item_ids.wbs_id": "بند هيكل تجزئة العمل",
+   "column:item_ids.unit_cost": "تكلفة الوحدة التقديرية",
+   "button:action_submit": "تقديم"
+  },
+  "mobilisation-plans-3": {
+   "field:estimated_cost": "التكلفة الداخلية التقديرية",
+   "button:action_approve": "اعتماد",
+   "button:action_jakh_return": "إعادة لإجراء تغييرات"
+  },
+  "mobilisation-plans-4": {
+   "field:progress": "المهام المنجزة (%)",
+   "column:task_ids.check_detail": "تم العثور على",
+   "button:action_open": "فتح المهمة",
+   "tab:requests": "الطلبات",
+   "button:action_mark_mobilised": "تحديد كمكتملة التعبئة"
+  },
+  "mobilisation-plans-5": {
+   "column:demob_line_ids.name": "البند",
+   "column:demob_line_ids.status_detail": "الوضع الحالي",
+   "button:action_prepare_return_transfer": "إعداد نقل الإرجاع",
+   "button:action_mark_demobilised": "تحديد كمكتملة التسريح"
+  },
+  "mobilisation-status-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "MOB-0003 Al Qudra School Fit-out التعبئة في ٣٠ ديسمبر 21 % 11 مهام قيد الإنجاز · 8 بنود لم تُلبَّ",
+   "css:.o_kanban_group:nth-child(2) .o_kanban_header, .o_kanban_header": "مسودة (1)",
+   "view:list": "القائمة"
+  },
+  "mobilisation-templates-1": {
+   "column:name": "القالب",
+   "new": "جديد"
+  },
+  "mobilisation-templates-2": {
+   "column:task_ids.stage": "المرحلة",
+   "column:task_ids.check_code": "يُنجز عن طريق",
+   "column:task_ids.evidence_required": "يتطلب دليلًا",
+   "column:task_ids.responsible_group_id": "يتولاها"
+  },
+  "mobilisation-templates-3": {
+   "column:item_ids.equipment_category_id": "فئة المعدات أو نوعها",
+   "column:item_ids.charge_type": "نوع الرسوم",
+   "column:item_ids.preferred_source": "المصدر المفضل"
   },
   "mrp-boms-1": {
    "new": "جديد",
@@ -627,9 +1186,50 @@
    "field:time_efficiency": "كفاءة الوقت",
    "field:costs_hour": "التكلفة لكل ساعة"
   },
+  "my-tasks-1": {
+   "css:.o_kanban_group .o_kanban_header": "Inbox 12",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Confirm workfront and material readiness — Shopfront and finishes Oasis Mall Retail Fit-out (completed) غدًا"
+  },
+  "my-tasks-2": {
+   "field:date_deadline": "الموعد النهائي",
+   "tab:page_timesheets": "الجداول الزمنية",
+   "field:state": "-",
+   "css:.o-mail-Chatter-sendMessage, .o-mail-Chatter button": "إرسال رسالة"
+  },
+  "my-timesheets-1": {
+   "new": "جديد",
+   "column:project_id": "المشروع",
+   "column:jakh_wbs_id": "هيكل تجزئة العمل",
+   "column:name": "الوصف",
+   "column:unit_amount": "الوقت المقضي"
+  },
   "offcuts-1": {
    "search:": "بحث...",
    "css:.o_action_manager .o_view_controller .o_content": "المنتج رقم الدفعة/الرقم التسلسلي الموقع الطول المتوفر في المخزون محجوز الوحدة ​ ​ ​ ​"
+  },
+  "overhead-allocation-1": {
+   "field:description": "-",
+   "field:amount": "المبلغ المراد توزيعه",
+   "field:date_from": "من",
+   "field:basis": "الأساس",
+   "button:action_compute": "احتساب الحصص"
+  },
+  "overhead-allocation-2": {
+   "field:line_ids": "-",
+   "field:expense_account_id": "حساب التكاليف العامة للمشروع",
+   "button:action_post": "ترحيل التوزيع"
+  },
+  "project-cash-forecasts-1": {
+   "column:cash_direction": "اتجاه التدفق النقدي",
+   "column:expected_date": "التاريخ المتوقع",
+   "new": "جديد"
+  },
+  "project-cash-forecasts-2": {
+   "field:cash_direction": "اتجاه التدفق النقدي",
+   "field:expected_date": "التاريخ المتوقع",
+   "field:amount": "المبلغ",
+   "field:source_reference": "مرجع المصدر",
+   "button:action_submit": "تقديم التوقع"
   },
   "project-cost-check-1": {
    "column:kind": "التكلفة",
@@ -637,6 +1237,98 @@
    "column:journal_value": "المرحّل في القيود",
    "column:difference": "الفرق",
    "column:status": "الفحص"
+  },
+  "project-margins-1": {
+   "css:.o_pivot thead .o_pivot_header_cell_closed": "Al Qudra School Fit-out - Al Qudra Education Trust",
+   "css:.o_pivot table tbody th": "الإجمالي",
+   "css:.o_pivot table tbody td": "-5,788,341.75 AED",
+   "view:list": "القائمة"
+  },
+  "project-ratings-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Administrator بواسطة Crescent Bay Developments لـ Fictional client feedback - handover coordination في ٣٠ ديسمبر، ٣:٢٠ م Fictional demonstration feedback: clear handover pack; improve the delivery-slot communication. This is not an installation approval.",
+   "view:pivot": "محور"
+  },
+  "project-register-order-1": {
+   "css:.o_data_row .o_handle_cell, .o_data_row .o_row_handle": "",
+   "column:user_id": "مدير المشروع",
+   "button:action_view_tasks": "عرض المهام",
+   "row:0": "-"
+  },
+  "project-roles-1": {
+   "new": "جديد",
+   "column:name": "الاسم",
+   "column:user_ids": "أعضاء الفريق"
+  },
+  "project-set-up-1": {
+   "column:project_id": "المشروع",
+   "column:progress": "التقدم",
+   "new": "جديد"
+  },
+  "project-set-up-2": {
+   "field:path": "-",
+   "field:new_project_name": "اسم المشروع",
+   "field:client_id": "العميل",
+   "button:action_step_project": "إنشاء المشروع"
+  },
+  "project-set-up-3": {
+   "field:step_project": "-",
+   "button:action_step_budget": "فتح هيكل تجزئة العمل والموازنات",
+   "field:team_line_ids": "-",
+   "button:action_apply_team": "إعادة تطبيق الفريق",
+   "field:step_mobilise": "-"
+  },
+  "project-settings-1": {
+   "css:.app_settings_block .o_setting_box, .o_setting_box": "مراحل المشروع تتبع تقدم مشاريعك",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
+  },
+  "project-tags-1": {
+   "new": "جديد",
+   "column:name": "الاسم",
+   "column:color": "اللون"
+  },
+  "project-tasks-1": {
+   "column:project_id": "المشروع",
+   "column:user_ids": "المسند إليهم",
+   "css:.o_searchview_dropdown_toggler, .o_searchview": "فتح",
+   "new": "جديد"
+  },
+  "project-tasks-2": {
+   "field:name": "-",
+   "field:project_id": "المشروع",
+   "field:user_ids": "المسند إليهم",
+   "field:date_deadline": "الموعد النهائي",
+   "tab:description_page": "الوصف"
+  },
+  "project-tasks-3": {
+   "field:child_ids": "-"
+  },
+  "project-templates-1": {
+   "row:0": "-",
+   "button:action_view_tasks": "عرض المهام",
+   "new": "جديد"
+  },
+  "projects-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Crescent Tower - measured labour and handover support مهمة واحدة",
+   "css:.o_kanban_group .o_kanban_header": "المهام المراد تنفيذها 4",
+   "view:list": "القائمة"
+  },
+  "projects-2": {
+   "css:.oe_button_box, .o-form-buttonbox": "مهام 0/3 الحالة قم بتحديد الحالة الجداول الزمنية 4624 ساعات المتبقي مخطط نظرة عامة على المشروع 5 هيكل تجزئة العمل / الميزانيات 1 العقود المزيد",
+   "field:user_id": "مدير المشروع",
+   "field:date_start": "التاريخ المخطط",
+   "tab:jakh_overview": "نظرة عامة"
+  },
+  "projects-3": {
+   "field:jakh_location_ids": "-"
+  },
+  "projects-4": {
+   "field:privacy_visibility": "-",
+   "field:allow_timesheets": "-",
+   "field:allow_milestones": "-"
+  },
+  "projects-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "إعداد المشروع",
+   "css:.jakh-area-card li button": "خطط التعبئة والحشد"
   },
   "releases-1": {
    "new": "جديد",
@@ -704,6 +1396,38 @@
    "tab:steps": "عمليات الإصلاح",
    "tab:materials": "مواد الإصلاح",
    "field:done": "اكتملت إعادة العمل"
+  },
+  "schedule-activities-1": {
+   "column:start": "البداية",
+   "column:finish": "النهاية",
+   "column:finish_variance": "انحراف النهاية (أيام)",
+   "column:total_float": "الفائض الكلي (أيام)",
+   "css:.o_searchview_dropdown_toggler, .o_searchview": ""
+  },
+  "schedule-activities-2": {
+   "field:wbs_id": "بند هيكل تجزئة العمل",
+   "field:percent_complete": "% الإنجاز",
+   "field:planned_finish": "النهاية المخططة"
+  },
+  "schedule-imports-1": {
+   "field:project_id": "المشروع",
+   "field:file": "ملف الجدول الزمني",
+   "button:action_check": "فحص الملف"
+  },
+  "schedule-imports-2": {
+   "field:data_date": "تاريخ البيانات",
+   "field:summary": "-",
+   "field:create_progress": "إعداد تحديثات التقدم"
+  },
+  "schedule-progress-1": {
+   "column:as_of_date": "حتى تاريخ",
+   "column:planned_value": "القيمة المخططة",
+   "column:earned_value": "القيمة المكتسبة"
+  },
+  "schedule-progress-2": {
+   "field:progress_percent": "نسبة التقدم",
+   "button:action_accept": "قبول التقدم",
+   "button:action_reject": "رفض"
   },
   "scrap-records-1": {
    "column:kind": "المادة المتلفة",
@@ -790,6 +1514,53 @@
    "field:line_ids": "-",
    "field:conclusion": "الخلاصة"
   },
+  "task-activity-plans-1": {
+   "field:name": "اسم الخطة",
+   "column:template_ids.summary": "الملخص",
+   "column:template_ids.responsible_type": "التعيين"
+  },
+  "task-activity-types-1": {
+   "column:name": "الاسم",
+   "column:delay_label": "مخطط في",
+   "new": "جديد"
+  },
+  "task-activity-types-2": {
+   "field:name": "الاسم",
+   "field:default_user_id": "المستخدم الافتراضي",
+   "field:suggested_next_type_id": "Next activity"
+  },
+  "task-analysis-1": {
+   "css:.o_graph_renderer": "التعداد مكدسة",
+   "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle": "التعداد",
+   "view:pivot": "محور View"
+  },
+  "timesheet-settings-1": {
+   "css:.o_setting_box": "طريقة التشفير الوحدة الزمنية المستخدمة لتسجيل جداولك الزمنية الساعات / الدقائق الأيام / أنصاف الأيام",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
+  },
+  "timesheets-attendance-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "يناير 2025",
+   "css:.o_pivot thead .o_pivot_measure_row": "وقت الحضور",
+   "css:.o_searchview_dropdown_toggler, .o_searchview": ""
+  },
+  "timesheets-by-billing-1": {
+   "css:.o_pivot thead .o_pivot_header_cell_closed": "Timesheets (Non-Billable)",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "472س"
+  },
+  "timesheets-by-employee-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Abdul Basit",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "8س",
+   "css:.o_searchview_dropdown_toggler, .o_searchview": ""
+  },
+  "timesheets-by-project-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "",
+   "css:.o_pivot_buttons .dropdown-toggle, .o_action .btn-primary.dropdown-toggle": "المقاييس"
+  },
+  "timesheets-by-task-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
+   "css:.o_pivot table tbody tr:nth-child(2) td": ""
+  },
   "tools-1": {
    "new": "جديد",
    "row:0": "-"
@@ -811,6 +1582,25 @@
    "field:manifest": "رقم سند النقل",
    "field:diverted_kg": "المحوّل عن المكب (كجم)",
    "button:action_close": "تحقق وإغلاق"
+  },
+  "wbs-budgets-1": {
+   "column:control_budget": "الميزانية المعدلة",
+   "column:control_committed": "الملتزم به",
+   "column:control_actual": "التكلفة الفعلية",
+   "column:control_variance": "الانحراف",
+   "new": "جديد"
+  },
+  "wbs-budgets-2": {
+   "field:code": "رمز",
+   "field:project_id": "المشروع",
+   "field:budget_amount": "مبلغ الموازنة",
+   "tab:budget_breakdown": "تفصيل الميزانية",
+   "button:action_release": "اعتماد هيكل تجزئة العمل"
+  },
+  "wbs-budgets-3": {
+   "field:control_remaining": "المتبقي للالتزام",
+   "field:control_forecast": "التكلفة المتوقعة عند الإنجاز",
+   "field:cost_breakdown_html": "-"
   },
   "workshop-capacity-1": {
    "css:.o_group_header .o_group_name": "Casting bed 8 records",

@@ -1,4 +1,12 @@
 {
+"*.accepted_at": [
+"When it was accepted. The ERP fills it in.",
+"وقت القبول. يملؤه النظام."
+],
+"*.accepted_by": [
+"Who accepted it. The ERP fills it in.",
+"من قبله. يملؤه النظام."
+],
 "*.action_cancel": [
 "Cancels this record. It stays in the list for later reference.",
 "يلغي هذا السجل، ويبقى في القائمة للرجوع إليه."
@@ -14,6 +22,10 @@
 "*.active": [
 "Turn it off to hide a record that is no longer used. Its history stays.",
 "أوقفه لإخفاء سجل لم يعد مستخدمًا. ويبقى تاريخه محفوظًا."
+],
+"*.approved_at": [
+"When it was approved. The ERP fills it in.",
+"وقت الاعتماد. يملؤه النظام."
 ],
 "*.approved_by": [
 "Filled in by the ERP: the person who approved.",
@@ -42,6 +54,14 @@
 "*.company_id": [
 "The company that owns this record. You see it when you work for more than one company.",
 "الشركة المالكة لهذا السجل. تظهر عندما تعمل لأكثر من شركة."
+],
+"*.contract_line_id": [
+"The item of the client's bill of quantities (BOQ).",
+"البند في جدول كميات العميل."
+],
+"*.cost_code_id": [
+"Your company's code for this kind of cost. It is optional.",
+"رمز شركتك لهذا النوع من التكلفة، وهو اختياري."
 ],
 "*.create_uid": [
 "Filled in by the ERP: the person who made this record.",
@@ -75,9 +95,25 @@
 "Free text that explains the record.",
 "نص حر يشرح السجل."
 ],
+"*.discipline_id": [
+"The trade, such as civil works or electrical works.",
+"التخصص، مثل الأعمال المدنية أو الكهربائية."
+],
+"*.external_id": [
+"The number the source gave to this record. The same number cannot be used twice.",
+"الرقم الذي أعطاه المصدر لهذا السجل. ولا يُستخدم الرقم نفسه مرتين."
+],
 "*.inspection_id": [
 "The quality decision that this record follows from.",
 "قرار الجودة الذي بُني عليه هذا السجل."
+],
+"*.jakh_core.action_excel_transfer": [
+"Moves the list to Excel or brings it back from Excel.",
+"ينقل القائمة إلى إكسل أو يعيدها منه."
+],
+"*.location_id": [
+"The building, floor or zone.",
+"المبنى أو الطابق أو المنطقة."
 ],
 "*.lot_id": [
 "The lot or serial number of the goods, so that they can be traced.",
@@ -143,9 +179,17 @@
 "The purchase request for components that are missing.",
 "طلب شراء المكونات الناقصة."
 ],
+"*.source_reference": [
+"Where the figure comes from, such as a report number. It is kept as proof.",
+"مصدر الرقم، مثل رقم تقرير. ويُحفظ دليلًا عليه."
+],
 "*.state": [
 "The stage of this record. It moves on when somebody presses a button, never by typing.",
 "مرحلة هذا السجل. تتغير عند الضغط على زر، لا بالكتابة."
+],
+"*.submitted_at": [
+"When it was sent for approval. The ERP fills it in.",
+"وقت الإرسال للاعتماد. يملؤه النظام."
 ],
 "*.submitted_by": [
 "Filled in by the ERP: the person who sent it for approval. The same person cannot approve it.",
@@ -167,9 +211,185 @@
 "Who normally bears such a cost in your company, as set in the settings.",
 "من يتحمل هذه التكلفة عادة في شركتك حسب الإعدادات."
 ],
+"*.wbs_id": [
+"The part of the project (WBS line) this belongs to. Only released lines can be used.",
+"جزء المشروع (سطر هيكل العمل) الذي يتبعه هذا السجل. ولا تُستخدم إلا الأسطر المعتمدة."
+],
 "*.workcenter_id": [
 "The machine or work place where the work is done.",
 "الآلة أو مكان العمل الذي يُنفذ فيه العمل."
+],
+"account.analytic.line.account_id": [
+"The cost centre of the project.",
+"مركز تكلفة المشروع."
+],
+"account.analytic.line.amount": [
+"The money. A cost is negative, income is positive.",
+"المبلغ. التكلفة سالبة والإيراد موجب."
+],
+"account.analytic.line.general_account_id": [
+"The account in the books.",
+"الحساب في الدفاتر."
+],
+"account.analytic.line.move_line_id": [
+"The line in the accounts the cost comes from.",
+"السطر في الحسابات الذي جاءت منه التكلفة."
+],
+"account.analytic.line.product_uom_id": [
+"The unit of the quantity.",
+"وحدة الكمية."
+],
+"account.analytic.line.ref": [
+"A reference from the source document.",
+"مرجع من المستند الأصلي."
+],
+"account.analytic.line.task_id": [
+"The task the time was spent on.",
+"المهمة التي صُرف عليها الوقت."
+],
+"account.analytic.line.unit_amount": [
+"The hours, or the quantity of another cost.",
+"الساعات، أو كمية تكلفة أخرى."
+],
+"account.analytic.line.x_plan2_id": [
+"The department, if you use departments in the accounts.",
+"القسم، إن كنت تستخدم الأقسام في الحسابات."
+],
+"hr.employee.skill.open_hr_employee_skill_modal": [
+"Adds a skill to the person.",
+"يضيف مهارة إلى الشخص."
+],
+"hr.timesheet.attendance.report.attendance_cost": [
+"The cost of the attendance hours.",
+"تكلفة ساعات الحضور."
+],
+"hr.timesheet.attendance.report.cost_difference": [
+"The difference between both costs.",
+"الفرق بين التكلفتين."
+],
+"hr.timesheet.attendance.report.employee_id": [
+"The person.",
+"الشخص."
+],
+"hr.timesheet.attendance.report.timesheets_cost": [
+"The cost of the timesheet hours.",
+"تكلفة ساعات سجلات الوقت."
+],
+"hr.timesheet.attendance.report.total_attendance": [
+"The hours between check in and check out.",
+"الساعات بين تسجيل الحضور والانصراف."
+],
+"hr.timesheet.attendance.report.total_difference": [
+"Attendance less timesheets. A negative number means more hours were written than worked.",
+"الحضور ناقص سجلات الوقت. والرقم السالب يعني أن الساعات المكتوبة أكثر من ساعات الحضور."
+],
+"hr.timesheet.attendance.report.total_timesheet": [
+"The hours on timesheets.",
+"الساعات في سجلات الوقت."
+],
+"jakh.boq.location.budget.action_approve": [
+"A director or Finance approves it. Only then can work be planned on it.",
+"يعتمده المدير العام أو المالية. وعندها فقط يمكن التخطيط عليه."
+],
+"jakh.boq.location.budget.action_fabrication_demand": [
+"Asks the workshop to make the units, or opens the request.",
+"يطلب من الورشة صنع الوحدات أو يفتح الطلب."
+],
+"jakh.boq.location.budget.action_reject": [
+"Refuses the division.",
+"يرفض التوزيع."
+],
+"jakh.boq.location.budget.action_submit": [
+"Checks the quantities and sends the division for approval.",
+"يفحص الكميات ويرسل التوزيع للاعتماد."
+],
+"jakh.boq.location.budget.allocated_budget": [
+"The total budget in the lines below.",
+"مجموع الميزانية في الأسطر أدناه."
+],
+"jakh.boq.location.budget.allocated_quantity": [
+"The total quantity in the lines below.",
+"مجموع الكمية في الأسطر أدناه."
+],
+"jakh.boq.location.budget.allocation_mode": [
+"Complete divides everything. Partial leaves a rest for later.",
+"الكامل يوزع كل شيء، والجزئي يترك باقيًا لوقت لاحق."
+],
+"jakh.boq.location.budget.approved_revision": [
+"How often this item was divided and approved.",
+"عدد مرات توزيع هذا البند واعتماده."
+],
+"jakh.boq.location.budget.contract_id": [
+"The client contract of the item.",
+"عقد العميل الذي يتبعه البند."
+],
+"jakh.boq.location.budget.contract_line_id": [
+"The BOQ item you divide over the buildings.",
+"بند جدول الكميات الذي توزعه على المباني."
+],
+"jakh.boq.location.budget.line_ids": [
+"One line for each building, floor or zone.",
+"سطر لكل مبنى أو طابق أو منطقة."
+],
+"jakh.boq.location.budget.original_quantity": [
+"The BOQ quantity on the day of approval.",
+"كمية جدول الكميات يوم الاعتماد."
+],
+"jakh.boq.location.budget.original_wbs_budget": [
+"The budget of the line on the day of approval.",
+"ميزانية السطر يوم الاعتماد."
+],
+"jakh.boq.location.budget.replaces_id": [
+"The approved division that this one takes the place of.",
+"التوزيع المعتمد الذي يحل هذا محله."
+],
+"jakh.boq.location.budget.unallocated_quantity": [
+"The quantity that has no building yet.",
+"الكمية التي ليس لها مبنى بعد."
+],
+"jakh.boq.location.budget.unallocated_wbs_budget": [
+"The budget that had no building on the day of approval.",
+"الميزانية التي لم يكن لها مبنى يوم الاعتماد."
+],
+"jakh.boq.location.budget.wbs_id": [
+"The WBS line that holds the budget.",
+"سطر هيكل العمل الذي يحمل الميزانية."
+],
+"jakh.cost.allocation.action_compute": [
+"Fills in the projects and their shares.",
+"يملأ المشاريع وحصصها."
+],
+"jakh.cost.allocation.action_post": [
+"Writes the entry and charges the projects.",
+"يكتب القيد ويحمّل المشاريع."
+],
+"jakh.cost.allocation.action_reverse": [
+"Takes back a posted allocation with a new entry.",
+"يعكس توزيعًا مرحّلًا بقيد جديد."
+],
+"jakh.cost.allocation.amount": [
+"The cost to share.",
+"التكلفة المراد توزيعها."
+],
+"jakh.cost.allocation.basis": [
+"How to share: by direct cost, by hours, equally or by your own percentages.",
+"طريقة التوزيع: حسب التكلفة المباشرة أو الساعات أو بالتساوي أو بنسبك."
+],
+"jakh.cost.allocation.date_from": [
+"The first day of the period.",
+"أول يوم في الفترة."
+],
+"jakh.cost.allocation.journal_id": [
+"The journal for the entry.",
+"دفتر اليومية للقيد."
+],
+"jakh.cost.allocation.line_ids": [
+"The projects with their share.",
+"المشاريع وحصة كل منها."
+],
+"jakh.cost.allocation.reversal_move_id": [
+"The entry that took the posting back.",
+"القيد الذي عكس الترحيل."
 ],
 "jakh.curing.action_cancel": [
 "Only for a unit that was scrapped or never cast.",
@@ -350,6 +570,42 @@
 "jakh.curing.tool_id": [
 "The mould that the unit was cast in.",
 "القالب الذي صُبت فيه الوحدة."
+],
+"jakh.demobilisation.line.action_charge_to_project": [
+"Starts a material request, so that used or wasted stock becomes a cost of the project.",
+"يبدأ طلب مواد ليصبح المخزون المستخدم أو التالف تكلفة على المشروع."
+],
+"jakh.demobilisation.line.action_open": [
+"Opens the booking, the hire or the stock behind the line.",
+"يفتح الحجز أو الاستئجار أو المخزون وراء السطر."
+],
+"jakh.demobilisation.return.equipment_id": [
+"The machine that left.",
+"الآلة التي خرجت."
+],
+"jakh.demobilisation.return.hire_order_id": [
+"The hire order that ended.",
+"أمر الاستئجار الذي انتهى."
+],
+"jakh.demobilisation.return.kind": [
+"What happened: sent back, off hire, lost, damaged or returned to the store.",
+"ما حدث: أُعيد، أو أُوقف استئجاره، أو فُقد، أو تلف، أو رجع إلى المخزن."
+],
+"jakh.demobilisation.return.plan_id": [
+"The plan the return belongs to.",
+"الخطة التي يتبعها الإرجاع."
+],
+"jakh.demobilisation.return.status": [
+"How far the return is.",
+"مرحلة الإرجاع."
+],
+"jakh.demobilisation.return.transfer_id": [
+"The transfer that took it away.",
+"النقل الذي أخذه."
+],
+"jakh.demobilisation.return.writeoff_id": [
+"The record that removes a lost or damaged item from the books.",
+"السجل الذي يشطب المفقود أو التالف من الدفاتر."
 ],
 "jakh.fabrication.adjustment.action_post": [
 "Posts the difference to the accounts and the project. A second finance user does this.",
@@ -1951,6 +2207,530 @@
 "What kind of waste it is. Hazardous waste needs a permit.",
 "نوع المخلفات. وتحتاج المخلفات الخطرة إلى تصريح."
 ],
+"jakh.labour.charge.": [
+"Closes the window. Nothing changes.",
+"يغلق النافذة، ولا يتغير شيء."
+],
+"jakh.labour.charge.action_charge": [
+"Makes one cost record for each WBS line. Finance accepts them afterwards.",
+"ينشئ سجل تكلفة لكل سطر هيكل عمل. وتقبله المالية بعد ذلك."
+],
+"jakh.labour.charge.clearing_account_id": [
+"The account that payroll empties later.",
+"الحساب الذي تفرغه الرواتب لاحقًا."
+],
+"jakh.labour.charge.date_to": [
+"All time up to and including this day is taken.",
+"يؤخذ كل الوقت حتى هذا اليوم."
+],
+"jakh.labour.charge.expense_account_id": [
+"The account that shows labour on projects.",
+"الحساب الذي يُظهر العمالة على المشاريع."
+],
+"jakh.labour.charge.journal_id": [
+"The journal for the cost. Finance chooses it once.",
+"دفتر اليومية للتكلفة. تختاره المالية مرة واحدة."
+],
+"jakh.labour.charge.summary": [
+"What is ready, and which hours stay out and why.",
+"ما هو جاهز، والساعات التي تبقى خارجًا وسبب ذلك."
+],
+"jakh.mobilisation.asset.charge_type": [
+"Paid once, paid for the time on site, or paid when it is removed.",
+"يُدفع مرة واحدة، أو عن مدة البقاء، أو عند الإزالة."
+],
+"jakh.mobilisation.asset.date_from": [
+"The first day on site.",
+"أول يوم في الموقع."
+],
+"jakh.mobilisation.asset.date_to": [
+"The last day on site.",
+"آخر يوم في الموقع."
+],
+"jakh.mobilisation.asset.equipment_category_id": [
+"The kind of machine.",
+"نوع الآلة."
+],
+"jakh.mobilisation.asset.estimated_cost": [
+"The estimated cost for your company.",
+"التكلفة التقديرية على شركتك."
+],
+"jakh.mobilisation.asset.item_id": [
+"The item of the plan.",
+"بند الخطة."
+],
+"jakh.mobilisation.asset.kind": [
+"A machine, an item on loan or something bought.",
+"آلة أو عهدة أو شيء مشترى."
+],
+"jakh.mobilisation.asset.mobilisation_date": [
+"The day the site opens.",
+"يوم فتح الموقع."
+],
+"jakh.mobilisation.asset.months": [
+"How long it stays on site.",
+"مدة بقائه في الموقع."
+],
+"jakh.mobilisation.asset.plan_id": [
+"The plan the item belongs to.",
+"الخطة التي يتبعها البند."
+],
+"jakh.mobilisation.asset.plan_state": [
+"How far the plan is.",
+"مرحلة الخطة."
+],
+"jakh.mobilisation.asset.preferred_source": [
+"Where the plan would like to get it from.",
+"المصدر الذي تفضله الخطة."
+],
+"jakh.mobilisation.asset.prelims_heading": [
+"The part of the preliminaries that carries the cost.",
+"الجزء من الأعمال التمهيدية الذي يحمل التكلفة."
+],
+"jakh.mobilisation.asset.status": [
+"Whether it was asked for and delivered.",
+"هل طُلب البند ووصل."
+],
+"jakh.mobilisation.plan.action_approve": [
+"A director approves the plan. The person who submitted it cannot.",
+"يعتمد المدير العام الخطة، ولا يعتمدها من أرسلها."
+],
+"jakh.mobilisation.plan.action_create_requests": [
+"Makes one request for machines and items on loan, and draft requisitions for goods to buy.",
+"ينشئ طلبًا واحدًا للآلات والعهد، ومسودات طلبات شراء للبضاعة."
+],
+"jakh.mobilisation.plan.action_jakh_return": [
+"Sends the plan back with a reason, so that it can be corrected.",
+"يعيد الخطة مع السبب لتصحيحها."
+],
+"jakh.mobilisation.plan.action_load_template": [
+"Fills the tasks and the items from the template. It replaces what is there.",
+"يملأ المهام والبنود من القالب، ويستبدل الموجود."
+],
+"jakh.mobilisation.plan.action_mark_demobilised": [
+"Confirms that nothing is left on site.",
+"يؤكد أنه لم يبق شيء في الموقع."
+],
+"jakh.mobilisation.plan.action_mark_mobilised": [
+"Confirms that the site is open. All tasks and items must be finished first.",
+"يؤكد فتح الموقع. ويجب إنهاء كل المهام والبنود أولًا."
+],
+"jakh.mobilisation.plan.action_prepare_return_transfer": [
+"Makes one draft transfer back to the yard for the machines and items still on site.",
+"ينشئ نقلًا واحدًا كمسودة لإعادة الآلات والعهد الباقية إلى الساحة."
+],
+"jakh.mobilisation.plan.action_refresh_demobilisation": [
+"Looks again and adds anything that was found since.",
+"يفحص مجددًا ويضيف ما ظهر منذ ذلك الحين."
+],
+"jakh.mobilisation.plan.action_reject": [
+"Closes the plan. A new plan can then be made.",
+"يغلق الخطة، ويمكن بعدها إعداد خطة جديدة."
+],
+"jakh.mobilisation.plan.action_start_demobilisation": [
+"Lists what is on the site and starts clearing it.",
+"يسرد ما في الموقع ويبدأ إخلاءه."
+],
+"jakh.mobilisation.plan.action_submit": [
+"Sends the plan for approval. Every item needs a WBS line and a cost.",
+"يرسل الخطة للاعتماد. ويحتاج كل بند إلى سطر هيكل عمل وتكلفة."
+],
+"jakh.mobilisation.plan.contract_id": [
+"The client contract of the project.",
+"عقد العميل للمشروع."
+],
+"jakh.mobilisation.plan.demob_line_ids": [
+"What is still on the site and must leave.",
+"ما بقي في الموقع ويجب إخراجه."
+],
+"jakh.mobilisation.plan.demobilisation_started_at": [
+"When clearing the site started.",
+"وقت بدء إخلاء الموقع."
+],
+"jakh.mobilisation.plan.demobilisation_started_by": [
+"Who started to clear the site.",
+"من بدأ إخلاء الموقع."
+],
+"jakh.mobilisation.plan.demobilised_at": [
+"When the site was confirmed clear.",
+"وقت تأكيد خلو الموقع."
+],
+"jakh.mobilisation.plan.demobilised_by": [
+"Who confirmed that the site is clear.",
+"من أكد أن الموقع خالٍ."
+],
+"jakh.mobilisation.plan.duration_months": [
+"How long the site stays open.",
+"مدة بقاء الموقع مفتوحًا."
+],
+"jakh.mobilisation.plan.equipment_request_ids": [
+"The requests for machines and tools made from this plan.",
+"طلبات الآلات والعدد المنشأة من هذه الخطة."
+],
+"jakh.mobilisation.plan.estimated_cost": [
+"The total estimated cost of the items for your company.",
+"مجموع التكلفة التقديرية للبنود على شركتك."
+],
+"jakh.mobilisation.plan.item_ids": [
+"What the site needs: machines, items on loan and goods to buy.",
+"ما يحتاجه الموقع: آلات وعهد وبضاعة للشراء."
+],
+"jakh.mobilisation.plan.mobilisation_date": [
+"The day the site opens.",
+"يوم فتح الموقع."
+],
+"jakh.mobilisation.plan.purchase_request_ids": [
+"The purchase requisitions made from this plan.",
+"طلبات الشراء المنشأة من هذه الخطة."
+],
+"jakh.mobilisation.plan.requested_at": [
+"When the requests were raised.",
+"وقت إنشاء الطلبات."
+],
+"jakh.mobilisation.plan.task_ids": [
+"What must happen before and while the site opens.",
+"ما يجب إنجازه قبل فتح الموقع وأثناءه."
+],
+"jakh.mobilisation.plan.template_id": [
+"The ready list of tasks and items to start from.",
+"القائمة الجاهزة من المهام والبنود للبدء منها."
+],
+"jakh.mobilisation.task.action_open": [
+"Opens the task to add a note, a file or a permit number and to mark it done.",
+"يفتح المهمة لإضافة ملاحظة أو ملف أو رقم تصريح ولوضع علامة الإنجاز."
+],
+"jakh.mobilisation.template.item_ids": [
+"The items a new plan receives.",
+"البنود التي تستلمها الخطة الجديدة."
+],
+"jakh.mobilisation.template.task_ids": [
+"The tasks a new plan receives.",
+"المهام التي تستلمها الخطة الجديدة."
+],
+"jakh.project.actual.feed.account_move_id": [
+"The entry in the accounts.",
+"القيد في الحسابات."
+],
+"jakh.project.actual.feed.action_accept": [
+"Finance posts the cost to the accounts and to the project.",
+"ترحّل المالية التكلفة إلى الحسابات والمشروع."
+],
+"jakh.project.actual.feed.action_open_journal": [
+"Opens the entry in the accounts.",
+"يفتح القيد في الحسابات."
+],
+"jakh.project.actual.feed.action_reject": [
+"Refuses the cost. Its hours become free again.",
+"يرفض التكلفة، وتصبح ساعاتها متاحة من جديد."
+],
+"jakh.project.actual.feed.action_submit": [
+"Checks the record and locks it.",
+"يفحص السجل ويقفله."
+],
+"jakh.project.actual.feed.actual_type": [
+"Labour or plant.",
+"عمالة أو آليات."
+],
+"jakh.project.actual.feed.amount": [
+"The cost in the company's money.",
+"التكلفة بعملة الشركة."
+],
+"jakh.project.actual.feed.correction_of_id": [
+"The accepted cost that this record corrects.",
+"التكلفة المقبولة التي يصححها هذا السجل."
+],
+"jakh.project.actual.feed.correction_reason": [
+"Why the first cost was wrong.",
+"سبب خطأ التكلفة الأولى."
+],
+"jakh.project.actual.feed.effect": [
+"Says whether it adds a cost or corrects one.",
+"يبيّن هل يضيف تكلفة أم يصححها."
+],
+"jakh.project.actual.feed.expense_account_id": [
+"The cost account.",
+"حساب التكلفة."
+],
+"jakh.project.actual.feed.journal_id": [
+"The journal for the entry.",
+"دفتر اليومية للقيد."
+],
+"jakh.project.actual.feed.offset_account_id": [
+"The account on the other side of the entry.",
+"الحساب في الجانب الآخر من القيد."
+],
+"jakh.project.actual.feed.resource_reference": [
+"Who or what did the work.",
+"من نفذ العمل أو بأي آلة."
+],
+"jakh.project.actual.feed.source_system": [
+"Where the cost comes from: payroll, plant, timesheets, housing or entered by hand.",
+"مصدر التكلفة: الرواتب أو الآليات أو سجلات الوقت أو السكن أو الإدخال اليدوي."
+],
+"jakh.project.actual.feed.timesheet_ids": [
+"The hours behind the cost.",
+"الساعات وراء التكلفة."
+],
+"jakh.project.actual.feed.unit_label": [
+"The unit of the quantity, such as hours.",
+"وحدة الكمية، مثل الساعات."
+],
+"jakh.project.actual.feed.work_date": [
+"The day of the work. The cost is posted on it.",
+"يوم العمل. وتُرحّل التكلفة بتاريخه."
+],
+"jakh.project.budget.revision.action_approve": [
+"A director or Finance puts the new budget into force.",
+"يضع المدير العام أو المالية الميزانية الجديدة موضع التنفيذ."
+],
+"jakh.project.budget.revision.action_reject": [
+"Refuses the change. The budget stays as it was.",
+"يرفض التغيير، وتبقى الميزانية كما كانت."
+],
+"jakh.project.budget.revision.action_submit": [
+"Sends the change for approval. It can no longer be edited.",
+"يرسل التغيير للاعتماد، ولا يمكن تعديله بعدها."
+],
+"jakh.project.budget.revision.approved_delta": [
+"What approval added or took away.",
+"ما أضافه الاعتماد أو أنقصه."
+],
+"jakh.project.budget.revision.proposed_budget": [
+"The new total budget of the line, not the difference.",
+"الميزانية الكلية الجديدة للسطر، وليس الفرق."
+],
+"jakh.project.budget.revision.wbs_id": [
+"The part of the project whose budget changes.",
+"جزء المشروع الذي تتغير ميزانيته."
+],
+"jakh.project.cash.forecast.action_approve": [
+"A director or Finance adds it to the cash report.",
+"يضيفه المدير العام أو المالية إلى تقرير النقد."
+],
+"jakh.project.cash.forecast.action_reject": [
+"Refuses the forecast.",
+"يرفض التوقع."
+],
+"jakh.project.cash.forecast.action_submit": [
+"Sends the forecast for approval.",
+"يرسل التوقع للاعتماد."
+],
+"jakh.project.cash.forecast.amount": [
+"How much you expect, in the company's money.",
+"المبلغ المتوقع بعملة الشركة."
+],
+"jakh.project.cash.forecast.basis": [
+"How you know the amount and the day.",
+"كيف عرفت المبلغ واليوم."
+],
+"jakh.project.cash.forecast.cancellation_reason": [
+"Why an approved forecast is no longer true. Write it before you cancel.",
+"سبب عدم صحة توقع معتمد. اكتبه قبل الإلغاء."
+],
+"jakh.project.cash.forecast.cancelled_at": [
+"When it was cancelled.",
+"وقت الإلغاء."
+],
+"jakh.project.cash.forecast.cash_direction": [
+"Money that comes in or money that goes out.",
+"مال داخل أو مال خارج."
+],
+"jakh.project.cash.forecast.expected_date": [
+"The day you expect the money.",
+"اليوم المتوقع للمال."
+],
+"jakh.project.cash.forecast.replaced_by_id": [
+"The newer forecast. The ERP fills it in.",
+"التوقع الأحدث. يملؤه النظام."
+],
+"jakh.project.cash.forecast.replaces_id": [
+"The approved forecast that this one takes the place of.",
+"التوقع المعتمد الذي يحل هذا محله."
+],
+"jakh.project.forecast.action_approve": [
+"A director or Finance puts the forecast into the cost report.",
+"يضع المدير العام أو المالية التوقع في تقرير التكلفة."
+],
+"jakh.project.forecast.action_reject": [
+"Refuses the forecast. Make a new one.",
+"يرفض التوقع. أعد إعداد واحد جديد."
+],
+"jakh.project.forecast.action_submit": [
+"Checks that the parts add up to the total and sends it for approval.",
+"يتحقق أن الأجزاء تساوي المجموع ويرسله للاعتماد."
+],
+"jakh.project.forecast.actual_cost_snapshot": [
+"The actual cost at the moment it was submitted.",
+"التكلفة الفعلية لحظة الإرسال."
+],
+"jakh.project.forecast.as_of_date": [
+"The day the figures are true for.",
+"اليوم الذي تصح فيه الأرقام."
+],
+"jakh.project.forecast.commitments_snapshot": [
+"The commitments at the moment it was submitted.",
+"الالتزامات لحظة الإرسال."
+],
+"jakh.project.forecast.current_actual_cost": [
+"The cost posted up to that day.",
+"التكلفة المرحّلة حتى ذلك اليوم."
+],
+"jakh.project.forecast.current_commitments": [
+"Orders placed up to that day.",
+"الأوامر الصادرة حتى ذلك اليوم."
+],
+"jakh.project.forecast.forecast_final_cost": [
+"What the line will cost when the work is finished.",
+"ما سيكلفه السطر عند انتهاء العمل."
+],
+"jakh.project.forecast.risk_allowance": [
+"Money kept for things that may go wrong.",
+"مبلغ لما قد يحدث من مشكلات."
+],
+"jakh.project.onboarding.action_apply_team": [
+"Sets the project manager and lets the team follow the project. Press it again after you change the team.",
+"يعيّن مدير المشروع ويجعل الفريق يتابع المشروع. اضغطه مجددًا بعد تغيير الفريق."
+],
+"jakh.project.onboarding.action_mobilisation_not_needed": [
+"A director records that this project needs no plan.",
+"يسجل المدير العام أن المشروع لا يحتاج إلى خطة."
+],
+"jakh.project.onboarding.action_step_activate": [
+"Opens the client contract, where Finance activates it.",
+"يفتح عقد العميل حيث تفعّله المالية."
+],
+"jakh.project.onboarding.action_step_boq": [
+"Opens the BOQ, so that you can import or check it.",
+"يفتح جدول الكميات لاستيراده أو مراجعته."
+],
+"jakh.project.onboarding.action_step_budget": [
+"Opens the WBS lines of this project with their budgets.",
+"يفتح أسطر هيكل العمل لهذا المشروع مع ميزانياتها."
+],
+"jakh.project.onboarding.action_step_mobilise": [
+"Opens the mobilisation plan, or starts a new one.",
+"يفتح خطة التجهيز، أو يبدأ خطة جديدة."
+],
+"jakh.project.onboarding.action_step_project": [
+"Opens the estimate of a won tender, or creates the project of a direct award.",
+"يفتح تسعير المناقصة الفائزة، أو ينشئ المشروع عند الترسية المباشرة."
+],
+"jakh.project.onboarding.client_id": [
+"The client of a project that has no tender.",
+"عميل المشروع الذي ليس له مناقصة."
+],
+"jakh.project.onboarding.estimate_id": [
+"The estimate that won the work.",
+"التسعير الذي فاز بالعمل."
+],
+"jakh.project.onboarding.new_project_name": [
+"The name of a project that has no tender. Enter it before you create the project.",
+"اسم مشروع ليس له مناقصة. أدخله قبل إنشاء المشروع."
+],
+"jakh.project.onboarding.path": [
+"A won tender brings its own BOQ and budget. An existing or direct project does not.",
+"المناقصة الفائزة تجلب جدول كمياتها وميزانيتها، أما المشروع القائم أو المباشر فلا."
+],
+"jakh.project.onboarding.progress": [
+"The same progress as a percentage.",
+"التقدم نفسه كنسبة مئوية."
+],
+"jakh.project.onboarding.progress_summary": [
+"How many of the steps are done.",
+"عدد الخطوات المنجزة."
+],
+"jakh.project.onboarding.start_summary": [
+"Says whether the project came from a won tender or was entered directly.",
+"يبيّن هل جاء المشروع من مناقصة فائزة أم أُدخل مباشرة."
+],
+"jakh.project.onboarding.step_activate": [
+"Done when the client contract is active.",
+"تكتمل عندما يصبح عقد العميل نشطًا."
+],
+"jakh.project.onboarding.step_activate_note": [
+"What Finance still has to do.",
+"ما بقي على المالية فعله."
+],
+"jakh.project.onboarding.step_boq": [
+"Done when the contract or the estimate has its items.",
+"تكتمل عندما توجد بنود في العقد أو التسعير."
+],
+"jakh.project.onboarding.step_boq_note": [
+"What to do next for the BOQ.",
+"ما يجب فعله لجدول الكميات."
+],
+"jakh.project.onboarding.step_budget": [
+"Done when every WBS line is released and holds a budget.",
+"تكتمل عندما تُعتمد كل أسطر هيكل العمل ولها ميزانية."
+],
+"jakh.project.onboarding.step_budget_note": [
+"What to do next for the budget.",
+"ما يجب فعله للميزانية."
+],
+"jakh.project.onboarding.step_mobilise": [
+"Done when the mobilisation plan is approved and its first tasks are done.",
+"تكتمل عند اعتماد خطة التجهيز وإنجاز مهامها الأولى."
+],
+"jakh.project.onboarding.step_mobilise_note": [
+"The plan and its state.",
+"الخطة وحالتها."
+],
+"jakh.project.onboarding.step_project": [
+"Done when the project exists.",
+"تكتمل عندما يوجد المشروع."
+],
+"jakh.project.onboarding.step_project_note": [
+"What is still missing, or the name of the project.",
+"ما ينقص بعد، أو اسم المشروع."
+],
+"jakh.project.onboarding.step_team": [
+"Done when a project manager is chosen and the team is applied.",
+"تكتمل عند اختيار مدير المشروع وتطبيق الفريق."
+],
+"jakh.project.onboarding.step_team_note": [
+"What to do next for the team.",
+"ما يجب فعله للفريق."
+],
+"jakh.project.onboarding.team_line_ids": [
+"The people of the project, each with a role.",
+"أشخاص المشروع، ولكل منهم دور."
+],
+"jakh.project.schedule.progress.action_accept": [
+"Puts the progress into the reports.",
+"يضع التقدم في التقارير."
+],
+"jakh.project.schedule.progress.action_reject": [
+"Refuses the update.",
+"يرفض التحديث."
+],
+"jakh.project.schedule.progress.action_submit": [
+"Checks the update and locks it.",
+"يفحص التحديث ويقفله."
+],
+"jakh.project.schedule.progress.as_of_date": [
+"The day the progress is true for.",
+"اليوم الذي يصح فيه التقدم."
+],
+"jakh.project.schedule.progress.earned_value": [
+"The budget of the work that is really done.",
+"ميزانية العمل المنجز فعلًا."
+],
+"jakh.project.schedule.progress.forecast_finish": [
+"When the work will be finished as things stand.",
+"متى سينتهي العمل حسب الوضع الحالي."
+],
+"jakh.project.schedule.progress.planned_value": [
+"The budget of the work that should be done by now.",
+"ميزانية العمل الذي كان يجب إنجازه حتى الآن."
+],
+"jakh.project.schedule.progress.progress_percent": [
+"How much of the line is done.",
+"ما أُنجز من السطر."
+],
+"jakh.project.schedule.progress.source_system": [
+"From the planning program, or entered by hand.",
+"من برنامج التخطيط أو بالإدخال اليدوي."
+],
 "jakh.quality.check.accepted_quantity": [
 "Worked out by the ERP: checked less rejected.",
 "يحسبه النظام: المفحوص ناقص المرفوض."
@@ -2050,6 +2830,202 @@
 "jakh.quality.check.workorder_id": [
 "The work step that waits for this check.",
 "خطوة العمل التي تنتظر هذا الفحص."
+],
+"jakh.schedule.activity.actual_finish": [
+"The day it really finished.",
+"يوم الانتهاء الفعلي."
+],
+"jakh.schedule.activity.actual_start": [
+"The day it really started.",
+"يوم البدء الفعلي."
+],
+"jakh.schedule.activity.critical": [
+"A delay here delays the whole project.",
+"أي تأخير فيه يؤخر المشروع كله."
+],
+"jakh.schedule.activity.duration": [
+"How many working days it takes.",
+"عدد أيام العمل التي يستغرقها."
+],
+"jakh.schedule.activity.finish": [
+"The last day as things stand now.",
+"آخر يوم حسب الوضع الحالي."
+],
+"jakh.schedule.activity.import_id": [
+"The file it came from.",
+"الملف الذي جاء منه."
+],
+"jakh.schedule.activity.milestone": [
+"An important moment without a duration.",
+"لحظة مهمة بلا مدة."
+],
+"jakh.schedule.activity.percent_complete": [
+"How much is done, as the planning program says.",
+"ما أُنجز كما يقول برنامج التخطيط."
+],
+"jakh.schedule.activity.planned_finish": [
+"The last day in the approved plan.",
+"آخر يوم في الخطة المعتمدة."
+],
+"jakh.schedule.activity.planned_start": [
+"The first day in the approved plan.",
+"أول يوم في الخطة المعتمدة."
+],
+"jakh.schedule.activity.predecessors": [
+"The activities before it. FS means that one must finish before this one starts.",
+"الأنشطة قبله. وFS تعني أن ذاك يجب أن ينتهي قبل بدء هذا."
+],
+"jakh.schedule.activity.schedule_wbs": [
+"The code this part has in the planning program.",
+"رمز هذا الجزء في برنامج التخطيط."
+],
+"jakh.schedule.activity.start": [
+"The first day as things stand now.",
+"أول يوم حسب الوضع الحالي."
+],
+"jakh.schedule.activity.status": [
+"Not started, in progress or complete.",
+"لم يبدأ، أو قيد التنفيذ، أو مكتمل."
+],
+"jakh.schedule.activity.total_float": [
+"How many days it can slip before the project is late.",
+"عدد الأيام التي يمكن تأخيره فيها قبل أن يتأخر المشروع."
+],
+"jakh.schedule.activity.wbs_id": [
+"The part of the project the activity belongs to.",
+"جزء المشروع الذي يتبعه النشاط."
+],
+"jakh.schedule.import.action_apply": [
+"Updates the activities and makes draft progress.",
+"يحدّث الأنشطة وينشئ مسودات التقدم."
+],
+"jakh.schedule.import.action_check": [
+"Reads the file and tells you what it will do. Nothing changes yet.",
+"يقرأ الملف ويخبرك بما سيفعله. ولا يتغير شيء بعد."
+],
+"jakh.schedule.import.file": [
+"The file saved by the planning program.",
+"الملف المحفوظ من برنامج التخطيط."
+],
+"jakh.schedule.import.file_format": [
+"The kind of file. The ERP recognises it.",
+"نوع الملف. ويتعرف عليه النظام."
+],
+"jakh.schedule.import.progress_ids": [
+"The draft progress records the import made.",
+"مسودات التقدم التي أنشأها الاستيراد."
+],
+"jakh.schedule.import.summary": [
+"What the check found: how many lines and activities, and which do not match.",
+"ما وجده الفحص: عدد الأسطر والأنشطة وما لا يطابق."
+],
+"jakh.wbs.action_release": [
+"A director locks the budget and opens the line for costs.",
+"يقفل المدير العام الميزانية ويفتح السطر للتكاليف."
+],
+"jakh.wbs.breakdown_amount": [
+"The part of the budget that is divided over cost types.",
+"الجزء الموزع من الميزانية على أنواع التكلفة."
+],
+"jakh.wbs.budget.line.action_open_material_plans": [
+"Opens how the quantity was worked out.",
+"يفتح طريقة حساب الكمية."
+],
+"jakh.wbs.budget.line.active_material_plan_id": [
+"The approved plan that is in use.",
+"الخطة المعتمدة المستخدمة."
+],
+"jakh.wbs.budget.line.cost_type": [
+"What kind of cost it is, such as material or labour.",
+"نوع التكلفة، مثل المواد أو العمالة."
+],
+"jakh.wbs.budget.line.estimate_line_ref": [
+"The line of the estimate it came from.",
+"سطر التسعير الذي جاء منه."
+],
+"jakh.wbs.budget.line.material_plan_ids": [
+"Every plan that was made for this material.",
+"كل الخطط التي أُعدت لهذه المادة."
+],
+"jakh.wbs.budget.line.plan_waste_percent": [
+"The waste the approved plan allows.",
+"الهدر الذي تسمح به الخطة المعتمدة."
+],
+"jakh.wbs.budget.line.remaining_quantity": [
+"The budget quantity that the store has not issued yet.",
+"كمية الميزانية التي لم يصرفها المخزن بعد."
+],
+"jakh.wbs.budget.line.source": [
+"Says whether it came from the estimate or was entered here.",
+"يبيّن هل جاء من التسعير أم أُدخل هنا."
+],
+"jakh.wbs.budget.line.unit_rate": [
+"The cost of one unit.",
+"تكلفة الوحدة."
+],
+"jakh.wbs.budget.line.usage_percent": [
+"The quantity issued as a share of the budget quantity.",
+"الكمية المصروفة كنسبة من كمية الميزانية."
+],
+"jakh.wbs.budget.line.wbs_id": [
+"The part of the project the budget is for.",
+"جزء المشروع الذي تخصه الميزانية."
+],
+"jakh.wbs.budget_amount": [
+"The first budget of the line. It is locked when the line is released.",
+"الميزانية الأولى للسطر. وتُقفل عند اعتماد السطر."
+],
+"jakh.wbs.budget_line_ids": [
+"The budget divided over material, labour, machines and other cost types.",
+"الميزانية موزعة على المواد والعمالة والآلات وغيرها."
+],
+"jakh.wbs.child_ids": [
+"The lines under this one.",
+"الأسطر التي تحت هذا السطر."
+],
+"jakh.wbs.control_spent_percent": [
+"The actual cost as a share of the revised budget.",
+"التكلفة الفعلية كنسبة من الميزانية المعدلة."
+],
+"jakh.wbs.cost_breakdown_html": [
+"Budget, commitments, receipts and cost for each cost type. Overspending is red.",
+"الميزانية والالتزامات والاستلام والتكلفة لكل نوع. ويظهر التجاوز بالأحمر."
+],
+"jakh.wbs.parent_id": [
+"The line above this one. It must be in the same project.",
+"السطر الأعلى منه، ويجب أن يكون في المشروع نفسه."
+],
+"mail.activity.plan.department_id": [
+"The department the plan is for. Empty means all.",
+"القسم الذي تخصه الخطة. والفراغ يعني الجميع."
+],
+"mail.activity.plan.template_ids": [
+"The activities the plan creates, with their day and person.",
+"الأنشطة التي تنشئها الخطة، مع يومها ومن ينفذها."
+],
+"mail.activity.type.default_note": [
+"The text a new activity starts with.",
+"النص الذي يبدأ به النشاط الجديد."
+],
+"mail.activity.type.default_role_id": [
+"The role that receives the activity.",
+"الدور الذي يستلم النشاط."
+],
+"mail.activity.type.default_user_id": [
+"The person who receives the activity, unless you choose another.",
+"من يستلم النشاط ما لم تختر غيره."
+],
+"mail.activity.type.mail_template_ids": [
+"Ready emails that belong to this activity.",
+"رسائل جاهزة تتبع هذا النشاط."
+],
+"mail.activity.type.suggested_next_type_id": [
+"The activity the ERP offers when this one is done.",
+"النشاط الذي يقترحه النظام عند إنجاز هذا."
+],
+"mail.activity.type.summary": [
+"The title a new activity starts with.",
+"العنوان الذي يبدأ به النشاط الجديد."
 ],
 "mrp.bom.action_approve_design": [
 "Approves the design. New orders can then use it.",
@@ -2587,6 +3563,526 @@
 "The unit in which weight is shown.",
 "وحدة الوزن المعروضة."
 ],
+"project.project.access_instruction_message": [
+"Explains who can open the project with the choice you made.",
+"يشرح من يستطيع فتح المشروع حسب اختيارك."
+],
+"project.project.account_id": [
+"The cost centre of the project in the accounts.",
+"مركز تكلفة المشروع في الحسابات."
+],
+"project.project.action_jakh_create_store": [
+"Makes a store for the site, so that goods can be delivered to it.",
+"ينشئ مخزنًا للموقع لتُسلَّم البضاعة إليه."
+],
+"project.project.action_jakh_export_wbs": [
+"Saves the WBS as a file that the planning program can open.",
+"يحفظ هيكل العمل كملف يفتحه برنامج التخطيط."
+],
+"project.project.action_jakh_import_schedule": [
+"Starts the import of a schedule for this project.",
+"يبدأ استيراد جدول زمني لهذا المشروع."
+],
+"project.project.action_jakh_prepare_cost_centre": [
+"Makes the cost centre in the accounts. Costs need it.",
+"ينشئ مركز التكلفة في الحسابات، وتحتاجه التكاليف."
+],
+"project.project.action_jakh_project_workspace": [
+"Opens the money side of the project: cost, billing and what waits for approval.",
+"يفتح الجانب المالي للمشروع: التكلفة والفوترة وما ينتظر الاعتماد."
+],
+"project.project.action_view_tasks": [
+"Opens the tasks of this project.",
+"يفتح مهام هذا المشروع."
+],
+"project.project.alias_domain_id": [
+"The part of the email address after the @ sign.",
+"الجزء بعد علامة @ في عنوان البريد."
+],
+"project.project.alias_email": [
+"An address that turns an email into a task.",
+"عنوان يحوّل الرسالة إلى مهمة."
+],
+"project.project.allocated_hours": [
+"The hours planned for the project.",
+"الساعات المخططة للمشروع."
+],
+"project.project.allowed_internal_user_ids": [
+"The colleagues who may open an invited-only project.",
+"الزملاء المسموح لهم بفتح مشروع خاص بالمدعوين."
+],
+"project.project.closed_task_count": [
+"How many tasks are done.",
+"عدد المهام المنجزة."
+],
+"project.project.date_start": [
+"The planned first and last day.",
+"أول يوم وآخر يوم مخططان."
+],
+"project.project.google_map_iframe": [
+"The place of the project on the map.",
+"مكان المشروع على الخريطة."
+],
+"project.project.is_favorite": [
+"The star. Favourites come first in your lists.",
+"النجمة. تظهر المفضلة أولًا في قوائمك."
+],
+"project.project.jakh_location_ids": [
+"The buildings, floors and zones of the site.",
+"مباني الموقع وطوابقه ومناطقه."
+],
+"project.project.jakh_party_ids": [
+"The companies on the project, such as the consultant, with their role.",
+"الجهات في المشروع، مثل الاستشاري، ودور كل منها."
+],
+"project.project.last_update_status": [
+"What the last project update says: on track, at risk or off track.",
+"ما يقوله آخر تحديث: على المسار أو معرض للخطر أو خارج المسار."
+],
+"project.project.partner_email": [
+"The client's email.",
+"بريد العميل."
+],
+"project.project.partner_phone": [
+"The client's telephone.",
+"هاتف العميل."
+],
+"project.project.project.project_share_wizard_action": [
+"Invites people from outside the company to see the tasks.",
+"يدعو أشخاصًا من خارج الشركة لرؤية المهام."
+],
+"project.project.project_update_all_action": [
+"Opens the status reports of the project.",
+"يفتح تقارير حالة المشروع."
+],
+"project.project.stage_id": [
+"Where the project stands, such as in progress or done.",
+"مرحلة المشروع، مثل قيد التنفيذ أو منتهٍ."
+],
+"project.project.task_completion_percentage": [
+"The share of tasks that are done.",
+"نسبة المهام المنجزة."
+],
+"project.project.task_count": [
+"How many tasks there are.",
+"عدد المهام كلها."
+],
+"project.project.task_ids": [
+"The tasks of the project.",
+"مهام المشروع."
+],
+"project.project.x_plan2_id": [
+"The department that carries the cost, if you use departments in the accounts.",
+"القسم الذي يحمل التكلفة إن كنت تستخدم الأقسام في الحسابات."
+],
+"project.role.color": [
+"The colour of the label.",
+"لون الوسم."
+],
+"project.role.user_ids": [
+"The people who can take this role.",
+"الأشخاص القادرون على هذا الدور."
+],
+"project.task.allocated_hours": [
+"The hours planned for the task.",
+"الساعات المخططة للمهمة."
+],
+"project.task.child_ids": [
+"Smaller tasks inside this one.",
+"مهام أصغر داخل هذه المهمة."
+],
+"project.task.date_deadline": [
+"The day the task must be finished.",
+"اليوم الذي يجب أن تنتهي فيه المهمة."
+],
+"project.task.depend_on_ids": [
+"The tasks that must be done first.",
+"المهام التي يجب إنجازها أولًا."
+],
+"project.task.effective_hours": [
+"The hours recorded so far.",
+"الساعات المسجلة حتى الآن."
+],
+"project.task.personal_stage_type_id": [
+"Your own column, such as Today or This week. Nobody else sees it.",
+"عمودك الخاص، مثل اليوم أو هذا الأسبوع. ولا يراه غيرك."
+],
+"project.task.priority": [
+"The stars. More stars mean more urgent.",
+"النجوم. كلما زادت زادت الأهمية."
+],
+"project.task.progress": [
+"The hours used as a share of the hours planned.",
+"الساعات المستخدمة كنسبة من المخططة."
+],
+"project.task.recurring_task": [
+"Makes the next task when this one is done.",
+"ينشئ المهمة التالية عند إنجاز هذه."
+],
+"project.task.remaining_hours_so": [
+"The hours left on the sales order.",
+"الساعات المتبقية في أمر البيع."
+],
+"project.task.repeat_interval": [
+"How many days, weeks or months lie between two tasks.",
+"عدد الأيام أو الأسابيع أو الأشهر بين مهمتين."
+],
+"project.task.repeat_type": [
+"Repeat for ever or until a date.",
+"التكرار دائمًا أو حتى تاريخ."
+],
+"project.task.repeat_unit": [
+"Days, weeks, months or years.",
+"أيام أو أسابيع أو أشهر أو سنوات."
+],
+"project.task.repeat_until": [
+"The last date to repeat.",
+"آخر تاريخ للتكرار."
+],
+"project.task.role_ids": [
+"The role that is needed, when the person is not known yet.",
+"الدور المطلوب عندما لا يُعرف الشخص بعد."
+],
+"project.task.sale_warning_text": [
+"A warning kept on the client.",
+"تحذير محفوظ على العميل."
+],
+"project.task.stage_id": [
+"The column of the task, such as New or In Progress.",
+"عمود المهمة، مثل جديدة أو قيد التنفيذ."
+],
+"project.task.timesheet_ids": [
+"The hours people recorded on the task.",
+"الساعات التي سجلها الأشخاص على المهمة."
+],
+"project.task.user_ids": [
+"Who does the task. It can be several people.",
+"من ينفذ المهمة، وقد يكونون عدة أشخاص."
+],
+"rating.rating.feedback": [
+"What the client wrote.",
+"ما كتبه العميل."
+],
+"rating.rating.parent_ref": [
+"The project that was rated.",
+"المشروع الذي قُيّم."
+],
+"rating.rating.rated_on": [
+"When the client answered.",
+"وقت إجابة العميل."
+],
+"rating.rating.rated_partner_id": [
+"The colleague whose work was rated.",
+"الزميل الذي قُيّم عمله."
+],
+"rating.rating.rating_text": [
+"Happy, neutral or unhappy.",
+"راضٍ أو محايد أو غير راضٍ."
+],
+"rating.rating.resource_ref": [
+"The task that was rated.",
+"المهمة التي قُيّمت."
+],
+"report.project.task.user.allocated_hours": [
+"The hours planned.",
+"الساعات المخططة."
+],
+"report.project.task.user.date_assign": [
+"The day somebody received the task.",
+"اليوم الذي أُسندت فيه المهمة."
+],
+"report.project.task.user.date_deadline": [
+"The day the task must be finished.",
+"اليوم الذي يجب أن تنتهي فيه المهمة."
+],
+"report.project.task.user.date_end": [
+"The day the task was finished.",
+"اليوم الذي انتهت فيه المهمة."
+],
+"report.project.task.user.date_last_stage_update": [
+"The day the task last moved to another column.",
+"آخر يوم انتقلت فيه المهمة إلى عمود آخر."
+],
+"report.project.task.user.delay_endings_days": [
+"Days left before the deadline. A negative number means late.",
+"الأيام الباقية قبل الموعد. والرقم السالب يعني التأخر."
+],
+"report.project.task.user.dependent_ids": [
+"The tasks that wait for this one.",
+"المهام التي تنتظر هذه."
+],
+"report.project.task.user.display_in_project": [
+"Whether the task shows on the board of its project.",
+"هل تظهر المهمة على لوحة مشروعها."
+],
+"report.project.task.user.effective_hours": [
+"The hours recorded so far.",
+"الساعات المسجلة حتى الآن."
+],
+"report.project.task.user.has_project_template": [
+"Whether it belongs to a project template.",
+"هل تتبع قالب مشروع."
+],
+"report.project.task.user.has_template_ancestor": [
+"Whether it is part of a template task.",
+"هل هي جزء من مهمة نموذجية."
+],
+"report.project.task.user.is_closed": [
+"Whether the task is finished.",
+"هل انتهت المهمة."
+],
+"report.project.task.user.is_template": [
+"Whether it is only a pattern for new tasks.",
+"هل هي مجرد نموذج لمهام جديدة."
+],
+"report.project.task.user.message_is_follower": [
+"Whether you follow the task.",
+"هل تتابع المهمة."
+],
+"report.project.task.user.milestone_id": [
+"The milestone the task leads to.",
+"المرحلة الرئيسية التي تؤدي إليها المهمة."
+],
+"report.project.task.user.nbr": [
+"How many tasks there are.",
+"عدد المهام."
+],
+"report.project.task.user.overtime": [
+"The hours above the plan.",
+"الساعات الزائدة عن المخطط."
+],
+"report.project.task.user.parent_id": [
+"The larger task this one is part of.",
+"المهمة الأكبر التي تتبعها هذه."
+],
+"report.project.task.user.personal_stage_type_ids": [
+"The personal column of the person who does it.",
+"العمود الخاص بمن ينفذها."
+],
+"report.project.task.user.priority": [
+"How urgent the task is.",
+"درجة استعجال المهمة."
+],
+"report.project.task.user.progress": [
+"The hours used as a share of the hours planned.",
+"الساعات المستخدمة كنسبة من المخططة."
+],
+"report.project.task.user.rating_avg": [
+"The average mark of the clients, from 1 to 5.",
+"متوسط تقييم العملاء، من 1 إلى 5."
+],
+"report.project.task.user.rating_last_value": [
+"The last mark the client gave, from 1 to 5.",
+"آخر تقييم من العميل، من 1 إلى 5."
+],
+"report.project.task.user.remaining_hours": [
+"The hours left.",
+"الساعات المتبقية."
+],
+"report.project.task.user.remaining_hours_percentage": [
+"The share of the planned hours that is left.",
+"نسبة الساعات المخططة المتبقية."
+],
+"report.project.task.user.remaining_hours_so": [
+"The hours left on the sales order.",
+"الساعات المتبقية في أمر البيع."
+],
+"report.project.task.user.sale_line_id": [
+"The sold service the task belongs to.",
+"الخدمة المباعة التي تتبعها المهمة."
+],
+"report.project.task.user.sale_order_id": [
+"The sales order the task belongs to.",
+"أمر البيع الذي تتبعه المهمة."
+],
+"report.project.task.user.stage_id": [
+"The column of the task.",
+"عمود المهمة."
+],
+"report.project.task.user.task_id": [
+"The task itself.",
+"المهمة نفسها."
+],
+"report.project.task.user.user_ids": [
+"Who does the task.",
+"من ينفذ المهمة."
+],
+"report.project.task.user.user_skill_ids": [
+"The skills of the people who do it.",
+"مهارات من ينفذونها."
+],
+"report.project.task.user.working_days_close": [
+"Working days from start to finish.",
+"أيام العمل من البدء إلى الإنهاء."
+],
+"report.project.task.user.working_days_open": [
+"Working days until somebody received the task.",
+"أيام العمل حتى أُسندت المهمة."
+],
+"report.project.task.user.working_hours_close": [
+"Working hours from start to finish.",
+"ساعات العمل من البدء إلى الإنهاء."
+],
+"report.project.task.user.working_hours_open": [
+"Working hours until somebody received the task.",
+"ساعات العمل حتى أُسندت المهمة."
+],
+"res.users.action_jakh_access_setup": [
+"Opens what this person may see and do. Administrators use it.",
+"يفتح ما يحق لهذا الشخص رؤيته وفعله. ويستخدمه مدير النظام."
+],
+"sale.report.campaign_id": [
+"The marketing campaign, if there was one.",
+"الحملة التسويقية إن وجدت."
+],
+"sale.report.categ_id": [
+"The group of the product.",
+"فئة المنتج."
+],
+"sale.report.commercial_partner_id": [
+"The company the client belongs to.",
+"الشركة التي يتبعها العميل."
+],
+"sale.report.country_id": [
+"The client's country.",
+"بلد العميل."
+],
+"sale.report.discount": [
+"The discount in percent.",
+"الخصم بالنسبة المئوية."
+],
+"sale.report.discount_amount": [
+"The discount in money.",
+"مبلغ الخصم."
+],
+"sale.report.industry_id": [
+"The client's line of business.",
+"نشاط العميل."
+],
+"sale.report.invoice_status": [
+"Whether the order still has something to invoice.",
+"هل بقي في الأمر ما يُفوتر."
+],
+"sale.report.line_invoice_status": [
+"Whether the line still has something to invoice.",
+"هل بقي في السطر ما يُفوتر."
+],
+"sale.report.line_name": [
+"The text of the order line.",
+"نص سطر الأمر."
+],
+"sale.report.margin": [
+"Price less expected cost.",
+"السعر ناقص التكلفة المتوقعة."
+],
+"sale.report.margin_percent": [
+"The margin as a share of the price.",
+"الهامش كنسبة من السعر."
+],
+"sale.report.medium_id": [
+"How the client reached you.",
+"الوسيلة التي وصل بها العميل."
+],
+"sale.report.nbr": [
+"How many order lines there are.",
+"عدد أسطر الأوامر."
+],
+"sale.report.order_reference": [
+"The sales order.",
+"أمر البيع."
+],
+"sale.report.partner_tag_ids": [
+"The labels on the client.",
+"وسوم العميل."
+],
+"sale.report.partner_zip": [
+"The client's postcode.",
+"الرمز البريدي للعميل."
+],
+"sale.report.price_subtotal": [
+"The value sold, before tax.",
+"القيمة المباعة قبل الضريبة."
+],
+"sale.report.price_total": [
+"The value sold, with tax.",
+"القيمة المباعة مع الضريبة."
+],
+"sale.report.price_unit": [
+"The price of one unit.",
+"سعر الوحدة."
+],
+"sale.report.pricelist_id": [
+"The price list of the order.",
+"قائمة أسعار الأمر."
+],
+"sale.report.product_uom_id": [
+"The unit.",
+"الوحدة."
+],
+"sale.report.product_uom_qty": [
+"The quantity sold.",
+"الكمية المباعة."
+],
+"sale.report.purchase_price": [
+"The cost you expect for one unit.",
+"التكلفة المتوقعة للوحدة."
+],
+"sale.report.qty_delivered": [
+"The quantity delivered.",
+"الكمية المسلّمة."
+],
+"sale.report.qty_invoiced": [
+"The quantity on invoices.",
+"الكمية المفوترة."
+],
+"sale.report.qty_to_deliver": [
+"The quantity still to deliver.",
+"الكمية الباقية للتسليم."
+],
+"sale.report.qty_to_invoice": [
+"The quantity still to invoice.",
+"الكمية الباقية للفوترة."
+],
+"sale.report.source_id": [
+"Where the client came from.",
+"مصدر العميل."
+],
+"sale.report.state_id": [
+"The client's emirate or region.",
+"إمارة العميل أو منطقته."
+],
+"sale.report.team_id": [
+"The sales team.",
+"فريق المبيعات."
+],
+"sale.report.untaxed_amount_invoiced": [
+"The value already invoiced, before tax.",
+"القيمة المفوترة قبل الضريبة."
+],
+"sale.report.untaxed_amount_to_invoice": [
+"The value still to invoice, before tax.",
+"القيمة الباقية للفوترة قبل الضريبة."
+],
+"sale.report.untaxed_delivered_amount": [
+"The value already delivered, before tax.",
+"القيمة المسلّمة قبل الضريبة."
+],
+"sale.report.utm_reference": [
+"The record the marketing data comes from.",
+"السجل الذي جاءت منه بيانات التسويق."
+],
+"sale.report.volume": [
+"The volume.",
+"الحجم."
+],
+"sale.report.warehouse_id": [
+"The store that delivers.",
+"المخزن الذي يسلّم."
+],
+"sale.report.weight": [
+"The weight.",
+"الوزن."
+],
 "stock.lot.location_id": [
 "Where the lot is now.",
 "مكان الدفعة الآن."
@@ -2650,5 +4146,21 @@
 "stock.quant.location_id": [
 "The shelf, yard or room where the stock is.",
 "الرف أو الساحة أو الغرفة التي فيها المخزون."
+],
+"timesheets.analysis.report.employee_id": [
+"The person who worked.",
+"الشخص الذي عمل."
+],
+"timesheets.analysis.report.so_line": [
+"The sold service that the hours belong to.",
+"الخدمة المباعة التي تتبعها الساعات."
+],
+"timesheets.analysis.report.task_id": [
+"The task the time was spent on.",
+"المهمة التي صُرف عليها الوقت."
+],
+"timesheets.analysis.report.unit_amount": [
+"The hours.",
+"الساعات."
 ]
 }

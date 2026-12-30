@@ -103,6 +103,8 @@ const find = ({mark, reveal, manual}) => {
 
 async function signIn(browser, base, person, language) {
     const context = await browser.newContext({timezoneId: 'Asia/Dubai', viewport: {width: view.width, height: view.height}, deviceScaleFactor: view.scale});
+    // Leaving a form with unsaved values would save them, and a picture must not add a record to the copy.
+    await context.addInitScript(() => { navigator.sendBeacon = () => true; });
     // Live notifications are not needed, and each one keeps a connection of the small copy busy until it stops answering.
     await context.routeWebSocket(/websocket/, () => {});
     // Lists get the width of the side bar too.

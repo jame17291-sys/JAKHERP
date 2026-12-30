@@ -1,5 +1,1313 @@
 [
  {
+  "key": "projects-home",
+  "file": "projects",
+  "menus": [
+   "jakh_core.menu_area_projects"
+  ],
+  "article": "workspace",
+  "who": [
+   "site_engineer",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Projects",
+   "path": [
+    "Projects"
+   ],
+   "purpose": "The front page of the Projects area. It shows cards for the screens you may open."
+  },
+  "ar": {
+   "title": "المشاريع",
+   "path": [
+    "المشاريع"
+   ],
+   "purpose": "الصفحة الأولى لقسم المشاريع. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  }
+ },
+ {
+  "key": "project-set-up",
+  "file": "projects",
+  "menus": [
+   "jakh_workflow.menu_project_onboarding"
+  ],
+  "article": "mobilisation",
+  "who": [
+   "estimator",
+   "commercial_manager",
+   "director",
+   "project_manager",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Project set-up",
+   "path": [
+    "Projects",
+    "Project set-up"
+   ],
+   "purpose": "A checklist that takes a new project from a won tender to an open site in six steps."
+  },
+  "ar": {
+   "title": "إعداد المشروع",
+   "path": [
+    "المشاريع",
+    "إعداد المشروع"
+   ],
+   "purpose": "قائمة تحقق تنقل المشروع الجديد من مناقصة فائزة إلى موقع مفتوح في ست خطوات."
+  }
+ },
+ {
+  "key": "mobilisation-plans",
+  "file": "projects",
+  "menus": [
+   "jakh_workflow.menu_mobilisation_plans"
+  ],
+  "article": "mobilisation",
+  "who": [
+   "commercial_manager",
+   "quality_hse",
+   "project_accountant",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Mobilisation plans",
+   "path": [
+    "Projects",
+    "Mobilisation",
+    "Mobilisation plans"
+   ],
+   "purpose": "One plan for each project that says what the site needs, who does what, and later how the site is cleared."
+  },
+  "ar": {
+   "title": "خطط التعبئة والحشد",
+   "path": [
+    "المشاريع",
+    "التعبئة والحشد",
+    "خطط التعبئة والحشد"
+   ],
+   "purpose": "خطة واحدة لكل مشروع تبيّن ما يحتاجه الموقع ومن يفعل ماذا، ثم كيف يُخلى الموقع لاحقًا."
+  }
+ },
+ {
+  "key": "mobilisation-templates",
+  "file": "projects",
+  "menus": [
+   "jakh_workflow.menu_mobilisation_templates"
+  ],
+  "article": "mobilisation",
+  "who": [
+   "director",
+   "planner",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Mobilisation templates",
+   "path": [
+    "Projects",
+    "Mobilisation",
+    "Mobilisation templates"
+   ],
+   "purpose": "Ready lists of tasks and items, so that nobody forgets a permit or a guard hut on a new site."
+  },
+  "ar": {
+   "title": "قوالب التعبئة والحشد",
+   "path": [
+    "المشاريع",
+    "التعبئة والحشد",
+    "قوالب التعبئة والحشد"
+   ],
+   "purpose": "قوائم جاهزة من المهام والبنود، كي لا ينسى أحد تصريحًا أو غرفة حارس في موقع جديد."
+  }
+ },
+ {
+  "key": "mobilisation-status",
+  "file": "projects",
+  "menus": [
+   "jakh_workflow.menu_mobilisation_status"
+  ],
+  "article": "mobilisation",
+  "who": [
+   "commercial_manager",
+   "quality_hse",
+   "project_accountant",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Mobilisation status",
+   "path": [
+    "Projects",
+    "Mobilisation",
+    "Mobilisation status"
+   ],
+   "purpose": "One card for each plan, sorted by stage, so that you see at a glance which site is waiting."
+  },
+  "ar": {
+   "title": "حالة التجهيز",
+   "path": [
+    "المشاريع",
+    "التعبئة والحشد",
+    "حالة التجهيز"
+   ],
+   "purpose": "بطاقة لكل خطة مرتبة حسب المرحلة، لترى بنظرة أي موقع ينتظر."
+  }
+ },
+ {
+  "key": "mobilisation-assets",
+  "file": "projects",
+  "menus": [
+   "jakh_workflow.menu_mobilisation_assets"
+  ],
+  "article": "mobilisation",
+  "who": [
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Mobilisation assets by source and cost",
+   "path": [
+    "Projects",
+    "Mobilisation",
+    "Mobilisation assets by source and cost"
+   ],
+   "purpose": "Adds up what all sites need, where it comes from and what it costs."
+  },
+  "ar": {
+   "title": "أصول التجهيز حسب المصدر والتكلفة",
+   "path": [
+    "المشاريع",
+    "التعبئة والحشد",
+    "أصول التجهيز حسب المصدر والتكلفة"
+   ],
+   "purpose": "يجمع ما تحتاجه كل المواقع ومصدره وتكلفته."
+  }
+ },
+ {
+  "key": "demobilisation-returns",
+  "file": "projects",
+  "menus": [
+   "jakh_workflow.menu_demobilisation_returns"
+  ],
+  "article": "mobilisation",
+  "who": [
+   "inventory_manager",
+   "project_accountant",
+   "storekeeper",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Demobilisation returns, off-hire and write-offs",
+   "path": [
+    "Projects",
+    "Mobilisation",
+    "Demobilisation returns, off-hire and write-offs"
+   ],
+   "purpose": "Lists everything that left a site: sent back, off hire, lost or damaged."
+  },
+  "ar": {
+   "title": "مرتجعات فك التجهيز وإنهاء الاستئجار والشطب",
+   "path": [
+    "المشاريع",
+    "التعبئة والحشد",
+    "مرتجعات فك التجهيز وإنهاء الاستئجار والشطب"
+   ],
+   "purpose": "يسرد كل ما خرج من موقع: ما أُعيد وما أُوقف استئجاره وما فُقد أو تلف."
+  }
+ },
+ {
+  "key": "projects",
+  "file": "projects",
+  "menus": [
+   "project.menu_projects_group_stage"
+  ],
+  "article": "projects",
+  "who": [
+   "production_manager",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor"
+  ],
+  "en": {
+   "title": "Projects",
+   "path": [
+    "Projects",
+    "Project register",
+    "Projects"
+   ],
+   "purpose": "The register of all projects. Each project card leads to its tasks, its money, its team and its places."
+  },
+  "ar": {
+   "title": "المشاريع",
+   "path": [
+    "المشاريع",
+    "المشروع",
+    "المشاريع"
+   ],
+   "purpose": "سجل كل المشاريع. تقود بطاقة كل مشروع إلى مهامه وماله وفريقه وأماكنه."
+  }
+ },
+ {
+  "key": "my-tasks",
+  "file": "projects",
+  "menus": [
+   "project.menu_project_management_my_tasks"
+  ],
+  "article": "communication",
+  "who": [
+   "production_manager",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor"
+  ],
+  "en": {
+   "title": "My tasks",
+   "path": [
+    "Projects",
+    "Project register",
+    "Tasks",
+    "My tasks"
+   ],
+   "purpose": "The tasks that are given to you, from every project."
+  },
+  "ar": {
+   "title": "مهامي",
+   "path": [
+    "المشاريع",
+    "المشروع",
+    "المهام",
+    "مهامي"
+   ],
+   "purpose": "المهام المسندة إليك من كل المشاريع."
+  }
+ },
+ {
+  "key": "project-tasks",
+  "file": "projects",
+  "menus": [
+   "project.menu_project_management_all_tasks"
+  ],
+  "article": "communication",
+  "who": [
+   "production_manager",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor"
+  ],
+  "en": {
+   "title": "All tasks",
+   "path": [
+    "Projects",
+    "Project register",
+    "Tasks",
+    "All tasks"
+   ],
+   "purpose": "Every task of every project you may open, with who does it and when it is due."
+  },
+  "ar": {
+   "title": "كافة المهام",
+   "path": [
+    "المشاريع",
+    "المشروع",
+    "المهام",
+    "كافة المهام"
+   ],
+   "purpose": "كل مهمة في كل مشروع يحق لك فتحه، مع من ينفذها وموعدها."
+  }
+ },
+ {
+  "key": "task-analysis",
+  "file": "projects",
+  "menus": [
+   "project.menu_project_report_task_analysis"
+  ],
+  "article": "communication",
+  "who": [
+   "director",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Tasks analysis",
+   "path": [
+    "Projects",
+    "Project register",
+    "Reporting",
+    "Tasks analysis"
+   ],
+   "purpose": "Counts and compares tasks: how many, how late and how long they take."
+  },
+  "ar": {
+   "title": "تحليل المهام",
+   "path": [
+    "المشاريع",
+    "المشروع",
+    "إعداد التقارير",
+    "تحليل المهام"
+   ],
+   "purpose": "يعدّ المهام ويقارنها: كم هي، وكم تتأخر، وكم تستغرق."
+  }
+ },
+ {
+  "key": "project-ratings",
+  "file": "projects",
+  "menus": [
+   "project.rating_rating_menu_project"
+  ],
+  "article": "communication",
+  "who": [
+   "director",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Customer ratings",
+   "path": [
+    "Projects",
+    "Project register",
+    "Reporting",
+    "Customer ratings"
+   ],
+   "purpose": "What clients answered when they were asked how satisfied they are."
+  },
+  "ar": {
+   "title": "تقييمات العميل",
+   "path": [
+    "المشاريع",
+    "المشروع",
+    "إعداد التقارير",
+    "تقييمات العميل"
+   ],
+   "purpose": "إجابات العملاء عندما سُئلوا عن رضاهم."
+  }
+ },
+ {
+  "key": "project-margins",
+  "file": "projects",
+  "menus": [
+   "sale_project.analytic_margins_menu_project"
+  ],
+  "article": "reports",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Margins",
+   "path": [
+    "Projects",
+    "Project register",
+    "Reporting",
+    "Margins"
+   ],
+   "purpose": "Costs and income that the accounts booked on the cost centre of each project."
+  },
+  "ar": {
+   "title": "هوامش الربح",
+   "path": [
+    "المشاريع",
+    "المشروع",
+    "إعداد التقارير",
+    "هوامش الربح"
+   ],
+   "purpose": "التكاليف والإيرادات التي سجلتها الحسابات على مركز تكلفة كل مشروع."
+  }
+ },
+ {
+  "key": "forecast-margins",
+  "file": "projects",
+  "menus": [
+   "sale_project_margin.analytic_projected_margins_menu_project"
+  ],
+  "article": "reports",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Forecast margins",
+   "path": [
+    "Projects",
+    "Project register",
+    "Reporting",
+    "Forecast margins"
+   ],
+   "purpose": "Compares the price of sold work with the cost you expect, for each client and order."
+  },
+  "ar": {
+   "title": "هوامش الربح المتوقعة",
+   "path": [
+    "المشاريع",
+    "المشروع",
+    "إعداد التقارير",
+    "هوامش الربح المتوقعة"
+   ],
+   "purpose": "يقارن سعر العمل المباع بالتكلفة المتوقعة لكل عميل وأمر."
+  }
+ },
+ {
+  "key": "project-settings",
+  "file": "projects",
+  "menus": [
+   "project.project_config_settings_menu_action"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Settings",
+   "path": [
+    "Projects",
+    "Project register",
+    "Configuration",
+    "Settings"
+   ],
+   "purpose": "Turns optional parts of projects on or off for the whole company."
+  },
+  "ar": {
+   "title": "الإعدادات",
+   "path": [
+    "المشاريع",
+    "المشروع",
+    "التهيئة",
+    "الإعدادات"
+   ],
+   "purpose": "يفعّل أجزاء اختيارية من المشاريع أو يوقفها للشركة كلها."
+  }
+ },
+ {
+  "key": "project-register-order",
+  "file": "projects",
+  "menus": [
+   "project.menu_projects_config_group_stage"
+  ],
+  "article": "projects",
+  "who": [
+   "director",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Projects",
+   "path": [
+    "Projects",
+    "Project register",
+    "Configuration",
+    "Projects"
+   ],
+   "purpose": "The same projects as the register, including internal ones, in an order you can change."
+  },
+  "ar": {
+   "title": "المشاريع",
+   "path": [
+    "المشاريع",
+    "المشروع",
+    "التهيئة",
+    "المشاريع"
+   ],
+   "purpose": "المشاريع نفسها في السجل، ومعها الداخلية، بترتيب يمكنك تغييره."
+  }
+ },
+ {
+  "key": "project-templates",
+  "file": "projects",
+  "menus": [
+   "project.menu_project_config_project_template"
+  ],
+  "article": "projects",
+  "who": [
+   "director",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Project templates",
+   "path": [
+    "Projects",
+    "Project register",
+    "Configuration",
+    "Project templates"
+   ],
+   "purpose": "Projects that serve as a pattern, with their tasks ready."
+  },
+  "ar": {
+   "title": "قوالب المشروع",
+   "path": [
+    "المشاريع",
+    "المشروع",
+    "التهيئة",
+    "قوالب المشروع"
+   ],
+   "purpose": "مشاريع تُستخدم نموذجًا، ومهامها جاهزة."
+  }
+ },
+ {
+  "key": "project-roles",
+  "file": "projects",
+  "menus": [
+   "project.project_menu_config_project_roles"
+  ],
+  "article": "projects",
+  "who": [
+   "director",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Project roles",
+   "path": [
+    "Projects",
+    "Project register",
+    "Configuration",
+    "Project roles"
+   ],
+   "purpose": "Names of jobs in a project, so that a template can say who is needed before you know the person."
+  },
+  "ar": {
+   "title": "الأدوار في المشروع",
+   "path": [
+    "المشاريع",
+    "المشروع",
+    "التهيئة",
+    "الأدوار في المشروع"
+   ],
+   "purpose": "أسماء الأدوار في المشروع، ليحدد القالب من يلزم قبل معرفة الشخص."
+  }
+ },
+ {
+  "key": "project-tags",
+  "file": "projects",
+  "menus": [
+   "project.menu_project_tags_act"
+  ],
+  "article": "projects",
+  "who": [
+   "director",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Tags",
+   "path": [
+    "Projects",
+    "Project register",
+    "Configuration",
+    "Tags"
+   ],
+   "purpose": "Short coloured labels for projects and tasks."
+  },
+  "ar": {
+   "title": "علامات التصنيف",
+   "path": [
+    "المشاريع",
+    "المشروع",
+    "التهيئة",
+    "علامات التصنيف"
+   ],
+   "purpose": "وسوم قصيرة ملونة للمشاريع والمهام."
+  }
+ },
+ {
+  "key": "task-activity-types",
+  "file": "projects",
+  "menus": [
+   "project.project_menu_config_activity_type"
+  ],
+  "article": "communication",
+  "who": [
+   "director",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Activity types",
+   "path": [
+    "Projects",
+    "Project register",
+    "Configuration",
+    "Activity types"
+   ],
+   "purpose": "The kinds of reminder you can set on a task, such as a call or a meeting."
+  },
+  "ar": {
+   "title": "أنواع الأنشطة",
+   "path": [
+    "المشاريع",
+    "المشروع",
+    "التهيئة",
+    "أنواع الأنشطة"
+   ],
+   "purpose": "أنواع التذكير التي تضعها على المهمة، مثل مكالمة أو اجتماع."
+  }
+ },
+ {
+  "key": "task-activity-plans",
+  "file": "projects",
+  "menus": [
+   "project.mail_activity_plan_menu_config_project"
+  ],
+  "article": "communication",
+  "who": [
+   "director",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Activity plans",
+   "path": [
+    "Projects",
+    "Project register",
+    "Configuration",
+    "Activity plans"
+   ],
+   "purpose": "A set of reminders that you start with one press."
+  },
+  "ar": {
+   "title": "خطط النشاط",
+   "path": [
+    "المشاريع",
+    "المشروع",
+    "التهيئة",
+    "خطط النشاط"
+   ],
+   "purpose": "مجموعة تذكيرات تبدأها بضغطة واحدة."
+  }
+ },
+ {
+  "key": "wbs-budgets",
+  "file": "projects",
+  "menus": [
+   "jakh_core.menu_wbs"
+  ],
+  "article": "projects",
+  "who": [
+   "production_manager",
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "WBS & budgets",
+   "path": [
+    "Projects",
+    "WBS & budgets"
+   ],
+   "purpose": "The parts of each project with their budget and their real cost. Everything you spend is charged to one of these lines."
+  },
+  "ar": {
+   "title": "هيكل تجزئة العمل والميزانيات",
+   "path": [
+    "المشاريع",
+    "هيكل تجزئة العمل والميزانيات"
+   ],
+   "purpose": "أجزاء كل مشروع مع ميزانيتها وتكلفتها الفعلية. وكل ما تصرفه يُحمّل على أحد هذه الأسطر."
+  }
+ },
+ {
+  "key": "budget-revisions",
+  "file": "projects",
+  "menus": [
+   "jakh_operations.menu_budget_revisions"
+  ],
+  "article": "projects",
+  "who": [
+   "project_accountant",
+   "director",
+   "project_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Budget revisions",
+   "path": [
+    "Projects",
+    "WBS & budgets",
+    "Budget revisions"
+   ],
+   "purpose": "Changes the budget of a released WBS line, with a reason and an approval."
+  },
+  "ar": {
+   "title": "تعديلات الميزانية",
+   "path": [
+    "المشاريع",
+    "هيكل تجزئة العمل والميزانيات",
+    "تعديلات الميزانية"
+   ],
+   "purpose": "يغيّر ميزانية سطر هيكل عمل معتمد، مع سبب واعتماد."
+  }
+ },
+ {
+  "key": "budget-cost-types",
+  "file": "projects",
+  "menus": [
+   "jakh_operations.menu_budget_lines"
+  ],
+  "article": "projects",
+  "who": [
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Budget by cost type",
+   "path": [
+    "Projects",
+    "WBS & budgets",
+    "Budget by cost type"
+   ],
+   "purpose": "Shows how the budget of every project is divided over material, labour, machines and subcontractors."
+  },
+  "ar": {
+   "title": "الميزانية حسب نوع التكلفة",
+   "path": [
+    "المشاريع",
+    "هيكل تجزئة العمل والميزانيات",
+    "الميزانية حسب نوع التكلفة"
+   ],
+   "purpose": "يعرض توزيع ميزانية كل مشروع على المواد والعمالة والآلات والمقاولين من الباطن."
+  }
+ },
+ {
+  "key": "cost-forecasts",
+  "file": "projects",
+  "menus": [
+   "jakh_operations.menu_forecasts"
+  ],
+  "article": "forecast",
+  "who": [
+   "project_accountant",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Cost forecasts",
+   "path": [
+    "Projects",
+    "WBS & budgets",
+    "Cost forecasts"
+   ],
+   "purpose": "Your estimate of what each WBS line will cost when it is finished."
+  },
+  "ar": {
+   "title": "توقعات التكلفة",
+   "path": [
+    "المشاريع",
+    "هيكل تجزئة العمل والميزانيات",
+    "توقعات التكلفة"
+   ],
+   "purpose": "تقديرك لما سيكلفه كل سطر هيكل عمل عند انتهائه."
+  }
+ },
+ {
+  "key": "project-cash-forecasts",
+  "file": "projects",
+  "menus": [
+   "jakh_operations.menu_cash_forecasts"
+  ],
+  "article": "cash",
+  "who": [
+   "project_accountant",
+   "director",
+   "project_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Project cash forecasts",
+   "path": [
+    "Projects",
+    "WBS & budgets",
+    "Project cash forecasts"
+   ],
+   "purpose": "The money you expect to receive and to pay on a project, with its date."
+  },
+  "ar": {
+   "title": "التنبؤات النقدية للمشاريع",
+   "path": [
+    "المشاريع",
+    "هيكل تجزئة العمل والميزانيات",
+    "التنبؤات النقدية للمشاريع"
+   ],
+   "purpose": "المال الذي تتوقع قبضه ودفعه في المشروع، مع تاريخه."
+  }
+ },
+ {
+  "key": "schedule-activities",
+  "file": "projects",
+  "menus": [
+   "jakh_operations.menu_schedule_activities"
+  ],
+  "article": "schedule",
+  "who": [
+   "director",
+   "planner",
+   "project_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Schedule activities",
+   "path": [
+    "Projects",
+    "Schedule",
+    "Schedule activities"
+   ],
+   "purpose": "The activities of the project plan, with their dates and how late they are."
+  },
+  "ar": {
+   "title": "أنشطة الجدول الزمني",
+   "path": [
+    "المشاريع",
+    "جدولة",
+    "أنشطة الجدول الزمني"
+   ],
+   "purpose": "أنشطة خطة المشروع مع تواريخها ومدى تأخرها."
+  }
+ },
+ {
+  "key": "schedule-imports",
+  "file": "projects",
+  "menus": [
+   "jakh_operations.menu_schedule_imports"
+  ],
+  "article": "schedule",
+  "who": [
+   "director",
+   "planner",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Schedule imports (P6 / MS Project)",
+   "path": [
+    "Projects",
+    "Schedule",
+    "Schedule imports (P6 / MS Project)"
+   ],
+   "purpose": "Brings in the plan from Primavera P6 or Microsoft Project."
+  },
+  "ar": {
+   "title": "استيراد الجداول الزمنية (P6 / MS Project)",
+   "path": [
+    "المشاريع",
+    "جدولة",
+    "استيراد الجداول الزمنية (P6 / MS Project)"
+   ],
+   "purpose": "يجلب الخطة من بريمافيرا P6 أو مايكروسوفت بروجكت."
+  }
+ },
+ {
+  "key": "schedule-progress",
+  "file": "projects",
+  "menus": [
+   "jakh_operations.menu_schedule_progress"
+  ],
+  "article": "schedule",
+  "who": [
+   "director",
+   "planner",
+   "project_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Schedule progress",
+   "path": [
+    "Projects",
+    "Schedule",
+    "Schedule progress"
+   ],
+   "purpose": "How much of each WBS line is done, valued with its budget."
+  },
+  "ar": {
+   "title": "تقدم البرنامج الزمني",
+   "path": [
+    "المشاريع",
+    "جدولة",
+    "تقدم البرنامج الزمني"
+   ],
+   "purpose": "ما أُنجز من كل سطر هيكل عمل، محسوبًا بميزانيته."
+  }
+ },
+ {
+  "key": "my-timesheets",
+  "file": "projects",
+  "menus": [
+   "hr_timesheet.timesheet_menu_activity_mine"
+  ],
+  "article": "labour",
+  "who": [
+   "timekeeper",
+   "director",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "My timesheets",
+   "path": [
+    "Projects",
+    "Timesheets",
+    "Timesheets",
+    "My timesheets"
+   ],
+   "purpose": "The hours you worked, with the project and the part of the work."
+  },
+  "ar": {
+   "title": "جداولي الزمنية",
+   "path": [
+    "المشاريع",
+    "الجداول الزمنية",
+    "الجداول الزمنية",
+    "جداولي الزمنية"
+   ],
+   "purpose": "الساعات التي عملتها، مع المشروع وجزء العمل."
+  }
+ },
+ {
+  "key": "all-timesheets",
+  "file": "projects",
+  "menus": [
+   "hr_timesheet.timesheet_menu_activity_all"
+  ],
+  "article": "labour",
+  "who": [
+   "timekeeper",
+   "director",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "All timesheets",
+   "path": [
+    "Projects",
+    "Timesheets",
+    "Timesheets",
+    "All timesheets"
+   ],
+   "purpose": "The hours of everybody, for the person who checks them."
+  },
+  "ar": {
+   "title": "كافة الجداول الزمنية",
+   "path": [
+    "المشاريع",
+    "الجداول الزمنية",
+    "الجداول الزمنية",
+    "كافة الجداول الزمنية"
+   ],
+   "purpose": "ساعات الجميع، لمن يراجعها."
+  }
+ },
+ {
+  "key": "timesheets-by-employee",
+  "file": "projects",
+  "menus": [
+   "hr_timesheet.menu_hr_activity_analysis"
+  ],
+  "article": "labour",
+  "who": [
+   "timekeeper",
+   "director",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "By employee",
+   "path": [
+    "Projects",
+    "Timesheets",
+    "Reporting",
+    "Timesheets",
+    "By employee"
+   ],
+   "purpose": "Adds up the hours of each person."
+  },
+  "ar": {
+   "title": "حسب الموظف",
+   "path": [
+    "المشاريع",
+    "الجداول الزمنية",
+    "إعداد التقارير",
+    "الجداول الزمنية",
+    "حسب الموظف"
+   ],
+   "purpose": "يجمع ساعات كل شخص."
+  }
+ },
+ {
+  "key": "timesheets-by-project",
+  "file": "projects",
+  "menus": [
+   "hr_timesheet.timesheet_menu_report_timesheet_by_project"
+  ],
+  "article": "labour",
+  "who": [
+   "timekeeper",
+   "director",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "By project",
+   "path": [
+    "Projects",
+    "Timesheets",
+    "Reporting",
+    "Timesheets",
+    "By project"
+   ],
+   "purpose": "Adds up the hours of each project."
+  },
+  "ar": {
+   "title": "حسب المشروع",
+   "path": [
+    "المشاريع",
+    "الجداول الزمنية",
+    "إعداد التقارير",
+    "الجداول الزمنية",
+    "حسب المشروع"
+   ],
+   "purpose": "يجمع ساعات كل مشروع."
+  }
+ },
+ {
+  "key": "timesheets-by-task",
+  "file": "projects",
+  "menus": [
+   "hr_timesheet.timesheet_menu_report_timesheet_by_task"
+  ],
+  "article": "labour",
+  "who": [
+   "timekeeper",
+   "director",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "By task",
+   "path": [
+    "Projects",
+    "Timesheets",
+    "Reporting",
+    "Timesheets",
+    "By task"
+   ],
+   "purpose": "Adds up the hours of each task."
+  },
+  "ar": {
+   "title": "حسب المهمة",
+   "path": [
+    "المشاريع",
+    "الجداول الزمنية",
+    "إعداد التقارير",
+    "الجداول الزمنية",
+    "حسب المهمة"
+   ],
+   "purpose": "يجمع ساعات كل مهمة."
+  }
+ },
+ {
+  "key": "timesheets-by-billing",
+  "file": "projects",
+  "menus": [
+   "sale_timesheet.menu_timesheet_billing_analysis"
+  ],
+  "article": "labour",
+  "who": [
+   "timekeeper",
+   "director",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "By billing type",
+   "path": [
+    "Projects",
+    "Timesheets",
+    "Reporting",
+    "Timesheets",
+    "By billing type"
+   ],
+   "purpose": "Splits the hours into those you can bill to a client and those you cannot."
+  },
+  "ar": {
+   "title": "حسب نوع الفوترة",
+   "path": [
+    "المشاريع",
+    "الجداول الزمنية",
+    "إعداد التقارير",
+    "الجداول الزمنية",
+    "حسب نوع الفوترة"
+   ],
+   "purpose": "يقسم الساعات إلى ما يمكن فوترته للعميل وما لا يمكن."
+  }
+ },
+ {
+  "key": "timesheets-attendance",
+  "file": "projects",
+  "menus": [
+   "hr_timesheet_attendance.menu_hr_timesheet_attendance_report"
+  ],
+  "article": "labour",
+  "who": [],
+  "en": {
+   "title": "Timesheets / attendance analysis",
+   "path": [
+    "Projects",
+    "Timesheets",
+    "Reporting",
+    "Timesheets / attendance analysis"
+   ],
+   "purpose": "Compares the hours people wrote with the hours they were present."
+  },
+  "ar": {
+   "title": "تحليل الجداول الزمنية / الحضور",
+   "path": [
+    "المشاريع",
+    "الجداول الزمنية",
+    "إعداد التقارير",
+    "تحليل الجداول الزمنية / الحضور"
+   ],
+   "purpose": "يقارن الساعات التي كتبها الأشخاص بساعات حضورهم."
+  }
+ },
+ {
+  "key": "timesheet-settings",
+  "file": "projects",
+  "menus": [
+   "hr_timesheet.hr_timesheet_menu_configuration"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Configuration",
+   "path": [
+    "Projects",
+    "Timesheets",
+    "Configuration"
+   ],
+   "purpose": "Settings for writing hours, for the whole company."
+  },
+  "ar": {
+   "title": "التهيئة",
+   "path": [
+    "المشاريع",
+    "الجداول الزمنية",
+    "التهيئة"
+   ],
+   "purpose": "إعدادات تسجيل الساعات للشركة كلها."
+  }
+ },
+ {
+  "key": "location-budgets",
+  "file": "projects",
+  "menus": [
+   "jakh_operations.menu_location_budgets"
+  ],
+  "article": "projects",
+  "who": [
+   "director",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Building & location budgets",
+   "path": [
+    "Projects",
+    "Building & location budgets"
+   ],
+   "purpose": "Divides a BOQ item and its budget over the buildings, floors or zones of the site."
+  },
+  "ar": {
+   "title": "ميزانيات المباني والمواقع",
+   "path": [
+    "المشاريع",
+    "ميزانيات المباني والمواقع"
+   ],
+   "purpose": "يوزع بند جدول الكميات وميزانيته على مباني الموقع أو طوابقه أو مناطقه."
+  }
+ },
+ {
+  "key": "charge-labour",
+  "file": "projects",
+  "menus": [
+   "jakh_resources.menu_labour_charge"
+  ],
+  "article": "labour",
+  "who": [
+   "project_accountant",
+   "director",
+   "project_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Charge timesheet labour",
+   "path": [
+    "Projects",
+    "Charge timesheet labour"
+   ],
+   "purpose": "Turns the hours people wrote into labour cost on the projects."
+  },
+  "ar": {
+   "title": "تحميل عمالة الجداول الزمنية",
+   "path": [
+    "المشاريع",
+    "تحميل عمالة الجداول الزمنية"
+   ],
+   "purpose": "يحوّل الساعات المكتوبة إلى تكلفة عمالة على المشاريع."
+  }
+ },
+ {
   "key": "fabrication-requests",
   "file": "workshop",
   "menus": [
@@ -25,6 +1333,36 @@
     "طلبات التصنيع"
    ],
    "purpose": "قائمة الوحدات التي يحتاجها الموقع من ورشتك. يأتي كل سطر من حصة معتمدة من بند في جدول الكميات."
+  }
+ },
+ {
+  "key": "overhead-allocation",
+  "file": "projects",
+  "menus": [
+   "jakh_operations.menu_cost_allocations"
+  ],
+  "article": "landed",
+  "who": [
+   "project_accountant",
+   "director",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Overhead allocation",
+   "path": [
+    "Projects",
+    "Overhead allocation"
+   ],
+   "purpose": "Shares a head office cost over the projects."
+  },
+  "ar": {
+   "title": "توزيع التكاليف العامة",
+   "path": [
+    "المشاريع",
+    "توزيع التكاليف العامة"
+   ],
+   "purpose": "يوزع تكلفة المقر على المشاريع."
   }
  },
  {
@@ -955,6 +2293,138 @@
     "عمليات نقل المخلفات"
    ],
    "purpose": "سجل المخلفات الخارجة من موقعك أو ورشتك: من أخذها وكم كانت وإلى أين ذهبت."
+  }
+ },
+ {
+  "key": "actual-feeds",
+  "file": "projects",
+  "menus": [
+   "jakh_operations.menu_actual_feeds"
+  ],
+  "article": "labour",
+  "who": [
+   "project_accountant",
+   "director",
+   "project_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Labour & plant actual feeds",
+   "path": [
+    "Projects",
+    "Labour & plant actual feeds"
+   ],
+   "purpose": "The labour and machine costs that wait to be charged to a project, and those already accepted."
+  },
+  "ar": {
+   "title": "تغذيات تكاليف العمالة والمعدات الفعلية",
+   "path": [
+    "المشاريع",
+    "تغذيات تكاليف العمالة والمعدات الفعلية"
+   ],
+   "purpose": "تكاليف العمالة والآلات التي تنتظر تحميلها على مشروع، وتلك المقبولة."
+  }
+ },
+ {
+  "key": "forecast-analysis",
+  "file": "projects",
+  "menus": [
+   "jakh_operations.menu_forecast_analysis"
+  ],
+  "article": "forecast",
+  "who": [
+   "project_accountant",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Cost forecast analysis",
+   "path": [
+    "Projects",
+    "Analysis",
+    "Cost forecast analysis"
+   ],
+   "purpose": "Adds up the final cost you expect for each project, from the forecasts in use."
+  },
+  "ar": {
+   "title": "تحليل توقعات التكلفة",
+   "path": [
+    "المشاريع",
+    "التحليل",
+    "تحليل توقعات التكلفة"
+   ],
+   "purpose": "يجمع التكلفة النهائية المتوقعة لكل مشروع من التوقعات المستخدمة."
+  }
+ },
+ {
+  "key": "labour-plant-analysis",
+  "file": "projects",
+  "menus": [
+   "jakh_operations.menu_actual_feed_analysis"
+  ],
+  "article": "labour",
+  "who": [
+   "project_accountant",
+   "director",
+   "project_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Labour & plant cost analysis",
+   "path": [
+    "Projects",
+    "Analysis",
+    "Labour & plant cost analysis"
+   ],
+   "purpose": "Compares the accepted cost of labour and machines between projects and months."
+  },
+  "ar": {
+   "title": "تحليل تكاليف العمالة والمعدات",
+   "path": [
+    "المشاريع",
+    "التحليل",
+    "تحليل تكاليف العمالة والمعدات"
+   ],
+   "purpose": "يقارن تكلفة العمالة والآلات المقبولة بين المشاريع والأشهر."
+  }
+ },
+ {
+  "key": "labour-charged",
+  "file": "projects",
+  "menus": [
+   "jakh_resources.menu_labour_charged"
+  ],
+  "article": "labour",
+  "who": [
+   "project_accountant",
+   "director",
+   "project_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Labour charged to projects",
+   "path": [
+    "Projects",
+    "Analysis",
+    "Labour charged to projects"
+   ],
+   "purpose": "Every cost that came from timesheets, with its hours and whether it is accepted."
+  },
+  "ar": {
+   "title": "العمالة المحمّلة على المشاريع",
+   "path": [
+    "المشاريع",
+    "التحليل",
+    "العمالة المحمّلة على المشاريع"
+   ],
+   "purpose": "كل تكلفة جاءت من سجلات الوقت، مع ساعاتها وحالة قبولها."
   }
  },
  {

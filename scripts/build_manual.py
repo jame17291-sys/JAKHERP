@@ -109,14 +109,16 @@ class Names:
         """The fields of the form (or the columns of a screen without a form) and the buttons."""
         view = self.rows['form'] if self.rows['form']['fields'] else self.rows['list']
         sections, buttons, lists = {}, [], {}
+        explained = {(row['model'], row['name']) for row in view['fields'] if not row['parent']}
         for row in view['fields']:
             if row['type'] in QUIET_TYPES or row['name'] in QUIET_FIELDS or not row['label'][0] or row['name'] in self.page.get('skip', ()):
                 continue
-            title = row['tab'][side] or row['section'][side]
+            title = row['tab'] if row['tab'][0] else row['section']
             if row['parent']:
-                title = next((up['label'][side] for up in view['fields'] if up['name'] == row['parent']), title)
-            if row['parent'] and not self.known(row, 'fields'):
+                title = next((up['label'] for up in view['fields'] if up['name'] == row['parent']), title)
+            if row['parent'] and (not self.known(row, 'fields') or (row['model'], row['name']) in explained):
                 # The columns of a list inside the form: the list itself is explained, its columns are named with it.
+                # A list of records like this one, such as sub-tasks, repeats fields that are explained above.
                 if row['parent'] in lists:
                     lists[row['parent']].setdefault('columns', []).append(row['label'][side])
                 continue
@@ -127,11 +129,12 @@ class Names:
                 line['required'] = True
             if row['choices'] and len(row['choices']) < 15:
                 line['choices'] = [choice[side] for choice in row['choices']]
-            sections.setdefault(title, []).append(line)
+            # Both languages get the same parts: the English heading decides which rows belong together.
+            sections.setdefault(title[0], (title[side], []))[1].append(line)
         for row in self.rows['form']['buttons'] + self.rows['list']['buttons']:
             if row['label'][side] and row['label'][side] not in [line['label'] for line in buttons] and row['name'] not in self.page.get('skip', ()):
                 buttons.append({'label': row['label'][side], 'note': self.text(self.note(row, 'buttons'), side)})
-        return [{'title': title, 'rows': rows} for title, rows in sections.items()], buttons
+        return [{'title': title, 'rows': rows} for title, rows in sections.values()], buttons
 
 
 def size(name):
