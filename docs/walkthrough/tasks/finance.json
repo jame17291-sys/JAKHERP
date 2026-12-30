@@ -1,0 +1,1123 @@
+[
+ {
+  "key": "invoice-certificate",
+  "area": "finance",
+  "topic": "contract",
+  "roles": [
+   "accountant",
+   "cfo",
+   "project_accountant"
+  ],
+  "menu": "jakh_operations.menu_payment_certificates",
+  "title": [
+   "Invoice the client from an approved certificate",
+   "إصدار فاتورة العميل من مستخلص معتمد"
+  ],
+  "when": [
+   "When the consultant or the Director has approved the client payment certificate and you want to bill it.",
+   "عند اعتماد مستخلص العميل ورغبتك في فوترته."
+  ],
+  "shots": [
+   {
+    "person": "accountant",
+    "action": "jakh_operations.action_payment_certificates",
+    "model": "jakh.payment.certificate",
+    "domain": [
+     [
+      "state",
+      "=",
+      "approved"
+     ]
+    ],
+    "steps": [
+     [
+      "status:approved",
+      "Open the certificate and check that its status is {}. A certificate in another status cannot be invoiced.",
+      "افتح المستخلص وتأكد أن حالته {}؛ فلا يمكن فوترة مستخلص بحالة أخرى."
+     ],
+     [
+      "button:action_create_invoice",
+      "Press {}. The client, the work, the retention, the advance recovery and the VAT are filled in for you.",
+      "اضغط {}. يُعبَّأ العميل والأعمال والمحتجز واسترداد الدفعة المقدمة وضريبة القيمة المضافة تلقائيًا."
+     ]
+    ]
+   },
+   {
+    "person": "accountant",
+    "stay": true,
+    "click": [
+     "button:action_create_invoice"
+    ],
+    "steps": [
+     [
+      "field:invoice_date",
+      "Enter {}. The due date follows the payment terms of the client.",
+      "أدخل {}. ويُحسب تاريخ الاستحقاق من شروط دفع العميل."
+     ],
+     [
+      "tab:invoice_tab",
+      "Compare the lines under {} with the certificate the client signed: the work of the period, less retention and advance recovery. Do not change amounts here: if one is wrong, correct the certificate.",
+      "قارن البنود في {} بالمستخلص الموقّع من العميل: أعمال الفترة ناقص المحتجز واسترداد الدفعة المقدمة. لا تغيّر المبالغ هنا؛ فإن كان أحدها خاطئًا فصحّح المستخلص."
+     ],
+     [
+      "button:action_post",
+      "Press {}. The invoice gets its number and is entered in the accounts.",
+      "اضغط {}. تأخذ الفاتورة رقمها وتُسجَّل في الحسابات."
+     ]
+    ],
+    "keep": 420
+   },
+   {
+    "person": "accountant",
+    "stay": true,
+    "click": [
+     "button:action_post"
+    ],
+    "steps": [
+     [
+      "button:action_print_pdf",
+      "Press {} for the PDF, or {button:action_invoice_sent} to email it to the client.",
+      "اضغط {} للحصول على ملف PDF، أو {button:action_invoice_sent} لإرسالها بالبريد إلى العميل."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The certificate shows as invoiced, the client owes the amount and the project shows it as billed.",
+   "يظهر المستخلص مفوترًا، ويصبح المبلغ مستحقًا على العميل ويظهر ضمن مفوترات المشروع."
+  ],
+  "help": [
+   [
+    "The button is missing",
+    "The certificate is not approved yet, or your role cannot invoice. Ask the person shown as reviewer on the certificate.",
+    "الزر غير ظاهر",
+    "المستخلص غير معتمد بعد، أو أن دورك لا يسمح بالفوترة. راجع المُراجع الظاهر في المستخلص."
+   ],
+   [
+    "The amount is wrong after posting",
+    "Do not change the invoice. Make a credit note and correct the certificate.",
+    "المبلغ خاطئ بعد الترحيل",
+    "لا تعدّل الفاتورة. أنشئ إشعارًا دائنًا وصحّح المستخلص."
+   ]
+  ]
+ },
+ {
+  "key": "supplier-bill",
+  "area": "finance",
+  "topic": "accounting",
+  "roles": [
+   "accountant",
+   "cfo",
+   "project_accountant",
+   "ap_clerk"
+  ],
+  "menu": "account.menu_action_move_in_invoice_type",
+  "title": [
+   "Enter a supplier bill from its purchase order",
+   "تسجيل فاتورة مورّد من أمر الشراء"
+  ],
+  "when": [
+   "When a supplier sends a bill for goods or services you ordered.",
+   "عندما يرسل المورّد فاتورة عن بضاعة أو خدمات طلبتها."
+  ],
+  "shots": [
+   {
+    "person": "accountant",
+    "action": "account.action_move_in_invoice",
+    "steps": [
+     [
+      "new",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "person": "accountant",
+    "action": "account.action_move_in_invoice",
+    "new": true,
+    "fill": [
+     [
+      "field:partner_id",
+      "Falcon Bay Steel Supplies",
+      true
+     ]
+    ],
+    "steps": [
+     [
+      "field:partner_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:purchase_vendor_bill_id",
+      "In {} choose the purchase order. The lines and the VAT fill in from the order.",
+      "في {} اختر أمر الشراء. تُعبَّأ البنود والضريبة من الأمر."
+     ]
+    ]
+   },
+   {
+    "person": "accountant",
+    "stay": true,
+    "fill": [
+     [
+      "field:purchase_vendor_bill_id",
+      "P00061",
+      true
+     ],
+     [
+      "field:ref",
+      "FBS-2291"
+     ],
+     [
+      "field:invoice_date",
+      "+0d"
+     ]
+    ],
+    "keep": 330,
+    "steps": [
+     [
+      "field:ref",
+      "Enter the supplier's own bill number in {}. It stops the same bill from being entered twice.",
+      "أدخل رقم فاتورة المورّد في {}؛ فهو يمنع إدخال الفاتورة نفسها مرتين."
+     ],
+     [
+      "field:invoice_date",
+      "Enter the {} printed on the paper.",
+      "أدخل {} المطبوع على الورقة."
+     ],
+     [
+      "tab:invoice_tab",
+      "Compare quantity, price and VAT under {} with the paper.",
+      "قارن الكمية والسعر والضريبة في {} بالورقة."
+     ],
+     [
+      "button:action_post",
+      "Press {} when both agree.",
+      "اضغط {} عند التطابق."
+     ]
+    ]
+   },
+   {
+    "person": "accountant",
+    "stay": true,
+    "click": [
+     "button:action_post"
+    ],
+    "keep": 260,
+    "steps": [
+     [
+      "button:action_view_source_purchase_orders",
+      "The bill now has a number and shows its order under {}. Attach the paper with the paper clip at the bottom of the page.",
+      "أصبح للفاتورة رقم ويظهر أمرها في {}. أرفق الورقة بمشبك المرفقات أسفل الصفحة."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The supplier is owed the amount and the order shows the quantity as billed.",
+   "يصبح المبلغ مستحقًا للمورّد ويُظهر أمر الشراء الكمية المفوترة."
+  ],
+  "help": [
+   [
+    "The order is not in the list",
+    "The goods are not received yet, or the bill is from another supplier name. Ask the storekeeper to record the receipt first.",
+    "أمر الشراء غير موجود في القائمة",
+    "لم تُستلم البضاعة بعد، أو أن الفاتورة باسم مورّد آخر. اطلب من أمين المخزن تسجيل الاستلام أولًا."
+   ],
+   [
+    "The price or quantity is different",
+    "Do not post. Ask the buyer to settle it with the supplier. A difference you accept is charged to the project.",
+    "السعر أو الكمية مختلفان",
+    "لا ترحّلها. اطلب من المشتري تسوية الفرق مع المورّد. والفرق المقبول يُحمَّل على المشروع."
+   ]
+  ]
+ },
+ {
+  "key": "pay-supplier",
+  "area": "finance",
+  "topic": "accounting",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "account.menu_action_move_in_invoice_type",
+  "title": [
+   "Pay a supplier bill",
+   "دفع فاتورة مورّد"
+  ],
+  "when": [
+   "When you have paid the supplier by bank transfer, cheque or cash and want to record it.",
+   "عندما تدفع للمورّد بتحويل بنكي أو شيك أو نقدًا وتريد تسجيل ذلك."
+  ],
+  "shots": [
+   {
+    "person": "accountant",
+    "action": "account.action_move_in_invoice",
+    "model": "account.move",
+    "domain": [
+     [
+      "name",
+      "=",
+      "BILL/2026/11/0001"
+     ]
+    ],
+    "steps": [
+     [
+      "field:invoice_date_due",
+      "Open the bill and check {}. Late bills show the date in red.",
+      "افتح الفاتورة وتحقق من {}. تظهر الفواتير المتأخرة بتاريخ أحمر."
+     ],
+     [
+      "button:action_register_payment",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "person": "accountant",
+    "stay": true,
+    "click": [
+     "button:action_register_payment"
+    ],
+    "fill": [
+     [
+      "field:communication",
+      "TRF-88120"
+     ]
+    ],
+    "steps": [
+     [
+      "field:journal_id",
+      "In {} choose the bank or cash account the money left.",
+      "في {} اختر حساب البنك أو النقد الذي خرج منه المبلغ."
+     ],
+     [
+      "field:amount",
+      "Keep the {}, or lower it for a part payment.",
+      "أبقِ {} كما هو، أو خفّضه للدفع الجزئي."
+     ],
+     [
+      "field:payment_date",
+      "Enter the day the money left as {}.",
+      "أدخل يوم خروج المبلغ في {}."
+     ],
+     [
+      "field:communication",
+      "Write the transfer or cheque number in {}.",
+      "اكتب رقم التحويل أو الشيك في {}."
+     ],
+     [
+      "button:action_create_payments",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The bill shows as paid and the bank balance goes down. This records the payment; it does not send money. Send it in your bank first.",
+   "تظهر الفاتورة مدفوعة وينخفض رصيد البنك. هذا تسجيل للدفعة وليس إرسالًا للمال؛ أرسل المبلغ من بنكك أولًا."
+  ],
+  "help": [
+   [
+    "You pay by cheque",
+    "Write the cheque number in the memo and use the date the cheque leaves the bank. The ERP does not print cheques or keep a list of post-dated cheques.",
+    "الدفع بشيك",
+    "اكتب رقم الشيك في المذكرة واستخدم تاريخ خصمه من البنك. لا يطبع النظام الشيكات ولا يحتفظ بسجل للشيكات المؤجلة."
+   ]
+  ]
+ },
+ {
+  "key": "receive-payment",
+  "area": "finance",
+  "topic": "accounting",
+  "roles": [
+   "accountant",
+   "cfo",
+   "ar_clerk"
+  ],
+  "menu": "account.menu_action_move_out_invoice_type",
+  "title": [
+   "Record money received from a client",
+   "تسجيل مبلغ مستلم من عميل"
+  ],
+  "when": [
+   "When a client payment arrives in the bank.",
+   "عند وصول دفعة عميل إلى البنك."
+  ],
+  "shots": [
+   {
+    "person": "accountant",
+    "action": "account.action_move_out_invoice",
+    "model": "account.move",
+    "domain": [
+     [
+      "name",
+      "=",
+      "INV/2026/00025"
+     ]
+    ],
+    "steps": [
+     [
+      "field:partner_id",
+      "Open the invoice the client paid. Check the {} and the number on the transfer.",
+      "افتح الفاتورة التي دفعها العميل. تحقق من {} ومن الرقم على إشعار التحويل."
+     ],
+     [
+      "button:action_register_payment",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "person": "accountant",
+    "stay": true,
+    "click": [
+     "button:action_register_payment"
+    ],
+    "fill": [
+     [
+      "field:amount",
+      "1000000"
+     ]
+    ],
+    "steps": [
+     [
+      "field:amount",
+      "Enter the {} that really arrived.",
+      "أدخل {} الذي وصل فعلًا."
+     ],
+     [
+      "field:payment_difference_handling",
+      "If the client paid less, choose what happens to the rest. Keep it open when the client still owes it.",
+      "إذا دفع العميل أقل، فاختر ما يحدث للباقي. أبقه مفتوحًا ما دام مستحقًا على العميل."
+     ],
+     [
+      "field:payment_date",
+      "Enter the day the money arrived as {}.",
+      "أدخل يوم وصول المبلغ في {}."
+     ],
+     [
+      "button:action_create_payments",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The invoice shows the part that is paid and the part still owed.",
+   "تُظهر الفاتورة ما دُفع وما بقي مستحقًا."
+  ],
+  "help": [
+   [
+    "One transfer pays several invoices",
+    "In the list of invoices tick them all, then press Pay above the list.",
+    "تحويل واحد يسدد عدة فواتير",
+    "في قائمة الفواتير حدّدها جميعًا ثم اضغط زر الدفع أعلى القائمة."
+   ]
+  ]
+ },
+ {
+  "key": "credit-note",
+  "area": "finance",
+  "topic": "accounting",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "account.menu_action_move_in_invoice_type",
+  "title": [
+   "Correct a posted bill or invoice with a credit note",
+   "تصحيح فاتورة مرحّلة بإشعار دائن"
+  ],
+  "when": [
+   "When a posted bill or invoice is wrong, or the supplier sends you a credit note. A posted document is never deleted.",
+   "عندما تكون الفاتورة المرحّلة خاطئة أو يرسل المورّد إشعارًا دائنًا. لا يُحذف المستند المرحّل أبدًا."
+  ],
+  "shots": [
+   {
+    "person": "accountant",
+    "action": "account.action_move_in_invoice",
+    "model": "account.move",
+    "domain": [
+     [
+      "name",
+      "=",
+      "BILL/2026/12/0003"
+     ]
+    ],
+    "click": [
+     "css:.o_form_statusbar summary"
+    ],
+    "steps": [
+     [
+      "css:.o_form_statusbar summary",
+      "Open the posted bill and open {}.",
+      "افتح الفاتورة المرحّلة ثم افتح {}."
+     ],
+     [
+      "button:action_reverse",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "person": "accountant",
+    "stay": true,
+    "click": [
+     "button:action_reverse"
+    ],
+    "fill": [
+     [
+      "field:reason",
+      [
+       "20 bags were returned",
+       "أُعيد 20 كيسًا"
+      ]
+     ]
+    ],
+    "steps": [
+     [
+      "field:reason",
+      "Write {}, so that everybody can see why.",
+      "اكتب {} ليعرف الجميع السبب."
+     ],
+     [
+      "field:date",
+      "Check the {}.",
+      "تحقق من {}."
+     ],
+     [
+      "button:refund_moves",
+      "Press {}. A draft credit note opens.",
+      "اضغط {}. تُفتح مسودة إشعار دائن."
+     ]
+    ]
+   },
+   {
+    "person": "accountant",
+    "stay": true,
+    "click": [
+     "button:refund_moves"
+    ],
+    "keep": 330,
+    "steps": [
+     [
+      "tab:invoice_tab",
+      "Under {} keep only what must be corrected: change the quantity or delete lines.",
+      "في {} أبقِ ما يلزم تصحيحه فقط: عدّل الكمية أو احذف البنود."
+     ],
+     [
+      "button:action_post",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "You owe the supplier less, the VAT is corrected and both documents stay in the history.",
+   "ينخفض المستحق للمورّد وتُصحَّح الضريبة ويبقى المستندان في السجل."
+  ],
+  "help": [
+   [
+    "You correct a client invoice",
+    "It works the same way from the client invoice. If the invoice came from a payment certificate, use “Reverse a certificate invoice” instead.",
+    "تصحيح فاتورة عميل",
+    "الخطوات نفسها من فاتورة العميل. وإذا كانت الفاتورة ناتجة من مستخلص، فاستخدم «عكس فاتورة مستخلص»."
+   ]
+  ]
+ },
+ {
+  "key": "reverse-certificate",
+  "area": "finance",
+  "topic": "contract",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "account.menu_action_move_out_invoice_type",
+  "title": [
+   "Reverse a certificate invoice",
+   "عكس فاتورة مستخلص"
+  ],
+  "when": [
+   "When a client certificate was invoiced with a wrong measurement. Only the latest certificate of a contract can be reversed.",
+   "عند فوترة مستخلص بقياس خاطئ. ولا يمكن عكس إلا آخر مستخلص في العقد."
+  ],
+  "shots": [
+   {
+    "person": "cfo",
+    "action": "account.action_move_out_invoice",
+    "model": "account.move",
+    "domain": [
+     [
+      "name",
+      "=",
+      "INV/2026/00037"
+     ]
+    ],
+    "click": [
+     "css:.o_form_statusbar summary"
+    ],
+    "steps": [
+     [
+      "css:.o_form_statusbar summary",
+      "Open the invoice of the latest certificate and open {}.",
+      "افتح فاتورة آخر مستخلص ثم افتح {}."
+     ],
+     [
+      "button:action_reverse",
+      "Press {}, write the reason and confirm.",
+      "اضغط {} واكتب السبب وأكّد."
+     ]
+    ]
+   },
+   {
+    "person": "cfo",
+    "stay": true,
+    "click": [
+     "button:action_reverse",
+     "button:refund_moves"
+    ],
+    "steps": [
+     [
+      "button:action_post",
+      "Do not change the lines: the credit note must equal the invoice. Press {}.",
+      "لا تغيّر البنود؛ فيجب أن يساوي الإشعار الفاتورة. اضغط {}."
+     ]
+    ]
+   },
+   {
+    "person": "cfo",
+    "action": "jakh_operations.action_payment_certificates",
+    "model": "jakh.payment.certificate",
+    "domain": [
+     [
+      "invoice_id.name",
+      "=",
+      "INV/2026/00037"
+     ]
+    ],
+    "before": [
+     "button:action_post"
+    ],
+    "steps": [
+     [
+      "button:action_confirm_reversal",
+      "Open the certificate and press {}.",
+      "افتح المستخلص واضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The certificate shows as reversed and the project no longer counts it as billed. Prepare a new certificate with the right measurement.",
+   "يظهر المستخلص معكوسًا ولا يُحتسب ضمن مفوترات المشروع. أعدّ مستخلصًا جديدًا بالقياس الصحيح."
+  ],
+  "help": [
+   [
+    "The ERP asks you to reverse later certificates first",
+    "Every certificate continues from the one before. Reverse the newest first, then go back one by one.",
+    "يطلب النظام عكس المستخلصات اللاحقة أولًا",
+    "كل مستخلص يكمل ما قبله. اعكس الأحدث أولًا ثم ارجع واحدًا واحدًا."
+   ]
+  ]
+ },
+ {
+  "key": "journal-entry",
+  "area": "finance",
+  "topic": "accounting",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "account.menu_action_move_journal_line_form",
+  "title": [
+   "Make a journal entry",
+   "إنشاء قيد يومية"
+  ],
+  "when": [
+   "For accruals, prepayments and corrections that have no invoice or bill.",
+   "للمستحقات والمدفوعات المقدمة والتصحيحات التي ليس لها فاتورة."
+  ],
+  "shots": [
+   {
+    "person": "accountant",
+    "action": "account.action_move_journal_line",
+    "new": true,
+    "fill": [
+     [
+      "field:ref",
+      [
+       "Office rent for December",
+       "إيجار المكتب لشهر ديسمبر"
+      ]
+     ],
+     [
+      "add:line_ids",
+      "420100",
+      true
+     ],
+     [
+      "cell:line_ids.debit",
+      "25000"
+     ],
+     [
+      "add:line_ids",
+      "210200",
+      true
+     ],
+     [
+      "cell:line_ids.credit",
+      "25000"
+     ]
+    ],
+    "keep": 160,
+    "steps": [
+     [
+      "field:ref",
+      "Write in {} what the entry is for.",
+      "اكتب في {} سبب القيد."
+     ],
+     [
+      "field:date",
+      "Choose the {}. It decides the month.",
+      "اختر {}؛ فهو يحدد الشهر."
+     ],
+     [
+      "cell:line_ids.account_id.0",
+      "Add a line, choose the {} and enter the amount in {cell:line_ids.debit.0}.",
+      "أضف سطرًا واختر {} وأدخل المبلغ في {cell:line_ids.debit.0}."
+     ],
+     [
+      "cell:line_ids.credit.1",
+      "Add the other account and enter the same amount in {}.",
+      "أضف الحساب المقابل وأدخل المبلغ نفسه في {}."
+     ],
+     [
+      "button:action_post",
+      "Press {}. It works only when both sides are equal.",
+      "اضغط {}. ولا يعمل إلا إذا تساوى الطرفان."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The entry gets a number and counts in the reports of that month.",
+   "يأخذ القيد رقمًا ويُحتسب في تقارير ذلك الشهر."
+  ],
+  "help": [
+   [
+    "The cost belongs to a project",
+    "Use a supplier bill or an expense, where you choose the project and work package. A plain journal entry does not reach the project report.",
+    "التكلفة تخص مشروعًا",
+    "استخدم فاتورة مورّد أو مصروفًا لتختار المشروع وحزمة العمل؛ فالقيد العادي لا يصل إلى تقرير المشروع."
+   ],
+   [
+    "The date is refused",
+    "The month is locked. Ask the CFO.",
+    "التاريخ مرفوض",
+    "الشهر مقفل. راجع المدير المالي."
+   ]
+  ]
+ },
+ {
+  "key": "review-expense",
+  "area": "finance",
+  "topic": "expenses",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "hr_expense.menu_hr_expense_expenses_to_process",
+  "title": [
+   "Approve and pay an expense",
+   "اعتماد مصروف ودفعه"
+  ],
+  "when": [
+   "When an employee has sent an expense with its receipt.",
+   "عندما يرسل موظف مصروفًا مع إيصاله."
+  ],
+  "shots": [
+   {
+    "person": "accountant",
+    "action": "hr_expense.hr_expense_actions_to_process",
+    "model": "hr.expense",
+    "domain": [
+     [
+      "state",
+      "=",
+      "submitted"
+     ]
+    ],
+    "then": [
+     "button:action_approve"
+    ],
+    "steps": [
+     [
+      "field:total_amount_currency",
+      "Open the receipt and compare the {}, the date and the VAT with it.",
+      "افتح الإيصال وقارن به {} والتاريخ والضريبة."
+     ],
+     [
+      "field:jakh_wbs_id",
+      "Check the {}. It decides which project pays.",
+      "تحقق من {}؛ فهو يحدد المشروع الذي يتحمل التكلفة."
+     ],
+     [
+      "button:action_approve",
+      "Press {}, or refuse it and write why.",
+      "اضغط {}، أو ارفضه واكتب السبب."
+     ]
+    ]
+   },
+   {
+    "person": "accountant",
+    "stay": true,
+    "then": [
+     "css:.o-form-buttonbox .oe_stat_button"
+    ],
+    "steps": [
+     [
+      "css:.o-form-buttonbox .oe_stat_button",
+      "Open the {} that was made.",
+      "افتح {} الذي أُنشئ."
+     ]
+    ]
+   },
+   {
+    "person": "accountant",
+    "stay": true,
+    "steps": [
+     [
+      "button:action_post",
+      "Press {}, then pay it like a supplier bill.",
+      "اضغط {} ثم ادفعه كما تدفع فاتورة مورّد."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The employee sees the expense as paid and the project shows the cost.",
+   "يرى الموظف المصروف مدفوعًا ويُظهر المشروع التكلفة."
+  ],
+  "help": [
+   [
+    "The project is missing",
+    "Refuse the expense and ask the employee to choose the project work package. Without it the project report is too low.",
+    "المشروع غير محدد",
+    "ارفض المصروف واطلب من الموظف اختيار حزمة عمل المشروع، وإلا نقصت التكلفة في تقرير المشروع."
+   ]
+  ]
+ },
+ {
+  "key": "bank-check",
+  "area": "finance",
+  "topic": "accounting",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "account.menu_board_journal_1",
+  "title": [
+   "Check the bank balance",
+   "مطابقة رصيد البنك"
+  ],
+  "when": [
+   "Every week, and before you close a month.",
+   "كل أسبوع وقبل إقفال الشهر."
+  ],
+  "shots": [
+   {
+    "person": "accountant",
+    "action": "account.open_account_journal_dashboard_kanban",
+    "steps": [
+     [
+      "css:.o_kanban_record:has(#all_transactions_btn)",
+      "Compare the balance of the bank card with the bank statement of the same day.",
+      "قارن الرصيد في بطاقة البنك بكشف البنك لليوم نفسه."
+     ]
+    ]
+   },
+   {
+    "person": "accountant",
+    "action": "account.action_account_payments_payable",
+    "steps": [
+     [
+      "search",
+      "If they differ, open the payments to suppliers and look for payments the bank has not taken yet. Do the same with the payments from customers.",
+      "عند الاختلاف افتح المدفوعات للمورّدين وابحث عن دفعات لم يخصمها البنك بعد، وافعل الشيء نفسه مع المقبوضات من العملاء."
+     ],
+     [
+      "column:amount_company_currency_signed",
+      "A payment on the statement that is not in this list was never recorded. Record it from its bill or invoice.",
+      "الدفعة الظاهرة في الكشف وغير الموجودة هنا لم تُسجَّل. سجّلها من فاتورتها."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "You know why the two balances differ.",
+   "تعرف سبب اختلاف الرصيدين."
+  ],
+  "help": [
+   [
+    "Bank fees",
+    "Enter them as a supplier bill from the bank and pay it from that bank account.",
+    "رسوم البنك",
+    "أدخلها فاتورة مورّد باسم البنك وادفعها من الحساب نفسه."
+   ],
+   [
+    "Can the ERP read the bank statement?",
+    "Not in this version. You compare the two lists.",
+    "هل يقرأ النظام كشف البنك؟",
+    "ليس في هذا الإصدار. تقارن القائمتين بنفسك."
+   ]
+  ]
+ },
+ {
+  "key": "fixed-asset",
+  "area": "finance",
+  "topic": "assets",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "jakh_resources.menu_fixed_assets",
+  "title": [
+   "Add a fixed asset and its depreciation",
+   "إضافة أصل ثابت وإهلاكه"
+  ],
+  "when": [
+   "When the company buys a machine, vehicle or equipment that lasts more than a year.",
+   "عندما تشتري الشركة آلة أو مركبة أو معدات تُستخدم أكثر من سنة."
+  ],
+  "shots": [
+   {
+    "person": "accountant",
+    "action": "jakh_resources.action_fixed_assets",
+    "new": true,
+    "steps": [
+     [
+      "field:equipment_id",
+      "Give the asset a name, then choose the {} it belongs to, if there is one.",
+      "أعطِ الأصل اسمًا، ثم اختر {} التي يخصها إن وُجدت."
+     ],
+     [
+      "field:acquisition_value",
+      "Enter the {} without VAT and the date you bought it.",
+      "أدخل {} دون الضريبة وتاريخ الشراء."
+     ],
+     [
+      "field:salvage_value",
+      "In {} enter what you expect to sell it for at the end.",
+      "في {} أدخل ما تتوقع بيعه به في النهاية."
+     ],
+     [
+      "field:useful_life_months",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:asset_account_id",
+      "Choose {field:asset_account_id}, {field:accumulated_account_id} and {field:expense_account_id}.",
+      "اختر {field:asset_account_id} و{field:accumulated_account_id} و{field:expense_account_id}."
+     ],
+     [
+      "button:action_confirm",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "person": "accountant",
+    "action": "jakh_resources.action_fixed_assets",
+    "model": "jakh.fixed.asset",
+    "domain": [
+     [
+      "state",
+      "=",
+      "running"
+     ]
+    ],
+    "steps": [
+     [
+      "tab:schedule",
+      "{} lists every month until the end of its life.",
+      "يعرض {} كل الأشهر حتى نهاية العمر الإنتاجي."
+     ],
+     [
+      "button:action_prepare_entries_button",
+      "Each month press {}, then review and post the entry it made.",
+      "في كل شهر اضغط {} ثم راجع القيد الناتج ورحّله."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The asset loses value every month in the accounts and in the cost of the machine.",
+   "تنخفض قيمة الأصل كل شهر في الحسابات وفي تكلفة الآلة."
+  ],
+  "help": []
+ },
+ {
+  "key": "vat-summary",
+  "area": "finance",
+  "topic": "reports",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "jakh_operations.menu_vat_summary",
+  "title": [
+   "Prepare the VAT return figures",
+   "إعداد أرقام إقرار ضريبة القيمة المضافة"
+  ],
+  "when": [
+   "At the end of each tax period, before you file the return.",
+   "في نهاية كل فترة ضريبية وقبل تقديم الإقرار."
+  ],
+  "shots": [
+   {
+    "person": "cfo",
+    "action": "jakh_operations.action_vat_summary",
+    "keep": 420,
+    "steps": [
+     [
+      "search",
+      "Use the {} box to show only the period you file.",
+      "استخدم مربع {} لعرض الفترة التي تقدّم إقرارها فقط."
+     ],
+     [
+      "css:.o_pivot tbody tr:nth-child(3) th",
+      "Read each row as one box of the return. Press a figure to see the invoices behind it.",
+      "اقرأ كل صف على أنه خانة من الإقرار. اضغط أي رقم لرؤية الفواتير المكوّنة له."
+     ],
+     [
+      "css:.o_pivot_download",
+      "Download the table to Excel and keep it with the return.",
+      "نزّل الجدول إلى Excel واحفظه مع الإقرار."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "You have the figures for each box. File the return yourself on the tax authority's website; the ERP does not send it.",
+   "لديك أرقام كل خانة. قدّم الإقرار بنفسك في موقع الهيئة الضريبية؛ فالنظام لا يرسله."
+  ],
+  "help": [
+   [
+    "After you filed",
+    "Lock the period, so that nobody can change its VAT. See “Close the month”.",
+    "بعد تقديم الإقرار",
+    "أقفل الفترة كي لا تتغير ضريبتها. راجع «إقفال الشهر»."
+   ]
+  ]
+ },
+ {
+  "key": "close-month",
+  "area": "finance",
+  "topic": "reports",
+  "roles": [
+   "cfo"
+  ],
+  "menu": "jakh_core.menu_lock_dates",
+  "title": [
+   "Close the month",
+   "إقفال الشهر"
+  ],
+  "when": [
+   "When all bills, invoices, payroll and depreciation of the month are posted.",
+   "بعد ترحيل كل فواتير الشهر ورواتبه وإهلاكه."
+  ],
+  "shots": [
+   {
+    "person": "cfo",
+    "action": "account.action_move_journal_line",
+    "keep": 400,
+    "steps": [
+     [
+      "css:.o_filter_menu .dropdown-item",
+      "Open the search box, choose {} and remove the filter for posted entries. Post or delete every draft of the month.",
+      "افتح مربع البحث واختر {} وأزل مرشّح المرحّل. رحّل كل مسودات الشهر أو احذفها."
+     ]
+    ],
+    "click": [
+     "css:.o_searchview_dropdown_toggler"
+    ],
+    "full": true
+   },
+   {
+    "person": "cfo",
+    "action": "jakh_core.action_lock_dates",
+    "steps": [
+     [
+      "field:sale_lock_date",
+      "Set {} and {field:purchase_lock_date} to the last day of the month.",
+      "اضبط {} و{field:purchase_lock_date} على آخر يوم في الشهر."
+     ],
+     [
+      "field:tax_lock_date",
+      "Set {} after you filed the VAT return.",
+      "اضبط {} بعد تقديم إقرار الضريبة."
+     ],
+     [
+      "field:reason",
+      "Write the {}. The change is kept in the audit record.",
+      "اكتب {}. يُحفظ التغيير في سجل التدقيق."
+     ],
+     [
+      "button:action_apply",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "person": "cfo",
+    "action": "jakh_operations.action_financial_report",
+    "steps": [
+     [
+      "field:report_type",
+      "Choose the {}: profit and loss, balance sheet, trial balance and more.",
+      "اختر {}: الأرباح والخسائر أو الميزانية العمومية أو ميزان المراجعة وغيرها."
+     ],
+     [
+      "field:date_from",
+      "Enter the first and last day of the month.",
+      "أدخل أول يوم وآخر يوم في الشهر."
+     ],
+     [
+      "button:action_generate",
+      "Press {}.",
+      "اضغط {}."
+     ],
+     [
+      "button:action_print_pdf",
+      "Use {} or the Excel button to share it.",
+      "استخدم {} أو زر Excel لمشاركته."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "Nobody can change the closed month by accident and the statements stay the same.",
+   "لا يستطيع أحد تغيير الشهر المقفل بالخطأ وتبقى القوائم كما هي."
+  ],
+  "help": [
+   [
+    "You must correct a closed month",
+    "Post the correction in the open month. Only an accounting administrator can move a lock date back, with a reason. A hard lock can never be moved back.",
+    "تحتاج إلى تصحيح شهر مقفل",
+    "سجّل التصحيح في الشهر المفتوح. ولا يعيد تاريخ الإقفال إلا مسؤول المحاسبة مع ذكر السبب، أما الإقفال النهائي فلا يُعاد أبدًا."
+   ]
+  ]
+ }
+]

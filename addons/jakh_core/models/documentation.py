@@ -26,6 +26,18 @@ def pictures():
     return json.loads((Path(__file__).resolve().parents[1] / 'static/documentation/pictures.json').read_text())
 
 
+@lru_cache(maxsize=1)
+def tasks():
+    """Step-by-step guides, written by scripts/build_walkthrough.py from docs/walkthrough/tasks and the captured screens."""
+    return json.loads((Path(__file__).resolve().parents[1] / 'data/documentation/tasks.json').read_text())
+
+
+@lru_cache(maxsize=1)
+def roles():
+    """The habits that matter for each designation, by the code of its access preset."""
+    return {row['code']: row for row in json.loads((Path(__file__).resolve().parents[1] / 'data/documentation/roles.json').read_text())}
+
+
 def localized(value, lang):
     return value.get('ar' if (lang or '').startswith('ar') else 'en', value.get('en', ''))
 
@@ -34,6 +46,13 @@ LABELS = {
  'title': ('Documentation', 'الوثائق'),
  'subtitle': ('Workflows, screen reference and answers for every area of JAKH ERP.', 'مسارات العمل ومرجع الشاشات والإجابات لكل مجالات نظام JAKH.'),
  'search': ('Search topics, screens, tabs and field labels', 'ابحث في الموضوعات والشاشات والتبويبات والحقول'),
+ 'guides': ('Step-by-step guides', 'أدلة خطوة بخطوة'),
+ 'yourGuides': ('Your guides', 'أدلتك'), 'otherGuides': ('Other guides', 'أدلة أخرى'),
+ 'yourRole': ('What matters in your work', 'المهم في عملك'), 'everyone': ('Everyone', 'الجميع'),
+ 'when': ('When', 'متى'), 'who': ('Who does this', 'من يقوم بذلك'), 'menu': ('Menu', 'القائمة'),
+ 'after': ('What happens next', 'ماذا يحدث بعد ذلك'), 'different': ('If something is different', 'إذا اختلف شيء'),
+ 'notYours': ('This screen is not in your workspace. The guide shows how your colleagues do it.', 'هذه الشاشة ليست ضمن مساحة عملك. يبين الدليل كيف يقوم بها زملاؤك.'),
+ 'howTo': ('How to do it, step by step', 'كيفية التنفيذ خطوة بخطوة'), 'more': ('More about this area', 'المزيد عن هذا المجال'),
  'articles': ('Knowledge articles', 'مقالات المعرفة'), 'screens': ('Screen reference', 'مرجع الشاشات'),
  'all': ('All areas', 'كل المجالات'), 'open': ('Open screen', 'فتح الشاشة'),
  'purpose': ('What this feature does', 'وظيفة هذه الميزة'), 'steps': ('How to use it', 'كيفية الاستخدام'),
@@ -125,6 +144,22 @@ class Documentation(models.AbstractModel):
                      models=row['models'], **{key: localized(row[key], self.env.lang)
                      for key in ('purpose', 'steps', 'checks', 'terms')}) for row in handbook()['articles']]
 
+    def _guides(self, menus):
+        """Every guide whose module is installed; the ones of the user's own designation are marked."""
+        side = 'ar' if (self.env.lang or '').startswith('ar') else 'en'
+        own = self.env.user.sudo().jakh_access_preset_id.code or ('administrator' if self.env.user.has_group('base.group_system') else '')
+        visible, out = {row.get('xmlid'): key for key, row in menus.items()}, []
+        for row in tasks():
+            if not self.env.ref(row['menu'], raise_if_not_found=False):
+                continue
+            screen = visible.get(row['menu'], False)
+            out.append(dict(row[side], key=row['key'], area=row['area'], article=row['topic'], screen=screen,
+                            mine=bool(screen and {own, 'everyone'} & set(row['roles'])),
+                            who=[self._label('everyone') if code == 'everyone' else localized(roles()[code]['name'], self.env.lang) for code in row['roles']],
+                            shots=[dict(shot, picture='/jakh_core/static/documentation/guides/' + shot['picture']) for shot in row[side]['shots']]))
+        role = roles().get(own)
+        return {'guides': out, 'role': {'name': localized(role['name'], self.env.lang), 'habits': role[side]} if role else False}
+
     def _menus(self):
         self._require_internal()
         return {key: row for key, row in self.env['ir.ui.menu'].load_menus(False).items() if type(key) is int}
@@ -195,7 +230,7 @@ class Documentation(models.AbstractModel):
         articles = [dict(row, pictures=[{'src': '/jakh_core/static/documentation/%s-%s.webp' % (item['name'], side), 'phone': item['phone'],
                                          'caption': localized(item['caption'], self.env.lang)} for item in pictures().get(row['key'], [])])
                     for row in self._articles()]
-        return {'articles': articles, 'screens': screens,
+        return {'articles': articles, 'screens': screens, **self._guides(menus),
                 'labels': {key: self._label(key) for key in LABELS}, 'reviewed_on': handbook()['reviewed_on']}
 
     def _field_reference(self, Model, name, node, location):

@@ -2268,7 +2268,7 @@ msgstr "حساب الإيرادات"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__invoice_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__invoice_id
 msgid "Invoice"
-msgstr "فاتورة المورد"
+msgstr "الفاتورة"
 
 #. module: jakh_operations
 #. odoo-python
@@ -26595,6 +26595,11 @@ msgstr ""
 "تُفوتر أعمال المقاولات المقاسة من خلال المستخلصات المعتمدة للعقد. قد تختلف "
 "كميات المبيعات المسلّمة والمفوترة عن نسب الإنجاز المعتمدة. راجع المستخلصات "
 "والفواتير المرتبطة للتحقق من الفوترة؛ وتبقى أعمدة الكميات الاختيارية متاحة."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.invoice_interior
+msgid "Post"
+msgstr "ترحيل"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.invoice_interior

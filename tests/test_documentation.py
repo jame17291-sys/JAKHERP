@@ -62,6 +62,29 @@ class TestDocumentationContent(unittest.TestCase):
             for source in re.findall(r'<img src="([^"]+)"',text):
                 self.assertTrue((page.parent/source).resolve().is_file(),(page.name,source))
 
+    def test_guides_show_real_control_names_in_both_languages(self):
+        data=ROOT/'addons/jakh_core/data/documentation'
+        tasks,roles=json.loads((data/'tasks.json').read_text()),{row['code'] for row in json.loads((data/'roles.json').read_text())}
+        articles=json.loads((data/'handbook.json').read_text())['articles']+json.loads((ROOT/'addons/jakh_manufacturing/guide.json').read_text())
+        topics={row['key'] for row in articles}
+        self.assertGreaterEqual(len(tasks),70)
+        self.assertEqual(len({row['key'] for row in tasks}),len(tasks))
+        for row in tasks:
+            with self.subTest(guide=row['key']):
+                self.assertIn(row['topic'],topics)
+                self.assertTrue(row['roles'])
+                self.assertLessEqual(set(row['roles']),roles|{'everyone'})
+                self.assertEqual([len(shot['steps']) for shot in row['en']['shots']],[len(shot['steps']) for shot in row['ar']['shots']])
+                for lang in ('en','ar'):
+                    text,steps=row[lang],[step for shot in row[lang]['shots'] for step in shot['steps']]
+                    self.assertTrue(text['path'] and text['result'] and text['when'])
+                    self.assertEqual([step['number'] for step in steps],list(range(1,len(steps)+1)))
+                    self.assertNotRegex(json.dumps(text),r'[{]field:|[{][}]')
+                    self.assertTrue(all(step['text'].count('**')%2==0 for step in steps))
+                    for shot in text['shots']:
+                        self.assertTrue((ROOT/'addons/jakh_core/static/documentation/guides'/shot['picture']).is_file(),shot['picture'])
+                self.assertRegex(row['ar']['title'],'[\u0600-\u06ff]')
+
     def test_every_picture_has_a_caption_and_a_menu_in_both_languages(self):
         screens=json.loads((ROOT/'docs/walkthrough/screens.json').read_text())
         self.assertGreater(len(screens),120)

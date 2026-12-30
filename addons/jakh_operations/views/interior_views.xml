@@ -85,7 +85,7 @@
         <attribute name="optional">hide</attribute>
       </xpath>
       <xpath expr="//field[@name='line_ids']/list/field[@name='wbs_id']" position="attributes">
-        <attribute name="optional">hide</attribute>
+        <attribute name="column_invisible">parent.state != 'draft'</attribute>
       </xpath>
       <xpath expr="//field[@name='line_ids']/list/field[@name='location_id']" position="attributes">
         <attribute name="optional">hide</attribute>
@@ -164,8 +164,12 @@
       <xpath expr="//field[@name='line_ids']/list" position="attributes">
         <attribute name="open_form_view">1</attribute>
       </xpath>
+      <!-- The product is needed to add a line; once approved, the name of the line says it. -->
+      <xpath expr="//field[@name='line_ids']/list/field[@name='name']" position="before">
+        <xpath expr="//field[@name='line_ids']/list/field[@name='product_id']" position="move"/>
+      </xpath>
       <xpath expr="//field[@name='line_ids']/list/field[@name='product_id']" position="attributes">
-        <attribute name="optional">hide</attribute>
+        <attribute name="column_invisible">parent.state not in ('draft', 'submitted')</attribute>
       </xpath>
       <xpath expr="//field[@name='line_ids']/list/field[@name='hire_units']" position="attributes">
         <attribute name="column_invisible">not parent.jakh_has_hire</attribute>
@@ -252,6 +256,10 @@
     <field name="arch" type="xml">
       <xpath expr="//form" position="attributes">
         <attribute name="class" add="jakh-interior-form" separator=" "/>
+      </xpath>
+      <!-- The engine's Arabic reads "published" on this button. -->
+      <xpath expr="//header/button[@name='action_post'][1]" position="attributes">
+        <attribute name="string">Post</attribute>
       </xpath>
       <xpath expr="//header/button[@name='action_invoice_sent']" position="attributes">
         <attribute name="class">btn-secondary</attribute>

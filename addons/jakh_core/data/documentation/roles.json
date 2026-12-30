@@ -355,5 +355,252 @@
    "en": "Timekeeper",
    "ar": "مسجل الدوام"
   }
+ },
+ {
+  "code": "estimator",
+  "name": {
+   "en": "Estimator",
+   "ar": "مهندس التكاليف والتقدير"
+  },
+  "en": [
+   "Start every tender in the tender register, so the closing date is on the calendar.",
+   "Bring in the client's bill of quantities from Excel. Do not type it again.",
+   "Build each price from materials, labour and machines, not from one lump sum.",
+   "Send the estimate for approval two days before the tender closes."
+  ],
+  "ar": [
+   "ابدأ كل مناقصة من سجل المناقصات ليظهر موعد الإغلاق في التقويم.",
+   "استورد جدول كميات العميل من Excel ولا تكتبه من جديد.",
+   "ابنِ كل سعر من المواد والعمالة والمعدات لا من مبلغ مقطوع.",
+   "أرسل التقدير للاعتماد قبل إغلاق المناقصة بيومين."
+  ]
+ },
+ {
+  "code": "quantity_surveyor",
+  "name": {
+   "en": "Quantity Surveyor",
+   "ar": "مهندس حصر كميات"
+  },
+  "en": [
+   "Enter the total done since the start, never only this month.",
+   "Attach the measurement sheet before you send a certificate.",
+   "Record a change on the day you hear about it. The time to claim runs from that day.",
+   "Compare the subcontractor's quantity with your own before you certify it."
+  ],
+  "ar": [
+   "أدخل إجمالي المنفذ منذ البداية وليس هذا الشهر فقط.",
+   "أرفق كشف القياس قبل إرسال المستخلص.",
+   "سجّل التغيير يوم علمك به، فمهلة المطالبة تبدأ من ذلك اليوم.",
+   "قارن كمية المقاول من الباطن بقياسك قبل اعتمادها."
+  ]
+ },
+ {
+  "code": "technical_engineer",
+  "name": {
+   "en": "Technical Engineer",
+   "ar": "مهندس مكتب فني"
+  },
+  "en": [
+   "Give every drawing its revision number. The workshop can use only an approved one.",
+   "Send a question to the engineer as an RFI, with the date you need the answer.",
+   "Look every morning at what waits for the consultant.",
+   "Decide the same day about a unit that failed its check."
+  ],
+  "ar": [
+   "ضع رقم الإصدار على كل مخطط، فالورشة لا تستخدم إلا المعتمد.",
+   "أرسل سؤالك إلى المهندس طلبَ معلومات مع تاريخ الحاجة إلى الرد.",
+   "راجع كل صباح ما ينتظر رد الاستشاري.",
+   "احكم في اليوم نفسه على الوحدة التي لم تجتز الفحص."
+  ]
+ },
+ {
+  "code": "ap_clerk",
+  "name": {
+   "en": "Accounts Payable Clerk",
+   "ar": "موظف حسابات الموردين"
+  },
+  "en": [
+   "Enter a bill only from the original of the supplier, with its number and date.",
+   "Link the bill to its purchase order and receipt.",
+   "Ask the buyer when price or quantity is different. Do not change the bill to fit.",
+   "Leave posting and payment to the accountant."
+  ],
+  "ar": [
+   "سجّل الفاتورة من أصل المورّد فقط مع رقمها وتاريخها.",
+   "اربط الفاتورة بأمر الشراء والاستلام.",
+   "اسأل المشتري عند اختلاف السعر أو الكمية ولا تعدّل الفاتورة لتتطابق.",
+   "اترك الترحيل والدفع للمحاسب."
+  ]
+ },
+ {
+  "code": "ar_clerk",
+  "name": {
+   "en": "Accounts Receivable Clerk",
+   "ar": "موظف حسابات العملاء"
+  },
+  "en": [
+   "Prepare the draft invoice with the number of the approved certificate. The accountant posts it.",
+   "Look each week at invoices that are past their due date.",
+   "Write down what the client promised and when.",
+   "Match each payment to its invoice on the day it arrives."
+  ],
+  "ar": [
+   "جهّز مسودة الفاتورة مع رقم المستخلص المعتمد، ثم يرحّلها المحاسب.",
+   "راجع كل أسبوع الفواتير التي تجاوزت تاريخ الاستحقاق.",
+   "دوّن ما وعد به العميل وموعده.",
+   "طابق كل دفعة مع فاتورتها يوم وصولها."
+  ]
+ },
+ {
+  "code": "purchase_manager",
+  "name": {
+   "en": "Purchasing Manager",
+   "ar": "مدير المشتريات"
+  },
+  "en": [
+   "Look each morning at the requests that nobody buys yet.",
+   "Ask for three offers when the amount needs it, and keep them on the order.",
+   "Follow deliveries that are late before the site calls you.",
+   "Read the quality report of a supplier before you order again."
+  ],
+  "ar": [
+   "راجع كل صباح الطلبات التي لم يبدأ شراؤها.",
+   "اطلب ثلاثة عروض عندما يستدعي المبلغ ذلك واحفظها مع الأمر.",
+   "تابع التوريدات المتأخرة قبل أن يتصل بك الموقع.",
+   "اقرأ تقرير جودة المورّد قبل أن تطلب منه ثانية."
+  ]
+ },
+ {
+  "code": "inventory_manager",
+  "name": {
+   "en": "Inventory Manager",
+   "ar": "مدير المخزون"
+  },
+  "en": [
+   "Count a part of the store each week, not everything once a year.",
+   "Look at goods that wait for a check or for a decision.",
+   "Move stock between sites with a transfer, never with a note.",
+   "Ask why an item was thrown away before you accept it."
+  ],
+  "ar": [
+   "اجرد جزءًا من المخزن كل أسبوع لا كل شيء مرة في السنة.",
+   "راجع البضاعة التي تنتظر فحصًا أو قرارًا.",
+   "انقل المخزون بين المواقع بعملية نقل لا بورقة.",
+   "اسأل عن سبب إتلاف الصنف قبل قبوله."
+  ]
+ },
+ {
+  "code": "payroll_officer",
+  "name": {
+   "en": "Payroll Officer",
+   "ar": "مسؤول الرواتب"
+  },
+  "en": [
+   "Close attendance and leave before you start the payroll.",
+   "Compare the total with last month and explain each big change.",
+   "Another person approves the payroll. You cannot approve your own.",
+   "Pay only after the approval."
+  ],
+  "ar": [
+   "أقفل الحضور والإجازات قبل بدء الرواتب.",
+   "قارن الإجمالي بالشهر السابق وفسّر كل فرق كبير.",
+   "يعتمد الرواتب شخص آخر، ولا يمكنك اعتماد ما أعددته.",
+   "ادفع بعد الاعتماد فقط."
+  ]
+ },
+ {
+  "code": "auditor",
+  "name": {
+   "en": "Read-only Auditor",
+   "ar": "مدقق — قراءة فقط"
+  },
+  "en": [
+   "Start with the Health Check. It shows what does not agree.",
+   "Open the history at the side of a document to see who changed what.",
+   "Follow a payment back to its bill, its receipt and its request.",
+   "You can read everything in your companies and change nothing."
+  ],
+  "ar": [
+   "ابدأ بفحص السلامة، فهو يبين ما لا يتطابق.",
+   "افتح السجل بجانب المستند لترى من غيّر ماذا.",
+   "تتبع الدفعة رجوعًا إلى الفاتورة ثم الاستلام ثم الطلب.",
+   "يمكنك قراءة كل شيء في شركاتك ولا يمكنك تغيير شيء."
+  ]
+ },
+ {
+  "code": "workshop_supervisor",
+  "name": {
+   "en": "Workshop Supervisor",
+   "ar": "مشرف الورشة"
+  },
+  "en": [
+   "Answer a reported breakdown the same day.",
+   "Book the spare parts on the repair, so its cost is right.",
+   "Plan the regular service before the machine stops.",
+   "Close a repair only when the machine was tested."
+  ],
+  "ar": [
+   "ردّ على بلاغ العطل في اليوم نفسه.",
+   "سجّل قطع الغيار على الإصلاح لتكون تكلفته صحيحة.",
+   "خطّط الصيانة الدورية قبل توقف الآلة.",
+   "أغلق الإصلاح بعد تجربة الآلة فقط."
+  ]
+ },
+ {
+  "code": "maintenance_technician",
+  "name": {
+   "en": "Maintenance Technician",
+   "ar": "فني صيانة"
+  },
+  "en": [
+   "Open your list of repairs when you start.",
+   "Write what you found and what you changed.",
+   "Take a photo before and after.",
+   "Say at once when a part is missing."
+  ],
+  "ar": [
+   "افتح قائمة إصلاحاتك عند بدء العمل.",
+   "اكتب ما وجدته وما غيّرته.",
+   "صوّر قبل العمل وبعده.",
+   "أبلغ فورًا عند نقص قطعة."
+  ]
+ },
+ {
+  "code": "fleet_coordinator",
+  "name": {
+   "en": "Fleet Coordinator",
+   "ar": "منسق الأسطول"
+  },
+  "en": [
+   "Enter the meter reading each week. The service dates depend on it.",
+   "Look each month at licences and insurance that end soon.",
+   "Record each service on the vehicle, with its receipt.",
+   "Give a vehicle to a named driver."
+  ],
+  "ar": [
+   "أدخل قراءة العداد كل أسبوع، فمواعيد الخدمة تعتمد عليها.",
+   "راجع كل شهر الرخص والتأمينات التي تنتهي قريبًا.",
+   "سجّل كل خدمة على المركبة مع إيصالها.",
+   "سلّم المركبة إلى سائق مسمّى."
+  ]
+ },
+ {
+  "code": "administrator",
+  "name": {
+   "en": "Administrator",
+   "ar": "مدير النظام"
+  },
+  "en": [
+   "Give access with a preset, not one right at a time.",
+   "Take access away on the day a person leaves.",
+   "Run the Health Check once a week.",
+   "Try a change with one person before you give it to all."
+  ],
+  "ar": [
+   "امنح الصلاحيات بقالب جاهز لا صلاحيةً صلاحية.",
+   "أوقف الدخول يوم مغادرة الشخص.",
+   "شغّل فحص السلامة مرة في الأسبوع.",
+   "جرّب التغيير مع شخص واحد قبل تعميمه."
+  ]
  }
 ]

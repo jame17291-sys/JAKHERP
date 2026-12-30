@@ -1,0 +1,176 @@
+[
+ {
+  "key": "ask-machine",
+  "area": "plant",
+  "topic": "plant",
+  "roles": [
+   "project_manager",
+   "site_engineer"
+  ],
+  "menu": "jakh_resources.menu_equipment_requests",
+  "title": [
+   "Ask for a machine or tools",
+   "طلب معدة أو أدوات"
+  ],
+  "when": [
+   "When the site needs a crane, a generator or formwork.",
+   "عندما يحتاج الموقع إلى رافعة أو مولد أو شدات."
+  ],
+  "shots": [
+   {
+    "person": "project_manager",
+    "action": "jakh_resources.action_equipment_requests",
+    "new": true,
+    "steps": [
+     [
+      "field:project_id",
+      "Make a new request and choose the {} and {field:wbs_id}.",
+      "أنشئ طلبًا جديدًا واختر {} و{field:wbs_id}."
+     ],
+     [
+      "field:required_date",
+      "Enter the day in {}.",
+      "أدخل اليوم في {}."
+     ],
+     [
+      "field:reason",
+      "Write {}.",
+      "اكتب {}."
+     ],
+     [
+      "add:line_ids",
+      "Add each machine with the number and the dates.",
+      "أضف كل معدة مع العدد والتواريخ."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The plant manager sees if a machine of the company is free or if it must be hired.",
+   "يرى مدير المعدات إن كانت معدة الشركة متاحة أو يلزم استئجارها."
+  ],
+  "help": []
+ },
+ {
+  "key": "move-machine",
+  "area": "plant",
+  "topic": "custody",
+  "roles": [
+   "plant_manager",
+   "project_manager"
+  ],
+  "menu": "jakh_resources.menu_equipment_transfers",
+  "title": [
+   "Send a machine to another site",
+   "نقل معدة إلى موقع آخر"
+  ],
+  "when": [
+   "When a machine leaves the yard or a site.",
+   "عندما تغادر معدة الساحة أو موقعًا."
+  ],
+  "shots": [
+   {
+    "person": "plant_manager",
+    "action": "jakh_resources.action_equipment_transfers",
+    "new": true,
+    "steps": [
+     [
+      "field:from_project_id",
+      "Make a new transfer. Choose {} and {field:to_project_id}.",
+      "أنشئ نقلًا جديدًا. اختر {} و{field:to_project_id}."
+     ],
+     [
+      "field:planned_at",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:transport_mode",
+      "Choose the {} and {field:transport_charge_to}.",
+      "اختر {} و{field:transport_charge_to}."
+     ],
+     [
+      "add:line_ids",
+      "Add each machine or tool.",
+      "أضف كل معدة أو أداة."
+     ],
+     [
+      "button:action_submit",
+      "Press {}. The site that gives and the site that receives both confirm.",
+      "اضغط {}. ويؤكد الموقع المسلِّم والموقع المستلم."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The charge to the first project ends and the charge to the second one starts.",
+   "يتوقف تحميل التكلفة على المشروع الأول ويبدأ على الثاني."
+  ],
+  "help": []
+ },
+ {
+  "key": "report-breakdown",
+  "area": "plant",
+  "topic": "maintenance",
+  "roles": [
+   "plant_manager",
+   "site_engineer",
+   "workshop_supervisor",
+   "maintenance_technician",
+   "project_manager"
+  ],
+  "menu": "maintenance.menu_m_request_form",
+  "title": [
+   "Report a broken machine",
+   "الإبلاغ عن معدة معطلة"
+  ],
+  "when": [
+   "When a machine stops or needs service.",
+   "عند توقف معدة أو حاجتها إلى صيانة."
+  ],
+  "shots": [
+   {
+    "person": "site_engineer",
+    "action": "maintenance.hr_equipment_request_action",
+    "new": true,
+    "steps": [
+     [
+      "css:.o_field_widget[name=name]",
+      "Make a new request and write what is wrong.",
+      "أنشئ طلبًا جديدًا واكتب العطل."
+     ],
+     [
+      "field:equipment_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:schedule_date",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "tab:jakh_parts",
+      "On {} list what the store must issue.",
+      "في {} اكتب ما يجب أن يصرفه المخزن."
+     ],
+     [
+      "save",
+      "Save it.",
+      "احفظه."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The workshop sees the request and the machine is shown as not available.",
+   "ترى الورشة الطلب وتظهر المعدة غير متاحة."
+  ],
+  "help": []
+ }
+]

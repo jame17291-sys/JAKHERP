@@ -67,7 +67,7 @@ DASHBOARD_TEMPLATES = {
     for code in ('D1', 'D2', 'D4', 'D5', 'D6', 'D7')
 } | {PurePosixPath('addons/jakh_resources/data/dashboards/D3.osheet.json')}
 # Authored bilingual product documentation; never customer records or exports.
-DOCUMENTATION_SOURCE = PurePosixPath('addons/jakh_core/data/documentation/handbook.json')
+DOCUMENTATION_SOURCES = {PurePosixPath('addons/jakh_core/data/documentation') / name for name in ('handbook.json', 'roles.json', 'tasks.json')}
 
 # Patterns are deliberately high confidence. Report categories and paths only.
 SECRET_PATTERNS = [
@@ -135,7 +135,7 @@ def path_rejection(path, *, directory=False):
         return 'excluded-runtime-or-private-path'
     if 'data' in lower and not (len(parts) >= 3 and parts[0] == 'addons' and parts[2] == 'data'
                                 and (directory or relative.suffix in {'.xml', '.csv'} or relative in DASHBOARD_TEMPLATES
-                                     or relative == DOCUMENTATION_SOURCE)):
+                                     or relative in DOCUMENTATION_SOURCES)):
         return 'excluded-runtime-data'
     name = parts[-1]
     if name.lower() in PRIVATE_NAMES or relative.suffix.lower() in PRIVATE_SUFFIXES:

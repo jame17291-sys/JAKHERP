@@ -1,0 +1,389 @@
+[
+ {
+  "key": "add-employee",
+  "area": "hr",
+  "topic": "people",
+  "roles": [
+   "hr_manager"
+  ],
+  "menu": "hr.menu_hr_employee_payroll",
+  "title": [
+   "Add an employee",
+   "إضافة موظف"
+  ],
+  "when": [
+   "When somebody joins the company.",
+   "عند انضمام شخص إلى الشركة."
+  ],
+  "shots": [
+   {
+    "person": "hr_manager",
+    "action": "hr.open_view_employee_list_my",
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Bilal Hassan (sample)",
+       "بلال حسن (مثال)"
+      ]
+     ]
+    ],
+    "then": [
+     "tab:work_information"
+    ],
+    "steps": [
+     [
+      "field:name",
+      "Make a new employee and enter the {} as in the passport.",
+      "أنشئ موظفًا جديدًا وأدخل {} كما في جواز السفر."
+     ],
+     [
+      "field:mobile_phone",
+      "Enter the {}.",
+      "أدخل {}."
+     ]
+    ]
+   },
+   {
+    "person": "hr_manager",
+    "stay": true,
+    "then": [
+     "save"
+    ],
+    "steps": [
+     [
+      "tab:work_information",
+      "On {} choose department, job and manager. The manager approves the time off.",
+      "في {} اختر القسم والوظيفة والمدير؛ والمدير هو من يعتمد الإجازات."
+     ],
+     [
+      "tab:personal_information",
+      "On {} enter nationality, birthday and the documents with their end dates.",
+      "في {} أدخل الجنسية وتاريخ الميلاد والوثائق مع تواريخ انتهائها."
+     ],
+     [
+      "tab:payroll_information",
+      "On {} enter the contract, basic salary and allowances.",
+      "في {} أدخل العقد والراتب الأساسي والبدلات."
+     ],
+     [
+      "save",
+      "Save it.",
+      "احفظه."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The employee can be chosen in attendance, timesheets, payroll and projects.",
+   "يمكن اختيار الموظف في الحضور وسجلات الوقت والرواتب والمشاريع."
+  ],
+  "help": [
+   [
+    "Must the person sign in to the ERP?",
+    "That is a separate step. See “Add a user”. Workers on site do not need it.",
+    "هل يجب أن يدخل الشخص إلى النظام؟",
+    "هذه خطوة منفصلة. راجع «إضافة مستخدم». ولا يحتاج إليها عمال الموقع."
+   ]
+  ]
+ },
+ {
+  "key": "ask-leave",
+  "area": "hr",
+  "topic": "people",
+  "roles": [
+   "everyone",
+   "hr_manager"
+  ],
+  "menu": "hr_holidays.hr_leave_menu_new_request",
+  "title": [
+   "Ask for time off",
+   "طلب إجازة"
+  ],
+  "when": [
+   "Before you are away, or as soon as you are ill.",
+   "قبل غيابك أو فور مرضك."
+  ],
+  "shots": [
+   {
+    "person": "site_engineer",
+    "action": "hr_holidays.hr_leave_action_my",
+    "new": true,
+    "steps": [
+     [
+      "field:work_entry_type_id",
+      "Make a new request and choose the {}, for example annual leave.",
+      "أنشئ طلبًا جديدًا واختر {} مثل الإجازة السنوية."
+     ],
+     [
+      "field:request_date_from",
+      "Choose the first and last day in {}.",
+      "اختر أول يوم وآخر يوم في {}."
+     ],
+     [
+      "field:name",
+      "Write a short reason. For sick leave attach the certificate.",
+      "اكتب سببًا قصيرًا، وأرفق الشهادة في الإجازة المرضية."
+     ],
+     [
+      "save",
+      "Save it. The request goes to your manager.",
+      "احفظه فيذهب الطلب إلى مديرك."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "You get a message when it is approved or refused. The days are taken off your balance.",
+   "تصلك رسالة عند الاعتماد أو الرفض، وتُخصم الأيام من رصيدك."
+  ],
+  "help": []
+ },
+ {
+  "key": "approve-leave",
+  "area": "hr",
+  "topic": "people",
+  "roles": [
+   "hr_manager"
+  ],
+  "menu": "hr_holidays.menu_open_department_leave_approve",
+  "title": [
+   "Approve or refuse time off",
+   "اعتماد إجازة أو رفضها"
+  ],
+  "when": [
+   "When a person in your team asks for time off.",
+   "عندما يطلب أحد أفراد فريقك إجازة."
+  ],
+  "shots": [
+   {
+    "person": "hr_manager",
+    "action": "hr_holidays.hr_leave_action_action_approve_department",
+    "steps": [
+     [
+      "column:employee_id",
+      "Look who asks and check the dates.",
+      "انظر من يطلب وتحقق من التواريخ."
+     ],
+     [
+      "button:action_approve",
+      "Press {}. If a second person must agree, he sees it next.",
+      "اضغط {}. وإذا لزمت موافقة ثانية تنتقل إليه."
+     ],
+     [
+      "button:action_refuse",
+      "Or press {} and write why.",
+      "أو اضغط {} واكتب السبب."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The employee gets a message and the days show in the attendance and payroll.",
+   "تصل رسالة إلى الموظف وتظهر الأيام في الحضور والرواتب."
+  ],
+  "help": []
+ },
+ {
+  "key": "run-payroll",
+  "area": "hr",
+  "topic": "payroll",
+  "roles": [
+   "hr_manager",
+   "accountant",
+   "cfo",
+   "payroll_officer"
+  ],
+  "menu": "jakh_resources.menu_payroll",
+  "title": [
+   "Run the payroll of a month",
+   "إعداد رواتب الشهر"
+  ],
+  "when": [
+   "When attendance, overtime and time off of the month are approved.",
+   "عند اعتماد الحضور والعمل الإضافي والإجازات للشهر."
+  ],
+  "shots": [
+   {
+    "person": "hr_manager",
+    "action": "jakh_resources.payroll_action",
+    "new": true,
+    "steps": [
+     [
+      "field:month",
+      "Make a new payroll and choose the {}.",
+      "أنشئ كشف رواتب جديدًا واختر {}."
+     ],
+     [
+      "button:action_precheck",
+      "Press {}. It lists people without contract, bank account or approved hours.",
+      "اضغط {}. ويعرض من ينقصه عقد أو حساب بنكي أو ساعات معتمدة."
+     ],
+     [
+      "button:action_prepare",
+      "Correct what is missing and press {}.",
+      "أكمل الناقص واضغط {}."
+     ],
+     [
+      "css:.o_field_widget[name=line_ids]",
+      "Compare the lines with last month. Look at every large difference.",
+      "قارن الأسطر بالشهر السابق وراجع كل فرق كبير."
+     ]
+    ]
+   },
+   {
+    "person": "hr_second",
+    "action": "jakh_resources.payroll_action",
+    "model": "jakh.payroll",
+    "domain": [
+     [
+      "state",
+      "=",
+      "review"
+     ]
+    ],
+    "steps": [
+     [
+      "button:action_approve",
+      "Another person checks the totals and presses {}.",
+      "يراجع شخص آخر المجاميع ويضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The payslips are ready and the salaries are booked. Then make the wage file and send it to the bank.",
+   "تصبح القسائم جاهزة وتُقيَّد الرواتب. ثم أنشئ ملف الأجور وأرسله إلى البنك."
+  ],
+  "help": [
+   [
+    "Does the ERP send the salaries to the bank?",
+    "No. It makes the file; a person uploads it at the bank or exchange house.",
+    "هل يرسل النظام الرواتب إلى البنك؟",
+    "لا. ينشئ الملف، ويرفعه شخص في البنك أو الصرافة."
+   ]
+  ]
+ },
+ {
+  "key": "final-settlement",
+  "area": "hr",
+  "topic": "payroll",
+  "roles": [
+   "hr_manager",
+   "cfo",
+   "payroll_officer"
+  ],
+  "menu": "jakh_resources.menu_final_settlement",
+  "title": [
+   "Settle an employee who leaves",
+   "تسوية مستحقات موظف مغادر"
+  ],
+  "when": [
+   "When a contract ends.",
+   "عند انتهاء عقد."
+  ],
+  "shots": [
+   {
+    "person": "hr_manager",
+    "action": "jakh_resources.final_settlement_action",
+    "new": true,
+    "steps": [
+     [
+      "field:employee_id",
+      "Make a new settlement and choose the {}.",
+      "أنشئ تسوية جديدة واختر {}."
+     ],
+     [
+      "field:end_date",
+      "Enter in {} the last working day.",
+      "أدخل في {} آخر يوم عمل."
+     ],
+     [
+      "field:notice_days_unworked",
+      "Enter {}, if any.",
+      "أدخل {} إن وُجدت."
+     ],
+     [
+      "button:action_prepare",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The page shows salary, leave pay, end-of-service benefit and deductions. Finance approves and pays it.",
+   "تعرض الصفحة الراتب وبدل الإجازة ومكافأة نهاية الخدمة والخصومات، وتعتمدها المالية وتدفعها."
+  ],
+  "help": [
+   [
+    "Check the result",
+    "The calculation follows the settings of your company. Have your HR or legal adviser check an unusual case.",
+    "تحقق من النتيجة",
+    "يتبع الحساب إعدادات شركتك. اطلب من مستشار الموارد البشرية أو القانوني مراجعة الحالات غير المعتادة."
+   ]
+  ]
+ },
+ {
+  "key": "renew-document",
+  "area": "hr",
+  "topic": "people-care",
+  "roles": [
+   "hr_manager"
+  ],
+  "menu": "jakh_resources.menu_document_renewal",
+  "title": [
+   "Renew a visa, passport or work permit in time",
+   "تجديد التأشيرة أو الجواز أو تصريح العمل في وقته"
+  ],
+  "when": [
+   "When the ERP reminds you that a document ends soon.",
+   "عندما يذكّرك النظام بقرب انتهاء وثيقة."
+  ],
+  "shots": [
+   {
+    "person": "hr_manager",
+    "action": "jakh_resources.document_renewal_action",
+    "model": "jakh.document.renewal",
+    "domain": [
+     [
+      "state",
+      "not in",
+      [
+       "done",
+       "cancelled"
+      ]
+     ]
+    ],
+    "steps": [
+     [
+      "field:document",
+      "Open the renewal. {}, {field:employee_id} and {field:expiry_date} are filled in.",
+      "افتح التجديد. تجد {} و{field:employee_id} و{field:expiry_date} مملوءة."
+     ],
+     [
+      "css:.o_field_widget[name=step_ids]",
+      "Tick each step when it is done.",
+      "علّم كل خطوة عند إنجازها."
+     ],
+     [
+      "field:new_expiry_date",
+      "Enter the {} of the new document.",
+      "أدخل {} من الوثيقة الجديدة."
+     ],
+     [
+      "button:action_done",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The new date shows on the employee and the next reminder is set.",
+   "يظهر التاريخ الجديد في ملف الموظف ويُضبط التذكير التالي."
+  ],
+  "help": []
+ }
+]

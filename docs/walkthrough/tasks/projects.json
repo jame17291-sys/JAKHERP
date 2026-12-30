@@ -1,0 +1,360 @@
+[
+ {
+  "key": "budget-line",
+  "area": "projects",
+  "topic": "projects",
+  "roles": [
+   "project_manager",
+   "director"
+  ],
+  "menu": "jakh_core.menu_wbs",
+  "title": [
+   "Add a work package with its budget",
+   "إضافة حزمة عمل مع ميزانيتها"
+  ],
+  "when": [
+   "When a project has work that is not in the plan yet.",
+   "عندما توجد في المشروع أعمال ليست في الخطة بعد."
+  ],
+  "shots": [
+   {
+    "person": "director",
+    "action": "jakh_core.action_wbs",
+    "new": true,
+    "steps": [
+     [
+      "field:code",
+      "Make a new work package and give it a {} and a {field:name}.",
+      "أنشئ حزمة عمل جديدة وأعطها {} و{field:name}."
+     ],
+     [
+      "field:project_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "add:budget_line_ids",
+      "Add the budget by type of cost: material, labour, plant, subcontract.",
+      "أضف الميزانية حسب نوع التكلفة: مواد وعمالة ومعدات ومقاول باطن."
+     ],
+     [
+      "button:action_release",
+      "Press {}. Only a released package can be charged.",
+      "اضغط {}. ولا يمكن التحميل إلا على حزمة صادرة."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "Requisitions, timesheets and bills can now be charged to it.",
+   "يمكن الآن تحميل طلبات الشراء وسجلات الوقت والفواتير عليها."
+  ],
+  "help": []
+ },
+ {
+  "key": "change-budget",
+  "area": "projects",
+  "topic": "projects",
+  "roles": [
+   "project_manager",
+   "cfo",
+   "director"
+  ],
+  "menu": "jakh_operations.menu_budget_revisions",
+  "title": [
+   "Change a budget",
+   "تعديل ميزانية"
+  ],
+  "when": [
+   "When a requisition is refused because the budget is used up.",
+   "عندما يُرفض طلب شراء لنفاد الميزانية."
+  ],
+  "shots": [
+   {
+    "person": "project_manager",
+    "action": "jakh_operations.action_budget_revisions",
+    "new": true,
+    "steps": [
+     [
+      "field:wbs_id",
+      "Make a new revision and choose the {}.",
+      "أنشئ تعديلًا جديدًا واختر {}."
+     ],
+     [
+      "field:proposed_budget",
+      "Enter in {} the new total, not the difference.",
+      "أدخل في {} الإجمالي الجديد لا الفرق."
+     ],
+     [
+      "field:reason",
+      "Give the {}.",
+      "اذكر {}."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "After approval the new budget counts at once. The old amount stays in the history.",
+   "بعد الاعتماد تسري الميزانية الجديدة فورًا، ويبقى المبلغ القديم في السجل."
+  ],
+  "help": [
+   [
+    "The client pays for the extra work",
+    "Make a variation instead. It changes the contract and the budget together.",
+    "العميل يدفع مقابل العمل الإضافي",
+    "أنشئ أمر تغيير بدلًا من ذلك، فهو يعدّل العقد والميزانية معًا."
+   ]
+  ]
+ },
+ {
+  "key": "client-certificate",
+  "area": "projects",
+  "topic": "contract",
+  "roles": [
+   "quantity_surveyor",
+   "commercial_manager"
+  ],
+  "menu": "jakh_operations.menu_payment_certificates",
+  "title": [
+   "Prepare the monthly certificate for the client",
+   "إعداد مستخلص العميل الشهري"
+  ],
+  "when": [
+   "At the end of the month, after the work is measured.",
+   "في نهاية الشهر بعد قياس الأعمال."
+  ],
+  "shots": [
+   {
+    "person": "quantity_surveyor",
+    "action": "jakh_operations.action_payment_certificates",
+    "new": true,
+    "steps": [
+     [
+      "field:contract_id",
+      "Make a new certificate and choose the {}.",
+      "أنشئ مستخلصًا جديدًا واختر {}."
+     ],
+     [
+      "button:action_prepare_lines",
+      "Press {}. All items come in with the quantity of last month.",
+      "اضغط {} فتظهر كل البنود بكمية الشهر الماضي."
+     ],
+     [
+      "css:.o_field_widget[name=line_ids]",
+      "For each item enter the total done since the start, not only this month.",
+      "أدخل لكل بند إجمالي المنفذ منذ البداية وليس هذا الشهر فقط."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "After approval Finance makes the invoice. Retention and advance recovery are taken off by the ERP.",
+   "بعد الاعتماد تنشئ المالية الفاتورة، ويخصم النظام المحتجز واسترداد الدفعة المقدمة."
+  ],
+  "help": [
+   [
+    "The quantity is more than the contract",
+    "Make a variation first. The certificate shows which item needs one.",
+    "الكمية تتجاوز العقد",
+    "أنشئ أمر تغيير أولًا. ويبيّن المستخلص البند الذي يحتاج إليه."
+   ]
+  ]
+ },
+ {
+  "key": "variation",
+  "area": "projects",
+  "topic": "changes",
+  "roles": [
+   "commercial_manager",
+   "project_manager"
+  ],
+  "menu": "jakh_operations.menu_change_events",
+  "title": [
+   "Record a change and price it",
+   "تسجيل تغيير وتسعيره"
+  ],
+  "when": [
+   "When the client or the engineer asks for something that is not in the contract.",
+   "عندما يطلب العميل أو المهندس ما ليس في العقد."
+  ],
+  "shots": [
+   {
+    "person": "commercial_manager",
+    "action": "jakh_operations.action_change_events",
+    "new": true,
+    "steps": [
+     [
+      "field:title",
+      "Make a new change and write what is asked.",
+      "أنشئ تغييرًا جديدًا واكتب المطلوب."
+     ],
+     [
+      "field:project_id",
+      "Choose the {} and the {field:contract_id}.",
+      "اختر {} و{field:contract_id}."
+     ],
+     [
+      "field:origin",
+      "Choose the {} and enter the number of the letter in {field:reference}.",
+      "اختر {} وأدخل رقم الخطاب في {field:reference}."
+     ],
+     [
+      "field:date",
+      "Enter the date in {}. The time to claim runs from it.",
+      "أدخل التاريخ في {}، فمنه تبدأ مهلة المطالبة."
+     ],
+     [
+      "field:rom_revenue",
+      "Enter the {} and the {field:rom_cost}.",
+      "أدخل {} و{field:rom_cost}."
+     ],
+     [
+      "save",
+      "Save it. Then add the priced variation on the same page.",
+      "احفظه، ثم أضف أمر التغيير المسعّر في الصفحة نفسها."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The forecast shows the change at once. The contract value changes only when the client has approved it.",
+   "تُظهر التوقعات التغيير فورًا، ولا تتغير قيمة العقد إلا بعد موافقة العميل."
+  ],
+  "help": []
+ },
+ {
+  "key": "rfi",
+  "area": "projects",
+  "topic": "portal",
+  "roles": [
+   "document_controller",
+   "site_engineer",
+   "project_manager"
+  ],
+  "menu": "jakh_portal.menu_rfis",
+  "title": [
+   "Ask the consultant a question",
+   "توجيه سؤال إلى الاستشاري"
+  ],
+  "when": [
+   "When a drawing or specification is not clear.",
+   "عندما يكون مخطط أو مواصفة غير واضحة."
+  ],
+  "shots": [
+   {
+    "person": "document_controller",
+    "action": "jakh_portal.action_rfis",
+    "new": true,
+    "steps": [
+     [
+      "css:.o_field_widget[name=subject]",
+      "Make a new request and write the subject.",
+      "أنشئ طلبًا جديدًا واكتب الموضوع."
+     ],
+     [
+      "field:project_id",
+      "Choose the {} and the {field:discipline_id}.",
+      "اختر {} و{field:discipline_id}."
+     ],
+     [
+      "field:required_by",
+      "Enter in {} the day after which the work will wait.",
+      "أدخل في {} اليوم الذي تتوقف بعده الأعمال."
+     ],
+     [
+      "css:.o_field_widget[name=question]",
+      "Write one clear question. Name the drawing.",
+      "اكتب سؤالًا واحدًا واضحًا واذكر المخطط."
+     ],
+     [
+      "field:proposed_solution",
+      "Write your {}. An answer comes faster.",
+      "اكتب {} فيصل الرد أسرع."
+     ],
+     [
+      "save",
+      "Save it.",
+      "احفظه."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The question is on the list with the days it has been open. The consultant can answer in the portal.",
+   "يظهر السؤال في القائمة مع عدد أيام انتظاره، ويمكن للاستشاري الرد من البوابة."
+  ],
+  "help": []
+ },
+ {
+  "key": "letter",
+  "area": "projects",
+  "topic": "correspondence",
+  "roles": [
+   "document_controller",
+   "project_manager"
+  ],
+  "menu": "jakh_portal.menu_project_correspondence",
+  "title": [
+   "Register a letter",
+   "تسجيل خطاب"
+  ],
+  "when": [
+   "When a letter comes in or goes out.",
+   "عند ورود خطاب أو إرساله."
+  ],
+  "shots": [
+   {
+    "person": "document_controller",
+    "action": "jakh_portal.action_project_correspondence",
+    "new": true,
+    "steps": [
+     [
+      "field:subject",
+      "Make a new letter and enter the {}.",
+      "أنشئ خطابًا جديدًا وأدخل {}."
+     ],
+     [
+      "field:direction",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:source_reference",
+      "Enter the {}, the number on the letter.",
+      "أدخل {} وهو الرقم المكتوب على الخطاب."
+     ],
+     [
+      "field:project_id",
+      "Choose the {} and the {field:party_id}.",
+      "اختر {} و{field:party_id}."
+     ],
+     [
+      "field:due_date",
+      "Enter {} and who must act in {field:responsible_id}.",
+      "أدخل {} ومن عليه الإجراء في {field:responsible_id}."
+     ],
+     [
+      "button:action_register",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The letter gets a number and the person who must act gets a task.",
+   "يأخذ الخطاب رقمًا وتصل مهمة إلى المسؤول."
+  ],
+  "help": []
+ }
+]

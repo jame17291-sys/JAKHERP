@@ -58,7 +58,7 @@ class Payroll(models.Model):
     @api.depends('company_id', 'month')
     def _compute_name(self):
         for row in self:
-            row.name = f'{row.company_id.name} / {row.month}'
+            row.name = ' / '.join(str(part) for part in (row.company_id.name, row.month) if part)
 
     @api.model_create_multi
     def create(self, values):

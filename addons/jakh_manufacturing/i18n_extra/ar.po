@@ -1,0 +1,1854 @@
+# Arabic for words of the engine's own screens that its Arabic catalogues leave in English.
+# Each entry names the engine record it belongs to. JAKH's own words are in i18n/ar.po.
+msgid ""
+msgstr ""
+"Project-Id-Version: JAKH ERP 2.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: purchase_stock
+#: model_terms:ir.ui.view,arch_db:purchase_stock.purchase_order_view_form_inherit
+msgid "% On Time"
+msgstr "% في الموعد"
+
+#. module: sales_team
+#: model_terms:ir.ui.view,arch_db:sales_team.crm_team_member_view_form
+msgid "<i class=\"d-none d-md-block oi oi-filled\" data-icon=\"mail\" title=\"Email\"/>"
+msgstr "<i class=\"d-none d-md-block oi oi-filled\" data-icon=\"mail\" title=\"البريد الإلكتروني\"/>"
+
+#. module: sales_team
+#: model_terms:ir.ui.view,arch_db:sales_team.crm_team_member_view_form
+msgid "<i class=\"d-none d-md-block oi oi-filled\" data-icon=\"phone\" title=\"Phone\"/>"
+msgstr "<i class=\"d-none d-md-block oi oi-filled\" data-icon=\"phone\" title=\"الهاتف\"/>"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project
+msgid "<i class=\"d-none d-md-inline oi oi-fw me-2\" data-icon=\"label\" title=\"Tags\"/>"
+msgstr "<i class=\"d-none d-md-inline oi oi-fw me-2\" data-icon=\"label\" title=\"علامات التصنيف\"/>"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project
+msgid "<i class=\"d-none d-md-inline oi oi-fw oi-filled me-2\" data-icon=\"mail\" title=\"Email\"/>"
+msgstr "<i class=\"d-none d-md-inline oi oi-fw oi-filled me-2\" data-icon=\"mail\" title=\"البريد الإلكتروني\"/>"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project
+msgid "<i class=\"d-none d-md-inline oi oi-fw oi-filled me-2\" data-icon=\"person\" title=\"Customer\" name=\"partner_id\"/>"
+msgstr "<i class=\"d-none d-md-inline oi oi-fw oi-filled me-2\" data-icon=\"person\" title=\"العميل\" name=\"partner_id\"/>"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project
+msgid "<i class=\"d-none d-md-inline oi oi-fw oi-filled me-2\" data-icon=\"phone\" title=\"Phone\"/>"
+msgstr "<i class=\"d-none d-md-inline oi oi-fw oi-filled me-2\" data-icon=\"phone\" title=\"الهاتف\"/>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.res_users_view_form
+msgid "<i class=\"d-none d-md-inline-flex oi oi-filled oi-fw\" data-icon=\"mail\" title=\"Work Email\"/>"
+msgstr "<i class=\"d-none d-md-inline-flex oi oi-filled oi-fw\" data-icon=\"mail\" title=\"بريد العمل الإلكتروني\"/>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.res_users_view_form
+msgid "<i class=\"d-none d-md-inline-flex oi oi-filled oi-fw\" data-icon=\"phone\" title=\"Work Phone\"/>"
+msgstr "<i class=\"d-none d-md-inline-flex oi oi-filled oi-fw\" data-icon=\"phone\" title=\"هاتف العمل\"/>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.res_users_view_form_preferences
+msgid "<i class=\"d-none d-md-inline-flex oi oi-filled\" data-icon=\"mail\" title=\"Work Email\"/>"
+msgstr "<i class=\"d-none d-md-inline-flex oi oi-filled\" data-icon=\"mail\" title=\"بريد العمل الإلكتروني\"/>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.res_users_view_form_preferences
+msgid "<i class=\"d-none d-md-inline-flex oi oi-filled\" data-icon=\"phone\" title=\"Work Phone\"/>"
+msgstr "<i class=\"d-none d-md-inline-flex oi oi-filled\" data-icon=\"phone\" title=\"هاتف العمل\"/>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.res_users_view_form
+msgid "<i class=\"d-none d-md-inline-flex oi oi-fw\" data-icon=\"smartphone\" title=\"Work Mobile\"/>"
+msgstr "<i class=\"d-none d-md-inline-flex oi oi-fw\" data-icon=\"smartphone\" title=\"جوال العمل\"/>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.res_users_view_form_preferences
+msgid "<i class=\"d-none d-md-inline-flex oi\" data-icon=\"smartphone\" title=\"Work Mobile\"/>"
+msgstr "<i class=\"d-none d-md-inline-flex oi\" data-icon=\"smartphone\" title=\"جوال العمل\"/>"
+
+#. module: account
+#: model_terms:ir.ui.view,arch_db:account.view_account_journal_form
+msgid "<i class=\"o_button_icon oi me-2\" data-icon=\"east\"/> Configure Alias Domain"
+msgstr "<i class=\"o_button_icon oi me-2\" data-icon=\"east\"/> تهيئة نطاق البريد المستعار"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.hr_employee_public_view_form
+msgid "<i class=\"oi d-none d-md-block\" data-icon=\"smartphone\" title=\"Work Mobile\" invisible=\"not mobile_phone\"/>"
+msgstr "<i class=\"oi d-none d-md-block\" data-icon=\"smartphone\" title=\"جوال العمل\" invisible=\"not mobile_phone\"/>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "<i class=\"oi d-none d-md-inline-flex\" data-icon=\"sell\" title=\"Tags\"/>"
+msgstr "<i class=\"oi d-none d-md-inline-flex\" data-icon=\"sell\" title=\"علامات التصنيف\"/>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "<i class=\"oi d-none d-md-inline-flex\" data-icon=\"smartphone\" title=\"Work Mobile\"/>"
+msgstr "<i class=\"oi d-none d-md-inline-flex\" data-icon=\"smartphone\" title=\"جوال العمل\"/>"
+
+#. module: hr_attendance
+#: model_terms:ir.ui.view,arch_db:hr_attendance.hr_attendance_view_form
+msgid ""
+"<i class=\"oi me-1\" data-icon=\"warning\" role=\"img\" aria-label=\"Warning\" title=\"Warning\"/>\n"
+"                            <strong invisible=\"source_attendance_id\">Source attendance deleted -</strong>\n"
+"                            <strong invisible=\"not source_attendance_id\">Source attendance modified -</strong>\n"
+"                            this record may be outdated and should be reviewed."
+msgstr ""
+"<i class=\"oi me-1\" data-icon=\"warning\" role=\"img\" aria-label=\"تحذير\" title=\"تحذير\"/>\n"
+"                            <strong invisible=\"source_attendance_id\">حُذف سجل الحضور الأصلي -</strong>\n"
+"                            <strong invisible=\"not source_attendance_id\">تغيّر سجل الحضور الأصلي -</strong>\n"
+"                            قد يكون هذا السجل قديمًا ويجب مراجعته."
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid ""
+"<i class=\"oi ms-1\" data-icon=\"east\"/>\n"
+"                                            Cancel Departure"
+msgstr ""
+"<i class=\"oi ms-1\" data-icon=\"east\"/>\n"
+"                                            إلغاء المغادرة"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.view_users_form_mail model_terms:ir.ui.view,arch_db:mail.view_users_form_simple_modif_mail
+msgid "<i class=\"oi mx-2\" data-icon=\"arrow_forward\" invisible=\"not out_of_office_from\" title=\"to\"/>"
+msgstr "<i class=\"oi mx-2\" data-icon=\"arrow_forward\" invisible=\"not out_of_office_from\" title=\"إلى\"/>"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_partner_form model_terms:ir.ui.view,arch_db:base.view_users_form
+msgid "<i class=\"oi oi-filled d-none d-md-block\" data-icon=\"mail\" title=\"Email\"/>"
+msgstr "<i class=\"oi oi-filled d-none d-md-block\" data-icon=\"mail\" title=\"البريد الإلكتروني\"/>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.hr_employee_public_view_form
+msgid "<i class=\"oi oi-filled d-none d-md-block\" data-icon=\"mail\" title=\"Work Email\" invisible=\"not work_email\"/>"
+msgstr "<i class=\"oi oi-filled d-none d-md-block\" data-icon=\"mail\" title=\"بريد العمل الإلكتروني\" invisible=\"not work_email\"/>"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_partner_form model_terms:ir.ui.view,arch_db:base.view_users_form
+msgid "<i class=\"oi oi-filled d-none d-md-block\" data-icon=\"phone\" title=\"Phone\"/>"
+msgstr "<i class=\"oi oi-filled d-none d-md-block\" data-icon=\"phone\" title=\"الهاتف\"/>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.hr_employee_public_view_form
+msgid "<i class=\"oi oi-filled d-none d-md-block\" data-icon=\"phone\" title=\"Work Phone\" invisible=\"not work_phone\"/>"
+msgstr "<i class=\"oi oi-filled d-none d-md-block\" data-icon=\"phone\" title=\"هاتف العمل\" invisible=\"not work_phone\"/>"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_partner_form model_terms:ir.ui.view,arch_db:base.view_users_simple_form
+msgid "<i class=\"oi oi-filled d-none d-md-inline-flex\" data-icon=\"mail\" title=\"Email\"/>"
+msgstr "<i class=\"oi oi-filled d-none d-md-inline-flex\" data-icon=\"mail\" title=\"البريد الإلكتروني\"/>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "<i class=\"oi oi-filled d-none d-md-inline-flex\" data-icon=\"mail\" title=\"Work Email\"/>"
+msgstr "<i class=\"oi oi-filled d-none d-md-inline-flex\" data-icon=\"mail\" title=\"بريد العمل الإلكتروني\"/>"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_partner_form model_terms:ir.ui.view,arch_db:base.view_users_simple_form
+msgid "<i class=\"oi oi-filled d-none d-md-inline-flex\" data-icon=\"phone\" title=\"Phone\"/>"
+msgstr "<i class=\"oi oi-filled d-none d-md-inline-flex\" data-icon=\"phone\" title=\"الهاتف\"/>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "<i class=\"oi oi-filled d-none d-md-inline-flex\" data-icon=\"phone\" title=\"Work Phone\"/>"
+msgstr "<i class=\"oi oi-filled d-none d-md-inline-flex\" data-icon=\"phone\" title=\"هاتف العمل\"/>"
+
+#. module: hr_recruitment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment.view_hr_job_kanban
+msgid "<i class=\"oi oi-filled flex-shrink-0 me-1 text-center\" data-icon=\"mail\" title=\"Email\"/>"
+msgstr "<i class=\"oi oi-filled flex-shrink-0 me-1 text-center\" data-icon=\"mail\" title=\"البريد الإلكتروني\"/>"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.mail_activity_schedule_view_form model_terms:ir.ui.view,arch_db:mail.mail_activity_view_form_popup
+msgid "<i class=\"oi oi-filled mb-2\" data-icon=\"group\" role=\"img\" title=\"Role\" aria-label=\"Role\"/>"
+msgstr "<i class=\"oi oi-filled mb-2\" data-icon=\"group\" role=\"img\" title=\"الدور\" aria-label=\"الدور\"/>"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.mail_activity_schedule_view_form model_terms:ir.ui.view,arch_db:mail.mail_activity_view_form_popup
+msgid "<i class=\"oi oi-filled mb-2\" data-icon=\"person\" title=\"Assigned to\"/>"
+msgstr "<i class=\"oi oi-filled mb-2\" data-icon=\"person\" title=\"مسندة إلى\"/>"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form_quick_create
+msgid "<i class=\"oi oi-filled mt-1\" data-icon=\"schedule\" title=\"Dates\"/>"
+msgstr "<i class=\"oi oi-filled mt-1\" data-icon=\"schedule\" title=\"التواريخ\"/>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid ""
+"<i class=\"oi oi-filled oi-rotate-90 ms-1 mt-1\" data-icon=\"share\" role=\"img\" aria-label=\"Full Chart\"/>\n"
+"                                                Full Chart"
+msgstr ""
+"<i class=\"oi oi-filled oi-rotate-90 ms-1 mt-1\" data-icon=\"share\" role=\"img\" aria-label=\"الهيكل الكامل\"/>\n"
+"                                                الهيكل الكامل"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.mail_activity_schedule_view_form model_terms:ir.ui.view,arch_db:mail.mail_activity_view_form_popup
+msgid "<i class=\"oi oi-filled pt-1\" data-icon=\"sticky_note_2\" title=\"Note\"/>"
+msgstr "<i class=\"oi oi-filled pt-1\" data-icon=\"sticky_note_2\" title=\"ملاحظة\"/>"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.mail_activity_schedule_view_form model_terms:ir.ui.view,arch_db:calendar.mail_activity_view_form_popup
+msgid ""
+"<i class=\"oi oi-filled\" data-icon=\"calendar_today\" title=\"Calendar\"/>\n"
+"                    <span class=\"text-muted\">Pick a date and time</span>"
+msgstr ""
+"<i class=\"oi oi-filled\" data-icon=\"calendar_today\" title=\"التقويم\"/>\n"
+"                    <span class=\"text-muted\">اختر التاريخ والوقت</span>"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.mail_activity_schedule_view_form model_terms:ir.ui.view,arch_db:mail.mail_activity_view_form_popup
+msgid "<i class=\"oi oi-filled\" data-icon=\"calendar_today\" title=\"Due date\"/>"
+msgstr "<i class=\"oi oi-filled\" data-icon=\"calendar_today\" title=\"تاريخ الاستحقاق\"/>"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form_quick_create
+msgid "<i class=\"oi oi-filled\" data-icon=\"circle\" title=\"Show as\"/>"
+msgstr "<i class=\"oi oi-filled\" data-icon=\"circle\" title=\"إظهار كـ\"/>"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.mail_activity_schedule_view_form
+msgid "<i class=\"oi oi-filled\" data-icon=\"group\" role=\"img\" title=\"Role\" aria-label=\"Role\" style=\"font-size: 12px;\"/>"
+msgstr "<i class=\"oi oi-filled\" data-icon=\"group\" role=\"img\" title=\"الدور\" aria-label=\"الدور\" style=\"font-size: 12px;\"/>"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form_quick_create
+msgid "<i class=\"oi oi-filled\" data-icon=\"label\" title=\"Booking Name\"/>"
+msgstr "<i class=\"oi oi-filled\" data-icon=\"label\" title=\"اسم الحجز\"/>"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form_quick_create
+msgid "<i class=\"oi oi-filled\" data-icon=\"lock\" title=\"Visibility\"/>"
+msgstr "<i class=\"oi oi-filled\" data-icon=\"lock\" title=\"الظهور\"/>"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form_quick_create
+msgid "<i class=\"oi oi-filled\" data-icon=\"map\" title=\"Location\"/>"
+msgstr "<i class=\"oi oi-filled\" data-icon=\"map\" title=\"الموقع\"/>"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form_quick_create
+msgid "<i class=\"oi oi-filled\" data-icon=\"person\" title=\"Participants\"/>"
+msgstr "<i class=\"oi oi-filled\" data-icon=\"person\" title=\"المشاركون\"/>"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.mail_activity_schedule_view_form model_terms:ir.ui.view,arch_db:mail.mail_activity_view_form_popup
+msgid "<i class=\"oi oi-filled\" data-icon=\"phone\" title=\"Phone number\"/>"
+msgstr "<i class=\"oi oi-filled\" data-icon=\"phone\" title=\"رقم الهاتف\"/>"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form_quick_create
+msgid "<i class=\"oi oi-filled\" data-icon=\"sticky_note_2\" title=\"Notes\"/>"
+msgstr "<i class=\"oi oi-filled\" data-icon=\"sticky_note_2\" title=\"الملاحظات\"/>"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form_quick_create
+msgid "<i class=\"oi oi-filled\" data-icon=\"videocam\" title=\"Videocall URL\"/>"
+msgstr "<i class=\"oi oi-filled\" data-icon=\"videocam\" title=\"رابط مكالمة الفيديو\"/>"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.res_partner_kanban_view model_terms:ir.ui.view,arch_db:base.view_partner_form
+msgid "<i class=\"oi oi-fw me-1\" data-icon=\"location_on\" title=\"Location\"/>"
+msgstr "<i class=\"oi oi-fw me-1\" data-icon=\"location_on\" title=\"الموقع\"/>"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_users_form_simple_modif
+msgid "<i class=\"oi oi-fw oi-filled d-none d-md-inline-flex\" data-icon=\"mail\" title=\"Email\"/>"
+msgstr "<i class=\"oi oi-fw oi-filled d-none d-md-inline-flex\" data-icon=\"mail\" title=\"البريد الإلكتروني\"/>"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_users_form_simple_modif
+msgid "<i class=\"oi oi-fw oi-filled d-none d-md-inline-flex\" data-icon=\"phone\" title=\"Phone\"/>"
+msgstr "<i class=\"oi oi-fw oi-filled d-none d-md-inline-flex\" data-icon=\"phone\" title=\"الهاتف\"/>"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.res_partner_kanban_view
+msgid "<i class=\"oi oi-fw oi-filled me-1 text-muted\" data-icon=\"mail\" title=\"Email\"/>"
+msgstr "<i class=\"oi oi-fw oi-filled me-1 text-muted\" data-icon=\"mail\" title=\"البريد الإلكتروني\"/>"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.res_partner_kanban_view
+msgid "<i class=\"oi oi-fw oi-filled me-1 text-muted\" data-icon=\"phone\" title=\"Phone\"/>"
+msgstr "<i class=\"oi oi-fw oi-filled me-1 text-muted\" data-icon=\"phone\" title=\"الهاتف\"/>"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_partner_form model_terms:ir.ui.view,arch_db:base.view_res_company_kanban
+msgid "<i class=\"oi oi-fw oi-filled me-1\" data-icon=\"mail\" title=\"Email\"/>"
+msgstr "<i class=\"oi oi-fw oi-filled me-1\" data-icon=\"mail\" title=\"البريد الإلكتروني\"/>"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_partner_form model_terms:ir.ui.view,arch_db:base.view_res_company_kanban
+msgid "<i class=\"oi oi-fw oi-filled me-1\" data-icon=\"phone\" title=\"Phone\"/>"
+msgstr "<i class=\"oi oi-fw oi-filled me-1\" data-icon=\"phone\" title=\"الهاتف\"/>"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
+msgid "<i class=\"oi oi-lg align-self-center\" data-icon=\"label\" title=\"Time Off Type\" name=\"work_entry_type_id\"/>"
+msgstr "<i class=\"oi oi-lg align-self-center\" data-icon=\"label\" title=\"نوع الإجازة\" name=\"work_entry_type_id\"/>"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
+msgid "<i class=\"oi oi-lg align-self-center\" data-icon=\"schedule\" title=\"Dates\" name=\"date\"/>"
+msgstr "<i class=\"oi oi-lg align-self-center\" data-icon=\"schedule\" title=\"التواريخ\" name=\"date\"/>"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
+msgid "<i class=\"oi oi-lg oi-filled align-self-center\" data-icon=\"edit\" title=\"Description\" name=\"name\"/>"
+msgstr "<i class=\"oi oi-lg oi-filled align-self-center\" data-icon=\"edit\" title=\"الوصف\" name=\"name\"/>"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form_dashboard_manager_new_time_off model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form_manager
+msgid "<i class=\"oi oi-lg oi-filled align-self-center\" data-icon=\"person\" title=\"Employee\" name=\"employee_id\"/>"
+msgstr "<i class=\"oi oi-lg oi-filled align-self-center\" data-icon=\"person\" title=\"الموظف\" name=\"employee_id\"/>"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_report_calendar_view_form
+msgid "<i class=\"oi oi-lg oi-fw flex-shrink-0\" data-icon=\"schedule\" title=\"Dates\" name=\"date\"/>"
+msgstr "<i class=\"oi oi-lg oi-fw flex-shrink-0\" data-icon=\"schedule\" title=\"التواريخ\" name=\"date\"/>"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_report_calendar_view_form
+msgid "<i class=\"oi oi-lg oi-fw oi-filled flex-shrink-0\" data-icon=\"edit\" title=\"Description\" name=\"description\"/>"
+msgstr "<i class=\"oi oi-lg oi-fw oi-filled flex-shrink-0\" data-icon=\"edit\" title=\"الوصف\" name=\"description\"/>"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_server_action_form
+msgid "<i class=\"oi pe-2\" data-icon=\"warning\" title=\"Warning\"/>"
+msgstr "<i class=\"oi pe-2\" data-icon=\"warning\" title=\"تحذير\"/>"
+
+#. module: hr_calendar
+#: model_terms:ir.ui.view,arch_db:hr_calendar.homework_location_wizard_view_form
+msgid "<i class=\"oi pt-2\" data-icon=\"location_on\" title=\"Location\"/>"
+msgstr "<i class=\"oi pt-2\" data-icon=\"location_on\" title=\"الموقع\"/>"
+
+#. module: hr_recruitment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_kanban_view_applicant
+msgid "<i class=\"oi\" data-icon=\"attach_file\" role=\"img\" aria-label=\"Documents\"/>"
+msgstr "<i class=\"oi\" data-icon=\"attach_file\" role=\"img\" aria-label=\"المستندات\"/>"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form_quick_create
+msgid "<i class=\"oi\" data-icon=\"calendar_today\" title=\"Calendar\"/>"
+msgstr "<i class=\"oi\" data-icon=\"calendar_today\" title=\"التقويم\"/>"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
+msgid "<i class=\"oi\" data-icon=\"east\" aria-label=\"to\" title=\"To\"/>"
+msgstr "<i class=\"oi\" data-icon=\"east\" aria-label=\"إلى\" title=\"إلى\"/>"
+
+#. module: resource
+#: model_terms:ir.ui.view,arch_db:resource.view_resource_calendar_multi_create_form
+msgid "<i class=\"oi\" data-icon=\"east\" title=\"to\"/>"
+msgstr "<i class=\"oi\" data-icon=\"east\" title=\"إلى\"/>"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.mail_activity_schedule_view_form model_terms:ir.ui.view,arch_db:mail.mail_activity_view_form_popup
+msgid "<i class=\"oi\" data-icon=\"label\" title=\"Summary\"/>"
+msgstr "<i class=\"oi\" data-icon=\"label\" title=\"الملخص\"/>"
+
+#. module: product_expiry
+#: model_terms:ir.ui.view,arch_db:product_expiry.view_move_form_expiry
+msgid ""
+"<span class=\"badge rounded-pill float-end text-bg-warning\" invisible=\"not (alert_date &lt;= time.strftime('%Y-%m-%d %H:%M:%S') &lt; expiration_date)\">Expiring</span>\n"
+"            <span class=\"badge rounded-pill float-end text-bg-danger\" invisible=\"not product_expiry_alert\">Expired</span>"
+msgstr ""
+"<span class=\"badge rounded-pill float-end text-bg-warning\" invisible=\"not (alert_date &lt;= time.strftime('%Y-%m-%d %H:%M:%S') &lt; expiration_date)\">تنتهي قريبًا</span>\n"
+"            <span class=\"badge rounded-pill float-end text-bg-danger\" invisible=\"not product_expiry_alert\">منتهية</span>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid ""
+"<span class=\"d-flex w-50\">\n"
+"                                                    <span invisible=\"is_trusted_bank_account\" class=\"text-muted\">Untrusted</span>\n"
+"                                                    <span invisible=\"not is_trusted_bank_account\" class=\"text-success\">Trusted</span>\n"
+"                                                </span>"
+msgstr ""
+"<span class=\"d-flex w-50\">\n"
+"                                                    <span invisible=\"is_trusted_bank_account\" class=\"text-muted\">غير موثوق</span>\n"
+"                                                    <span invisible=\"not is_trusted_bank_account\" class=\"text-success\">موثوق</span>\n"
+"                                                </span>"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.mail_template_preview_view_form
+msgid "<span class=\"fst-italic\" invisible=\"recipient_names\">Unspecified</span>"
+msgstr "<span class=\"fst-italic\" invisible=\"recipient_names\">غير محدد</span>"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.mail_template_preview_view_form
+msgid "<span class=\"fst-italic\" invisible=\"subject\">Unspecified</span>"
+msgstr "<span class=\"fst-italic\" invisible=\"subject\">غير محدد</span>"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form_quick_create
+msgid "<span class=\"me-1\">Not available at the selected time:</span>"
+msgstr "<span class=\"me-1\">غير متاحين في الوقت المحدد:</span>"
+
+#. module: survey
+#: model_terms:ir.ui.view,arch_db:survey.survey_question_form
+msgid "<span class=\"mx-2 o_form_label\">to</span>"
+msgstr "<span class=\"mx-2 o_form_label\">إلى</span>"
+
+#. module: crm
+#: model_terms:ir.ui.view,arch_db:crm.crm_lead_view_form
+msgid "<span class=\"mx-3 mb-1\" invisible=\"type == 'lead'\"> at</span>"
+msgstr "<span class=\"mx-3 mb-1\" invisible=\"type == 'lead'\"> في</span>"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.res_users_form_view
+msgid "<span class=\"o_form_label fw-bold text-900\" invisible=\"share or id != uid\">Calendar</span>"
+msgstr "<span class=\"o_form_label fw-bold text-900\" invisible=\"share or id != uid\">التقويم</span>"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.res_users_form_view_calendars
+msgid "<span class=\"o_form_label fw-bold text-900\" invisible=\"share\">Calendar</span>"
+msgstr "<span class=\"o_form_label fw-bold text-900\" invisible=\"share\">التقويم</span>"
+
+#. module: purchase
+#: model_terms:ir.ui.view,arch_db:purchase.purchase_order_form
+msgid ""
+"<span class=\"o_form_label\" invisible=\"state not in ('draft', 'sent')\">Request for Quotation</span>\n"
+"                        <span class=\"o_form_label\" invisible=\"state in ('draft', 'sent')\">Purchase Order</span>"
+msgstr ""
+"<span class=\"o_form_label\" invisible=\"state not in ('draft', 'sent')\">طلب عرض سعر</span>\n"
+"                        <span class=\"o_form_label\" invisible=\"state in ('draft', 'sent')\">أمر شراء</span>"
+
+#. module: account
+#: model_terms:ir.ui.view,arch_db:account.view_move_form
+msgid ""
+"<span class=\"o_stat_text\" invisible=\"move_type != 'out_refund'\">Invoice</span>\n"
+"                                <span class=\"o_stat_text\" invisible=\"move_type != 'in_refund'\">Vendor Bill</span>\n"
+"                                <span class=\"o_stat_text\" invisible=\"move_type != 'entry'\">Journal Entry</span>"
+msgstr ""
+"<span class=\"o_stat_text\" invisible=\"move_type != 'out_refund'\">الفاتورة</span>\n"
+"                                <span class=\"o_stat_text\" invisible=\"move_type != 'in_refund'\">فاتورة المورّد</span>\n"
+"                                <span class=\"o_stat_text\" invisible=\"move_type != 'entry'\">قيد اليومية</span>"
+
+#. modules: crm_sale_project, sale_project
+#: model_terms:ir.ui.view,arch_db:crm_sale_project.crm_lead_view_form model_terms:ir.ui.view,arch_db:sale_project.view_order_form_inherit_sale_project
+msgid "<span class=\"o_stat_text\"> Projects</span>"
+msgstr "<span class=\"o_stat_text\"> المشاريع</span>"
+
+#. modules: crm_sale_project, sale_project
+#: model_terms:ir.ui.view,arch_db:crm_sale_project.crm_lead_view_form model_terms:ir.ui.view,arch_db:sale_project.view_order_form_inherit_sale_project
+msgid "<span class=\"o_stat_text\"> Tasks</span>"
+msgstr "<span class=\"o_stat_text\"> المهام</span>"
+
+#. module: hr_recruitment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_employee_view_form_inherit_applicant_button
+msgid "<span class=\"o_stat_text\">Applicant</span>"
+msgstr "<span class=\"o_stat_text\">المتقدم</span>"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project
+msgid ""
+"<span class=\"o_stat_text\">Burndown</span>\n"
+"                                <span class=\"o_stat_text\">Chart</span>"
+msgstr ""
+"<span class=\"o_stat_text\">المتبقي</span>\n"
+"                                <span class=\"o_stat_text\">مخطط</span>"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
+msgid "<span class=\"o_stat_text\">Calendar</span>"
+msgstr "<span class=\"o_stat_text\">التقويم</span>"
+
+#. module: sale_project
+#: model_terms:ir.ui.view,arch_db:sale_project.view_edit_project_inherit_form
+msgid "<span class=\"o_stat_text\">Customer View</span>"
+msgstr "<span class=\"o_stat_text\">عرض العميل</span>"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project
+msgid "<span class=\"o_stat_text\">Milestones</span>"
+msgstr "<span class=\"o_stat_text\">المراحل الرئيسية</span>"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "<span class=\"o_stat_text\">Moves</span>"
+msgstr "<span class=\"o_stat_text\">الحركات</span>"
+
+#. module: crm_sale_project
+#: model_terms:ir.ui.view,arch_db:crm_sale_project.view_edit_project_inherit_form_crm_project
+msgid "<span class=\"o_stat_text\">Opportunity</span>"
+msgstr "<span class=\"o_stat_text\">الفرصة</span>"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "<span class=\"o_stat_text\">Packages</span>"
+msgstr "<span class=\"o_stat_text\">الطرود</span>"
+
+#. module: hr_expense
+#: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_form
+msgid "<span class=\"o_stat_text\">Payment</span>"
+msgstr "<span class=\"o_stat_text\">الدفعة</span>"
+
+#. module: stock_account
+#: model_terms:ir.ui.view,arch_db:stock_account.view_move_form
+msgid "<span class=\"o_stat_text\">Product Value</span>"
+msgstr "<span class=\"o_stat_text\">قيمة المنتج</span>"
+
+#. module: project_mrp
+#: model_terms:ir.ui.view,arch_db:project_mrp.mrp_production_form_view_inherit_project_mrp
+msgid "<span class=\"o_stat_text\">Project</span>"
+msgstr "<span class=\"o_stat_text\">المشروع</span>"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project
+msgid "<span class=\"o_stat_text\">Rating</span>"
+msgstr "<span class=\"o_stat_text\">التقييم</span>"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "<span class=\"o_stat_text\">Serial Numbers</span>"
+msgstr "<span class=\"o_stat_text\">الأرقام التسلسلية</span>"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project
+msgid "<span class=\"o_stat_text\">Status</span>"
+msgstr "<span class=\"o_stat_text\">الحالة</span>"
+
+#. module: mrp_account
+#: model_terms:ir.ui.view,arch_db:mrp_account.mrp_production_form_view_inherited
+msgid "<span class=\"o_stat_text\">WIP</span>"
+msgstr "<span class=\"o_stat_text\">تحت التشغيل</span>"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form_quick_create
+msgid "<span class=\"oi me-1\" data-icon=\"add\"/>Video conference"
+msgstr "<span class=\"oi me-1\" data-icon=\"add\"/>اجتماع بالفيديو"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.project_update_view_kanban
+msgid "<span class=\"oi oi-fw me-1\" data-icon=\"check\" title=\"Tasks\"/>"
+msgstr "<span class=\"oi oi-fw me-1\" data-icon=\"check\" title=\"المهام\"/>"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.project_update_view_kanban
+msgid "<span class=\"oi oi-fw oi-filled me-1\" data-icon=\"calendar_today\" title=\"Date\"/>"
+msgstr "<span class=\"oi oi-fw oi-filled me-1\" data-icon=\"calendar_today\" title=\"التاريخ\"/>"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form_dashboard
+msgid "<span class=\"text-danger\" invisible=\"not work_entry_type_support_document or supported_attachment_ids\">Required</span>"
+msgstr "<span class=\"text-danger\" invisible=\"not work_entry_type_support_document or supported_attachment_ids\">مطلوب</span>"
+
+#. module: hr_work_entry
+#: model_terms:ir.ui.view,arch_db:hr_work_entry.hr_time_rule_view_form
+msgid "<span class=\"text-muted ms-2 me-2\">to</span>"
+msgstr "<span class=\"text-muted ms-2 me-2\">إلى</span>"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
+msgid "<span class=\"text-muted text-nowrap\" invisible=\"work_entry_type_request_unit == 'hour'\">day(s)</span>"
+msgstr "<span class=\"text-muted text-nowrap\" invisible=\"work_entry_type_request_unit == 'hour'\">يوم/أيام</span>"
+
+#. module: sale_timesheet
+#: model_terms:ir.ui.view,arch_db:sale_timesheet.project_project_view_form
+msgid "<span class=\"text-muted\">Timesheets without a sales order item are reported as </span>"
+msgstr "<span class=\"text-muted\">تظهر سجلات الدوام التي ليس لها بند أمر بيع على أنها </span>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.hr_employee_public_view_form
+msgid "<span class=\"text-uppercase fw-bolder\" style=\"font-size: 13px\">Organization Chart</span>"
+msgstr "<span class=\"text-uppercase fw-bolder\" style=\"font-size: 13px\">الهيكل التنظيمي</span>"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form_quick_create
+msgid "<span class=\"w-100 mb-1\">The following attendees do not have an email address set. They will not be invited to the event.</span>"
+msgstr "<span class=\"w-100 mb-1\">ليس للحاضرين التالين بريد إلكتروني، ولن تصلهم دعوة إلى الحدث.</span>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "<span invisible=\"not contract_date_start\">to</span>"
+msgstr "<span invisible=\"not contract_date_start\">إلى</span>"
+
+#. module: purchase
+#: model_terms:ir.ui.view,arch_db:purchase.purchase_order_form
+msgid "<span invisible=\"not receipt_reminder_email\">day(s) before</span>"
+msgstr "<span invisible=\"not receipt_reminder_email\">يوم/أيام قبل الموعد</span>"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_routing_workcenter_form_view
+msgid "<span invisible=\"time_mode == 'manual'\"> / last </span>"
+msgstr "<span invisible=\"time_mode == 'manual'\"> / آخر </span>"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_routing_workcenter_form_view
+msgid "<span invisible=\"time_mode == 'manual'\">work orders</span>"
+msgstr "<span invisible=\"time_mode == 'manual'\">أوامر عمل</span>"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "<span name=\"to_produce\" class=\"fw-bold text-nowrap\">To Produce</span>"
+msgstr "<span name=\"to_produce\" class=\"fw-bold text-nowrap\">المطلوب إنتاجه</span>"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "<span>Contract Overview</span>"
+msgstr "<span>نظرة عامة على العقد</span>"
+
+#. module: hr_expense
+#: model_terms:ir.ui.view,arch_db:hr_expense.view_move_form_inherit_expense
+msgid "<span>This bill was already paid by an employee and the bill has been sent to you. Don't pay the supplier</span>"
+msgstr "<span>دفع أحد الموظفين هذه الفاتورة وأُرسلت إليك. لا تدفع للمورّد.</span>"
+
+#. module: stock
+#: model_terms:ir.ui.view,arch_db:stock.stock_picking_type_kanban
+msgid "<span>View</span>"
+msgstr "<span>عرض</span>"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
+msgid "A supporting document is required for this type of time type."
+msgstr "يلزم مستند داعم لهذا النوع."
+
+#. module: l10n_account_withholding_tax
+#: model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_register_withholding_line__account_id model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_withholding_line__account_id model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_withholding_line__account_id
+msgid "Account"
+msgstr "الحساب"
+
+#. modules: hr_timesheet, project, spreadsheet_dashboard, web_tour
+#: model:ir.model.fields,field_description:hr_timesheet.field_account_analytic_line_calendar_employee__active model:ir.model.fields,field_description:project.field_project_project__active model:ir.model.fields,field_description:project.field_project_project_stage__active model:ir.model.fields,field_description:project.field_project_task__active model:ir.model.fields,field_description:project.field_project_task_type__active model:ir.model.fields,field_description:spreadsheet_dashboard.field_spreadsheet_dashboard_favorite_filters__active model:ir.model.fields,field_description:spreadsheet_dashboard.field_spreadsheet_dashboard_share__active model:ir.model.fields,field_description:web_tour.field_web_tour_tour__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.view_order_form
+msgid "Add Line"
+msgstr "إضافة بند"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.view_order_form
+msgid "Add Note"
+msgstr "إضافة ملاحظة"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.view_order_form
+msgid "Add Section"
+msgstr "إضافة قسم"
+
+#. module: stock
+#: model_terms:ir.ui.view,arch_db:stock.stock_picking_view_batch_tree_ref
+msgid "Add a move line"
+msgstr "إضافة بند حركة"
+
+#. module: stock
+#: model_terms:ir.ui.view,arch_db:stock.stock_picking_view_batch_tree_ref
+msgid "Add a transfer"
+msgstr "إضافة عملية نقل"
+
+#. module: purchase
+#: model_terms:ir.ui.view,arch_db:purchase.purchase_order_form
+msgid "Add note"
+msgstr "إضافة ملاحظة"
+
+#. module: hr_recruitment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_form
+msgid "Add private notes about this applicant..."
+msgstr "أضف ملاحظات خاصة عن هذا المتقدم..."
+
+#. module: purchase
+#: model_terms:ir.ui.view,arch_db:purchase.purchase_order_form
+msgid "Add product"
+msgstr "إضافة منتج"
+
+#. module: purchase
+#: model_terms:ir.ui.view,arch_db:purchase.purchase_order_form
+msgid "Add section"
+msgstr "إضافة قسم"
+
+#. module: stock
+#: model_terms:ir.ui.view,arch_db:stock.stock_add_to_wave_form model_terms:ir.ui.view,arch_db:stock.view_move_line_tree_detailed
+msgid "Add to Batch"
+msgstr "إضافة إلى دفعة"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
+msgid "Add to the 'Print' menu"
+msgstr "إضافة إلى قائمة «طباعة»"
+
+#. module: mrp
+#: model:ir.model.fields,field_description:mrp.field_mrp_bom__note model:ir.model.fields,field_description:mrp.field_mrp_production__note
+msgid "Additional Notes"
+msgstr "ملاحظات إضافية"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.hr_employee_departure_view_form model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "Additional information"
+msgstr "معلومات إضافية"
+
+#. module: product_expiry
+#: model_terms:ir.ui.view,arch_db:product_expiry.view_move_form_expiry
+msgid "Alert from"
+msgstr "التنبيه من"
+
+#. module: stock_landed_costs
+#: model_terms:ir.ui.view,arch_db:stock_landed_costs.view_product_landed_cost_form model_terms:ir.ui.view,arch_db:stock_landed_costs.view_stock_landed_cost_form
+msgid "All Products"
+msgstr "كل المنتجات"
+
+#. module: hr_expense
+#: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_split model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_split_form_view model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_form
+msgid "Analytic"
+msgstr "تحليلي"
+
+#. module: l10n_account_withholding_tax
+#: model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_register_withholding_line__analytic_distribution model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_withholding_line__analytic_distribution model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_withholding_line__analytic_distribution
+msgid "Analytic Distribution"
+msgstr "التوزيع التحليلي"
+
+#. module: hr_recruitment
+#: model:ir.model.fields,field_description:hr_recruitment.field_hr_employee__applicant_name
+msgid "Applicant Name"
+msgstr "اسم المتقدم"
+
+#. module: hr_recruitment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment.crm_case_tree_view_job model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_form
+msgid "Apply to Jobs"
+msgstr "التقديم على الوظائف"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.hr_employee_departure_view_form model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "Archive Employee On"
+msgstr "أرشفة الموظف في"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_tree_view
+msgid ""
+"Are you sure you want to cancel these manufacturing orders?\n"
+"This action cannot be undone."
+msgstr ""
+"هل تريد فعلًا إلغاء أوامر التصنيع هذه؟\n"
+"لا يمكن التراجع عن هذا الإجراء."
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid ""
+"Are you sure you want to cancel this manufacturing order?\n"
+"This action cannot be undone."
+msgstr ""
+"هل تريد فعلًا إلغاء أمر التصنيع هذا؟\n"
+"لا يمكن التراجع عن هذا الإجراء."
+
+#. module: hr_gamification
+#: model_terms:ir.ui.view,arch_db:hr_gamification.view_current_badge_form
+msgid "Are you sure you want to delete this granted badge?"
+msgstr "هل تريد فعلًا حذف هذه الشارة الممنوحة؟"
+
+#. module: purchase
+#: model_terms:ir.ui.view,arch_db:purchase.purchase_order_form
+msgid "Arrival Confirmation"
+msgstr "تأكيد الوصول"
+
+#. module: maintenance
+#: model_terms:ir.ui.view,arch_db:maintenance.hr_equipment_request_view_form
+msgid "Assignees"
+msgstr "المكلفون"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_ir_actions_report__attachment
+msgid "Attachment Name"
+msgstr "اسم المرفق"
+
+#. module: hr_attendance
+#: model:ir.model.fields,field_description:hr_attendance.field_hr_attendance__attendance_manager_id
+msgid "Attendance Approver"
+msgstr "معتمد الحضور"
+
+#. modules: account, base
+#: model:ir.model.fields,field_description:account.field_account_journal__bank_bic model:ir.model.fields,field_description:account.field_account_setup_bank_manual_config__bank_bic model:ir.model.fields,field_description:base.field_res_partner_bank__bank_bic
+msgid "BIC/SWIFT"
+msgstr "رمز BIC/SWIFT"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
+msgid "Back to Approval"
+msgstr "إعادة إلى الاعتماد"
+
+#. module: hr_gamification
+#: model_terms:ir.ui.view,arch_db:hr_gamification.view_current_badge_form
+msgid "Badge Name"
+msgstr "اسم الشارة"
+
+#. module: stock
+#: model_terms:ir.ui.view,arch_db:stock.view_picking_form
+msgid "Batch"
+msgstr "الدفعة"
+
+#. module: product_expiry
+#: model_terms:ir.ui.view,arch_db:product_expiry.view_move_form_expiry
+msgid "Best before"
+msgstr "يُفضل قبل"
+
+#. module: mail
+#: model:ir.model.fields,field_description:mail.field_mail_mail__is_bookmarked model:ir.model.fields,field_description:mail.field_mail_message__is_bookmarked
+msgid "Bookmarked"
+msgstr "محفوظ"
+
+#. module: account
+#: model_terms:ir.ui.view,arch_db:account.view_account_journal_form
+msgid "CSV, XLS and XLSX files cannot be imported automatically."
+msgstr "لا يمكن استيراد ملفات CSV وXLS وXLSX تلقائيًا."
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "Cancel End of Collaboration"
+msgstr "إلغاء إنهاء الخدمة"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "Cancel Manufacturing Order"
+msgstr "إلغاء أمر التصنيع"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_tree_view
+msgid "Cancel Manufacturing Orders"
+msgstr "إلغاء أوامر التصنيع"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_tree_view
+msgid "Cancel these Orders"
+msgstr "إلغاء هذه الأوامر"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "Cancel this Order"
+msgstr "إلغاء هذا الأمر"
+
+#. module: hr_expense
+#: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_form
+msgid "Cap Reimbursement to Policy"
+msgstr "حصر التعويض في حد السياسة"
+
+#. modules: hr_recruitment_skills, hr_skills
+#: model:ir.model.fields,field_description:hr_recruitment_skills.field_hr_applicant_skill__is_certification model:ir.model.fields,field_description:hr_skills.field_hr_employee_skill__is_certification model:ir.model.fields,field_description:hr_skills.field_hr_individual_skill_mixin__is_certification model:ir.model.fields,field_description:hr_skills.field_hr_job_skill__is_certification
+msgid "Certification"
+msgstr "الشهادة"
+
+#. module: hr_attendance
+#: model_terms:ir.ui.view,arch_db:hr_attendance.hr_attendance_view_form
+msgid "Check In/Out"
+msgstr "تسجيل الحضور والانصراف"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "Clears the selected lot/serial number"
+msgstr "يمسح رقم الدفعة أو الرقم التسلسلي المحدد"
+
+#. module: hr_work_entry
+#: model_terms:ir.ui.view,arch_db:hr_work_entry.hr_employee_view_form model_terms:ir.ui.view,arch_db:hr_work_entry.res_company_view_form_inherit_hr_work_entry
+msgid "Code used in work entry exports"
+msgstr "الرمز المستخدم عند تصدير قيود العمل"
+
+#. module: project
+#: model:ir.model.fields,field_description:project.field_project_project__collaborator_ids
+msgid "Collaborators"
+msgstr "المتعاونون"
+
+#. modules: hr_attendance, project
+#: model:ir.model.fields,field_description:hr_attendance.field_hr_attendance__color model:ir.model.fields,field_description:project.field_project_update__color
+msgid "Color"
+msgstr "اللون"
+
+#. modules: l10n_account_withholding_tax, sale_timesheet
+#: model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_register_withholding_line__company_id model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_withholding_line__company_id model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_withholding_line__company_id model:ir.model.fields,field_description:sale_timesheet.field_project_sale_line_employee_map__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. modules: sale, sale_management
+#: model_terms:ir.ui.view,arch_db:sale.view_order_form model_terms:ir.ui.view,arch_db:sale_management.sale_order_template_view_form
+msgid "Confirmation"
+msgstr "التأكيد"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.hr_version_list_view_enhanced
+msgid "Contract Period"
+msgstr "مدة العقد"
+
+#. module: mrp
+#: model:ir.model.fields,field_description:mrp.field_mrp_routing_workcenter__cost_mode
+msgid "Cost based on"
+msgstr "أساس التكلفة"
+
+#. modules: hr_calendar, html_editor, l10n_account_withholding_tax, sale_expense
+#: model:ir.model.fields,field_description:hr_calendar.field_homework_location_wizard__create_uid model:ir.model.fields,field_description:html_editor.field_html_editor_converter_test__create_uid model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_register_withholding_line__create_uid model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_withholding_line__create_uid model:ir.model.fields,field_description:sale_expense.field_expense_attachment_selection_wizard__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. modules: hr_calendar, html_editor, l10n_account_withholding_tax, sale_expense
+#: model:ir.model.fields,field_description:hr_calendar.field_homework_location_wizard__create_date model:ir.model.fields,field_description:html_editor.field_html_editor_converter_test__create_date model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_register_withholding_line__create_date model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_withholding_line__create_date model:ir.model.fields,field_description:sale_expense.field_expense_attachment_selection_wizard__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "Creates a new lot number"
+msgstr "ينشئ رقم دفعة جديدًا"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "Creates new serial numbers"
+msgstr "ينشئ أرقامًا تسلسلية جديدة"
+
+#. modules: hr_recruitment, l10n_account_withholding_tax, project
+#: model:ir.model.fields,field_description:hr_recruitment.field_hr_applicant__currency_id model:ir.model.fields,field_description:hr_recruitment.field_hr_job__currency_id model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_register_withholding_line__comodel_company_currency_id model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_withholding_line__comodel_company_currency_id model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_withholding_line__comodel_company_currency_id model:ir.model.fields,field_description:project.field_project_project__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: crm_sale_project
+#: model_terms:ir.ui.view,arch_db:crm_sale_project.crm_project_view_form_simplified_template
+msgid "Customer"
+msgstr "العميل"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.view_analytic_lines_service_list
+msgid "Customer Order"
+msgstr "طلب العميل"
+
+#. module: purchase
+#: model_terms:ir.ui.view,arch_db:purchase.purchase_bill_line_match_search model_terms:ir.ui.view,arch_db:purchase.purchase_order_line_list_invoice
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "Date at which you finished production."
+msgstr "تاريخ انتهاء الإنتاج."
+
+#. module: l10n_sa
+#: model_terms:ir.ui.view,arch_db:l10n_sa.view_move_form_inherit_l10n_sa
+msgid "Date when the supply of the goods and services is performed."
+msgstr "تاريخ توريد السلع والخدمات."
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
+msgid "Defined in the general settings"
+msgstr "محدد في الإعدادات العامة"
+
+#. modules: hr_attendance, hr_calendar, hr_gamification
+#: model_terms:ir.ui.view,arch_db:hr_attendance.hr_attendance_create_view_form model_terms:ir.ui.view,arch_db:hr_calendar.homework_location_wizard_view_form model_terms:ir.ui.view,arch_db:hr_gamification.view_current_badge_form
+msgid "Delete"
+msgstr "حذف"
+
+#. module: hr_timesheet
+#: model_terms:ir.ui.view,arch_db:hr_timesheet.quick_create_account_analytic_line_form
+msgid "Describe your activity..."
+msgstr "صِف نشاطك..."
+
+#. module: hr_gamification
+#: model_terms:ir.ui.view,arch_db:hr_gamification.view_current_badge_form
+msgid "Description"
+msgstr "الوصف"
+
+#. modules: base, html_editor, l10n_account_withholding_tax
+#: model:ir.model.fields,field_description:base.field_ir_profile_query__display_name model:ir.model.fields,field_description:html_editor.field_html_editor_converter_test__display_name model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_register_withholding_line__display_name model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_withholding_line__display_name model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_withholding_line__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "Documents"
+msgstr "المستندات"
+
+#. module: stock_account
+#: model_terms:ir.ui.view,arch_db:stock_account.product_value_list_view
+msgid "Done By"
+msgstr "نفّذه"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.view_order_form
+msgid "Download"
+msgstr "تنزيل"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "Edit Serial Numbers"
+msgstr "تعديل الأرقام التسلسلية"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "Edit generated serial numbers"
+msgstr "تعديل الأرقام التسلسلية المنشأة"
+
+#. module: project
+#: model:ir.model.fields,field_description:project.field_project_collaborator__partner_email model:ir.model.fields,field_description:project.field_project_project__partner_email
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.hr_contract_template_form_view model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "Employee will be excluded from Pay Runs"
+msgstr "سيُستبعد الموظف من دورات الرواتب"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "Employee's Name (e.g. John Doe, ...)"
+msgstr "اسم الموظف"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "End of Collaboration"
+msgstr "إنهاء الخدمة"
+
+#. modules: purchase, stock
+#: model_terms:ir.ui.view,arch_db:purchase.purchase_order_form model_terms:ir.ui.view,arch_db:stock.view_picking_form
+msgid "Enter a Description..."
+msgstr "أدخل وصفًا..."
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.view_order_form
+msgid "Enter a description..."
+msgstr "أدخل وصفًا..."
+
+#. module: fleet_maintenance
+#: model_terms:ir.ui.view,arch_db:fleet_maintenance.fleet_vehicle_view_form
+msgid "Equipment Assigned"
+msgstr "المعدات المسندة"
+
+#. module: sale_project_margin
+#: model:ir.model.fields,field_description:sale_project_margin.field_project_project__estimated_cost
+msgid "Estimated Cost"
+msgstr "التكلفة التقديرية"
+
+#. module: sale_project_margin
+#: model_terms:ir.ui.view,arch_db:sale_project_margin.view_edit_project_inherit_form_sale_project_margin
+msgid "Estimated Costs"
+msgstr "التكاليف التقديرية"
+
+#. module: hr_expense
+#: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_form
+msgid "Existing Bill"
+msgstr "فاتورة موجودة"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_ir_actions_act_url__explanation model:ir.model.fields,field_description:base.field_ir_actions_act_window__explanation model:ir.model.fields,field_description:base.field_ir_actions_act_window_close__explanation model:ir.model.fields,field_description:base.field_ir_actions_actions__explanation model:ir.model.fields,field_description:base.field_ir_actions_client__explanation model:ir.model.fields,field_description:base.field_ir_actions_report__explanation model:ir.model.fields,field_description:base.field_ir_actions_server__explanation model:ir.model.fields,field_description:base.field_ir_cron__explanation model:ir.model.fields,field_description:base.field_ir_model__explanation
+msgid "Explanation"
+msgstr "التوضيح"
+
+#. module: hr_work_entry
+#: model_terms:ir.ui.view,arch_db:hr_work_entry.hr_employee_view_form model_terms:ir.ui.view,arch_db:hr_work_entry.hr_export_work_entries_wizard
+msgid "Export"
+msgstr "تصدير"
+
+#. module: analytic
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_line__fiscal_year_search
+msgid "Fiscal Year Search"
+msgstr "بحث السنة المالية"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "Fixed Term"
+msgstr "مدة محددة"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "Generate Lot Number"
+msgstr "إنشاء رقم دفعة"
+
+#. module: sale_project
+#: model:ir.model.fields,field_description:sale_project.field_sale_order_line__project_id
+msgid "Generated Project"
+msgstr "المشروع المنشأ"
+
+#. module: sale_project
+#: model:ir.model.fields,field_description:sale_project.field_sale_order_line__task_id
+msgid "Generated Task"
+msgstr "المهمة المنشأة"
+
+#. module: hr_gamification
+#: model_terms:ir.ui.view,arch_db:hr_gamification.view_current_badge_form
+msgid "Granted by"
+msgstr "منحها"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.view_order_form
+msgid "Hide Composition"
+msgstr "إخفاء المكونات"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.view_order_form
+msgid "Hide Prices"
+msgstr "إخفاء الأسعار"
+
+#. module: sale_expense
+#: model_terms:ir.ui.view,arch_db:sale_expense.sale_order_form_view_inherit
+msgid "Import Expense Attachments"
+msgstr "استيراد مرفقات المصروفات"
+
+#. module: mrp
+#: model:ir.model.fields,field_description:mrp.field_mrp_production__product_default_code
+msgid "Internal Reference"
+msgstr "المرجع الداخلي"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project
+msgid "Invite Portal Users"
+msgstr "دعوة مستخدمي البوابة"
+
+#. module: sale_project
+#: model:ir.model.fields,field_description:sale_project.field_project_project__invoice_count
+msgid "Invoice Count"
+msgstr "عدد الفواتير"
+
+#. module: account
+#: model_terms:ir.ui.view,arch_db:account.ir_actions_report_form_inherit_account
+msgid "Invoice Report"
+msgstr "تقرير الفاتورة"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "Issued by Government"
+msgstr "صادرة من جهة حكومية"
+
+#. module: hr_recruitment_skills
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_skills.hr_applicant_view_form
+msgid "Job Position Matching"
+msgstr "مطابقة الوظيفة"
+
+#. module: hr_timesheet
+#: model:ir.model.fields,field_description:hr_timesheet.field_account_analytic_line__job_title
+msgid "Job Title"
+msgstr "المسمى الوظيفي"
+
+#. module: project
+#: model:ir.model.fields,field_description:project.field_project_project__last_update_id
+msgid "Last Update"
+msgstr "آخر تحديث"
+
+#. modules: hr_calendar, html_editor, l10n_account_withholding_tax, sale_expense
+#: model:ir.model.fields,field_description:hr_calendar.field_homework_location_wizard__write_uid model:ir.model.fields,field_description:html_editor.field_html_editor_converter_test__write_uid model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_register_withholding_line__write_uid model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_withholding_line__write_uid model:ir.model.fields,field_description:sale_expense.field_expense_attachment_selection_wizard__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. modules: hr_calendar, html_editor, l10n_account_withholding_tax, sale_expense
+#: model:ir.model.fields,field_description:hr_calendar.field_homework_location_wizard__write_date model:ir.model.fields,field_description:html_editor.field_html_editor_converter_test__write_date model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_register_withholding_line__write_date model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_withholding_line__write_date model:ir.model.fields,field_description:sale_expense.field_expense_attachment_selection_wizard__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.view_order_form
+msgid "Line"
+msgstr "البند"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "List view of detailed operations"
+msgstr "قائمة العمليات التفصيلية"
+
+#. module: hr_calendar
+#: model_terms:ir.ui.view,arch_db:hr_calendar.homework_location_wizard_view_form
+msgid "Location"
+msgstr "الموقع"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.mail_activity_schedule_view_form model_terms:ir.ui.view,arch_db:mail.mail_activity_view_form_popup
+msgid "Log a note"
+msgstr "تسجيل ملاحظة"
+
+#. module: hr_attendance
+#: model_terms:ir.ui.view,arch_db:hr_attendance.hr_attendance_view_form
+msgid "Logs"
+msgstr "السجلات"
+
+#. module: hr_attendance
+#: model:ir.model.fields,field_description:hr_attendance.field_hr_attendance__manager_id
+msgid "Manager"
+msgstr "المدير"
+
+#. module: mrp_landed_costs
+#: model_terms:ir.ui.view,arch_db:mrp_landed_costs.view_mrp_landed_costs_form
+msgid "Manufacturing"
+msgstr "التصنيع"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project
+msgid "Map"
+msgstr "الخريطة"
+
+#. module: hr_attendance
+#: model_terms:ir.ui.view,arch_db:hr_attendance.hr_attendance_view_form
+msgid "Mark as Reviewed"
+msgstr "تمت المراجعة"
+
+#. module: stock
+#: model_terms:ir.ui.view,arch_db:stock.view_picking_form
+msgid "Mark as To Do"
+msgstr "تعليم كجاهز للتنفيذ"
+
+#. module: hr_recruitment_skills
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_skills.crm_case_tree_view_job model_terms:ir.ui.view,arch_db:hr_recruitment_skills.hr_applicant_view_search_bis
+msgid "Matching Score"
+msgstr "درجة المطابقة"
+
+#. module: project
+#: model:ir.model.fields,field_description:project.field_project_project__favorite_user_ids
+msgid "Members"
+msgstr "الأعضاء"
+
+#. module: project
+#: model:ir.model.fields,field_description:project.field_project_project__milestone_ids
+msgid "Milestone"
+msgstr "المرحلة الرئيسية"
+
+#. module: project
+#: model:ir.model.fields,field_description:project.field_project_task__allow_milestones
+msgid "Milestones"
+msgstr "المراحل الرئيسية"
+
+#. module: hr_recruitment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_form
+msgid "Month"
+msgstr "الشهر"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
+msgid "Name in the 'Print' menu..."
+msgstr "الاسم في قائمة «طباعة»..."
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project
+msgid "Name of Tasks"
+msgstr "اسم المهام"
+
+#. module: l10n_account_withholding_tax
+#: model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment__withholding_net_amount model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_register__withholding_net_amount
+msgid "Net Amount"
+msgstr "المبلغ الصافي"
+
+#. module: l10n_account_withholding_tax
+#: model_terms:ir.ui.view,arch_db:l10n_account_withholding_tax.account_move_view_form_inherit_l10n_account_withholding_tax
+msgid "Net Due"
+msgstr "صافي المستحق"
+
+#. module: l10n_account_withholding_tax
+#: model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_bank_statement_line__withholding_net_residual_amount_currency model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_move__withholding_net_residual_amount_currency
+msgid "Net Due Amount"
+msgstr "صافي المبلغ المستحق"
+
+#. module: stock_account
+#: model_terms:ir.ui.view,arch_db:stock_account.product_value_form_view
+msgid "New Value"
+msgstr "القيمة الجديدة"
+
+#. module: hr_expense
+#: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_form
+msgid "No (Direct Expense)"
+msgstr "لا (مصروف مباشر)"
+
+#. module: hr_gamification
+#: model_terms:ir.ui.view,arch_db:hr_gamification.hr_employee_public_view_form model_terms:ir.ui.view,arch_db:hr_gamification.hr_hr_employee_view_form
+msgid "No Badges granted."
+msgstr "لم تُمنح أي شارات."
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form_quick_create
+msgid "No calendar"
+msgstr "بدون تقويم"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "No user linked"
+msgstr "لا يوجد مستخدم مرتبط"
+
+#. module: purchase_requisition
+#: model_terms:ir.ui.view,arch_db:purchase_requisition.view_purchase_requisition_form
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_view_form
+msgid "Notes"
+msgstr "الملاحظات"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_routing_workcenter_form_view
+msgid "Operation..."
+msgstr "العملية..."
+
+#. module: sale_management
+#: model_terms:ir.ui.view,arch_db:sale_management.sale_order_form_quote
+msgid "Optional"
+msgstr "اختياري"
+
+#. modules: sale_project, sale_timesheet
+#: model:ir.model.fields,field_description:sale_project.field_project_project__sale_order_id model:ir.model.fields,field_description:sale_timesheet.field_project_sale_line_employee_map__sale_order_id
+msgid "Order Reference"
+msgstr "مرجع الأمر"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "Organization Chart"
+msgstr "الهيكل التنظيمي"
+
+#. module: stock
+#: model_terms:ir.ui.view,arch_db:stock.stock_package_view_list_editable
+msgid "Origin Container"
+msgstr "الحاوية المصدر"
+
+#. module: purchase
+#: model_terms:ir.ui.view,arch_db:purchase.purchase_order_form
+msgid "Other Info"
+msgstr "معلومات أخرى"
+
+#. module: purchase
+#: model_terms:ir.ui.view,arch_db:purchase.view_move_form_inherit_purchase
+msgid "PO Matching"
+msgstr "مطابقة أمر الشراء"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "Packages"
+msgstr "الطرود"
+
+#. module: base
+#: model:ir.model.fields,field_description:base.field_ir_actions_report__paperformat_id
+msgid "Paper Size"
+msgstr "حجم الورق"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.hr_contract_template_form_view model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "Pay Category"
+msgstr "فئة الأجر"
+
+#. module: l10n_account_withholding_tax
+#: model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_withholding_line__payment_id
+msgid "Payment"
+msgstr "الدفعة"
+
+#. module: l10n_account_withholding_tax
+#: model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment__withholding_payment_account_id model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_register__withholding_payment_account_id
+msgid "Payment Account"
+msgstr "حساب الدفع"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.view_order_form
+msgid "Payments"
+msgstr "الدفعات"
+
+#. module: project
+#: model:ir.model.fields,field_description:project.field_project_project__partner_phone
+msgid "Phone"
+msgstr "الهاتف"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.mail_activity_schedule_view_form model_terms:ir.ui.view,arch_db:mail.mail_activity_view_form_popup
+msgid "Phone number"
+msgstr "رقم الهاتف"
+
+#. module: maintenance
+#: model_terms:ir.ui.view,arch_db:maintenance.hr_equipment_request_view_form
+msgid "Planned Date"
+msgstr "التاريخ المخطط"
+
+#. module: mrp
+#: model:ir.model.fields,field_description:mrp.field_mrp_production__product_name
+msgid "Product Name"
+msgstr "اسم المنتج"
+
+#. modules: crm_sale_project, project
+#: model:ir.model.fields,field_description:crm_sale_project.field_crm_lead__project_ids model:ir.model.fields,field_description:project.field_project_update__project_id
+msgid "Project"
+msgstr "المشروع"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project
+msgid "Project name"
+msgstr "اسم المشروع"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project model_terms:ir.ui.view,arch_db:project.project_project_view_form_simplified model_terms:ir.ui.view,arch_db:project.project_project_view_form_simplified_template
+msgid "Project's Email"
+msgstr "البريد الإلكتروني للمشروع"
+
+#. modules: project, sale_project
+#: model:ir.model.fields,field_description:project.field_account_analytic_account__project_ids model:ir.model.fields,field_description:project.field_project_tags__project_ids model:ir.model.fields,field_description:project.field_project_task_type_delete_wizard__project_ids model:ir.model.fields,field_description:project.field_res_partner__project_ids model:ir.model.fields,field_description:project.field_res_users__project_ids model:ir.model.fields,field_description:sale_project.field_sale_order__project_ids
+msgid "Projects"
+msgstr "المشاريع"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "Provide additional information about this employee..."
+msgstr "أضف معلومات أخرى عن هذا الموظف..."
+
+#. module: purchase
+#: model_terms:ir.ui.view,arch_db:purchase.purchase_order_line_list_invoice
+msgid "Qty to Invoice"
+msgstr "الكمية المطلوب فوترتها"
+
+#. module: mrp_account
+#: model:ir.model.fields,field_description:mrp_account.field_mrp_production__consolidation_rate
+msgid "Rate"
+msgstr "السعر"
+
+#. module: sale_project
+#: model:ir.model.fields,field_description:sale_project.field_project_project__real_cost
+msgid "Real Cost"
+msgstr "التكلفة الفعلية"
+
+#. module: sale_project
+#: model_terms:ir.ui.view,arch_db:sale_project.view_edit_project_inherit_form
+msgid "Real Costs"
+msgstr "التكاليف الفعلية"
+
+#. module: purchase
+#: model_terms:ir.ui.view,arch_db:purchase.purchase_order_form model_terms:ir.ui.view,arch_db:purchase.purchase_order_view_tree
+msgid "Receive"
+msgstr "استلام"
+
+#. module: hr_recruitment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_form
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: hr_expense
+#: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_form
+msgid "Related"
+msgstr "ذات صلة"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
+msgid "Remove from the 'Print' menu"
+msgstr "إزالة من قائمة «طباعة»"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.mail_activity_view_tree
+msgid "Requested By"
+msgstr "طلبه"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.mail_activity_view_tree
+msgid "Requested On"
+msgstr "تاريخ الطلب"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_tree_view
+msgid "Reserve"
+msgstr "حجز"
+
+#. modules: hr_attendance, mrp
+#: model_terms:ir.ui.view,arch_db:hr_attendance.hr_attendance_view_form model_terms:ir.ui.view,arch_db:hr_attendance.view_attendance_tree_management model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "Reset to Draft"
+msgstr "إعادة إلى مسودة"
+
+#. module: hr_skills
+#: model_terms:ir.ui.view,arch_db:hr_skills.hr_resume_line_list_view
+msgid "Resume Section"
+msgstr "قسم السيرة الذاتية"
+
+#. module: account
+#: model_terms:ir.ui.view,arch_db:account.view_move_form
+msgid "Reversal Entries"
+msgstr "القيود العكسية"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.project_project_view_form_simplified_template
+msgid "Role"
+msgstr "الدور"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form_quick_create
+msgid "Room or Location"
+msgstr "الغرفة أو الموقع"
+
+#. module: hr_holidays_attendance
+#: model_terms:ir.ui.view,arch_db:hr_holidays_attendance.view_attendance_overtime_leave_form
+msgid "Rules Outputs"
+msgstr "نتائج القواعد"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form model_terms:ir.ui.view,arch_db:hr.view_partner_bank_form_inherit_hr
+msgid "Salary Allocation"
+msgstr "توزيع الراتب"
+
+#. module: sale_project
+#: model_terms:ir.ui.view,arch_db:sale_project.view_edit_project_inherit_form
+msgid "Sales"
+msgstr "المبيعات"
+
+#. module: sale_project
+#: model_terms:ir.ui.view,arch_db:sale_project.view_edit_project_inherit_form
+msgid "Sales Items"
+msgstr "بنود المبيعات"
+
+#. module: hr_gamification
+#: model_terms:ir.ui.view,arch_db:hr_gamification.view_current_badge_form
+msgid "Save"
+msgstr "حفظ"
+
+#. module: hr_attendance
+#: model_terms:ir.ui.view,arch_db:hr_attendance.hr_attendance_create_view_form
+msgid "Save & Close"
+msgstr "حفظ وإغلاق"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
+msgid "Save as attachment"
+msgstr "حفظ كمرفق"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.mail_activity_schedule_view_form model_terms:ir.ui.view,arch_db:calendar.mail_activity_view_form_popup
+msgid "Schedule Meeting"
+msgstr "جدولة اجتماع"
+
+#. module: stock
+#: model_terms:ir.ui.view,arch_db:stock.view_move_form
+msgid "Scrapped Lots"
+msgstr "الدفعات التالفة"
+
+#. module: account
+#: model_terms:ir.ui.view,arch_db:account.view_move_form
+msgid "Search a product"
+msgstr "ابحث عن منتج"
+
+#. module: hr_expense
+#: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_form
+msgid "Select Bill..."
+msgstr "اختر الفاتورة..."
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project
+msgid "Select Customer"
+msgstr "اختر العميل"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project
+msgid "Select Tags"
+msgstr "اختر علامات التصنيف"
+
+#. module: purchase
+#: model_terms:ir.ui.view,arch_db:purchase.purchase_order_form
+msgid "Select a Product"
+msgstr "اختر منتجًا"
+
+#. module: stock
+#: model_terms:ir.ui.view,arch_db:stock.view_picking_form
+msgid "Select a Product..."
+msgstr "اختر منتجًا..."
+
+#. module: purchase
+#: model_terms:ir.ui.view,arch_db:purchase.view_move_form_inherit_purchase
+msgid "Select a purchase document"
+msgstr "اختر مستند شراء"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.hr_contract_template_form_view model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "Select employee type"
+msgstr "اختر نوع الموظف"
+
+#. module: hr_recruitment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_form
+msgid "Select the campaign the applicant was part of"
+msgstr "اختر الحملة التي جاء منها المتقدم"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project
+msgid "Select who can access"
+msgstr "اختر من يمكنه الوصول"
+
+#. modules: base, hr_timesheet, project
+#: model:ir.model.fields,field_description:base.field_ir_exports_line__sequence model:ir.model.fields,field_description:hr_timesheet.field_account_analytic_line__sequence model:ir.model.fields,field_description:project.field_project_project__sequence model:ir.model.fields,field_description:project.field_project_project_stage__sequence model:ir.model.fields,field_description:project.field_project_role__sequence model:ir.model.fields,field_description:project.field_project_task__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: l10n_account_withholding_tax
+#: model_terms:ir.ui.view,arch_db:l10n_account_withholding_tax.view_account_payment_form
+msgid "Sequence Number"
+msgstr "الرقم التسلسلي"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.view_analytic_lines_service_list
+msgid "Services & Material"
+msgstr "الخدمات والمواد"
+
+#. module: mrp
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_production_form_view
+msgid "Set to In Progress"
+msgstr "تحويل إلى قيد التنفيذ"
+
+#. module: hr_attendance
+#: model_terms:ir.ui.view,arch_db:hr_attendance.view_attendance_tree
+msgid "Source changed — click to mark as reviewed"
+msgstr "تغيّر المصدر — اضغط لتعليمه كمراجَع"
+
+#. module: hr_recruitment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment.hr_applicant_view_form
+msgid "Spontaneous application"
+msgstr "طلب توظيف تلقائي"
+
+#. module: hr_recruitment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment.crm_case_tree_view_job
+msgid "State"
+msgstr "الحالة"
+
+#. modules: project, sale_project
+#: model:ir.model.fields,field_description:project.field_project_update__status model:ir.model.fields,field_description:sale_project.field_project_project__sale_order_state
+msgid "Status"
+msgstr "الحالة"
+
+#. modules: purchase, purchase_requisition
+#: model_terms:ir.ui.view,arch_db:purchase.purchase_order_form model_terms:ir.ui.view,arch_db:purchase_requisition.view_purchase_requisition_form
+msgid "Subsection Name"
+msgstr "اسم القسم الفرعي"
+
+#. module: l10n_sa
+#: model_terms:ir.ui.view,arch_db:l10n_sa.view_move_form_inherit_l10n_sa
+msgid "Supply Date"
+msgstr "تاريخ التوريد"
+
+#. modules: project, sale_project
+#: model:ir.model.fields,field_description:project.field_project_milestone__task_ids model:ir.model.fields,field_description:project.field_project_project__task_ids model:ir.model.fields,field_description:project.field_project_tags__task_ids model:ir.model.fields,field_description:project.field_res_partner__task_ids model:ir.model.fields,field_description:project.field_res_users__task_ids model:ir.model.fields,field_description:sale_project.field_sale_order__tasks_count
+msgid "Tasks"
+msgstr "المهام"
+
+#. module: l10n_account_withholding_tax
+#: model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_register_withholding_line__tax_id model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_withholding_line__tax_id model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_withholding_line__tax_id model_terms:ir.ui.view,arch_db:l10n_account_withholding_tax.view_account_payment_form
+msgid "Tax"
+msgstr "الضريبة"
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.edit_project model_terms:ir.ui.view,arch_db:project.project_role_view_search
+msgid "Team Members"
+msgstr "أعضاء الفريق"
+
+#. module: stock
+#: model_terms:ir.ui.view,arch_db:stock.view_move_form
+msgid "The actual date when the transfer was processed."
+msgstr "التاريخ الفعلي لتنفيذ عملية النقل."
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.hr_employee_departure_view_form model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "The day after departure"
+msgstr "اليوم التالي للمغادرة"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "The departure process has been completed on"
+msgstr "اكتملت إجراءات المغادرة في"
+
+#. modules: hr_recruitment_skills, hr_skills
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_skills.hr_applicant_skill_view_form model_terms:ir.ui.view,arch_db:hr_skills.employee_skill_view_form
+msgid "The end date must be after the start date."
+msgstr "يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء."
+
+#. module: hr_expense
+#: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_form
+msgid "The expense existing bill is not linked, please reference it before approving."
+msgstr "الفاتورة الموجودة لهذا المصروف غير مرتبطة. اربطها قبل الاعتماد."
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "This action will delete the departure entirely. Are you sure you want to proceed?"
+msgstr "سيحذف هذا الإجراء المغادرة بالكامل. هل تريد المتابعة؟"
+
+#. module: hr_expense
+#: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_form
+msgid "This expense exceeds the limit of"
+msgstr "يتجاوز هذا المصروف الحد البالغ"
+
+#. module: hr_holidays_attendance
+#: model_terms:ir.ui.view,arch_db:hr_holidays_attendance.view_attendance_overtime_leave_form
+msgid "Time type"
+msgstr "نوع الوقت"
+
+#. modules: hr_timesheet, sale_timesheet
+#: model:ir.model.fields,field_description:hr_timesheet.field_project_task__timesheet_ids model:ir.model.fields,field_description:sale_timesheet.field_account_bank_statement_line__timesheet_ids model:ir.model.fields,field_description:sale_timesheet.field_account_move__timesheet_ids model:ir.model.fields,field_description:sale_timesheet.field_sale_order_line__timesheet_ids
+msgid "Timesheets"
+msgstr "سجلات الدوام"
+
+#. module: crm
+#: model_terms:ir.ui.view,arch_db:crm.crm_lead_view_list_simplified model_terms:ir.ui.view,arch_db:crm.merge_opportunity_form model_terms:ir.ui.view,arch_db:crm.view_crm_lead2opportunity_partner_mass
+msgid "Title"
+msgstr "العنوان"
+
+#. module: purchase
+#: model_terms:ir.ui.view,arch_db:purchase.purchase_order_line_list_invoice
+msgid "To Invoice"
+msgstr "بانتظار الفوترة"
+
+#. module: stock_account
+#: model_terms:ir.ui.view,arch_db:stock_account.stock_move_view_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: stock_account
+#: model_terms:ir.ui.view,arch_db:stock_account.stock_move_view_list_valuation
+msgid "Total Remaining Qty"
+msgstr "إجمالي الكمية المتبقية"
+
+#. module: hr_expense
+#: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_form
+msgid "Total With Conversion"
+msgstr "الإجمالي بعد التحويل"
+
+#. module: l10n_account_withholding_tax
+#: model_terms:ir.ui.view,arch_db:l10n_account_withholding_tax.view_account_payment_form
+msgid "Total Withheld Amount"
+msgstr "إجمالي المبلغ المقتطع"
+
+#. module: mrp
+#: model:ir.model.fields,field_description:mrp.field_mrp_bom_line__tracking model:ir.model.fields,field_description:mrp.field_mrp_production__product_tracking model:ir.model.fields,field_description:mrp.field_mrp_unbuild__has_tracking model:ir.model.fields,field_description:mrp.field_mrp_workorder__product_tracking
+msgid "Tracking Method"
+msgstr "طريقة التتبع"
+
+#. module: hr_skills
+#: model_terms:ir.ui.view,arch_db:hr_skills.hr_resume_line_list_view
+msgid "Training Title"
+msgstr "عنوان التدريب"
+
+#. module: stock
+#: model_terms:ir.ui.view,arch_db:stock.view_stock_move_operations
+msgid "Transfer:"
+msgstr "النقل:"
+
+#. modules: hr_holidays_attendance, sale_management
+#: model_terms:ir.ui.view,arch_db:hr_holidays_attendance.view_attendance_tree_inherit_holidays model_terms:ir.ui.view,arch_db:sale_management.sale_order_template_view_search
+msgid "Type"
+msgstr "النوع"
+
+#. module: fleet
+#: model_terms:ir.ui.view,arch_db:fleet.fleet_vehicle_view_form
+msgid "Unregistered"
+msgstr "غير مسجل"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.res_users_view_form model_terms:ir.ui.view,arch_db:hr.res_users_view_form_preferences model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "Unspecified"
+msgstr "غير محدد"
+
+#. module: project
+#: model:ir.model.fields,field_description:project.field_project_project__update_ids
+msgid "Update"
+msgstr "تحديث"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "User Timezone"
+msgstr "المنطقة الزمنية للمستخدم"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "Usual Work Location"
+msgstr "موقع العمل المعتاد"
+
+#. module: hr_attendance
+#: model_terms:ir.ui.view,arch_db:hr_attendance.hr_attendance_view_form model_terms:ir.ui.view,arch_db:hr_attendance.view_attendance_tree_management
+msgid "Validate"
+msgstr "تصديق"
+
+#. module: fleet_maintenance
+#: model_terms:ir.ui.view,arch_db:fleet_maintenance.maintenance_equipment_view_form_inherit_fleet model_terms:ir.ui.view,arch_db:fleet_maintenance.maintenance_equipment_view_search_inherit_fleet model_terms:ir.ui.view,arch_db:fleet_maintenance.maintenance_equipment_view_tree_inherit_fleet
+msgid "Vehicle"
+msgstr "المركبة"
+
+#. modules: hr, spreadsheet_dashboard
+#: model_terms:ir.ui.view,arch_db:hr.hr_version_list_view model_terms:ir.ui.view,arch_db:spreadsheet_dashboard.spreadsheet_dashboard_view_list
+msgid "View"
+msgstr "عرض"
+
+#. module: stock_account
+#: model_terms:ir.ui.view,arch_db:stock_account.product_value_list_view
+msgid "View Account Move"
+msgstr "عرض القيد المحاسبي"
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "Visa & Work Permit"
+msgstr "التأشيرة وتصريح العمل"
+
+#. module: calendar
+#: model_terms:ir.ui.view,arch_db:calendar.calendar_calendar_view_list
+msgid "Visibility"
+msgstr "الظهور"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
+msgid "Visible to all groups"
+msgstr "ظاهر لكل المجموعات"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.act_report_xml_view
+msgid "Visible to all records"
+msgstr "ظاهر لكل السجلات"
+
+#. module: l10n_account_withholding_tax
+#: model_terms:ir.ui.view,arch_db:l10n_account_withholding_tax.view_account_payment_form
+msgid "Withheld Amount"
+msgstr "المبلغ المقتطع"
+
+#. module: l10n_account_withholding_tax
+#: model_terms:ir.ui.view,arch_db:l10n_account_withholding_tax.account_move_view_form_inherit_l10n_account_withholding_tax
+msgid "Withhold Due"
+msgstr "المستحق اقتطاعه"
+
+#. module: l10n_account_withholding_tax
+#: model_terms:ir.ui.view,arch_db:l10n_account_withholding_tax.view_account_payment_form model_terms:ir.ui.view,arch_db:l10n_account_withholding_tax.view_account_tax_search_inherit_l10n_account_withholding_tax
+msgid "Withholding"
+msgstr "الاستقطاع"
+
+#. module: l10n_account_withholding_tax
+#: model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment__withholding_amount model_terms:ir.ui.view,arch_db:l10n_account_withholding_tax.view_account_payment_tree
+msgid "Withholding Amount"
+msgstr "مبلغ الاستقطاع"
+
+#. module: l10n_account_withholding_tax
+#: model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment__withholding_line_ids model:ir.model.fields,field_description:l10n_account_withholding_tax.field_account_payment_register__withholding_line_ids
+msgid "Withholding Lines"
+msgstr "بنود الاستقطاع"
+
+#. module: project
+#: model:ir.model.fields,field_description:project.field_project_project__resource_calendar_id
+msgid "Working Time"
+msgstr "ساعات العمل"
+
+#. module: fleet
+#: model_terms:ir.ui.view,arch_db:fleet.fleet_vehicle_view_form
+msgid "Write here any other information related to this vehicle to show in salary configurator"
+msgstr "اكتب هنا أي معلومات أخرى عن هذه المركبة لتظهر في إعداد الراتب"
+
+#. module: hr_expense
+#: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_form
+msgid "Yes (Match to Bill)"
+msgstr "نعم (مطابقة مع فاتورة)"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
+msgid "You are not assigned to any employee in the current company. Therefore, you can't request time off for yourself."
+msgstr "لا يوجد ملف موظف مرتبط بك في الشركة الحالية، لذلك لا يمكنك طلب إجازة لنفسك."
+
+#. module: hr_expense
+#: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_form
+msgid "Your job position has a limit of"
+msgstr "حد وظيفتك هو"
+
+#. module: hr_expense
+#: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_form
+msgid "defined for this job position."
+msgstr "المحدد لهذه الوظيفة."
+
+#. module: hr
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "e.g. Engineering, Commerce, Business Administration, ..."
+msgstr "مثال: الهندسة، التجارة، إدارة الأعمال..."
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
+msgid "eg. Sickness, Paid time off, Unpaid, ..."
+msgstr "مثال: مرضية، مدفوعة، غير مدفوعة..."
+
+#. module: hr_expense
+#: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_form
+msgid "for this expense. You may not be fully reimbursed!"
+msgstr "لهذا المصروف. قد لا تسترد المبلغ كاملًا!"
+
+#. module: hr_expense
+#: model_terms:ir.ui.view,arch_db:hr_expense.hr_expense_view_form
+msgid "with the same category, date, amount, and employee already exists."
+msgstr "بالفئة والتاريخ والمبلغ والموظف نفسها موجود بالفعل."

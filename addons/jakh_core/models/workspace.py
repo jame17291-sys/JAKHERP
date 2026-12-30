@@ -61,6 +61,8 @@ WRITE_DOWNS = 'jakh_resources.menu_returnable_writedowns'
 # project managers and Directors raise them, the plant team sources machines and stores source tools and items, and
 # planners follow them (critique 18: the site engineer's workspace gains the menu).
 EQUIPMENT_REQUESTS = 'jakh_resources.menu_equipment_requests'
+# Everybody may report a broken machine; the people on site need the menu for it.
+REPAIR_REQUESTS = 'maintenance.menu_m_request_form'
 # Plant & Equipment › Requests › Hire-ins (1 November 2026, plan E6): the plant team puts hired units on and off hire,
 # project managers follow their projects' hires and extend them, procurement and project accountants check the
 # supplier's bills against the days on hire, and planners see what is hired.
@@ -167,7 +169,7 @@ DEFAULT_WORKSPACES = {
                           'jakh_operations.menu_location_budgets', PRELIMS_RECOVERY, COMMERCIAL_ANALYSIS, NOTICE_CLAUSES) + _LETTERS,
     'site_engineer': ('jakh_operations.menu_purchase_requests', 'jakh_operations.menu_site_receipts',
                       'jakh_operations.menu_site_diaries', 'jakh_assurance.menu_snags', 'jakh_assurance.menu_cases',
-                      'jakh_assurance.menu_documents', EQUIPMENT_REQUESTS) + _CONTRACT_ADMIN,
+                      'jakh_assurance.menu_documents', EQUIPMENT_REQUESTS, REPAIR_REQUESTS) + _CONTRACT_ADMIN,
     'technical_engineer': ('jakh_estimate.menu_estimates', 'jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries',
                            'jakh_operations.menu_purchase_requests', EQUIPMENT_REQUESTS) + _CONTRACT_ADMIN,
     'storekeeper': _STORES + (RETURNABLES_ON_SITE, EQUIPMENT_REQUESTS, CUSTODY, DEMOBILISATION_RETURNS),
@@ -197,7 +199,7 @@ DEFAULT_WORKSPACES = {
                         'jakh_operations.menu_project_stock', 'jakh_operations.menu_project_stock_releases',
                         'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', 'jakh_operations.menu_actual_feeds',
                         'jakh_resources.menu_labour_charge', WHERE_IS, 'jakh_operations.menu_site_resources', RATE_CARDS,
-                        HIRE_CHARGES, DIARY_PLANT_HOURS, TRANSFERS, RETURNABLES_ON_SITE, WRITE_OFFS, EQUIPMENT_REQUESTS, HIRE_INS,
+                        HIRE_CHARGES, DIARY_PLANT_HOURS, TRANSFERS, RETURNABLES_ON_SITE, WRITE_OFFS, EQUIPMENT_REQUESTS, REPAIR_REQUESTS, HIRE_INS,
                         'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_core.menu_assurance',
                         PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS, PROCUREMENT_ANALYSIS, STORES_ANALYSIS, PLANT_ANALYSIS,
                         SUBCONTRACTS_ANALYSIS, 'jakh_portal.menu_client_responses', 'jakh_portal.menu_project_parties',

@@ -1,0 +1,217 @@
+[
+ {
+  "key": "approve",
+  "area": "everyone",
+  "topic": "approvals",
+  "roles": [
+   "director",
+   "cfo",
+   "project_manager"
+  ],
+  "menu": "jakh_core.menu_activities",
+  "title": [
+   "Approve or refuse a document",
+   "اعتماد مستند أو رفضه"
+  ],
+  "when": [
+   "When the bell shows that something waits for you.",
+   "عندما يظهر في التنبيهات ما ينتظرك."
+  ],
+  "shots": [
+   {
+    "person": "director",
+    "action": "jakh_core.action_approvals",
+    "steps": [
+     [
+      "css:.jakh-approvals-table tbody tr:nth-child(2) a",
+      "Press the name to read the document and its files.",
+      "اضغط الاسم لقراءة المستند وملفاته."
+     ],
+     [
+      "css:.jakh-approvals-table tbody tr:nth-child(2) .btn-primary",
+      "Press {} if all is right.",
+      "اضغط {} إذا كان كل شيء صحيحًا."
+     ],
+     [
+      "css:.jakh-approvals-table tbody tr:nth-child(2) .btn-outline-danger",
+      "Press {} if not, and write the reason. The person who sent it can read it.",
+      "اضغط {} إذا لم يكن كذلك واكتب السبب ليقرأه المرسل."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The next person is told, or the document goes on by itself.",
+   "يُبلَّغ الشخص التالي أو يتابع المستند مساره تلقائيًا."
+  ],
+  "help": [
+   [
+    "You will be away",
+    "Press Delegate while away and choose who decides for you.",
+    "ستكون غائبًا",
+    "اضغط التفويض أثناء الغياب واختر من يقرر عنك."
+   ],
+   [
+    "Return cannot be pressed",
+    "This document can only be approved or refused. Refuse it with a reason, and the person sends it again.",
+    "لا يمكن الضغط على إعادة",
+    "هذا المستند يُعتمد أو يُرفض فقط. ارفضه مع السبب ليُرسل من جديد."
+   ]
+  ]
+ },
+ {
+  "key": "hand-over",
+  "area": "everyone",
+  "topic": "approvals",
+  "roles": [
+   "director",
+   "cfo",
+   "project_manager"
+  ],
+  "menu": "jakh_core.menu_approval_delegations",
+  "title": [
+   "Let somebody approve while you are away",
+   "تفويض الاعتماد أثناء غيابك"
+  ],
+  "when": [
+   "Before leave or travel.",
+   "قبل الإجازة أو السفر."
+  ],
+  "shots": [
+   {
+    "person": "director",
+    "action": "jakh_core.action_approval_delegations",
+    "new": true,
+    "steps": [
+     [
+      "field:delegate_id",
+      "Make a new delegation and choose who {}.",
+      "أنشئ تفويضًا جديدًا واختر من {}."
+     ],
+     [
+      "field:date_from",
+      "Enter {} and {field:date_to}.",
+      "أدخل {} و{field:date_to}."
+     ],
+     [
+      "save",
+      "Save it.",
+      "احفظه."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "Approvals go to that person between the two dates and come back to you by themselves.",
+   "تذهب الاعتمادات إلى ذلك الشخص بين التاريخين ثم تعود إليك تلقائيًا."
+  ],
+  "help": []
+ },
+ {
+  "key": "timesheet",
+  "area": "everyone",
+  "topic": "labour",
+  "roles": [
+   "timekeeper",
+   "hr_manager"
+  ],
+  "menu": "hr_timesheet.timesheet_menu_activity_mine",
+  "title": [
+   "Enter hours of work",
+   "تسجيل ساعات العمل"
+  ],
+  "when": [
+   "Every day, before you leave.",
+   "كل يوم قبل المغادرة."
+  ],
+  "shots": [
+   {
+    "person": "timekeeper",
+    "action": "hr_timesheet.act_hr_timesheet_line",
+    "steps": [
+     [
+      "css:.o_list_button_add",
+      "Press {}.",
+      "اضغط {}."
+     ],
+     [
+      "column:project_id",
+      "Choose the {}, the {column:task_id} and the {column:jakh_wbs_id}.",
+      "اختر {} و{column:task_id} و{column:jakh_wbs_id}."
+     ],
+     [
+      "column:name",
+      "Write in {} what you did.",
+      "اكتب في {} ما قمت به."
+     ],
+     [
+      "column:unit_amount",
+      "Enter the {} in hours, for example 1:30.",
+      "أدخل {} بالساعات، مثل 1:30."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The hours wait for approval. After that they are charged to the project.",
+   "تنتظر الساعات الاعتماد، ثم تُحمَّل على المشروع."
+  ],
+  "help": []
+ },
+ {
+  "key": "claim-expense",
+  "area": "everyone",
+  "topic": "expenses",
+  "roles": [
+   "everyone"
+  ],
+  "menu": "hr_expense.menu_hr_expense_my_expenses_all",
+  "title": [
+   "Claim an expense",
+   "المطالبة بمصروف"
+  ],
+  "when": [
+   "When you paid for the company with your own money.",
+   "عندما تدفع عن الشركة من مالك."
+  ],
+  "shots": [
+   {
+    "person": "site_engineer",
+    "action": "hr_expense.hr_expense_actions_my_all",
+    "new": true,
+    "steps": [
+     [
+      "field:name",
+      "Make a new expense and write what it was for in {}.",
+      "أنشئ مصروفًا جديدًا واكتب غرضه في {}."
+     ],
+     [
+      "field:product_id",
+      "Choose the kind in {}.",
+      "اختر النوع في {}."
+     ],
+     [
+      "field:total_amount_currency",
+      "Enter the {} with VAT.",
+      "أدخل {} شاملًا الضريبة."
+     ],
+     [
+      "field:jakh_wbs_id",
+      "Choose the {} if it was for a project.",
+      "اختر {} إذا كان لمشروع."
+     ],
+     [
+      "button:action_submit",
+      "Attach the receipt and press {}.",
+      "أرفق الإيصال واضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "Your manager approves it and Finance pays you back.",
+   "يعتمده مديرك وتعيد المالية المبلغ إليك."
+  ],
+  "help": []
+ }
+]

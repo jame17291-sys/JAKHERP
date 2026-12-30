@@ -1,0 +1,211 @@
+[
+ {
+  "key": "add-tender",
+  "area": "sales",
+  "topic": "crm",
+  "roles": [
+   "tendering_manager",
+   "estimator"
+  ],
+  "menu": "jakh_estimate.menu_tender_register",
+  "title": [
+   "Enter a new tender",
+   "إدخال مناقصة جديدة"
+  ],
+  "when": [
+   "When a client invites you to price a job.",
+   "عندما يدعوك عميل لتسعير مشروع."
+  ],
+  "shots": [
+   {
+    "person": "estimator",
+    "action": "jakh_estimate.action_tender_register",
+    "new": true,
+    "steps": [
+     [
+      "css:.o_field_widget[name=name]",
+      "Make a new tender and write the name of the job.",
+      "أنشئ مناقصة جديدة واكتب اسم المشروع."
+     ],
+     [
+      "field:partner_id",
+      "Choose the client in {}.",
+      "اختر العميل في {}."
+     ],
+     [
+      "field:expected_revenue",
+      "Enter the value you expect in {}.",
+      "أدخل القيمة المتوقعة في {}."
+     ],
+     [
+      "field:date_deadline",
+      "Enter the last day in {}.",
+      "أدخل آخر يوم في {}."
+     ],
+     [
+      "button:action_jakh_bid",
+      "Press {} when the director agrees to price it.",
+      "اضغط {} عندما يوافق المدير على التسعير."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The tender is in the register and the estimator can start the BOQ estimate from it.",
+   "تظهر المناقصة في السجل ويمكن للمقدّر بدء تقدير جدول الكميات منها."
+  ],
+  "help": [
+   [
+    "You will not price it",
+    "Press the button “Decide not to bid” and give the reason. The list then shows why jobs were left.",
+    "لن تقدّم عرضًا",
+    "اضغط زر قرار عدم التقديم واذكر السبب ليظهر في السجل."
+   ]
+  ]
+ },
+ {
+  "key": "make-estimate",
+  "area": "sales",
+  "topic": "estimate",
+  "roles": [
+   "estimator",
+   "tendering_manager"
+  ],
+  "menu": "jakh_estimate.menu_boq_estimates",
+  "title": [
+   "Price a bill of quantities",
+   "تسعير جدول كميات"
+  ],
+  "when": [
+   "When you have decided to bid.",
+   "عندما تقرر تقديم عرض."
+  ],
+  "shots": [
+   {
+    "person": "estimator",
+    "action": "jakh_estimate.action_estimate",
+    "new": true,
+    "steps": [
+     [
+      "css:.o_field_widget[name=title]",
+      "Make a new estimate and give it the name of the tender.",
+      "أنشئ تقديرًا جديدًا وسمّه باسم المناقصة."
+     ],
+     [
+      "field:partner_id",
+      "Choose the {} and the {field:opportunity_id}.",
+      "اختر {} و{field:opportunity_id}."
+     ],
+     [
+      "button:action_boq_intake",
+      "Press {} to read the BOQ of the client from Excel.",
+      "اضغط {} لقراءة جدول كميات العميل من إكسل."
+     ],
+     [
+      "add:line_ids",
+      "Or type the items one by one with {}.",
+      "أو اكتب البنود واحدًا واحدًا عبر {}."
+     ]
+    ]
+   },
+   {
+    "person": "estimator",
+    "action": "jakh_estimate.action_estimate",
+    "model": "jakh.estimate",
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "steps": [
+     [
+      "css:.o_field_widget[name=line_ids] th[data-name=unit_cost]",
+      "Open an item and list its material, labour and equipment. Their total is the {}.",
+      "افتح بندًا واكتب مواده وعمالته ومعداته، ومجموعها هو {}."
+     ],
+     [
+      "tab:jakh_pricing_setup",
+      "On {} enter overhead, profit and the common costs.",
+      "في {} أدخل المصاريف العامة والربح والتكاليف المشتركة."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "After approval the prices are locked and you can make the quotation or the award from them.",
+   "بعد الاعتماد تُقفل الأسعار ويمكن إنشاء عرض السعر أو الترسية منها."
+  ],
+  "help": [
+   [
+    "The client changes the BOQ",
+    "Make a new version. The old one stays as it was sent.",
+    "غيّر العميل جدول الكميات",
+    "أنشئ إصدارًا جديدًا. ويبقى القديم كما أُرسل."
+   ]
+  ]
+ },
+ {
+  "key": "quotation",
+  "area": "sales",
+  "topic": "sales",
+  "roles": [
+   "tendering_manager",
+   "director"
+  ],
+  "menu": "sale.menu_sale_quotations",
+  "title": [
+   "Send a quotation",
+   "إرسال عرض سعر"
+  ],
+  "when": [
+   "For small work that does not need a full BOQ estimate.",
+   "للأعمال الصغيرة التي لا تحتاج إلى تقدير كامل."
+  ],
+  "shots": [
+   {
+    "person": "tendering_manager",
+    "action": "sale.action_quotations_with_onboarding",
+    "new": true,
+    "steps": [
+     [
+      "field:partner_id",
+      "Make a new quotation and choose the {}.",
+      "أنشئ عرضًا جديدًا واختر {}."
+     ],
+     [
+      "field:validity_date",
+      "Enter in {} how long the price is good.",
+      "أدخل في {} مدة سريان السعر."
+     ],
+     [
+      "add:order_line",
+      "Add the items with quantity and price.",
+      "أضف البنود مع الكمية والسعر."
+     ],
+     [
+      "button:action_quotation_send",
+      "Press {}.",
+      "اضغط {}."
+     ],
+     [
+      "button:action_confirm",
+      "When the client agrees, press {}.",
+      "عندما يوافق العميل اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The confirmed order can be invoiced and followed on a project.",
+   "يمكن فوترة الأمر المؤكد ومتابعته في مشروع."
+  ],
+  "help": []
+ }
+]

@@ -1,0 +1,1972 @@
+{
+ "ar": {
+  "labels": {
+   "add-employee-1": {
+    "field:mobile_phone": "الهاتف المحمول للعمل",
+    "field:name": "اسم الموظف"
+   },
+   "add-employee-2": {
+    "save": "الحفظ يدوياً",
+    "tab:payroll_information": "كشوف المرتبات",
+    "tab:personal_information": "شخصي",
+    "tab:work_information": "العمل"
+   },
+   "add-tender-1": {
+    "button:action_jakh_bid": "قرّر التقدم",
+    "css:.o_field_widget[name=name]": "",
+    "field:date_deadline": "إقفال متوقع",
+    "field:expected_revenue": "الإيرادات المتوقعة",
+    "field:partner_id": "جهة الاتصال"
+   },
+   "add-user-1": {
+    "button:action_preview": "مراجعة الصلاحيات الفعلية",
+    "field:login": "اسم الدخول",
+    "field:name": "الاسم الكامل",
+    "field:preset_id": "قالب الصلاحيات",
+    "field:project_scope": "الوصول إلى المشاريع",
+    "field:reason": "سبب تغيير الصلاحيات"
+   },
+   "approval-rule-1": {
+    "add:step_ids": "إضافة بند",
+    "field:amount_max": "حتى مبلغ",
+    "field:amount_min": "من مبلغ",
+    "field:document_model": "المستند",
+    "field:separate_submitter": "لا يعتمد مقدّم المستند",
+    "save": "الحفظ يدوياً"
+   },
+   "approve-1": {
+    "css:.jakh-approvals-table tbody tr:nth-child(2) .btn-outline-danger": "رفض",
+    "css:.jakh-approvals-table tbody tr:nth-child(2) .btn-primary": "اعتماد",
+    "css:.jakh-approvals-table tbody tr:nth-child(2) a": "Client-requested MEP changes"
+   },
+   "approve-leave-1": {
+    "button:action_approve": "موافقة",
+    "button:action_refuse": "رفض",
+    "column:employee_id": "الموظف"
+   },
+   "ask-inspection-1": {
+    "button:action_submit": "تقديم",
+    "field:due_date": "تاريخ الاستحقاق",
+    "field:inspection_activity": "نشاط العمل",
+    "field:inspection_itp_id": "خطة الفحص والاختبار",
+    "field:name": "الاسم",
+    "field:project_id": "المشروع",
+    "field:wbs_id": "هيكل تجزئة العمل"
+   },
+   "ask-leave-1": {
+    "field:name": "الوصف",
+    "field:request_date_from": "التواريخ",
+    "field:work_entry_type_id": "نوع الإجازة",
+    "save": "الحفظ يدوياً"
+   },
+   "ask-machine-1": {
+    "add:line_ids": "إضافة بند",
+    "button:action_submit": "تقديم",
+    "field:project_id": "المشروع",
+    "field:reason": "الغرض منه",
+    "field:required_date": "مطلوب في الموقع",
+    "field:wbs_id": "بند هيكل تجزئة العمل"
+   },
+   "ask-quotes-1": {
+    "add:order_line": "إضافة منتج",
+    "button:action_rfq_send": "إرسال طلب عرض سعر",
+    "field:date_order": "الموعد النهائي للطلب",
+    "field:partner_id": "المورد"
+   },
+   "ask-quotes-2": {
+    "button:action_purchase_comparison": "مقارنة السعر",
+    "button:button_confirm": "تأكيد الطلب"
+   },
+   "bank-check-1": {
+    "css:.o_kanban_record:has(#all_transactions_btn)": "البنك إعداد البنك المعاملات الرصيد 32,256,092.97 AED"
+   },
+   "bank-check-2": {
+    "column:amount_company_currency_signed": "مبلغ",
+    "search": "بحث..."
+   },
+   "budget-line-1": {
+    "add:budget_line_ids": "إضافة بند",
+    "button:action_release": "اعتماد هيكل تجزئة العمل",
+    "field:code": "رمز",
+    "field:name": "الاسم",
+    "field:project_id": "المشروع"
+   },
+   "change-budget-1": {
+    "button:action_submit": "تقديم التعديل",
+    "field:proposed_budget": "الميزانية المقترحة",
+    "field:reason": "السبب",
+    "field:wbs_id": "هيكل تجزئة العمل"
+   },
+   "check-goods-1": {
+    "button:action_complete": "إكمال الفحص",
+    "css:.o_field_widget[name=line_ids] th[data-name=answer]": "نعم أو لا",
+    "field:evidence_ids": "الصور والشهادات",
+    "field:rejected_quantity": "مرفوض"
+   },
+   "claim-expense-1": {
+    "button:action_submit": "إرسال",
+    "field:jakh_wbs_id": "بند هيكل تجزئة عمل المشروع",
+    "field:name": "الوصف",
+    "field:product_id": "المنتج",
+    "field:total_amount_currency": "الإجمالي"
+   },
+   "client-certificate-1": {
+    "button:action_prepare_lines": "إعداد جدول الكميات التراكمي",
+    "button:action_submit": "تقديم القياس",
+    "css:.o_field_widget[name=line_ids]": "بند جدول الكميات طريقة القياس الكمية التراكمية الكمية المقترحة يحتاج إلى أمر تغيير إضافة بند ​ ​ ​",
+    "field:contract_id": "العقد"
+   },
+   "close-month-1": {
+    "css:.o_filter_menu .dropdown-item": "غير مُرحل"
+   },
+   "close-month-2": {
+    "button:action_apply": "حفظ تواريخ الإقفال",
+    "field:purchase_lock_date": "تاريخ إقفال المشتريات",
+    "field:reason": "مثال: أُقفل الربع الثالث وروجع",
+    "field:sale_lock_date": "تاريخ إقفال المبيعات",
+    "field:tax_lock_date": "تاريخ إقفال الإقرار الضريبي"
+   },
+   "close-month-3": {
+    "button:action_generate": "إنشاء من دفتر الأستاذ المرحّل",
+    "button:action_print_pdf": "ملف PDF بشعار الشركة",
+    "field:date_from": "من تاريخ",
+    "field:report_type": "نوع التقرير"
+   },
+   "count-stock-1": {
+    "button:action_apply_all": "تطبيق الكل",
+    "column:inventory_diff_quantity": "الفرق",
+    "column:inventory_quantity": "معدود",
+    "column:quantity": "الكمية في اليد"
+   },
+   "credit-note-1": {
+    "button:action_reverse": "إشعار دائن",
+    "css:.o_form_statusbar summary": "التصحيحات"
+   },
+   "credit-note-2": {
+    "button:refund_moves": "عكس",
+    "field:date": "تاريخ الانعكاس",
+    "field:reason": "السبب المعروض على الإشعار الدائن"
+   },
+   "credit-note-3": {
+    "button:action_post": "تأكيد",
+    "tab:invoice_tab": "بنود الفاتورة"
+   },
+   "cure-unit-1": {
+    "button:action_record": "تسجيل",
+    "column:reference": "تقرير المختبر",
+    "column:strength": "المقاومة (ميغاباسكال)"
+   },
+   "cure-unit-2": {
+    "button:action_strip": "أُخرجت من القالب",
+    "field:strip_from": "يمكن خروجها من القالب من",
+    "tab:temperatures": "درجات الحرارة"
+   },
+   "cutting-plan-1": {
+    "add:piece_ids": "إضافة بند",
+    "field:keep_mm": "الاحتفاظ ببقايا القص من (مم)",
+    "field:kerf_mm": "سماكة شفرة المنشار (مم)",
+    "field:kind": "القضبان والمقاطع",
+    "field:product_id": "المواد",
+    "field:title": "مثال: إطارات الطابق 2",
+    "save": "الحفظ يدوياً"
+   },
+   "cutting-plan-2": {
+    "button:action_cut": "تم القص حسب الخطة",
+    "tab:pieces": "القطع"
+   },
+   "failed-unit-1": {
+    "field:deviation": "الاختلاف عن المخطط",
+    "field:lot_id": "دفعة الإنتاج",
+    "field:reason": "سبب إمكانية استخدامها",
+    "field:release_id": "إذن التصنيع",
+    "save": "الحفظ يدوياً"
+   },
+   "final-settlement-1": {
+    "button:action_prepare": "احسب وأرسل للاعتماد",
+    "field:employee_id": "الموظف",
+    "field:end_date": "ينتهي العقد في",
+    "field:notice_days_unworked": "أيام الإشعار غير المعمول بها"
+   },
+   "fixed-asset-1": {
+    "button:action_confirm": "تأكيد وبناء الجدول",
+    "field:accumulated_account_id": "حساب مجمع الإهلاك",
+    "field:acquisition_value": "التكلفة",
+    "field:asset_account_id": "حساب الأصل",
+    "field:equipment_id": "الآلة",
+    "field:expense_account_id": "حساب مصروف الإهلاك",
+    "field:salvage_value": "القيمة المتبقية",
+    "field:useful_life_months": "العمر الإنتاجي (شهر)"
+   },
+   "fixed-asset-2": {
+    "button:action_prepare_entries_button": "إعداد القيود المستحقة",
+    "tab:schedule": "جدول الإهلاك"
+   },
+   "follow-deliveries-1": {
+    "button:action_view_picking": "1 الإيصال",
+    "css:.o_field_widget[name=order_line] th[data-name=qty_received]": "تم الاستلام",
+    "field:date_planned": "الوصول المتوقع",
+    "field:receipt_status": "حالة الاستلام"
+   },
+   "hand-over-1": {
+    "field:date_from": "من",
+    "field:date_to": "إلى",
+    "field:delegate_id": "يعتمد بدلاً منه",
+    "save": "الحفظ يدوياً"
+   },
+   "health-check-1": {
+    "button:action_request_run": "بدء الفحص",
+    "row:0": "-"
+   },
+   "import-data-1": {
+    "button:action_download_template": "تنزيل قالب إكسل",
+    "css:.o_field_widget[name=upload]": "Upload your file",
+    "field:include_existing": "تضمين السجلات الموجودة"
+   },
+   "incident-1": {
+    "button:action_submit": "تقديم",
+    "field:description": "",
+    "field:kind": "النوع",
+    "field:name": "الاسم",
+    "field:project_id": "المشروع",
+    "field:severity": "درجة الخطورة"
+   },
+   "inspect-batch-1": {
+    "button:action_complete": "إكمال الفحص",
+    "css:.o_field_widget[name=line_ids]": "السؤال مقبول نعم أو لا القيمة المقاسة أداة القياس إجابة مكتوبة المعيار أو البند النتيجة Difference between the diagonals ≤ 3 mm 0.00 Example limit, drawing GT-01 مفتوح Welds complete and ground flush نعم مفتوح ​ ​",
+    "field:rejected_quantity": "مرفوض"
+   },
+   "inspect-batch-2": {
+    "button:action_inspect": "فحص دفعة الإنتاج",
+    "button:action_release": "الإفراج عن الدفعة المفحوصة"
+   },
+   "install-unit-1": {
+    "button:action_accept": "تأكيد الاستلام بالموقع",
+    "button:action_installation": "تسجيل التركيب",
+    "field:acceptance": "مرجع فحص الموقع"
+   },
+   "invoice-certificate-1": {
+    "button:action_create_invoice": "إنشاء مسودة فاتورة",
+    "status:approved": "معتمد"
+   },
+   "invoice-certificate-2": {
+    "button:action_post": "تأكيد",
+    "field:invoice_date": "تاريخ الفاتورة",
+    "tab:invoice_tab": "بنود الفاتورة"
+   },
+   "invoice-certificate-3": {
+    "button:action_invoice_sent": "إرسال",
+    "button:action_print_pdf": "طباعة"
+   },
+   "issue-material-1": {
+    "button:action_prepare_issue": "حجز / فتح صرف المخزون",
+    "button:action_prepare_shortage": "إعداد طلب شراء للعجز",
+    "field:available_quantity": "الكمية المتاحة",
+    "field:remaining_quantity": "الكمية المتبقية"
+   },
+   "issue-material-2": {
+    "button:button_validate": "تصديق",
+    "cell:move_ids.quantity.0": "الكمية"
+   },
+   "journal-entry-1": {
+    "button:action_post": "ترحيل",
+    "cell:line_ids.account_id.0": "الحساب",
+    "cell:line_ids.credit.1": "الدائن",
+    "cell:line_ids.debit.0": "المدين",
+    "field:date": "تاريخ المحاسبة",
+    "field:ref": "الرقم المرجعي"
+   },
+   "letter-1": {
+    "button:action_register": "تسجيل الآن",
+    "field:direction": "الاتجاه",
+    "field:due_date": "موعد الرد",
+    "field:party_id": "المرسل أو المراجع",
+    "field:project_id": "المشروع",
+    "field:responsible_id": "المسؤول عن الإجراء",
+    "field:source_reference": "المرجع الأصلي",
+    "field:subject": "الموضوع"
+   },
+   "make-estimate-1": {
+    "add:line_ids": "إضافة بند",
+    "button:action_boq_intake": "استيراد ملفات جدول الكميات",
+    "css:.o_field_widget[name=title]": "",
+    "field:opportunity_id": "الفرصة",
+    "field:partner_id": "العميل"
+   },
+   "make-estimate-2": {
+    "button:action_submit": "تقديم للاعتماد",
+    "css:.o_field_widget[name=line_ids] th[data-name=unit_cost]": "تكلفة الوحدة المباشرة",
+    "tab:jakh_pricing_setup": "إعداد التسعير"
+   },
+   "move-machine-1": {
+    "add:line_ids": "إضافة بند",
+    "button:action_submit": "تقديم للموافقة",
+    "field:from_project_id": "من المشروع",
+    "field:planned_at": "الوصول المخطط",
+    "field:to_project_id": "إلى المشروع",
+    "field:transport_charge_to": "النقل محمَّل على",
+    "field:transport_mode": "نقل"
+   },
+   "move-stock-1": {
+    "add:move_ids": "إضافة منتج",
+    "button:button_validate": "تصديق",
+    "field:location_dest_id": "الموقع الوجهة",
+    "field:location_id": "الموقع المصدري"
+   },
+   "ncr-1": {
+    "button:action_submit": "تقديم",
+    "field:description": "",
+    "field:due_date": "تاريخ الاستحقاق",
+    "field:name": "الاسم",
+    "field:project_id": "المشروع",
+    "field:responsible_id": "المسؤول",
+    "field:severity": "درجة الخطورة",
+    "field:wbs_id": "هيكل تجزئة العمل"
+   },
+   "pay-supplier-1": {
+    "button:action_register_payment": "الدفع",
+    "field:invoice_date_due": "تاريخ الاستحقاق"
+   },
+   "pay-supplier-2": {
+    "button:action_create_payments": "إنشاء عملية الدفع",
+    "field:amount": "مبلغ",
+    "field:communication": "بيان",
+    "field:journal_id": "دفتر اليومية",
+    "field:payment_date": "تاريخ الدفع"
+   },
+   "permit-1": {
+    "button:action_submit": "تقديم",
+    "field:description": "",
+    "field:name": "الاسم",
+    "field:permit_end": "نهاية التصريح",
+    "field:permit_start": "بداية التصريح",
+    "field:project_id": "المشروع"
+   },
+   "quotation-1": {
+    "add:order_line": "إضافة بند",
+    "button:action_confirm": "تأكيد",
+    "button:action_quotation_send": "إرسال",
+    "field:partner_id": "العميل",
+    "field:validity_date": "تاريخ الانتهاء"
+   },
+   "receive-goods-1": {
+    "button:button_validate": "تصديق",
+    "cell:move_ids.quantity.0": "الكمية",
+    "field:origin": "المستند المصدر"
+   },
+   "receive-goods-2": {
+    "css:.modal-footer .btn-primary": "إنشاء طلب متأخر"
+   },
+   "receive-payment-1": {
+    "button:action_register_payment": "الدفع",
+    "field:partner_id": "العميل"
+   },
+   "receive-payment-2": {
+    "button:action_create_payments": "إنشاء عملية الدفع",
+    "field:amount": "مبلغ",
+    "field:payment_date": "تاريخ الدفع",
+    "field:payment_difference_handling": "اتركها مفتوحة"
+   },
+   "rejected-goods-1": {
+    "button:action_propose": "طلب الاعتماد",
+    "field:cause": "سبب الرفض",
+    "field:decision": "القرار",
+    "field:decision_reason": "سبب القرار"
+   },
+   "release-batch-1": {
+    "button:action_submit": "إرسال للمراجعة الهندسية",
+    "field:bom_id": "قائمة المواد",
+    "field:demand_id": "طلب التصنيع",
+    "field:height_mm": "الارتفاع (مم)",
+    "field:mark": "رمز اللوح",
+    "field:revision_id": "مخطط التنفيذ",
+    "field:specification": "المقطع أو الخلطة أو التشطيب أو النظام",
+    "field:trade": "التخصص",
+    "field:width_mm": "العرض (مم)",
+    "tab:criteria": "معايير القبول"
+   },
+   "release-batch-2": {
+    "button:action_approve": "اعتماد وبدء التصنيع"
+   },
+   "renew-document-1": {
+    "button:action_done": "تم التجديد",
+    "css:.o_field_widget[name=step_ids]": "الخطوة تم نفّذه نُفّذ في Tell the employee that the passport needs renewing Attach the renewed document to the employee إضافة بند ​",
+    "field:document": "المستند",
+    "field:employee_id": "الموظف",
+    "field:expiry_date": "ينتهي في",
+    "field:new_expiry_date": "تاريخ الانتهاء الجديد"
+   },
+   "report-breakdown-1": {
+    "css:.o_field_widget[name=name]": "",
+    "field:equipment_id": "المعدات",
+    "field:schedule_date": "التاريخ المخطط",
+    "save": "الحفظ يدوياً",
+    "tab:jakh_parts": "قطع الغيار"
+   },
+   "requisition-1": {
+    "cell:line_ids.product_id.0": "الصنف",
+    "column:line_ids.quantity": "الكمية",
+    "field:material_plan_reference": "مرجع خطة المواد",
+    "field:project_id": "المشروع",
+    "field:required_date": "تاريخ الحاجة",
+    "field:wbs_id": "هيكل تجزئة العمل"
+   },
+   "requisition-2": {
+    "button:action_submit": "تقديم الكميات",
+    "cell:cost_ids.unit_price.0": "سعر الوحدة",
+    "field:supplier_id": "المورد"
+   },
+   "requisition-3": {
+    "button:action_approve": "اعتماد حجز الميزانية"
+   },
+   "requisition-4": {
+    "button:action_release": "إنشاء أمر شراء"
+   },
+   "return-material-1": {
+    "button:action_submit": "تقديم الإرجاع للاعتماد",
+    "field:issue_move_id": "حركة الصرف الأصلية",
+    "field:quantity": "الكمية"
+   },
+   "return-to-supplier-1": {
+    "button:action_return": "إرجاع"
+   },
+   "return-to-supplier-2": {
+    "button:button_validate": "تصديق",
+    "cell:move_ids.product_uom_qty.0": "الطلب"
+   },
+   "reverse-certificate-1": {
+    "button:action_reverse": "إشعار دائن",
+    "css:.o_form_statusbar summary": "التصحيحات"
+   },
+   "reverse-certificate-2": {
+    "button:action_post": "تأكيد"
+   },
+   "reverse-certificate-3": {
+    "button:action_confirm_reversal": "تأكيد الإشعار الدائن"
+   },
+   "review-expense-1": {
+    "button:action_approve": "موافقة",
+    "field:jakh_wbs_id": "بند هيكل تجزئة عمل المشروع",
+    "field:total_amount_currency": "الإجمالي"
+   },
+   "review-expense-2": {
+    "css:.o-form-buttonbox .oe_stat_button": "قيد اليومية"
+   },
+   "review-expense-3": {
+    "button:action_post": "تأكيد"
+   },
+   "rfi-1": {
+    "css:.o_field_widget[name=question]": "",
+    "css:.o_field_widget[name=subject]": "",
+    "field:discipline_id": "التخصص",
+    "field:project_id": "المشروع",
+    "field:proposed_solution": "مقترح المقاول",
+    "field:required_by": "الرد مطلوب بحلول",
+    "save": "الحفظ يدوياً"
+   },
+   "run-payroll-1": {
+    "button:action_precheck": "فحص قبل الإعداد",
+    "button:action_prepare": "إعداد كشوف الرواتب",
+    "css:.o_field_widget[name=line_ids]": "اسم الموظف الأساسي البدلات العمل الإضافي الإجمالي الخصومات الصافي مستثنى من نظام حماية الأجور الدفع تاريخ الدفع ​ ​ ​ ​",
+    "field:month": "الشهر"
+   },
+   "run-payroll-2": {
+    "button:action_approve": "اعتماد الرواتب"
+   },
+   "schedule-report-1": {
+    "field:frequency": "التكرار",
+    "field:name": "الاسم",
+    "field:next_run_on": "تاريخ التشغيل التالي",
+    "field:project_id": "المشروع",
+    "field:report_type": "نوع التقرير",
+    "save": "الحفظ يدوياً"
+   },
+   "scrap-stock-1": {
+    "button:action_scrap": "تأكيد",
+    "field:product_id": "المنتج",
+    "field:quantity": "الكمية",
+    "field:scrap_reason_tag_ids": "سبب التحويل إلى مخلفات تصنيع"
+   },
+   "send-out-work-1": {
+    "button:action_custody": "إرسال إلى مقاول باطن"
+   },
+   "send-out-work-2": {
+    "button:action_send": "إرسال",
+    "field:due_on": "تاريخ الإعادة المطلوب",
+    "field:partner_id": "مقاول الباطن",
+    "field:quantity": "الكمية",
+    "field:reference": "سند تسليم الإرسال",
+    "field:work": "العمل المطلوب"
+   },
+   "site-diary-1": {
+    "add:manpower_line_ids": "إضافة بند",
+    "field:project_id": "المشروع",
+    "field:temperature": "أعلى درجة حرارة (°م)",
+    "field:weather": "الطقس"
+   },
+   "site-diary-2": {
+    "button:action_submit": "تقديم",
+    "tab:photos": "الصور",
+    "tab:work": "الأعمال والأحداث"
+   },
+   "site-request-1": {
+    "button:action_submit": "تقديم طلب المواد",
+    "field:product_id": "الصنف",
+    "field:project_id": "المشروع",
+    "field:quantity": "الكمية",
+    "field:required_date": "تاريخ الحاجة"
+   },
+   "snag-1": {
+    "field:due_date": "تاريخ الاستحقاق",
+    "field:location_id": "الموقع",
+    "field:name": "مثال: بلاطة متشققة، بهو الطابق الثاني",
+    "field:photo_before_ids": "الصور قبل الإصلاح",
+    "field:project_id": "المشروع",
+    "field:responsible_partner_id": "الجهة المسؤولة",
+    "save": "الحفظ يدوياً"
+   },
+   "subcontract-certificate-1": {
+    "button:action_submit": "تقديم المستخلص",
+    "field:available_quantity": "صافي الكمية المعتمدة",
+    "field:net_before_tax": "الصافي قبل الضريبة",
+    "field:quantity": "الكمية",
+    "field:recovery_amount": "مبلغ الاسترداد",
+    "field:retention_amount": "مبلغ المحتجزات",
+    "field:service_entry_id": "محضر قبول الأعمال"
+   },
+   "subcontract-work-1": {
+    "button:action_submit": "إرسال مستخلص الخدمات",
+    "field:purchase_line_id": "بند أمر الشراء",
+    "field:quantity": "الكمية",
+    "field:service_date": "تاريخ الخدمة"
+   },
+   "supplier-bill-1": {
+    "new": "جديد"
+   },
+   "supplier-bill-2": {
+    "field:partner_id": "المورد",
+    "field:purchase_vendor_bill_id": "الإكمال التلقائي"
+   },
+   "supplier-bill-3": {
+    "button:action_post": "تأكيد",
+    "field:invoice_date": "تاريخ الفاتورة",
+    "field:ref": "الرقم المرجعي للفاتورة",
+    "tab:invoice_tab": "بنود الفاتورة"
+   },
+   "supplier-bill-4": {
+    "button:action_view_source_purchase_orders": "P00061 المشتريات"
+   },
+   "supplier-recall-1": {
+    "button:action_raise": "حجز",
+    "field:lot_ids": "الدفعات المستدعاة",
+    "field:reason": "موضع الخلل",
+    "field:reference": "إشعار المورد",
+    "field:supplier_id": "المورد"
+   },
+   "timesheet-1": {
+    "column:jakh_wbs_id": "هيكل تجزئة العمل",
+    "column:name": "الوصف",
+    "column:project_id": "المشروع",
+    "column:task_id": "المهمة",
+    "column:unit_amount": "الوقت المقضي",
+    "css:.o_list_button_add": "جديد"
+   },
+   "tool-service-1": {
+    "field:code": "الرقم",
+    "field:kind": "النوع",
+    "field:life": "العمر المتوقع (عدد الاستخدامات)",
+    "field:service_days": "الصيانة بعد (أيام)",
+    "field:service_every": "الصيانة بعد (عدد الاستخدامات)",
+    "field:workcenter_id": "مركز العمل",
+    "save": "الحفظ يدوياً"
+   },
+   "trace-lot-1": {
+    "button:action_lot_open_quants": "الموقع",
+    "css:.o-form-buttonbox button:not([name=action_lot_open_quants]):not([name=action_lot_open_transfers]):last-of-type": "إمكانية التتبع",
+    "field:product_id": "المنتج"
+   },
+   "variation-1": {
+    "field:contract_id": "العقد",
+    "field:date": "مستلم",
+    "field:origin": "الأصل",
+    "field:project_id": "المشروع",
+    "field:reference": "المرجع",
+    "field:rom_cost": "التكلفة التقديرية الأولية",
+    "field:rom_revenue": "القيمة التقديرية الأولية",
+    "field:title": "العنوان",
+    "save": "الحفظ يدوياً"
+   },
+   "vat-summary-1": {
+    "css:.o_pivot tbody tr:nth-child(3) th": "ب. دبي",
+    "css:.o_pivot_download": "تنزيل xlsx",
+    "search": "بحث..."
+   },
+   "waste-transfer-1": {
+    "field:carrier_id": "الناقل المستلم",
+    "field:manifest": "رقم سند النقل",
+    "field:mass_kg": "الوزن الصافي (كجم)",
+    "field:permit": "مرجع تصريح الناقل",
+    "field:permit_until": "التصريح ساري حتى",
+    "field:route": "وجهة المخلفات",
+    "field:stream": "نوع المخلفات",
+    "save": "الحفظ يدوياً"
+   },
+   "workshop-work-1": {
+    "css:.jakh-workshop-centre select": "Casting bed Finishing and crane Saw Welding bay",
+    "css:.jakh-workshop-row": "Cast the panel جاهز [WP-PANEL] Precast boundary wall panel 3.0 × 2.0 m · 2 الوحدات JSD/MO/00002 · Silver Palm Boundary Walls and Gates"
+   },
+   "workshop-work-2": {
+    "css:.jakh-workshop-buttons .btn-primary": "إنهاء",
+    "css:.jakh-workshop-buttons .btn-success, .jakh-workshop-buttons .btn-warning": "ابدأ",
+    "css:.jakh-workshop-tool select": "لا يوجد [M-01] Wall panel steel mould 3.0 × 2.0 m · يحمل وحدة قيد المعالجة [M-03] Wall panel steel mould 3.0 × 2.0 m, second"
+   }
+  },
+  "menus": {
+   "add-employee": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "الإدارة"
+   ],
+   "add-tender": [
+    "المبيعات والمناقصات",
+    "المناقصات والتقدير",
+    "سجل المناقصات"
+   ],
+   "add-user": [
+    "الإعدادات والإدارة",
+    "المستخدمون والصلاحيات",
+    "إضافة مستخدم"
+   ],
+   "approval-rule": [
+    "الإعدادات والإدارة",
+    "الاعتمادات",
+    "قواعد الاعتماد"
+   ],
+   "approve": [
+    "عملي",
+    "اعتماداتي"
+   ],
+   "approve-leave": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "الإدارة",
+    "الإجازات"
+   ],
+   "ask-inspection": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "طلبات فحص الأعمال (WIR)"
+   ],
+   "ask-leave": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "وقتي",
+    "أيام الإجازة"
+   ],
+   "ask-machine": [
+    "الآليات والمعدات",
+    "الطلبات",
+    "طلبات المعدات والأدوات"
+   ],
+   "ask-quotes": [
+    "المشتريات",
+    "الشراء",
+    "الطلبات",
+    "طلبات عروض الأسعار"
+   ],
+   "bank-check": [
+    "المالية والمحاسبة",
+    "لوحة البيانات"
+   ],
+   "budget-line": [
+    "المشاريع",
+    "هيكل تجزئة العمل والميزانيات"
+   ],
+   "change-budget": [
+    "المشاريع",
+    "هيكل تجزئة العمل والميزانيات",
+    "تعديلات الميزانية"
+   ],
+   "check-goods": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "فحوص الجودة"
+   ],
+   "claim-expense": [
+    "الأفراد والموارد البشرية",
+    "المصروفات والتعويضات",
+    "نفقاتي",
+    "نفقاتي"
+   ],
+   "client-certificate": [
+    "الشؤون التجارية",
+    "مستخلصات الدفع"
+   ],
+   "close-month": [
+    "المالية والمحاسبة",
+    "التهيئة",
+    "تواريخ الإقفال"
+   ],
+   "count-stock": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التعديلات",
+    "الجرد المادي"
+   ],
+   "credit-note": [
+    "المالية والمحاسبة",
+    "الموردين",
+    "الفواتير"
+   ],
+   "cure-unit": [
+    "المشاريع",
+    "الورشة",
+    "المعالجة"
+   ],
+   "cutting-plan": [
+    "المشاريع",
+    "الورشة",
+    "خطط القص"
+   ],
+   "failed-unit": [
+    "المشاريع",
+    "الورشة",
+    "الوحدات المقبولة كما هي"
+   ],
+   "final-settlement": [
+    "الأفراد والموارد البشرية",
+    "التسويات النهائية"
+   ],
+   "fixed-asset": [
+    "المالية والمحاسبة",
+    "المحاسبة",
+    "الأصول الثابتة"
+   ],
+   "follow-deliveries": [
+    "المشتريات",
+    "الشراء",
+    "الطلبات",
+    "أوامر الشراء"
+   ],
+   "hand-over": [
+    "عملي",
+    "التفويضات"
+   ],
+   "health-check": [
+    "التقارير",
+    "التدقيق وجودة البيانات",
+    "فحص السلامة"
+   ],
+   "import-data": [
+    "الإنتاجية",
+    "مركز التهيئة والبيانات",
+    "ملف التطبيق"
+   ],
+   "incident": [
+    "الموقع والجودة والسلامة",
+    "الصحة والسلامة والبيئة (HSE)",
+    "حوادث الصحة والسلامة والبيئة"
+   ],
+   "inspect-batch": [
+    "المشاريع",
+    "الورشة",
+    "فحوص الورشة"
+   ],
+   "install-unit": [
+    "المشاريع",
+    "أذونات التصنيع"
+   ],
+   "invoice-certificate": [
+    "الشؤون التجارية",
+    "مستخلصات الدفع"
+   ],
+   "issue-material": [
+    "المخازن والمخزون",
+    "مواد الموقع وعمليات الصرف"
+   ],
+   "journal-entry": [
+    "المالية والمحاسبة",
+    "المحاسبة",
+    "المعاملات",
+    "قيود اليومية"
+   ],
+   "letter": [
+    "إدارة العقود",
+    "مراسلات المشروع"
+   ],
+   "make-estimate": [
+    "المبيعات والمناقصات",
+    "المناقصات والتقدير",
+    "دراسات جداول الكميات"
+   ],
+   "move-machine": [
+    "الآليات والمعدات",
+    "الطلبات",
+    "النقل بين المواقع"
+   ],
+   "move-stock": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التحويلات",
+    "داخلي"
+   ],
+   "ncr": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "تقارير عدم المطابقة (NCR)"
+   ],
+   "pay-supplier": [
+    "المالية والمحاسبة",
+    "الموردين",
+    "الفواتير"
+   ],
+   "permit": [
+    "الموقع والجودة والسلامة",
+    "الصحة والسلامة والبيئة (HSE)",
+    "تصاريح العمل (PTW)"
+   ],
+   "quotation": [
+    "المبيعات والمناقصات",
+    "المبيعات",
+    "الطلبات",
+    "عروض الأسعار"
+   ],
+   "receive-goods": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التحويلات",
+    "الإيصالات"
+   ],
+   "receive-payment": [
+    "المالية والمحاسبة",
+    "العملاء",
+    "فواتير العملاء"
+   ],
+   "rejected-goods": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "البضاعة المرفوضة"
+   ],
+   "release-batch": [
+    "المشاريع",
+    "أذونات التصنيع"
+   ],
+   "renew-document": [
+    "الأفراد والموارد البشرية",
+    "تجديد المستندات",
+    "التجديدات"
+   ],
+   "report-breakdown": [
+    "الآليات والمعدات",
+    "الصيانة",
+    "الصيانة",
+    "طلبات الصيانة"
+   ],
+   "requisition": [
+    "المشتريات",
+    "طلبات شراء المشاريع"
+   ],
+   "return-material": [
+    "المخازن والمخزون",
+    "إرجاع المواد"
+   ],
+   "return-to-supplier": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التحويلات",
+    "الإيصالات"
+   ],
+   "reverse-certificate": [
+    "المالية والمحاسبة",
+    "العملاء",
+    "فواتير العملاء"
+   ],
+   "review-expense": [
+    "الأفراد والموارد البشرية",
+    "المصروفات والتعويضات",
+    "نفقاتي",
+    "النفقات المطلوب معالجتها"
+   ],
+   "rfi": [
+    "إدارة العقود",
+    "طلبات الاستفسار (RFI)"
+   ],
+   "run-payroll": [
+    "الأفراد والموارد البشرية",
+    "الرواتب"
+   ],
+   "schedule-report": [
+    "التقارير",
+    "التقارير المجدولة"
+   ],
+   "scrap-stock": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التعديلات",
+    "مخلفات التصنيع"
+   ],
+   "send-out-work": [
+    "المشاريع",
+    "الورشة",
+    "أعمال لدى مقاولي الباطن"
+   ],
+   "site-diary": [
+    "الموقع والجودة والسلامة",
+    "يوميات الموقع"
+   ],
+   "site-request": [
+    "المخازن والمخزون",
+    "مواد الموقع وعمليات الصرف"
+   ],
+   "snag": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "الملاحظات والعيوب"
+   ],
+   "subcontract-certificate": [
+    "عقود الباطن",
+    "مالية مقاولي الباطن",
+    "مستخلصات الموردين"
+   ],
+   "subcontract-work": [
+    "عقود الباطن",
+    "إدخالات خدمات المقاولين الفرعيين"
+   ],
+   "supplier-bill": [
+    "المالية والمحاسبة",
+    "الموردين",
+    "الفواتير"
+   ],
+   "supplier-recall": [
+    "المشاريع",
+    "الورشة",
+    "استدعاءات الموردين"
+   ],
+   "timesheet": [
+    "المشاريع",
+    "الجداول الزمنية",
+    "الجداول الزمنية",
+    "جداولي الزمنية"
+   ],
+   "tool-service": [
+    "المشاريع",
+    "الورشة",
+    "القوالب والأدوات"
+   ],
+   "trace-lot": [
+    "المخازن والمخزون",
+    "المخزون",
+    "المنتجات",
+    "أرقام المجموعات / الأرقام التسلسلية"
+   ],
+   "variation": [
+    "الشؤون التجارية",
+    "أحداث التغيير"
+   ],
+   "vat-summary": [
+    "التقارير",
+    "العقود والتدفقات النقدية",
+    "ملخص ضريبة القيمة المضافة حسب خانة الإقرار"
+   ],
+   "waste-transfer": [
+    "المشاريع",
+    "الإتلاف والمخلفات",
+    "عمليات نقل المخلفات"
+   ],
+   "workshop-work": [
+    "المشاريع",
+    "الورشة",
+    "شاشة الورشة"
+   ]
+  }
+ },
+ "en": {
+  "labels": {
+   "add-employee-1": {
+    "field:mobile_phone": "Work Mobile",
+    "field:name": "Employee's Name (e.g. John Doe, ...)"
+   },
+   "add-employee-2": {
+    "save": "Save manually",
+    "tab:payroll_information": "Payroll",
+    "tab:personal_information": "Personal",
+    "tab:work_information": "Work"
+   },
+   "add-tender-1": {
+    "button:action_jakh_bid": "Decide to bid",
+    "css:.o_field_widget[name=name]": "",
+    "field:date_deadline": "Expected Closing",
+    "field:expected_revenue": "Expected Revenue",
+    "field:partner_id": "Contact"
+   },
+   "add-user-1": {
+    "button:action_preview": "Review Effective Access",
+    "field:login": "Login",
+    "field:name": "Full name",
+    "field:preset_id": "Access preset",
+    "field:project_scope": "Project access",
+    "field:reason": "Reason for access change"
+   },
+   "approval-rule-1": {
+    "add:step_ids": "Add a line",
+    "field:amount_max": "Up to amount",
+    "field:amount_min": "From amount",
+    "field:document_model": "Document",
+    "field:separate_submitter": "Submitter cannot approve",
+    "save": "Save manually"
+   },
+   "approve-1": {
+    "css:.jakh-approvals-table tbody tr:nth-child(2) .btn-outline-danger": "Reject",
+    "css:.jakh-approvals-table tbody tr:nth-child(2) .btn-primary": "Approve",
+    "css:.jakh-approvals-table tbody tr:nth-child(2) a": "Client-requested MEP changes"
+   },
+   "approve-leave-1": {
+    "button:action_approve": "Approve",
+    "button:action_refuse": "Refuse",
+    "column:employee_id": "Employee"
+   },
+   "ask-inspection-1": {
+    "button:action_submit": "Submit",
+    "field:due_date": "Due Date",
+    "field:inspection_activity": "Work activity",
+    "field:inspection_itp_id": "Inspection and test plan",
+    "field:name": "Name",
+    "field:project_id": "Project",
+    "field:wbs_id": "WBS"
+   },
+   "ask-leave-1": {
+    "field:name": "Description",
+    "field:request_date_from": "Dates",
+    "field:work_entry_type_id": "Time Type",
+    "save": "Save manually"
+   },
+   "ask-machine-1": {
+    "add:line_ids": "Add a line",
+    "button:action_submit": "Submit",
+    "field:project_id": "Project",
+    "field:reason": "What it is for",
+    "field:required_date": "Needed on site",
+    "field:wbs_id": "WBS line"
+   },
+   "ask-quotes-1": {
+    "add:order_line": "Add a product",
+    "button:action_rfq_send": "Send RFQ",
+    "field:date_order": "Order Deadline",
+    "field:partner_id": "Vendor"
+   },
+   "ask-quotes-2": {
+    "button:action_purchase_comparison": "Price Comparison",
+    "button:button_confirm": "Confirm Order"
+   },
+   "bank-check-1": {
+    "css:.o_kanban_record:has(#all_transactions_btn)": "Bank Bank Setup Transactions Balance 32,256,092.97 AED"
+   },
+   "bank-check-2": {
+    "column:amount_company_currency_signed": "Amount",
+    "search": "Search..."
+   },
+   "budget-line-1": {
+    "add:budget_line_ids": "Add a line",
+    "button:action_release": "Release WBS",
+    "field:code": "Code",
+    "field:name": "Name",
+    "field:project_id": "Project"
+   },
+   "change-budget-1": {
+    "button:action_submit": "Submit revision",
+    "field:proposed_budget": "Proposed Budget",
+    "field:reason": "Reason",
+    "field:wbs_id": "WBS"
+   },
+   "check-goods-1": {
+    "button:action_complete": "Complete the check",
+    "css:.o_field_widget[name=line_ids] th[data-name=answer]": "Yes or no",
+    "field:evidence_ids": "Photos and certificates",
+    "field:rejected_quantity": "Rejected"
+   },
+   "claim-expense-1": {
+    "button:action_submit": "Submit",
+    "field:jakh_wbs_id": "Project WBS",
+    "field:name": "Description",
+    "field:product_id": "Product",
+    "field:total_amount_currency": "Total"
+   },
+   "client-certificate-1": {
+    "button:action_prepare_lines": "Prepare cumulative BOQ",
+    "button:action_submit": "Submit measurement",
+    "css:.o_field_widget[name=line_ids]": "Contract Line Measured by Cumulative Quantity Proposed quantity Needs a variation Add a line ​ ​ ​",
+    "field:contract_id": "Contract"
+   },
+   "close-month-1": {
+    "css:.o_filter_menu .dropdown-item": "Unposted"
+   },
+   "close-month-2": {
+    "button:action_apply": "Save lock dates",
+    "field:purchase_lock_date": "Purchases lock date",
+    "field:reason": "For example: Q3 closed and reviewed",
+    "field:sale_lock_date": "Sales lock date",
+    "field:tax_lock_date": "Tax return lock date"
+   },
+   "close-month-3": {
+    "button:action_generate": "Generate from posted ledger",
+    "button:action_print_pdf": "Company-branded PDF",
+    "field:date_from": "Date From",
+    "field:report_type": "Report Type"
+   },
+   "count-stock-1": {
+    "button:action_apply_all": "Apply All",
+    "column:inventory_diff_quantity": "Difference",
+    "column:inventory_quantity": "Counted",
+    "column:quantity": "On Hand"
+   },
+   "credit-note-1": {
+    "button:action_reverse": "Credit Note",
+    "css:.o_form_statusbar summary": "Corrections"
+   },
+   "credit-note-2": {
+    "button:refund_moves": "Reverse",
+    "field:date": "Reversal date",
+    "field:reason": "Reason displayed on Credit Note"
+   },
+   "credit-note-3": {
+    "button:action_post": "Confirm",
+    "tab:invoice_tab": "Invoice Lines"
+   },
+   "cure-unit-1": {
+    "button:action_record": "Record",
+    "column:reference": "Laboratory report",
+    "column:strength": "Strength (MPa)"
+   },
+   "cure-unit-2": {
+    "button:action_strip": "Taken out of the mould",
+    "field:strip_from": "May leave the mould from",
+    "tab:temperatures": "Temperatures"
+   },
+   "cutting-plan-1": {
+    "add:piece_ids": "Add a line",
+    "field:keep_mm": "Keep offcuts from (mm)",
+    "field:kerf_mm": "Saw blade (mm)",
+    "field:kind": "Bars and profiles",
+    "field:product_id": "Material",
+    "field:title": "For example: frames for level 2",
+    "save": "Save manually"
+   },
+   "cutting-plan-2": {
+    "button:action_cut": "Cut as planned",
+    "tab:pieces": "Pieces"
+   },
+   "failed-unit-1": {
+    "field:deviation": "What is different from the drawing",
+    "field:lot_id": "Output lot",
+    "field:reason": "Why it can be used",
+    "field:release_id": "Fabrication release",
+    "save": "Save manually"
+   },
+   "final-settlement-1": {
+    "button:action_prepare": "Calculate and send for approval",
+    "field:employee_id": "Employee",
+    "field:end_date": "Contract ends on",
+    "field:notice_days_unworked": "Notice days not worked"
+   },
+   "fixed-asset-1": {
+    "button:action_confirm": "Confirm and build the schedule",
+    "field:accumulated_account_id": "Accumulated depreciation account",
+    "field:acquisition_value": "Cost",
+    "field:asset_account_id": "Asset account",
+    "field:equipment_id": "Machine",
+    "field:expense_account_id": "Depreciation expense account",
+    "field:salvage_value": "Salvage value",
+    "field:useful_life_months": "Useful life (months)"
+   },
+   "fixed-asset-2": {
+    "button:action_prepare_entries_button": "Prepare due entries",
+    "tab:schedule": "Depreciation schedule"
+   },
+   "follow-deliveries-1": {
+    "button:action_view_picking": "1 Receipt",
+    "css:.o_field_widget[name=order_line] th[data-name=qty_received]": "Received",
+    "field:date_planned": "Expected Arrival",
+    "field:receipt_status": "Receipt Status"
+   },
+   "hand-over-1": {
+    "field:date_from": "From",
+    "field:date_to": "To",
+    "field:delegate_id": "Approves instead",
+    "save": "Save manually"
+   },
+   "health-check-1": {
+    "button:action_request_run": "Start check",
+    "row:0": "-"
+   },
+   "import-data-1": {
+    "button:action_download_template": "Download Excel template",
+    "css:.o_field_widget[name=upload]": "Upload your file",
+    "field:include_existing": "Include existing records"
+   },
+   "incident-1": {
+    "button:action_submit": "Submit",
+    "field:description": "",
+    "field:kind": "Kind",
+    "field:name": "Name",
+    "field:project_id": "Project",
+    "field:severity": "Severity"
+   },
+   "inspect-batch-1": {
+    "button:action_complete": "Complete the check",
+    "css:.o_field_widget[name=line_ids]": "Question Accepted Yes or no Measured value Measuring tool Written answer Standard or clause Outcome Difference between the diagonals ≤ 3 mm 0.00 Example limit, drawing GT-01 Open Welds complete and ground flush Yes Open ​ ​",
+    "field:rejected_quantity": "Rejected"
+   },
+   "inspect-batch-2": {
+    "button:action_inspect": "Inspect output lot",
+    "button:action_release": "Release inspected batch"
+   },
+   "install-unit-1": {
+    "button:action_accept": "Accept at site",
+    "button:action_installation": "Record installation",
+    "field:acceptance": "Site inspection reference"
+   },
+   "invoice-certificate-1": {
+    "button:action_create_invoice": "Create draft invoice",
+    "status:approved": "Approved"
+   },
+   "invoice-certificate-2": {
+    "button:action_post": "Confirm",
+    "field:invoice_date": "Invoice Date",
+    "tab:invoice_tab": "Invoice Lines"
+   },
+   "invoice-certificate-3": {
+    "button:action_invoice_sent": "Send",
+    "button:action_print_pdf": "Print"
+   },
+   "issue-material-1": {
+    "button:action_prepare_issue": "Reserve / open stock issue",
+    "button:action_prepare_shortage": "Prepare shortage requisition",
+    "field:available_quantity": "Available Quantity",
+    "field:remaining_quantity": "Remaining Quantity"
+   },
+   "issue-material-2": {
+    "button:button_validate": "Validate",
+    "cell:move_ids.quantity.0": "Quantity"
+   },
+   "journal-entry-1": {
+    "button:action_post": "Post",
+    "cell:line_ids.account_id.0": "Account",
+    "cell:line_ids.credit.1": "Credit",
+    "cell:line_ids.debit.0": "Debit",
+    "field:date": "Accounting Date",
+    "field:ref": "Reference"
+   },
+   "letter-1": {
+    "button:action_register": "Register now",
+    "field:direction": "Direction",
+    "field:due_date": "Response due",
+    "field:party_id": "Sender or reviewer",
+    "field:project_id": "Project",
+    "field:responsible_id": "Action owner",
+    "field:source_reference": "Original reference",
+    "field:subject": "Subject"
+   },
+   "make-estimate-1": {
+    "add:line_ids": "Add a line",
+    "button:action_boq_intake": "Import BOQ workbooks",
+    "css:.o_field_widget[name=title]": "",
+    "field:opportunity_id": "Opportunity",
+    "field:partner_id": "Customer"
+   },
+   "make-estimate-2": {
+    "button:action_submit": "Submit for approval",
+    "css:.o_field_widget[name=line_ids] th[data-name=unit_cost]": "Direct unit cost",
+    "tab:jakh_pricing_setup": "Pricing setup"
+   },
+   "move-machine-1": {
+    "add:line_ids": "Add a line",
+    "button:action_submit": "Submit for consent",
+    "field:from_project_id": "From project",
+    "field:planned_at": "Planned arrival",
+    "field:to_project_id": "To project",
+    "field:transport_charge_to": "Transport charged to",
+    "field:transport_mode": "Transport"
+   },
+   "move-stock-1": {
+    "add:move_ids": "Add a Product",
+    "button:button_validate": "Validate",
+    "field:location_dest_id": "Destination Location",
+    "field:location_id": "Source Location"
+   },
+   "ncr-1": {
+    "button:action_submit": "Submit",
+    "field:description": "",
+    "field:due_date": "Due Date",
+    "field:name": "Name",
+    "field:project_id": "Project",
+    "field:responsible_id": "Responsible",
+    "field:severity": "Severity",
+    "field:wbs_id": "WBS"
+   },
+   "pay-supplier-1": {
+    "button:action_register_payment": "Pay",
+    "field:invoice_date_due": "Due Date"
+   },
+   "pay-supplier-2": {
+    "button:action_create_payments": "Create Payment",
+    "field:amount": "Amount",
+    "field:communication": "Memo",
+    "field:journal_id": "Journal",
+    "field:payment_date": "Payment Date"
+   },
+   "permit-1": {
+    "button:action_submit": "Submit",
+    "field:description": "",
+    "field:name": "Name",
+    "field:permit_end": "Permit End",
+    "field:permit_start": "Permit Start",
+    "field:project_id": "Project"
+   },
+   "quotation-1": {
+    "add:order_line": "Add Line",
+    "button:action_confirm": "Confirm",
+    "button:action_quotation_send": "Send",
+    "field:partner_id": "Customer",
+    "field:validity_date": "Expiration"
+   },
+   "receive-goods-1": {
+    "button:button_validate": "Validate",
+    "cell:move_ids.quantity.0": "Quantity",
+    "field:origin": "Source Document"
+   },
+   "receive-goods-2": {
+    "css:.modal-footer .btn-primary": "Create Backorder"
+   },
+   "receive-payment-1": {
+    "button:action_register_payment": "Pay",
+    "field:partner_id": "Customer"
+   },
+   "receive-payment-2": {
+    "button:action_create_payments": "Create Payment",
+    "field:amount": "Amount",
+    "field:payment_date": "Payment Date",
+    "field:payment_difference_handling": "Keep open"
+   },
+   "rejected-goods-1": {
+    "button:action_propose": "Ask for approval",
+    "field:cause": "Reason for rejection",
+    "field:decision": "Decision",
+    "field:decision_reason": "Reason for the decision"
+   },
+   "release-batch-1": {
+    "button:action_submit": "Submit engineering",
+    "field:bom_id": "Bill of materials",
+    "field:demand_id": "Fabrication request",
+    "field:height_mm": "Height (mm)",
+    "field:mark": "Panel mark",
+    "field:revision_id": "Construction drawing",
+    "field:specification": "Section, mix, finish or system",
+    "field:trade": "Trade",
+    "field:width_mm": "Width (mm)",
+    "tab:criteria": "Acceptance criteria"
+   },
+   "release-batch-2": {
+    "button:action_approve": "Approve and manufacture"
+   },
+   "renew-document-1": {
+    "button:action_done": "Renewed",
+    "css:.o_field_widget[name=step_ids]": "Step Done Done by Done on Tell the employee that the passport needs renewing Attach the renewed document to the employee Add a line ​",
+    "field:document": "Document",
+    "field:employee_id": "Employee",
+    "field:expiry_date": "Expires on",
+    "field:new_expiry_date": "New expiry date"
+   },
+   "report-breakdown-1": {
+    "css:.o_field_widget[name=name]": "",
+    "field:equipment_id": "Equipment",
+    "field:schedule_date": "Planned Date",
+    "save": "Save manually",
+    "tab:jakh_parts": "Spare parts"
+   },
+   "requisition-1": {
+    "cell:line_ids.product_id.0": "Product",
+    "column:line_ids.quantity": "Quantity",
+    "field:material_plan_reference": "Material Plan Reference",
+    "field:project_id": "Project",
+    "field:required_date": "Required Date",
+    "field:wbs_id": "WBS"
+   },
+   "requisition-2": {
+    "button:action_submit": "Submit quantities",
+    "cell:cost_ids.unit_price.0": "Unit Price",
+    "field:supplier_id": "Supplier"
+   },
+   "requisition-3": {
+    "button:action_approve": "Approve budget reservation"
+   },
+   "requisition-4": {
+    "button:action_release": "Create purchase order"
+   },
+   "return-material-1": {
+    "button:action_submit": "Submit return",
+    "field:issue_move_id": "Issue Move",
+    "field:quantity": "Quantity"
+   },
+   "return-to-supplier-1": {
+    "button:action_return": "Return"
+   },
+   "return-to-supplier-2": {
+    "button:button_validate": "Validate",
+    "cell:move_ids.product_uom_qty.0": "Demand"
+   },
+   "reverse-certificate-1": {
+    "button:action_reverse": "Credit Note",
+    "css:.o_form_statusbar summary": "Corrections"
+   },
+   "reverse-certificate-2": {
+    "button:action_post": "Confirm"
+   },
+   "reverse-certificate-3": {
+    "button:action_confirm_reversal": "Acknowledge credit note"
+   },
+   "review-expense-1": {
+    "button:action_approve": "Approve",
+    "field:jakh_wbs_id": "Project WBS",
+    "field:total_amount_currency": "Total"
+   },
+   "review-expense-2": {
+    "css:.o-form-buttonbox .oe_stat_button": "Journal Entry"
+   },
+   "review-expense-3": {
+    "button:action_post": "Confirm"
+   },
+   "rfi-1": {
+    "css:.o_field_widget[name=question]": "",
+    "css:.o_field_widget[name=subject]": "",
+    "field:discipline_id": "Discipline",
+    "field:project_id": "Project",
+    "field:proposed_solution": "Contractor's proposal",
+    "field:required_by": "Answer needed by",
+    "save": "Save manually"
+   },
+   "run-payroll-1": {
+    "button:action_precheck": "Check before preparing",
+    "button:action_prepare": "Prepare payslips",
+    "css:.o_field_widget[name=line_ids]": "Employee Name Basic Allowances Overtime Gross Deductions Net Left out of WPS Payment Paid on ​ ​ ​ ​",
+    "field:month": "Month"
+   },
+   "run-payroll-2": {
+    "button:action_approve": "Approve payroll"
+   },
+   "schedule-report-1": {
+    "field:frequency": "Frequency",
+    "field:name": "Name",
+    "field:next_run_on": "Next Run On",
+    "field:project_id": "Project",
+    "field:report_type": "Report Type",
+    "save": "Save manually"
+   },
+   "scrap-stock-1": {
+    "button:action_scrap": "Confirm",
+    "field:product_id": "Product",
+    "field:quantity": "Quantity",
+    "field:scrap_reason_tag_ids": "Scrap Reason"
+   },
+   "send-out-work-1": {
+    "button:action_custody": "Send to a subcontractor"
+   },
+   "send-out-work-2": {
+    "button:action_send": "Send out",
+    "field:due_on": "Due back",
+    "field:partner_id": "Subcontractor",
+    "field:quantity": "Quantity",
+    "field:reference": "Delivery note out",
+    "field:work": "Work to do"
+   },
+   "site-diary-1": {
+    "add:manpower_line_ids": "Add a line",
+    "field:project_id": "Project",
+    "field:temperature": "Peak temperature (°C)",
+    "field:weather": "Weather"
+   },
+   "site-diary-2": {
+    "button:action_submit": "Submit",
+    "tab:photos": "Photos",
+    "tab:work": "Work and events"
+   },
+   "site-request-1": {
+    "button:action_submit": "Submit demand",
+    "field:product_id": "Product",
+    "field:project_id": "Project",
+    "field:quantity": "Quantity",
+    "field:required_date": "Required Date"
+   },
+   "snag-1": {
+    "field:due_date": "Due Date",
+    "field:location_id": "Location",
+    "field:name": "e.g. Cracked tile, lobby level 2",
+    "field:photo_before_ids": "Photos before",
+    "field:project_id": "Project",
+    "field:responsible_partner_id": "Responsible party",
+    "save": "Save manually"
+   },
+   "subcontract-certificate-1": {
+    "button:action_submit": "Submit certificate",
+    "field:available_quantity": "Net Accepted Quantity",
+    "field:net_before_tax": "Net Before Tax",
+    "field:quantity": "Quantity",
+    "field:recovery_amount": "Recovery Amount",
+    "field:retention_amount": "Retention Amount",
+    "field:service_entry_id": "Service Entry"
+   },
+   "subcontract-work-1": {
+    "button:action_submit": "Submit service entry",
+    "field:purchase_line_id": "Purchase Line",
+    "field:quantity": "Quantity",
+    "field:service_date": "Service Date"
+   },
+   "supplier-bill-1": {
+    "new": "New"
+   },
+   "supplier-bill-2": {
+    "field:partner_id": "Vendor",
+    "field:purchase_vendor_bill_id": "Auto-Complete"
+   },
+   "supplier-bill-3": {
+    "button:action_post": "Confirm",
+    "field:invoice_date": "Bill Date",
+    "field:ref": "Bill Reference",
+    "tab:invoice_tab": "Invoice Lines"
+   },
+   "supplier-bill-4": {
+    "button:action_view_source_purchase_orders": "P00061 Purchases"
+   },
+   "supplier-recall-1": {
+    "button:action_raise": "Place on hold",
+    "field:lot_ids": "Recalled lots",
+    "field:reason": "What is wrong",
+    "field:reference": "Supplier's notice",
+    "field:supplier_id": "Supplier"
+   },
+   "timesheet-1": {
+    "column:jakh_wbs_id": "WBS",
+    "column:name": "Description",
+    "column:project_id": "Project",
+    "column:task_id": "Task",
+    "column:unit_amount": "Time Spent",
+    "css:.o_list_button_add": "New"
+   },
+   "tool-service-1": {
+    "field:code": "Number",
+    "field:kind": "Type",
+    "field:life": "Expected life (uses)",
+    "field:service_days": "Service after (days)",
+    "field:service_every": "Service after (uses)",
+    "field:workcenter_id": "Work centre",
+    "save": "Save manually"
+   },
+   "trace-lot-1": {
+    "button:action_lot_open_quants": "Location",
+    "css:.o-form-buttonbox button:not([name=action_lot_open_quants]):not([name=action_lot_open_transfers]):last-of-type": "Traceability",
+    "field:product_id": "Product"
+   },
+   "variation-1": {
+    "field:contract_id": "Contract",
+    "field:date": "Received",
+    "field:origin": "Origin",
+    "field:project_id": "Project",
+    "field:reference": "Reference",
+    "field:rom_cost": "Rough cost",
+    "field:rom_revenue": "Rough value",
+    "field:title": "Title",
+    "save": "Save manually"
+   },
+   "vat-summary-1": {
+    "css:.o_pivot tbody tr:nth-child(3) th": "b. Dubai",
+    "css:.o_pivot_download": "Download xlsx",
+    "search": "Search..."
+   },
+   "waste-transfer-1": {
+    "field:carrier_id": "Collected by",
+    "field:manifest": "Transfer note number",
+    "field:mass_kg": "Net weight (kg)",
+    "field:permit": "Carrier permit reference",
+    "field:permit_until": "Permit valid until",
+    "field:route": "Where it goes",
+    "field:stream": "Waste type",
+    "save": "Save manually"
+   },
+   "workshop-work-1": {
+    "css:.jakh-workshop-centre select": "Casting bed Finishing and crane Saw Welding bay",
+    "css:.jakh-workshop-row": "Cast the panel Ready [WP-PANEL] Precast boundary wall panel 3.0 × 2.0 m · 2 Units JSD/MO/00002 · Silver Palm Boundary Walls and Gates"
+   },
+   "workshop-work-2": {
+    "css:.jakh-workshop-buttons .btn-primary": "Finish",
+    "css:.jakh-workshop-buttons .btn-success, .jakh-workshop-buttons .btn-warning": "Start",
+    "css:.jakh-workshop-tool select": "None [M-01] Wall panel steel mould 3.0 × 2.0 m · Holds a unit that cures [M-03] Wall panel steel mould 3.0 × 2.0 m, second"
+   }
+  },
+  "menus": {
+   "add-employee": [
+    "People & HR",
+    "Employees",
+    "Management"
+   ],
+   "add-tender": [
+    "Sales & tenders",
+    "Tender & estimating",
+    "Tender register"
+   ],
+   "add-user": [
+    "Settings & administration",
+    "Users & access",
+    "Add user"
+   ],
+   "approval-rule": [
+    "Settings & administration",
+    "Approvals",
+    "Approval rules"
+   ],
+   "approve": [
+    "My work",
+    "My approvals"
+   ],
+   "approve-leave": [
+    "People & HR",
+    "Time Off",
+    "Management",
+    "Time off"
+   ],
+   "ask-inspection": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Work inspection requests (WIR)"
+   ],
+   "ask-leave": [
+    "People & HR",
+    "Time Off",
+    "My time",
+    "Days off"
+   ],
+   "ask-machine": [
+    "Plant & equipment",
+    "Requests",
+    "Equipment and tool requests"
+   ],
+   "ask-quotes": [
+    "Procurement",
+    "Purchasing",
+    "Orders",
+    "Requests for quotation"
+   ],
+   "bank-check": [
+    "Finance & accounting",
+    "Dashboard"
+   ],
+   "budget-line": [
+    "Projects",
+    "WBS & budgets"
+   ],
+   "change-budget": [
+    "Projects",
+    "WBS & budgets",
+    "Budget revisions"
+   ],
+   "check-goods": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Quality checks"
+   ],
+   "claim-expense": [
+    "People & HR",
+    "Expenses & reimbursements",
+    "My expenses",
+    "My expenses"
+   ],
+   "client-certificate": [
+    "Commercial",
+    "Payment certificates"
+   ],
+   "close-month": [
+    "Finance & accounting",
+    "Configuration",
+    "Lock dates"
+   ],
+   "count-stock": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Adjustments",
+    "Physical inventory"
+   ],
+   "credit-note": [
+    "Finance & accounting",
+    "Vendors",
+    "Bills"
+   ],
+   "cure-unit": [
+    "Projects",
+    "Workshop",
+    "Curing"
+   ],
+   "cutting-plan": [
+    "Projects",
+    "Workshop",
+    "Cutting plans"
+   ],
+   "failed-unit": [
+    "Projects",
+    "Workshop",
+    "Units accepted as they are"
+   ],
+   "final-settlement": [
+    "People & HR",
+    "Final settlements"
+   ],
+   "fixed-asset": [
+    "Finance & accounting",
+    "Accounting",
+    "Fixed assets"
+   ],
+   "follow-deliveries": [
+    "Procurement",
+    "Purchasing",
+    "Orders",
+    "Purchase orders"
+   ],
+   "hand-over": [
+    "My work",
+    "Delegations"
+   ],
+   "health-check": [
+    "Reports",
+    "Audit & data quality",
+    "Health Check"
+   ],
+   "import-data": [
+    "Productivity",
+    "Implementation & data centre",
+    "Implementation workbook"
+   ],
+   "incident": [
+    "Site, quality & HSE",
+    "Health, safety & environment (HSE)",
+    "HSE incidents"
+   ],
+   "inspect-batch": [
+    "Projects",
+    "Workshop",
+    "Workshop checks"
+   ],
+   "install-unit": [
+    "Projects",
+    "Fabrication releases"
+   ],
+   "invoice-certificate": [
+    "Commercial",
+    "Payment certificates"
+   ],
+   "issue-material": [
+    "Stores & inventory",
+    "Site materials & issues"
+   ],
+   "journal-entry": [
+    "Finance & accounting",
+    "Accounting",
+    "Transactions",
+    "Journal entries"
+   ],
+   "letter": [
+    "Contract administration",
+    "Project correspondence"
+   ],
+   "make-estimate": [
+    "Sales & tenders",
+    "Tender & estimating",
+    "BOQ estimates"
+   ],
+   "move-machine": [
+    "Plant & equipment",
+    "Requests",
+    "Transfers between sites"
+   ],
+   "move-stock": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Transfers",
+    "Internal"
+   ],
+   "ncr": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Non-conformance reports (NCR)"
+   ],
+   "pay-supplier": [
+    "Finance & accounting",
+    "Vendors",
+    "Bills"
+   ],
+   "permit": [
+    "Site, quality & HSE",
+    "Health, safety & environment (HSE)",
+    "Permits to work (PTW)"
+   ],
+   "quotation": [
+    "Sales & tenders",
+    "Sales & quotations",
+    "Orders",
+    "Quotations"
+   ],
+   "receive-goods": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Transfers",
+    "Receipts"
+   ],
+   "receive-payment": [
+    "Finance & accounting",
+    "Customers",
+    "Invoices"
+   ],
+   "rejected-goods": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Rejected goods"
+   ],
+   "release-batch": [
+    "Projects",
+    "Fabrication releases"
+   ],
+   "renew-document": [
+    "People & HR",
+    "Document renewals",
+    "Renewals"
+   ],
+   "report-breakdown": [
+    "Plant & equipment",
+    "Maintenance",
+    "Maintenance",
+    "Maintenance requests"
+   ],
+   "requisition": [
+    "Procurement",
+    "Project requisitions"
+   ],
+   "return-material": [
+    "Stores & inventory",
+    "Material returns"
+   ],
+   "return-to-supplier": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Transfers",
+    "Receipts"
+   ],
+   "reverse-certificate": [
+    "Finance & accounting",
+    "Customers",
+    "Invoices"
+   ],
+   "review-expense": [
+    "People & HR",
+    "Expenses & reimbursements",
+    "My expenses",
+    "Expenses to process"
+   ],
+   "rfi": [
+    "Contract administration",
+    "Requests for information (RFI)"
+   ],
+   "run-payroll": [
+    "People & HR",
+    "Payroll"
+   ],
+   "schedule-report": [
+    "Reports",
+    "Scheduled reports"
+   ],
+   "scrap-stock": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Adjustments",
+    "Scrap"
+   ],
+   "send-out-work": [
+    "Projects",
+    "Workshop",
+    "Work at subcontractors"
+   ],
+   "site-diary": [
+    "Site, quality & HSE",
+    "Site diaries"
+   ],
+   "site-request": [
+    "Stores & inventory",
+    "Site materials & issues"
+   ],
+   "snag": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Snags & defects"
+   ],
+   "subcontract-certificate": [
+    "Subcontracts",
+    "Subcontract finance",
+    "Supplier certificates"
+   ],
+   "subcontract-work": [
+    "Subcontracts",
+    "Subcontract service entries"
+   ],
+   "supplier-bill": [
+    "Finance & accounting",
+    "Vendors",
+    "Bills"
+   ],
+   "supplier-recall": [
+    "Projects",
+    "Workshop",
+    "Supplier recalls"
+   ],
+   "timesheet": [
+    "Projects",
+    "Timesheets",
+    "Timesheets",
+    "My timesheets"
+   ],
+   "tool-service": [
+    "Projects",
+    "Workshop",
+    "Moulds and tools"
+   ],
+   "trace-lot": [
+    "Stores & inventory",
+    "Inventory",
+    "Products",
+    "Lots / serial numbers"
+   ],
+   "variation": [
+    "Commercial",
+    "Change events"
+   ],
+   "vat-summary": [
+    "Reports",
+    "Commercial & cash",
+    "VAT summary by return box"
+   ],
+   "waste-transfer": [
+    "Projects",
+    "Scrap and waste",
+    "Waste transfers"
+   ],
+   "workshop-work": [
+    "Projects",
+    "Workshop",
+    "Workshop screen"
+   ]
+  }
+ }
+}

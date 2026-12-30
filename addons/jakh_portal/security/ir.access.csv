@@ -76,7 +76,8 @@ managed_readonly_jakh_supplier_submission_line,managed readonly jakh.supplier.su
 auditor_read_jakh_supplier_submission_line,auditor read jakh.supplier.submission.line,jakh.supplier.submission.line,jakh_core.group_auditor,r,
 jakh_supplier_remittance_manager,jakh.supplier.remittance manager,jakh.supplier.remittance,jakh_core.group_manager,cru,
 jakh_supplier_remittance_procurement,jakh.supplier.remittance procurement,jakh.supplier.remittance,jakh_core.group_procurement,r,
-jakh_supplier_remittance_financial,jakh.supplier.remittance financial,jakh.supplier.remittance,jakh_core.group_financial,cru,
+jakh_supplier_remittance_financial,jakh.supplier.remittance financial,jakh.supplier.remittance,jakh_core.group_financial,r,
+jakh_supplier_remittance_finance,jakh.supplier.remittance finance,jakh.supplier.remittance,jakh_core.group_finance,cru,
 jakh_supplier_remittance_company,jakh.supplier.remittance company,jakh.supplier.remittance,,crud,"[('company_id', 'in', company_ids)]"
 managed_readonly_jakh_supplier_remittance,managed readonly jakh.supplier.remittance,jakh.supplier.remittance,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 auditor_read_jakh_supplier_remittance,auditor read jakh.supplier.remittance,jakh.supplier.remittance,jakh_core.group_auditor,r,

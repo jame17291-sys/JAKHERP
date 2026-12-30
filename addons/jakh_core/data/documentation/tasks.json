@@ -1,0 +1,7016 @@
+[
+ {
+  "key": "approve",
+  "area": "everyone",
+  "topic": "approvals",
+  "roles": [
+   "director",
+   "cfo",
+   "project_manager"
+  ],
+  "menu": "jakh_core.menu_activities",
+  "en": {
+   "title": "Approve or refuse a document",
+   "when": "When the bell shows that something waits for you.",
+   "path": [
+    "My work",
+    "My approvals"
+   ],
+   "shots": [
+    {
+     "picture": "approve-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Press the name to read the document and its files."
+      },
+      {
+       "number": 2,
+       "text": "Press **Approve** if all is right."
+      },
+      {
+       "number": 3,
+       "text": "Press **Reject** if not, and write the reason. The person who sent it can read it."
+      }
+     ]
+    }
+   ],
+   "result": "The next person is told, or the document goes on by itself.",
+   "help": [
+    {
+     "title": "You will be away",
+     "text": "Press Delegate while away and choose who decides for you."
+    },
+    {
+     "title": "Return cannot be pressed",
+     "text": "This document can only be approved or refused. Refuse it with a reason, and the person sends it again."
+    }
+   ]
+  },
+  "ar": {
+   "title": "اعتماد مستند أو رفضه",
+   "when": "عندما يظهر في التنبيهات ما ينتظرك.",
+   "path": [
+    "عملي",
+    "اعتماداتي"
+   ],
+   "shots": [
+    {
+     "picture": "approve-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "اضغط الاسم لقراءة المستند وملفاته."
+      },
+      {
+       "number": 2,
+       "text": "اضغط **اعتماد** إذا كان كل شيء صحيحًا."
+      },
+      {
+       "number": 3,
+       "text": "اضغط **رفض** إذا لم يكن كذلك واكتب السبب ليقرأه المرسل."
+      }
+     ]
+    }
+   ],
+   "result": "يُبلَّغ الشخص التالي أو يتابع المستند مساره تلقائيًا.",
+   "help": [
+    {
+     "title": "ستكون غائبًا",
+     "text": "اضغط التفويض أثناء الغياب واختر من يقرر عنك."
+    },
+    {
+     "title": "لا يمكن الضغط على إعادة",
+     "text": "هذا المستند يُعتمد أو يُرفض فقط. ارفضه مع السبب ليُرسل من جديد."
+    }
+   ]
+  }
+ },
+ {
+  "key": "hand-over",
+  "area": "everyone",
+  "topic": "approvals",
+  "roles": [
+   "director",
+   "cfo",
+   "project_manager"
+  ],
+  "menu": "jakh_core.menu_approval_delegations",
+  "en": {
+   "title": "Let somebody approve while you are away",
+   "when": "Before leave or travel.",
+   "path": [
+    "My work",
+    "Delegations"
+   ],
+   "shots": [
+    {
+     "picture": "hand-over-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new delegation and choose who **Approves instead**."
+      },
+      {
+       "number": 2,
+       "text": "Enter **From** and **To**."
+      },
+      {
+       "number": 3,
+       "text": "Save it."
+      }
+     ]
+    }
+   ],
+   "result": "Approvals go to that person between the two dates and come back to you by themselves.",
+   "help": []
+  },
+  "ar": {
+   "title": "تفويض الاعتماد أثناء غيابك",
+   "when": "قبل الإجازة أو السفر.",
+   "path": [
+    "عملي",
+    "التفويضات"
+   ],
+   "shots": [
+    {
+     "picture": "hand-over-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ تفويضًا جديدًا واختر من **يعتمد بدلاً منه**."
+      },
+      {
+       "number": 2,
+       "text": "أدخل **من** و**إلى**."
+      },
+      {
+       "number": 3,
+       "text": "احفظه."
+      }
+     ]
+    }
+   ],
+   "result": "تذهب الاعتمادات إلى ذلك الشخص بين التاريخين ثم تعود إليك تلقائيًا.",
+   "help": []
+  }
+ },
+ {
+  "key": "timesheet",
+  "area": "everyone",
+  "topic": "labour",
+  "roles": [
+   "timekeeper",
+   "hr_manager"
+  ],
+  "menu": "hr_timesheet.timesheet_menu_activity_mine",
+  "en": {
+   "title": "Enter hours of work",
+   "when": "Every day, before you leave.",
+   "path": [
+    "Projects",
+    "Timesheets",
+    "Timesheets",
+    "My timesheets"
+   ],
+   "shots": [
+    {
+     "picture": "timesheet-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Press **New**."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Project**, the **Task** and the **WBS**."
+      },
+      {
+       "number": 3,
+       "text": "Write in **Description** what you did."
+      },
+      {
+       "number": 4,
+       "text": "Enter the **Time Spent** in hours, for example 1:30."
+      }
+     ]
+    }
+   ],
+   "result": "The hours wait for approval. After that they are charged to the project.",
+   "help": []
+  },
+  "ar": {
+   "title": "تسجيل ساعات العمل",
+   "when": "كل يوم قبل المغادرة.",
+   "path": [
+    "المشاريع",
+    "الجداول الزمنية",
+    "الجداول الزمنية",
+    "جداولي الزمنية"
+   ],
+   "shots": [
+    {
+     "picture": "timesheet-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "اضغط **جديد**."
+      },
+      {
+       "number": 2,
+       "text": "اختر **المشروع** و**المهمة** و**هيكل تجزئة العمل**."
+      },
+      {
+       "number": 3,
+       "text": "اكتب في **الوصف** ما قمت به."
+      },
+      {
+       "number": 4,
+       "text": "أدخل **الوقت المقضي** بالساعات، مثل 1:30."
+      }
+     ]
+    }
+   ],
+   "result": "تنتظر الساعات الاعتماد، ثم تُحمَّل على المشروع.",
+   "help": []
+  }
+ },
+ {
+  "key": "claim-expense",
+  "area": "everyone",
+  "topic": "expenses",
+  "roles": [
+   "everyone"
+  ],
+  "menu": "hr_expense.menu_hr_expense_my_expenses_all",
+  "en": {
+   "title": "Claim an expense",
+   "when": "When you paid for the company with your own money.",
+   "path": [
+    "People & HR",
+    "Expenses & reimbursements",
+    "My expenses",
+    "My expenses"
+   ],
+   "shots": [
+    {
+     "picture": "claim-expense-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new expense and write what it was for in **Description**."
+      },
+      {
+       "number": 2,
+       "text": "Choose the kind in **Product**."
+      },
+      {
+       "number": 3,
+       "text": "Enter the **Total** with VAT."
+      },
+      {
+       "number": 4,
+       "text": "Choose the **Project WBS** if it was for a project."
+      },
+      {
+       "number": 5,
+       "text": "Attach the receipt and press **Submit**."
+      }
+     ]
+    }
+   ],
+   "result": "Your manager approves it and Finance pays you back.",
+   "help": []
+  },
+  "ar": {
+   "title": "المطالبة بمصروف",
+   "when": "عندما تدفع عن الشركة من مالك.",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "المصروفات والتعويضات",
+    "نفقاتي",
+    "نفقاتي"
+   ],
+   "shots": [
+    {
+     "picture": "claim-expense-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ مصروفًا جديدًا واكتب غرضه في **الوصف**."
+      },
+      {
+       "number": 2,
+       "text": "اختر النوع في **المنتج**."
+      },
+      {
+       "number": 3,
+       "text": "أدخل **الإجمالي** شاملًا الضريبة."
+      },
+      {
+       "number": 4,
+       "text": "اختر **بند هيكل تجزئة عمل المشروع** إذا كان لمشروع."
+      },
+      {
+       "number": 5,
+       "text": "أرفق الإيصال واضغط **إرسال**."
+      }
+     ]
+    }
+   ],
+   "result": "يعتمده مديرك وتعيد المالية المبلغ إليك.",
+   "help": []
+  }
+ },
+ {
+  "key": "add-tender",
+  "area": "sales",
+  "topic": "crm",
+  "roles": [
+   "tendering_manager",
+   "estimator"
+  ],
+  "menu": "jakh_estimate.menu_tender_register",
+  "en": {
+   "title": "Enter a new tender",
+   "when": "When a client invites you to price a job.",
+   "path": [
+    "Sales & tenders",
+    "Tender & estimating",
+    "Tender register"
+   ],
+   "shots": [
+    {
+     "picture": "add-tender-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new tender and write the name of the job."
+      },
+      {
+       "number": 2,
+       "text": "Choose the client in **Contact**."
+      },
+      {
+       "number": 3,
+       "text": "Enter the value you expect in **Expected Revenue**."
+      },
+      {
+       "number": 4,
+       "text": "Enter the last day in **Expected Closing**."
+      },
+      {
+       "number": 5,
+       "text": "Press **Decide to bid** when the director agrees to price it."
+      }
+     ]
+    }
+   ],
+   "result": "The tender is in the register and the estimator can start the BOQ estimate from it.",
+   "help": [
+    {
+     "title": "You will not price it",
+     "text": "Press the button “Decide not to bid” and give the reason. The list then shows why jobs were left."
+    }
+   ]
+  },
+  "ar": {
+   "title": "إدخال مناقصة جديدة",
+   "when": "عندما يدعوك عميل لتسعير مشروع.",
+   "path": [
+    "المبيعات والمناقصات",
+    "المناقصات والتقدير",
+    "سجل المناقصات"
+   ],
+   "shots": [
+    {
+     "picture": "add-tender-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ مناقصة جديدة واكتب اسم المشروع."
+      },
+      {
+       "number": 2,
+       "text": "اختر العميل في **جهة الاتصال**."
+      },
+      {
+       "number": 3,
+       "text": "أدخل القيمة المتوقعة في **الإيرادات المتوقعة**."
+      },
+      {
+       "number": 4,
+       "text": "أدخل آخر يوم في **إقفال متوقع**."
+      },
+      {
+       "number": 5,
+       "text": "اضغط **قرّر التقدم** عندما يوافق المدير على التسعير."
+      }
+     ]
+    }
+   ],
+   "result": "تظهر المناقصة في السجل ويمكن للمقدّر بدء تقدير جدول الكميات منها.",
+   "help": [
+    {
+     "title": "لن تقدّم عرضًا",
+     "text": "اضغط زر قرار عدم التقديم واذكر السبب ليظهر في السجل."
+    }
+   ]
+  }
+ },
+ {
+  "key": "make-estimate",
+  "area": "sales",
+  "topic": "estimate",
+  "roles": [
+   "estimator",
+   "tendering_manager"
+  ],
+  "menu": "jakh_estimate.menu_boq_estimates",
+  "en": {
+   "title": "Price a bill of quantities",
+   "when": "When you have decided to bid.",
+   "path": [
+    "Sales & tenders",
+    "Tender & estimating",
+    "BOQ estimates"
+   ],
+   "shots": [
+    {
+     "picture": "make-estimate-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new estimate and give it the name of the tender."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Customer** and the **Opportunity**."
+      },
+      {
+       "number": 3,
+       "text": "Press **Import BOQ workbooks** to read the BOQ of the client from Excel."
+      },
+      {
+       "number": 4,
+       "text": "Or type the items one by one with **Add a line**."
+      }
+     ]
+    },
+    {
+     "picture": "make-estimate-2-en.webp",
+     "steps": [
+      {
+       "number": 5,
+       "text": "Open an item and list its material, labour and equipment. Their total is the **Direct unit cost**."
+      },
+      {
+       "number": 6,
+       "text": "On **Pricing setup** enter overhead, profit and the common costs."
+      },
+      {
+       "number": 7,
+       "text": "Press **Submit for approval**."
+      }
+     ]
+    }
+   ],
+   "result": "After approval the prices are locked and you can make the quotation or the award from them.",
+   "help": [
+    {
+     "title": "The client changes the BOQ",
+     "text": "Make a new version. The old one stays as it was sent."
+    }
+   ]
+  },
+  "ar": {
+   "title": "تسعير جدول كميات",
+   "when": "عندما تقرر تقديم عرض.",
+   "path": [
+    "المبيعات والمناقصات",
+    "المناقصات والتقدير",
+    "دراسات جداول الكميات"
+   ],
+   "shots": [
+    {
+     "picture": "make-estimate-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ تقديرًا جديدًا وسمّه باسم المناقصة."
+      },
+      {
+       "number": 2,
+       "text": "اختر **العميل** و**الفرصة**."
+      },
+      {
+       "number": 3,
+       "text": "اضغط **استيراد ملفات جدول الكميات** لقراءة جدول كميات العميل من إكسل."
+      },
+      {
+       "number": 4,
+       "text": "أو اكتب البنود واحدًا واحدًا عبر **إضافة بند**."
+      }
+     ]
+    },
+    {
+     "picture": "make-estimate-2-ar.webp",
+     "steps": [
+      {
+       "number": 5,
+       "text": "افتح بندًا واكتب مواده وعمالته ومعداته، ومجموعها هو **تكلفة الوحدة المباشرة**."
+      },
+      {
+       "number": 6,
+       "text": "في **إعداد التسعير** أدخل المصاريف العامة والربح والتكاليف المشتركة."
+      },
+      {
+       "number": 7,
+       "text": "اضغط **تقديم للاعتماد**."
+      }
+     ]
+    }
+   ],
+   "result": "بعد الاعتماد تُقفل الأسعار ويمكن إنشاء عرض السعر أو الترسية منها.",
+   "help": [
+    {
+     "title": "غيّر العميل جدول الكميات",
+     "text": "أنشئ إصدارًا جديدًا. ويبقى القديم كما أُرسل."
+    }
+   ]
+  }
+ },
+ {
+  "key": "quotation",
+  "area": "sales",
+  "topic": "sales",
+  "roles": [
+   "tendering_manager",
+   "director"
+  ],
+  "menu": "sale.menu_sale_quotations",
+  "en": {
+   "title": "Send a quotation",
+   "when": "For small work that does not need a full BOQ estimate.",
+   "path": [
+    "Sales & tenders",
+    "Sales & quotations",
+    "Orders",
+    "Quotations"
+   ],
+   "shots": [
+    {
+     "picture": "quotation-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new quotation and choose the **Customer**."
+      },
+      {
+       "number": 2,
+       "text": "Enter in **Expiration** how long the price is good."
+      },
+      {
+       "number": 3,
+       "text": "Add the items with quantity and price."
+      },
+      {
+       "number": 4,
+       "text": "Press **Send**."
+      },
+      {
+       "number": 5,
+       "text": "When the client agrees, press **Confirm**."
+      }
+     ]
+    }
+   ],
+   "result": "The confirmed order can be invoiced and followed on a project.",
+   "help": []
+  },
+  "ar": {
+   "title": "إرسال عرض سعر",
+   "when": "للأعمال الصغيرة التي لا تحتاج إلى تقدير كامل.",
+   "path": [
+    "المبيعات والمناقصات",
+    "المبيعات",
+    "الطلبات",
+    "عروض الأسعار"
+   ],
+   "shots": [
+    {
+     "picture": "quotation-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ عرضًا جديدًا واختر **العميل**."
+      },
+      {
+       "number": 2,
+       "text": "أدخل في **تاريخ الانتهاء** مدة سريان السعر."
+      },
+      {
+       "number": 3,
+       "text": "أضف البنود مع الكمية والسعر."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **إرسال**."
+      },
+      {
+       "number": 5,
+       "text": "عندما يوافق العميل اضغط **تأكيد**."
+      }
+     ]
+    }
+   ],
+   "result": "يمكن فوترة الأمر المؤكد ومتابعته في مشروع.",
+   "help": []
+  }
+ },
+ {
+  "key": "budget-line",
+  "area": "projects",
+  "topic": "projects",
+  "roles": [
+   "project_manager",
+   "director"
+  ],
+  "menu": "jakh_core.menu_wbs",
+  "en": {
+   "title": "Add a work package with its budget",
+   "when": "When a project has work that is not in the plan yet.",
+   "path": [
+    "Projects",
+    "WBS & budgets"
+   ],
+   "shots": [
+    {
+     "picture": "budget-line-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new work package and give it a **Code** and a **Name**."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Project**."
+      },
+      {
+       "number": 3,
+       "text": "Add the budget by type of cost: material, labour, plant, subcontract."
+      },
+      {
+       "number": 4,
+       "text": "Press **Release WBS**. Only a released package can be charged."
+      }
+     ]
+    }
+   ],
+   "result": "Requisitions, timesheets and bills can now be charged to it.",
+   "help": []
+  },
+  "ar": {
+   "title": "إضافة حزمة عمل مع ميزانيتها",
+   "when": "عندما توجد في المشروع أعمال ليست في الخطة بعد.",
+   "path": [
+    "المشاريع",
+    "هيكل تجزئة العمل والميزانيات"
+   ],
+   "shots": [
+    {
+     "picture": "budget-line-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ حزمة عمل جديدة وأعطها **رمز** و**الاسم**."
+      },
+      {
+       "number": 2,
+       "text": "اختر **المشروع**."
+      },
+      {
+       "number": 3,
+       "text": "أضف الميزانية حسب نوع التكلفة: مواد وعمالة ومعدات ومقاول باطن."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **اعتماد هيكل تجزئة العمل**. ولا يمكن التحميل إلا على حزمة صادرة."
+      }
+     ]
+    }
+   ],
+   "result": "يمكن الآن تحميل طلبات الشراء وسجلات الوقت والفواتير عليها.",
+   "help": []
+  }
+ },
+ {
+  "key": "change-budget",
+  "area": "projects",
+  "topic": "projects",
+  "roles": [
+   "project_manager",
+   "cfo",
+   "director"
+  ],
+  "menu": "jakh_operations.menu_budget_revisions",
+  "en": {
+   "title": "Change a budget",
+   "when": "When a requisition is refused because the budget is used up.",
+   "path": [
+    "Projects",
+    "WBS & budgets",
+    "Budget revisions"
+   ],
+   "shots": [
+    {
+     "picture": "change-budget-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new revision and choose the **WBS**."
+      },
+      {
+       "number": 2,
+       "text": "Enter in **Proposed Budget** the new total, not the difference."
+      },
+      {
+       "number": 3,
+       "text": "Give the **Reason**."
+      },
+      {
+       "number": 4,
+       "text": "Press **Submit revision**."
+      }
+     ]
+    }
+   ],
+   "result": "After approval the new budget counts at once. The old amount stays in the history.",
+   "help": [
+    {
+     "title": "The client pays for the extra work",
+     "text": "Make a variation instead. It changes the contract and the budget together."
+    }
+   ]
+  },
+  "ar": {
+   "title": "تعديل ميزانية",
+   "when": "عندما يُرفض طلب شراء لنفاد الميزانية.",
+   "path": [
+    "المشاريع",
+    "هيكل تجزئة العمل والميزانيات",
+    "تعديلات الميزانية"
+   ],
+   "shots": [
+    {
+     "picture": "change-budget-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ تعديلًا جديدًا واختر **هيكل تجزئة العمل**."
+      },
+      {
+       "number": 2,
+       "text": "أدخل في **الميزانية المقترحة** الإجمالي الجديد لا الفرق."
+      },
+      {
+       "number": 3,
+       "text": "اذكر **السبب**."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **تقديم التعديل**."
+      }
+     ]
+    }
+   ],
+   "result": "بعد الاعتماد تسري الميزانية الجديدة فورًا، ويبقى المبلغ القديم في السجل.",
+   "help": [
+    {
+     "title": "العميل يدفع مقابل العمل الإضافي",
+     "text": "أنشئ أمر تغيير بدلًا من ذلك، فهو يعدّل العقد والميزانية معًا."
+    }
+   ]
+  }
+ },
+ {
+  "key": "client-certificate",
+  "area": "projects",
+  "topic": "contract",
+  "roles": [
+   "quantity_surveyor",
+   "commercial_manager"
+  ],
+  "menu": "jakh_operations.menu_payment_certificates",
+  "en": {
+   "title": "Prepare the monthly certificate for the client",
+   "when": "At the end of the month, after the work is measured.",
+   "path": [
+    "Commercial",
+    "Payment certificates"
+   ],
+   "shots": [
+    {
+     "picture": "client-certificate-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new certificate and choose the **Contract**."
+      },
+      {
+       "number": 2,
+       "text": "Press **Prepare cumulative BOQ**. All items come in with the quantity of last month."
+      },
+      {
+       "number": 3,
+       "text": "For each item enter the total done since the start, not only this month."
+      },
+      {
+       "number": 4,
+       "text": "Press **Submit measurement**."
+      }
+     ]
+    }
+   ],
+   "result": "After approval Finance makes the invoice. Retention and advance recovery are taken off by the ERP.",
+   "help": [
+    {
+     "title": "The quantity is more than the contract",
+     "text": "Make a variation first. The certificate shows which item needs one."
+    }
+   ]
+  },
+  "ar": {
+   "title": "إعداد مستخلص العميل الشهري",
+   "when": "في نهاية الشهر بعد قياس الأعمال.",
+   "path": [
+    "الشؤون التجارية",
+    "مستخلصات الدفع"
+   ],
+   "shots": [
+    {
+     "picture": "client-certificate-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ مستخلصًا جديدًا واختر **العقد**."
+      },
+      {
+       "number": 2,
+       "text": "اضغط **إعداد جدول الكميات التراكمي** فتظهر كل البنود بكمية الشهر الماضي."
+      },
+      {
+       "number": 3,
+       "text": "أدخل لكل بند إجمالي المنفذ منذ البداية وليس هذا الشهر فقط."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **تقديم القياس**."
+      }
+     ]
+    }
+   ],
+   "result": "بعد الاعتماد تنشئ المالية الفاتورة، ويخصم النظام المحتجز واسترداد الدفعة المقدمة.",
+   "help": [
+    {
+     "title": "الكمية تتجاوز العقد",
+     "text": "أنشئ أمر تغيير أولًا. ويبيّن المستخلص البند الذي يحتاج إليه."
+    }
+   ]
+  }
+ },
+ {
+  "key": "variation",
+  "area": "projects",
+  "topic": "changes",
+  "roles": [
+   "commercial_manager",
+   "project_manager"
+  ],
+  "menu": "jakh_operations.menu_change_events",
+  "en": {
+   "title": "Record a change and price it",
+   "when": "When the client or the engineer asks for something that is not in the contract.",
+   "path": [
+    "Commercial",
+    "Change events"
+   ],
+   "shots": [
+    {
+     "picture": "variation-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new change and write what is asked."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Project** and the **Contract**."
+      },
+      {
+       "number": 3,
+       "text": "Choose the **Origin** and enter the number of the letter in **Reference**."
+      },
+      {
+       "number": 4,
+       "text": "Enter the date in **Received**. The time to claim runs from it."
+      },
+      {
+       "number": 5,
+       "text": "Enter the **Rough value** and the **Rough cost**."
+      },
+      {
+       "number": 6,
+       "text": "Save it. Then add the priced variation on the same page."
+      }
+     ]
+    }
+   ],
+   "result": "The forecast shows the change at once. The contract value changes only when the client has approved it.",
+   "help": []
+  },
+  "ar": {
+   "title": "تسجيل تغيير وتسعيره",
+   "when": "عندما يطلب العميل أو المهندس ما ليس في العقد.",
+   "path": [
+    "الشؤون التجارية",
+    "أحداث التغيير"
+   ],
+   "shots": [
+    {
+     "picture": "variation-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ تغييرًا جديدًا واكتب المطلوب."
+      },
+      {
+       "number": 2,
+       "text": "اختر **المشروع** و**العقد**."
+      },
+      {
+       "number": 3,
+       "text": "اختر **الأصل** وأدخل رقم الخطاب في **المرجع**."
+      },
+      {
+       "number": 4,
+       "text": "أدخل التاريخ في **مستلم**، فمنه تبدأ مهلة المطالبة."
+      },
+      {
+       "number": 5,
+       "text": "أدخل **القيمة التقديرية الأولية** و**التكلفة التقديرية الأولية**."
+      },
+      {
+       "number": 6,
+       "text": "احفظه، ثم أضف أمر التغيير المسعّر في الصفحة نفسها."
+      }
+     ]
+    }
+   ],
+   "result": "تُظهر التوقعات التغيير فورًا، ولا تتغير قيمة العقد إلا بعد موافقة العميل.",
+   "help": []
+  }
+ },
+ {
+  "key": "rfi",
+  "area": "projects",
+  "topic": "portal",
+  "roles": [
+   "document_controller",
+   "site_engineer",
+   "project_manager"
+  ],
+  "menu": "jakh_portal.menu_rfis",
+  "en": {
+   "title": "Ask the consultant a question",
+   "when": "When a drawing or specification is not clear.",
+   "path": [
+    "Contract administration",
+    "Requests for information (RFI)"
+   ],
+   "shots": [
+    {
+     "picture": "rfi-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new request and write the subject."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Project** and the **Discipline**."
+      },
+      {
+       "number": 3,
+       "text": "Enter in **Answer needed by** the day after which the work will wait."
+      },
+      {
+       "number": 4,
+       "text": "Write one clear question. Name the drawing."
+      },
+      {
+       "number": 5,
+       "text": "Write your **Contractor's proposal**. An answer comes faster."
+      },
+      {
+       "number": 6,
+       "text": "Save it."
+      }
+     ]
+    }
+   ],
+   "result": "The question is on the list with the days it has been open. The consultant can answer in the portal.",
+   "help": []
+  },
+  "ar": {
+   "title": "توجيه سؤال إلى الاستشاري",
+   "when": "عندما يكون مخطط أو مواصفة غير واضحة.",
+   "path": [
+    "إدارة العقود",
+    "طلبات الاستفسار (RFI)"
+   ],
+   "shots": [
+    {
+     "picture": "rfi-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ طلبًا جديدًا واكتب الموضوع."
+      },
+      {
+       "number": 2,
+       "text": "اختر **المشروع** و**التخصص**."
+      },
+      {
+       "number": 3,
+       "text": "أدخل في **الرد مطلوب بحلول** اليوم الذي تتوقف بعده الأعمال."
+      },
+      {
+       "number": 4,
+       "text": "اكتب سؤالًا واحدًا واضحًا واذكر المخطط."
+      },
+      {
+       "number": 5,
+       "text": "اكتب **مقترح المقاول** فيصل الرد أسرع."
+      },
+      {
+       "number": 6,
+       "text": "احفظه."
+      }
+     ]
+    }
+   ],
+   "result": "يظهر السؤال في القائمة مع عدد أيام انتظاره، ويمكن للاستشاري الرد من البوابة.",
+   "help": []
+  }
+ },
+ {
+  "key": "letter",
+  "area": "projects",
+  "topic": "correspondence",
+  "roles": [
+   "document_controller",
+   "project_manager"
+  ],
+  "menu": "jakh_portal.menu_project_correspondence",
+  "en": {
+   "title": "Register a letter",
+   "when": "When a letter comes in or goes out.",
+   "path": [
+    "Contract administration",
+    "Project correspondence"
+   ],
+   "shots": [
+    {
+     "picture": "letter-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new letter and enter the **Subject**."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Direction**."
+      },
+      {
+       "number": 3,
+       "text": "Enter the **Original reference**, the number on the letter."
+      },
+      {
+       "number": 4,
+       "text": "Choose the **Project** and the **Sender or reviewer**."
+      },
+      {
+       "number": 5,
+       "text": "Enter **Response due** and who must act in **Action owner**."
+      },
+      {
+       "number": 6,
+       "text": "Press **Register now**."
+      }
+     ]
+    }
+   ],
+   "result": "The letter gets a number and the person who must act gets a task.",
+   "help": []
+  },
+  "ar": {
+   "title": "تسجيل خطاب",
+   "when": "عند ورود خطاب أو إرساله.",
+   "path": [
+    "إدارة العقود",
+    "مراسلات المشروع"
+   ],
+   "shots": [
+    {
+     "picture": "letter-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ خطابًا جديدًا وأدخل **الموضوع**."
+      },
+      {
+       "number": 2,
+       "text": "اختر **الاتجاه**."
+      },
+      {
+       "number": 3,
+       "text": "أدخل **المرجع الأصلي** وهو الرقم المكتوب على الخطاب."
+      },
+      {
+       "number": 4,
+       "text": "اختر **المشروع** و**المرسل أو المراجع**."
+      },
+      {
+       "number": 5,
+       "text": "أدخل **موعد الرد** ومن عليه الإجراء في **المسؤول عن الإجراء**."
+      },
+      {
+       "number": 6,
+       "text": "اضغط **تسجيل الآن**."
+      }
+     ]
+    }
+   ],
+   "result": "يأخذ الخطاب رقمًا وتصل مهمة إلى المسؤول.",
+   "help": []
+  }
+ },
+ {
+  "key": "requisition",
+  "area": "purchasing",
+  "topic": "procurement",
+  "roles": [
+   "site_engineer",
+   "project_manager",
+   "procurement"
+  ],
+  "menu": "jakh_operations.menu_purchase_requests",
+  "en": {
+   "title": "Ask for something to be bought, and order it",
+   "when": "When the project needs material, services or hire that is not in the store.",
+   "path": [
+    "Procurement",
+    "Project requisitions"
+   ],
+   "shots": [
+    {
+     "picture": "requisition-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new requisition. Choose the **Project** and the **WBS** that pays."
+      },
+      {
+       "number": 2,
+       "text": "Enter the **Required Date**: the day the site needs it."
+      },
+      {
+       "number": 3,
+       "text": "Write in **Material Plan Reference** the plan, drawing or letter that asks for it."
+      },
+      {
+       "number": 4,
+       "text": "Add a line for each **Product** and its **Quantity**."
+      }
+     ]
+    },
+    {
+     "picture": "requisition-2-en.webp",
+     "steps": [
+      {
+       "number": 5,
+       "text": "The buyer chooses the **Supplier**."
+      },
+      {
+       "number": 6,
+       "text": "Enter the **Unit Price** the supplier offered, without VAT."
+      },
+      {
+       "number": 7,
+       "text": "Press **Submit quantities**."
+      }
+     ]
+    },
+    {
+     "picture": "requisition-3-en.webp",
+     "steps": [
+      {
+       "number": 8,
+       "text": "The project manager presses **Approve budget reservation**. The amount is then kept in the budget."
+      }
+     ]
+    },
+    {
+     "picture": "requisition-4-en.webp",
+     "steps": [
+      {
+       "number": 9,
+       "text": "The buyer presses **Create purchase order**, checks the order and confirms it."
+      }
+     ]
+    }
+   ],
+   "result": "The order carries the project and the price that was approved, and the project shows the amount as committed.",
+   "help": [
+    {
+     "title": "The budget is not enough",
+     "text": "The approval is refused. Ask the project manager for a budget change or a smaller quantity."
+    }
+   ]
+  },
+  "ar": {
+   "title": "طلب شراء وتحويله إلى أمر شراء",
+   "when": "عندما يحتاج المشروع إلى مواد أو خدمات أو استئجار غير متوفر في المخزن.",
+   "path": [
+    "المشتريات",
+    "طلبات شراء المشاريع"
+   ],
+   "shots": [
+    {
+     "picture": "requisition-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ طلبًا جديدًا. اختر **المشروع** و**هيكل تجزئة العمل** التي تتحمل التكلفة."
+      },
+      {
+       "number": 2,
+       "text": "أدخل **تاريخ الحاجة**: اليوم الذي يحتاجه فيه الموقع."
+      },
+      {
+       "number": 3,
+       "text": "اكتب في **مرجع خطة المواد** الخطة أو المخطط أو الخطاب الذي يطلبها."
+      },
+      {
+       "number": 4,
+       "text": "أضف سطرًا لكل **الصنف** مع **الكمية**."
+      }
+     ]
+    },
+    {
+     "picture": "requisition-2-ar.webp",
+     "steps": [
+      {
+       "number": 5,
+       "text": "يختار المشتري **المورد**."
+      },
+      {
+       "number": 6,
+       "text": "ويُدخل **سعر الوحدة** الذي عرضه المورّد من دون ضريبة."
+      },
+      {
+       "number": 7,
+       "text": "اضغط **تقديم الكميات**."
+      }
+     ]
+    },
+    {
+     "picture": "requisition-3-ar.webp",
+     "steps": [
+      {
+       "number": 8,
+       "text": "يضغط مدير المشروع **اعتماد حجز الميزانية**، فيُحجز المبلغ في الميزانية."
+      }
+     ]
+    },
+    {
+     "picture": "requisition-4-ar.webp",
+     "steps": [
+      {
+       "number": 9,
+       "text": "يضغط المشتري **إنشاء أمر شراء** ويراجع الأمر ثم يؤكده."
+      }
+     ]
+    }
+   ],
+   "result": "يحمل الأمر المشروع والسعر المعتمد، ويظهر المبلغ التزامًا على المشروع.",
+   "help": [
+    {
+     "title": "الميزانية لا تكفي",
+     "text": "يُرفض الاعتماد. اطلب من مدير المشروع تعديل الميزانية أو تخفيض الكمية."
+    }
+   ]
+  }
+ },
+ {
+  "key": "ask-quotes",
+  "area": "purchasing",
+  "topic": "procurement",
+  "roles": [
+   "procurement",
+   "purchase_manager"
+  ],
+  "menu": "purchase.menu_purchase_rfq",
+  "en": {
+   "title": "Ask suppliers for prices and compare them",
+   "when": "When a request is approved and you want the best offer.",
+   "path": [
+    "Procurement",
+    "Purchasing",
+    "Orders",
+    "Requests for quotation"
+   ],
+   "shots": [
+    {
+     "picture": "ask-quotes-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a request for quotation and choose the **Vendor**."
+      },
+      {
+       "number": 2,
+       "text": "Enter the **Order Deadline**, the last day for the answer."
+      },
+      {
+       "number": 3,
+       "text": "Add the products and quantities. Leave the price empty."
+      },
+      {
+       "number": 4,
+       "text": "Press **Send RFQ** to email it."
+      }
+     ]
+    },
+    {
+     "picture": "ask-quotes-2-en.webp",
+     "steps": [
+      {
+       "number": 5,
+       "text": "Enter the prices the suppliers sent and press **Price Comparison**."
+      },
+      {
+       "number": 6,
+       "text": "On the best offer press **Confirm Order**, and cancel the others."
+      }
+     ]
+    }
+   ],
+   "result": "The chosen offer is a purchase order and the project shows the amount as committed.",
+   "help": []
+  },
+  "ar": {
+   "title": "طلب أسعار من المورّدين ومقارنتها",
+   "when": "عند اعتماد طلب ورغبتك في أفضل عرض.",
+   "path": [
+    "المشتريات",
+    "الشراء",
+    "الطلبات",
+    "طلبات عروض الأسعار"
+   ],
+   "shots": [
+    {
+     "picture": "ask-quotes-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ طلب عرض سعر واختر **المورد**."
+      },
+      {
+       "number": 2,
+       "text": "أدخل **الموعد النهائي للطلب** وهو آخر يوم للرد."
+      },
+      {
+       "number": 3,
+       "text": "أضف المنتجات والكميات واترك السعر فارغًا."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **إرسال طلب عرض سعر** لإرساله بالبريد."
+      }
+     ]
+    },
+    {
+     "picture": "ask-quotes-2-ar.webp",
+     "steps": [
+      {
+       "number": 5,
+       "text": "أدخل الأسعار التي أرسلها المورّدون واضغط **مقارنة السعر**."
+      },
+      {
+       "number": 6,
+       "text": "في أفضل عرض اضغط **تأكيد الطلب** وألغِ الباقي."
+      }
+     ]
+    }
+   ],
+   "result": "يصبح العرض المختار أمر شراء ويُظهر المشروع المبلغ التزامًا.",
+   "help": []
+  }
+ },
+ {
+  "key": "follow-deliveries",
+  "area": "purchasing",
+  "topic": "procurement",
+  "roles": [
+   "procurement",
+   "purchase_manager"
+  ],
+  "menu": "purchase.menu_purchase_form_action",
+  "en": {
+   "title": "Follow deliveries that are late",
+   "when": "Every morning, so that the site does not wait.",
+   "path": [
+    "Procurement",
+    "Purchasing",
+    "Orders",
+    "Purchase orders"
+   ],
+   "shots": [
+    {
+     "picture": "follow-deliveries-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open an order and check **Expected Arrival**."
+      },
+      {
+       "number": 2,
+       "text": "Look at **Receipt Status**."
+      },
+      {
+       "number": 3,
+       "text": "Compare **Received** with the ordered quantity."
+      },
+      {
+       "number": 4,
+       "text": "Press **1 Receipt** to see the delivery."
+      }
+     ]
+    }
+   ],
+   "result": "You know which supplier to call and what the site will miss.",
+   "help": []
+  },
+  "ar": {
+   "title": "متابعة التوريدات المتأخرة",
+   "when": "كل صباح كي لا ينتظر الموقع.",
+   "path": [
+    "المشتريات",
+    "الشراء",
+    "الطلبات",
+    "أوامر الشراء"
+   ],
+   "shots": [
+    {
+     "picture": "follow-deliveries-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح أمرًا وتحقق من **الوصول المتوقع**."
+      },
+      {
+       "number": 2,
+       "text": "راجع **حالة الاستلام**."
+      },
+      {
+       "number": 3,
+       "text": "قارن **تم الاستلام** بالكمية المطلوبة."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **1 الإيصال** لرؤية التوريد."
+      }
+     ]
+    }
+   ],
+   "result": "تعرف أي مورّد تتصل به وما الذي سينقص الموقع.",
+   "help": []
+  }
+ },
+ {
+  "key": "return-to-supplier",
+  "area": "purchasing",
+  "topic": "stores",
+  "roles": [
+   "storekeeper",
+   "inventory_manager"
+  ],
+  "menu": "stock.in_picking",
+  "en": {
+   "title": "Send goods back to a supplier",
+   "when": "When received goods are wrong or too many. Goods that failed a quality check go back from the rejection instead.",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Transfers",
+    "Receipts"
+   ],
+   "shots": [
+    {
+     "picture": "return-to-supplier-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open the finished receipt and press **Return**."
+      }
+     ]
+    },
+    {
+     "picture": "return-to-supplier-2-en.webp",
+     "steps": [
+      {
+       "number": 2,
+       "text": "Enter in **Demand** how much goes back."
+      },
+      {
+       "number": 3,
+       "text": "Press **Validate** when the driver has taken it."
+      }
+     ]
+    }
+   ],
+   "result": "The stock goes down and the order shows less received. Finance asks the supplier for a credit note.",
+   "help": []
+  },
+  "ar": {
+   "title": "إعادة بضاعة إلى المورّد",
+   "when": "عندما تكون البضاعة المستلمة خاطئة أو زائدة. أما ما رُفض في فحص الجودة فيُعاد من صفحة الرفض.",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التحويلات",
+    "الإيصالات"
+   ],
+   "shots": [
+    {
+     "picture": "return-to-supplier-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح الاستلام المنتهي واضغط **إرجاع**."
+      }
+     ]
+    },
+    {
+     "picture": "return-to-supplier-2-ar.webp",
+     "steps": [
+      {
+       "number": 2,
+       "text": "أدخل في **الطلب** الكمية المعادة."
+      },
+      {
+       "number": 3,
+       "text": "اضغط **تصديق** عندما يستلمها السائق."
+      }
+     ]
+    }
+   ],
+   "result": "ينخفض المخزون ويقل المستلم في الأمر، وتطلب المالية إشعارًا دائنًا من المورّد.",
+   "help": []
+  }
+ },
+ {
+  "key": "subcontract-work",
+  "area": "purchasing",
+  "topic": "subcontracts",
+  "roles": [
+   "subcontractor_manager",
+   "project_manager"
+  ],
+  "menu": "jakh_operations.menu_ses",
+  "en": {
+   "title": "Record the work of a subcontractor",
+   "when": "Every month, when the subcontractor asks for payment.",
+   "path": [
+    "Subcontracts",
+    "Subcontract service entries"
+   ],
+   "shots": [
+    {
+     "picture": "subcontract-work-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new entry and choose the **Purchase Line**: the item of the subcontract order."
+      },
+      {
+       "number": 2,
+       "text": "Enter the **Quantity** you measured on site since the last entry."
+      },
+      {
+       "number": 3,
+       "text": "Enter the **Service Date**."
+      },
+      {
+       "number": 4,
+       "text": "Attach the measurement sheet and press **Submit service entry**. Another person approves it."
+      }
+     ]
+    }
+   ],
+   "result": "After approval the cost shows on the project and the certificate can be made.",
+   "help": [
+    {
+     "title": "More work was done than was ordered",
+     "text": "The entry is refused. Ask procurement for an amendment of the order first."
+    }
+   ]
+  },
+  "ar": {
+   "title": "تسجيل أعمال مقاول باطن",
+   "when": "كل شهر عندما يطلب مقاول الباطن الدفع.",
+   "path": [
+    "عقود الباطن",
+    "إدخالات خدمات المقاولين الفرعيين"
+   ],
+   "shots": [
+    {
+     "picture": "subcontract-work-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ إدخالًا جديدًا واختر **بند أمر الشراء**: بند أمر مقاول الباطن."
+      },
+      {
+       "number": 2,
+       "text": "أدخل **الكمية** التي قستها في الموقع منذ آخر إدخال."
+      },
+      {
+       "number": 3,
+       "text": "أدخل **تاريخ الخدمة**."
+      },
+      {
+       "number": 4,
+       "text": "أرفق ورقة القياس واضغط **إرسال مستخلص الخدمات**. ويعتمده شخص آخر."
+      }
+     ]
+    }
+   ],
+   "result": "بعد الاعتماد تظهر التكلفة على المشروع ويمكن إصدار المستخلص.",
+   "help": [
+    {
+     "title": "الأعمال أكثر من المطلوب",
+     "text": "يُرفض الإدخال. اطلب من المشتريات تعديل الأمر أولًا."
+    }
+   ]
+  }
+ },
+ {
+  "key": "subcontract-certificate",
+  "area": "purchasing",
+  "topic": "subcontracts",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "jakh_operations.menu_subcontract_payment_certificates",
+  "en": {
+   "title": "Certify and bill a subcontractor",
+   "when": "When the work of the month is accepted.",
+   "path": [
+    "Subcontracts",
+    "Subcontract finance",
+    "Supplier certificates"
+   ],
+   "shots": [
+    {
+     "picture": "subcontract-certificate-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Choose the accepted **Service Entry**. Order, project and quantity follow from it."
+      },
+      {
+       "number": 2,
+       "text": "Enter the **Quantity** you certify, not more than **Net Accepted Quantity**."
+      },
+      {
+       "number": 3,
+       "text": "Check **Retention Amount**, **Recovery Amount** and **Net Before Tax**."
+      },
+      {
+       "number": 4,
+       "text": "Press **Submit certificate**. After approval make the bill from the same page."
+      }
+     ]
+    }
+   ],
+   "result": "The subcontractor bill is made with the retention and the advance recovery taken off.",
+   "help": []
+  },
+  "ar": {
+   "title": "إصدار مستخلص لمقاول باطن وفوترته",
+   "when": "عند قبول أعمال الشهر.",
+   "path": [
+    "عقود الباطن",
+    "مالية مقاولي الباطن",
+    "مستخلصات الموردين"
+   ],
+   "shots": [
+    {
+     "picture": "subcontract-certificate-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "اختر **محضر قبول الأعمال** المقبول. ومنه يُعرف الأمر والمشروع والكمية."
+      },
+      {
+       "number": 2,
+       "text": "أدخل **الكمية** التي تعتمدها بما لا يتجاوز **صافي الكمية المعتمدة**."
+      },
+      {
+       "number": 3,
+       "text": "تحقق من **مبلغ المحتجزات** و**مبلغ الاسترداد** و**الصافي قبل الضريبة**."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **تقديم المستخلص**. وبعد الاعتماد أنشئ الفاتورة من الصفحة نفسها."
+      }
+     ]
+    }
+   ],
+   "result": "تُنشأ فاتورة مقاول الباطن بعد خصم المحتجز واسترداد الدفعة المقدمة.",
+   "help": []
+  }
+ },
+ {
+  "key": "receive-goods",
+  "area": "stores",
+  "topic": "stores",
+  "roles": [
+   "storekeeper",
+   "inventory_manager"
+  ],
+  "menu": "stock.in_picking",
+  "en": {
+   "title": "Receive goods from a supplier",
+   "when": "When a delivery arrives at the store.",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Transfers",
+    "Receipts"
+   ],
+   "shots": [
+    {
+     "picture": "receive-goods-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open the receipt of the order. **Source Document** shows the order number that is on the delivery note."
+      },
+      {
+       "number": 2,
+       "text": "Count the goods and enter in **Quantity** only what really arrived."
+      },
+      {
+       "number": 3,
+       "text": "Press **Validate**."
+      }
+     ]
+    },
+    {
+     "picture": "receive-goods-2-en.webp",
+     "steps": [
+      {
+       "number": 4,
+       "text": "If less arrived than ordered, press **Create Backorder**. The rest stays open for the next delivery."
+      }
+     ]
+    }
+   ],
+   "result": "The goods are in stock, the buyer sees them as received and the supplier bill can be entered.",
+   "help": [
+    {
+     "title": "The goods must be checked first",
+     "text": "They go to a waiting place, not to stock. See “Check goods that arrived”."
+    },
+    {
+     "title": "Something is damaged",
+     "text": "Enter only the good quantity, take a photo and tell the buyer."
+    }
+   ]
+  },
+  "ar": {
+   "title": "استلام بضاعة من مورّد",
+   "when": "عند وصول توريد إلى المخزن.",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التحويلات",
+    "الإيصالات"
+   ],
+   "shots": [
+    {
+     "picture": "receive-goods-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح استلام الأمر. يعرض **المستند المصدر** رقم الأمر المكتوب في إذن التسليم."
+      },
+      {
+       "number": 2,
+       "text": "عُدّ البضاعة وأدخل في **الكمية** ما وصل فعلًا فقط."
+      },
+      {
+       "number": 3,
+       "text": "اضغط **تصديق**."
+      }
+     ]
+    },
+    {
+     "picture": "receive-goods-2-ar.webp",
+     "steps": [
+      {
+       "number": 4,
+       "text": "إذا وصل أقل من المطلوب فاضغط **إنشاء طلب متأخر**. ويبقى الباقي مفتوحًا للتوريد التالي."
+      }
+     ]
+    }
+   ],
+   "result": "تدخل البضاعة المخزون ويراها المشتري مستلمة ويمكن تسجيل فاتورة المورّد.",
+   "help": [
+    {
+     "title": "البضاعة تحتاج إلى فحص أولًا",
+     "text": "تذهب إلى مكان انتظار لا إلى المخزون. راجع «فحص البضاعة الواردة»."
+    },
+    {
+     "title": "جزء من البضاعة تالف",
+     "text": "أدخل الكمية السليمة فقط وصوّر التالف وأبلغ المشتري."
+    }
+   ]
+  }
+ },
+ {
+  "key": "check-goods",
+  "area": "stores",
+  "topic": "receiving-quality",
+  "roles": [
+   "quality_hse"
+  ],
+  "menu": "jakh_operations.menu_quality_checks",
+  "en": {
+   "title": "Check goods that arrived",
+   "when": "When goods wait for a quality check after receiving.",
+   "path": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Quality checks"
+   ],
+   "shots": [
+    {
+     "picture": "check-goods-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Answer every question in **Yes or no**."
+      },
+      {
+       "number": 2,
+       "text": "Attach **Photos and certificates**."
+      },
+      {
+       "number": 3,
+       "text": "If part of it fails, enter that quantity in **Rejected**."
+      },
+      {
+       "number": 4,
+       "text": "Press **Complete the check**."
+      }
+     ]
+    }
+   ],
+   "result": "What passed goes to stock. What failed goes to quarantine and waits for a decision.",
+   "help": [
+    {
+     "title": "Nobody checked in time",
+     "text": "The person responsible gets a reminder. The goods cannot be used until the check is done."
+    }
+   ]
+  },
+  "ar": {
+   "title": "فحص البضاعة الواردة",
+   "when": "عندما تنتظر البضاعة فحص الجودة بعد الاستلام.",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "فحوص الجودة"
+   ],
+   "shots": [
+    {
+     "picture": "check-goods-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أجب عن كل سؤال في **نعم أو لا**."
+      },
+      {
+       "number": 2,
+       "text": "أرفق **الصور والشهادات**."
+      },
+      {
+       "number": 3,
+       "text": "إذا رُفض جزء فأدخل كميته في **مرفوض**."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **إكمال الفحص**."
+      }
+     ]
+    }
+   ],
+   "result": "ينتقل المقبول إلى المخزون، والمرفوض إلى الحجر بانتظار قرار.",
+   "help": [
+    {
+     "title": "لم يُجرَ الفحص في وقته",
+     "text": "يصل تذكير إلى المسؤول، ولا يمكن استخدام البضاعة قبل الفحص."
+    }
+   ]
+  }
+ },
+ {
+  "key": "rejected-goods",
+  "area": "stores",
+  "topic": "receiving-quality",
+  "roles": [
+   "quality_hse"
+  ],
+  "menu": "jakh_operations.menu_quality_rejections",
+  "en": {
+   "title": "Decide what happens to rejected goods",
+   "when": "When goods failed a check and wait in quarantine.",
+   "path": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Rejected goods"
+   ],
+   "shots": [
+    {
+     "picture": "rejected-goods-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Choose the **Reason for rejection** and write what was found."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Decision**: return to the supplier, use as it is, repair, recycle or dispose."
+      },
+      {
+       "number": 3,
+       "text": "Give the **Reason for the decision**."
+      },
+      {
+       "number": 4,
+       "text": "Press **Ask for approval**. Another person approves it."
+      }
+     ]
+    }
+   ],
+   "result": "After approval the ERP makes the next document: the return and a draft credit note or a replacement, or the move to another place.",
+   "help": [
+    {
+     "title": "Only part of the lot is bad",
+     "text": "Enter that quantity in the split field and split it off first. Then decide on each part."
+    }
+   ]
+  },
+  "ar": {
+   "title": "تحديد مصير البضاعة المرفوضة",
+   "when": "عندما ترسب البضاعة في الفحص وتنتظر في الحجر.",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "البضاعة المرفوضة"
+   ],
+   "shots": [
+    {
+     "picture": "rejected-goods-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "اختر **سبب الرفض** واكتب ما وُجد."
+      },
+      {
+       "number": 2,
+       "text": "اختر **القرار**: إعادة إلى المورّد أو استخدام كما هي أو إصلاح أو إعادة تدوير أو إتلاف."
+      },
+      {
+       "number": 3,
+       "text": "اذكر **سبب القرار**."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **طلب الاعتماد**. ويعتمده شخص آخر."
+      }
+     ]
+    }
+   ],
+   "result": "بعد الاعتماد ينشئ النظام المستند التالي: الإرجاع ومسودة إشعار دائن أو بديل، أو النقل إلى مكان آخر.",
+   "help": [
+    {
+     "title": "جزء فقط من الدفعة معيب",
+     "text": "أدخل كميته في حقل الفصل وافصله أولًا، ثم قرر لكل جزء."
+    }
+   ]
+  }
+ },
+ {
+  "key": "site-request",
+  "area": "stores",
+  "topic": "stores",
+  "roles": [
+   "project_manager"
+  ],
+  "menu": "jakh_operations.menu_material_requests",
+  "en": {
+   "title": "Ask the store for material",
+   "when": "When the site needs material for work that is released.",
+   "path": [
+    "Stores & inventory",
+    "Site materials & issues"
+   ],
+   "shots": [
+    {
+     "picture": "site-request-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Choose the **Project**, the work package and the BOQ item the material is for."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Product** and enter the **Quantity**."
+      },
+      {
+       "number": 3,
+       "text": "Enter the **Required Date**."
+      },
+      {
+       "number": 4,
+       "text": "Press **Submit demand**. When it is approved the store can issue it."
+      }
+     ]
+    }
+   ],
+   "result": "The store sees the request with the quantity it has and the quantity that is short.",
+   "help": [
+    {
+     "title": "You need many products at once",
+     "text": "Use Material requests (several items) and enter all of them on one page."
+    }
+   ]
+  },
+  "ar": {
+   "title": "طلب مواد من المخزن",
+   "when": "عندما يحتاج الموقع إلى مواد لأعمال صدر الإذن بها.",
+   "path": [
+    "المخازن والمخزون",
+    "مواد الموقع وعمليات الصرف"
+   ],
+   "shots": [
+    {
+     "picture": "site-request-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "اختر **المشروع** وحزمة العمل وبند جدول الكميات الذي تُستخدم له المواد."
+      },
+      {
+       "number": 2,
+       "text": "اختر **الصنف** وأدخل **الكمية**."
+      },
+      {
+       "number": 3,
+       "text": "أدخل **تاريخ الحاجة**."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **تقديم طلب المواد**. وبعد الاعتماد يستطيع المخزن الصرف."
+      }
+     ]
+    }
+   ],
+   "result": "يرى المخزن الطلب مع الكمية المتوفرة والكمية الناقصة.",
+   "help": [
+    {
+     "title": "تحتاج إلى منتجات كثيرة",
+     "text": "استخدم «طلبات المواد (عدة بنود)» وأدخلها كلها في صفحة واحدة."
+    }
+   ]
+  }
+ },
+ {
+  "key": "issue-material",
+  "area": "stores",
+  "topic": "stores",
+  "roles": [
+   "storekeeper"
+  ],
+  "menu": "jakh_operations.menu_material_requests",
+  "en": {
+   "title": "Issue material to the site",
+   "when": "When a material request is approved and the site comes to collect.",
+   "path": [
+    "Stores & inventory",
+    "Site materials & issues"
+   ],
+   "shots": [
+    {
+     "picture": "issue-material-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Compare **Available Quantity** with **Remaining Quantity**."
+      },
+      {
+       "number": 2,
+       "text": "If there is not enough, press **Prepare shortage requisition**. The buyer gets a requisition for the rest."
+      },
+      {
+       "number": 3,
+       "text": "Press **Reserve / open stock issue**."
+      }
+     ]
+    },
+    {
+     "picture": "issue-material-2-en.webp",
+     "steps": [
+      {
+       "number": 4,
+       "text": "Enter in **Quantity** what you hand over."
+      },
+      {
+       "number": 5,
+       "text": "Press **Validate** when the site has signed for it."
+      }
+     ]
+    }
+   ],
+   "result": "The stock goes down and the project is charged with the material.",
+   "help": [
+    {
+     "title": "The stock is kept for another project",
+     "text": "The manager of that project or the Director must release it first."
+    }
+   ]
+  },
+  "ar": {
+   "title": "صرف مواد للموقع",
+   "when": "عند اعتماد طلب مواد وحضور الموقع للاستلام.",
+   "path": [
+    "المخازن والمخزون",
+    "مواد الموقع وعمليات الصرف"
+   ],
+   "shots": [
+    {
+     "picture": "issue-material-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "قارن **الكمية المتاحة** مع **الكمية المتبقية**."
+      },
+      {
+       "number": 2,
+       "text": "إذا لم تكفِ الكمية فاضغط **إعداد طلب شراء للعجز**. ويصل إلى المشتري طلب شراء بالباقي."
+      },
+      {
+       "number": 3,
+       "text": "اضغط **حجز / فتح صرف المخزون**."
+      }
+     ]
+    },
+    {
+     "picture": "issue-material-2-ar.webp",
+     "steps": [
+      {
+       "number": 4,
+       "text": "أدخل في **الكمية** ما تسلّمه."
+      },
+      {
+       "number": 5,
+       "text": "اضغط **تصديق** بعد توقيع الموقع على الاستلام."
+      }
+     ]
+    }
+   ],
+   "result": "ينخفض المخزون وتُحمَّل المواد على المشروع.",
+   "help": [
+    {
+     "title": "المخزون محجوز لمشروع آخر",
+     "text": "يجب أن يحرره مدير ذلك المشروع أو المدير أولًا."
+    }
+   ]
+  }
+ },
+ {
+  "key": "return-material",
+  "area": "stores",
+  "topic": "stores",
+  "roles": [
+   "storekeeper"
+  ],
+  "menu": "jakh_operations.menu_material_returns",
+  "en": {
+   "title": "Take unused material back from the site",
+   "when": "When the site sends back material that it did not use.",
+   "path": [
+    "Stores & inventory",
+    "Material returns"
+   ],
+   "shots": [
+    {
+     "picture": "return-material-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Choose the **Issue Move** it was issued with. Project and product follow from it."
+      },
+      {
+       "number": 2,
+       "text": "Enter the **Quantity** that came back in good condition."
+      },
+      {
+       "number": 3,
+       "text": "Press **Submit return**. After approval open the return again and take the goods into stock."
+      }
+     ]
+    }
+   ],
+   "result": "The goods are back in stock and the project gets their cost back.",
+   "help": [
+    {
+     "title": "The material is worn or cut",
+     "text": "Choose the value it still has instead of the full cost. Finance approves it."
+    }
+   ]
+  },
+  "ar": {
+   "title": "إرجاع مواد غير مستخدمة من الموقع",
+   "when": "عندما يعيد الموقع مواد لم يستخدمها.",
+   "path": [
+    "المخازن والمخزون",
+    "إرجاع المواد"
+   ],
+   "shots": [
+    {
+     "picture": "return-material-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "اختر **حركة الصرف الأصلية** التي صُرفت بها. ومنها يُعرف المشروع والمنتج."
+      },
+      {
+       "number": 2,
+       "text": "أدخل **الكمية** التي عادت بحالة جيدة."
+      },
+      {
+       "number": 3,
+       "text": "اضغط **تقديم الإرجاع للاعتماد**. وبعد الاعتماد افتح الإرجاع مرة أخرى وأدخل البضاعة إلى المخزون."
+      }
+     ]
+    }
+   ],
+   "result": "تعود البضاعة إلى المخزون وتُخصم تكلفتها من المشروع.",
+   "help": [
+    {
+     "title": "المواد مستهلكة أو مقطوعة",
+     "text": "اختر قيمتها المتبقية بدل التكلفة الكاملة، وتعتمدها المالية."
+    }
+   ]
+  }
+ },
+ {
+  "key": "move-stock",
+  "area": "stores",
+  "topic": "stores",
+  "roles": [
+   "storekeeper",
+   "inventory_manager"
+  ],
+  "menu": "stock.int_picking",
+  "en": {
+   "title": "Move goods between stores",
+   "when": "When goods go from one store or shelf to another.",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Transfers",
+    "Internal"
+   ],
+   "shots": [
+    {
+     "picture": "move-stock-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Choose the **Source Location** where the goods are now."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Destination Location**."
+      },
+      {
+       "number": 3,
+       "text": "Press **Add a Product** and enter product and quantity."
+      },
+      {
+       "number": 4,
+       "text": "Press **Validate** when the goods have arrived there."
+      }
+     ]
+    }
+   ],
+   "result": "The stock shows in the new place. The value and the project do not change.",
+   "help": []
+  },
+  "ar": {
+   "title": "نقل بضاعة بين المخازن",
+   "when": "عند نقل البضاعة من مخزن أو رف إلى آخر.",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التحويلات",
+    "داخلي"
+   ],
+   "shots": [
+    {
+     "picture": "move-stock-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "اختر **الموقع المصدري** حيث توجد البضاعة الآن."
+      },
+      {
+       "number": 2,
+       "text": "اختر **الموقع الوجهة**."
+      },
+      {
+       "number": 3,
+       "text": "اضغط **إضافة منتج** وأدخل المنتج والكمية."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **تصديق** عند وصول البضاعة."
+      }
+     ]
+    }
+   ],
+   "result": "يظهر المخزون في المكان الجديد، ولا تتغير القيمة ولا المشروع.",
+   "help": []
+  }
+ },
+ {
+  "key": "count-stock",
+  "area": "stores",
+  "topic": "stores",
+  "roles": [
+   "storekeeper",
+   "inventory_manager"
+  ],
+  "menu": "stock.menu_action_inventory_tree",
+  "en": {
+   "title": "Count the stock",
+   "when": "At month end, or when a shelf looks wrong.",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Adjustments",
+    "Physical inventory"
+   ],
+   "shots": [
+    {
+     "picture": "count-stock-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "**On Hand** is what the ERP expects. Do not show it to the person who counts."
+      },
+      {
+       "number": 2,
+       "text": "Enter what you counted in **Counted**."
+      },
+      {
+       "number": 3,
+       "text": "Look at the **Difference**. Count again when it is large."
+      },
+      {
+       "number": 4,
+       "text": "Press **Apply All** when all counts are right."
+      }
+     ]
+    }
+   ],
+   "result": "The stock is corrected and the difference in value goes to the accounts.",
+   "help": [
+    {
+     "title": "The difference is large",
+     "text": "Look for an issue or a receipt that was not entered before you apply the count."
+    }
+   ]
+  },
+  "ar": {
+   "title": "جرد المخزون",
+   "when": "في نهاية الشهر أو عند الشك في رف ما.",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التعديلات",
+    "الجرد المادي"
+   ],
+   "shots": [
+    {
+     "picture": "count-stock-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "يمثل **الكمية في اليد** ما يتوقعه النظام. لا تُظهره لمن يعدّ."
+      },
+      {
+       "number": 2,
+       "text": "أدخل ما عددته في **معدود**."
+      },
+      {
+       "number": 3,
+       "text": "راجع **الفرق**. أعد العد إذا كان كبيرًا."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **تطبيق الكل** عندما تكون كل الأعداد صحيحة."
+      }
+     ]
+    }
+   ],
+   "result": "يُصحَّح المخزون وينتقل فرق القيمة إلى الحسابات.",
+   "help": [
+    {
+     "title": "الفرق كبير",
+     "text": "ابحث عن صرف أو استلام غير مسجّل قبل تطبيق الجرد."
+    }
+   ]
+  }
+ },
+ {
+  "key": "trace-lot",
+  "area": "stores",
+  "topic": "material-traceability",
+  "roles": [
+   "storekeeper",
+   "inventory_manager"
+  ],
+  "menu": "stock.menu_action_production_lot_form",
+  "en": {
+   "title": "Find where a lot or serial number is",
+   "when": "When you must know where a batch came from or where it was used.",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Products",
+    "Lots / serial numbers"
+   ],
+   "shots": [
+    {
+     "picture": "trace-lot-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open the number and check the **Product**."
+      },
+      {
+       "number": 2,
+       "text": "Press **Location** to see where it is now."
+      },
+      {
+       "number": 3,
+       "text": "Press **Traceability** to see every receipt, move and use."
+      }
+     ]
+    }
+   ],
+   "result": "You see the supplier delivery it came with and the project that used it.",
+   "help": []
+  },
+  "ar": {
+   "title": "معرفة مكان رقم دفعة أو رقم تسلسلي",
+   "when": "عندما تحتاج إلى معرفة مصدر دفعة أو مكان استخدامها.",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "المنتجات",
+    "أرقام المجموعات / الأرقام التسلسلية"
+   ],
+   "shots": [
+    {
+     "picture": "trace-lot-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح الرقم وتحقق من **المنتج**."
+      },
+      {
+       "number": 2,
+       "text": "اضغط **الموقع** لمعرفة مكانه الآن."
+      },
+      {
+       "number": 3,
+       "text": "اضغط **إمكانية التتبع** لرؤية كل استلام ونقل واستخدام."
+      }
+     ]
+    }
+   ],
+   "result": "ترى توريد المورّد الذي جاء معه والمشروع الذي استخدمه.",
+   "help": []
+  }
+ },
+ {
+  "key": "scrap-stock",
+  "area": "stores",
+  "topic": "stores",
+  "roles": [
+   "storekeeper",
+   "inventory_manager"
+  ],
+  "menu": "stock.menu_stock_scrap",
+  "en": {
+   "title": "Write off damaged stock",
+   "when": "When goods in the store are broken, expired or lost.",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Adjustments",
+    "Scrap"
+   ],
+   "shots": [
+    {
+     "picture": "scrap-stock-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new record and choose the **Product**."
+      },
+      {
+       "number": 2,
+       "text": "Enter in **Quantity** how much is lost."
+      },
+      {
+       "number": 3,
+       "text": "Give the **Scrap Reason**."
+      },
+      {
+       "number": 4,
+       "text": "Press **Confirm**."
+      }
+     ]
+    }
+   ],
+   "result": "The stock goes down and its value is booked as a loss.",
+   "help": [
+    {
+     "title": "It was damaged on the site",
+     "text": "Do not scrap it here. It was already charged to the project when it was issued."
+    }
+   ]
+  },
+  "ar": {
+   "title": "إتلاف مخزون تالف",
+   "when": "عندما تكون بضاعة المخزن مكسورة أو منتهية أو مفقودة.",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التعديلات",
+    "مخلفات التصنيع"
+   ],
+   "shots": [
+    {
+     "picture": "scrap-stock-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ سجلًا جديدًا واختر **المنتج**."
+      },
+      {
+       "number": 2,
+       "text": "أدخل في **الكمية** ما تلف."
+      },
+      {
+       "number": 3,
+       "text": "اذكر **سبب التحويل إلى مخلفات تصنيع**."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **تأكيد**."
+      }
+     ]
+    }
+   ],
+   "result": "ينخفض المخزون وتُسجَّل قيمته خسارة.",
+   "help": [
+    {
+     "title": "تلفت في الموقع",
+     "text": "لا تُتلفها هنا، فقد حُمِّلت على المشروع عند صرفها."
+    }
+   ]
+  }
+ },
+ {
+  "key": "site-diary",
+  "area": "site",
+  "topic": "quality",
+  "roles": [
+   "site_engineer",
+   "project_manager"
+  ],
+  "menu": "jakh_operations.menu_site_diaries",
+  "en": {
+   "title": "Write the site diary",
+   "when": "At the end of every working day.",
+   "path": [
+    "Site, quality & HSE",
+    "Site diaries"
+   ],
+   "shots": [
+    {
+     "picture": "site-diary-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new diary and choose the **Project**."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Weather** and enter the **Peak temperature (°C)**. They support a claim for time later."
+      },
+      {
+       "number": 3,
+       "text": "For each trade add a line with the number of people and hours."
+      }
+     ]
+    },
+    {
+     "picture": "site-diary-2-en.webp",
+     "steps": [
+      {
+       "number": 4,
+       "text": "On **Work and events** write what was done and what stopped the work."
+      },
+      {
+       "number": 5,
+       "text": "On **Photos** add pictures of the work."
+      },
+      {
+       "number": 6,
+       "text": "Press **Submit**."
+      }
+     ]
+    }
+   ],
+   "result": "The project manager reads and approves the diary. After that nobody can change it.",
+   "help": [
+    {
+     "title": "No work today",
+     "text": "Write the diary anyway and give the reason: rest day, rain or no access."
+    }
+   ]
+  },
+  "ar": {
+   "title": "كتابة يومية الموقع",
+   "when": "في نهاية كل يوم عمل.",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "يوميات الموقع"
+   ],
+   "shots": [
+    {
+     "picture": "site-diary-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ يومية جديدة واختر **المشروع**."
+      },
+      {
+       "number": 2,
+       "text": "اختر **الطقس** وأدخل **أعلى درجة حرارة (°م)**. فهما يدعمان مطالبة تمديد الوقت لاحقًا."
+      },
+      {
+       "number": 3,
+       "text": "أضف لكل مهنة سطرًا بعدد العمال والساعات."
+      }
+     ]
+    },
+    {
+     "picture": "site-diary-2-ar.webp",
+     "steps": [
+      {
+       "number": 4,
+       "text": "في **الأعمال والأحداث** اكتب ما أُنجز وما أوقف العمل."
+      },
+      {
+       "number": 5,
+       "text": "في **الصور** أضف صور الأعمال."
+      },
+      {
+       "number": 6,
+       "text": "اضغط **تقديم**."
+      }
+     ]
+    }
+   ],
+   "result": "يقرأ مدير المشروع اليومية ويعتمدها، وبعد ذلك لا يمكن تغييرها.",
+   "help": [
+    {
+     "title": "لا عمل اليوم",
+     "text": "اكتب اليومية على أي حال واذكر السبب: عطلة أو مطر أو تعذر الوصول."
+    }
+   ]
+  }
+ },
+ {
+  "key": "ask-inspection",
+  "area": "site",
+  "topic": "quality",
+  "roles": [
+   "site_engineer",
+   "quality_hse"
+  ],
+  "menu": "jakh_operations.menu_wir",
+  "en": {
+   "title": "Ask for an inspection of the work",
+   "when": "Before work is covered or the next trade starts.",
+   "path": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Work inspection requests (WIR)"
+   ],
+   "shots": [
+    {
+     "picture": "ask-inspection-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new request and write in **Name** what is ready and where."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Project** and the **WBS**."
+      },
+      {
+       "number": 3,
+       "text": "Choose the **Work activity**."
+      },
+      {
+       "number": 4,
+       "text": "Choose the **Inspection and test plan**. Its questions are filled in."
+      },
+      {
+       "number": 5,
+       "text": "Enter the **Due Date**: the day the work will be ready."
+      },
+      {
+       "number": 6,
+       "text": "Press **Submit**."
+      }
+     ]
+    }
+   ],
+   "result": "The inspector sees the request with the date. Do not cover the work before it is accepted.",
+   "help": [
+    {
+     "title": "The work is rejected",
+     "text": "Correct it and ask again from the same request, so the history stays together."
+    }
+   ]
+  },
+  "ar": {
+   "title": "طلب فحص الأعمال",
+   "when": "قبل تغطية الأعمال أو بدء المهنة التالية.",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "طلبات فحص الأعمال (WIR)"
+   ],
+   "shots": [
+    {
+     "picture": "ask-inspection-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ طلبًا جديدًا واكتب في **الاسم** ما هو جاهز وأين."
+      },
+      {
+       "number": 2,
+       "text": "اختر **المشروع** و**هيكل تجزئة العمل**."
+      },
+      {
+       "number": 3,
+       "text": "اختر **نشاط العمل**."
+      },
+      {
+       "number": 4,
+       "text": "اختر **خطة الفحص والاختبار**. وتُملأ أسئلتها تلقائيًا."
+      },
+      {
+       "number": 5,
+       "text": "أدخل **تاريخ الاستحقاق**: اليوم الذي تكون فيه الأعمال جاهزة."
+      },
+      {
+       "number": 6,
+       "text": "اضغط **تقديم**."
+      }
+     ]
+    }
+   ],
+   "result": "يرى الفاحص الطلب وموعده. لا تغطِّ الأعمال قبل قبولها.",
+   "help": [
+    {
+     "title": "رُفضت الأعمال",
+     "text": "صحّحها وأعد الطلب من الصفحة نفسها ليبقى السجل متصلًا."
+    }
+   ]
+  }
+ },
+ {
+  "key": "ncr",
+  "area": "site",
+  "topic": "quality",
+  "roles": [
+   "quality_hse",
+   "site_engineer"
+  ],
+  "menu": "jakh_assurance.menu_ncrs",
+  "en": {
+   "title": "Report work that does not meet the specification",
+   "when": "When finished work is wrong and must be corrected or accepted.",
+   "path": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Non-conformance reports (NCR)"
+   ],
+   "shots": [
+    {
+     "picture": "ncr-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new report and write in **Name** what is wrong and where."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Project** and the **WBS**."
+      },
+      {
+       "number": 3,
+       "text": "Choose who is **Responsible** and the **Due Date**."
+      },
+      {
+       "number": 4,
+       "text": "Choose the **Severity**."
+      },
+      {
+       "number": 5,
+       "text": "Describe it so that somebody who was not there understands it."
+      },
+      {
+       "number": 6,
+       "text": "Press **Submit**."
+      }
+     ]
+    }
+   ],
+   "result": "The person responsible gets a task. The report closes only after the correction is checked.",
+   "help": []
+  },
+  "ar": {
+   "title": "تسجيل عدم مطابقة",
+   "when": "عندما تكون الأعمال المنجزة مخالفة ويجب تصحيحها أو قبولها.",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "تقارير عدم المطابقة (NCR)"
+   ],
+   "shots": [
+    {
+     "picture": "ncr-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ تقريرًا جديدًا واكتب في **الاسم** الخطأ ومكانه."
+      },
+      {
+       "number": 2,
+       "text": "اختر **المشروع** و**هيكل تجزئة العمل**."
+      },
+      {
+       "number": 3,
+       "text": "اختر **المسؤول** و**تاريخ الاستحقاق**."
+      },
+      {
+       "number": 4,
+       "text": "اختر **درجة الخطورة**."
+      },
+      {
+       "number": 5,
+       "text": "صِفه بحيث يفهمه من لم يكن حاضرًا."
+      },
+      {
+       "number": 6,
+       "text": "اضغط **تقديم**."
+      }
+     ]
+    }
+   ],
+   "result": "تصل مهمة إلى المسؤول، ولا يُغلق التقرير إلا بعد التحقق من التصحيح.",
+   "help": []
+  }
+ },
+ {
+  "key": "incident",
+  "area": "site",
+  "topic": "quality",
+  "roles": [
+   "quality_hse",
+   "site_engineer"
+  ],
+  "menu": "jakh_assurance.menu_incidents",
+  "en": {
+   "title": "Report an accident or near miss",
+   "when": "At once, after the injured person has been helped and the area is safe.",
+   "path": [
+    "Site, quality & HSE",
+    "Health, safety & environment (HSE)",
+    "HSE incidents"
+   ],
+   "shots": [
+    {
+     "picture": "incident-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new report. Write in **Name** what happened, without the name of the injured person."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Kind**."
+      },
+      {
+       "number": 3,
+       "text": "Choose the **Project**."
+      },
+      {
+       "number": 4,
+       "text": "Choose the **Severity**."
+      },
+      {
+       "number": 5,
+       "text": "Write the facts: time, place, work that was going on and what was done first."
+      },
+      {
+       "number": 6,
+       "text": "Press **Submit**."
+      }
+     ]
+    }
+   ],
+   "result": "HSE investigates and writes the cause and the action on the same page.",
+   "help": [
+    {
+     "title": "Must the authorities be told?",
+     "text": "The ERP does not tell them. Follow the rules of your authority and write the number you get in the authority reference."
+    }
+   ]
+  },
+  "ar": {
+   "title": "تسجيل حادث أو حادث وشيك",
+   "when": "فورًا بعد إسعاف المصاب وتأمين المكان.",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "الصحة والسلامة والبيئة (HSE)",
+    "حوادث الصحة والسلامة والبيئة"
+   ],
+   "shots": [
+    {
+     "picture": "incident-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ تقريرًا جديدًا. اكتب في **الاسم** ما حدث دون ذكر اسم المصاب."
+      },
+      {
+       "number": 2,
+       "text": "اختر **النوع**."
+      },
+      {
+       "number": 3,
+       "text": "اختر **المشروع**."
+      },
+      {
+       "number": 4,
+       "text": "اختر **درجة الخطورة**."
+      },
+      {
+       "number": 5,
+       "text": "اكتب الوقائع: الوقت والمكان والعمل الجاري وما تم فعله أولًا."
+      },
+      {
+       "number": 6,
+       "text": "اضغط **تقديم**."
+      }
+     ]
+    }
+   ],
+   "result": "تحقق إدارة السلامة وتكتب السبب والإجراء في الصفحة نفسها.",
+   "help": [
+    {
+     "title": "هل يجب إبلاغ الجهات الرسمية؟",
+     "text": "لا يبلغها النظام. اتبع أنظمة الجهة المختصة واكتب الرقم الذي تحصل عليه في مرجع الجهة."
+    }
+   ]
+  }
+ },
+ {
+  "key": "permit",
+  "area": "site",
+  "topic": "quality",
+  "roles": [
+   "quality_hse",
+   "site_engineer"
+  ],
+  "menu": "jakh_assurance.menu_permits",
+  "en": {
+   "title": "Get a permit to work",
+   "when": "Before hot work, lifting, digging, work at height or in a closed space.",
+   "path": [
+    "Site, quality & HSE",
+    "Health, safety & environment (HSE)",
+    "Permits to work (PTW)"
+   ],
+   "shots": [
+    {
+     "picture": "permit-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new permit and write in **Name** the work and the place."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Project**."
+      },
+      {
+       "number": 3,
+       "text": "Enter **Permit Start** and **Permit End**. Keep it to one shift."
+      },
+      {
+       "number": 4,
+       "text": "Write the dangers and what protects the people."
+      },
+      {
+       "number": 5,
+       "text": "Press **Submit**. Start only after it is approved."
+      }
+     ]
+    }
+   ],
+   "result": "The approved permit shows on the project and ends by itself at the end time.",
+   "help": []
+  },
+  "ar": {
+   "title": "الحصول على تصريح عمل",
+   "when": "قبل الأعمال الساخنة أو الرفع أو الحفر أو العمل على ارتفاع أو في مكان مغلق.",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "الصحة والسلامة والبيئة (HSE)",
+    "تصاريح العمل (PTW)"
+   ],
+   "shots": [
+    {
+     "picture": "permit-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ تصريحًا جديدًا واكتب في **الاسم** العمل والمكان."
+      },
+      {
+       "number": 2,
+       "text": "اختر **المشروع**."
+      },
+      {
+       "number": 3,
+       "text": "أدخل **بداية التصريح** و**نهاية التصريح**. اجعله لوردية واحدة."
+      },
+      {
+       "number": 4,
+       "text": "اكتب المخاطر ووسائل حماية العمال."
+      },
+      {
+       "number": 5,
+       "text": "اضغط **تقديم**. ولا تبدأ إلا بعد الاعتماد."
+      }
+     ]
+    }
+   ],
+   "result": "يظهر التصريح المعتمد في المشروع وينتهي في وقته.",
+   "help": []
+  }
+ },
+ {
+  "key": "snag",
+  "area": "site",
+  "topic": "quality",
+  "roles": [
+   "site_engineer",
+   "quality_hse"
+  ],
+  "menu": "jakh_assurance.menu_snags",
+  "en": {
+   "title": "Record a snag and close it",
+   "when": "When you walk through finished rooms before handover.",
+   "path": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Snags & defects"
+   ],
+   "shots": [
+    {
+     "picture": "snag-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new snag and write what is wrong in a few words."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Project** and the **Location**."
+      },
+      {
+       "number": 3,
+       "text": "Choose the **Responsible party**: the subcontractor who must repair it."
+      },
+      {
+       "number": 4,
+       "text": "Enter the **Due Date**."
+      },
+      {
+       "number": 5,
+       "text": "Add a picture taken before the repair."
+      },
+      {
+       "number": 6,
+       "text": "Save it."
+      }
+     ]
+    }
+   ],
+   "result": "The snag stays on the handover list until the repair and a second picture are accepted.",
+   "help": []
+  },
+  "ar": {
+   "title": "تسجيل ملاحظة استلام وإغلاقها",
+   "when": "عند المرور على الغرف المنجزة قبل التسليم.",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "الملاحظات والعيوب"
+   ],
+   "shots": [
+    {
+     "picture": "snag-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ ملاحظة جديدة واكتب الخلل في كلمات قليلة."
+      },
+      {
+       "number": 2,
+       "text": "اختر **المشروع** و**الموقع**."
+      },
+      {
+       "number": 3,
+       "text": "اختر **الجهة المسؤولة**: مقاول الباطن الذي عليه الإصلاح."
+      },
+      {
+       "number": 4,
+       "text": "أدخل **تاريخ الاستحقاق**."
+      },
+      {
+       "number": 5,
+       "text": "أضف صورة قبل الإصلاح."
+      },
+      {
+       "number": 6,
+       "text": "احفظها."
+      }
+     ]
+    }
+   ],
+   "result": "تبقى الملاحظة في قائمة التسليم حتى يُقبل الإصلاح مع صورة ثانية.",
+   "help": []
+  }
+ },
+ {
+  "key": "release-batch",
+  "area": "workshop",
+  "topic": "fabrication",
+  "roles": [
+   "production_manager",
+   "technical_engineer",
+   "director"
+  ],
+  "menu": "jakh_manufacturing.menu_releases",
+  "en": {
+   "title": "Send a batch to the workshop",
+   "when": "When the drawing is approved and the site needs the units.",
+   "path": [
+    "Projects",
+    "Fabrication releases"
+   ],
+   "shots": [
+    {
+     "picture": "release-batch-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new release and choose the **Fabrication request**. Project and quantity come with it."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Trade** and enter the **Section, mix, finish or system**."
+      },
+      {
+       "number": 3,
+       "text": "Choose the **Bill of materials** with the materials and the work steps."
+      },
+      {
+       "number": 4,
+       "text": "Choose the **Construction drawing**. Only an approved drawing can be chosen."
+      },
+      {
+       "number": 5,
+       "text": "Enter the **Panel mark**, the **Width (mm)** and the **Height (mm)**."
+      },
+      {
+       "number": 6,
+       "text": "Open **Acceptance criteria** and enter what will be measured and its limits."
+      },
+      {
+       "number": 7,
+       "text": "Press **Submit engineering**."
+      }
+     ]
+    },
+    {
+     "picture": "release-batch-2-en.webp",
+     "steps": [
+      {
+       "number": 8,
+       "text": "Another manager checks the batch and presses **Approve and manufacture**. The order goes to the workshop."
+      }
+     ]
+    }
+   ],
+   "result": "The workshop sees the order on its screen. Missing materials are listed for purchasing.",
+   "help": [
+    {
+     "title": "The drawing is not in the list",
+     "text": "It is not approved, or it was replaced by a newer one. Ask the technical office."
+    },
+    {
+     "title": "Something changed after approval",
+     "text": "Press Request change on the batch. Do not start a second batch."
+    }
+   ]
+  },
+  "ar": {
+   "title": "إرسال دفعة إلى الورشة",
+   "when": "عند اعتماد المخطط وحاجة الموقع إلى الوحدات.",
+   "path": [
+    "المشاريع",
+    "أذونات التصنيع"
+   ],
+   "shots": [
+    {
+     "picture": "release-batch-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ إصدارًا جديدًا واختر **طلب التصنيع**، فيأتي معه المشروع والكمية."
+      },
+      {
+       "number": 2,
+       "text": "اختر **التخصص** وأدخل **المقطع أو الخلطة أو التشطيب أو النظام**."
+      },
+      {
+       "number": 3,
+       "text": "اختر **قائمة المواد** التي تحدد المواد وخطوات العمل."
+      },
+      {
+       "number": 4,
+       "text": "اختر **مخطط التنفيذ**. لا يمكن اختيار إلا مخطط معتمد."
+      },
+      {
+       "number": 5,
+       "text": "أدخل **رمز اللوح** و**العرض (مم)** و**الارتفاع (مم)**."
+      },
+      {
+       "number": 6,
+       "text": "افتح **معايير القبول** وأدخل ما سيُقاس وحدوده."
+      },
+      {
+       "number": 7,
+       "text": "اضغط **إرسال للمراجعة الهندسية**."
+      }
+     ]
+    },
+    {
+     "picture": "release-batch-2-ar.webp",
+     "steps": [
+      {
+       "number": 8,
+       "text": "يراجع مدير آخر الدفعة ويضغط **اعتماد وبدء التصنيع**، فيذهب الأمر إلى الورشة."
+      }
+     ]
+    }
+   ],
+   "result": "ترى الورشة الأمر على شاشتها، وتُدرج المواد الناقصة للشراء.",
+   "help": [
+    {
+     "title": "المخطط غير موجود في القائمة",
+     "text": "لم يُعتمد بعد أو حلّ محله إصدار أحدث. اسأل المكتب الفني."
+    },
+    {
+     "title": "تغيّر شيء بعد الاعتماد",
+     "text": "اضغط طلب تغيير في الدفعة نفسها، ولا تبدأ دفعة ثانية."
+    }
+   ]
+  }
+ },
+ {
+  "key": "workshop-work",
+  "area": "workshop",
+  "topic": "workshop-screen",
+  "roles": [
+   "production_operator",
+   "production_manager"
+  ],
+  "menu": "jakh_manufacturing.menu_screen",
+  "en": {
+   "title": "Work from the workshop screen",
+   "when": "At the machine, with a phone, a tablet or a computer.",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Workshop screen"
+   ],
+   "shots": [
+    {
+     "picture": "workshop-work-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Choose your work centre, or scan its label."
+      },
+      {
+       "number": 2,
+       "text": "Press the job at the top."
+      }
+     ]
+    },
+    {
+     "picture": "workshop-work-2-en.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "Choose the mould or tool, or scan its label."
+      },
+      {
+       "number": 4,
+       "text": "Press **Start** when you begin."
+      },
+      {
+       "number": 5,
+       "text": "Press **Finish** when the units are ready and the check is answered."
+      }
+     ]
+    }
+   ],
+   "result": "Your time and the finished quantity are recorded. The next job moves up.",
+   "help": [
+    {
+     "title": "The machine stopped",
+     "text": "Press Report a stop, choose the reason and write what happened."
+    },
+    {
+     "title": "Finish cannot be pressed",
+     "text": "The check still needs an answer, or the inspector must do it."
+    }
+   ]
+  },
+  "ar": {
+   "title": "العمل من شاشة الورشة",
+   "when": "عند الآلة بالهاتف أو الجهاز اللوحي أو الحاسوب.",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "شاشة الورشة"
+   ],
+   "shots": [
+    {
+     "picture": "workshop-work-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "اختر مركز عملك أو امسح ملصقه."
+      },
+      {
+       "number": 2,
+       "text": "اضغط المهمة الأولى في القائمة."
+      }
+     ]
+    },
+    {
+     "picture": "workshop-work-2-ar.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "اختر القالب أو الأداة أو امسح ملصقها."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **ابدأ** عند البدء."
+      },
+      {
+       "number": 5,
+       "text": "اضغط **إنهاء** عندما تجهز الوحدات وتُجاب أسئلة الفحص."
+      }
+     ]
+    }
+   ],
+   "result": "يُسجل وقتك والكمية المنجزة، وتتقدم المهمة التالية.",
+   "help": [
+    {
+     "title": "توقفت الآلة",
+     "text": "اضغط الإبلاغ عن توقف واختر السبب واكتب ما حدث."
+    },
+    {
+     "title": "لا يمكن الضغط على إنهاء",
+     "text": "ما زال الفحص بحاجة إلى إجابة، أو يجب أن يجريه المفتش."
+    }
+   ]
+  }
+ },
+ {
+  "key": "inspect-batch",
+  "area": "workshop",
+  "topic": "workshop-quality",
+  "roles": [
+   "quality_hse"
+  ],
+  "menu": "jakh_manufacturing.menu_workshop_checks",
+  "en": {
+   "title": "Inspect finished units and release them",
+   "when": "When the workshop has finished units.",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Workshop checks"
+   ],
+   "shots": [
+    {
+     "picture": "inspect-batch-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open the check and answer each question. Enter the measured values."
+      },
+      {
+       "number": 2,
+       "text": "Enter in **Rejected** how many units failed."
+      },
+      {
+       "number": 3,
+       "text": "Press **Complete the check**."
+      }
+     ]
+    },
+    {
+     "picture": "inspect-batch-2-en.webp",
+     "steps": [
+      {
+       "number": 4,
+       "text": "Open the batch. Press **Inspect output lot** and decide each finished lot."
+      },
+      {
+       "number": 5,
+       "text": "When all lots are decided, press **Release inspected batch**."
+      }
+     ]
+    }
+   ],
+   "result": "Good units can go to site. Failed units stay on hold.",
+   "help": [
+    {
+     "title": "A unit failed",
+     "text": "See “Decide about a failed unit”."
+    }
+   ]
+  },
+  "ar": {
+   "title": "فحص الوحدات المنجزة والإفراج عنها",
+   "when": "عندما تنجز الورشة وحدات.",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "فحوص الورشة"
+   ],
+   "shots": [
+    {
+     "picture": "inspect-batch-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح الفحص وأجب عن كل سؤال وأدخل القيم المقاسة."
+      },
+      {
+       "number": 2,
+       "text": "أدخل في **مرفوض** عدد الوحدات التي لم تنجح."
+      },
+      {
+       "number": 3,
+       "text": "اضغط **إكمال الفحص**."
+      }
+     ]
+    },
+    {
+     "picture": "inspect-batch-2-ar.webp",
+     "steps": [
+      {
+       "number": 4,
+       "text": "افتح الدفعة واضغط **فحص دفعة الإنتاج** واحكم على كل دفعة منجزة."
+      },
+      {
+       "number": 5,
+       "text": "بعد الحكم على كل الدفعات اضغط **الإفراج عن الدفعة المفحوصة**."
+      }
+     ]
+    }
+   ],
+   "result": "تذهب الوحدات السليمة إلى الموقع، وتبقى غير السليمة محجوزة.",
+   "help": [
+    {
+     "title": "لم تنجح إحدى الوحدات",
+     "text": "راجع «القرار بشأن وحدة لم تنجح»."
+    }
+   ]
+  }
+ },
+ {
+  "key": "failed-unit",
+  "area": "workshop",
+  "topic": "workshop-quality",
+  "roles": [
+   "quality_hse",
+   "production_manager",
+   "technical_engineer"
+  ],
+  "menu": "jakh_manufacturing.menu_concessions",
+  "en": {
+   "title": "Decide about a failed unit",
+   "when": "When a unit did not pass its check.",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Units accepted as they are"
+   ],
+   "shots": [
+    {
+     "picture": "failed-unit-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "If the unit can be used as it is, make a new record. Choose the **Fabrication release** and the **Output lot**."
+      },
+      {
+       "number": 2,
+       "text": "Write **What is different from the drawing**."
+      },
+      {
+       "number": 3,
+       "text": "Write **Why it can be used**, and add photos."
+      },
+      {
+       "number": 4,
+       "text": "Save it. The engineer decides."
+      }
+     ]
+    }
+   ],
+   "result": "The unit goes to site only after the engineer agrees.",
+   "help": [
+    {
+     "title": "The unit can be repaired",
+     "text": "On the batch, press Rework units. Write the repair and the materials. It is checked again."
+    },
+    {
+     "title": "The unit cannot be used",
+     "text": "On the batch, press Record scrap. Say what can be taken out and used again."
+    },
+    {
+     "title": "The project still needs it",
+     "text": "On the batch, press Replace units. A second person approves."
+    }
+   ]
+  },
+  "ar": {
+   "title": "القرار بشأن وحدة لم تنجح",
+   "when": "عندما لا تجتاز وحدة فحصها.",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "الوحدات المقبولة كما هي"
+   ],
+   "shots": [
+    {
+     "picture": "failed-unit-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "إذا أمكن استخدام الوحدة كما هي فأنشئ سجلًا جديدًا واختر **إذن التصنيع** و**دفعة الإنتاج**."
+      },
+      {
+       "number": 2,
+       "text": "اكتب **الاختلاف عن المخطط**."
+      },
+      {
+       "number": 3,
+       "text": "اكتب **سبب إمكانية استخدامها** وأضف صورًا."
+      },
+      {
+       "number": 4,
+       "text": "احفظه، ثم يقرر المهندس."
+      }
+     ]
+    }
+   ],
+   "result": "لا تذهب الوحدة إلى الموقع إلا بعد موافقة المهندس.",
+   "help": [
+    {
+     "title": "يمكن إصلاح الوحدة",
+     "text": "في الدفعة اضغط إعادة العمل على الوحدات واكتب الإصلاح والمواد، ثم تُفحص مرة أخرى."
+    },
+    {
+     "title": "لا يمكن استخدام الوحدة",
+     "text": "في الدفعة اضغط تسجيل خردة وحدد ما يمكن استخراجه واستخدامه من جديد."
+    },
+    {
+     "title": "ما زال المشروع يحتاج إليها",
+     "text": "في الدفعة اضغط استبدال الوحدات، ويعتمدها شخص ثانٍ."
+    }
+   ]
+  }
+ },
+ {
+  "key": "cure-unit",
+  "area": "workshop",
+  "topic": "workshop-curing",
+  "roles": [
+   "production_manager",
+   "quality_hse"
+  ],
+  "menu": "jakh_manufacturing.menu_curing",
+  "en": {
+   "title": "Follow the curing of cast units",
+   "when": "Every morning after casting.",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Curing"
+   ],
+   "shots": [
+    {
+     "picture": "cure-unit-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Find today's test. Enter the result in **Strength (MPa)** and the **Laboratory report**."
+      },
+      {
+       "number": 2,
+       "text": "Press **Record**."
+      }
+     ]
+    },
+    {
+     "picture": "cure-unit-2-en.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "Open the unit. It may leave the mould after the time in **May leave the mould from**."
+      },
+      {
+       "number": 4,
+       "text": "When the time and the strength are reached, press **Taken out of the mould**."
+      },
+      {
+       "number": 5,
+       "text": "Enter readings in **Temperatures** if your schedule asks for them."
+      }
+     ]
+    }
+   ],
+   "result": "The mould is free for the next unit. When curing is complete, the unit can be inspected.",
+   "help": [
+    {
+     "title": "The strength is too low",
+     "text": "Leave the unit in curing and test again. Tell the engineer."
+    }
+   ]
+  },
+  "ar": {
+   "title": "متابعة معالجة الوحدات المصبوبة",
+   "when": "كل صباح بعد الصب.",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "المعالجة"
+   ],
+   "shots": [
+    {
+     "picture": "cure-unit-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "ابحث عن اختبار اليوم، وأدخل النتيجة في **المقاومة (ميغاباسكال)** و**تقرير المختبر**."
+      },
+      {
+       "number": 2,
+       "text": "اضغط **تسجيل**."
+      }
+     ]
+    },
+    {
+     "picture": "cure-unit-2-ar.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "افتح الوحدة. يمكن فكها من القالب بعد الوقت المبين في **يمكن خروجها من القالب من**."
+      },
+      {
+       "number": 4,
+       "text": "عند بلوغ الوقت والمقاومة اضغط **أُخرجت من القالب**."
+      },
+      {
+       "number": 5,
+       "text": "أدخل القراءات في **درجات الحرارة** إذا طلبها برنامج المعالجة."
+      }
+     ]
+    }
+   ],
+   "result": "يصبح القالب متاحًا للوحدة التالية، وعند اكتمال المعالجة يمكن فحص الوحدة.",
+   "help": [
+    {
+     "title": "المقاومة أقل من المطلوب",
+     "text": "أبقِ الوحدة في المعالجة وأعد الاختبار وأبلغ المهندس."
+    }
+   ]
+  }
+ },
+ {
+  "key": "cutting-plan",
+  "area": "workshop",
+  "topic": "workshop-cutting",
+  "roles": [
+   "production_manager",
+   "production_operator"
+  ],
+  "menu": "jakh_manufacturing.menu_cuttings",
+  "en": {
+   "title": "Plan cutting with little waste",
+   "when": "Before bars or sheets are cut.",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Cutting plans"
+   ],
+   "shots": [
+    {
+     "picture": "cutting-plan-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new plan and give it a name."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Material** and say if it is bars or sheets in **Bars and profiles**."
+      },
+      {
+       "number": 3,
+       "text": "Enter the **Saw blade (mm)** and the **Keep offcuts from (mm)**."
+      },
+      {
+       "number": 4,
+       "text": "Press **Add a line** for each length and its quantity."
+      },
+      {
+       "number": 5,
+       "text": "Save it, then press Calculate the plan and Send to the workshop."
+      }
+     ]
+    },
+    {
+     "picture": "cutting-plan-2-en.webp",
+     "steps": [
+      {
+       "number": 6,
+       "text": "In the workshop, open the plan and cut as shown in **Pieces**."
+      },
+      {
+       "number": 7,
+       "text": "Then press **Cut as planned**."
+      }
+     ]
+    }
+   ],
+   "result": "The material leaves stock. Pieces long enough to keep come back to stock with their length.",
+   "help": [
+    {
+     "title": "There are kept pieces in stock",
+     "text": "Press Add offcuts from stock before you calculate."
+    }
+   ]
+  },
+  "ar": {
+   "title": "تخطيط القص بأقل هدر",
+   "when": "قبل قص القضبان أو الألواح.",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "خطط القص"
+   ],
+   "shots": [
+    {
+     "picture": "cutting-plan-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ خطة جديدة واكتب اسمها."
+      },
+      {
+       "number": 2,
+       "text": "اختر **المواد** وحدد في **القضبان والمقاطع** إن كانت قضبانًا أو ألواحًا."
+      },
+      {
+       "number": 3,
+       "text": "أدخل **سماكة شفرة المنشار (مم)** و**الاحتفاظ ببقايا القص من (مم)**."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **إضافة بند** لكل طول وكميته."
+      },
+      {
+       "number": 5,
+       "text": "احفظها ثم اضغط حساب الخطة ثم إرسال إلى الورشة."
+      }
+     ]
+    },
+    {
+     "picture": "cutting-plan-2-ar.webp",
+     "steps": [
+      {
+       "number": 6,
+       "text": "في الورشة افتح الخطة واقطع كما هو مبين في **القطع**."
+      },
+      {
+       "number": 7,
+       "text": "ثم اضغط **تم القص حسب الخطة**."
+      }
+     ]
+    }
+   ],
+   "result": "تخرج المواد من المخزون، وتعود القطع الصالحة للحفظ إلى المخزون بطولها.",
+   "help": [
+    {
+     "title": "توجد قطع محفوظة في المخزون",
+     "text": "اضغط إضافة البواقي من المخزون قبل الحساب."
+    }
+   ]
+  }
+ },
+ {
+  "key": "tool-service",
+  "area": "workshop",
+  "topic": "workshop-tools",
+  "roles": [
+   "production_manager"
+  ],
+  "menu": "jakh_manufacturing.menu_tools",
+  "en": {
+   "title": "Look after moulds and tools",
+   "when": "When a tool is new, damaged or due for service.",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Moulds and tools"
+   ],
+   "shots": [
+    {
+     "picture": "tool-service-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new tool. Enter its name and the **Number**."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Type** and where it is used in **Work centre**."
+      },
+      {
+       "number": 3,
+       "text": "Enter the **Expected life (uses)**."
+      },
+      {
+       "number": 4,
+       "text": "Enter **Service after (uses)** or **Service after (days)**. The ERP warns when it is due."
+      },
+      {
+       "number": 5,
+       "text": "Save it. Then print its label and fix it on the tool."
+      }
+     ]
+    }
+   ],
+   "result": "Each use is counted when the workshop finishes a job with the tool.",
+   "help": [
+    {
+     "title": "The tool is due for service",
+     "text": "Open it, press Start its service, write the work done, then press Service is done."
+    },
+    {
+     "title": "The tool is worn or broken",
+     "text": "Open it and press Take out of use."
+    }
+   ]
+  },
+  "ar": {
+   "title": "العناية بالقوالب والأدوات",
+   "when": "عندما تكون الأداة جديدة أو تالفة أو حان موعد خدمتها.",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "القوالب والأدوات"
+   ],
+   "shots": [
+    {
+     "picture": "tool-service-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ أداة جديدة وأدخل اسمها و**الرقم**."
+      },
+      {
+       "number": 2,
+       "text": "اختر **النوع** ومكان استخدامها في **مركز العمل**."
+      },
+      {
+       "number": 3,
+       "text": "أدخل **العمر المتوقع (عدد الاستخدامات)**."
+      },
+      {
+       "number": 4,
+       "text": "أدخل **الصيانة بعد (عدد الاستخدامات)** أو **الصيانة بعد (أيام)**، وينبهك النظام عند حلول الموعد."
+      },
+      {
+       "number": 5,
+       "text": "احفظها ثم اطبع الملصق وثبّته على الأداة."
+      }
+     ]
+    }
+   ],
+   "result": "يُحسب كل استخدام عندما تنهي الورشة عملًا بالأداة.",
+   "help": [
+    {
+     "title": "حان موعد خدمة الأداة",
+     "text": "افتحها واضغط بدء خدمتها واكتب العمل المنجز ثم اضغط اكتملت الخدمة."
+    },
+    {
+     "title": "الأداة بالية أو مكسورة",
+     "text": "افتحها واضغط إخراج من الاستخدام."
+    }
+   ]
+  }
+ },
+ {
+  "key": "send-out-work",
+  "area": "workshop",
+  "topic": "fabrication-lots",
+  "roles": [
+   "storekeeper",
+   "production_manager"
+  ],
+  "menu": "jakh_manufacturing.menu_custodies",
+  "en": {
+   "title": "Send units to a subcontractor and take them back",
+   "when": "For galvanising, painting or other work outside.",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Work at subcontractors"
+   ],
+   "shots": [
+    {
+     "picture": "send-out-work-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open the batch and press **Send to a subcontractor**."
+      }
+     ]
+    },
+    {
+     "picture": "send-out-work-2-en.webp",
+     "steps": [
+      {
+       "number": 2,
+       "text": "Choose the **Subcontractor** and enter the **Work to do**."
+      },
+      {
+       "number": 3,
+       "text": "Enter the **Quantity** and the **Due back** date."
+      },
+      {
+       "number": 4,
+       "text": "Enter the number in **Delivery note out**."
+      },
+      {
+       "number": 5,
+       "text": "Press **Send out**."
+      }
+     ]
+    }
+   ],
+   "result": "The units stay in your stock, at the subcontractor. The list shows what is late.",
+   "help": [
+    {
+     "title": "The units come back",
+     "text": "Open the record and press Receive back. Quality checks them."
+    },
+    {
+     "title": "Something is lost or damaged",
+     "text": "Press Record loss or damage on the same record."
+    }
+   ]
+  },
+  "ar": {
+   "title": "إرسال وحدات إلى مقاول من الباطن واستعادتها",
+   "when": "للجلفنة أو الدهان أو أي عمل خارجي.",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "أعمال لدى مقاولي الباطن"
+   ],
+   "shots": [
+    {
+     "picture": "send-out-work-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح الدفعة واضغط **إرسال إلى مقاول باطن**."
+      }
+     ]
+    },
+    {
+     "picture": "send-out-work-2-ar.webp",
+     "steps": [
+      {
+       "number": 2,
+       "text": "اختر **مقاول الباطن** وأدخل **العمل المطلوب**."
+      },
+      {
+       "number": 3,
+       "text": "أدخل **الكمية** وتاريخ **تاريخ الإعادة المطلوب**."
+      },
+      {
+       "number": 4,
+       "text": "أدخل الرقم في **سند تسليم الإرسال**."
+      },
+      {
+       "number": 5,
+       "text": "اضغط **إرسال**."
+      }
+     ]
+    }
+   ],
+   "result": "تبقى الوحدات ضمن مخزونك لدى المقاول من الباطن، وتبين القائمة المتأخر منها.",
+   "help": [
+    {
+     "title": "عادت الوحدات",
+     "text": "افتح السجل واضغط استلام العائد، ثم تفحصها الجودة."
+    },
+    {
+     "title": "فُقد شيء أو تلف",
+     "text": "اضغط تسجيل فقد أو تلف في السجل نفسه."
+    }
+   ]
+  }
+ },
+ {
+  "key": "supplier-recall",
+  "area": "workshop",
+  "topic": "fabrication-lots",
+  "roles": [
+   "quality_hse"
+  ],
+  "menu": "jakh_manufacturing.menu_notices",
+  "en": {
+   "title": "Stop material that a supplier recalled",
+   "when": "When a supplier says that a lot is bad.",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Supplier recalls"
+   ],
+   "shots": [
+    {
+     "picture": "supplier-recall-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new recall and choose the **Supplier**."
+      },
+      {
+       "number": 2,
+       "text": "Enter the number of **Supplier's notice** and **What is wrong**."
+      },
+      {
+       "number": 3,
+       "text": "Choose the **Recalled lots**."
+      },
+      {
+       "number": 4,
+       "text": "Press **Place on hold**."
+      }
+     ]
+    }
+   ],
+   "result": "Everything made from these lots is found and stopped, in every project.",
+   "help": [
+    {
+     "title": "You have the test result",
+     "text": "Press Decide lots and choose Safe to use or Take out of use for each lot."
+    }
+   ]
+  },
+  "ar": {
+   "title": "إيقاف مواد سحبها المورّد",
+   "when": "عندما يبلغ المورّد أن دفعة معيبة.",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "استدعاءات الموردين"
+   ],
+   "shots": [
+    {
+     "picture": "supplier-recall-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ سحبًا جديدًا واختر **المورد**."
+      },
+      {
+       "number": 2,
+       "text": "أدخل رقم **إشعار المورد** و**موضع الخلل**."
+      },
+      {
+       "number": 3,
+       "text": "اختر **الدفعات المستدعاة**."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **حجز**."
+      }
+     ]
+    }
+   ],
+   "result": "يُعثر على كل ما صُنع من هذه الدفعات ويوقف في كل المشاريع.",
+   "help": [
+    {
+     "title": "لديك نتيجة الاختبار",
+     "text": "اضغط البت في الدفعات واختر لكل دفعة آمنة للاستخدام أو إخراج من الاستخدام."
+    }
+   ]
+  }
+ },
+ {
+  "key": "waste-transfer",
+  "area": "workshop",
+  "topic": "fabrication-losses",
+  "roles": [
+   "storekeeper"
+  ],
+  "menu": "jakh_manufacturing.menu_waste",
+  "en": {
+   "title": "Hand waste to a carrier",
+   "when": "When a waste company collects scrap.",
+   "path": [
+    "Projects",
+    "Scrap and waste",
+    "Waste transfers"
+   ],
+   "shots": [
+    {
+     "picture": "waste-transfer-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new transfer. Choose the **Waste type** and **Where it goes**."
+      },
+      {
+       "number": 2,
+       "text": "Enter the **Net weight (kg)** from the weighbridge."
+      },
+      {
+       "number": 3,
+       "text": "Choose who took it in **Collected by** and enter the **Transfer note number**."
+      },
+      {
+       "number": 4,
+       "text": "Enter the **Carrier permit reference** and **Permit valid until**."
+      },
+      {
+       "number": 5,
+       "text": "Save it."
+      }
+     ]
+    }
+   ],
+   "result": "The weight counts in the waste report of the project.",
+   "help": []
+  },
+  "ar": {
+   "title": "تسليم المخلفات إلى ناقل",
+   "when": "عندما تجمع شركة المخلفات الخردة.",
+   "path": [
+    "المشاريع",
+    "الإتلاف والمخلفات",
+    "عمليات نقل المخلفات"
+   ],
+   "shots": [
+    {
+     "picture": "waste-transfer-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ عملية نقل جديدة واختر **نوع المخلفات** و**وجهة المخلفات**."
+      },
+      {
+       "number": 2,
+       "text": "أدخل **الوزن الصافي (كجم)** من ميزان الشاحنات."
+      },
+      {
+       "number": 3,
+       "text": "اختر الناقل في **الناقل المستلم** وأدخل **رقم سند النقل**."
+      },
+      {
+       "number": 4,
+       "text": "أدخل **مرجع تصريح الناقل** و**التصريح ساري حتى**."
+      },
+      {
+       "number": 5,
+       "text": "احفظها."
+      }
+     ]
+    }
+   ],
+   "result": "يدخل الوزن في تقرير مخلفات المشروع.",
+   "help": []
+  }
+ },
+ {
+  "key": "install-unit",
+  "area": "workshop",
+  "topic": "fabrication",
+  "roles": [
+   "project_manager"
+  ],
+  "menu": "jakh_manufacturing.menu_releases",
+  "en": {
+   "title": "Record installed units and accept them",
+   "when": "When units from the workshop are fixed on site.",
+   "path": [
+    "Projects",
+    "Fabrication releases"
+   ],
+   "shots": [
+    {
+     "picture": "install-unit-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open the batch and press **Record installation** for each location."
+      },
+      {
+       "number": 2,
+       "text": "After the site inspection, enter its number in **Site inspection reference**."
+      },
+      {
+       "number": 3,
+       "text": "Press **Accept at site**. It must be another person than the installer."
+      }
+     ]
+    }
+   ],
+   "result": "The units count as installed work in the certificate of the client.",
+   "help": []
+  },
+  "ar": {
+   "title": "تسجيل الوحدات المركبة وقبولها",
+   "when": "عند تركيب وحدات الورشة في الموقع.",
+   "path": [
+    "المشاريع",
+    "أذونات التصنيع"
+   ],
+   "shots": [
+    {
+     "picture": "install-unit-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح الدفعة واضغط **تسجيل التركيب** لكل موقع."
+      },
+      {
+       "number": 2,
+       "text": "بعد فحص الموقع أدخل رقمه في **مرجع فحص الموقع**."
+      },
+      {
+       "number": 3,
+       "text": "اضغط **تأكيد الاستلام بالموقع**. ويجب أن يكون شخصًا غير من سجل التركيب."
+      }
+     ]
+    }
+   ],
+   "result": "تُحتسب الوحدات أعمالًا مركبة في مستخلص العميل.",
+   "help": []
+  }
+ },
+ {
+  "key": "ask-machine",
+  "area": "plant",
+  "topic": "plant",
+  "roles": [
+   "project_manager",
+   "site_engineer"
+  ],
+  "menu": "jakh_resources.menu_equipment_requests",
+  "en": {
+   "title": "Ask for a machine or tools",
+   "when": "When the site needs a crane, a generator or formwork.",
+   "path": [
+    "Plant & equipment",
+    "Requests",
+    "Equipment and tool requests"
+   ],
+   "shots": [
+    {
+     "picture": "ask-machine-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new request and choose the **Project** and **WBS line**."
+      },
+      {
+       "number": 2,
+       "text": "Enter the day in **Needed on site**."
+      },
+      {
+       "number": 3,
+       "text": "Write **What it is for**."
+      },
+      {
+       "number": 4,
+       "text": "Add each machine with the number and the dates."
+      },
+      {
+       "number": 5,
+       "text": "Press **Submit**."
+      }
+     ]
+    }
+   ],
+   "result": "The plant manager sees if a machine of the company is free or if it must be hired.",
+   "help": []
+  },
+  "ar": {
+   "title": "طلب معدة أو أدوات",
+   "when": "عندما يحتاج الموقع إلى رافعة أو مولد أو شدات.",
+   "path": [
+    "الآليات والمعدات",
+    "الطلبات",
+    "طلبات المعدات والأدوات"
+   ],
+   "shots": [
+    {
+     "picture": "ask-machine-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ طلبًا جديدًا واختر **المشروع** و**بند هيكل تجزئة العمل**."
+      },
+      {
+       "number": 2,
+       "text": "أدخل اليوم في **مطلوب في الموقع**."
+      },
+      {
+       "number": 3,
+       "text": "اكتب **الغرض منه**."
+      },
+      {
+       "number": 4,
+       "text": "أضف كل معدة مع العدد والتواريخ."
+      },
+      {
+       "number": 5,
+       "text": "اضغط **تقديم**."
+      }
+     ]
+    }
+   ],
+   "result": "يرى مدير المعدات إن كانت معدة الشركة متاحة أو يلزم استئجارها.",
+   "help": []
+  }
+ },
+ {
+  "key": "move-machine",
+  "area": "plant",
+  "topic": "custody",
+  "roles": [
+   "plant_manager",
+   "project_manager"
+  ],
+  "menu": "jakh_resources.menu_equipment_transfers",
+  "en": {
+   "title": "Send a machine to another site",
+   "when": "When a machine leaves the yard or a site.",
+   "path": [
+    "Plant & equipment",
+    "Requests",
+    "Transfers between sites"
+   ],
+   "shots": [
+    {
+     "picture": "move-machine-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new transfer. Choose **From project** and **To project**."
+      },
+      {
+       "number": 2,
+       "text": "Enter the **Planned arrival**."
+      },
+      {
+       "number": 3,
+       "text": "Choose the **Transport** and **Transport charged to**."
+      },
+      {
+       "number": 4,
+       "text": "Add each machine or tool."
+      },
+      {
+       "number": 5,
+       "text": "Press **Submit for consent**. The site that gives and the site that receives both confirm."
+      }
+     ]
+    }
+   ],
+   "result": "The charge to the first project ends and the charge to the second one starts.",
+   "help": []
+  },
+  "ar": {
+   "title": "نقل معدة إلى موقع آخر",
+   "when": "عندما تغادر معدة الساحة أو موقعًا.",
+   "path": [
+    "الآليات والمعدات",
+    "الطلبات",
+    "النقل بين المواقع"
+   ],
+   "shots": [
+    {
+     "picture": "move-machine-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ نقلًا جديدًا. اختر **من المشروع** و**إلى المشروع**."
+      },
+      {
+       "number": 2,
+       "text": "أدخل **الوصول المخطط**."
+      },
+      {
+       "number": 3,
+       "text": "اختر **نقل** و**النقل محمَّل على**."
+      },
+      {
+       "number": 4,
+       "text": "أضف كل معدة أو أداة."
+      },
+      {
+       "number": 5,
+       "text": "اضغط **تقديم للموافقة**. ويؤكد الموقع المسلِّم والموقع المستلم."
+      }
+     ]
+    }
+   ],
+   "result": "يتوقف تحميل التكلفة على المشروع الأول ويبدأ على الثاني.",
+   "help": []
+  }
+ },
+ {
+  "key": "report-breakdown",
+  "area": "plant",
+  "topic": "maintenance",
+  "roles": [
+   "plant_manager",
+   "site_engineer",
+   "workshop_supervisor",
+   "maintenance_technician",
+   "project_manager"
+  ],
+  "menu": "maintenance.menu_m_request_form",
+  "en": {
+   "title": "Report a broken machine",
+   "when": "When a machine stops or needs service.",
+   "path": [
+    "Plant & equipment",
+    "Maintenance",
+    "Maintenance",
+    "Maintenance requests"
+   ],
+   "shots": [
+    {
+     "picture": "report-breakdown-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new request and write what is wrong."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Equipment**."
+      },
+      {
+       "number": 3,
+       "text": "Enter the **Planned Date**."
+      },
+      {
+       "number": 4,
+       "text": "On **Spare parts** list what the store must issue."
+      },
+      {
+       "number": 5,
+       "text": "Save it."
+      }
+     ]
+    }
+   ],
+   "result": "The workshop sees the request and the machine is shown as not available.",
+   "help": []
+  },
+  "ar": {
+   "title": "الإبلاغ عن معدة معطلة",
+   "when": "عند توقف معدة أو حاجتها إلى صيانة.",
+   "path": [
+    "الآليات والمعدات",
+    "الصيانة",
+    "الصيانة",
+    "طلبات الصيانة"
+   ],
+   "shots": [
+    {
+     "picture": "report-breakdown-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ طلبًا جديدًا واكتب العطل."
+      },
+      {
+       "number": 2,
+       "text": "اختر **المعدات**."
+      },
+      {
+       "number": 3,
+       "text": "أدخل **التاريخ المخطط**."
+      },
+      {
+       "number": 4,
+       "text": "في **قطع الغيار** اكتب ما يجب أن يصرفه المخزن."
+      },
+      {
+       "number": 5,
+       "text": "احفظه."
+      }
+     ]
+    }
+   ],
+   "result": "ترى الورشة الطلب وتظهر المعدة غير متاحة.",
+   "help": []
+  }
+ },
+ {
+  "key": "invoice-certificate",
+  "area": "finance",
+  "topic": "contract",
+  "roles": [
+   "accountant",
+   "cfo",
+   "project_accountant"
+  ],
+  "menu": "jakh_operations.menu_payment_certificates",
+  "en": {
+   "title": "Invoice the client from an approved certificate",
+   "when": "When the consultant or the Director has approved the client payment certificate and you want to bill it.",
+   "path": [
+    "Commercial",
+    "Payment certificates"
+   ],
+   "shots": [
+    {
+     "picture": "invoice-certificate-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open the certificate and check that its status is **Approved**. A certificate in another status cannot be invoiced."
+      },
+      {
+       "number": 2,
+       "text": "Press **Create draft invoice**. The client, the work, the retention, the advance recovery and the VAT are filled in for you."
+      }
+     ]
+    },
+    {
+     "picture": "invoice-certificate-2-en.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "Enter **Invoice Date**. The due date follows the payment terms of the client."
+      },
+      {
+       "number": 4,
+       "text": "Compare the lines under **Invoice Lines** with the certificate the client signed: the work of the period, less retention and advance recovery. Do not change amounts here: if one is wrong, correct the certificate."
+      },
+      {
+       "number": 5,
+       "text": "Press **Confirm**. The invoice gets its number and is entered in the accounts."
+      }
+     ]
+    },
+    {
+     "picture": "invoice-certificate-3-en.webp",
+     "steps": [
+      {
+       "number": 6,
+       "text": "Press **Print** for the PDF, or **Send** to email it to the client."
+      }
+     ]
+    }
+   ],
+   "result": "The certificate shows as invoiced, the client owes the amount and the project shows it as billed.",
+   "help": [
+    {
+     "title": "The button is missing",
+     "text": "The certificate is not approved yet, or your role cannot invoice. Ask the person shown as reviewer on the certificate."
+    },
+    {
+     "title": "The amount is wrong after posting",
+     "text": "Do not change the invoice. Make a credit note and correct the certificate."
+    }
+   ]
+  },
+  "ar": {
+   "title": "إصدار فاتورة العميل من مستخلص معتمد",
+   "when": "عند اعتماد مستخلص العميل ورغبتك في فوترته.",
+   "path": [
+    "الشؤون التجارية",
+    "مستخلصات الدفع"
+   ],
+   "shots": [
+    {
+     "picture": "invoice-certificate-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح المستخلص وتأكد أن حالته **معتمد**؛ فلا يمكن فوترة مستخلص بحالة أخرى."
+      },
+      {
+       "number": 2,
+       "text": "اضغط **إنشاء مسودة فاتورة**. يُعبَّأ العميل والأعمال والمحتجز واسترداد الدفعة المقدمة وضريبة القيمة المضافة تلقائيًا."
+      }
+     ]
+    },
+    {
+     "picture": "invoice-certificate-2-ar.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "أدخل **تاريخ الفاتورة**. ويُحسب تاريخ الاستحقاق من شروط دفع العميل."
+      },
+      {
+       "number": 4,
+       "text": "قارن البنود في **بنود الفاتورة** بالمستخلص الموقّع من العميل: أعمال الفترة ناقص المحتجز واسترداد الدفعة المقدمة. لا تغيّر المبالغ هنا؛ فإن كان أحدها خاطئًا فصحّح المستخلص."
+      },
+      {
+       "number": 5,
+       "text": "اضغط **تأكيد**. تأخذ الفاتورة رقمها وتُسجَّل في الحسابات."
+      }
+     ]
+    },
+    {
+     "picture": "invoice-certificate-3-ar.webp",
+     "steps": [
+      {
+       "number": 6,
+       "text": "اضغط **طباعة** للحصول على ملف PDF، أو **إرسال** لإرسالها بالبريد إلى العميل."
+      }
+     ]
+    }
+   ],
+   "result": "يظهر المستخلص مفوترًا، ويصبح المبلغ مستحقًا على العميل ويظهر ضمن مفوترات المشروع.",
+   "help": [
+    {
+     "title": "الزر غير ظاهر",
+     "text": "المستخلص غير معتمد بعد، أو أن دورك لا يسمح بالفوترة. راجع المُراجع الظاهر في المستخلص."
+    },
+    {
+     "title": "المبلغ خاطئ بعد الترحيل",
+     "text": "لا تعدّل الفاتورة. أنشئ إشعارًا دائنًا وصحّح المستخلص."
+    }
+   ]
+  }
+ },
+ {
+  "key": "supplier-bill",
+  "area": "finance",
+  "topic": "accounting",
+  "roles": [
+   "accountant",
+   "cfo",
+   "project_accountant",
+   "ap_clerk"
+  ],
+  "menu": "account.menu_action_move_in_invoice_type",
+  "en": {
+   "title": "Enter a supplier bill from its purchase order",
+   "when": "When a supplier sends a bill for goods or services you ordered.",
+   "path": [
+    "Finance & accounting",
+    "Vendors",
+    "Bills"
+   ],
+   "shots": [
+    {
+     "picture": "supplier-bill-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Press **New**."
+      }
+     ]
+    },
+    {
+     "picture": "supplier-bill-2-en.webp",
+     "steps": [
+      {
+       "number": 2,
+       "text": "Choose the **Vendor**."
+      },
+      {
+       "number": 3,
+       "text": "In **Auto-Complete** choose the purchase order. The lines and the VAT fill in from the order."
+      }
+     ]
+    },
+    {
+     "picture": "supplier-bill-3-en.webp",
+     "steps": [
+      {
+       "number": 4,
+       "text": "Enter the supplier's own bill number in **Bill Reference**. It stops the same bill from being entered twice."
+      },
+      {
+       "number": 5,
+       "text": "Enter the **Bill Date** printed on the paper."
+      },
+      {
+       "number": 6,
+       "text": "Compare quantity, price and VAT under **Invoice Lines** with the paper."
+      },
+      {
+       "number": 7,
+       "text": "Press **Confirm** when both agree."
+      }
+     ]
+    },
+    {
+     "picture": "supplier-bill-4-en.webp",
+     "steps": [
+      {
+       "number": 8,
+       "text": "The bill now has a number and shows its order under **P00061 Purchases**. Attach the paper with the paper clip at the bottom of the page."
+      }
+     ]
+    }
+   ],
+   "result": "The supplier is owed the amount and the order shows the quantity as billed.",
+   "help": [
+    {
+     "title": "The order is not in the list",
+     "text": "The goods are not received yet, or the bill is from another supplier name. Ask the storekeeper to record the receipt first."
+    },
+    {
+     "title": "The price or quantity is different",
+     "text": "Do not post. Ask the buyer to settle it with the supplier. A difference you accept is charged to the project."
+    }
+   ]
+  },
+  "ar": {
+   "title": "تسجيل فاتورة مورّد من أمر الشراء",
+   "when": "عندما يرسل المورّد فاتورة عن بضاعة أو خدمات طلبتها.",
+   "path": [
+    "المالية والمحاسبة",
+    "الموردين",
+    "الفواتير"
+   ],
+   "shots": [
+    {
+     "picture": "supplier-bill-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "اضغط **جديد**."
+      }
+     ]
+    },
+    {
+     "picture": "supplier-bill-2-ar.webp",
+     "steps": [
+      {
+       "number": 2,
+       "text": "اختر **المورد**."
+      },
+      {
+       "number": 3,
+       "text": "في **الإكمال التلقائي** اختر أمر الشراء. تُعبَّأ البنود والضريبة من الأمر."
+      }
+     ]
+    },
+    {
+     "picture": "supplier-bill-3-ar.webp",
+     "steps": [
+      {
+       "number": 4,
+       "text": "أدخل رقم فاتورة المورّد في **الرقم المرجعي للفاتورة**؛ فهو يمنع إدخال الفاتورة نفسها مرتين."
+      },
+      {
+       "number": 5,
+       "text": "أدخل **تاريخ الفاتورة** المطبوع على الورقة."
+      },
+      {
+       "number": 6,
+       "text": "قارن الكمية والسعر والضريبة في **بنود الفاتورة** بالورقة."
+      },
+      {
+       "number": 7,
+       "text": "اضغط **تأكيد** عند التطابق."
+      }
+     ]
+    },
+    {
+     "picture": "supplier-bill-4-ar.webp",
+     "steps": [
+      {
+       "number": 8,
+       "text": "أصبح للفاتورة رقم ويظهر أمرها في **P00061 المشتريات**. أرفق الورقة بمشبك المرفقات أسفل الصفحة."
+      }
+     ]
+    }
+   ],
+   "result": "يصبح المبلغ مستحقًا للمورّد ويُظهر أمر الشراء الكمية المفوترة.",
+   "help": [
+    {
+     "title": "أمر الشراء غير موجود في القائمة",
+     "text": "لم تُستلم البضاعة بعد، أو أن الفاتورة باسم مورّد آخر. اطلب من أمين المخزن تسجيل الاستلام أولًا."
+    },
+    {
+     "title": "السعر أو الكمية مختلفان",
+     "text": "لا ترحّلها. اطلب من المشتري تسوية الفرق مع المورّد. والفرق المقبول يُحمَّل على المشروع."
+    }
+   ]
+  }
+ },
+ {
+  "key": "pay-supplier",
+  "area": "finance",
+  "topic": "accounting",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "account.menu_action_move_in_invoice_type",
+  "en": {
+   "title": "Pay a supplier bill",
+   "when": "When you have paid the supplier by bank transfer, cheque or cash and want to record it.",
+   "path": [
+    "Finance & accounting",
+    "Vendors",
+    "Bills"
+   ],
+   "shots": [
+    {
+     "picture": "pay-supplier-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open the bill and check **Due Date**. Late bills show the date in red."
+      },
+      {
+       "number": 2,
+       "text": "Press **Pay**."
+      }
+     ]
+    },
+    {
+     "picture": "pay-supplier-2-en.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "In **Journal** choose the bank or cash account the money left."
+      },
+      {
+       "number": 4,
+       "text": "Keep the **Amount**, or lower it for a part payment."
+      },
+      {
+       "number": 5,
+       "text": "Enter the day the money left as **Payment Date**."
+      },
+      {
+       "number": 6,
+       "text": "Write the transfer or cheque number in **Memo**."
+      },
+      {
+       "number": 7,
+       "text": "Press **Create Payment**."
+      }
+     ]
+    }
+   ],
+   "result": "The bill shows as paid and the bank balance goes down. This records the payment; it does not send money. Send it in your bank first.",
+   "help": [
+    {
+     "title": "You pay by cheque",
+     "text": "Write the cheque number in the memo and use the date the cheque leaves the bank. The ERP does not print cheques or keep a list of post-dated cheques."
+    }
+   ]
+  },
+  "ar": {
+   "title": "دفع فاتورة مورّد",
+   "when": "عندما تدفع للمورّد بتحويل بنكي أو شيك أو نقدًا وتريد تسجيل ذلك.",
+   "path": [
+    "المالية والمحاسبة",
+    "الموردين",
+    "الفواتير"
+   ],
+   "shots": [
+    {
+     "picture": "pay-supplier-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح الفاتورة وتحقق من **تاريخ الاستحقاق**. تظهر الفواتير المتأخرة بتاريخ أحمر."
+      },
+      {
+       "number": 2,
+       "text": "اضغط **الدفع**."
+      }
+     ]
+    },
+    {
+     "picture": "pay-supplier-2-ar.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "في **دفتر اليومية** اختر حساب البنك أو النقد الذي خرج منه المبلغ."
+      },
+      {
+       "number": 4,
+       "text": "أبقِ **مبلغ** كما هو، أو خفّضه للدفع الجزئي."
+      },
+      {
+       "number": 5,
+       "text": "أدخل يوم خروج المبلغ في **تاريخ الدفع**."
+      },
+      {
+       "number": 6,
+       "text": "اكتب رقم التحويل أو الشيك في **بيان**."
+      },
+      {
+       "number": 7,
+       "text": "اضغط **إنشاء عملية الدفع**."
+      }
+     ]
+    }
+   ],
+   "result": "تظهر الفاتورة مدفوعة وينخفض رصيد البنك. هذا تسجيل للدفعة وليس إرسالًا للمال؛ أرسل المبلغ من بنكك أولًا.",
+   "help": [
+    {
+     "title": "الدفع بشيك",
+     "text": "اكتب رقم الشيك في المذكرة واستخدم تاريخ خصمه من البنك. لا يطبع النظام الشيكات ولا يحتفظ بسجل للشيكات المؤجلة."
+    }
+   ]
+  }
+ },
+ {
+  "key": "receive-payment",
+  "area": "finance",
+  "topic": "accounting",
+  "roles": [
+   "accountant",
+   "cfo",
+   "ar_clerk"
+  ],
+  "menu": "account.menu_action_move_out_invoice_type",
+  "en": {
+   "title": "Record money received from a client",
+   "when": "When a client payment arrives in the bank.",
+   "path": [
+    "Finance & accounting",
+    "Customers",
+    "Invoices"
+   ],
+   "shots": [
+    {
+     "picture": "receive-payment-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open the invoice the client paid. Check the **Customer** and the number on the transfer."
+      },
+      {
+       "number": 2,
+       "text": "Press **Pay**."
+      }
+     ]
+    },
+    {
+     "picture": "receive-payment-2-en.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "Enter the **Amount** that really arrived."
+      },
+      {
+       "number": 4,
+       "text": "If the client paid less, choose what happens to the rest. Keep it open when the client still owes it."
+      },
+      {
+       "number": 5,
+       "text": "Enter the day the money arrived as **Payment Date**."
+      },
+      {
+       "number": 6,
+       "text": "Press **Create Payment**."
+      }
+     ]
+    }
+   ],
+   "result": "The invoice shows the part that is paid and the part still owed.",
+   "help": [
+    {
+     "title": "One transfer pays several invoices",
+     "text": "In the list of invoices tick them all, then press Pay above the list."
+    }
+   ]
+  },
+  "ar": {
+   "title": "تسجيل مبلغ مستلم من عميل",
+   "when": "عند وصول دفعة عميل إلى البنك.",
+   "path": [
+    "المالية والمحاسبة",
+    "العملاء",
+    "فواتير العملاء"
+   ],
+   "shots": [
+    {
+     "picture": "receive-payment-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح الفاتورة التي دفعها العميل. تحقق من **العميل** ومن الرقم على إشعار التحويل."
+      },
+      {
+       "number": 2,
+       "text": "اضغط **الدفع**."
+      }
+     ]
+    },
+    {
+     "picture": "receive-payment-2-ar.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "أدخل **مبلغ** الذي وصل فعلًا."
+      },
+      {
+       "number": 4,
+       "text": "إذا دفع العميل أقل، فاختر ما يحدث للباقي. أبقه مفتوحًا ما دام مستحقًا على العميل."
+      },
+      {
+       "number": 5,
+       "text": "أدخل يوم وصول المبلغ في **تاريخ الدفع**."
+      },
+      {
+       "number": 6,
+       "text": "اضغط **إنشاء عملية الدفع**."
+      }
+     ]
+    }
+   ],
+   "result": "تُظهر الفاتورة ما دُفع وما بقي مستحقًا.",
+   "help": [
+    {
+     "title": "تحويل واحد يسدد عدة فواتير",
+     "text": "في قائمة الفواتير حدّدها جميعًا ثم اضغط زر الدفع أعلى القائمة."
+    }
+   ]
+  }
+ },
+ {
+  "key": "credit-note",
+  "area": "finance",
+  "topic": "accounting",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "account.menu_action_move_in_invoice_type",
+  "en": {
+   "title": "Correct a posted bill or invoice with a credit note",
+   "when": "When a posted bill or invoice is wrong, or the supplier sends you a credit note. A posted document is never deleted.",
+   "path": [
+    "Finance & accounting",
+    "Vendors",
+    "Bills"
+   ],
+   "shots": [
+    {
+     "picture": "credit-note-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open the posted bill and open **Corrections**."
+      },
+      {
+       "number": 2,
+       "text": "Press **Credit Note**."
+      }
+     ]
+    },
+    {
+     "picture": "credit-note-2-en.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "Write **Reason displayed on Credit Note**, so that everybody can see why."
+      },
+      {
+       "number": 4,
+       "text": "Check the **Reversal date**."
+      },
+      {
+       "number": 5,
+       "text": "Press **Reverse**. A draft credit note opens."
+      }
+     ]
+    },
+    {
+     "picture": "credit-note-3-en.webp",
+     "steps": [
+      {
+       "number": 6,
+       "text": "Under **Invoice Lines** keep only what must be corrected: change the quantity or delete lines."
+      },
+      {
+       "number": 7,
+       "text": "Press **Confirm**."
+      }
+     ]
+    }
+   ],
+   "result": "You owe the supplier less, the VAT is corrected and both documents stay in the history.",
+   "help": [
+    {
+     "title": "You correct a client invoice",
+     "text": "It works the same way from the client invoice. If the invoice came from a payment certificate, use “Reverse a certificate invoice” instead."
+    }
+   ]
+  },
+  "ar": {
+   "title": "تصحيح فاتورة مرحّلة بإشعار دائن",
+   "when": "عندما تكون الفاتورة المرحّلة خاطئة أو يرسل المورّد إشعارًا دائنًا. لا يُحذف المستند المرحّل أبدًا.",
+   "path": [
+    "المالية والمحاسبة",
+    "الموردين",
+    "الفواتير"
+   ],
+   "shots": [
+    {
+     "picture": "credit-note-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح الفاتورة المرحّلة ثم افتح **التصحيحات**."
+      },
+      {
+       "number": 2,
+       "text": "اضغط **إشعار دائن**."
+      }
+     ]
+    },
+    {
+     "picture": "credit-note-2-ar.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "اكتب **السبب المعروض على الإشعار الدائن** ليعرف الجميع السبب."
+      },
+      {
+       "number": 4,
+       "text": "تحقق من **تاريخ الانعكاس**."
+      },
+      {
+       "number": 5,
+       "text": "اضغط **عكس**. تُفتح مسودة إشعار دائن."
+      }
+     ]
+    },
+    {
+     "picture": "credit-note-3-ar.webp",
+     "steps": [
+      {
+       "number": 6,
+       "text": "في **بنود الفاتورة** أبقِ ما يلزم تصحيحه فقط: عدّل الكمية أو احذف البنود."
+      },
+      {
+       "number": 7,
+       "text": "اضغط **تأكيد**."
+      }
+     ]
+    }
+   ],
+   "result": "ينخفض المستحق للمورّد وتُصحَّح الضريبة ويبقى المستندان في السجل.",
+   "help": [
+    {
+     "title": "تصحيح فاتورة عميل",
+     "text": "الخطوات نفسها من فاتورة العميل. وإذا كانت الفاتورة ناتجة من مستخلص، فاستخدم «عكس فاتورة مستخلص»."
+    }
+   ]
+  }
+ },
+ {
+  "key": "reverse-certificate",
+  "area": "finance",
+  "topic": "contract",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "account.menu_action_move_out_invoice_type",
+  "en": {
+   "title": "Reverse a certificate invoice",
+   "when": "When a client certificate was invoiced with a wrong measurement. Only the latest certificate of a contract can be reversed.",
+   "path": [
+    "Finance & accounting",
+    "Customers",
+    "Invoices"
+   ],
+   "shots": [
+    {
+     "picture": "reverse-certificate-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open the invoice of the latest certificate and open **Corrections**."
+      },
+      {
+       "number": 2,
+       "text": "Press **Credit Note**, write the reason and confirm."
+      }
+     ]
+    },
+    {
+     "picture": "reverse-certificate-2-en.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "Do not change the lines: the credit note must equal the invoice. Press **Confirm**."
+      }
+     ]
+    },
+    {
+     "picture": "reverse-certificate-3-en.webp",
+     "steps": [
+      {
+       "number": 4,
+       "text": "Open the certificate and press **Acknowledge credit note**."
+      }
+     ]
+    }
+   ],
+   "result": "The certificate shows as reversed and the project no longer counts it as billed. Prepare a new certificate with the right measurement.",
+   "help": [
+    {
+     "title": "The ERP asks you to reverse later certificates first",
+     "text": "Every certificate continues from the one before. Reverse the newest first, then go back one by one."
+    }
+   ]
+  },
+  "ar": {
+   "title": "عكس فاتورة مستخلص",
+   "when": "عند فوترة مستخلص بقياس خاطئ. ولا يمكن عكس إلا آخر مستخلص في العقد.",
+   "path": [
+    "المالية والمحاسبة",
+    "العملاء",
+    "فواتير العملاء"
+   ],
+   "shots": [
+    {
+     "picture": "reverse-certificate-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح فاتورة آخر مستخلص ثم افتح **التصحيحات**."
+      },
+      {
+       "number": 2,
+       "text": "اضغط **إشعار دائن** واكتب السبب وأكّد."
+      }
+     ]
+    },
+    {
+     "picture": "reverse-certificate-2-ar.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "لا تغيّر البنود؛ فيجب أن يساوي الإشعار الفاتورة. اضغط **تأكيد**."
+      }
+     ]
+    },
+    {
+     "picture": "reverse-certificate-3-ar.webp",
+     "steps": [
+      {
+       "number": 4,
+       "text": "افتح المستخلص واضغط **تأكيد الإشعار الدائن**."
+      }
+     ]
+    }
+   ],
+   "result": "يظهر المستخلص معكوسًا ولا يُحتسب ضمن مفوترات المشروع. أعدّ مستخلصًا جديدًا بالقياس الصحيح.",
+   "help": [
+    {
+     "title": "يطلب النظام عكس المستخلصات اللاحقة أولًا",
+     "text": "كل مستخلص يكمل ما قبله. اعكس الأحدث أولًا ثم ارجع واحدًا واحدًا."
+    }
+   ]
+  }
+ },
+ {
+  "key": "journal-entry",
+  "area": "finance",
+  "topic": "accounting",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "account.menu_action_move_journal_line_form",
+  "en": {
+   "title": "Make a journal entry",
+   "when": "For accruals, prepayments and corrections that have no invoice or bill.",
+   "path": [
+    "Finance & accounting",
+    "Accounting",
+    "Transactions",
+    "Journal entries"
+   ],
+   "shots": [
+    {
+     "picture": "journal-entry-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Write in **Reference** what the entry is for."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Accounting Date**. It decides the month."
+      },
+      {
+       "number": 3,
+       "text": "Add a line, choose the **Account** and enter the amount in **Debit**."
+      },
+      {
+       "number": 4,
+       "text": "Add the other account and enter the same amount in **Credit**."
+      },
+      {
+       "number": 5,
+       "text": "Press **Post**. It works only when both sides are equal."
+      }
+     ]
+    }
+   ],
+   "result": "The entry gets a number and counts in the reports of that month.",
+   "help": [
+    {
+     "title": "The cost belongs to a project",
+     "text": "Use a supplier bill or an expense, where you choose the project and work package. A plain journal entry does not reach the project report."
+    },
+    {
+     "title": "The date is refused",
+     "text": "The month is locked. Ask the CFO."
+    }
+   ]
+  },
+  "ar": {
+   "title": "إنشاء قيد يومية",
+   "when": "للمستحقات والمدفوعات المقدمة والتصحيحات التي ليس لها فاتورة.",
+   "path": [
+    "المالية والمحاسبة",
+    "المحاسبة",
+    "المعاملات",
+    "قيود اليومية"
+   ],
+   "shots": [
+    {
+     "picture": "journal-entry-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "اكتب في **الرقم المرجعي** سبب القيد."
+      },
+      {
+       "number": 2,
+       "text": "اختر **تاريخ المحاسبة**؛ فهو يحدد الشهر."
+      },
+      {
+       "number": 3,
+       "text": "أضف سطرًا واختر **الحساب** وأدخل المبلغ في **المدين**."
+      },
+      {
+       "number": 4,
+       "text": "أضف الحساب المقابل وأدخل المبلغ نفسه في **الدائن**."
+      },
+      {
+       "number": 5,
+       "text": "اضغط **ترحيل**. ولا يعمل إلا إذا تساوى الطرفان."
+      }
+     ]
+    }
+   ],
+   "result": "يأخذ القيد رقمًا ويُحتسب في تقارير ذلك الشهر.",
+   "help": [
+    {
+     "title": "التكلفة تخص مشروعًا",
+     "text": "استخدم فاتورة مورّد أو مصروفًا لتختار المشروع وحزمة العمل؛ فالقيد العادي لا يصل إلى تقرير المشروع."
+    },
+    {
+     "title": "التاريخ مرفوض",
+     "text": "الشهر مقفل. راجع المدير المالي."
+    }
+   ]
+  }
+ },
+ {
+  "key": "review-expense",
+  "area": "finance",
+  "topic": "expenses",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "hr_expense.menu_hr_expense_expenses_to_process",
+  "en": {
+   "title": "Approve and pay an expense",
+   "when": "When an employee has sent an expense with its receipt.",
+   "path": [
+    "People & HR",
+    "Expenses & reimbursements",
+    "My expenses",
+    "Expenses to process"
+   ],
+   "shots": [
+    {
+     "picture": "review-expense-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open the receipt and compare the **Total**, the date and the VAT with it."
+      },
+      {
+       "number": 2,
+       "text": "Check the **Project WBS**. It decides which project pays."
+      },
+      {
+       "number": 3,
+       "text": "Press **Approve**, or refuse it and write why."
+      }
+     ]
+    },
+    {
+     "picture": "review-expense-2-en.webp",
+     "steps": [
+      {
+       "number": 4,
+       "text": "Open the **Journal Entry** that was made."
+      }
+     ]
+    },
+    {
+     "picture": "review-expense-3-en.webp",
+     "steps": [
+      {
+       "number": 5,
+       "text": "Press **Confirm**, then pay it like a supplier bill."
+      }
+     ]
+    }
+   ],
+   "result": "The employee sees the expense as paid and the project shows the cost.",
+   "help": [
+    {
+     "title": "The project is missing",
+     "text": "Refuse the expense and ask the employee to choose the project work package. Without it the project report is too low."
+    }
+   ]
+  },
+  "ar": {
+   "title": "اعتماد مصروف ودفعه",
+   "when": "عندما يرسل موظف مصروفًا مع إيصاله.",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "المصروفات والتعويضات",
+    "نفقاتي",
+    "النفقات المطلوب معالجتها"
+   ],
+   "shots": [
+    {
+     "picture": "review-expense-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح الإيصال وقارن به **الإجمالي** والتاريخ والضريبة."
+      },
+      {
+       "number": 2,
+       "text": "تحقق من **بند هيكل تجزئة عمل المشروع**؛ فهو يحدد المشروع الذي يتحمل التكلفة."
+      },
+      {
+       "number": 3,
+       "text": "اضغط **موافقة**، أو ارفضه واكتب السبب."
+      }
+     ]
+    },
+    {
+     "picture": "review-expense-2-ar.webp",
+     "steps": [
+      {
+       "number": 4,
+       "text": "افتح **قيد اليومية** الذي أُنشئ."
+      }
+     ]
+    },
+    {
+     "picture": "review-expense-3-ar.webp",
+     "steps": [
+      {
+       "number": 5,
+       "text": "اضغط **تأكيد** ثم ادفعه كما تدفع فاتورة مورّد."
+      }
+     ]
+    }
+   ],
+   "result": "يرى الموظف المصروف مدفوعًا ويُظهر المشروع التكلفة.",
+   "help": [
+    {
+     "title": "المشروع غير محدد",
+     "text": "ارفض المصروف واطلب من الموظف اختيار حزمة عمل المشروع، وإلا نقصت التكلفة في تقرير المشروع."
+    }
+   ]
+  }
+ },
+ {
+  "key": "bank-check",
+  "area": "finance",
+  "topic": "accounting",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "account.menu_board_journal_1",
+  "en": {
+   "title": "Check the bank balance",
+   "when": "Every week, and before you close a month.",
+   "path": [
+    "Finance & accounting",
+    "Dashboard"
+   ],
+   "shots": [
+    {
+     "picture": "bank-check-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Compare the balance of the bank card with the bank statement of the same day."
+      }
+     ]
+    },
+    {
+     "picture": "bank-check-2-en.webp",
+     "steps": [
+      {
+       "number": 2,
+       "text": "If they differ, open the payments to suppliers and look for payments the bank has not taken yet. Do the same with the payments from customers."
+      },
+      {
+       "number": 3,
+       "text": "A payment on the statement that is not in this list was never recorded. Record it from its bill or invoice."
+      }
+     ]
+    }
+   ],
+   "result": "You know why the two balances differ.",
+   "help": [
+    {
+     "title": "Bank fees",
+     "text": "Enter them as a supplier bill from the bank and pay it from that bank account."
+    },
+    {
+     "title": "Can the ERP read the bank statement?",
+     "text": "Not in this version. You compare the two lists."
+    }
+   ]
+  },
+  "ar": {
+   "title": "مطابقة رصيد البنك",
+   "when": "كل أسبوع وقبل إقفال الشهر.",
+   "path": [
+    "المالية والمحاسبة",
+    "لوحة البيانات"
+   ],
+   "shots": [
+    {
+     "picture": "bank-check-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "قارن الرصيد في بطاقة البنك بكشف البنك لليوم نفسه."
+      }
+     ]
+    },
+    {
+     "picture": "bank-check-2-ar.webp",
+     "steps": [
+      {
+       "number": 2,
+       "text": "عند الاختلاف افتح المدفوعات للمورّدين وابحث عن دفعات لم يخصمها البنك بعد، وافعل الشيء نفسه مع المقبوضات من العملاء."
+      },
+      {
+       "number": 3,
+       "text": "الدفعة الظاهرة في الكشف وغير الموجودة هنا لم تُسجَّل. سجّلها من فاتورتها."
+      }
+     ]
+    }
+   ],
+   "result": "تعرف سبب اختلاف الرصيدين.",
+   "help": [
+    {
+     "title": "رسوم البنك",
+     "text": "أدخلها فاتورة مورّد باسم البنك وادفعها من الحساب نفسه."
+    },
+    {
+     "title": "هل يقرأ النظام كشف البنك؟",
+     "text": "ليس في هذا الإصدار. تقارن القائمتين بنفسك."
+    }
+   ]
+  }
+ },
+ {
+  "key": "fixed-asset",
+  "area": "finance",
+  "topic": "assets",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "jakh_resources.menu_fixed_assets",
+  "en": {
+   "title": "Add a fixed asset and its depreciation",
+   "when": "When the company buys a machine, vehicle or equipment that lasts more than a year.",
+   "path": [
+    "Finance & accounting",
+    "Accounting",
+    "Fixed assets"
+   ],
+   "shots": [
+    {
+     "picture": "fixed-asset-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Give the asset a name, then choose the **Machine** it belongs to, if there is one."
+      },
+      {
+       "number": 2,
+       "text": "Enter the **Cost** without VAT and the date you bought it."
+      },
+      {
+       "number": 3,
+       "text": "In **Salvage value** enter what you expect to sell it for at the end."
+      },
+      {
+       "number": 4,
+       "text": "Enter the **Useful life (months)**."
+      },
+      {
+       "number": 5,
+       "text": "Choose **Asset account**, **Accumulated depreciation account** and **Depreciation expense account**."
+      },
+      {
+       "number": 6,
+       "text": "Press **Confirm and build the schedule**."
+      }
+     ]
+    },
+    {
+     "picture": "fixed-asset-2-en.webp",
+     "steps": [
+      {
+       "number": 7,
+       "text": "**Depreciation schedule** lists every month until the end of its life."
+      },
+      {
+       "number": 8,
+       "text": "Each month press **Prepare due entries**, then review and post the entry it made."
+      }
+     ]
+    }
+   ],
+   "result": "The asset loses value every month in the accounts and in the cost of the machine.",
+   "help": []
+  },
+  "ar": {
+   "title": "إضافة أصل ثابت وإهلاكه",
+   "when": "عندما تشتري الشركة آلة أو مركبة أو معدات تُستخدم أكثر من سنة.",
+   "path": [
+    "المالية والمحاسبة",
+    "المحاسبة",
+    "الأصول الثابتة"
+   ],
+   "shots": [
+    {
+     "picture": "fixed-asset-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أعطِ الأصل اسمًا، ثم اختر **الآلة** التي يخصها إن وُجدت."
+      },
+      {
+       "number": 2,
+       "text": "أدخل **التكلفة** دون الضريبة وتاريخ الشراء."
+      },
+      {
+       "number": 3,
+       "text": "في **القيمة المتبقية** أدخل ما تتوقع بيعه به في النهاية."
+      },
+      {
+       "number": 4,
+       "text": "أدخل **العمر الإنتاجي (شهر)**."
+      },
+      {
+       "number": 5,
+       "text": "اختر **حساب الأصل** و**حساب مجمع الإهلاك** و**حساب مصروف الإهلاك**."
+      },
+      {
+       "number": 6,
+       "text": "اضغط **تأكيد وبناء الجدول**."
+      }
+     ]
+    },
+    {
+     "picture": "fixed-asset-2-ar.webp",
+     "steps": [
+      {
+       "number": 7,
+       "text": "يعرض **جدول الإهلاك** كل الأشهر حتى نهاية العمر الإنتاجي."
+      },
+      {
+       "number": 8,
+       "text": "في كل شهر اضغط **إعداد القيود المستحقة** ثم راجع القيد الناتج ورحّله."
+      }
+     ]
+    }
+   ],
+   "result": "تنخفض قيمة الأصل كل شهر في الحسابات وفي تكلفة الآلة.",
+   "help": []
+  }
+ },
+ {
+  "key": "vat-summary",
+  "area": "finance",
+  "topic": "reports",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "jakh_operations.menu_vat_summary",
+  "en": {
+   "title": "Prepare the VAT return figures",
+   "when": "At the end of each tax period, before you file the return.",
+   "path": [
+    "Reports",
+    "Commercial & cash",
+    "VAT summary by return box"
+   ],
+   "shots": [
+    {
+     "picture": "vat-summary-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Use the **Search...** box to show only the period you file."
+      },
+      {
+       "number": 2,
+       "text": "Read each row as one box of the return. Press a figure to see the invoices behind it."
+      },
+      {
+       "number": 3,
+       "text": "Download the table to Excel and keep it with the return."
+      }
+     ]
+    }
+   ],
+   "result": "You have the figures for each box. File the return yourself on the tax authority's website; the ERP does not send it.",
+   "help": [
+    {
+     "title": "After you filed",
+     "text": "Lock the period, so that nobody can change its VAT. See “Close the month”."
+    }
+   ]
+  },
+  "ar": {
+   "title": "إعداد أرقام إقرار ضريبة القيمة المضافة",
+   "when": "في نهاية كل فترة ضريبية وقبل تقديم الإقرار.",
+   "path": [
+    "التقارير",
+    "العقود والتدفقات النقدية",
+    "ملخص ضريبة القيمة المضافة حسب خانة الإقرار"
+   ],
+   "shots": [
+    {
+     "picture": "vat-summary-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "استخدم مربع **بحث...** لعرض الفترة التي تقدّم إقرارها فقط."
+      },
+      {
+       "number": 2,
+       "text": "اقرأ كل صف على أنه خانة من الإقرار. اضغط أي رقم لرؤية الفواتير المكوّنة له."
+      },
+      {
+       "number": 3,
+       "text": "نزّل الجدول إلى Excel واحفظه مع الإقرار."
+      }
+     ]
+    }
+   ],
+   "result": "لديك أرقام كل خانة. قدّم الإقرار بنفسك في موقع الهيئة الضريبية؛ فالنظام لا يرسله.",
+   "help": [
+    {
+     "title": "بعد تقديم الإقرار",
+     "text": "أقفل الفترة كي لا تتغير ضريبتها. راجع «إقفال الشهر»."
+    }
+   ]
+  }
+ },
+ {
+  "key": "close-month",
+  "area": "finance",
+  "topic": "reports",
+  "roles": [
+   "cfo"
+  ],
+  "menu": "jakh_core.menu_lock_dates",
+  "en": {
+   "title": "Close the month",
+   "when": "When all bills, invoices, payroll and depreciation of the month are posted.",
+   "path": [
+    "Finance & accounting",
+    "Configuration",
+    "Lock dates"
+   ],
+   "shots": [
+    {
+     "picture": "close-month-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open the search box, choose **Unposted** and remove the filter for posted entries. Post or delete every draft of the month."
+      }
+     ]
+    },
+    {
+     "picture": "close-month-2-en.webp",
+     "steps": [
+      {
+       "number": 2,
+       "text": "Set **Sales lock date** and **Purchases lock date** to the last day of the month."
+      },
+      {
+       "number": 3,
+       "text": "Set **Tax return lock date** after you filed the VAT return."
+      },
+      {
+       "number": 4,
+       "text": "Write the **For example: Q3 closed and reviewed**. The change is kept in the audit record."
+      },
+      {
+       "number": 5,
+       "text": "Press **Save lock dates**."
+      }
+     ]
+    },
+    {
+     "picture": "close-month-3-en.webp",
+     "steps": [
+      {
+       "number": 6,
+       "text": "Choose the **Report Type**: profit and loss, balance sheet, trial balance and more."
+      },
+      {
+       "number": 7,
+       "text": "Enter the first and last day of the month."
+      },
+      {
+       "number": 8,
+       "text": "Press **Generate from posted ledger**."
+      },
+      {
+       "number": 9,
+       "text": "Use **Company-branded PDF** or the Excel button to share it."
+      }
+     ]
+    }
+   ],
+   "result": "Nobody can change the closed month by accident and the statements stay the same.",
+   "help": [
+    {
+     "title": "You must correct a closed month",
+     "text": "Post the correction in the open month. Only an accounting administrator can move a lock date back, with a reason. A hard lock can never be moved back."
+    }
+   ]
+  },
+  "ar": {
+   "title": "إقفال الشهر",
+   "when": "بعد ترحيل كل فواتير الشهر ورواتبه وإهلاكه.",
+   "path": [
+    "المالية والمحاسبة",
+    "التهيئة",
+    "تواريخ الإقفال"
+   ],
+   "shots": [
+    {
+     "picture": "close-month-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح مربع البحث واختر **غير مُرحل** وأزل مرشّح المرحّل. رحّل كل مسودات الشهر أو احذفها."
+      }
+     ]
+    },
+    {
+     "picture": "close-month-2-ar.webp",
+     "steps": [
+      {
+       "number": 2,
+       "text": "اضبط **تاريخ إقفال المبيعات** و**تاريخ إقفال المشتريات** على آخر يوم في الشهر."
+      },
+      {
+       "number": 3,
+       "text": "اضبط **تاريخ إقفال الإقرار الضريبي** بعد تقديم إقرار الضريبة."
+      },
+      {
+       "number": 4,
+       "text": "اكتب **مثال: أُقفل الربع الثالث وروجع**. يُحفظ التغيير في سجل التدقيق."
+      },
+      {
+       "number": 5,
+       "text": "اضغط **حفظ تواريخ الإقفال**."
+      }
+     ]
+    },
+    {
+     "picture": "close-month-3-ar.webp",
+     "steps": [
+      {
+       "number": 6,
+       "text": "اختر **نوع التقرير**: الأرباح والخسائر أو الميزانية العمومية أو ميزان المراجعة وغيرها."
+      },
+      {
+       "number": 7,
+       "text": "أدخل أول يوم وآخر يوم في الشهر."
+      },
+      {
+       "number": 8,
+       "text": "اضغط **إنشاء من دفتر الأستاذ المرحّل**."
+      },
+      {
+       "number": 9,
+       "text": "استخدم **ملف PDF بشعار الشركة** أو زر Excel لمشاركته."
+      }
+     ]
+    }
+   ],
+   "result": "لا يستطيع أحد تغيير الشهر المقفل بالخطأ وتبقى القوائم كما هي.",
+   "help": [
+    {
+     "title": "تحتاج إلى تصحيح شهر مقفل",
+     "text": "سجّل التصحيح في الشهر المفتوح. ولا يعيد تاريخ الإقفال إلا مسؤول المحاسبة مع ذكر السبب، أما الإقفال النهائي فلا يُعاد أبدًا."
+    }
+   ]
+  }
+ },
+ {
+  "key": "add-employee",
+  "area": "hr",
+  "topic": "people",
+  "roles": [
+   "hr_manager"
+  ],
+  "menu": "hr.menu_hr_employee_payroll",
+  "en": {
+   "title": "Add an employee",
+   "when": "When somebody joins the company.",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Management"
+   ],
+   "shots": [
+    {
+     "picture": "add-employee-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new employee and enter the **Employee's Name (e.g. John Doe, ...)** as in the passport."
+      },
+      {
+       "number": 2,
+       "text": "Enter the **Work Mobile**."
+      }
+     ]
+    },
+    {
+     "picture": "add-employee-2-en.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "On **Work** choose department, job and manager. The manager approves the time off."
+      },
+      {
+       "number": 4,
+       "text": "On **Personal** enter nationality, birthday and the documents with their end dates."
+      },
+      {
+       "number": 5,
+       "text": "On **Payroll** enter the contract, basic salary and allowances."
+      },
+      {
+       "number": 6,
+       "text": "Save it."
+      }
+     ]
+    }
+   ],
+   "result": "The employee can be chosen in attendance, timesheets, payroll and projects.",
+   "help": [
+    {
+     "title": "Must the person sign in to the ERP?",
+     "text": "That is a separate step. See “Add a user”. Workers on site do not need it."
+    }
+   ]
+  },
+  "ar": {
+   "title": "إضافة موظف",
+   "when": "عند انضمام شخص إلى الشركة.",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "الإدارة"
+   ],
+   "shots": [
+    {
+     "picture": "add-employee-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ موظفًا جديدًا وأدخل **اسم الموظف** كما في جواز السفر."
+      },
+      {
+       "number": 2,
+       "text": "أدخل **الهاتف المحمول للعمل**."
+      }
+     ]
+    },
+    {
+     "picture": "add-employee-2-ar.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "في **العمل** اختر القسم والوظيفة والمدير؛ والمدير هو من يعتمد الإجازات."
+      },
+      {
+       "number": 4,
+       "text": "في **شخصي** أدخل الجنسية وتاريخ الميلاد والوثائق مع تواريخ انتهائها."
+      },
+      {
+       "number": 5,
+       "text": "في **كشوف المرتبات** أدخل العقد والراتب الأساسي والبدلات."
+      },
+      {
+       "number": 6,
+       "text": "احفظه."
+      }
+     ]
+    }
+   ],
+   "result": "يمكن اختيار الموظف في الحضور وسجلات الوقت والرواتب والمشاريع.",
+   "help": [
+    {
+     "title": "هل يجب أن يدخل الشخص إلى النظام؟",
+     "text": "هذه خطوة منفصلة. راجع «إضافة مستخدم». ولا يحتاج إليها عمال الموقع."
+    }
+   ]
+  }
+ },
+ {
+  "key": "ask-leave",
+  "area": "hr",
+  "topic": "people",
+  "roles": [
+   "everyone",
+   "hr_manager"
+  ],
+  "menu": "hr_holidays.hr_leave_menu_new_request",
+  "en": {
+   "title": "Ask for time off",
+   "when": "Before you are away, or as soon as you are ill.",
+   "path": [
+    "People & HR",
+    "Time Off",
+    "My time",
+    "Days off"
+   ],
+   "shots": [
+    {
+     "picture": "ask-leave-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new request and choose the **Time Type**, for example annual leave."
+      },
+      {
+       "number": 2,
+       "text": "Choose the first and last day in **Dates**."
+      },
+      {
+       "number": 3,
+       "text": "Write a short reason. For sick leave attach the certificate."
+      },
+      {
+       "number": 4,
+       "text": "Save it. The request goes to your manager."
+      }
+     ]
+    }
+   ],
+   "result": "You get a message when it is approved or refused. The days are taken off your balance.",
+   "help": []
+  },
+  "ar": {
+   "title": "طلب إجازة",
+   "when": "قبل غيابك أو فور مرضك.",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "وقتي",
+    "أيام الإجازة"
+   ],
+   "shots": [
+    {
+     "picture": "ask-leave-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ طلبًا جديدًا واختر **نوع الإجازة** مثل الإجازة السنوية."
+      },
+      {
+       "number": 2,
+       "text": "اختر أول يوم وآخر يوم في **التواريخ**."
+      },
+      {
+       "number": 3,
+       "text": "اكتب سببًا قصيرًا، وأرفق الشهادة في الإجازة المرضية."
+      },
+      {
+       "number": 4,
+       "text": "احفظه فيذهب الطلب إلى مديرك."
+      }
+     ]
+    }
+   ],
+   "result": "تصلك رسالة عند الاعتماد أو الرفض، وتُخصم الأيام من رصيدك.",
+   "help": []
+  }
+ },
+ {
+  "key": "approve-leave",
+  "area": "hr",
+  "topic": "people",
+  "roles": [
+   "hr_manager"
+  ],
+  "menu": "hr_holidays.menu_open_department_leave_approve",
+  "en": {
+   "title": "Approve or refuse time off",
+   "when": "When a person in your team asks for time off.",
+   "path": [
+    "People & HR",
+    "Time Off",
+    "Management",
+    "Time off"
+   ],
+   "shots": [
+    {
+     "picture": "approve-leave-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Look who asks and check the dates."
+      },
+      {
+       "number": 2,
+       "text": "Press **Approve**. If a second person must agree, he sees it next."
+      },
+      {
+       "number": 3,
+       "text": "Or press **Refuse** and write why."
+      }
+     ]
+    }
+   ],
+   "result": "The employee gets a message and the days show in the attendance and payroll.",
+   "help": []
+  },
+  "ar": {
+   "title": "اعتماد إجازة أو رفضها",
+   "when": "عندما يطلب أحد أفراد فريقك إجازة.",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "الإدارة",
+    "الإجازات"
+   ],
+   "shots": [
+    {
+     "picture": "approve-leave-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "انظر من يطلب وتحقق من التواريخ."
+      },
+      {
+       "number": 2,
+       "text": "اضغط **موافقة**. وإذا لزمت موافقة ثانية تنتقل إليه."
+      },
+      {
+       "number": 3,
+       "text": "أو اضغط **رفض** واكتب السبب."
+      }
+     ]
+    }
+   ],
+   "result": "تصل رسالة إلى الموظف وتظهر الأيام في الحضور والرواتب.",
+   "help": []
+  }
+ },
+ {
+  "key": "run-payroll",
+  "area": "hr",
+  "topic": "payroll",
+  "roles": [
+   "hr_manager",
+   "accountant",
+   "cfo",
+   "payroll_officer"
+  ],
+  "menu": "jakh_resources.menu_payroll",
+  "en": {
+   "title": "Run the payroll of a month",
+   "when": "When attendance, overtime and time off of the month are approved.",
+   "path": [
+    "People & HR",
+    "Payroll"
+   ],
+   "shots": [
+    {
+     "picture": "run-payroll-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new payroll and choose the **Month**."
+      },
+      {
+       "number": 2,
+       "text": "Press **Check before preparing**. It lists people without contract, bank account or approved hours."
+      },
+      {
+       "number": 3,
+       "text": "Correct what is missing and press **Prepare payslips**."
+      },
+      {
+       "number": 4,
+       "text": "Compare the lines with last month. Look at every large difference."
+      }
+     ]
+    },
+    {
+     "picture": "run-payroll-2-en.webp",
+     "steps": [
+      {
+       "number": 5,
+       "text": "Another person checks the totals and presses **Approve payroll**."
+      }
+     ]
+    }
+   ],
+   "result": "The payslips are ready and the salaries are booked. Then make the wage file and send it to the bank.",
+   "help": [
+    {
+     "title": "Does the ERP send the salaries to the bank?",
+     "text": "No. It makes the file; a person uploads it at the bank or exchange house."
+    }
+   ]
+  },
+  "ar": {
+   "title": "إعداد رواتب الشهر",
+   "when": "عند اعتماد الحضور والعمل الإضافي والإجازات للشهر.",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الرواتب"
+   ],
+   "shots": [
+    {
+     "picture": "run-payroll-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ كشف رواتب جديدًا واختر **الشهر**."
+      },
+      {
+       "number": 2,
+       "text": "اضغط **فحص قبل الإعداد**. ويعرض من ينقصه عقد أو حساب بنكي أو ساعات معتمدة."
+      },
+      {
+       "number": 3,
+       "text": "أكمل الناقص واضغط **إعداد كشوف الرواتب**."
+      },
+      {
+       "number": 4,
+       "text": "قارن الأسطر بالشهر السابق وراجع كل فرق كبير."
+      }
+     ]
+    },
+    {
+     "picture": "run-payroll-2-ar.webp",
+     "steps": [
+      {
+       "number": 5,
+       "text": "يراجع شخص آخر المجاميع ويضغط **اعتماد الرواتب**."
+      }
+     ]
+    }
+   ],
+   "result": "تصبح القسائم جاهزة وتُقيَّد الرواتب. ثم أنشئ ملف الأجور وأرسله إلى البنك.",
+   "help": [
+    {
+     "title": "هل يرسل النظام الرواتب إلى البنك؟",
+     "text": "لا. ينشئ الملف، ويرفعه شخص في البنك أو الصرافة."
+    }
+   ]
+  }
+ },
+ {
+  "key": "final-settlement",
+  "area": "hr",
+  "topic": "payroll",
+  "roles": [
+   "hr_manager",
+   "cfo",
+   "payroll_officer"
+  ],
+  "menu": "jakh_resources.menu_final_settlement",
+  "en": {
+   "title": "Settle an employee who leaves",
+   "when": "When a contract ends.",
+   "path": [
+    "People & HR",
+    "Final settlements"
+   ],
+   "shots": [
+    {
+     "picture": "final-settlement-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new settlement and choose the **Employee**."
+      },
+      {
+       "number": 2,
+       "text": "Enter in **Contract ends on** the last working day."
+      },
+      {
+       "number": 3,
+       "text": "Enter **Notice days not worked**, if any."
+      },
+      {
+       "number": 4,
+       "text": "Press **Calculate and send for approval**."
+      }
+     ]
+    }
+   ],
+   "result": "The page shows salary, leave pay, end-of-service benefit and deductions. Finance approves and pays it.",
+   "help": [
+    {
+     "title": "Check the result",
+     "text": "The calculation follows the settings of your company. Have your HR or legal adviser check an unusual case."
+    }
+   ]
+  },
+  "ar": {
+   "title": "تسوية مستحقات موظف مغادر",
+   "when": "عند انتهاء عقد.",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التسويات النهائية"
+   ],
+   "shots": [
+    {
+     "picture": "final-settlement-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ تسوية جديدة واختر **الموظف**."
+      },
+      {
+       "number": 2,
+       "text": "أدخل في **ينتهي العقد في** آخر يوم عمل."
+      },
+      {
+       "number": 3,
+       "text": "أدخل **أيام الإشعار غير المعمول بها** إن وُجدت."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **احسب وأرسل للاعتماد**."
+      }
+     ]
+    }
+   ],
+   "result": "تعرض الصفحة الراتب وبدل الإجازة ومكافأة نهاية الخدمة والخصومات، وتعتمدها المالية وتدفعها.",
+   "help": [
+    {
+     "title": "تحقق من النتيجة",
+     "text": "يتبع الحساب إعدادات شركتك. اطلب من مستشار الموارد البشرية أو القانوني مراجعة الحالات غير المعتادة."
+    }
+   ]
+  }
+ },
+ {
+  "key": "renew-document",
+  "area": "hr",
+  "topic": "people-care",
+  "roles": [
+   "hr_manager"
+  ],
+  "menu": "jakh_resources.menu_document_renewal",
+  "en": {
+   "title": "Renew a visa, passport or work permit in time",
+   "when": "When the ERP reminds you that a document ends soon.",
+   "path": [
+    "People & HR",
+    "Document renewals",
+    "Renewals"
+   ],
+   "shots": [
+    {
+     "picture": "renew-document-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open the renewal. **Document**, **Employee** and **Expires on** are filled in."
+      },
+      {
+       "number": 2,
+       "text": "Tick each step when it is done."
+      },
+      {
+       "number": 3,
+       "text": "Enter the **New expiry date** of the new document."
+      },
+      {
+       "number": 4,
+       "text": "Press **Renewed**."
+      }
+     ]
+    }
+   ],
+   "result": "The new date shows on the employee and the next reminder is set.",
+   "help": []
+  },
+  "ar": {
+   "title": "تجديد التأشيرة أو الجواز أو تصريح العمل في وقته",
+   "when": "عندما يذكّرك النظام بقرب انتهاء وثيقة.",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "تجديد المستندات",
+    "التجديدات"
+   ],
+   "shots": [
+    {
+     "picture": "renew-document-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح التجديد. تجد **المستند** و**الموظف** و**ينتهي في** مملوءة."
+      },
+      {
+       "number": 2,
+       "text": "علّم كل خطوة عند إنجازها."
+      },
+      {
+       "number": 3,
+       "text": "أدخل **تاريخ الانتهاء الجديد** من الوثيقة الجديدة."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **تم التجديد**."
+      }
+     ]
+    }
+   ],
+   "result": "يظهر التاريخ الجديد في ملف الموظف ويُضبط التذكير التالي.",
+   "help": []
+  }
+ },
+ {
+  "key": "add-user",
+  "area": "setup",
+  "topic": "access",
+  "roles": [
+   "administrator"
+  ],
+  "menu": "jakh_core.menu_access_add_user",
+  "en": {
+   "title": "Add a user",
+   "when": "When a person needs to sign in.",
+   "path": [
+    "Settings & administration",
+    "Users & access",
+    "Add user"
+   ],
+   "shots": [
+    {
+     "picture": "add-user-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Enter the **Full name** and the **Login**."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Access preset**: the job of the person. It decides what he sees."
+      },
+      {
+       "number": 3,
+       "text": "Choose in **Project access** all projects or only some."
+      },
+      {
+       "number": 4,
+       "text": "Write the **Reason for access change**."
+      },
+      {
+       "number": 5,
+       "text": "Press **Review Effective Access** and read the list before you confirm."
+      }
+     ]
+    }
+   ],
+   "result": "The person can sign in. The change is in the audit history with your reason.",
+   "help": [
+    {
+     "title": "The person changes job",
+     "text": "Open the user, choose the new preset and review again. Do not add single rights by hand."
+    },
+    {
+     "title": "The person leaves",
+     "text": "Archive the user on the same day. The records stay."
+    }
+   ]
+  },
+  "ar": {
+   "title": "إضافة مستخدم",
+   "when": "عندما يحتاج شخص إلى الدخول إلى النظام.",
+   "path": [
+    "الإعدادات والإدارة",
+    "المستخدمون والصلاحيات",
+    "إضافة مستخدم"
+   ],
+   "shots": [
+    {
+     "picture": "add-user-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أدخل **الاسم الكامل** و**اسم الدخول**."
+      },
+      {
+       "number": 2,
+       "text": "اختر **قالب الصلاحيات**: وظيفة الشخص. وهي تحدد ما يراه."
+      },
+      {
+       "number": 3,
+       "text": "اختر في **الوصول إلى المشاريع** كل المشاريع أو بعضها."
+      },
+      {
+       "number": 4,
+       "text": "اكتب **سبب تغيير الصلاحيات**."
+      },
+      {
+       "number": 5,
+       "text": "اضغط **مراجعة الصلاحيات الفعلية** واقرأ القائمة قبل التأكيد."
+      }
+     ]
+    }
+   ],
+   "result": "يستطيع الشخص الدخول، ويُحفظ التغيير في سجل التدقيق مع السبب.",
+   "help": [
+    {
+     "title": "تغيرت وظيفة الشخص",
+     "text": "افتح المستخدم واختر الدور الجديد وراجع مرة أخرى. لا تضف صلاحيات منفردة يدويًا."
+    },
+    {
+     "title": "غادر الشخص الشركة",
+     "text": "أرشف المستخدم في اليوم نفسه. وتبقى السجلات."
+    }
+   ]
+  }
+ },
+ {
+  "key": "approval-rule",
+  "area": "setup",
+  "topic": "approvals",
+  "roles": [
+   "administrator",
+   "director"
+  ],
+  "menu": "jakh_core.menu_approval_rules",
+  "en": {
+   "title": "Decide who approves what",
+   "when": "When you start, and when limits or people change.",
+   "path": [
+    "Settings & administration",
+    "Approvals",
+    "Approval rules"
+   ],
+   "shots": [
+    {
+     "picture": "approval-rule-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new rule and choose the **Document**."
+      },
+      {
+       "number": 2,
+       "text": "Enter **From amount** and **Up to amount**. Leave both empty for every amount."
+      },
+      {
+       "number": 3,
+       "text": "Keep **Submitter cannot approve** ticked."
+      },
+      {
+       "number": 4,
+       "text": "Add the steps in order. Choose a role, not a person, where you can."
+      },
+      {
+       "number": 5,
+       "text": "Save it."
+      }
+     ]
+    }
+   ],
+   "result": "New documents follow the rule. Documents already sent keep the old one.",
+   "help": []
+  },
+  "ar": {
+   "title": "تحديد من يعتمد ماذا",
+   "when": "عند البداية، وعند تغير الحدود أو الأشخاص.",
+   "path": [
+    "الإعدادات والإدارة",
+    "الاعتمادات",
+    "قواعد الاعتماد"
+   ],
+   "shots": [
+    {
+     "picture": "approval-rule-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ قاعدة جديدة واختر **المستند**."
+      },
+      {
+       "number": 2,
+       "text": "أدخل **من مبلغ** و**حتى مبلغ**. اتركهما فارغين لكل المبالغ."
+      },
+      {
+       "number": 3,
+       "text": "أبقِ **لا يعتمد مقدّم المستند** مفعّلًا."
+      },
+      {
+       "number": 4,
+       "text": "أضف الخطوات بالترتيب. اختر دورًا لا شخصًا كلما أمكن."
+      },
+      {
+       "number": 5,
+       "text": "احفظها."
+      }
+     ]
+    }
+   ],
+   "result": "تتبع المستندات الجديدة القاعدة، وتبقى المرسلة سابقًا على القاعدة القديمة.",
+   "help": []
+  }
+ },
+ {
+  "key": "import-data",
+  "area": "setup",
+  "topic": "implementation",
+  "roles": [
+   "administrator"
+  ],
+  "menu": "jakh_migration.menu_implementation_import",
+  "en": {
+   "title": "Bring your data in from Excel",
+   "when": "When you start with the ERP, or for a long list.",
+   "path": [
+    "Productivity",
+    "Implementation & data centre",
+    "Implementation workbook"
+   ],
+   "shots": [
+    {
+     "picture": "import-data-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new import. Tick **Include existing records** if you want to correct data that is already there."
+      },
+      {
+       "number": 2,
+       "text": "Press **Download Excel template** and fill in the workbook. Do not change the headings."
+      },
+      {
+       "number": 3,
+       "text": "Choose the filled workbook here and check it."
+      }
+     ]
+    }
+   ],
+   "result": "The ERP lists every mistake with its row. Nothing is written until you confirm.",
+   "help": [
+    {
+     "title": "Many mistakes",
+     "text": "Correct them in the workbook and upload it again. Rows are not doubled."
+    }
+   ]
+  },
+  "ar": {
+   "title": "إدخال بياناتك من إكسل",
+   "when": "عند بدء استخدام النظام أو لقائمة طويلة.",
+   "path": [
+    "الإنتاجية",
+    "مركز التهيئة والبيانات",
+    "ملف التطبيق"
+   ],
+   "shots": [
+    {
+     "picture": "import-data-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ استيرادًا جديدًا. فعّل **تضمين السجلات الموجودة** إذا أردت تصحيح بيانات موجودة."
+      },
+      {
+       "number": 2,
+       "text": "اضغط **تنزيل قالب إكسل** واملأ الملف. لا تغيّر العناوين."
+      },
+      {
+       "number": 3,
+       "text": "اختر الملف بعد تعبئته هنا وافحصه."
+      }
+     ]
+    }
+   ],
+   "result": "يعرض النظام كل خطأ مع رقم السطر. ولا يُحفظ شيء قبل تأكيدك.",
+   "help": [
+    {
+     "title": "أخطاء كثيرة",
+     "text": "صحّحها في الملف وارفعه من جديد. ولا تتكرر الأسطر."
+    }
+   ]
+  }
+ },
+ {
+  "key": "schedule-report",
+  "area": "setup",
+  "topic": "reports",
+  "roles": [
+   "administrator",
+   "cfo",
+   "director"
+  ],
+  "menu": "jakh_operations.menu_report_schedules",
+  "en": {
+   "title": "Get a report every week",
+   "when": "When you read the same report again and again.",
+   "path": [
+    "Reports",
+    "Scheduled reports"
+   ],
+   "shots": [
+    {
+     "picture": "schedule-report-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Make a new schedule and give it a **Name**."
+      },
+      {
+       "number": 2,
+       "text": "Choose the **Report Type** and the **Project**."
+      },
+      {
+       "number": 3,
+       "text": "Choose the **Frequency** and the **Next Run On**."
+      },
+      {
+       "number": 4,
+       "text": "Save it."
+      }
+     ]
+    }
+   ],
+   "result": "The report waits in My scheduled reports on that day.",
+   "help": []
+  },
+  "ar": {
+   "title": "استلام تقرير كل أسبوع",
+   "when": "عندما تقرأ التقرير نفسه مرارًا.",
+   "path": [
+    "التقارير",
+    "التقارير المجدولة"
+   ],
+   "shots": [
+    {
+     "picture": "schedule-report-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "أنشئ جدولًا جديدًا وأعطه **الاسم**."
+      },
+      {
+       "number": 2,
+       "text": "اختر **نوع التقرير** و**المشروع**."
+      },
+      {
+       "number": 3,
+       "text": "اختر **التكرار** و**تاريخ التشغيل التالي**."
+      },
+      {
+       "number": 4,
+       "text": "احفظه."
+      }
+     ]
+    }
+   ],
+   "result": "ينتظرك التقرير في تقاريري المجدولة في ذلك اليوم.",
+   "help": []
+  }
+ },
+ {
+  "key": "health-check",
+  "area": "setup",
+  "topic": "health-check",
+  "roles": [
+   "administrator",
+   "director",
+   "auditor"
+  ],
+  "menu": "jakh_health.menu_health",
+  "en": {
+   "title": "Check the company data",
+   "when": "Before you close a month or start using a new part.",
+   "path": [
+    "Reports",
+    "Audit & data quality",
+    "Health Check"
+   ],
+   "shots": [
+    {
+     "picture": "health-check-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Press **Start check**."
+      },
+      {
+       "number": 2,
+       "text": "Open the finished check. Start with the red lines."
+      }
+     ]
+    }
+   ],
+   "result": "Each line says what is wrong, who can correct it and opens the record.",
+   "help": []
+  },
+  "ar": {
+   "title": "فحص بيانات الشركة",
+   "when": "قبل إقفال الشهر أو بدء استخدام جزء جديد.",
+   "path": [
+    "التقارير",
+    "التدقيق وجودة البيانات",
+    "فحص السلامة"
+   ],
+   "shots": [
+    {
+     "picture": "health-check-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "اضغط **بدء الفحص**."
+      },
+      {
+       "number": 2,
+       "text": "افتح الفحص المنتهي وابدأ بالأسطر الحمراء."
+      }
+     ]
+    }
+   ],
+   "result": "يوضح كل سطر الخطأ ومن يصححه ويفتح السجل.",
+   "help": []
+  }
+ }
+]
