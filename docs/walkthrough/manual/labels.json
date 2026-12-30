@@ -25,6 +25,13 @@
    "column:unit_amount": "Time Spent",
    "new": "New"
   },
+  "batch-moves-1": {
+   "field:user_id": "Responsible",
+   "field:picking_type_id": "Operation Type",
+   "field:scheduled_date": "Scheduled Date",
+   "tab:page_transfers": "Transfers",
+   "button:action_confirm": "Confirm"
+  },
   "budget-cost-types-1": {
    "css:.o_group_header": "Al Qudra School Fit-out 12 records 12.000000 6,930,000.00 AED",
    "column:amount": "Budget",
@@ -128,11 +135,25 @@
    "field:yield_pct": "Material used well (%)",
    "tab:plan": "Plan"
   },
+  "deliveries-1": {
+   "column:partner_id": "Contact",
+   "column:state": "Status",
+   "row:0": "-"
+  },
+  "deliveries-2": {
+   "column:move_ids.quantity": "Quantity",
+   "button:do_print_picking": "Print",
+   "button:button_validate": "Validate"
+  },
   "demobilisation-returns-1": {
    "column:kind": "What",
    "column:quantity": "Quantity",
    "column:destination_project_id": "Sent to",
    "column:status": "Status"
+  },
+  "dropships-1": {
+   "css:.o_searchview": "Dropships",
+   "new": "New"
   },
   "fabrication-requests-1": {
    "column:remaining": "Not planned yet",
@@ -160,6 +181,38 @@
    "column:margin": "Margin",
    "column:margin_percent": "Margin (%)"
   },
+  "fuel-issues-1": {
+   "column:equipment_id": "Machine",
+   "column:project_id": "Booked to",
+   "new": "New"
+  },
+  "fuel-issues-2": {
+   "field:equipment_id": "Machine",
+   "field:quantity": "Quantity",
+   "button:action_jakh_issue": "Issue fuel"
+  },
+  "goods-checks-1": {
+   "column:product_id": "Product",
+   "column:due_at": "Check before",
+   "row:0": "-"
+  },
+  "goods-checks-2": {
+   "field:quantity": "Quantity to check",
+   "field:rejected_quantity": "Rejected",
+   "button:action_complete": "Complete the check",
+   "button:action_reject_all": "Reject everything"
+  },
+  "internal-moves-1": {
+   "column:location_id": "From",
+   "column:location_dest_id": "To",
+   "new": "New"
+  },
+  "internal-moves-2": {
+   "field:location_id": "Source Location",
+   "field:location_dest_id": "Destination Location",
+   "column:move_ids.quantity": "Quantity",
+   "button:button_validate": "Validate"
+  },
   "labour-charged-1": {
    "column:quantity": "Quantity",
    "column:amount": "Amount",
@@ -170,6 +223,11 @@
    "css:.o_graph_renderer": "Amount Stacked",
    "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle": "Amount",
    "view:pivot": "Pivot"
+  },
+  "landed-costs-1": {
+   "field:picking_ids": "Transfers",
+   "field:cost_lines": "-",
+   "button:button_validate": "Validate"
   },
   "location-budgets-1": {
    "column:contract_line_id": "BOQ item",
@@ -192,6 +250,58 @@
    "field:line_ids": "-",
    "field:reference": "Label record",
    "field:reason": "Reason"
+  },
+  "material-budget-use-1": {
+   "column:product_id": "Product",
+   "column:quantity": "Budgeted",
+   "column:issued_quantity": "Issued",
+   "column:usage_percent": "% used"
+  },
+  "material-lists-1": {
+   "field:project_id": "Project",
+   "field:wbs_id": "WBS line",
+   "field:required_date": "Required Date",
+   "field:line_ids": "-",
+   "button:action_submit": "Submit for approval"
+  },
+  "material-plans-1": {
+   "field:net_quantity": "Required for installation",
+   "field:waste_percent": "Breakage / process allowance (%)",
+   "field:spare_quantity": "Maintenance spares",
+   "field:gross_quantity": "Total planned purchase",
+   "field:unit_rate": "Material unit rate"
+  },
+  "material-plans-2": {
+   "field:submittal_revision_id": "Material approval revision",
+   "field:itp_revision_id": "Inspection / test plan revision",
+   "tab:receipts": "Receipt inspections",
+   "tab:installations": "Stock & installation"
+  },
+  "material-request-analysis-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "[JSD-MAT0] Ready-mix concrete C40 (m³)",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "",
+   "view:list": "List"
+  },
+  "material-requests-1": {
+   "column:quantity": "Quantity",
+   "column:issued_quantity": "Issued Quantity",
+   "column:shortage_quantity": "Shortage Quantity",
+   "column:required_date": "Required Date"
+  },
+  "material-requests-2": {
+   "field:available_quantity": "Available Quantity",
+   "button:action_prepare_issue": "Reserve / open stock issue",
+   "button:action_prepare_shortage": "Prepare shortage requisition"
+  },
+  "material-returns-1": {
+   "column:issue_move_id": "Issue Move",
+   "column:salvage_status": "Salvage credit",
+   "row:0": "-"
+  },
+  "material-returns-2": {
+   "field:quantity": "Quantity",
+   "field:evidence_attachment_ids": "-",
+   "button:action_prepare_picking": "Create / open return transfer"
   },
   "mobilisation-assets-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
@@ -390,6 +500,15 @@
    "search:": "Search...",
    "css:.o_action_manager .o_view_controller .o_content": "Product Lot/Serial Number Location Length in stock Reserved Unit ​ ​ ​ ​"
   },
+  "operation-types-1": {
+   "column:name": "Operation Type",
+   "column:warehouse_id": "Warehouse"
+  },
+  "operation-types-2": {
+   "field:create_backorder": "Create Backorder",
+   "field:default_location_dest_id": "Destination Location",
+   "tab:hardware": "Hardware"
+  },
   "overhead-allocation-1": {
    "field:description": "-",
    "field:amount": "Amount to allocate",
@@ -401,6 +520,33 @@
    "field:line_ids": "-",
    "field:expense_account_id": "Project overhead account",
    "button:action_post": "Post allocation"
+  },
+  "package-types-1": {
+   "field:name": "Package Type",
+   "field:barcode": "Barcode"
+  },
+  "packages-1": {
+   "column:name": "Package Name",
+   "column:location_id": "Location",
+   "new": "New"
+  },
+  "product-attributes-1": {
+   "column:name": "Attribute",
+   "column:create_variant": "Variant Creation",
+   "row:0": "-"
+  },
+  "product-attributes-2": {
+   "field:value_ids": "-"
+  },
+  "product-categories-1": {
+   "column:display_name": "Product Category",
+   "new": "New"
+  },
+  "product-categories-2": {
+   "field:parent_id": "Parent",
+   "field:jakh_cost_type": "Cost type",
+   "field:jakh_tracking_class": "Site tracking",
+   "tab:accounting": "Accounting"
   },
   "project-cash-forecasts-1": {
    "column:cash_direction": "Cash Direction",
@@ -464,6 +610,22 @@
    "css:.app_settings_block .o_setting_box, .o_setting_box": "Project Stages Track the progress of your projects",
    "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
   },
+  "project-stock-1": {
+   "column:project_id": "Kept for",
+   "column:warehouse_id": "Store",
+   "column:quantity": "Quantity",
+   "column:own_store": "In its own site store"
+  },
+  "project-stock-releases-1": {
+   "column:from_project_id": "Project that holds it",
+   "column:to_project_id": "Project that uses it",
+   "new": "New"
+  },
+  "project-stock-releases-2": {
+   "field:held_quantity": "Held and not reserved",
+   "field:reason": "Reason",
+   "button:action_approve": "Release stock"
+  },
   "project-tags-1": {
    "new": "New",
    "column:name": "Name",
@@ -513,6 +675,54 @@
    "css:.jakh-area-card .jakh-area-title": "Project set-up",
    "css:.jakh-area-card li button": "Mobilisation plans"
   },
+  "putaway-rules-1": {
+   "column:location_in_id": "When product arrives in",
+   "column:product_id": "Product",
+   "column:location_out_id": "Store to",
+   "new": "New"
+  },
+  "receipts-1": {
+   "column:partner_id": "Contact",
+   "column:origin": "Source Document",
+   "column:scheduled_date": "Scheduled Date"
+  },
+  "receipts-2": {
+   "column:move_ids.product_uom_qty": "Demand",
+   "column:move_ids.quantity": "Quantity",
+   "button:button_validate": "Validate"
+  },
+  "receipts-3": {
+   "button:action_return": "Return"
+  },
+  "recovered-material-1": {
+   "column:kind": "What happens",
+   "column:quantity": "Scrapped quantity",
+   "row:0": "-"
+  },
+  "recovered-material-2": {
+   "field:line_ids": "-",
+   "field:value": "Value recovered"
+  },
+  "rejected-goods-1": {
+   "column:decision": "Decision",
+   "column:due_date": "Decide before",
+   "new": "New"
+  },
+  "rejected-goods-2": {
+   "field:decision": "Decision",
+   "field:decision_reason": "Reason for the decision",
+   "button:action_split": "Split off",
+   "button:action_propose": "Ask for approval"
+  },
+  "rejected-goods-3": {
+   "field:decision": "Decision",
+   "button:action_approve": "Approve",
+   "button:action_refuse": "Refuse"
+  },
+  "rejected-goods-4": {
+   "field:delivery_reference": "Delivery note of the return",
+   "button:action_send_back": "Goods have left"
+  },
   "releases-1": {
    "new": "New",
    "search:": "Search...",
@@ -545,6 +755,26 @@
    "field:note": "Decision note",
    "field:date": "Accounting date",
    "button:action_post": "Post loss"
+  },
+  "repair-parts-1": {
+   "column:name": "Subjects",
+   "row:0": "-"
+  },
+  "repair-parts-2": {
+   "field:jakh_part_ids": "-",
+   "button:action_jakh_issue_parts": "Issue parts",
+   "button:action_jakh_return_parts": "Return unused parts"
+  },
+  "replenishment-1": {
+   "column:qty_forecast": "Forecast",
+   "column:product_min_qty": "Min",
+   "column:product_max_qty": "Max",
+   "column:qty_to_order": "To Order",
+   "new": "New"
+  },
+  "returns-report-1": {
+   "css:.o_searchview": "",
+   "view:list": "List"
   },
   "reversed-production-1": {
    "column:reason": "Reason",
@@ -633,6 +863,16 @@
    "field:reason": "Reason",
    "field:check_reference": "Receiving inspection"
   },
+  "site-receipts-1": {
+   "field:request_id": "Project requisition",
+   "field:delivery_note_ref": "Delivery note number",
+   "field:notes": "-"
+  },
+  "site-receipts-2": {
+   "field:line_ids": "-",
+   "button:action_validate": "Receive into stock",
+   "button:action_return_to_site": "Return to site"
+  },
   "standard-designs-1": {
    "column:jakh_method": "How it is made",
    "column:jakh_minimum": "Make more when stock falls to",
@@ -646,6 +886,65 @@
    "tab:components": "Components",
    "tab:operations": "Operations"
   },
+  "stock-by-location-1": {
+   "column:location_id": "Location",
+   "column:lot_id": "Lot/Serial Number",
+   "column:inventory_quantity_auto_apply": "Inventoried Quantity"
+  },
+  "stock-count-1": {
+   "column:quantity": "On Hand",
+   "column:inventory_quantity": "Counted",
+   "column:inventory_diff_quantity": "Difference",
+   "button:action_apply_all": "Apply All"
+  },
+  "stock-history-1": {
+   "css:.o_searchview": "Done",
+   "column:reference": "Reference",
+   "column:location_id": "From",
+   "column:location_dest_id": "To"
+  },
+  "stock-locations-1": {
+   "column:complete_name": "Location",
+   "column:usage": "Location Type",
+   "row:0": "-"
+  },
+  "stock-locations-2": {
+   "field:name": "Location Name",
+   "field:location_id": "Parent Location",
+   "field:storage_category_id": "Storage Category"
+  },
+  "stock-moves-report-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "January 2026",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "35.00",
+   "css:.o_searchview_dropdown_toggler, .o_searchview": "Done"
+  },
+  "stock-now-1": {
+   "column:qty_available": "On Hand",
+   "column:free_qty": "Free to Use",
+   "column:total_value": "Total Value",
+   "column:incoming_qty": "Incoming"
+  },
+  "stock-overview-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Receipts Central store 1 Batches2 To Receive Late 2",
+   "css:.o_kanban_record:not(.o_kanban_ghost) button.btn-primary": "1 Batches"
+  },
+  "stock-routes-1": {
+   "column:name": "Route",
+   "row:0": "-"
+  },
+  "stock-routes-2": {
+   "field:product_selectable": "Products",
+   "field:rule_ids": "-"
+  },
+  "stock-rules-1": {
+   "column:action": "Action",
+   "column:route_id": "Route",
+   "column:location_dest_id": "Destination Location"
+  },
+  "stock-settings-1": {
+   "css:.o_setting_box": "Packages Put your products in packs (e.g. parcels, boxes) and track them",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
+  },
   "stoppages-1": {
    "new": "New",
    "column:ended_on": "Back at work",
@@ -657,6 +956,32 @@
    "field:note": "What happened",
    "field:expected_end": "Expected back",
    "save": "Save manually"
+  },
+  "storage-categories-1": {
+   "field:max_weight": "Max Weight",
+   "field:allow_new_product": "Allow New Product",
+   "tab:product_capacity": "Capacity by Product"
+  },
+  "store-products-1": {
+   "css:.o_searchview": "Goods",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Concrete blocks 200 mm (100 pcs) 1.00 AED JSD-MAT2 0 Units On Hand",
+   "new": "New"
+  },
+  "store-products-2": {
+   "field:name": "-",
+   "field:type": "-",
+   "field:uom_id": "-",
+   "field:categ_id": "Category",
+   "save": "Save manually"
+  },
+  "store-workshop-orders-1": {
+   "column:components_availability": "Component Status",
+   "column:date_start": "Start",
+   "row:0": "-"
+  },
+  "stores-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "Goods waiting for a check",
+   "css:.jakh-area-card li button": "Overview"
   },
   "strength-tests-1": {
    "column:needed_for": "When it is needed",
@@ -755,6 +1080,21 @@
    "field:uses_left": "Uses until the next service",
    "tab:uses": "Uses"
   },
+  "units-1": {
+   "column:relative_factor": "Contains",
+   "column:relative_uom_id": "Reference Unit",
+   "new": "New"
+  },
+  "warehouses-1": {
+   "column:name": "Warehouse",
+   "column:lot_stock_id": "Location Stock",
+   "new": "New"
+  },
+  "warehouses-2": {
+   "field:code": "Short Name",
+   "field:reception_steps": "-",
+   "field:delivery_steps": "-"
+  },
   "waste-transfers-1": {
    "new": "New",
    "column:state": "Stage",
@@ -841,6 +1181,13 @@
    "column:jakh_wbs_id": "هيكل تجزئة العمل",
    "column:unit_amount": "الوقت المقضي",
    "new": "جديد"
+  },
+  "batch-moves-1": {
+   "field:user_id": "المسؤول",
+   "field:picking_type_id": "نوع العملية",
+   "field:scheduled_date": "التاريخ المجدول",
+   "tab:page_transfers": "التحويلات",
+   "button:action_confirm": "تأكيد"
   },
   "budget-cost-types-1": {
    "css:.o_group_header": "Al Qudra School Fit-out 12 records 12.000000 6,930,000.00 AED",
@@ -945,11 +1292,25 @@
    "field:yield_pct": "المواد المستغلة (%)",
    "tab:plan": "الخطة"
   },
+  "deliveries-1": {
+   "column:partner_id": "جهة الاتصال",
+   "column:state": "الحالة",
+   "row:0": "-"
+  },
+  "deliveries-2": {
+   "column:move_ids.quantity": "الكمية",
+   "button:do_print_picking": "طباعة",
+   "button:button_validate": "تصديق"
+  },
   "demobilisation-returns-1": {
    "column:kind": "البند",
    "column:quantity": "الكمية",
    "column:destination_project_id": "أُرسلت إلى",
    "column:status": "الحالة"
+  },
+  "dropships-1": {
+   "css:.o_searchview": "إحالة الشحن",
+   "new": "جديد"
   },
   "fabrication-requests-1": {
    "column:remaining": "غير مخطط بعد",
@@ -977,6 +1338,38 @@
    "column:margin": "الهامش",
    "column:margin_percent": "الهامش (%)"
   },
+  "fuel-issues-1": {
+   "column:equipment_id": "الآلة",
+   "column:project_id": "محجوزة لمشروع",
+   "new": "جديد"
+  },
+  "fuel-issues-2": {
+   "field:equipment_id": "الآلة",
+   "field:quantity": "الكمية",
+   "button:action_jakh_issue": "صرف الوقود"
+  },
+  "goods-checks-1": {
+   "column:product_id": "الصنف",
+   "column:due_at": "الفحص قبل",
+   "row:0": "-"
+  },
+  "goods-checks-2": {
+   "field:quantity": "الكمية المطلوب فحصها",
+   "field:rejected_quantity": "مرفوض",
+   "button:action_complete": "إكمال الفحص",
+   "button:action_reject_all": "رفض الكل"
+  },
+  "internal-moves-1": {
+   "column:location_id": "من",
+   "column:location_dest_id": "إلى",
+   "new": "جديد"
+  },
+  "internal-moves-2": {
+   "field:location_id": "الموقع المصدري",
+   "field:location_dest_id": "الموقع الوجهة",
+   "column:move_ids.quantity": "الكمية",
+   "button:button_validate": "تصديق"
+  },
   "labour-charged-1": {
    "column:quantity": "الكمية",
    "column:amount": "المبلغ",
@@ -987,6 +1380,11 @@
    "css:.o_graph_renderer": "المبلغ مكدسة",
    "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle": "المبلغ",
    "view:pivot": "محور"
+  },
+  "landed-costs-1": {
+   "field:picking_ids": "التحويلات",
+   "field:cost_lines": "-",
+   "button:button_validate": "تصديق"
   },
   "location-budgets-1": {
    "column:contract_line_id": "بند جدول الكميات",
@@ -1009,6 +1407,58 @@
    "field:line_ids": "-",
    "field:reference": "سجل الملصقات",
    "field:reason": "السبب"
+  },
+  "material-budget-use-1": {
+   "column:product_id": "المنتج",
+   "column:quantity": "الموازَن",
+   "column:issued_quantity": "مصروفة",
+   "column:usage_percent": "% مستخدم"
+  },
+  "material-lists-1": {
+   "field:project_id": "المشروع",
+   "field:wbs_id": "بند هيكل تجزئة العمل",
+   "field:required_date": "تاريخ الحاجة",
+   "field:line_ids": "-",
+   "button:action_submit": "تقديم للاعتماد"
+  },
+  "material-plans-1": {
+   "field:net_quantity": "المطلوب للتركيب",
+   "field:waste_percent": "سماحية الكسر أو التشغيل (%)",
+   "field:spare_quantity": "قطع غيار الصيانة",
+   "field:gross_quantity": "إجمالي الشراء المخطط",
+   "field:unit_rate": "سعر وحدة المادة"
+  },
+  "material-plans-2": {
+   "field:submittal_revision_id": "إصدار اعتماد المادة",
+   "field:itp_revision_id": "إصدار خطة الفحص والاختبار",
+   "tab:receipts": "فحوص الاستلام",
+   "tab:installations": "المخزون والتركيب"
+  },
+  "material-request-analysis-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "[JSD-MAT0] Ready-mix concrete C40 (m³)",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "",
+   "view:list": "القائمة"
+  },
+  "material-requests-1": {
+   "column:quantity": "الكمية",
+   "column:issued_quantity": "الكمية المصروفة",
+   "column:shortage_quantity": "كمية العجز",
+   "column:required_date": "تاريخ الحاجة"
+  },
+  "material-requests-2": {
+   "field:available_quantity": "الكمية المتاحة",
+   "button:action_prepare_issue": "حجز / فتح صرف المخزون",
+   "button:action_prepare_shortage": "إعداد طلب شراء للعجز"
+  },
+  "material-returns-1": {
+   "column:issue_move_id": "حركة الصرف الأصلية",
+   "column:salvage_status": "قيد القيمة المستردة",
+   "row:0": "-"
+  },
+  "material-returns-2": {
+   "field:quantity": "الكمية",
+   "field:evidence_attachment_ids": "-",
+   "button:action_prepare_picking": "إنشاء / فتح تحويل الإرجاع"
   },
   "mobilisation-assets-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
@@ -1207,6 +1657,15 @@
    "search:": "بحث...",
    "css:.o_action_manager .o_view_controller .o_content": "المنتج رقم الدفعة/الرقم التسلسلي الموقع الطول المتوفر في المخزون محجوز الوحدة ​ ​ ​ ​"
   },
+  "operation-types-1": {
+   "column:name": "نوع العملية",
+   "column:warehouse_id": "المستودع"
+  },
+  "operation-types-2": {
+   "field:create_backorder": "إنشاء طلب متأخر",
+   "field:default_location_dest_id": "الموقع الوجهة",
+   "tab:hardware": "جهاز"
+  },
   "overhead-allocation-1": {
    "field:description": "-",
    "field:amount": "المبلغ المراد توزيعه",
@@ -1218,6 +1677,33 @@
    "field:line_ids": "-",
    "field:expense_account_id": "حساب التكاليف العامة للمشروع",
    "button:action_post": "ترحيل التوزيع"
+  },
+  "package-types-1": {
+   "field:name": "نوع الطرد",
+   "field:barcode": "باركود"
+  },
+  "packages-1": {
+   "column:name": "اسم الطرد",
+   "column:location_id": "الموقع",
+   "new": "جديد"
+  },
+  "product-attributes-1": {
+   "column:name": "الخاصية",
+   "column:create_variant": "إنشاء المتغيِّر",
+   "row:0": "-"
+  },
+  "product-attributes-2": {
+   "field:value_ids": "-"
+  },
+  "product-categories-1": {
+   "column:display_name": "فئة المنتج",
+   "new": "جديد"
+  },
+  "product-categories-2": {
+   "field:parent_id": "Parent",
+   "field:jakh_cost_type": "نوع التكلفة",
+   "field:jakh_tracking_class": "التتبع في الموقع",
+   "tab:accounting": "المحاسبة"
   },
   "project-cash-forecasts-1": {
    "column:cash_direction": "اتجاه التدفق النقدي",
@@ -1281,6 +1767,22 @@
    "css:.app_settings_block .o_setting_box, .o_setting_box": "مراحل المشروع تتبع تقدم مشاريعك",
    "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
   },
+  "project-stock-1": {
+   "column:project_id": "محفوظ لمشروع",
+   "column:warehouse_id": "المخزن",
+   "column:quantity": "الكمية",
+   "column:own_store": "في مخزن موقعه"
+  },
+  "project-stock-releases-1": {
+   "column:from_project_id": "المشروع المالك",
+   "column:to_project_id": "المشروع المستخدِم",
+   "new": "جديد"
+  },
+  "project-stock-releases-2": {
+   "field:held_quantity": "المملوك وغير المحجوز",
+   "field:reason": "السبب",
+   "button:action_approve": "الإفراج عن المخزون"
+  },
   "project-tags-1": {
    "new": "جديد",
    "column:name": "الاسم",
@@ -1330,6 +1832,54 @@
    "css:.jakh-area-card .jakh-area-title": "إعداد المشروع",
    "css:.jakh-area-card li button": "خطط التعبئة والحشد"
   },
+  "putaway-rules-1": {
+   "column:location_in_id": "عندما يصل المنتج",
+   "column:product_id": "المنتج",
+   "column:location_out_id": "التخزين في",
+   "new": "جديد"
+  },
+  "receipts-1": {
+   "column:partner_id": "جهة الاتصال",
+   "column:origin": "المستند المصدر",
+   "column:scheduled_date": "التاريخ المجدول"
+  },
+  "receipts-2": {
+   "column:move_ids.product_uom_qty": "الطلب",
+   "column:move_ids.quantity": "الكمية",
+   "button:button_validate": "تصديق"
+  },
+  "receipts-3": {
+   "button:action_return": "إرجاع"
+  },
+  "recovered-material-1": {
+   "column:kind": "ما يحدث",
+   "column:quantity": "الكمية المتلفة",
+   "row:0": "-"
+  },
+  "recovered-material-2": {
+   "field:line_ids": "-",
+   "field:value": "القيمة المستردة"
+  },
+  "rejected-goods-1": {
+   "column:decision": "القرار",
+   "column:due_date": "اتخاذ القرار قبل",
+   "new": "جديد"
+  },
+  "rejected-goods-2": {
+   "field:decision": "القرار",
+   "field:decision_reason": "سبب القرار",
+   "button:action_split": "فصل",
+   "button:action_propose": "طلب الاعتماد"
+  },
+  "rejected-goods-3": {
+   "field:decision": "القرار",
+   "button:action_approve": "اعتماد",
+   "button:action_refuse": "رفض"
+  },
+  "rejected-goods-4": {
+   "field:delivery_reference": "إذن تسليم المرتجع",
+   "button:action_send_back": "غادرت البضاعة"
+  },
   "releases-1": {
    "new": "جديد",
    "search:": "بحث...",
@@ -1362,6 +1912,26 @@
    "field:note": "ملاحظة القرار",
    "field:date": "التاريخ المحاسبي",
    "button:action_post": "ترحيل الخسارة"
+  },
+  "repair-parts-1": {
+   "column:name": "المواضيع",
+   "row:0": "-"
+  },
+  "repair-parts-2": {
+   "field:jakh_part_ids": "-",
+   "button:action_jakh_issue_parts": "صرف القطع",
+   "button:action_jakh_return_parts": "إرجاع القطع غير المستخدمة"
+  },
+  "replenishment-1": {
+   "column:qty_forecast": "المتوقع",
+   "column:product_min_qty": "الدنيا",
+   "column:product_max_qty": "القصوى",
+   "column:qty_to_order": "بحاجة إلى الطلب",
+   "new": "جديد"
+  },
+  "returns-report-1": {
+   "css:.o_searchview": "",
+   "view:list": "القائمة"
   },
   "reversed-production-1": {
    "column:reason": "السبب",
@@ -1450,6 +2020,16 @@
    "field:reason": "السبب",
    "field:check_reference": "فحص الاستلام"
   },
+  "site-receipts-1": {
+   "field:request_id": "طلب شراء المشروع",
+   "field:delivery_note_ref": "رقم إشعار التسليم",
+   "field:notes": "-"
+  },
+  "site-receipts-2": {
+   "field:line_ids": "-",
+   "button:action_validate": "الاستلام في المخزون",
+   "button:action_return_to_site": "إعادة إلى الموقع"
+  },
   "standard-designs-1": {
    "column:jakh_method": "طريقة التصنيع",
    "column:jakh_minimum": "التصنيع عندما ينخفض المخزون إلى",
@@ -1463,6 +2043,65 @@
    "tab:components": "المكونات",
    "tab:operations": "العمليات"
   },
+  "stock-by-location-1": {
+   "column:location_id": "الموقع",
+   "column:lot_id": "رقم الدفعة/الرقم التسلسلي",
+   "column:inventory_quantity_auto_apply": "الكمية في المخزون"
+  },
+  "stock-count-1": {
+   "column:quantity": "الكمية في اليد",
+   "column:inventory_quantity": "معدود",
+   "column:inventory_diff_quantity": "الفرق",
+   "button:action_apply_all": "تطبيق الكل"
+  },
+  "stock-history-1": {
+   "css:.o_searchview": "منتهي",
+   "column:reference": "الرقم المرجعي",
+   "column:location_id": "من",
+   "column:location_dest_id": "إلى"
+  },
+  "stock-locations-1": {
+   "column:complete_name": "الموقع",
+   "column:usage": "نوع الموقع",
+   "row:0": "-"
+  },
+  "stock-locations-2": {
+   "field:name": "اسم الموقع",
+   "field:location_id": "الموقع الرئيسي",
+   "field:storage_category_id": "فئة التخزين"
+  },
+  "stock-moves-report-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "يناير 2026",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "35.00",
+   "css:.o_searchview_dropdown_toggler, .o_searchview": "منتهي"
+  },
+  "stock-now-1": {
+   "column:qty_available": "الكمية في اليد",
+   "column:free_qty": "جاهز للاستخدام",
+   "column:total_value": "القيمة الكلية",
+   "column:incoming_qty": "واردة"
+  },
+  "stock-overview-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Receipts Central store 1 Batches2 جاهز للاستلام متأخر 2",
+   "css:.o_kanban_record:not(.o_kanban_ghost) button.btn-primary": "1 Batches"
+  },
+  "stock-routes-1": {
+   "column:name": "المسار",
+   "row:0": "-"
+  },
+  "stock-routes-2": {
+   "field:product_selectable": "المنتجات",
+   "field:rule_ids": "-"
+  },
+  "stock-rules-1": {
+   "column:action": "إجراء",
+   "column:route_id": "المسار",
+   "column:location_dest_id": "الموقع الوجهة"
+  },
+  "stock-settings-1": {
+   "css:.o_setting_box": "الطرود ضع منتجاتك في طرود (رزم او صناديق) وقم بمتابعتها",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
+  },
   "stoppages-1": {
    "new": "جديد",
    "column:ended_on": "استؤنف العمل",
@@ -1474,6 +2113,32 @@
    "field:note": "ما حدث",
    "field:expected_end": "الموعد المتوقع للاستئناف",
    "save": "الحفظ يدوياً"
+  },
+  "storage-categories-1": {
+   "field:max_weight": "الوزن الأقصى",
+   "field:allow_new_product": "السماح بمنتج جديد",
+   "tab:product_capacity": "السعة حسب المنتج"
+  },
+  "store-products-1": {
+   "css:.o_searchview": "البضائع",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Concrete blocks 200 mm (100 pcs) 1.00 AED JSD-MAT2 0 الوحدات On Hand",
+   "new": "جديد"
+  },
+  "store-products-2": {
+   "field:name": "-",
+   "field:type": "-",
+   "field:uom_id": "-",
+   "field:categ_id": "الفئة",
+   "save": "الحفظ يدوياً"
+  },
+  "store-workshop-orders-1": {
+   "column:components_availability": "حالة المكون",
+   "column:date_start": "بدء",
+   "row:0": "-"
+  },
+  "stores-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "بضاعة بانتظار الفحص",
+   "css:.jakh-area-card li button": "نظرة عامة"
   },
   "strength-tests-1": {
    "column:needed_for": "متى يلزم",
@@ -1571,6 +2236,21 @@
    "field:stop_when_due": "لا تستخدمها عند استحقاق الصيانة",
    "field:uses_left": "الاستخدامات المتبقية حتى الصيانة التالية",
    "tab:uses": "الاستخدامات"
+  },
+  "units-1": {
+   "column:relative_factor": "يحتوي على",
+   "column:relative_uom_id": "الوحدة المرجعية",
+   "new": "جديد"
+  },
+  "warehouses-1": {
+   "column:name": "المستودع",
+   "column:lot_stock_id": "مخزون الموقع",
+   "new": "جديد"
+  },
+  "warehouses-2": {
+   "field:code": "الاسم المختصر",
+   "field:reception_steps": "-",
+   "field:delivery_steps": "-"
   },
   "waste-transfers-1": {
    "new": "جديد",

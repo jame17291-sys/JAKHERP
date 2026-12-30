@@ -2428,6 +2428,1491 @@
   }
  },
  {
+  "key": "stores-home",
+  "file": "stores",
+  "menus": [
+   "jakh_core.menu_area_stores"
+  ],
+  "article": "workspace",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "procurement",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "purchase_manager",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Stores & inventory",
+   "path": [
+    "Stores & inventory"
+   ],
+   "purpose": "The front page of the stores area. It shows cards for the screens you may open."
+  },
+  "ar": {
+   "title": "المخازن والمخزون",
+   "path": [
+    "المخازن والمخزون"
+   ],
+   "purpose": "الصفحة الأولى لقسم المخازن. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  }
+ },
+ {
+  "key": "goods-checks",
+  "file": "stores",
+  "menus": [
+   "jakh_operations.menu_quality_checks_stores",
+   "jakh_operations.menu_quality_checks"
+  ],
+  "article": "receiving-quality",
+  "who": [
+   "inventory_manager",
+   "storekeeper",
+   "director"
+  ],
+  "en": {
+   "title": "Goods waiting for a check",
+   "path": [
+    "Stores & inventory",
+    "Goods waiting for a check"
+   ],
+   "purpose": "Goods that arrived or were made and must be looked at before anybody uses them."
+  },
+  "ar": {
+   "title": "بضاعة بانتظار الفحص",
+   "path": [
+    "المخازن والمخزون",
+    "بضاعة بانتظار الفحص"
+   ],
+   "purpose": "بضاعة وصلت أو صُنعت ويجب فحصها قبل أن يستخدمها أحد."
+  }
+ },
+ {
+  "key": "rejected-goods",
+  "file": "stores",
+  "menus": [
+   "jakh_operations.menu_quality_rejections_stores",
+   "jakh_operations.menu_quality_rejections"
+  ],
+  "article": "receiving-quality",
+  "who": [
+   "procurement",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "purchase_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Rejected goods",
+   "path": [
+    "Stores & inventory",
+    "Rejected goods"
+   ],
+   "purpose": "Follows bad goods until the matter is closed: sent back, replaced, credited, corrected or scrapped."
+  },
+  "ar": {
+   "title": "البضاعة المرفوضة",
+   "path": [
+    "المخازن والمخزون",
+    "البضاعة المرفوضة"
+   ],
+   "purpose": "يتابع البضاعة المعيبة حتى تُغلق حالتها: إعادة أو استبدال أو خصم أو إصلاح أو إتلاف."
+  }
+ },
+ {
+  "key": "recovered-material",
+  "file": "stores",
+  "menus": [
+   "jakh_operations.menu_quality_recoveries"
+  ],
+  "article": "receiving-quality",
+  "who": [
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Recovered material",
+   "path": [
+    "Stores & inventory",
+    "Recovered material"
+   ],
+   "purpose": "What can still be used from scrapped goods, on its way back into the store."
+  },
+  "ar": {
+   "title": "المواد المستردة",
+   "path": [
+    "المخازن والمخزون",
+    "المواد المستردة"
+   ],
+   "purpose": "ما يمكن استخدامه من البضاعة المتلفة في طريق عودته إلى المخزن."
+  }
+ },
+ {
+  "key": "material-plans",
+  "file": "stores",
+  "menus": [
+   "jakh_operations.menu_material_plans"
+  ],
+  "article": "material-traceability",
+  "who": [
+   "procurement",
+   "director",
+   "purchase_manager",
+   "project_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Material plans & budget basis",
+   "path": [
+    "Stores & inventory",
+    "Material plans & budget basis"
+   ],
+   "purpose": "Shows how the quantity of an important material was worked out, and who approved it."
+  },
+  "ar": {
+   "title": "خطط المواد وأساس الميزانية",
+   "path": [
+    "المخازن والمخزون",
+    "خطط المواد وأساس الميزانية"
+   ],
+   "purpose": "يبيّن كيف حُسبت كمية مادة مهمة ومن اعتمدها."
+  }
+ },
+ {
+  "key": "material-lists",
+  "file": "stores",
+  "menus": [
+   "jakh_operations.menu_material_batches"
+  ],
+  "article": "stores",
+  "who": [
+   "procurement",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "purchase_manager",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Material requests (several items)",
+   "path": [
+    "Stores & inventory",
+    "Material requests (several items)"
+   ],
+   "purpose": "Asks the store for several items at once, for one place on the site."
+  },
+  "ar": {
+   "title": "طلبات المواد (عدة بنود)",
+   "path": [
+    "المخازن والمخزون",
+    "طلبات المواد (عدة بنود)"
+   ],
+   "purpose": "يطلب من المخزن عدة بنود دفعة واحدة لمكان واحد في الموقع."
+  }
+ },
+ {
+  "key": "material-requests",
+  "file": "stores",
+  "menus": [
+   "jakh_operations.menu_material_requests"
+  ],
+  "article": "stores",
+  "who": [
+   "procurement",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "purchase_manager",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Site materials & issues",
+   "path": [
+    "Stores & inventory",
+    "Site materials & issues"
+   ],
+   "purpose": "Every material a site asked for, from the request until the store has given it out."
+  },
+  "ar": {
+   "title": "مواد الموقع وعمليات الصرف",
+   "path": [
+    "المخازن والمخزون",
+    "مواد الموقع وعمليات الصرف"
+   ],
+   "purpose": "كل مادة طلبها موقع، من الطلب حتى صرفها من المخزن."
+  }
+ },
+ {
+  "key": "material-returns",
+  "file": "stores",
+  "menus": [
+   "jakh_operations.menu_material_returns"
+  ],
+  "article": "stores",
+  "who": [
+   "procurement",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "purchase_manager"
+  ],
+  "en": {
+   "title": "Material returns",
+   "path": [
+    "Stores & inventory",
+    "Material returns"
+   ],
+   "purpose": "Takes unused material back from a site and lowers the cost of the project."
+  },
+  "ar": {
+   "title": "إرجاع المواد",
+   "path": [
+    "المخازن والمخزون",
+    "إرجاع المواد"
+   ],
+   "purpose": "يستعيد المادة غير المستخدمة من الموقع ويخفض تكلفة المشروع."
+  }
+ },
+ {
+  "key": "project-stock",
+  "file": "stores",
+  "menus": [
+   "jakh_operations.menu_project_stock"
+  ],
+  "article": "project-stock",
+  "who": [
+   "procurement",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "purchase_manager",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Stock kept for projects",
+   "path": [
+    "Stores & inventory",
+    "Stock kept for projects"
+   ],
+   "purpose": "Shows which stock was bought for which project."
+  },
+  "ar": {
+   "title": "المخزون المحفوظ للمشاريع",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون المحفوظ للمشاريع"
+   ],
+   "purpose": "يبيّن أي مخزون اشتُري لأي مشروع."
+  }
+ },
+ {
+  "key": "site-receipts",
+  "file": "stores",
+  "menus": [
+   "jakh_operations.menu_site_receipts"
+  ],
+  "article": "stores",
+  "who": [
+   "site_engineer",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "auditor"
+  ],
+  "en": {
+   "title": "Site receipts",
+   "path": [
+    "Stores & inventory",
+    "Site receipts"
+   ],
+   "purpose": "Lets a site engineer record a delivery on the phone. The store then takes it into stock."
+  },
+  "ar": {
+   "title": "إيصالات الموقع",
+   "path": [
+    "المخازن والمخزون",
+    "إيصالات الموقع"
+   ],
+   "purpose": "يتيح لمهندس الموقع تسجيل التسليم من الهاتف، ثم يدخله المخزن إلى المخزون."
+  }
+ },
+ {
+  "key": "project-stock-releases",
+  "file": "stores",
+  "menus": [
+   "jakh_operations.menu_project_stock_releases"
+  ],
+  "article": "project-stock",
+  "who": [
+   "procurement",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "purchase_manager",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Releases of project stock",
+   "path": [
+    "Stores & inventory",
+    "Releases of project stock"
+   ],
+   "purpose": "Asks a project to give up stock, so that another project can use it."
+  },
+  "ar": {
+   "title": "الإفراج عن مخزون المشاريع",
+   "path": [
+    "المخازن والمخزون",
+    "الإفراج عن مخزون المشاريع"
+   ],
+   "purpose": "يطلب من مشروع التنازل عن مخزون ليستخدمه مشروع آخر."
+  }
+ },
+ {
+  "key": "stock-overview",
+  "file": "stores",
+  "menus": [
+   "stock.stock_picking_type_menu"
+  ],
+  "article": "stores",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Overview",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Overview"
+   ],
+   "purpose": "One card for each kind of transfer, with the number that waits today."
+  },
+  "ar": {
+   "title": "نظرة عامة",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "نظرة عامة"
+   ],
+   "purpose": "بطاقة لكل نوع من عمليات النقل مع عدد ما ينتظر اليوم."
+  }
+ },
+ {
+  "key": "receipts",
+  "file": "stores",
+  "menus": [
+   "stock.in_picking"
+  ],
+  "article": "stores",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Receipts",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Transfers",
+    "Receipts"
+   ],
+   "purpose": "Goods that come in from suppliers."
+  },
+  "ar": {
+   "title": "الإيصالات",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التحويلات",
+    "الإيصالات"
+   ],
+   "purpose": "البضاعة الواردة من الموردين."
+  }
+ },
+ {
+  "key": "deliveries",
+  "file": "stores",
+  "menus": [
+   "stock.out_picking"
+  ],
+  "article": "stores",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Deliveries",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Transfers",
+    "Deliveries"
+   ],
+   "purpose": "Goods that leave the company: to clients, or back to suppliers."
+  },
+  "ar": {
+   "title": "التوصيلات",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التحويلات",
+    "التوصيلات"
+   ],
+   "purpose": "البضاعة التي تغادر الشركة: إلى العملاء أو إعادة إلى الموردين."
+  }
+ },
+ {
+  "key": "internal-moves",
+  "file": "stores",
+  "menus": [
+   "stock.int_picking"
+  ],
+  "article": "stores",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Internal",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Transfers",
+    "Internal"
+   ],
+   "purpose": "Moves between two places of your own, such as from the store to a rack or to a site."
+  },
+  "ar": {
+   "title": "داخلي",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التحويلات",
+    "داخلي"
+   ],
+   "purpose": "النقل بين مكانين لديك، مثل من المخزن إلى رف أو موقع."
+  }
+ },
+ {
+  "key": "store-workshop-orders",
+  "file": "stores",
+  "menus": [
+   "mrp.mrp_operation_picking"
+  ],
+  "article": "workshop-methods",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Manufacturings",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Transfers",
+    "Manufacturings"
+   ],
+   "purpose": "The workshop orders, seen from the store: which parts they need and whether these are there."
+  },
+  "ar": {
+   "title": "التصنيعات",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التحويلات",
+    "التصنيعات"
+   ],
+   "purpose": "أوامر الورشة كما يراها المخزن: ما تحتاجه من قطع وهل هي متوفرة."
+  }
+ },
+ {
+  "key": "dropships",
+  "file": "stores",
+  "menus": [
+   "stock_dropshipping.dropship_picking"
+  ],
+  "article": "procurement",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Dropships",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Transfers",
+    "Dropships"
+   ],
+   "purpose": "Goods that a supplier brings straight to a client. They never enter your store."
+  },
+  "ar": {
+   "title": "إحالة الشحن",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التحويلات",
+    "إحالة الشحن"
+   ],
+   "purpose": "بضاعة ينقلها المورد مباشرة إلى العميل دون دخول مخزنك."
+  }
+ },
+ {
+  "key": "batch-moves",
+  "file": "stores",
+  "menus": [
+   "stock.stock_picking_batch_menu"
+  ],
+  "article": "stores",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Batch transfers",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Jobs",
+    "Batch transfers"
+   ],
+   "purpose": "Groups several transfers, so that one person does them in one round."
+  },
+  "ar": {
+   "title": "عمليات النقل المجمّعة",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "المهام",
+    "عمليات النقل المجمّعة"
+   ],
+   "purpose": "يجمع عدة عمليات نقل لينفذها شخص واحد في جولة واحدة."
+  }
+ },
+ {
+  "key": "stock-count",
+  "file": "stores",
+  "menus": [
+   "stock.menu_action_inventory_tree"
+  ],
+  "article": "stores",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Physical inventory",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Adjustments",
+    "Physical inventory"
+   ],
+   "purpose": "Compares what the ERP says with what you count, and corrects the difference."
+  },
+  "ar": {
+   "title": "الجرد المادي",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التعديلات",
+    "الجرد المادي"
+   ],
+   "purpose": "يقارن ما يقوله النظام بما تعدّه ويصحح الفرق."
+  }
+ },
+ {
+  "key": "landed-costs",
+  "file": "stores",
+  "menus": [
+   "stock_landed_costs.menu_stock_landed_cost"
+  ],
+  "article": "landed",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Landed costs",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Adjustments",
+    "Landed costs"
+   ],
+   "purpose": "Adds freight, customs and insurance to the cost of the goods they belong to."
+  },
+  "ar": {
+   "title": "إجمالي التكاليف",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "التعديلات",
+    "إجمالي التكاليف"
+   ],
+   "purpose": "يضيف الشحن والجمارك والتأمين إلى تكلفة البضاعة التي تخصها."
+  }
+ },
+ {
+  "key": "replenishment",
+  "file": "stores",
+  "menus": [
+   "stock.menu_reordering_rules_replenish"
+  ],
+  "article": "stores",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Replenishment",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Procurement",
+    "Replenishment"
+   ],
+   "purpose": "Tells you what to order before it runs out."
+  },
+  "ar": {
+   "title": "تجديد المخزون",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "الشراء",
+    "تجديد المخزون"
+   ],
+   "purpose": "يخبرك بما تطلبه قبل أن ينفد."
+  }
+ },
+ {
+  "key": "repair-parts",
+  "file": "stores",
+  "menus": [
+   "jakh_resources.menu_requests_parts_to_issue"
+  ],
+  "article": "maintenance",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Repair parts to issue",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Repair parts to issue"
+   ],
+   "purpose": "Repairs that wait for parts from the store."
+  },
+  "ar": {
+   "title": "قطع إصلاح للصرف",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "قطع إصلاح للصرف"
+   ],
+   "purpose": "إصلاحات تنتظر قطعًا من المخزن."
+  }
+ },
+ {
+  "key": "fuel-issues",
+  "file": "stores",
+  "menus": [
+   "jakh_resources.menu_plant_fuel_issues"
+  ],
+  "article": "plant-charges",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Fuel issued to plant",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Operations",
+    "Fuel issued to plant"
+   ],
+   "purpose": "Fuel that the store gives to machines, with the project that pays."
+  },
+  "ar": {
+   "title": "الوقود المصروف للآليات",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "العمليات",
+    "الوقود المصروف للآليات"
+   ],
+   "purpose": "الوقود الذي يصرفه المخزن للآلات مع المشروع الذي يدفع."
+  }
+ },
+ {
+  "key": "store-products",
+  "file": "stores",
+  "menus": [
+   "stock.menu_product_variant_config_stock"
+  ],
+  "article": "products",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Products",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Products",
+    "Products"
+   ],
+   "purpose": "Everything you buy, store, make or use, with its unit and its stock."
+  },
+  "ar": {
+   "title": "المنتجات",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "المنتجات",
+    "المنتجات"
+   ],
+   "purpose": "كل ما تشتريه أو تخزنه أو تصنعه أو تستخدمه، مع وحدته ومخزونه."
+  }
+ },
+ {
+  "key": "packages",
+  "file": "stores",
+  "menus": [
+   "stock.menu_package"
+  ],
+  "article": "stores",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Packages",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Products",
+    "Packages"
+   ],
+   "purpose": "Boxes and pallets with goods inside, so that they move as one."
+  },
+  "ar": {
+   "title": "الطرود",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "المنتجات",
+    "الطرود"
+   ],
+   "purpose": "صناديق ومنصات فيها بضاعة لتُنقل كوحدة واحدة."
+  }
+ },
+ {
+  "key": "stock-now",
+  "file": "stores",
+  "menus": [
+   "stock.menu_product_stock"
+  ],
+  "article": "stores",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Stock",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Reporting",
+    "Stock"
+   ],
+   "purpose": "What you have of each product now, what it is worth and what is on the way."
+  },
+  "ar": {
+   "title": "المخزون",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "إعداد التقارير",
+    "المخزون"
+   ],
+   "purpose": "ما لديك من كل منتج الآن وقيمته وما هو في الطريق."
+  }
+ },
+ {
+  "key": "stock-by-location",
+  "file": "stores",
+  "menus": [
+   "stock.menu_valuation"
+  ],
+  "article": "stores",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Stock by location",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Reporting",
+    "Stock by location"
+   ],
+   "purpose": "Where each product lies: which store, which rack, which lot."
+  },
+  "ar": {
+   "title": "المخزون حسب المكان",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "إعداد التقارير",
+    "المخزون حسب المكان"
+   ],
+   "purpose": "مكان كل منتج: أي مخزن وأي رف وأي دفعة."
+  }
+ },
+ {
+  "key": "stock-history",
+  "file": "stores",
+  "menus": [
+   "stock.stock_move_line_menu"
+  ],
+  "article": "stores",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Moves history",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Reporting",
+    "Moves history"
+   ],
+   "purpose": "Every single move of goods: what, when, from where, to where and by whom."
+  },
+  "ar": {
+   "title": "سجل الحركات",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "إعداد التقارير",
+    "سجل الحركات"
+   ],
+   "purpose": "كل حركة للبضاعة: ماذا ومتى ومن أين وإلى أين ومن نفذها."
+  }
+ },
+ {
+  "key": "stock-moves-report",
+  "file": "stores",
+  "menus": [
+   "stock.stock_move_menu"
+  ],
+  "article": "stores",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Moves analysis",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Reporting",
+    "Moves analysis"
+   ],
+   "purpose": "Adds up all moves, so that you can compare months, products and stores."
+  },
+  "ar": {
+   "title": "تحليل الحركات",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "إعداد التقارير",
+    "تحليل الحركات"
+   ],
+   "purpose": "يجمع كل الحركات لتقارن الأشهر والمنتجات والمخازن."
+  }
+ },
+ {
+  "key": "returns-report",
+  "file": "stores",
+  "menus": [
+   "sale_stock.menu_stock_picking_return_report"
+  ],
+  "article": "stores",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Returns",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Reporting",
+    "Returns"
+   ],
+   "purpose": "Counts what clients sent back, and why."
+  },
+  "ar": {
+   "title": "البضاعة المرجعة",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "إعداد التقارير",
+    "البضاعة المرجعة"
+   ],
+   "purpose": "يعدّ ما أعاده العملاء وسبب ذلك."
+  }
+ },
+ {
+  "key": "stock-settings",
+  "file": "stores",
+  "menus": [
+   "stock.menu_stock_general_settings"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Settings",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Configuration",
+    "Settings"
+   ],
+   "purpose": "Turns optional parts of the stores on or off for the whole company."
+  },
+  "ar": {
+   "title": "الإعدادات",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "التهيئة",
+    "الإعدادات"
+   ],
+   "purpose": "يفعّل أجزاء اختيارية من المخازن أو يوقفها للشركة كلها."
+  }
+ },
+ {
+  "key": "warehouses",
+  "file": "stores",
+  "menus": [
+   "stock.menu_action_warehouse_form"
+  ],
+  "article": "stores",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Warehouses",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Configuration",
+    "Warehouse management",
+    "Warehouses"
+   ],
+   "purpose": "Your stores. Each has its own places and its own kinds of transfer."
+  },
+  "ar": {
+   "title": "المستودعات",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "التهيئة",
+    "إدارة المخازن و المستودعات",
+    "المستودعات"
+   ],
+   "purpose": "مخازنك. لكل منها أماكنه وأنواع نقله."
+  }
+ },
+ {
+  "key": "operation-types",
+  "file": "stores",
+  "menus": [
+   "stock.menu_pickingtype"
+  ],
+  "article": "stores",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Operations types",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Configuration",
+    "Warehouse management",
+    "Operations types"
+   ],
+   "purpose": "The kinds of transfer of each store, such as receipts, deliveries and internal moves."
+  },
+  "ar": {
+   "title": "أنواع العمليات",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "التهيئة",
+    "إدارة المخازن و المستودعات",
+    "أنواع العمليات"
+   ],
+   "purpose": "أنواع النقل في كل مخزن، مثل الاستلام والتسليم والنقل الداخلي."
+  }
+ },
+ {
+  "key": "stock-locations",
+  "file": "stores",
+  "menus": [
+   "stock.menu_action_location_form"
+  ],
+  "article": "stores",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Locations",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Configuration",
+    "Warehouse management",
+    "Locations"
+   ],
+   "purpose": "The places in a store: racks, yards, quarantine and the like."
+  },
+  "ar": {
+   "title": "المواقع",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "التهيئة",
+    "إدارة المخازن و المستودعات",
+    "المواقع"
+   ],
+   "purpose": "الأماكن داخل المخزن: الرفوف والساحات والحجر وما شابه."
+  }
+ },
+ {
+  "key": "stock-routes",
+  "file": "stores",
+  "menus": [
+   "stock.menu_routes_config"
+  ],
+  "article": "stores",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Routes",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Configuration",
+    "Warehouse management",
+    "Routes"
+   ],
+   "purpose": "The ways a product can reach you: bought, made or brought from another store."
+  },
+  "ar": {
+   "title": "المسارات",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "التهيئة",
+    "إدارة المخازن و المستودعات",
+    "المسارات"
+   ],
+   "purpose": "الطرق التي يصل بها المنتج: شراء أو تصنيع أو نقل من مخزن آخر."
+  }
+ },
+ {
+  "key": "stock-rules",
+  "file": "stores",
+  "menus": [
+   "stock.menu_action_rules_form"
+  ],
+  "article": "stores",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Rules",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Configuration",
+    "Warehouse management",
+    "Rules"
+   ],
+   "purpose": "The single steps of all routes."
+  },
+  "ar": {
+   "title": "القواعد",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "التهيئة",
+    "إدارة المخازن و المستودعات",
+    "القواعد"
+   ],
+   "purpose": "الخطوات المفردة لكل المسارات."
+  }
+ },
+ {
+  "key": "storage-categories",
+  "file": "stores",
+  "menus": [
+   "stock.menu_storage_categoty_config"
+  ],
+  "article": "stores",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Storage categories",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Configuration",
+    "Warehouse management",
+    "Storage categories"
+   ],
+   "purpose": "Says how much a kind of place can hold."
+  },
+  "ar": {
+   "title": "فئات التخزين",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "التهيئة",
+    "إدارة المخازن و المستودعات",
+    "فئات التخزين"
+   ],
+   "purpose": "يحدد ما يتسع له نوع من الأماكن."
+  }
+ },
+ {
+  "key": "putaway-rules",
+  "file": "stores",
+  "menus": [
+   "stock.menu_putaway"
+  ],
+  "article": "stores",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Putaway rules",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Configuration",
+    "Warehouse management",
+    "Putaway rules"
+   ],
+   "purpose": "Tells the ERP on which rack a product belongs."
+  },
+  "ar": {
+   "title": "قواعد التخزين",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "التهيئة",
+    "إدارة المخازن و المستودعات",
+    "قواعد التخزين"
+   ],
+   "purpose": "يخبر النظام على أي رف يوضع المنتج."
+  }
+ },
+ {
+  "key": "product-categories",
+  "file": "stores",
+  "menus": [
+   "stock.menu_product_category_config_stock",
+   "purchase.menu_product_category_config_purchase",
+   "account.menu_product_product_categories"
+  ],
+  "article": "products",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Categories",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Configuration",
+    "Products",
+    "Categories"
+   ],
+   "purpose": "Groups of products. The group decides the accounts, the cost and how a site is charged."
+  },
+  "ar": {
+   "title": "الفئات",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "التهيئة",
+    "المنتجات",
+    "الفئات"
+   ],
+   "purpose": "مجموعات المنتجات. تحدد المجموعة الحسابات والتكلفة وطريقة تحميل الموقع."
+  }
+ },
+ {
+  "key": "product-attributes",
+  "file": "stores",
+  "menus": [
+   "stock.menu_attribute_action",
+   "sale.menu_product_attribute_action",
+   "purchase.menu_product_attribute_action"
+  ],
+  "article": "products",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Attributes",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Configuration",
+    "Products",
+    "Attributes"
+   ],
+   "purpose": "Qualities in which the variants of one product differ, such as size or colour."
+  },
+  "ar": {
+   "title": "الخصائص",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "التهيئة",
+    "المنتجات",
+    "الخصائص"
+   ],
+   "purpose": "الخصائص التي تختلف فيها أشكال المنتج الواحد، مثل المقاس أو اللون."
+  }
+ },
+ {
+  "key": "units",
+  "file": "stores",
+  "menus": [
+   "stock.menu_stock_uom_form_action",
+   "purchase.menu_purchase_uom_form_action"
+  ],
+  "article": "products",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Units & packagings",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Configuration",
+    "Products",
+    "Units & packagings"
+   ],
+   "purpose": "Units and packs, and how many of one make another."
+  },
+  "ar": {
+   "title": "الوحدات والتغليف",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "التهيئة",
+    "المنتجات",
+    "الوحدات والتغليف"
+   ],
+   "purpose": "الوحدات والعبوات، وكم من إحداها يساوي الأخرى."
+  }
+ },
+ {
+  "key": "package-types",
+  "file": "stores",
+  "menus": [
+   "stock.menu_packaging_types"
+  ],
+  "article": "stores",
+  "who": [
+   "inventory_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Package types",
+   "path": [
+    "Stores & inventory",
+    "Inventory",
+    "Configuration",
+    "Delivery",
+    "Package types"
+   ],
+   "purpose": "Kinds of boxes and pallets with their size and weight."
+  },
+  "ar": {
+   "title": "أنواع الطرود",
+   "path": [
+    "المخازن والمخزون",
+    "المخزون",
+    "التهيئة",
+    "التوصيل",
+    "أنواع الطرود"
+   ],
+   "purpose": "أنواع الصناديق والمنصات مع مقاسها ووزنها."
+  }
+ },
+ {
+  "key": "material-request-analysis",
+  "file": "stores",
+  "menus": [
+   "jakh_operations.menu_material_request_analysis"
+  ],
+  "article": "stores",
+  "who": [
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Material request analysis",
+   "path": [
+    "Stores & inventory",
+    "Analysis",
+    "Material request analysis"
+   ],
+   "purpose": "Compares what the sites asked for with what they received."
+  },
+  "ar": {
+   "title": "تحليل طلبات المواد",
+   "path": [
+    "المخازن والمخزون",
+    "التحليل",
+    "تحليل طلبات المواد"
+   ],
+   "purpose": "يقارن ما طلبته المواقع بما استلمته."
+  }
+ },
+ {
+  "key": "material-budget-use",
+  "file": "stores",
+  "menus": [
+   "jakh_operations.menu_material_use"
+  ],
+  "article": "stores",
+  "who": [
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Material budget against issues",
+   "path": [
+    "Stores & inventory",
+    "Analysis",
+    "Material budget against issues"
+   ],
+   "purpose": "Compares the material in the budget with what the store issued."
+  },
+  "ar": {
+   "title": "ميزانية المواد مقابل الصرف",
+   "path": [
+    "المخازن والمخزون",
+    "التحليل",
+    "ميزانية المواد مقابل الصرف"
+   ],
+   "purpose": "يقارن المواد في الميزانية بما صرفه المخزن."
+  }
+ },
+ {
   "key": "mrp-orders",
   "file": "manufacturing",
   "menus": [
@@ -2521,7 +4006,8 @@
   "key": "mrp-scrap",
   "file": "manufacturing",
   "menus": [
-   "mrp.menu_mrp_scrap"
+   "mrp.menu_mrp_scrap",
+   "stock.menu_stock_scrap"
   ],
   "article": "fabrication-losses",
   "who": [
@@ -2611,7 +4097,8 @@
   "key": "mrp-lots",
   "file": "manufacturing",
   "menus": [
-   "mrp.menu_mrp_traceability"
+   "mrp.menu_mrp_traceability",
+   "stock.menu_action_production_lot_form"
   ],
   "article": "material-traceability",
   "who": [

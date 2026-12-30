@@ -1,0 +1,3738 @@
+[
+ {
+  "key": "stores-home",
+  "menu": "jakh_core.menu_area_stores",
+  "article": "workspace",
+  "person": "storekeeper",
+  "related": [
+   "material-requests",
+   "receipts",
+   "stock-count"
+  ],
+  "purpose": [
+   "The front page of the stores area. It shows cards for the screens you may open.",
+   "الصفحة الأولى لقسم المخازن. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  ],
+  "when": [
+   "When you look for a store screen and do not know its place in the menu.",
+   "عندما تبحث عن شاشة للمخزن ولا تعرف مكانها في القائمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find your screen",
+     "اعثر على شاشتك"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.jakh-area-card .jakh-area-title",
+      "Press the title of a card to open that screen.",
+      "اضغط عنوان البطاقة لفتح شاشتها."
+     ],
+     [
+      "css:.jakh-area-card li button",
+      "Or press one of the names under it.",
+      "أو اضغط أحد الأسماء تحته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The storekeeper of the sample company opens goods to check, site requests and transfers from here. Settings and reports are missing on this page, because a storekeeper does not have them.",
+   "يفتح أمين المخزن في شركة العينة من هنا البضاعة المطلوب فحصها وطلبات الموقع وعمليات النقل. ولا تظهر له الإعدادات والتقارير لأنها ليست من صلاحيته."
+  ],
+  "mistakes": [
+   [
+    [
+     "A screen from this guide is missing",
+     "شاشة من هذا الدليل غير موجودة"
+    ],
+    [
+     "Your designation does not include it. Ask an administrator.",
+     "وظيفتك لا تشملها. اسأل مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "goods-checks",
+  "menu": "jakh_operations.menu_quality_checks_stores",
+  "article": "receiving-quality",
+  "person": "quality_hse",
+  "related": [
+   "rejected-goods",
+   "receipts",
+   "site-receipts"
+  ],
+  "tasks": [
+   "check-goods"
+  ],
+  "purpose": [
+   "Goods that arrived or were made and must be looked at before anybody uses them.",
+   "بضاعة وصلت أو صُنعت ويجب فحصها قبل أن يستخدمها أحد."
+  ],
+  "when": [
+   "As soon as a delivery arrives. The list shows what waits, with the time it is due.",
+   "فور وصول التسليم. تعرض القائمة ما ينتظر وموعد فحصه."
+  ],
+  "setup": [
+   [
+    "A control point says which products are checked and what is looked at. Quality staff set it once.",
+    "تحدد نقطة الفحص المنتجات التي تُفحص وما يُنظر إليه. ويضبطها فريق الجودة مرة واحدة."
+   ],
+   [
+    "The storekeeper sees what waits. A quality inspector or a director completes the check.",
+    "يرى أمين المخزن ما ينتظر. ويكمل الفحص مفتش الجودة أو المدير العام."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose what to check",
+     "اختر ما تفحصه"
+    ],
+    "width": 2300,
+    "steps": [
+     [
+      "column:product_id",
+      "{} is what arrived.",
+      "{} هو ما وصل."
+     ],
+     [
+      "column:due_at",
+      "Start with the earliest date in {}.",
+      "ابدأ بأقرب تاريخ في {}."
+     ],
+     [
+      "row:0",
+      "Press the row to open the check.",
+      "اضغط السطر لفتح الفحص."
+     ]
+    ],
+    "person": "storekeeper"
+   },
+   {
+    "title": [
+     "Check and decide",
+     "افحص وقرر"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "waiting"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:quantity",
+      "Count the goods and compare with {}.",
+      "عُدّ البضاعة وقارن مع {}."
+     ],
+     [
+      "field:rejected_quantity",
+      "Enter what is not good in {}. Leave zero when all is good.",
+      "أدخل غير الصالح في {}، واترك صفرًا إن كان الكل سليمًا."
+     ],
+     [
+      "button:action_complete",
+      "Press {}.",
+      "اضغط {}."
+     ],
+     [
+      "button:action_reject_all",
+      "{} is for a delivery that is bad as a whole.",
+      "{} للتسليم السيئ كله."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Thirty mesh sheets of Falcon Bay Steel were checked and all were good, so they went to the shelf. In an earlier delivery three sheets had a wrong size: those three went to quarantine and the rest was used.",
+   "فُحصت ثلاثون شبكة من فالكون باي ستيل وكانت كلها سليمة فذهبت إلى الرف. وفي تسليم سابق كان مقاس ثلاث شبكات خاطئًا، فذهبت الثلاث إلى الحجر واستُخدم الباقي."
+  ],
+  "after": [
+   "Good goods move to their place. The others move to quarantine and open a record in {menu:jakh_operations.menu_quality_rejections_stores}.",
+   "تنتقل البضاعة السليمة إلى مكانها. وتنتقل الأخرى إلى الحجر ويُفتح لها سجل في {menu:jakh_operations.menu_quality_rejections_stores}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The check cannot be completed",
+     "لا يمكن إكمال الفحص"
+    ],
+    [
+     "A question has no answer, or a photo or a reason for the rejection is missing.",
+     "سؤال بلا إجابة، أو تنقص صورة أو سبب للرفض."
+    ]
+   ],
+   [
+    [
+     "The goods are needed at once but still wait",
+     "البضاعة مطلوبة فورًا وما زالت تنتظر"
+    ],
+    [
+     "They cannot be issued before the check. Do the check first; it takes a minute.",
+     "لا تُصرف قبل الفحص. نفّذ الفحص أولًا، فلا يستغرق أكثر من دقيقة."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Quarantine",
+     "الحجر"
+    ],
+    [
+     "A separate place for goods that nobody may use.",
+     "مكان منفصل لبضاعة لا يجوز استخدامها."
+    ]
+   ]
+  ],
+  "also": [
+   "jakh_operations.menu_quality_checks"
+  ]
+ },
+ {
+  "key": "rejected-goods",
+  "menu": "jakh_operations.menu_quality_rejections_stores",
+  "article": "receiving-quality",
+  "person": "storekeeper",
+  "related": [
+   "goods-checks",
+   "recovered-material",
+   "receipts"
+  ],
+  "tasks": [
+   "rejected-goods"
+  ],
+  "purpose": [
+   "Follows bad goods until the matter is closed: sent back, replaced, credited, corrected or scrapped.",
+   "يتابع البضاعة المعيبة حتى تُغلق حالتها: إعادة أو استبدال أو خصم أو إصلاح أو إتلاف."
+  ],
+  "when": [
+   "After a check found bad goods, or when you find damage in the store later.",
+   "بعد أن يجد الفحص بضاعة معيبة، أو عندما تجد تلفًا في المخزن لاحقًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what is still open",
+     "اعرف ما بقي مفتوحًا"
+    ],
+    "width": 2300,
+    "steps": [
+     [
+      "column:decision",
+      "An empty {} means that somebody must propose one.",
+      "{} الفارغ يعني أن على شخص اقتراح قرار."
+     ],
+     [
+      "column:due_date",
+      "Decide before {}. Suppliers refuse late claims.",
+      "قرر قبل {}. فالموردون يرفضون المطالبات المتأخرة."
+     ],
+     [
+      "new",
+      "Press {} for damage you found in the store.",
+      "اضغط {} لتلف وجدته في المخزن."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Propose what happens",
+     "اقترح ما يحدث"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "open"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:decision",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:decision_reason",
+      "Write why in {}.",
+      "اكتب السبب في {}."
+     ],
+     [
+      "button:action_split",
+      "When a part needs another decision, enter its quantity and press {}.",
+      "إذا احتاج جزء قرارًا آخر فأدخل كميته واضغط {}."
+     ],
+     [
+      "button:action_propose",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Approve it as another person",
+     "يعتمده شخص آخر"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "proposed"
+     ]
+    ],
+    "person": "director",
+    "steps": [
+     [
+      "field:decision",
+      "Read the {} and the reason.",
+      "اقرأ {} والسبب."
+     ],
+     [
+      "button:action_approve",
+      "{} starts the work.",
+      "يبدأ {} العمل."
+     ],
+     [
+      "button:action_refuse",
+      "{} sends it back. Say why.",
+      "يعيده {}. اذكر السبب."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Send the goods back",
+     "أعد البضاعة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "return"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:delivery_reference",
+      "Enter the number of the paper that goes with the driver in {}.",
+      "أدخل رقم الورقة التي تذهب مع السائق في {}."
+     ],
+     [
+      "button:action_send_back",
+      "Press {} when the truck has left.",
+      "اضغط {} عندما تغادر الشاحنة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Five steel bars came damaged. The decision is a credit, so the bars wait for the truck. Two other bars were already cut and had to be scrapped: the company lost AED 330.",
+   "وصلت خمسة قضبان فولاذ تالفة، والقرار خصم قيمتها، فهي تنتظر الشاحنة. وكان قضيبان آخران قد قُصا فأُتلفا، وخسرت الشركة 330 درهمًا."
+  ],
+  "after": [
+   "Goods that left lower the received quantity of the order, so the supplier can bill only what you kept.",
+   "تخفض البضاعة الخارجة الكمية المستلمة في الأمر، فلا يفوتر المورد إلا ما احتفظت به."
+  ],
+  "mistakes": [
+   [
+    [
+     "The approve button is missing",
+     "زر الاعتماد غير موجود"
+    ],
+    [
+     "You proposed the decision yourself. Another person must approve it.",
+     "أنت من اقترح القرار، فيجب أن يعتمده شخص آخر."
+    ]
+   ],
+   [
+    [
+     "The replacement never comes",
+     "البديل لا يصل"
+    ],
+    [
+     "Press the button that takes a credit instead.",
+     "اضغط زر أخذ الخصم بدلًا منه."
+    ]
+   ]
+  ],
+  "also": [
+   "jakh_operations.menu_quality_rejections"
+  ]
+ },
+ {
+  "key": "recovered-material",
+  "menu": "jakh_operations.menu_quality_recoveries",
+  "article": "receiving-quality",
+  "person": "storekeeper",
+  "related": [
+   "rejected-goods",
+   "mrp-scrap"
+  ],
+  "purpose": [
+   "What can still be used from scrapped goods, on its way back into the store.",
+   "ما يمكن استخدامه من البضاعة المتلفة في طريق عودته إلى المخزن."
+  ],
+  "when": [
+   "When a unit was broken up or crushed and some of it is still good.",
+   "عندما تُفكك وحدة أو تُكسر ويبقى منها ما يصلح."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what comes back",
+     "اعرف ما يعود"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:kind",
+      "{} says whether the unit was recycled or taken apart.",
+      "يبيّن {} هل أُعيد تدوير الوحدة أم فُككت."
+     ],
+     [
+      "column:quantity",
+      "{} is how much was scrapped.",
+      "{} هي الكمية المتلفة."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط سطرًا لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read one record",
+     "اقرأ سجلًا"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "REC-0001"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:line_ids",
+      "These parts went back, with their quantity.",
+      "هذه الأجزاء عادت مع كمياتها."
+     ],
+     [
+      "field:value",
+      "{} is what the parts are worth in the store.",
+      "{} هي قيمة الأجزاء في المخزن."
+     ]
+    ],
+    "person": "director",
+    "tip": [
+     "Only people who may see costs see the value.",
+     "لا يرى القيمة إلا من يحق له رؤية التكاليف."
+    ]
+   }
+  ],
+  "example": [
+   "Two broken wall panels were taken apart. Their lifting inserts were still good and went back to the store with a value of AED 84. Four broken kerbs became crushed concrete for backfill, which has no value in the books.",
+   "فُكك لوحا سور مكسوران. وكانت قطع الرفع فيهما سليمة فعادت إلى المخزن بقيمة 84 درهمًا. وتحولت أربع حواف مكسورة إلى خرسانة مكسرة للردم بلا قيمة في الدفاتر."
+  ],
+  "mistakes": [
+   [
+    [
+     "The parts are not in the stock",
+     "الأجزاء ليست في المخزون"
+    ],
+    [
+     "The record is still a draft. Check the quantities and press the button that puts them into the store.",
+     "السجل ما زال مسودة. راجع الكميات واضغط زر الإدخال إلى المخزن."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "material-plans",
+  "menu": "jakh_operations.menu_material_plans",
+  "article": "material-traceability",
+  "person": "project_manager",
+  "related": [
+   "material-budget-use",
+   "wbs-budgets",
+   "material-requests"
+  ],
+  "purpose": [
+   "Shows how the quantity of an important material was worked out, and who approved it.",
+   "يبيّن كيف حُسبت كمية مادة مهمة ومن اعتمدها."
+  ],
+  "when": [
+   "Before you buy expensive units such as windows, lifts or pumps.",
+   "قبل شراء وحدات غالية مثل النوافذ أو المصاعد أو المضخات."
+  ],
+  "setup": [
+   [
+    "The material needs a budget line on a WBS line.",
+    "تحتاج المادة إلى سطر ميزانية في هيكل العمل."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the quantity",
+     "اقرأ الكمية"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "approved"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:net_quantity",
+      "{} comes from the drawings.",
+      "تأتي {} من المخططات."
+     ],
+     [
+      "field:waste_percent",
+      "{} covers breaking and cutting.",
+      "تغطي {} الكسر والقص."
+     ],
+     [
+      "field:spare_quantity",
+      "{} stay with the client for later repairs.",
+      "تبقى {} لدى العميل للإصلاح لاحقًا."
+     ],
+     [
+      "field:gross_quantity",
+      "{} is what you may buy.",
+      "{} هو ما يحق لك شراؤه."
+     ],
+     [
+      "field:unit_rate",
+      "{} comes from the offer named beside it.",
+      "يأتي {} من العرض المذكور بجانبه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Check the approvals",
+     "راجع الاعتمادات"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "approved"
+     ]
+    ],
+    "click": [
+     "tab:technical"
+    ],
+    "steps": [
+     [
+      "field:submittal_revision_id",
+      "{} shows that the consultant accepted the material.",
+      "يثبت {} أن الاستشاري قبل المادة."
+     ],
+     [
+      "field:itp_revision_id",
+      "{} lists the inspections.",
+      "يسرد {} الفحوص."
+     ],
+     [
+      "tab:receipts",
+      "{} shows the check of every delivery.",
+      "يعرض {} فحص كل تسليم."
+     ],
+     [
+      "tab:installations",
+      "{} shows where each unit was installed.",
+      "يعرض {} مكان تركيب كل وحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Crescent Tower needs 800 windows. Five percent for breaking adds 40, and 10 are spares, so 850 may be bought. At AED 1,200 each this is AED 1,020,000, which is the budget of the line.",
+   "يحتاج برج كريسنت إلى 800 نافذة. تضيف نسبة كسر 5% أربعين نافذة، و10 احتياطية، فيحق شراء 850. وبسعر 1,200 درهم للنافذة يصبح المجموع 1,020,000 درهم، وهو ميزانية السطر."
+  ],
+  "after": [
+   "Orders and issues are compared with the plan. Too much is stopped.",
+   "تُقارن الأوامر والصرف بالخطة، وتُوقف الزيادة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The drawing has changed",
+     "تغيّر المخطط"
+    ],
+    [
+     "An approved plan is fixed. Make a new plan that replaces it and say what changed.",
+     "الخطة المعتمدة ثابتة. أنشئ خطة جديدة تحل محلها واذكر ما تغيّر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "material-lists",
+  "menu": "jakh_operations.menu_material_batches",
+  "article": "stores",
+  "person": "project_manager",
+  "related": [
+   "material-requests",
+   "project-stock"
+  ],
+  "tasks": [
+   "site-request"
+  ],
+  "purpose": [
+   "Asks the store for several items at once, for one place on the site.",
+   "يطلب من المخزن عدة بنود دفعة واحدة لمكان واحد في الموقع."
+  ],
+  "when": [
+   "When the site needs more than one material for the same work.",
+   "عندما يحتاج الموقع أكثر من مادة للعمل نفسه."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Write the list",
+     "اكتب القائمة"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:project_id",
+      "Palm Crest",
+      true
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:project_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:wbs_id",
+      "Choose the {} line that pays.",
+      "اختر سطر {} الذي يتحمل التكلفة."
+     ],
+     [
+      "field:required_date",
+      "Say when the site needs it in {}.",
+      "اذكر متى يحتاجه الموقع في {}."
+     ],
+     [
+      "field:line_ids",
+      "Add a line for each material with its quantity.",
+      "أضف سطرًا لكل مادة مع كميتها."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The site team of Palm Crest Villas has started a list with one material. It is still a draft, so the store does not see it as work yet.",
+   "بدأ فريق موقع فلل بالم كرست قائمة بمادة واحدة. وهي ما زالت مسودة، فلا يراها المخزن عملًا بعد."
+  ],
+  "after": [
+   "The ERP makes one request for each item. Follow them in {menu:jakh_operations.menu_material_requests}.",
+   "ينشئ النظام طلبًا لكل بند. تابعها في {menu:jakh_operations.menu_material_requests}."
+  ],
+  "mistakes": [
+   [
+    [
+     "One item is missing in the store",
+     "بند غير متوفر في المخزن"
+    ],
+    [
+     "The others are still issued. The missing one becomes a shortage and is bought or made.",
+     "تُصرف البنود الأخرى. ويصبح الناقص نقصًا يُشترى أو يُصنع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "material-requests",
+  "menu": "jakh_operations.menu_material_requests",
+  "article": "stores",
+  "person": "storekeeper",
+  "related": [
+   "material-lists",
+   "material-returns",
+   "project-stock",
+   "material-request-analysis"
+  ],
+  "tasks": [
+   "issue-material",
+   "site-request"
+  ],
+  "purpose": [
+   "Every material a site asked for, from the request until the store has given it out.",
+   "كل مادة طلبها موقع، من الطلب حتى صرفها من المخزن."
+  ],
+  "when": [
+   "Every morning in the store: this is the list of what must go out.",
+   "كل صباح في المخزن: هذه قائمة ما يجب أن يخرج."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find what must go out",
+     "اعرف ما يجب صرفه"
+    ],
+    "width": 2000,
+    "steps": [
+     [
+      "column:quantity",
+      "{} is what the site asked for.",
+      "{} هي ما طلبه الموقع."
+     ],
+     [
+      "column:issued_quantity",
+      "{} is what it already has.",
+      "{} هي ما استلمه."
+     ],
+     [
+      "column:shortage_quantity",
+      "{} is what the store cannot give.",
+      "{} هي ما لا يستطيع المخزن إعطاءه."
+     ],
+     [
+      "column:required_date",
+      "Start with the earliest {}.",
+      "ابدأ بأقرب {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Give the material out",
+     "اصرف المادة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "approved"
+     ],
+     [
+      "name",
+      "ilike",
+      "Ready-mix"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:available_quantity",
+      "Compare {} with what is asked.",
+      "قارن {} بالمطلوب."
+     ],
+     [
+      "button:action_prepare_issue",
+      "{} keeps the stock and opens the issue. Finish it there.",
+      "يحجز {} المخزون ويفتح الصرف، فأكمله هناك."
+     ],
+     [
+      "button:action_prepare_shortage",
+      "{} asks purchasing for the missing part.",
+      "يطلب {} من المشتريات الجزء الناقص."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Palm Crest Villas asked for 2,359 m³ of concrete and received 2,170. The other 189 m³ are still open. For tiles 6,738 of 7,324 m² were issued.",
+   "طلبت فلل بالم كرست 2,359 مترًا مكعبًا من الخرسانة واستلمت 2,170، وبقي 189. ومن البلاط صُرف 6,738 من 7,324 مترًا مربعًا."
+  ],
+  "after": [
+   "When the issue is finished, the cost goes to the WBS line of the project.",
+   "عند إنهاء الصرف تنتقل التكلفة إلى سطر هيكل عمل المشروع."
+  ],
+  "mistakes": [
+   [
+    [
+     "The store has stock, but the shortage stays",
+     "في المخزن بضاعة والنقص باقٍ"
+    ],
+    [
+     "The stock is kept for another project. Ask that project to release it.",
+     "المخزون محفوظ لمشروع آخر. اطلب من ذلك المشروع التنازل عنه."
+    ]
+   ],
+   [
+    [
+     "The request is above the budget",
+     "الطلب أعلى من الميزانية"
+    ],
+    [
+     "The project manager checks the quantity. A real change needs a new material plan or budget revision.",
+     "يراجع مدير المشروع الكمية. والتغيير الفعلي يحتاج خطة مواد جديدة أو تعديل ميزانية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "material-returns",
+  "menu": "jakh_operations.menu_material_returns",
+  "article": "stores",
+  "person": "storekeeper",
+  "related": [
+   "material-requests",
+   "mrp-scrap"
+  ],
+  "tasks": [
+   "return-material"
+  ],
+  "purpose": [
+   "Takes unused material back from a site and lowers the cost of the project.",
+   "يستعيد المادة غير المستخدمة من الموقع ويخفض تكلفة المشروع."
+  ],
+  "when": [
+   "When the work is finished and good material is left.",
+   "عندما ينتهي العمل وتبقى مادة سليمة."
+  ],
+  "setup": [
+   [
+    "A return always starts from the issue: open the request and press the return button there.",
+    "يبدأ الإرجاع دائمًا من الصرف: افتح الطلب واضغط زر الإرجاع فيه."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the returns",
+     "اعرف المرتجعات"
+    ],
+    "width": 2000,
+    "steps": [
+     [
+      "column:issue_move_id",
+      "{} is the issue the material came from.",
+      "{} هو الصرف الذي جاءت منه المادة."
+     ],
+     [
+      "column:salvage_status",
+      "{} is used when old material comes back for less than it cost.",
+      "يُستخدم {} عندما تعود مادة مستعملة بأقل من تكلفتها."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط سطرًا لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Take the material back",
+     "استعد المادة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "approved"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:quantity",
+      "Count the material and compare with {}.",
+      "عُدّ المادة وقارن مع {}."
+     ],
+     [
+      "field:evidence_attachment_ids",
+      "Add photos in {}.",
+      "أضف الصور في {}."
+     ],
+     [
+      "button:action_prepare_picking",
+      "{} opens the transfer into the store.",
+      "يفتح {} النقل إلى المخزن."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A used handle kit comes back from Crescent Tower. It is worth less than a new one, so Finance must accept its value before the store takes it back.",
+   "تعود مجموعة مقابض مستعملة من برج كريسنت. قيمتها أقل من الجديدة، لذلك يجب أن تقبل المالية قيمتها قبل أن يستعيدها المخزن."
+  ],
+  "mistakes": [
+   [
+    [
+     "Damaged material was returned",
+     "أُرجعت مادة تالفة"
+    ],
+    [
+     "Return it to the scrap place, not to the shelf. The cost of scrap stays on the project.",
+     "أعدها إلى مكان الإتلاف لا إلى الرف. وتبقى تكلفة التالف على المشروع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-stock",
+  "menu": "jakh_operations.menu_project_stock",
+  "article": "project-stock",
+  "person": "storekeeper",
+  "related": [
+   "project-stock-releases",
+   "material-requests"
+  ],
+  "purpose": [
+   "Shows which stock was bought for which project.",
+   "يبيّن أي مخزون اشتُري لأي مشروع."
+  ],
+  "when": [
+   "When a site asks for material and you want to know whose it is.",
+   "عندما يطلب موقع مادة وتريد معرفة لمن هي."
+  ],
+  "setup": [
+   [
+    "The company can turn on that nobody else may use this stock. An administrator does it in the stock settings.",
+    "يمكن للشركة منع غيره من استخدام هذا المخزون. ويفعّله مدير النظام في إعدادات المخزون."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find the stock of a project",
+     "اعثر على مخزون مشروع"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:project_id",
+      "{} is who it was bought for.",
+      "{} هو من اشتُري له."
+     ],
+     [
+      "column:warehouse_id",
+      "{} is where it lies.",
+      "{} هو مكانه."
+     ],
+     [
+      "column:quantity",
+      "{} is what is left of it.",
+      "{} هي ما بقي منه."
+     ],
+     [
+      "column:own_store",
+      "{} is on when it lies in the project's own store.",
+      "يكون {} مفعّلًا عندما يكون في مخزن المشروع نفسه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The central store holds 189 m³ of concrete for Palm Crest Villas and 738 m² of tiles for Marina Gate.",
+   "يحتفظ المخزن المركزي بـ189 مترًا مكعبًا من الخرسانة لفلل بالم كرست و738 مترًا مربعًا من البلاط لمارينا غيت."
+  ],
+  "mistakes": [
+   [
+    [
+     "Stock of a finished project is still there",
+     "مخزون مشروع منتهٍ ما زال موجودًا"
+    ],
+    [
+     "When the project is closed, the stock is free for everybody.",
+     "عند إغلاق المشروع يصبح المخزون متاحًا للجميع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-stock-releases",
+  "menu": "jakh_operations.menu_project_stock_releases",
+  "article": "project-stock",
+  "person": "storekeeper",
+  "related": [
+   "project-stock",
+   "material-requests"
+  ],
+  "purpose": [
+   "Asks a project to give up stock, so that another project can use it.",
+   "يطلب من مشروع التنازل عن مخزون ليستخدمه مشروع آخر."
+  ],
+  "when": [
+   "When one site needs material today that another site has but does not need yet.",
+   "عندما يحتاج موقع اليوم مادة لدى موقع آخر لا يحتاجها بعد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the requests",
+     "اعرف الطلبات"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:from_project_id",
+      "{} gives the stock.",
+      "يعطي {} المخزون."
+     ],
+     [
+      "column:to_project_id",
+      "{} receives it.",
+      "يستلمه {}."
+     ],
+     [
+      "new",
+      "Press {}, or start from the material request.",
+      "اضغط {}، أو ابدأ من طلب المادة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Release the stock",
+     "حرّر المخزون"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "submitted"
+     ]
+    ],
+    "person": "director",
+    "steps": [
+     [
+      "field:held_quantity",
+      "Compare {} with the quantity asked.",
+      "قارن {} بالكمية المطلوبة."
+     ],
+     [
+      "field:reason",
+      "Read the {}.",
+      "اقرأ {}."
+     ],
+     [
+      "button:action_approve",
+      "{} lets the other project use it.",
+      "يسمح {} للمشروع الآخر باستخدامه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Al Qudra School asks for 8 mesh sheets that were bought for Silver Palm. The manager of Silver Palm or a director decides.",
+   "تطلب مدرسة القدرة 8 شبكات اشتُريت لمشروع سيلفر بالم. ويقرر مدير سيلفر بالم أو المدير العام."
+  ],
+  "after": [
+   "No money moves. The project that uses the material pays when it is issued.",
+   "لا ينتقل مال. ويدفع المشروع الذي يستخدم المادة عند صرفها."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot approve your own request",
+     "لا يمكنك اعتماد طلبك"
+    ],
+    [
+     "The project that holds the stock must agree.",
+     "يجب أن يوافق المشروع الذي يحتفظ بالمخزون."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "site-receipts",
+  "menu": "jakh_operations.menu_site_receipts",
+  "article": "stores",
+  "person": "site_engineer",
+  "related": [
+   "receipts",
+   "goods-checks"
+  ],
+  "tasks": [
+   "receive-goods"
+  ],
+  "purpose": [
+   "Lets a site engineer record a delivery on the phone. The store then takes it into stock.",
+   "يتيح لمهندس الموقع تسجيل التسليم من الهاتف، ثم يدخله المخزن إلى المخزون."
+  ],
+  "when": [
+   "When a truck unloads on the site and no storekeeper is there.",
+   "عندما تُفرغ شاحنة في الموقع ولا يوجد أمين مخزن."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Record the delivery",
+     "سجّل التسليم"
+    ],
+    "new": true,
+    "full": true,
+    "steps": [
+     [
+      "field:request_id",
+      "Choose the {} the goods were bought for.",
+      "اختر {} الذي اشتُريت له البضاعة."
+     ],
+     [
+      "field:delivery_note_ref",
+      "Type the {} from the driver's paper.",
+      "اكتب {} من ورقة السائق."
+     ],
+     [
+      "field:notes",
+      "Write damage and missing pieces in {}.",
+      "اكتب التلف والنواقص في {}."
+     ]
+    ],
+    "tip": [
+     "Save the receipt. The items of the requisition then appear: enter what you counted, not what the paper says. Take a photo of the driver's paper as well.",
+     "احفظ الاستلام، فتظهر بنود طلب الشراء: أدخل ما عددته لا ما تقوله الورقة. وصوّر ورقة السائق أيضًا."
+    ]
+   },
+   {
+    "title": [
+     "Take it into stock",
+     "أدخله إلى المخزون"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "submitted"
+     ]
+    ],
+    "person": "storekeeper",
+    "full": true,
+    "steps": [
+     [
+      "field:line_ids",
+      "Compare the quantities with the photo of the paper.",
+      "قارن الكميات بصورة الورقة."
+     ],
+     [
+      "button:action_validate",
+      "{} adds the goods to the stock.",
+      "يضيف {} البضاعة إلى المخزون."
+     ],
+     [
+      "button:action_return_to_site",
+      "{} when something is unclear.",
+      "{} عندما يكون شيء غير واضح."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Forty m³ of concrete were expected for Palm Crest Villas, but the engineer counted 36. The receipt names delivery note DN-40063 and says that the supplier brings the rest next week. The store has not taken it in yet.",
+   "كان المتوقع لفلل بالم كرست 40 مترًا مكعبًا من الخرسانة، لكن المهندس عدّ 36. ويذكر الاستلام سند التسليم DN-40063 وأن المورد سيجلب الباقي الأسبوع القادم. ولم يدخله المخزن بعد."
+  ],
+  "after": [
+   "Goods that need a check go to {menu:jakh_operations.menu_quality_checks_stores}.",
+   "تنتقل البضاعة التي تحتاج فحصًا إلى {menu:jakh_operations.menu_quality_checks_stores}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The requisition is not in the list",
+     "طلب الشراء ليس في القائمة"
+    ],
+    [
+     "It is not approved yet, or nothing was ordered for it. Ask purchasing.",
+     "لم يُعتمد بعد أو لم يُطلب له شيء. اسأل المشتريات."
+    ]
+   ],
+   [
+    [
+     "Less arrived than ordered",
+     "وصل أقل من المطلوب"
+    ],
+    [
+     "Enter what arrived. The rest stays open for the next delivery.",
+     "أدخل ما وصل. ويبقى الباقي مفتوحًا للتسليم التالي."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "stock-overview",
+  "menu": "stock.stock_picking_type_menu",
+  "article": "stores",
+  "person": "storekeeper",
+  "related": [
+   "receipts",
+   "deliveries",
+   "internal-moves",
+   "operation-types"
+  ],
+  "purpose": [
+   "One card for each kind of transfer, with the number that waits today.",
+   "بطاقة لكل نوع من عمليات النقل مع عدد ما ينتظر اليوم."
+  ],
+  "when": [
+   "First thing in the morning, to see the work of the day.",
+   "أول شيء في الصباح لمعرفة عمل اليوم."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the work of the day",
+     "اعرف عمل اليوم"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Each card is a kind of transfer in one store.",
+      "كل بطاقة نوع نقل في مخزن واحد."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost) button.btn-primary",
+      "Press the button to open what is ready.",
+      "اضغط الزر لفتح ما هو جاهز."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The central store has two receipts and eight internal moves ready. One delivery waits for goods.",
+   "لدى المخزن المركزي استلامان وثمانية عمليات نقل داخلية جاهزة، وتسليم واحد ينتظر البضاعة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A store is missing",
+     "مخزن غير موجود"
+    ],
+    [
+     "You see the stores of the companies you work in. Check the company at the top of the screen.",
+     "ترى مخازن الشركات التي تعمل فيها. راجع الشركة أعلى الشاشة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "receipts",
+  "menu": "stock.in_picking",
+  "article": "stores",
+  "person": "storekeeper",
+  "related": [
+   "site-receipts",
+   "goods-checks",
+   "internal-moves"
+  ],
+  "tasks": [
+   "receive-goods",
+   "return-to-supplier"
+  ],
+  "purpose": [
+   "Goods that come in from suppliers.",
+   "البضاعة الواردة من الموردين."
+  ],
+  "when": [
+   "When a truck arrives at the store.",
+   "عندما تصل شاحنة إلى المخزن."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find the delivery",
+     "اعثر على التسليم"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:partner_id",
+      "Look for the supplier in {}.",
+      "ابحث عن المورد في {}."
+     ],
+     [
+      "column:origin",
+      "{} is the purchase order.",
+      "{} هو أمر الشراء."
+     ],
+     [
+      "column:scheduled_date",
+      "{} shows what is late.",
+      "يبيّن {} المتأخر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Count and receive",
+     "عُدّ واستلم"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "assigned"
+     ],
+     [
+      "picking_type_code",
+      "=",
+      "incoming"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "column:move_ids.product_uom_qty",
+      "{} is what was ordered.",
+      "{} هو ما طُلب."
+     ],
+     [
+      "column:move_ids.quantity",
+      "Enter what you counted in {}.",
+      "أدخل ما عددته في {}."
+     ],
+     [
+      "button:button_validate",
+      "Press {}. The goods are in stock.",
+      "اضغط {}، فتصبح البضاعة في المخزون."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Send goods back later",
+     "أعد البضاعة لاحقًا"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "done"
+     ],
+     [
+      "picking_type_code",
+      "=",
+      "incoming"
+     ]
+    ],
+    "order": "id desc",
+    "steps": [
+     [
+      "button:action_return",
+      "{} makes a transfer back to the supplier.",
+      "ينشئ {} نقلًا إلى المورد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Two receipts of the sample company are ready today, for the concrete of Palm Crest Villas and the steel of Marina Gate. The site engineers have already counted both.",
+   "في شركة العينة استلامان جاهزان اليوم، لخرسانة فلل بالم كرست وحديد مارينا غيت. وقد عدّ مهندسا الموقعين كليهما."
+  ],
+  "after": [
+   "The supplier's bill can now be matched. Goods that need a check wait in {menu:jakh_operations.menu_quality_checks_stores}.",
+   "يمكن الآن مطابقة فاتورة المورد. وتنتظر البضاعة التي تحتاج فحصًا في {menu:jakh_operations.menu_quality_checks_stores}."
+  ],
+  "mistakes": [
+   [
+    [
+     "Less arrived than ordered",
+     "وصل أقل من المطلوب"
+    ],
+    [
+     "Enter what arrived. The ERP asks whether the rest will still come. Answer yes to keep it open.",
+     "أدخل ما وصل. يسأل النظام هل سيصل الباقي، فأجب بنعم لإبقائه مفتوحًا."
+    ]
+   ],
+   [
+    [
+     "The wrong quantity was received",
+     "استُلمت كمية خاطئة"
+    ],
+    [
+     "A finished receipt is not edited. Return the extra goods with the return button.",
+     "الاستلام المنتهي لا يُعدّل. أعد الزائد بزر الإرجاع."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Backorder",
+     "الكمية المتبقية"
+    ],
+    [
+     "The part of an order that will arrive later.",
+     "الجزء من الأمر الذي سيصل لاحقًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "deliveries",
+  "menu": "stock.out_picking",
+  "article": "stores",
+  "person": "storekeeper",
+  "related": [
+   "receipts",
+   "material-requests",
+   "internal-moves"
+  ],
+  "purpose": [
+   "Goods that leave the company: to clients, or back to suppliers.",
+   "البضاعة التي تغادر الشركة: إلى العملاء أو إعادة إلى الموردين."
+  ],
+  "when": [
+   "When something was sold, or a supplier takes goods back. Material for your own sites goes out with a material request.",
+   "عند بيع شيء أو عندما يستعيد مورد بضاعة. أما مواد مواقعك فتخرج بطلب مواد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what must leave",
+     "اعرف ما يجب أن يخرج"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:partner_id",
+      "{} is who gets the goods.",
+      "{} هو من يستلم البضاعة."
+     ],
+     [
+      "column:state",
+      "{} tells you whether the goods are there.",
+      "يخبرك {} هل البضاعة متوفرة."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط سطرًا لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Send the goods",
+     "أرسل البضاعة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "assigned"
+     ],
+     [
+      "picking_type_code",
+      "=",
+      "outgoing"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "column:move_ids.quantity",
+      "Enter what you load in {}.",
+      "أدخل ما تحمّله في {}."
+     ],
+     [
+      "button:do_print_picking",
+      "{} the list for the driver.",
+      "{} القائمة للسائق."
+     ],
+     [
+      "button:button_validate",
+      "Press {} when the truck leaves.",
+      "اضغط {} عند مغادرة الشاحنة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "One delivery of the sample company is ready to go and another waits, because its goods are not in stock.",
+   "في شركة العينة تسليم جاهز وآخر ينتظر لأن بضاعته غير متوفرة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The delivery stays on waiting",
+     "يبقى التسليم في الانتظار"
+    ],
+    [
+     "The stock is missing or kept for something else. See {menu:stock.menu_product_stock}.",
+     "المخزون ناقص أو محجوز لغيره. راجع {menu:stock.menu_product_stock}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "internal-moves",
+  "menu": "stock.int_picking",
+  "article": "stores",
+  "person": "storekeeper",
+  "related": [
+   "receipts",
+   "deliveries",
+   "stock-locations"
+  ],
+  "tasks": [
+   "move-stock"
+  ],
+  "purpose": [
+   "Moves between two places of your own, such as from the store to a rack or to a site.",
+   "النقل بين مكانين لديك، مثل من المخزن إلى رف أو موقع."
+  ],
+  "when": [
+   "When goods change their place but stay in the company.",
+   "عندما تغيّر البضاعة مكانها وتبقى في الشركة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the moves",
+     "اعرف عمليات النقل"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:location_id",
+      "{} is where the goods are.",
+      "{} هو مكان البضاعة."
+     ],
+     [
+      "column:location_dest_id",
+      "{} is where they go.",
+      "{} هو وجهتها."
+     ],
+     [
+      "new",
+      "Press {} for a new move.",
+      "اضغط {} لنقل جديد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Move goods",
+     "انقل بضاعة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "assigned"
+     ],
+     [
+      "picking_type_code",
+      "=",
+      "internal"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:location_id",
+      "Check the {}.",
+      "راجع {}."
+     ],
+     [
+      "field:location_dest_id",
+      "Check the {}.",
+      "راجع {}."
+     ],
+     [
+      "column:move_ids.quantity",
+      "Enter what you move in {}.",
+      "أدخل ما تنقله في {}."
+     ],
+     [
+      "button:button_validate",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Eight moves of the central store are ready. Most of them bring material to the place where a site uses it.",
+   "في المخزن المركزي ثماني عمليات نقل جاهزة. وينقل معظمها المواد إلى المكان الذي يستخدمها فيه الموقع."
+  ],
+  "mistakes": [
+   [
+    [
+     "A machine must move to another site",
+     "يجب نقل آلة إلى موقع آخر"
+    ],
+    [
+     "Machines have their own transfer in the plant area, with the date and the condition.",
+     "للآلات نقل خاص في قسم الآليات مع التاريخ والحالة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "store-workshop-orders",
+  "menu": "mrp.mrp_operation_picking",
+  "article": "workshop-methods",
+  "person": "storekeeper",
+  "related": [
+   "mrp-orders",
+   "internal-moves"
+  ],
+  "purpose": [
+   "The workshop orders, seen from the store: which parts they need and whether these are there.",
+   "أوامر الورشة كما يراها المخزن: ما تحتاجه من قطع وهل هي متوفرة."
+  ],
+  "when": [
+   "Before the workshop starts, to put the parts ready.",
+   "قبل بدء الورشة لتجهيز القطع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See which orders lack parts",
+     "اعرف الأوامر الناقصة"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:components_availability",
+      "Red in {} means that parts are missing.",
+      "اللون الأحمر في {} يعني نقص القطع."
+     ],
+     [
+      "column:date_start",
+      "Start with the earliest {}.",
+      "ابدأ بأقرب {}."
+     ],
+     [
+      "row:0",
+      "Press a row to see the parts.",
+      "اضغط سطرًا لرؤية القطع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The storekeeper of the sample company looks here for orders of gates and wall panels, and puts steel and mesh ready for the next day.",
+   "يبحث أمين المخزن في شركة العينة هنا عن أوامر البوابات وألواح السور، ويجهز الحديد والشبك لليوم التالي."
+  ],
+  "mistakes": [
+   [
+    [
+     "Parts are there but still red",
+     "القطع موجودة وما زالت حمراء"
+    ],
+    [
+     "They are kept for another order. Open the order and press the button that reserves stock.",
+     "هي محجوزة لأمر آخر. افتح الأمر واضغط زر الحجز."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "dropships",
+  "menu": "stock_dropshipping.dropship_picking",
+  "article": "procurement",
+  "person": "storekeeper",
+  "related": [
+   "receipts",
+   "deliveries"
+  ],
+  "purpose": [
+   "Goods that a supplier brings straight to a client. They never enter your store.",
+   "بضاعة ينقلها المورد مباشرة إلى العميل دون دخول مخزنك."
+  ],
+  "when": [
+   "When you sell something that a supplier delivers for you.",
+   "عندما تبيع شيئًا يسلّمه المورد نيابة عنك."
+  ],
+  "setup": [
+   [
+    "The product needs the route for direct delivery. Set it on the product or on the sales order line.",
+    "يحتاج المنتج إلى مسار التسليم المباشر. ويُضبط على المنتج أو سطر أمر البيع."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Follow direct deliveries",
+     "تابع التسليم المباشر"
+    ],
+    "height": 700,
+    "steps": [
+     [
+      "css:.o_searchview",
+      "The list shows only direct deliveries.",
+      "تعرض القائمة التسليم المباشر فقط."
+     ],
+     [
+      "new",
+      "They are made by the order. {} is only for a special case.",
+      "ينشئها الأمر. و{} لحالة خاصة فقط."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has none: all its goods come to the store or to a site. The list is empty, and that is correct.",
+   "ليس لدى شركة العينة أي منها: كل بضاعتها تأتي إلى المخزن أو الموقع. فالقائمة فارغة، وهذا صحيح."
+  ],
+  "mistakes": [
+   [
+    [
+     "Goods for your own site do not appear here",
+     "بضاعة موقعك لا تظهر هنا"
+    ],
+    [
+     "A delivery to your site is a receipt. Record it in {menu:jakh_operations.menu_site_receipts}.",
+     "التسليم إلى موقعك استلام. سجّله في {menu:jakh_operations.menu_site_receipts}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "batch-moves",
+  "menu": "stock.stock_picking_batch_menu",
+  "article": "stores",
+  "person": "storekeeper",
+  "related": [
+   "receipts",
+   "internal-moves",
+   "operation-types"
+  ],
+  "purpose": [
+   "Groups several transfers, so that one person does them in one round.",
+   "يجمع عدة عمليات نقل لينفذها شخص واحد في جولة واحدة."
+  ],
+  "when": [
+   "On a day with many small transfers.",
+   "في يوم فيه عمليات نقل صغيرة كثيرة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Make a group",
+     "أنشئ مجموعة"
+    ],
+    "new": true,
+    "full": true,
+    "steps": [
+     [
+      "field:user_id",
+      "Choose who does the round in {}.",
+      "اختر من ينفذ الجولة في {}."
+     ],
+     [
+      "field:picking_type_id",
+      "Choose the {}. One group holds only one kind.",
+      "اختر {}. فالمجموعة لنوع واحد فقط."
+     ],
+     [
+      "field:scheduled_date",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "tab:page_transfers",
+      "Add the transfers in {}.",
+      "أضف عمليات النقل في {}."
+     ],
+     [
+      "button:action_confirm",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one draft group for receipts of the central store. It has no transfers yet, so nothing can be started.",
+   "لدى شركة العينة مجموعة مسودة لاستلامات المخزن المركزي. وليس فيها نقل بعد، فلا يمكن بدؤها."
+  ],
+  "mistakes": [
+   [
+    [
+     "A transfer cannot be added",
+     "لا يمكن إضافة نقل"
+    ],
+    [
+     "It is of another kind, already finished or in another group.",
+     "هو من نوع آخر أو منتهٍ أو في مجموعة أخرى."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "stock-count",
+  "menu": "stock.menu_action_inventory_tree",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "stock-by-location",
+   "mrp-scrap",
+   "stock-history"
+  ],
+  "tasks": [
+   "count-stock"
+  ],
+  "purpose": [
+   "Compares what the ERP says with what you count, and corrects the difference.",
+   "يقارن ما يقوله النظام بما تعدّه ويصحح الفرق."
+  ],
+  "when": [
+   "Every month for expensive goods, and once a year for everything.",
+   "كل شهر للبضاعة الغالية، ومرة في السنة للكل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Count",
+     "عُدّ"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:quantity",
+      "{} is what the ERP knows.",
+      "{} هي ما يعرفه النظام."
+     ],
+     [
+      "column:inventory_quantity",
+      "Type what you counted in {}.",
+      "اكتب ما عددته في {}."
+     ],
+     [
+      "column:inventory_diff_quantity",
+      "{} is worked out at once.",
+      "يُحسب {} فورًا."
+     ],
+     [
+      "button:action_apply_all",
+      "{} changes the stock. Before that nothing is changed.",
+      "يغيّر {} المخزون، ولا يتغير شيء قبله."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The central store should hold 76 gate hinges. If you count 74, the difference is 2 and the stock value falls by two hinges.",
+   "يجب أن يكون في المخزن المركزي 76 مفصلة بوابة. فإن عددت 74 فالفرق 2، وتنخفض قيمة المخزون بمفصلتين."
+  ],
+  "after": [
+   "Every correction is kept with the name and the date in {menu:stock.stock_move_line_menu}.",
+   "يُحفظ كل تصحيح مع الاسم والتاريخ في {menu:stock.stock_move_line_menu}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The count is far away from the ERP",
+     "الجرد بعيد جدًا عن النظام"
+    ],
+    [
+     "Look first for receipts or issues that were not finished. Do not correct before that.",
+     "ابحث أولًا عن استلام أو صرف لم يُنهَ، ولا تصحح قبل ذلك."
+    ]
+   ],
+   [
+    [
+     "Somebody moved goods while you counted",
+     "نقل أحدهم بضاعة أثناء الجرد"
+    ],
+    [
+     "The ERP warns you. Count that line again.",
+     "يحذرك النظام. عُدّ ذلك السطر مجددًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "landed-costs",
+  "menu": "stock_landed_costs.menu_stock_landed_cost",
+  "article": "landed",
+  "person": "inventory_manager",
+  "related": [
+   "receipts",
+   "stock-now"
+  ],
+  "purpose": [
+   "Adds freight, customs and insurance to the cost of the goods they belong to.",
+   "يضيف الشحن والجمارك والتأمين إلى تكلفة البضاعة التي تخصها."
+  ],
+  "when": [
+   "When the bill of a carrier or customs agent arrives after the goods.",
+   "عندما تصل فاتورة الناقل أو المخلّص بعد البضاعة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Add the cost",
+     "أضف التكلفة"
+    ],
+    "new": true,
+    "full": true,
+    "steps": [
+     [
+      "field:picking_ids",
+      "Choose the receipts in {}.",
+      "اختر الاستلامات في {}."
+     ],
+     [
+      "field:cost_lines",
+      "Add a line for each cost, with its amount and how it is divided.",
+      "أضف سطرًا لكل تكلفة مع مبلغها وطريقة توزيعها."
+     ],
+     [
+      "button:button_validate",
+      "{} adds it to the products.",
+      "يضيفها {} إلى المنتجات."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Say that 100 windows at AED 1,200 come with freight of AED 5,000. Divided equally, each window costs AED 1,250 in your books. The sample company has no such record yet.",
+   "لنفترض أن 100 نافذة بسعر 1,200 درهم وصلت مع شحن قيمته 5,000 درهم. بالتوزيع المتساوي تصبح تكلفة كل نافذة 1,250 درهمًا في دفاترك. وليس لدى شركة العينة سجل كهذا بعد."
+  ],
+  "mistakes": [
+   [
+    [
+     "A receipt is not in the list",
+     "استلام ليس في القائمة"
+    ],
+    [
+     "Only finished receipts can carry a cost.",
+     "لا يحمل التكلفة إلا الاستلام المنتهي."
+    ]
+   ],
+   [
+    [
+     "The goods were used already",
+     "البضاعة استُخدمت بالفعل"
+    ],
+    [
+     "Their share goes to cost and not to stock. That is right.",
+     "تذهب حصتها إلى التكلفة لا إلى المخزون، وهذا صحيح."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Landed cost",
+     "التكلفة الواصلة"
+    ],
+    [
+     "What goods cost when they lie in your store, with freight and customs.",
+     "تكلفة البضاعة وهي في مخزنك، مع الشحن والجمارك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "replenishment",
+  "menu": "stock.menu_reordering_rules_replenish",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "stock-now",
+   "receipts"
+  ],
+  "purpose": [
+   "Tells you what to order before it runs out.",
+   "يخبرك بما تطلبه قبل أن ينفد."
+  ],
+  "when": [
+   "Every week for goods you always keep, such as screws, fuel or safety gear.",
+   "كل أسبوع للبضاعة التي تحتفظ بها دائمًا مثل البراغي أو الوقود أو معدات السلامة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what runs low",
+     "اعرف ما يوشك على النفاد"
+    ],
+    "width": 2100,
+    "steps": [
+     [
+      "column:qty_forecast",
+      "{} counts what will come and go.",
+      "يحسب {} ما سيدخل وما سيخرج."
+     ],
+     [
+      "column:product_min_qty",
+      "Below {} more is ordered, up to {column:product_max_qty}.",
+      "تحت {} يُطلب المزيد حتى {column:product_max_qty}."
+     ],
+     [
+      "column:qty_to_order",
+      "Check {}.",
+      "راجع {}."
+     ],
+     [
+      "new",
+      "Press {} to add a rule for a product.",
+      "اضغط {} لإضافة قاعدة لمنتج."
+     ]
+    ],
+    "click": [
+     "css:.o_facet_remove",
+     "css:.o_facet_remove"
+    ],
+    "tip": [
+     "The screen opens with only the products to order. Remove the filter to see all rules.",
+     "تفتح الشاشة على المنتجات المطلوب طلبها فقط. أزل المرشح لرؤية كل القواعد."
+    ]
+   }
+  ],
+  "example": [
+   "For precast kerbs the store keeps at least 20 and fills up to 60. There are 56, so nothing is ordered. At 19 the ERP would ask for 41.",
+   "يحتفظ المخزن بما لا يقل عن 20 حافة رصيف ويملأ حتى 60. والموجود 56 فلا يُطلب شيء. وعند 19 يطلب النظام 41."
+  ],
+  "after": [
+   "An order makes a purchase or a workshop order, depending on the product.",
+   "ينشئ الطلب أمر شراء أو أمر ورشة حسب المنتج."
+  ],
+  "mistakes": [
+   [
+    [
+     "The order button does nothing useful",
+     "زر الطلب لا يفيد"
+    ],
+    [
+     "The product has no supplier and no bill of materials. Add one on the product.",
+     "ليس للمنتج مورد ولا قائمة مواد. أضف واحدًا في المنتج."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "repair-parts",
+  "menu": "jakh_resources.menu_requests_parts_to_issue",
+  "article": "maintenance",
+  "person": "storekeeper",
+  "related": [
+   "material-requests",
+   "fuel-issues"
+  ],
+  "purpose": [
+   "Repairs that wait for parts from the store.",
+   "إصلاحات تنتظر قطعًا من المخزن."
+  ],
+  "when": [
+   "Every morning, so that no machine waits for a filter that lies on the shelf.",
+   "كل صباح، كي لا تنتظر آلة مرشحًا موجودًا على الرف."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See which repair waits",
+     "اعرف الإصلاح المنتظر"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:name",
+      "{} says what is wrong.",
+      "يبيّن {} العطل."
+     ],
+     [
+      "row:0",
+      "Press the row to see the parts.",
+      "اضغط السطر لرؤية القطع."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Give the parts out",
+     "اصرف القطع"
+    ],
+    "domain": [
+     [
+      "jakh_parts_to_issue",
+      "=",
+      true
+     ]
+    ],
+    "click": [
+     "tab:jakh_parts"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:jakh_part_ids",
+      "These are the parts with their quantity.",
+      "هذه هي القطع وكمياتها."
+     ],
+     [
+      "button:action_jakh_issue_parts",
+      "{} takes them out of the stock.",
+      "يخرجها {} من المخزون."
+     ],
+     [
+      "button:action_jakh_return_parts",
+      "{} takes back what was not used.",
+      "يستعيد {} ما لم يُستخدم."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The lifting unit for the windows needs a new hydraulic filter before its next shift. The part is on the shelf, so the repair can start today.",
+   "تحتاج وحدة رفع النوافذ إلى مرشح هيدروليكي جديد قبل ورديتها التالية. القطعة على الرف، فيمكن بدء الإصلاح اليوم."
+  ],
+  "mistakes": [
+   [
+    [
+     "The part is not in stock",
+     "القطعة غير متوفرة"
+    ],
+    [
+     "Ask purchasing and tell the workshop how long it takes. The repair stays in this list.",
+     "اطلبها من المشتريات وأخبر الورشة بالمدة. ويبقى الإصلاح في هذه القائمة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "fuel-issues",
+  "menu": "jakh_resources.menu_plant_fuel_issues",
+  "article": "plant-charges",
+  "person": "storekeeper",
+  "related": [
+   "repair-parts",
+   "material-requests"
+  ],
+  "purpose": [
+   "Fuel that the store gives to machines, with the project that pays.",
+   "الوقود الذي يصرفه المخزن للآلات مع المشروع الذي يدفع."
+  ],
+  "when": [
+   "Every time a machine is filled from your own tank.",
+   "كلما عُبئت آلة من خزانك."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the fuel",
+     "اعرف الوقود المصروف"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:equipment_id",
+      "{} is the machine.",
+      "{} هي الآلة."
+     ],
+     [
+      "column:project_id",
+      "{} pays, because the machine is booked there.",
+      "يدفع {} لأن الآلة محجوزة له."
+     ],
+     [
+      "new",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Record the fuel",
+     "سجّل الوقود"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:equipment_id",
+      "Choose the {}. Its booking gives the project.",
+      "اختر {}، ويحدد حجزها المشروع."
+     ],
+     [
+      "field:quantity",
+      "Enter the litres in {}.",
+      "أدخل اللترات في {}."
+     ],
+     [
+      "button:action_jakh_issue",
+      "{} takes the fuel out of the stock.",
+      "يخرج {} الوقود من المخزون."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The 100 kVA generator of Palm Crest Villas gets 40 litres. The record is a draft: the stock changes only when the button is pressed.",
+   "يحصل مولد فلل بالم كرست على 40 لترًا. والسجل مسودة، ولا يتغير المخزون إلا عند ضغط الزر."
+  ],
+  "mistakes": [
+   [
+    [
+     "Fuel was bought at a petrol station",
+     "اشتُري الوقود من محطة"
+    ],
+    [
+     "It never was in your stock. Enter it as an expense or on the supplier's bill.",
+     "لم يدخل مخزنك أصلًا. سجّله كمصروف أو في فاتورة المورد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "store-products",
+  "menu": "stock.menu_product_variant_config_stock",
+  "article": "products",
+  "person": "admin",
+  "related": [
+   "stock-now",
+   "product-categories",
+   "units"
+  ],
+  "purpose": [
+   "Everything you buy, store, make or use, with its unit and its stock.",
+   "كل ما تشتريه أو تخزنه أو تصنعه أو تستخدمه، مع وحدته ومخزونه."
+  ],
+  "when": [
+   "When a new material arrives for the first time, or when you look for a product.",
+   "عندما تصل مادة جديدة أول مرة، أو عندما تبحث عن منتج."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a product",
+     "اعثر على منتج"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_searchview",
+      "Type a part of the name or the code here first. The product may exist already.",
+      "اكتب جزءًا من الاسم أو الرمز هنا أولًا، فقد يكون المنتج موجودًا."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Each card shows the price and the stock.",
+      "تعرض كل بطاقة السعر والمخزون."
+     ],
+     [
+      "new",
+      "Press {} only when it is really new.",
+      "اضغط {} فقط إن كان جديدًا فعلًا."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Add a product",
+     "أضف منتجًا"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Waterproofing membrane, 10 m² roll",
+       "غشاء عزل، لفة 10 م²"
+      ]
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Type a {} that everybody understands, with the size.",
+      "اكتب {} يفهمه الجميع مع المقاس."
+     ],
+     [
+      "field:type",
+      "Choose goods in {} for things you can touch, and service for work.",
+      "اختر البضاعة في {} للأشياء الملموسة، والخدمة للأعمال."
+     ],
+     [
+      "field:uom_id",
+      "Choose the {}. It cannot be changed after the first move.",
+      "اختر {}. ولا يتغير بعد أول حركة."
+     ],
+     [
+      "field:categ_id",
+      "The {} decides the accounts and how sites are charged.",
+      "تحدد {} الحسابات وطريقة تحميل المواقع."
+     ],
+     [
+      "save",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ],
+    "tip": [
+     "Beside it you choose whether the stock is counted, and whether by lot or serial number.",
+     "بجانبه تختار هل يُحسب المخزون، وهل بالدفعة أو الرقم التسلسلي."
+    ]
+   }
+  ],
+  "example": [
+   "The sample company keeps mesh sheets with the code WS-MESH. The code stands before the name on every order, so buyer, storekeeper and supplier mean the same thing.",
+   "تحفظ شركة العينة الشبكات بالرمز WS-MESH. يظهر الرمز قبل الاسم في كل أمر، فيقصد المشتري وأمين المخزن والمورد الشيء نفسه."
+  ],
+  "mistakes": [
+   [
+    [
+     "The same product exists twice",
+     "المنتج نفسه موجود مرتين"
+    ],
+    [
+     "Use one from now on. Bring the stock of the other to zero with a count and archive it.",
+     "استخدم واحدًا من الآن. اجعل مخزون الآخر صفرًا بالجرد ثم أرشفه."
+    ]
+   ],
+   [
+    [
+     "The stock is not shown",
+     "لا يظهر المخزون"
+    ],
+    [
+     "The product is a service, or its stock is not tracked.",
+     "المنتج خدمة أو أن مخزونه غير متتبع."
+    ]
+   ]
+  ],
+  "setup": [
+   [
+    "Today only an administrator can add a product. Tell them the name, the unit and the group.",
+    "حاليًا لا يضيف المنتجات إلا مدير النظام. أخبره بالاسم والوحدة والمجموعة."
+   ]
+  ]
+ },
+ {
+  "key": "packages",
+  "menu": "stock.menu_package",
+  "article": "stores",
+  "person": "storekeeper",
+  "related": [
+   "package-types",
+   "internal-moves",
+   "stock-locations"
+  ],
+  "purpose": [
+   "Boxes and pallets with goods inside, so that they move as one.",
+   "صناديق ومنصات فيها بضاعة لتُنقل كوحدة واحدة."
+  ],
+  "when": [
+   "When goods arrive on pallets and stay together.",
+   "عندما تصل البضاعة على منصات وتبقى معًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the packages",
+     "اعرف الطرود"
+    ],
+    "click": [
+     "css:.o_facet_remove",
+     "css:.o_facet_remove"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the number on the pallet.",
+      "{} هو الرقم على المنصة."
+     ],
+     [
+      "column:location_id",
+      "{} is where it stands.",
+      "{} هو مكانها."
+     ],
+     [
+      "new",
+      "Press {} to prepare a number before the goods arrive.",
+      "اضغط {} لتجهيز رقم قبل وصول البضاعة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "PALLET-042 of the sample company has no goods inside yet, so it stands in no place.",
+   "لا توجد بضاعة بعد في PALLET-042 في شركة العينة، لذلك ليس له مكان."
+  ],
+  "mistakes": [
+   [
+    [
+     "A package is empty but its goods are in stock",
+     "الطرد فارغ وبضاعته في المخزون"
+    ],
+    [
+     "It was unpacked. The goods now lie loose in the same place.",
+     "فُك الطرد، وبضاعته الآن مفردة في المكان نفسه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "stock-now",
+  "menu": "stock.menu_product_stock",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "stock-by-location",
+   "replenishment",
+   "store-products"
+  ],
+  "purpose": [
+   "What you have of each product now, what it is worth and what is on the way.",
+   "ما لديك من كل منتج الآن وقيمته وما هو في الطريق."
+  ],
+  "when": [
+   "Before you buy, and when somebody asks whether something is there.",
+   "قبل الشراء، وعندما يسأل أحد هل الشيء متوفر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the stock",
+     "اقرأ المخزون"
+    ],
+    "width": 2000,
+    "steps": [
+     [
+      "column:qty_available",
+      "{} is everything in your stores.",
+      "{} هو كل ما في مخازنك."
+     ],
+     [
+      "column:free_qty",
+      "{} is what nobody has reserved. This is what you can promise.",
+      "{} هو ما لم يحجزه أحد، وهو ما يمكنك الوعد به."
+     ],
+     [
+      "column:total_value",
+      "{} is what it is worth in the books.",
+      "{} هي قيمته في الدفاتر."
+     ],
+     [
+      "column:incoming_qty",
+      "{} is ordered and not here yet.",
+      "{} هو المطلوب الذي لم يصل."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The central store holds 2,478 m² of tiles worth AED 168,504 and 580 m³ of concrete worth AED 165,300.",
+   "يحتوي المخزن المركزي على 2,478 مترًا مربعًا من البلاط بقيمة 168,504 دراهم و580 مترًا مكعبًا من الخرسانة بقيمة 165,300 درهم."
+  ],
+  "mistakes": [
+   [
+    [
+     "A quantity is negative",
+     "كمية سالبة"
+    ],
+    [
+     "More was issued than was received in the ERP. Finish the missing receipt, then count.",
+     "صُرف أكثر مما استُلم في النظام. أنهِ الاستلام الناقص ثم اجرد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "stock-by-location",
+  "menu": "stock.menu_valuation",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "stock-now",
+   "stock-count",
+   "stock-locations"
+  ],
+  "purpose": [
+   "Where each product lies: which store, which rack, which lot.",
+   "مكان كل منتج: أي مخزن وأي رف وأي دفعة."
+  ],
+  "when": [
+   "When you look for goods, or plan where new goods will go.",
+   "عندما تبحث عن بضاعة أو تخطط لمكان بضاعة جديدة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find the place",
+     "اعثر على المكان"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:location_id",
+      "{} is the place.",
+      "{} هو المكان."
+     ],
+     [
+      "column:lot_id",
+      "{} is the lot or serial number.",
+      "{} هو رقم الدفعة أو الرقم التسلسلي."
+     ],
+     [
+      "column:inventory_quantity_auto_apply",
+      "{} is how much lies there.",
+      "{} هو المقدار الموجود هناك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Of the lifting inserts 57 of lot INS-0881 lie in the central store. Fifty of lot INS-0954 are still in receiving inspection, so they may not be used.",
+   "يوجد 57 قطعة رفع من الدفعة INS-0881 في المخزن المركزي. وما زالت 50 قطعة من الدفعة INS-0954 في فحص الاستلام، فلا يجوز استخدامها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The goods are not at the place shown",
+     "البضاعة ليست في المكان المذكور"
+    ],
+    [
+     "Somebody moved them without a transfer. Move them in the ERP too: choose the rows and press the relocate button.",
+     "نقلها أحد دون تسجيل. انقلها في النظام أيضًا: اختر الأسطر واضغط زر النقل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "stock-history",
+  "menu": "stock.stock_move_line_menu",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "stock-moves-report",
+   "stock-count"
+  ],
+  "tasks": [
+   "trace-lot"
+  ],
+  "purpose": [
+   "Every single move of goods: what, when, from where, to where and by whom.",
+   "كل حركة للبضاعة: ماذا ومتى ومن أين وإلى أين ومن نفذها."
+  ],
+  "when": [
+   "When a quantity is wrong and you must find out why.",
+   "عندما تكون كمية خاطئة وعليك معرفة السبب."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Follow a product",
+     "تتبع منتجًا"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "css:.o_searchview",
+      "Type the product or the lot here.",
+      "اكتب المنتج أو الدفعة هنا."
+     ],
+     [
+      "column:reference",
+      "{} is the transfer or the count that moved it.",
+      "{} هو النقل أو الجرد الذي حركه."
+     ],
+     [
+      "column:location_id",
+      "{} and {column:location_dest_id} show the way.",
+      "{} و{column:location_dest_id} يبيّنان الطريق."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "To see where the kerbs went, search for KB-0101. You find the lot number being made, moved to the yard, and four pieces going to scrap.",
+   "لمعرفة أين ذهبت الحواف ابحث عن KB-0101. تجد صنع الدفعة ونقلها إلى الساحة وذهاب أربع قطع إلى الإتلاف."
+  ],
+  "mistakes": [
+   [
+    [
+     "A move is missing",
+     "حركة غير موجودة"
+    ],
+    [
+     "The transfer was not finished. Remove the done filter to see open ones.",
+     "لم يُنهَ النقل. أزل مرشح المنتهية لرؤية المفتوحة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "stock-moves-report",
+  "menu": "stock.stock_move_menu",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "stock-history",
+   "stock-now"
+  ],
+  "purpose": [
+   "Adds up all moves, so that you can compare months, products and stores.",
+   "يجمع كل الحركات لتقارن الأشهر والمنتجات والمخازن."
+  ],
+  "when": [
+   "When you plan buying, or want to know which materials go out most.",
+   "عند تخطيط الشراء أو لمعرفة أكثر المواد خروجًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare",
+     "قارن"
+    ],
+    "width": 1500,
+    "height": 850,
+    "keep": 240,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "Press the plus sign to split a row by product or by store.",
+      "اضغط علامة الزائد لتقسيم السطر حسب المنتج أو المخزن."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "These are the quantities that moved.",
+      "هذه هي الكميات التي تحركت."
+     ],
+     [
+      "css:.o_searchview_dropdown_toggler, .o_searchview",
+      "Choose incoming or outgoing moves here.",
+      "اختر الحركات الواردة أو الصادرة هنا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company tiles and concrete make up most of the outgoing quantity. A yearly agreement with one supplier would pay off for these two first.",
+   "يشكل البلاط والخرسانة معظم الكمية الصادرة في شركة العينة. والاتفاق السنوي مع مورد واحد يفيد لهذين أولًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "The total mixes metres and pieces",
+     "المجموع يخلط الأمتار والقطع"
+    ],
+    [
+     "Split by product before you compare.",
+     "قسّم حسب المنتج قبل المقارنة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "returns-report",
+  "menu": "sale_stock.menu_stock_picking_return_report",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "deliveries",
+   "receipts"
+  ],
+  "purpose": [
+   "Counts what clients sent back, and why.",
+   "يعدّ ما أعاده العملاء وسبب ذلك."
+  ],
+  "when": [
+   "Every few months, when you sell goods to clients.",
+   "كل بضعة أشهر إذا كنت تبيع بضاعة للعملاء."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the returns",
+     "اقرأ المرتجعات"
+    ],
+    "height": 800,
+    "steps": [
+     [
+      "css:.o_searchview",
+      "Only finished returns from clients are counted.",
+      "تُحسب مرتجعات العملاء فقط."
+     ],
+     [
+      "view:list",
+      "Press {} to see each return.",
+      "اضغط {} لرؤية كل مرتجع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one return: Crescent Bay Developments sent goods of delivery JSD/OUT/00001 back. No reason was chosen, so nobody can learn from it.",
+   "لدى شركة العينة مرتجع واحد: أعادت كريسنت باي بضاعة التسليم JSD/OUT/00001. ولم يُختر سبب، فلا يمكن التعلم منه."
+  ],
+  "mistakes": [
+   [
+    [
+     "The reason is empty",
+     "السبب فارغ"
+    ],
+    [
+     "The storekeeper did not choose one on the return. Ask them to fill it in on the next one.",
+     "لم يختر أمين المخزن سببًا في الإرجاع. اطلب ملأه في المرة القادمة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "stock-settings",
+  "menu": "stock.menu_stock_general_settings",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "warehouses",
+   "stock-locations",
+   "project-stock"
+  ],
+  "purpose": [
+   "Turns optional parts of the stores on or off for the whole company.",
+   "يفعّل أجزاء اختيارية من المخازن أو يوقفها للشركة كلها."
+  ],
+  "when": [
+   "Once, before the first receipt. Later only with the inventory manager.",
+   "مرة واحدة قبل أول استلام. ولاحقًا مع مدير المخزون فقط."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose what your stores use",
+     "اختر ما تستخدمه مخازنك"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_setting_box",
+      "Each box is one option. Its text says what changes.",
+      "كل مربع خيار، ويشرح نصه ما يتغير."
+     ],
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Press {}. The page reloads.",
+      "اضغط {}، فتُحمّل الصفحة من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses places inside the store, lot numbers and packages.",
+   "تستخدم شركة العينة أماكن داخل المخزن وأرقام الدفعات والطرود."
+  ],
+  "mistakes": [
+   [
+    [
+     "An option cannot be turned off",
+     "لا يمكن إيقاف خيار"
+    ],
+    [
+     "Stock is already recorded with it, for example with lot numbers.",
+     "سُجل مخزون به بالفعل، مثل أرقام الدفعات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "warehouses",
+  "menu": "stock.menu_action_warehouse_form",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "stock-locations",
+   "operation-types",
+   "projects"
+  ],
+  "purpose": [
+   "Your stores. Each has its own places and its own kinds of transfer.",
+   "مخازنك. لكل منها أماكنه وأنواع نقله."
+  ],
+  "when": [
+   "When you open a store. The store of a project is made from the project page.",
+   "عند فتح مخزن. أما مخزن المشروع فيُنشأ من صفحة المشروع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the stores",
+     "اعرف المخازن"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is how people find the store.",
+      "{} هو ما يعرف به الأشخاص المخزن."
+     ],
+     [
+      "column:lot_stock_id",
+      "{} is the main place of the goods.",
+      "{} هو المكان الرئيسي للبضاعة."
+     ],
+     [
+      "new",
+      "Press {} for a new store.",
+      "اضغط {} لمخزن جديد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Set up a store",
+     "أعِد مخزنًا"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "JSD"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:code",
+      "The {} stands before every transfer number, such as JSD/IN/00042.",
+      "يسبق {} كل رقم نقل، مثل JSD/IN/00042."
+     ],
+     [
+      "field:reception_steps",
+      "{} says whether goods go straight to the shelf or first to an inspection place.",
+      "يبيّن {} هل تذهب البضاعة إلى الرف مباشرة أم إلى مكان الفحص أولًا."
+     ],
+     [
+      "field:delivery_steps",
+      "{} says the same for goods that leave.",
+      "يبيّن {} الشيء نفسه للبضاعة الخارجة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has a central store and a store on the site of Palm Crest Villas.",
+   "لدى شركة العينة مخزن مركزي ومخزن في موقع فلل بالم كرست."
+  ],
+  "mistakes": [
+   [
+    [
+     "The steps were changed and open transfers look strange",
+     "تغيّرت الخطوات والنقل المفتوح يبدو غريبًا"
+    ],
+    [
+     "Only new transfers follow the new steps. Finish the old ones first.",
+     "يتبع النقل الجديد فقط الخطوات الجديدة. أنهِ القديم أولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "operation-types",
+  "menu": "stock.menu_pickingtype",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "warehouses",
+   "stock-overview",
+   "batch-moves"
+  ],
+  "purpose": [
+   "The kinds of transfer of each store, such as receipts, deliveries and internal moves.",
+   "أنواع النقل في كل مخزن، مثل الاستلام والتسليم والنقل الداخلي."
+  ],
+  "when": [
+   "Seldom. A new store brings its own kinds.",
+   "نادرًا، فالمخزن الجديد يجلب أنواعه معه."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the kinds",
+     "اعرف الأنواع"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is what the store sees on the overview.",
+      "{} هو ما يراه المخزن في النظرة العامة."
+     ],
+     [
+      "column:warehouse_id",
+      "Each kind belongs to one {}.",
+      "يتبع كل نوع {} واحدًا."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Change how a kind works",
+     "غيّر طريقة عمل نوع"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "incoming"
+     ],
+     [
+      "warehouse_id.code",
+      "=",
+      "JSD"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:create_backorder",
+      "{} says what happens when less arrives than ordered.",
+      "يبيّن {} ما يحدث عندما يصل أقل من المطلوب."
+     ],
+     [
+      "field:default_location_dest_id",
+      "{} is where the goods are put.",
+      "{} هو مكان وضع البضاعة."
+     ],
+     [
+      "tab:hardware",
+      "{} chooses which labels are printed by themselves.",
+      "يختار {} الملصقات التي تُطبع وحدها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Receipts of the central store ask each time whether the missing part will still come.",
+   "تسأل استلامات المخزن المركزي كل مرة هل سيصل الجزء الناقص."
+  ],
+  "mistakes": [
+   [
+    [
+     "A kind of transfer is gone from the overview",
+     "اختفى نوع نقل من النظرة العامة"
+    ],
+    [
+     "It was archived. Search for archived kinds and bring it back.",
+     "أُرشف. ابحث في المؤرشف وأعده."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "stock-locations",
+  "menu": "stock.menu_action_location_form",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "putaway-rules",
+   "storage-categories",
+   "stock-by-location"
+  ],
+  "purpose": [
+   "The places in a store: racks, yards, quarantine and the like.",
+   "الأماكن داخل المخزن: الرفوف والساحات والحجر وما شابه."
+  ],
+  "when": [
+   "When you put up a new rack or yard.",
+   "عندما تضيف رفًا أو ساحة جديدة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the places",
+     "اعرف الأماكن"
+    ],
+    "steps": [
+     [
+      "column:complete_name",
+      "{} shows the store first, then the place.",
+      "يعرض {} المخزن أولًا ثم المكان."
+     ],
+     [
+      "column:usage",
+      "Only places of your own hold your stock.",
+      "مخزونك في الأماكن الداخلية فقط."
+     ],
+     [
+      "row:0",
+      "Press a row to open the place.",
+      "اضغط سطرًا لفتح المكان."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Add a place",
+     "أضف مكانًا"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Paint cabinet",
+       "خزانة الدهانات"
+      ]
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Type the {} that stands on the rack.",
+      "اكتب {} المكتوب على الرف."
+     ],
+     [
+      "field:location_id",
+      "Choose the store or the place it is in.",
+      "اختر المخزن أو المكان الذي يقع فيه."
+     ],
+     [
+      "field:storage_category_id",
+      "A {} limits what may lie there.",
+      "تحدد {} ما يجوز وضعه هناك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The central store has a rack for the windows of Crescent Tower, a precast yard and a metal rack. Quarantine and receiving inspection are places too, but goods in them cannot be used.",
+   "في المخزن المركزي رف لنوافذ برج كريسنت وساحة للخرسانة مسبقة الصب ورف للمعادن. والحجر وفحص الاستلام أماكن أيضًا، لكن بضاعتهما لا تُستخدم."
+  ],
+  "mistakes": [
+   [
+    [
+     "A place cannot be archived",
+     "لا يمكن أرشفة مكان"
+    ],
+    [
+     "Goods still lie there. Move them first.",
+     "ما زالت فيه بضاعة. انقلها أولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "stock-routes",
+  "menu": "stock.menu_routes_config",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "stock-rules",
+   "warehouses",
+   "replenishment"
+  ],
+  "purpose": [
+   "The ways a product can reach you: bought, made or brought from another store.",
+   "الطرق التي يصل بها المنتج: شراء أو تصنيع أو نقل من مخزن آخر."
+  ],
+  "when": [
+   "Seldom. The ERP brings the usual routes.",
+   "نادرًا، فالنظام يأتي بالمسارات المعتادة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the routes",
+     "اعرف المسارات"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} says in short what the route does.",
+      "يبيّن {} باختصار ما يفعله المسار."
+     ],
+     [
+      "row:0",
+      "Press a row to see its steps.",
+      "اضغط سطرًا لرؤية خطواته."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read a route",
+     "اقرأ مسارًا"
+    ],
+    "domain": [
+     [
+      "name",
+      "ilike",
+      "Buy"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:product_selectable",
+      "When {} is on, you can choose the route on a product.",
+      "عند تفعيل {} يمكن اختيار المسار في المنتج."
+     ],
+     [
+      "field:rule_ids",
+      "These are its steps.",
+      "هذه خطواته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Gates of the sample company use the route to make them. Steel and mesh use the route to buy them.",
+   "تستخدم بوابات شركة العينة مسار التصنيع، ويستخدم الحديد والشبك مسار الشراء."
+  ],
+  "mistakes": [
+   [
+    [
+     "A product is never ordered by itself",
+     "لا يُطلب المنتج وحده أبدًا"
+    ],
+    [
+     "It has no route, or no supplier. Open the product and check its inventory tab.",
+     "ليس له مسار أو مورد. افتح المنتج وراجع تبويب المخزون."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "stock-rules",
+  "menu": "stock.menu_action_rules_form",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "stock-routes"
+  ],
+  "purpose": [
+   "The single steps of all routes.",
+   "الخطوات المفردة لكل المسارات."
+  ],
+  "when": [
+   "Only when a route does not do what you need. Ask for help before you change one.",
+   "فقط عندما لا يفعل المسار ما تحتاجه. اطلب المساعدة قبل التغيير."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the rules",
+     "اقرأ القواعد"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:action",
+      "{} says whether goods are bought, made or moved.",
+      "يبيّن {} هل تُشترى البضاعة أو تُصنع أو تُنقل."
+     ],
+     [
+      "column:route_id",
+      "{} is the route the step belongs to.",
+      "{} هو المسار الذي تتبعه الخطوة."
+     ],
+     [
+      "column:location_dest_id",
+      "{} is where the goods are needed.",
+      "{} هو مكان الحاجة إلى البضاعة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "One rule of the central store buys what is needed in JSD/Stock. Without it no purchase order would be made by itself.",
+   "تشتري إحدى قواعد المخزن المركزي ما يلزم في JSD/Stock. وبدونها لا يُنشأ أمر شراء وحده."
+  ],
+  "mistakes": [
+   [
+    [
+     "A rule was changed and nothing arrives",
+     "غُيّرت قاعدة ولم يصل شيء"
+    ],
+    [
+     "Set it back as it was. Then make a new route for the special case.",
+     "أعدها كما كانت، ثم أنشئ مسارًا جديدًا للحالة الخاصة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "storage-categories",
+  "menu": "stock.menu_storage_categoty_config",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "putaway-rules",
+   "stock-locations"
+  ],
+  "purpose": [
+   "Says how much a kind of place can hold.",
+   "يحدد ما يتسع له نوع من الأماكن."
+  ],
+  "when": [
+   "When racks may be overloaded, or when goods must lie in the dry.",
+   "عندما قد تُحمَّل الرفوف أكثر من طاقتها، أو عندما يجب حفظ البضاعة في مكان جاف."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read a category",
+     "اقرأ فئة"
+    ],
+    "domain": [],
+    "full": true,
+    "steps": [
+     [
+      "field:max_weight",
+      "{} is the most the place can carry.",
+      "{} هو أقصى ما يتحمله المكان."
+     ],
+     [
+      "field:allow_new_product",
+      "{} says whether different goods may lie together.",
+      "يبيّن {} هل يجوز وضع بضائع مختلفة معًا."
+     ],
+     [
+      "tab:product_capacity",
+      "{} limits the quantity of single products.",
+      "يحدد {} كمية منتجات معينة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has the category Covered dry storage for cement, paint and windows.",
+   "لدى شركة العينة فئة تخزين جاف مغطى للإسمنت والدهان والنوافذ."
+  ],
+  "mistakes": [
+   [
+    [
+     "The limit is not respected",
+     "لا يُحترم الحد"
+    ],
+    [
+     "The place has no category, or no putaway rule uses it.",
+     "ليس للمكان فئة، أو لا تستخدمها قاعدة وضع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "putaway-rules",
+  "menu": "stock.menu_putaway",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "stock-locations",
+   "storage-categories",
+   "receipts"
+  ],
+  "purpose": [
+   "Tells the ERP on which rack a product belongs.",
+   "يخبر النظام على أي رف يوضع المنتج."
+  ],
+  "when": [
+   "When the same goods always go to the same place.",
+   "عندما تذهب البضاعة نفسها إلى المكان نفسه دائمًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Set the rack",
+     "حدد الرف"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:location_in_id",
+      "{} is where the goods arrive.",
+      "{} هو مكان وصول البضاعة."
+     ],
+     [
+      "column:product_id",
+      "Choose a {}, or a whole category beside it.",
+      "اختر {} أو فئة كاملة بجانبه."
+     ],
+     [
+      "column:location_out_id",
+      "{} is the rack they go to.",
+      "{} هو الرف الذي تذهب إليه."
+     ],
+     [
+      "new",
+      "Press {} to add a rule.",
+      "اضغط {} لإضافة قاعدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Precast units that arrive in JSD/Stock go to the precast yard, and gates go to the metal rack. The storekeeper need not choose.",
+   "تذهب الوحدات مسبقة الصب التي تصل إلى JSD/Stock إلى ساحتها، والبوابات إلى رف المعادن، دون أن يختار أمين المخزن."
+  ],
+  "mistakes": [
+   [
+    [
+     "Goods still stay in the main place",
+     "تبقى البضاعة في المكان الرئيسي"
+    ],
+    [
+     "The rule was added after they arrived. Move them once by hand.",
+     "أُضيفت القاعدة بعد وصولها. انقلها مرة يدويًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "product-categories",
+  "menu": "stock.menu_product_category_config_stock",
+  "article": "products",
+  "person": "admin",
+  "also": [
+   "purchase.menu_product_category_config_purchase",
+   "account.menu_product_product_categories"
+  ],
+  "related": [
+   "store-products",
+   "wbs-budgets"
+  ],
+  "purpose": [
+   "Groups of products. The group decides the accounts, the cost and how a site is charged.",
+   "مجموعات المنتجات. تحدد المجموعة الحسابات والتكلفة وطريقة تحميل الموقع."
+  ],
+  "when": [
+   "When a new kind of goods begins, together with Finance.",
+   "عند بدء نوع جديد من البضاعة، بالاتفاق مع المالية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the groups",
+     "اعرف المجموعات"
+    ],
+    "steps": [
+     [
+      "column:display_name",
+      "{} shows the larger group first.",
+      "يعرض {} المجموعة الأكبر أولًا."
+     ],
+     [
+      "new",
+      "Press {} for a new group.",
+      "اضغط {} لمجموعة جديدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read a group",
+     "اقرأ مجموعة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Workshop materials"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:parent_id",
+      "A group takes its settings from {} when its own are empty.",
+      "تأخذ المجموعة إعداداتها من {} عندما تكون إعداداتها فارغة."
+     ],
+     [
+      "field:jakh_cost_type",
+      "{} says where the cost appears in a project budget.",
+      "يبيّن {} أين تظهر التكلفة في ميزانية المشروع."
+     ],
+     [
+      "field:jakh_tracking_class",
+      "{} says whether a site is charged at once or only lends the goods.",
+      "يبيّن {} هل يُحمّل الموقع فورًا أم يستعير البضاعة فقط."
+     ],
+     [
+      "tab:accounting",
+      "Finance sets {}.",
+      "تضبط المالية {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Reusable site barriers have their own group in the sample company. They are lent to a project and come back, so the project does not pay for them as material.",
+   "للحواجز القابلة لإعادة الاستخدام مجموعة خاصة في شركة العينة. تُعار للمشروع ثم تعود، فلا يدفعها كمواد."
+  ],
+  "mistakes": [
+   [
+    [
+     "The cost of a product goes to the wrong account",
+     "تكلفة منتج تذهب إلى حساب خاطئ"
+    ],
+    [
+     "The product is in the wrong group. Change the group; only new moves follow it.",
+     "المنتج في مجموعة خاطئة. غيّر المجموعة، وتتبعها الحركات الجديدة فقط."
+    ]
+   ]
+  ],
+  "setup": [
+   [
+    "Only an administrator can add or change a group.",
+    "لا يضيف المجموعات أو يغيرها إلا مدير النظام."
+   ]
+  ]
+ },
+ {
+  "key": "product-attributes",
+  "menu": "stock.menu_attribute_action",
+  "article": "products",
+  "person": "inventory_manager",
+  "also": [
+   "sale.menu_product_attribute_action",
+   "purchase.menu_product_attribute_action"
+  ],
+  "related": [
+   "store-products"
+  ],
+  "purpose": [
+   "Qualities in which the variants of one product differ, such as size or colour.",
+   "الخصائص التي تختلف فيها أشكال المنتج الواحد، مثل المقاس أو اللون."
+  ],
+  "when": [
+   "When one product comes in many sizes and you do not want to enter each by itself.",
+   "عندما يأتي المنتج بمقاسات كثيرة ولا تريد إدخال كل منها."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the attributes",
+     "اعرف الخصائص"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the quality.",
+      "{} هو الخاصية."
+     ],
+     [
+      "column:create_variant",
+      "{} says whether each choice becomes its own product.",
+      "يبيّن {} هل يصبح كل خيار منتجًا مستقلًا."
+     ],
+     [
+      "row:0",
+      "Press a row to see its choices.",
+      "اضغط سطرًا لرؤية خياراتها."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Add choices",
+     "أضف خيارات"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Size"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:value_ids",
+      "Add a line for each choice.",
+      "أضف سطرًا لكل خيار."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has five: brand, size, colour, material and pattern. A safety boot with ten sizes is then one product with ten variants.",
+   "لدى شركة العينة خمس خصائص: العلامة والمقاس واللون والمادة والنقش. فحذاء السلامة بعشرة مقاسات منتج واحد بعشرة أشكال."
+  ],
+  "mistakes": [
+   [
+    [
+     "Far too many variants appeared",
+     "ظهرت أشكال كثيرة جدًا"
+    ],
+    [
+     "Three attributes with ten choices each make a thousand variants. Use fewer attributes.",
+     "ثلاث خصائص بعشرة خيارات لكل منها تعطي ألف شكل. استخدم خصائص أقل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "units",
+  "menu": "stock.menu_stock_uom_form_action",
+  "article": "products",
+  "person": "admin",
+  "also": [
+   "purchase.menu_purchase_uom_form_action"
+  ],
+  "related": [
+   "store-products",
+   "package-types"
+  ],
+  "purpose": [
+   "Units and packs, and how many of one make another.",
+   "الوحدات والعبوات، وكم من إحداها يساوي الأخرى."
+  ],
+  "when": [
+   "When you buy in one unit and use another, such as rolls and square metres.",
+   "عندما تشتري بوحدة وتستخدم أخرى، مثل اللفات والأمتار المربعة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the units",
+     "اعرف الوحدات"
+    ],
+    "steps": [
+     [
+      "column:relative_factor",
+      "{} and {column:relative_uom_id} say what one unit is made of.",
+      "يبيّن {} و{column:relative_uom_id} مما تتكون الوحدة."
+     ],
+     [
+      "new",
+      "Press {} to add a unit.",
+      "اضغط {} لإضافة وحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "If a bag is entered as 50 kg, you can order 10 bags and issue 25 kg. The ERP works out the rest.",
+   "إذا أُدخل الكيس كـ50 كغ يمكنك طلب 10 أكياس وصرف 25 كغ، ويحسب النظام الباقي."
+  ],
+  "mistakes": [
+   [
+    [
+     "A unit was entered with the wrong number",
+     "أُدخلت وحدة برقم خاطئ"
+    ],
+    [
+     "When it is in use, make a new unit and archive the wrong one. Old documents keep the old number.",
+     "إن كانت مستخدمة فأنشئ وحدة جديدة وأرشف الخاطئة. وتحتفظ المستندات القديمة بالرقم القديم."
+    ]
+   ]
+  ],
+  "setup": [
+   [
+    "Only an administrator can add a unit.",
+    "لا يضيف الوحدات إلا مدير النظام."
+   ]
+  ]
+ },
+ {
+  "key": "package-types",
+  "menu": "stock.menu_packaging_types",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "packages",
+   "storage-categories"
+  ],
+  "purpose": [
+   "Kinds of boxes and pallets with their size and weight.",
+   "أنواع الصناديق والمنصات مع مقاسها ووزنها."
+  ],
+  "when": [
+   "When you use packages and want to know how many fit on a rack.",
+   "عندما تستخدم الطرود وتريد معرفة كم يتسع الرف."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read a type",
+     "اقرأ نوعًا"
+    ],
+    "domain": [],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "{} is what the storekeeper chooses.",
+      "{} هو ما يختاره أمين المخزن."
+     ],
+     [
+      "field:barcode",
+      "{} is printed on the label, so that the type can be scanned.",
+      "يُطبع {} على الملصق ليُمسح النوع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses one type, the standard material pallet.",
+   "تستخدم شركة العينة نوعًا واحدًا هو منصة المواد القياسية."
+  ],
+  "mistakes": [
+   [
+    [
+     "The size is not printed on the label",
+     "لا يُطبع المقاس على الملصق"
+    ],
+    [
+     "It is empty here. Enter length, width and height.",
+     "هو فارغ هنا. أدخل الطول والعرض والارتفاع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "material-request-analysis",
+  "menu": "jakh_operations.menu_material_request_analysis",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "material-requests",
+   "material-budget-use"
+  ],
+  "purpose": [
+   "Compares what the sites asked for with what they received.",
+   "يقارن ما طلبته المواقع بما استلمته."
+  ],
+  "when": [
+   "Every month, to see which site waits and which material is short.",
+   "كل شهر لمعرفة الموقع المنتظر والمادة الناقصة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare the sites",
+     "قارن المواقع"
+    ],
+    "width": 1500,
+    "height": 850,
+    "keep": 240,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "Each row is a material and each column a project.",
+      "كل سطر مادة وكل عمود مشروع."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "Press a number to see its requests.",
+      "اضغط رقمًا لرؤية طلباته."
+     ],
+     [
+      "view:list",
+      "Press {} to see all requests in rows.",
+      "اضغط {} لرؤية كل الطلبات في أسطر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Palm Crest Villas waits for 189 m³ of concrete and 586 m² of tiles. No other question is more urgent for its storekeeper.",
+   "تنتظر فلل بالم كرست 189 مترًا مكعبًا من الخرسانة و586 مترًا مربعًا من البلاط، وهذا أهم ما يسأل عنه أمين مخزنها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The total mixes units",
+     "المجموع يخلط الوحدات"
+    ],
+    [
+     "Split the table by product before you compare.",
+     "قسّم الجدول حسب المنتج قبل المقارنة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "material-budget-use",
+  "menu": "jakh_operations.menu_material_use",
+  "article": "stores",
+  "person": "inventory_manager",
+  "related": [
+   "material-plans",
+   "budget-cost-types",
+   "material-requests"
+  ],
+  "purpose": [
+   "Compares the material in the budget with what the store issued.",
+   "يقارن المواد في الميزانية بما صرفه المخزن."
+  ],
+  "when": [
+   "Before you issue a large quantity, and at the end of a work part.",
+   "قبل صرف كمية كبيرة، وعند انتهاء جزء من العمل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what is used",
+     "اعرف ما استُخدم"
+    ],
+    "click": [
+     "css:.o_searchview_dropdown_toggler",
+     "css:.o-dropdown--menu .o_menu_item, .o_search_bar_menu .o_menu_item"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:product_id",
+      "Give each budget line its {}. Without it nothing can be compared.",
+      "أعطِ كل سطر ميزانية {}. وبدونه لا تمكن المقارنة."
+     ],
+     [
+      "column:quantity",
+      "{} is what the budget allows.",
+      "{} هي ما تسمح به الميزانية."
+     ],
+     [
+      "column:issued_quantity",
+      "{} is what left the store.",
+      "{} هو ما خرج من المخزن."
+     ],
+     [
+      "column:usage_percent",
+      "Above 100 in {} means that more was used than planned.",
+      "فوق 100 في {} يعني استخدام أكثر من المخطط."
+     ]
+    ],
+    "fill": [
+     [
+      "key",
+      "Escape"
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The budget of Crescent Tower allows 850 windows and 6 are issued. That is less than one percent, because the installation has only begun.",
+   "تسمح ميزانية برج كريسنت بـ850 نافذة وصُرف منها 6. أي أقل من واحد بالمئة لأن التركيب بدأ للتو."
+  ],
+  "mistakes": [
+   [
+    [
+     "Most lines show nothing",
+     "معظم الأسطر فارغة"
+    ],
+    [
+     "Their product is empty. The project manager or the buyer chooses it here.",
+     "منتجها فارغ. يختاره مدير المشروع أو المشتري هنا."
+    ]
+   ]
+  ]
+ }
+]

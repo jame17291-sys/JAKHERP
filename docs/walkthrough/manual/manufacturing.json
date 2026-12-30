@@ -479,6 +479,9 @@
      "اطلب من أمين المخزن إعادته عبر جرد مع ملاحظة."
     ]
    ]
+  ],
+  "also": [
+   "stock.menu_stock_scrap"
   ]
  },
  {
@@ -517,8 +520,8 @@
      ]
     ],
     "tip": [
-     "Products are added by the people who manage products, such as the inventory manager. Ask them for a new one.",
-     "يضيف المنتجات من يدير المنتجات، مثل مدير المخزون. اطلب منه المنتج الجديد."
+     "Today only an administrator can add products. Ask them for a new one.",
+     "حاليًا لا يضيف المنتجات إلا مدير النظام. اطلب منه المنتج الجديد."
     ]
    },
    {
@@ -816,6 +819,9 @@
      "ابحث عن رقم أطول، فقد تنتهي وحدات الأمر الواحد بـ -001 و-002. وللدفعة المقسومة رقم جديد أيضًا."
     ]
    ]
+  ],
+  "also": [
+   "stock.menu_action_production_lot_form"
   ]
  },
  {

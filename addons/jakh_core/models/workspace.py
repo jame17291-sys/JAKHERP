@@ -360,6 +360,11 @@ _ARABIC_MENU_DEFAULTS = {
     'sale.sales_team_config': ('Teams', 'الفرق'),
     'spreadsheet_dashboard.spreadsheet_dashboard_group_menu_configuration_sections': ('Sections', 'الأقسام'),
     'spreadsheet_dashboard.spreadsheet_dashboard_share_menu_configuration_share_links': ('Share links', 'روابط المشاركة'),
+    'stock.menu_valuation': ('Stock by location', 'المخزون حسب المكان'),
+    'stock.stock_picking_batch_menu': ('Batch transfers', 'عمليات النقل المجمّعة'),
+    'stock.menu_stock_jobs': ('Jobs', 'المهام'),
+    'sale.menu_service_material': ('Services & material', 'الخدمات والمواد'),
+    'account.menu_action_rounding_form_view': ('Rounding methods', 'طرق التقريب'),
     'account.menu_finance': ('الفوترة', 'المالية والمحاسبة'),
 }
 
