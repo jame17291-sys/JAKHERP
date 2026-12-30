@@ -323,7 +323,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - R38 retains R37's main JS and stylesheet and reads its parent image from R37's receipts (`accepted_parent` in
   `deploy/release/website_release_r38.py`). Before the release after R38, retain R38's main JS and stylesheet.
 
-## Solutions merged into Platform, one Help page, plainer main pages, four counted steps (owner, 29 December 2026; prepared as website release R39, not live until the owner runs it)
+## Solutions merged into Platform, one Help page, plainer main pages, four counted steps (owner, 29 December 2026; prepared as website release R39, seen live on 30 December 2026)
 - Owner, "Yes" to changes 8 and 9 of the website review: "merge Solutions into Platform, move the help articles to one page and rewrite the
   main pages in plainer words" and "count tours opened, videos played, forms started and forms sent, with no names or cookies".
 - 72 pages, 182 redirects. `/en|ar/solutions/` forwards to Platform; the five workflow pages keep their `/solutions/<name>/` addresses
@@ -341,3 +341,11 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
   its container, so each release from R39 on must save the totals first (`keeping_steps` in `deploy/release/website_release_r39.py`).
 - R39 retains R38's main JS and stylesheet (the vendor chunk was already retained) and reads its parent image from R38's receipts. Before the
   release after R39, retain R39's main JS, stylesheet and vendor chunk.
+
+## Starting server size (owner, 29 December 2026; prepared as website release R40, not live until the owner runs it)
+- The Pricing page's reference server is 4 vCPU and 16 GB memory (Google `e2-standard-4`) with a 100 GB SSD, for up to 100 users, in both
+  languages. This replaces the 2 vCPU / 8 GB / 50 GB of 15 December 2026. Do not call it the demo's size: the demo server is smaller.
+- `deploy/CUSTOMER-SERVER-RUNBOOK.md` creates the same size; change both together (`tests/test_website_r40.py` checks both). No hosting
+  prices on the website.
+- R40 retains R39's main JS, stylesheet and vendor chunk and reads its parent image from R39's receipts. Only the two Pricing pages' text
+  changes. Before the release after R40, retain R40's main JS.
