@@ -10,7 +10,7 @@ calculated. Only the UAE calendar is used; there is no other country here.
 The working week follows the UAE's Saturday-Sunday weekend: offices work Monday
 to Friday and construction sites also work on Saturday.
 """
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
 
 # (first day, last day, occasion), as announced for the private sector.
 PUBLIC_HOLIDAYS = [
@@ -61,6 +61,17 @@ def working_day(day, back=0, six_day=False):
         while not is_working_day(day, six_day):
             day -= timedelta(days=1)
     return day
+
+
+def working_moment(today, days_ago, hour, after=None):
+    """The hour of a sample step `days_ago` days before `today`, on the latest working day; 0 is today itself.
+
+    Weekends and holidays move a step back, which can put two steps on one day. `after` is the earliest moment the
+    ERP allows the step, such as the end of curing: then it waits for the next working day."""
+    moment = datetime.combine(working_day(today - timedelta(days=days_ago)) if days_ago else today, time(hour))
+    while after and (moment < after or not is_working_day(moment.date())):
+        moment += timedelta(days=1)
+    return moment
 
 
 def working_days(start, count, six_day=False):
