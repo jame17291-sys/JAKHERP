@@ -7,7 +7,7 @@ started=$SECONDS
 "$@" 2>&1 | tee work/stage.log
 status=${PIPESTATUS[0]}
 kind=$([ "$status" = 0 ] && echo notice || echo error)
-tail -n "$([ "$status" = 0 ] && echo 25 || echo 45)" work/stage.log | tail -c 6000 | python3 -c '
+tail -n "$([ "$status" = 0 ] && echo 60 || echo 45)" work/stage.log | tail -c 30000 | python3 -c '
 import sys
 text = sys.stdin.read().replace("%", "%25").replace("\r", "").replace("\n", "%0A")
 print("::%s title=%s::%s" % (sys.argv[1], sys.argv[2], text))' "$kind" "$name ($((SECONDS - started)) s)"

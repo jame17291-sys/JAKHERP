@@ -13,9 +13,11 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           image-level facts on this host (built by customer_image.py, prepared by
           host.py ship-import), and the system runs that image with this checkout's
           launcher; every container, volume, network and configuration name is free;
-          the record's network ranges are unused; disk and memory headroom
+          the record's network ranges are unused; disk and memory headroom; and which
+          row of server_size.py a server of its own gets (too small a server is refused)
   create  secrets (owner-only files), the database network, PostgreSQL with this
-          system's own cluster secret, a restricted role and an empty database, the
+          system's own cluster secret, a restricted role, an empty database and, on a
+          server of its own, the memory settings for the server's size, the
           data volume (owned by the application user) and the private serving
           configuration
   init    empty database only: install the base system with English and Arabic; set the
@@ -26,8 +28,9 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           email) and invitation-only sign-up; write the enrolment marker
   facts   the launcher facts for this system: the release's image-level facts plus
           this system's database, owner, company, configuration and marker
-  serve   the sandboxed PDF service and the ERP (workers) through the launcher guard,
-          a login check inside the container and a restart check
+  serve   the sandboxed PDF service and the ERP (with the workers of the size create
+          recorded; a release keeps them) through the launcher guard, a login check
+          inside the container and a restart check
   route   no downtime: the gateway entry for this system's address. Installs this
           checkout's gateway/nginx.conf, which must be exactly the live file plus this
           system's generated entry (deploy/release/gateway_config.py), then nginx -t,

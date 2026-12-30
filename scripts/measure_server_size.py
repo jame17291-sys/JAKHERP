@@ -359,15 +359,18 @@ class Printer(threading.Thread):
         super().__init__(daemon=True)
         self.client, self.project, self.stopped, self.times, self.failed = client, project, threading.Event(), [], ''
 
+    def once(self):
+        report = json.loads(self.client.call('jakh.construction.report', 'create', [{'project_id': self.project}]))['result']
+        data = self.client.http('GET', '/report/pdf/jakh_operations.report_construction_control/%s' % (
+            report[0] if isinstance(report, list) else report))
+        if not data.startswith(b'%PDF-'):
+            raise Failed('no PDF came back')
+
     def run(self):
         while not self.stopped.is_set():
             began = time.monotonic()
             try:
-                report = json.loads(self.client.call('jakh.construction.report', 'create', [{'project_id': self.project}]))['result']
-                data = self.client.http('GET', '/report/pdf/jakh_operations.report_construction_control/%s' % (
-                    report[0] if isinstance(report, list) else report))
-                if not data.startswith(b'%PDF-'):
-                    raise Failed('no PDF came back')
+                self.once()
                 self.times.append(time.monotonic() - began)
             except (Failed, OSError, http.client.HTTPException) as error:
                 self.failed = str(error)[:200]
@@ -481,7 +484,8 @@ def start(tenant, workers, size, launcher, facts, image):
 def sample_ids(tenant):
     def ids(query):
         return [int(value) for value in tenant.db_sql(query).split()]
-    return {'tasks': ids('select id from project_task order by md5(id::text) limit 3000'),
+    # A task without a project is somebody's private to-do, which nobody else may open.
+    return {'tasks': ids('select id from project_task where project_id is not null order by md5(id::text) limit 3000'),
             'orders': ids('select id from purchase_order order by md5(id::text) limit 3000'),
             'projects': ids('select project_id from project_task where project_id is not null group by 1 order by 1'),
             'partners': ids("select id from res_partner where email like 'supplier-%' order by 1"),
@@ -530,17 +534,19 @@ def measure(tenant, address, clients, owner, ids, args, seed):
     return result
 
 
+EXPORTED = ['id', 'name', 'project_id/name', 'stage_id/name', 'user_ids/name', 'date_deadline', 'description', 'priority']
+
+
 def heavy(tenant, address, clients, ids, count):
     """`count` users exporting 20,000 tasks each at the same moment."""
     containers = {'app': tenant.app_name(), 'db': tenant.RECORD['db_container'], 'pdf': tenant.pdf_name()}
-    rows = [int(value) for value in tenant.db_sql('select id from project_task order by id limit 20000').split()]
-    fields = ['id', 'name', 'project_id/name', 'stage_id/name', 'user_ids/name', 'date_deadline', 'description', 'priority']
+    rows = [int(value) for value in tenant.db_sql('select id from project_task where project_id is not null order by id limit 20000').split()]
     failures, times = [], []
 
     def export(client):
         began = time.monotonic()
         try:
-            client.call('project.task', 'export_data', rows, fields)
+            client.call('project.task', 'export_data', rows, EXPORTED)
             times.append(round(time.monotonic() - began, 1))
         except (Failed, OSError, http.client.HTTPException) as error:
             failures.append(str(error)[:200])
@@ -564,6 +570,13 @@ def heavy(tenant, address, clients, ids, count):
     watcher.join()
     return {'exports': count, 'seconds': times, 'failures': failures, 'process_rss_mb_peak': peak[0], 'process_virtual_mb_peak': peak[1],
             **usage.finish()}
+
+
+def connected(address, client):
+    channels = notifications(address, [client])
+    if not channels:
+        raise Failed('the notification connection was refused')
+    channels[0].close()
 
 
 def probe(client, ids):
@@ -593,6 +606,12 @@ def stage_run(args):
     clients, owner = sign_in(tenant, address)
     ids = sample_ids(tenant)
     alone, broken = probe(clients[0], ids)
+    for name, check in (('print', Printer(owner, ids['projects'][0]).once), ('notifications', lambda: connected(address, clients[0])),
+                        ('export', lambda: clients[0].call('project.task', 'export_data', ids['tasks'][:20], EXPORTED))):
+        try:
+            check()
+        except (Failed, OSError, http.client.HTTPException) as error:
+            broken[name] = str(error)[:300]
     if broken:
         sys.exit('These actions do not work, so the load would not be the intended one: ' + json.dumps(broken, indent=1))
     result = {'cpus': os.cpu_count(), 'memory_total_gb': round(tenant.memory_kib('MemTotal') / 1024 ** 2, 1), 'users': args.users,
@@ -612,7 +631,21 @@ def stage_run(args):
             client.address = address
         result['heavy'] = {'configuration': text, **heavy(tenant, address, clients, ids, args.heavy)}
     Path(args.output).write_text(json.dumps(result, indent=1) + '\n')
+    print(json.dumps({key: result[key] for key in ('cpus', 'memory_total_gb', 'users', 'think_s', 'seconds', 'alone_ms')}))
+    for row in result['rounds']:
+        print('%s round %d %s' % (row['configuration'], row['round'], json.dumps(details(row))))
+    print(json.dumps(result.get('heavy')))
     print(table(result))
+
+
+def details(row):
+    """What one round used, short enough for a log: CPU, memory and connections at pace, then at capacity."""
+    keys = ('cpus_used', 'memory_mb', 'server_available_gb_min', 'connections_max', 'connections_active_max', 'connections_one_process_max',
+            'erp_process_rss_mb_max', 'erp_process_virtual_mb_max')
+    return {'pace': {**{key: row['pace'][key] for key in keys}, **{key: row['pace'][key] for key in (
+                'notification_connections', 'pdfs', 'pdf_median_s', 'pdf_failed')}},
+            'capacity': {key: row['capacity'][key] for key in keys},
+            'shared_buffers_hit': row['shared_buffers_hit'], 'temporary_files_mb': row['temporary_files_mb']}
 
 
 def table(result):

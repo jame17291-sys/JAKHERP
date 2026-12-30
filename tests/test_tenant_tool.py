@@ -147,9 +147,10 @@ class TenantTool(unittest.TestCase):
         done = release.read_receipt('plan')
         self.assertEqual((done['tenant'], done['image'], done['hostname']), ('atlas', self.image, 'atlas.jakh.net'))
 
-    def created(self):
+    def created(self, size=None, answers=None):
         self.select()
         tenant.receipt('plan', {})
+        answers = answers or (size['postgres'] if size else {})
         calls = []
 
         def fake_run(*args, **kwargs):
@@ -166,13 +167,59 @@ class TenantTool(unittest.TestCase):
                 return 'f|f|f'
             if 'datdba' in text:
                 return 'jakh_atlas_app'
+            if args[-1].startswith('show '):
+                return answers[args[-1][len('show '):]]
             return ''
-        with mock.patch.multiple(tenant, run=fake_run, out=fake_out), \
+        with mock.patch.multiple(tenant, run=fake_run, out=fake_out, host_size=lambda: size), \
                 mock.patch.multiple(release, exists=lambda name: False, running=lambda name: True,
                                     inspect=lambda name: {'Image': 'sha256:' + 'e' * 64}), \
                 redirect_stdout(io.StringIO()):
             tenant.stage_create(None)
         return calls
+
+    def database_command(self, calls):
+        return next(call for call in calls if '--name' in call and 'jakh-atlas-db' in call)
+
+    def test_create_starts_postgresql_with_the_servers_size_and_records_it(self):
+        size = tenant.server_size.SIZES[1]
+        db = self.database_command(self.created(size))
+        settings = db[db.index('/deploy/db-entrypoint.sh') + 1:]
+        self.assertEqual(settings, [part for name, value in size['postgres'].items() for part in ('-c', name + '=' + value)])
+        self.assertEqual((db[db.index('--shm-size') + 1], db[db.index('--stop-timeout') + 1]), ('1g', '60'))
+        self.assertEqual(release.read_receipt('create')['server_size'], size, 'serve reads its workers from here')
+
+    def test_create_stops_when_postgresql_does_not_run_with_the_settings(self):
+        size = tenant.server_size.SIZES[0]
+        with self.assertRaisesRegex(release.Stop, 'does not run with shared_buffers = '):
+            self.created(size, answers=dict(size['postgres'], shared_buffers='128MB'))
+        self.assertFalse((self.home / '.jakh-tenants/atlas/create.receipt.json').exists())
+
+    def test_beside_another_system_postgresql_starts_exactly_as_before(self):
+        # jakh.net's server: its own record and atlas share it, so no row may claim the whole server.
+        self.select()
+        self.assertIsNone(tenant.host_size(), 'never reads the server')
+        db = self.database_command(self.created())
+        self.assertEqual(db[-1], '/deploy/db-entrypoint.sh', 'no settings: PostgreSQL keeps its defaults')
+        self.assertNotIn('--shm-size', db)
+        self.assertNotIn('--stop-timeout', db)
+        self.assertIsNone(release.read_receipt('create')['server_size'])
+
+    def test_a_server_of_its_own_follows_its_size_and_one_too_small_is_refused(self):
+        self.select()
+        here = [dict(atlas_record(), host='customer-vm')]
+
+        def on(cpus, memory_gib):
+            with mock.patch.multiple(tenant, on_host=lambda: here, memory_kib=lambda key: int(memory_gib * 1024 ** 2)), \
+                    mock.patch.object(tenant.os, 'cpu_count', return_value=cpus):
+                return tenant.host_size()
+        self.assertEqual(on(4, 15.6)['name'], '4 vCPU / 16 GB')
+        self.assertEqual(on(2, 7.8)['name'], '2 vCPU / 8 GB')
+        with self.assertRaisesRegex(release.Stop, r'2 vCPU, 3\.8 GB memory\) is smaller than the smallest size'):
+            on(2, 3.8)
+
+    def test_the_database_start_script_hands_the_settings_to_postgresql(self):
+        script = (ROOT / 'deploy/db-entrypoint.sh').read_text()
+        self.assertTrue(script.endswith('\nexec /usr/local/bin/docker-entrypoint.sh postgres "$@"\n'))
 
     def test_create_builds_the_database_with_its_own_secrets_and_a_private_configuration(self):
         calls = self.created()
@@ -353,10 +400,20 @@ class TenantTool(unittest.TestCase):
             self.assertNotIn('x' * 40, str(stopped.exception))
 
     def test_serve_starts_the_pdf_service_and_a_multi_process_erp_and_checks_login_and_restart(self):
+        self.served_with(None, release.WORKERS)
+
+    def test_serve_uses_the_workers_of_the_size_create_started_postgresql_for(self):
+        for size in tenant.server_size.SIZES:
+            with self.subTest(size=size['name']):
+                self.served_with(size, size['workers'])
+                shutil.rmtree(self.home / '.jakh-tenants')
+
+    def served_with(self, size, workers):
         self.select()
         root = self.home / '.jakh-tenants/atlas'
         root.mkdir(parents=True)
         release.receipt('facts', {})
+        release.receipt('create', {'server_size': size})
         (root / 'launcher-facts.private.json').write_text(json.dumps({'candidate_image_id': self.image, 'release': 'r7'}))
         steps = mock.Mock()
         steps.restart_check.return_value = (True, '')
@@ -369,8 +426,9 @@ class TenantTool(unittest.TestCase):
         self.assertEqual(steps.start_pdf.call_args.args, ('jakh-pdf-atlas', self.image, 'jakh-atlas-pdf-net'))
         args, kwargs = steps.run_app.call_args
         self.assertEqual(args[:4], ('jakh-atlas-live', self.image, 'jakh-atlas-db-net', 'jakh-atlas-data'))
-        self.assertEqual((kwargs['aliases'], kwargs['workers'], kwargs['pdf']), (['app-atlas', None], release.WORKERS, True))
+        self.assertEqual((kwargs['aliases'], kwargs['workers'], kwargs['pdf']), (['app-atlas', None], workers, True))
         state = json.loads((root / 'state.json').read_text())
+        self.assertEqual(state['workers'], workers, 'the next release starts with the same workers')
         self.assertEqual((state['app'], state['pdf'], state['image']), ('jakh-atlas-live', 'jakh-pdf-atlas', self.image))
         self.assertEqual(set(state), set(tenant.STATE_KEYS), 'a release reads everything it needs from state.json')
         self.assertEqual((state['facts'], state['release_folder']), (str(root / 'launcher-facts.private.json'), tenant.RELEASE_FOLDER))
@@ -690,7 +748,7 @@ class TenantTool(unittest.TestCase):
         self.select()
         here = [dict(atlas_record(), host='customer-vm', website_container=None, website_enquiries=False)]
         common = dict(volume_exists=lambda name: False, network_exists=lambda name: False, memory_available_gb=lambda: 6.0,
-                      on_host=lambda: here)
+                      on_host=lambda: here, host_size=lambda: tenant.server_size.SIZES[1])
         images = []
 
         def fake_run(*args, **kwargs):
@@ -705,6 +763,7 @@ class TenantTool(unittest.TestCase):
                 mock.patch.multiple(release, **patches), redirect_stdout(io.StringIO()):
             tenant.stage_plan(None)
         self.assertEqual(release.read_receipt('plan')['image'], self.image)
+        self.assertEqual(release.read_receipt('plan')['server_size'], '4 vCPU / 16 GB')
 
     def test_on_a_customer_server_route_uses_the_customer_base_and_checks_no_jakh_net(self):
         here = [dict(atlas_record(), host='customer-vm', website_container=None, website_enquiries=False)]
@@ -731,7 +790,7 @@ class TenantTool(unittest.TestCase):
 
     # ------------------------------------------------------------ a release of a served system
 
-    def served(self, previous=None, **target_changes):
+    def served(self, previous=None, workers=3, **target_changes):
         """atlas runs r5 (its state.json); the host holds the release this checkout belongs to."""
         self.select()
         root = self.home / '.jakh-tenants/atlas'
@@ -744,7 +803,7 @@ class TenantTool(unittest.TestCase):
         path.write_text(json.dumps(facts))
         current = {'app': 'jakh-atlas-live', 'pdf': 'jakh-pdf-atlas', 'image': OLD, 'release': facts['release'],
                    'release_folder': 'maintenance-20261022-r5', 'facts': str(path), 'launcher': str(root / 'promoted_launcher.py'),
-                   'facts_sha256': release.file_sha(path), 'workers': 3, **({'previous': previous} if previous else {})}
+                   'facts_sha256': release.file_sha(path), 'workers': workers, **({'previous': previous} if previous else {})}
         tenant.write_state(current)
         return current, target
 
@@ -942,8 +1001,8 @@ class TenantTool(unittest.TestCase):
         self.assertEqual(commands[-4:], [['docker', 'update', '--restart', 'unless-stopped', 'jakh-pdf-atlas'], ['docker', 'start', 'jakh-pdf-atlas'],
                                          ['docker', 'update', '--restart', 'unless-stopped', 'jakh-atlas-live'], ['docker', 'start', 'jakh-atlas-live']])
 
-    def cut_over(self, results, previous=None, backup=None, commands=None, selected=None):
-        current, target = self.served(previous=previous)
+    def cut_over(self, results, previous=None, backup=None, commands=None, selected=None, workers=3):
+        current, target = self.served(previous=previous, workers=workers)
         root = self.release_root()
         release.receipt('release-rehearse', {'passed': True, 'from_facts_sha256': current['facts_sha256'], 'to_image': self.image,
                                              'update': ['jakh_core'], 'install': [],
@@ -1006,6 +1065,12 @@ class TenantTool(unittest.TestCase):
         done = release.read_receipt('release-cutover')
         self.assertEqual((done['rollback_point'], done['previous_kept_stopped']), (str(final), ['jakh-atlas-live', 'jakh-pdf-atlas']))
         self.assertTrue(done['results']['login_through_gateway'])
+
+    def test_a_release_keeps_the_workers_postgresql_was_started_for(self):
+        workers = tenant.server_size.SIZES[1]['workers']
+        _current, _root, _older, steps, _commands = self.cut_over({'login': True}, workers=workers)
+        self.assertEqual(steps.run_app.call_args.kwargs['workers'], workers)
+        self.assertEqual(json.loads((self.home / '.jakh-tenants/atlas/state.json').read_text())['workers'], workers)
 
     def test_a_failed_cutover_changes_no_state_and_says_to_roll_back(self):
         with self.assertRaisesRegex(release.Stop, r'Checks failed after the cut-over \(pdf_through_service\): run release-rollback'):

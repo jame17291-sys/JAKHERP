@@ -7,6 +7,7 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('jakh_customer_launcher', ROOT / 'deploy/release/customer_launcher.py')
@@ -113,10 +114,19 @@ class CustomerLauncher(unittest.TestCase):
         self.assertEqual(multi[1], str(root / 'vendor/jakh-erp'))
         self.assertEqual(multi[multi.index('--gevent-port') + 1], '8072')
         self.assertIn('--proxy-mode', multi)
+        # jakh.net's demo runs this launcher too (demo_release.py): its start command stays what the
+        # launcher before it gave, whatever server_size.py says about customers' own servers.
+        spec = importlib.util.spec_from_file_location('jakh_launcher_before', ROOT / 'deploy/release/promoted_launcher.py')
+        before = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(before)
+        for workers in (2, 3, 4):
+            args = SimpleNamespace(config='/run/control/clone.conf', cron_threads=1, workers=workers)
+            self.assertIn(workers, launcher.WORKER_CHOICES)
+            with mock.patch.object(before, 'entry_script', launcher.entry_script):
+                self.assertEqual(launcher.serve_command(facts, args), before.serve_command(facts, args))
         (root / 'vendor/jakh-erp').write_bytes(launcher.ENTRY_TEXT.replace(b'main()', b'other()'))
         with self.assertRaises(launcher.Hold):
             launcher.serve_command(facts, SimpleNamespace(config='/run/control/clone.conf', cron_threads=1, workers=3))
-        self.assertEqual(launcher.WORKER_CHOICES, (0, 2, 3, 4))
 
     def test_the_owner_is_the_records_email_in_its_legal_entity(self):
         facts = {'owner_uid': 2, 'company_id': 1, 'owner_login': 'owner@customer.example'}
