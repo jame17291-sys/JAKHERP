@@ -373,7 +373,7 @@ class Scrap(models.Model):
         refuse_read_only(self.env)
         lock_records(row.release_id, touch=True)
         earlier = row.shortage_id
-        if earlier and earlier.state != 'cancelled':
+        if earlier and not earlier._jakh_may_buy_again():
             return form_action(self.env['jakh.purchase.request'].browse(earlier.id))
         if row.state != 'posted' or row.kind != 'component' or row.release_id.state != row.release_id._open_stage():
             raise UserError(_('Post the scrapped component before buying it again.'))
@@ -491,12 +491,12 @@ class ScrappedRelease(models.Model):
         return self._outstanding(product, self._requisitions())
 
     def _outstanding(self, product, requests):
-        """Ordered on these requisitions and not yet received, in the product's stock unit."""
+        """Ordered on these requisitions and still expected, in the product's stock unit."""
         total = 0
         for line in requests.filtered(lambda request: request.state != 'cancelled').line_ids:
             if line.product_id == product:
                 bought = line.request_id.purchase_order_id.order_line.filtered(lambda item: item.jakh_request_line_id == line)
-                got = sum(item.uom_id._compute_quantity(item.qty_received, product.uom_id, round=False) for item in bought)
+                got = sum(item.uom_id._compute_quantity(item.qty_received + item.jakh_closed_quantity, product.uom_id, round=False) for item in bought)
                 total += max(0, line.uom_id._compute_quantity(line.quantity, product.uom_id, round=False) - got)
         return total
 

@@ -207,7 +207,7 @@ class MaterialRequest(models.Model):
     def action_prepare_shortage(self):
         require_role(self.env, ['group_manager', 'group_procurement', 'group_project_manager'])
         self.ensure_one(); lock_records(self); self.project_id._jakh_assert_open()
-        if self.request_id:
+        if self.request_id and not (self.state == 'approved' and self.request_id._jakh_may_buy_again()):
             return form_action(self.request_id)
         if self.state != 'approved':
             raise UserError(_('Approve the site demand before preparing shortage procurement.'))

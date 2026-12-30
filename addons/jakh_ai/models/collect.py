@@ -1270,7 +1270,7 @@ class AiCollector(models.AbstractModel):
         # order without goods has no receipt at all (receipt_status stays empty).
         goods = lines.filtered(lambda line: line.product_id and line.product_id.type not in ('service', 'combo'))
         if order.state in ('purchase', 'done') and goods and self._readable(self.env['purchase.order.line'], 'qty_received', 'product_qty'):
-            facts['received_in_full'] = all(line.qty_received >= line.product_qty - 1e-6 for line in goods)
+            facts['received_in_full'] = all(line.qty_received >= line._jakh_expected_quantity() - 1e-6 for line in goods)
         else:
             facts['received_in_full'] = None
         financial = self.env.user.has_group('jakh_core.group_financial')

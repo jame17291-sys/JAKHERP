@@ -1,0 +1,29 @@
+<odoo>
+  <record id="activity_order_rest" model="mail.activity.type"><field name="name">Order not fully delivered</field><field name="summary">Close the rest of the order</field><field name="icon">local_shipping</field><field name="res_model">purchase.order</field><field name="delay_count">0</field></record>
+
+  <record id="order_closing_form" model="ir.ui.view"><field name="name">jakh.order.closing.form</field><field name="model">jakh.order.closing</field><field name="arch" type="xml">
+    <form string="Close the rest of the order">
+      <p>Close what the supplier will not deliver. The order, its price and its approval stay on record, and what arrived is not changed. If you still need the goods, order them again. This cannot be undone.</p>
+      <div class="alert alert-warning" role="alert" invisible="not delivery_open">A delivery is still open for these goods. It will be cancelled.</div>
+      <field name="line_ids" nolabel="1" create="0" link="0"><list create="0" edit="0" no_open="1"><field name="product_id"/><field name="product_qty" string="Ordered"/><field name="qty_received" string="Received"/><field name="jakh_rest_quantity" string="To close"/><field name="uom_id"/></list></field>
+      <group><field name="order_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="amount" invisible="not amount"/><field name="reason" required="1" placeholder="For example: the supplier has no more stock"/></group>
+      <footer><button name="action_close" type="object" string="Close the rest" class="btn-primary" data-hotkey="q"/><button special="cancel" string="Cancel" class="btn-secondary" data-hotkey="x"/></footer>
+    </form></field></record>
+
+  <record id="purchase_order_form_rest" model="ir.ui.view"><field name="name">purchase.order.form.jakh.rest</field><field name="model">purchase.order</field><field name="inherit_id" ref="purchase.purchase_order_form"/><field name="arch" type="xml">
+    <xpath expr="//header/button[@name='button_cancel']" position="before">
+      <button name="action_jakh_close_rest" type="object" string="Close the rest" invisible="not jakh_can_close_rest" groups="jakh_core.group_procurement,jakh_core.group_manager"/>
+    </xpath>
+    <xpath expr="//sheet" position="before">
+      <div class="alert alert-warning" role="alert" invisible="not jakh_rest_waiting">Part of this order did not arrive and no delivery is open for it. The project budget holds its money until purchasing closes the rest.</div>
+    </xpath>
+    <xpath expr="//field[@name='order_line']/list/field[@name='qty_received']" position="after">
+      <field name="jakh_closed_quantity" string="Closed" column_invisible="not parent.jakh_has_closed" optional="show"/>
+    </xpath>
+    <xpath expr="//sheet" position="inside"><field name="jakh_has_closed" invisible="1"/><field name="jakh_can_close_rest" invisible="1"/><field name="jakh_rest_waiting" invisible="1"/></xpath>
+  </field></record>
+
+  <record id="purchase_order_search_rest" model="ir.ui.view"><field name="name">purchase.order.search.jakh.rest</field><field name="model">purchase.order</field><field name="inherit_id" ref="purchase.purchase_order_view_search"/><field name="arch" type="xml">
+    <xpath expr="//filter[@name='not_invoiced']" position="before"><filter name="jakh_rest_waiting" string="Rest to close" domain="[('jakh_rest_waiting', '=', True)]"/></xpath>
+  </field></record>
+</odoo>

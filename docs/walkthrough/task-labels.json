@@ -132,6 +132,16 @@
     "field:date_from": "من تاريخ",
     "field:report_type": "نوع التقرير"
    },
+   "close-order-1": {
+    "button:action_jakh_close_rest": "إغلاق المتبقي",
+    "css:.o_field_widget[name=order_line] th[data-name=qty_received]": "تم الاستلام"
+   },
+   "close-order-2": {
+    "button:action_close": "إغلاق المتبقي",
+    "cell:line_ids.jakh_rest_quantity.0": "للإغلاق",
+    "field:amount": "المبلغ المحرَّر في ميزانية المشروع",
+    "field:reason": "السبب"
+   },
    "count-stock-1": {
     "button:action_apply_all": "تطبيق الكل",
     "column:inventory_diff_quantity": "الفرق",
@@ -706,6 +716,12 @@
     "التهيئة",
     "تواريخ الإقفال"
    ],
+   "close-order": [
+    "المشتريات",
+    "الشراء",
+    "الطلبات",
+    "أوامر الشراء"
+   ],
    "count-stock": [
     "المخازن والمخزون",
     "المخزون",
@@ -1116,6 +1132,16 @@
     "button:action_print_pdf": "Company-branded PDF",
     "field:date_from": "Date From",
     "field:report_type": "Report Type"
+   },
+   "close-order-1": {
+    "button:action_jakh_close_rest": "Close the rest",
+    "css:.o_field_widget[name=order_line] th[data-name=qty_received]": "Received"
+   },
+   "close-order-2": {
+    "button:action_close": "Close the rest",
+    "cell:line_ids.jakh_rest_quantity.0": "To close",
+    "field:amount": "Freed in the project budget",
+    "field:reason": "Reason"
    },
    "count-stock-1": {
     "button:action_apply_all": "Apply All",
@@ -1690,6 +1716,12 @@
     "Finance & accounting",
     "Configuration",
     "Lock dates"
+   ],
+   "close-order": [
+    "Procurement",
+    "Purchasing",
+    "Orders",
+    "Purchase orders"
    ],
    "count-stock": [
     "Stores & inventory",

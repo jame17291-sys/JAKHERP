@@ -90,6 +90,9 @@ accounting rows before and after, and change nothing when they run again:
 - `scripts/demo_people_and_contracts.py`: payroll, provisions, settlements, housing, insurance, document renewals,
   reviews, letters, notice clauses, enquiries, tenders, quotations, permits and a health check.
   It adds its own payroll, leaver and site hours, so it also works where a payroll or letters are already there.
+- `scripts/demo_order_closing.py` (30 December 2026): two orders that did not arrive in full. The rest of one is
+  closed; the other waits for purchasing, for the presenter and for the guide. A script of its own, because the two above
+  run only once on a demonstration.
 
 A coverage check lists every menu without an example, so a new screen cannot be forgotten. Every engineering limit,
 rate and permit number is marked as an example. A customer's database receives none of these records, which

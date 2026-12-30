@@ -190,7 +190,7 @@ class Replacement(models.Model):
     def action_shortage(self):
         batch = authorise(self, ['group_manager'])
         self._check_open()
-        if not self.shortage_id or batch.shortage_id.state == 'cancelled':
+        if not self.shortage_id or batch.shortage_id._jakh_may_buy_again():
             earlier = batch.shortage_id
             parts = batch.release_id._make_parts()
             orders = self.env['mrp.production'].union(part._workshop_orders() for part in parts) | batch._workshop_orders()

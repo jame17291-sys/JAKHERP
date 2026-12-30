@@ -344,7 +344,7 @@
           "Record the procurement price and cost basis using the financial fields available to the buyer. Distinguish purchase, hire and subcontract acquisitions.",
           "Submit the request; its approval checks company, scope, budget and the configured separation of duties.",
           "Release the approved request to the linked order. Inspect vendor, delivery operation, quantities, currency, taxes and dates before order confirmation.",
-          "Receive goods through stores, accept subcontract services through service entries, or manage hire through the hire-in workflow.",
+          "Receive goods through stores, accept subcontract services through service entries, or manage hire through the hire-in workflow. Goods that will not come are closed on the order with Close the rest and a reason: the budget is free again, and the order and its approval stay on record.",
           "Create and review the vendor bill separately. Compare ordered, received/accepted and billed quantities before posting or payment."
         ],
         "ar": [
@@ -352,7 +352,7 @@
           "سجّل السعر وأساس التكلفة بالحقول المالية المتاحة للمشتري، وميّز الشراء والاستئجار والتعاقد من الباطن.",
           "قدّم الطلب؛ فتتحقق الموافقة من الشركة والنطاق والميزانية وفصل المسؤوليات.",
           "أصدر الطلب المعتمد إلى الأمر المرتبط، وراجع المورد والاستلام والكميات والعملة والضرائب والتواريخ قبل التأكيد.",
-          "استلم المواد عبر المخازن، واقبل خدمات المقاول عبر مستخلصات الخدمات، وأدر الاستئجار عبر مساره.",
+          "استلم المواد عبر المخازن، واقبل خدمات المقاول عبر مستخلصات الخدمات، وأدر الاستئجار عبر مساره. وما لن يصل من المواد يُغلق على الأمر بزر «إغلاق المتبقي» مع ذكر السبب، فتتحرر الميزانية ويبقى الأمر واعتماده مسجلين.",
           "أنشئ فاتورة المورد وراجعها مستقلة، وطابق الكميات المطلوبة والمستلمة أو المقبولة والمفوترة قبل الترحيل أو السداد."
         ]
       },
@@ -412,7 +412,7 @@
       "steps": {
         "en": [
           "Open the expected incoming transfer, verify the actual products, quantities, units, lot/serial numbers and destination store, then attach delivery evidence where required.",
-          "Record discrepancies and validate only what arrived. Process the backorder decision for the remaining quantity instead of marking an incomplete delivery as complete.",
+          "Record discrepancies and validate only what arrived. Process the backorder decision for the remaining quantity instead of marking an incomplete delivery as complete. When the supplier will not deliver the rest, answer No Backorder; purchasing then closes the rest of the order.",
           "Raise a multi-product request for the correct project, WBS and BOQ/location, choosing source stock and the permitted consumption location.",
           "Review and approve the demand, resolve a shortage through procurement where needed, then prepare and validate its linked stock issue.",
           "For unused material, create a return against the original completed issue. State quantity, reason and evidence; use the review and return actions to reverse stock and job cost correctly.",
@@ -420,7 +420,7 @@
         ],
         "ar": [
           "افتح الاستلام المتوقع وراجع المنتجات والكميات والوحدات والأرقام والمخزن الفعلي، وأرفق دليل التسليم عند طلبه.",
-          "سجّل الفروق واعتمد ما وصل فقط، وعالج المتبقي كطلب مؤجل دون إكمال استلام ناقص شكلياً.",
+          "سجّل الفروق واعتمد ما وصل فقط، وعالج المتبقي كطلب مؤجل دون إكمال استلام ناقص شكلياً. وإذا كان المورد لن يورّد المتبقي فاختر «لا توجد طلبات متأخرة»، ثم تغلق المشتريات المتبقي من الأمر.",
           "أنشئ طلباً متعدد المنتجات للمشروع وبند العمل والنطاق الصحيحين، وحدد المخزن وموقع الاستهلاك المسموح.",
           "راجع الطلب واعتمده وعالج النقص عبر الشراء عند الحاجة، ثم جهّز الصرف المرتبط واعتمده.",
           "أنشئ الإرجاع من الصرف الأصلي المكتمل، مع الكمية والسبب والدليل، ثم اتبع المراجعة والإرجاع لعكس المخزون والتكلفة.",

@@ -218,7 +218,7 @@ class BatchCase(FabricationCase):
         request.action_check()
         return request
 
-    def receive(self, request):
+    def receive(self, request, share=1):
         request = request.with_user(self.manager)
         request.supplier_id = self.env['res.partner'].create(dict(name='Reinforcement supplier'))
         for line in request.line_ids:
@@ -229,9 +229,9 @@ class BatchCase(FabricationCase):
         request.purchase_order_id.button_confirm()
         moves = request.purchase_order_id.picking_ids.move_ids
         for move in moves:
-            move.write(dict(quantity=move.product_uom_qty, picked=True))
+            move.write(dict(quantity=move.product_uom_qty * share, picked=True))
         moves.move_line_ids.write(dict(lot_id=self.heat.id))
-        moves._action_done()
+        moves._action_done(cancel_backorder=share < 1)
 
     def issue_to_site(self, lots):
         self.stock.warehouse_id.int_type_id.active = True
