@@ -2235,6 +2235,262 @@
 "What is ready, and which hours stay out and why.",
 "ما هو جاهز، والساعات التي تبقى خارجًا وسبب ذلك."
 ],
+"jakh.material.plan.action_approve": [
+"Approves the plan as the basis of the budget.",
+"يعتمد الخطة أساسًا للميزانية."
+],
+"jakh.material.plan.action_submit": [
+"Sends the plan for approval.",
+"يرسل الخطة للاعتماد."
+],
+"jakh.material.plan.allocation_ids": [
+"How much each building or floor needs.",
+"ما يحتاجه كل مبنى أو طابق."
+],
+"jakh.material.plan.allowance_reason": [
+"Why this much extra is needed.",
+"سبب الحاجة إلى هذه الزيادة."
+],
+"jakh.material.plan.budget_line_id": [
+"The budget line of the material.",
+"سطر ميزانية المادة."
+],
+"jakh.material.plan.compliance_note": [
+"Where the material differs from the specification.",
+"أوجه اختلاف المادة عن المواصفة."
+],
+"jakh.material.plan.gross_quantity": [
+"Everything together: this is what you buy.",
+"المجموع كله، وهو ما تشتريه."
+],
+"jakh.material.plan.installation_ids": [
+"Where the units were installed.",
+"أماكن تركيب الوحدات."
+],
+"jakh.material.plan.itp_revision_id": [
+"The approved list of inspections.",
+"قائمة الفحوص المعتمدة."
+],
+"jakh.material.plan.manufacturer_reference": [
+"The maker and the model.",
+"الصانع والطراز."
+],
+"jakh.material.plan.method_revision_id": [
+"The approved way to install it.",
+"طريقة التركيب المعتمدة."
+],
+"jakh.material.plan.net_quantity": [
+"What the drawings need.",
+"ما تحتاجه المخططات."
+],
+"jakh.material.plan.planned_amount": [
+"Quantity times price.",
+"الكمية مضروبة في السعر."
+],
+"jakh.material.plan.rate_date": [
+"The date of that offer.",
+"تاريخ ذلك العرض."
+],
+"jakh.material.plan.rate_reference": [
+"The offer the price comes from.",
+"العرض الذي جاء منه السعر."
+],
+"jakh.material.plan.release_ids": [
+"The checks of the deliveries.",
+"فحوص التسليمات."
+],
+"jakh.material.plan.replaces_id": [
+"The approved plan that this one takes the place of.",
+"الخطة المعتمدة التي تحل هذه محلها."
+],
+"jakh.material.plan.revision_reason": [
+"What has changed since the last plan.",
+"ما تغيّر منذ الخطة السابقة."
+],
+"jakh.material.plan.spare_quantity": [
+"Pieces kept for repairs after handover.",
+"قطع تُحفظ للإصلاح بعد التسليم."
+],
+"jakh.material.plan.specification_revision_id": [
+"The specification the material must meet.",
+"المواصفة التي يجب أن تستوفيها المادة."
+],
+"jakh.material.plan.study_approved_at": [
+"When it was approved.",
+"وقت اعتماده."
+],
+"jakh.material.plan.study_approved_by": [
+"Who approved that drawing.",
+"من اعتمد ذلك المخطط."
+],
+"jakh.material.plan.study_revision_id": [
+"The drawing or list the quantity was taken from.",
+"المخطط أو القائمة التي أُخذت منها الكمية."
+],
+"jakh.material.plan.submittal_revision_id": [
+"The approval of the consultant for this material.",
+"اعتماد الاستشاري لهذه المادة."
+],
+"jakh.material.plan.unit_rate": [
+"The price of one unit.",
+"سعر الوحدة."
+],
+"jakh.material.plan.waste_percent": [
+"The allowance for breaking and cutting, in percent.",
+"نسبة السماح للكسر والقص."
+],
+"jakh.material.plan.waste_quantity": [
+"What may break or be cut off.",
+"ما قد ينكسر أو يُقص."
+],
+"jakh.material.request.action_approve": [
+"Allows the store to give the material.",
+"يسمح للمخزن بصرف المادة."
+],
+"jakh.material.request.action_make": [
+"Starts a workshop order for the missing units.",
+"يبدأ أمر ورشة للوحدات الناقصة."
+],
+"jakh.material.request.action_prepare_issue": [
+"Keeps the stock for this request and opens the issue.",
+"يحجز المخزون لهذا الطلب ويفتح الصرف."
+],
+"jakh.material.request.action_prepare_return": [
+"Starts the return of unused material.",
+"يبدأ إرجاع المادة غير المستخدمة."
+],
+"jakh.material.request.action_prepare_shortage": [
+"Makes a purchase requisition for what is missing.",
+"ينشئ طلب شراء للناقص."
+],
+"jakh.material.request.action_submit": [
+"Sends the request for approval.",
+"يرسل الطلب للاعتماد."
+],
+"jakh.material.request.action_use_project_stock": [
+"Asks another project to give up stock it holds.",
+"يطلب من مشروع آخر التنازل عن مخزون يحتفظ به."
+],
+"jakh.material.request.available_quantity": [
+"What the store can give now.",
+"ما يستطيع المخزن إعطاءه الآن."
+],
+"jakh.material.request.batch.action_submit": [
+"Sends all items for approval.",
+"يرسل كل البنود للاعتماد."
+],
+"jakh.material.request.batch.consumption_location_id": [
+"The place where it is used up.",
+"المكان الذي يُستهلك فيه."
+],
+"jakh.material.request.batch.line_ids": [
+"The items with their quantity.",
+"البنود وكمياتها."
+],
+"jakh.material.request.batch.request_ids": [
+"One request for each item, made by the ERP.",
+"طلب لكل بند ينشئه النظام."
+],
+"jakh.material.request.batch.required_date": [
+"The day the site needs it.",
+"اليوم الذي يحتاجه فيه الموقع."
+],
+"jakh.material.request.batch.source_location_id": [
+"The store it comes from.",
+"المخزن الذي يأتي منه."
+],
+"jakh.material.request.batch_id": [
+"The list this item was asked with.",
+"القائمة التي طُلب معها هذا البند."
+],
+"jakh.material.request.in_production": [
+"How much the workshop is making for this request.",
+"ما تصنعه الورشة لهذا الطلب."
+],
+"jakh.material.request.issued_quantity": [
+"What the store already gave.",
+"ما أعطاه المخزن."
+],
+"jakh.material.request.picking_ids": [
+"The transfers that carry the material.",
+"عمليات النقل التي تحمل المادة."
+],
+"jakh.material.request.production_ids": [
+"The workshop orders for this request.",
+"أوامر الورشة لهذا الطلب."
+],
+"jakh.material.request.remaining_quantity": [
+"What the site still waits for.",
+"ما ينتظره الموقع بعد."
+],
+"jakh.material.request.request_id": [
+"The purchase requisition for the missing part.",
+"طلب شراء الجزء الناقص."
+],
+"jakh.material.request.required_date": [
+"The day the site needs it.",
+"اليوم الذي يحتاجه فيه الموقع."
+],
+"jakh.material.request.shortage_quantity": [
+"What the store does not have and must be bought or made.",
+"ما لا يملكه المخزن ويجب شراؤه أو صنعه."
+],
+"jakh.material.request.source_location_id": [
+"The store it comes from.",
+"المخزن الذي يأتي منه."
+],
+"jakh.material.return.action_approve": [
+"Accepts the return.",
+"يقبل الإرجاع."
+],
+"jakh.material.return.action_approve_salvage": [
+"Finance accepts the value of the used material.",
+"تقبل المالية قيمة المادة المستعملة."
+],
+"jakh.material.return.action_prepare_picking": [
+"Opens the transfer back to the store.",
+"يفتح النقل إلى المخزن."
+],
+"jakh.material.return.action_reject": [
+"Refuses the return. The cost stays on the project.",
+"يرفض الإرجاع، وتبقى التكلفة على المشروع."
+],
+"jakh.material.return.action_reject_salvage": [
+"Finance refuses that value.",
+"ترفض المالية تلك القيمة."
+],
+"jakh.material.return.action_submit": [
+"Sends the return for approval.",
+"يرسل الإرجاع للاعتماد."
+],
+"jakh.material.return.evidence_attachment_ids": [
+"Photos of the returned material.",
+"صور المادة المرجعة."
+],
+"jakh.material.return.issue_move_id": [
+"The issue the material came from.",
+"الصرف الذي جاءت منه المادة."
+],
+"jakh.material.return.material_request_id": [
+"The request it was issued for.",
+"الطلب الذي صُرفت له."
+],
+"jakh.material.return.picking_ids": [
+"The transfer that brings it back.",
+"النقل الذي يعيدها."
+],
+"jakh.material.return.salvage_approved_at": [
+"When that value was approved.",
+"وقت اعتماد تلك القيمة."
+],
+"jakh.material.return.salvage_approved_by": [
+"Who approved that value.",
+"من اعتمد تلك القيمة."
+],
+"jakh.material.return.salvage_status": [
+"Whether the lower value of used material is approved.",
+"هل اعتُمدت القيمة الأقل للمادة المستعملة."
+],
 "jakh.mobilisation.asset.charge_type": [
 "Paid once, paid for the time on site, or paid when it is removed.",
 "يُدفع مرة واحدة، أو عن مدة البقاء، أو عند الإزالة."
@@ -2406,6 +2662,22 @@
 "jakh.mobilisation.template.task_ids": [
 "The tasks a new plan receives.",
 "المهام التي تستلمها الخطة الجديدة."
+],
+"jakh.plant.fuel.issue.action_jakh_issue": [
+"Takes the fuel out of the store and charges it.",
+"يخرج الوقود من المخزن ويحمّله."
+],
+"jakh.plant.fuel.issue.assignment_id": [
+"The booking of the machine. It decides which project pays.",
+"حجز الآلة، وهو يحدد المشروع الذي يدفع."
+],
+"jakh.plant.fuel.issue.issued_at": [
+"When the fuel was given.",
+"وقت صرف الوقود."
+],
+"jakh.plant.fuel.issue.issued_by": [
+"Who gave it.",
+"من صرفه."
 ],
 "jakh.project.actual.feed.account_move_id": [
 "The entry in the accounts.",
@@ -2731,6 +3003,34 @@
 "From the planning program, or entered by hand.",
 "من برنامج التخطيط أو بالإدخال اليدوي."
 ],
+"jakh.project.stock.own_store": [
+"Whether it lies in the project's own store.",
+"هل هو في مخزن المشروع نفسه."
+],
+"jakh.project.stock.release.action_approve": [
+"Lets the other project use the stock.",
+"يسمح للمشروع الآخر باستخدام المخزون."
+],
+"jakh.project.stock.release.action_submit": [
+"Asks for approval.",
+"يطلب الاعتماد."
+],
+"jakh.project.stock.release.from_project_id": [
+"The project that gives the stock up.",
+"المشروع الذي يتنازل عن المخزون."
+],
+"jakh.project.stock.release.held_quantity": [
+"What it holds and nobody has booked.",
+"ما يحتفظ به ولم يحجزه أحد."
+],
+"jakh.project.stock.release.material_request_id": [
+"The request that needs it.",
+"الطلب الذي يحتاجه."
+],
+"jakh.project.stock.warehouse_id": [
+"The store that holds it.",
+"المخزن الذي يحتفظ به."
+],
 "jakh.quality.check.accepted_quantity": [
 "Worked out by the ERP: checked less rejected.",
 "يحسبه النظام: المفحوص ناقص المرفوض."
@@ -2831,6 +3131,162 @@
 "The work step that waits for this check.",
 "خطوة العمل التي تنتظر هذا الفحص."
 ],
+"jakh.quality.recovery.action_done": [
+"Adds the recovered parts to the stock.",
+"يضيف الأجزاء المستردة إلى المخزون."
+],
+"jakh.quality.recovery.done_at": [
+"When it was put into the store.",
+"وقت إدخاله إلى المخزن."
+],
+"jakh.quality.recovery.done_by": [
+"Who put it into the store.",
+"من أدخله إلى المخزن."
+],
+"jakh.quality.recovery.kind": [
+"What is done with the material.",
+"ما يُفعل بالمادة."
+],
+"jakh.quality.recovery.line_ids": [
+"The usable parts with their quantity.",
+"الأجزاء الصالحة وكمياتها."
+],
+"jakh.quality.recovery.rejection_id": [
+"The rejected goods it comes from.",
+"البضاعة المرفوضة التي جاء منها."
+],
+"jakh.quality.recovery.scrap_id": [
+"The scrap record it comes from.",
+"سجل الإتلاف الذي جاء منه."
+],
+"jakh.quality.recovery.value": [
+"What the recovered material is worth.",
+"قيمة المادة المستردة."
+],
+"jakh.quality.recovery.warehouse_id": [
+"The store that takes it.",
+"المخزن الذي يستلمه."
+],
+"jakh.quality.rejection.action_approve": [
+"Accepts the decision, so that it can be carried out.",
+"يقبل القرار ليُنفذ."
+],
+"jakh.quality.rejection.action_change_to_credit": [
+"Stops waiting for new goods and asks for the money back.",
+"يوقف انتظار البديل ويطلب رد المبلغ."
+],
+"jakh.quality.rejection.action_corrected": [
+"Asks for a new check after the goods were corrected.",
+"يطلب فحصًا جديدًا بعد إصلاح البضاعة."
+],
+"jakh.quality.rejection.action_corrective": [
+"Opens a follow-up with the supplier.",
+"يفتح متابعة مع المورد."
+],
+"jakh.quality.rejection.action_prepare_credit": [
+"Makes the draft credit note for Finance.",
+"ينشئ مسودة إشعار الخصم للمالية."
+],
+"jakh.quality.rejection.action_propose": [
+"Sends your decision for approval.",
+"يرسل قرارك للاعتماد."
+],
+"jakh.quality.rejection.action_quarantine": [
+"Moves the goods to a place where nobody can use them.",
+"ينقل البضاعة إلى مكان لا يستخدمها فيه أحد."
+],
+"jakh.quality.rejection.action_send_back": [
+"Records that the goods left for the supplier.",
+"يسجل أن البضاعة خرجت إلى المورد."
+],
+"jakh.quality.rejection.action_split": [
+"Makes a second record for the quantity you typed.",
+"ينشئ سجلًا ثانيًا للكمية التي كتبتها."
+],
+"jakh.quality.rejection.case_id": [
+"The follow-up that stops it from happening again.",
+"المتابعة التي تمنع تكراره."
+],
+"jakh.quality.rejection.cause": [
+"What was wrong with the goods.",
+"ما العيب في البضاعة."
+],
+"jakh.quality.rejection.closed_at": [
+"When the case was closed.",
+"وقت إغلاق الحالة."
+],
+"jakh.quality.rejection.correction": [
+"What was done to make the goods good.",
+"ما أُجري لإصلاح البضاعة."
+],
+"jakh.quality.rejection.decision": [
+"What to do: send back, replace, credit, correct, use as it is or scrap.",
+"ما يجب فعله: الإعادة أو الاستبدال أو الخصم أو التصحيح أو القبول كما هي أو الإتلاف."
+],
+"jakh.quality.rejection.decision_reason": [
+"Why you decided so.",
+"سبب القرار."
+],
+"jakh.quality.rejection.delivery_reference": [
+"The number of the paper that left with the goods.",
+"رقم الورقة التي خرجت مع البضاعة."
+],
+"jakh.quality.rejection.due_date": [
+"The last day to decide.",
+"آخر يوم لاتخاذ القرار."
+],
+"jakh.quality.rejection.evidence_ids": [
+"Photos and papers that prove the fault.",
+"صور وأوراق تثبت العيب."
+],
+"jakh.quality.rejection.loss_amount": [
+"What the company lost.",
+"ما خسرته الشركة."
+],
+"jakh.quality.rejection.order_id": [
+"The purchase order they belong to.",
+"أمر الشراء الذي تتبعه."
+],
+"jakh.quality.rejection.proposed_by": [
+"Who asked for this decision.",
+"من طلب هذا القرار."
+],
+"jakh.quality.rejection.receipt_move_id": [
+"The delivery the goods came with.",
+"التسليم الذي جاءت معه البضاعة."
+],
+"jakh.quality.rejection.refusal": [
+"Why the approver said no.",
+"سبب رفض المعتمد."
+],
+"jakh.quality.rejection.replaced_quantity": [
+"How much new goods has arrived.",
+"كمية البضاعة البديلة التي وصلت."
+],
+"jakh.quality.rejection.replacement_picking_id": [
+"The receipt of the new goods.",
+"استلام البضاعة البديلة."
+],
+"jakh.quality.rejection.return_picking_id": [
+"The transfer that sends the goods back.",
+"النقل الذي يعيد البضاعة."
+],
+"jakh.quality.rejection.settlement": [
+"How the money is settled with the supplier.",
+"طريقة تسوية المبلغ مع المورد."
+],
+"jakh.quality.rejection.source_location_id": [
+"Where the goods were when the fault was found.",
+"مكان البضاعة عند اكتشاف العيب."
+],
+"jakh.quality.rejection.split_from_id": [
+"The record this part was taken from.",
+"السجل الذي أُخذ منه هذا الجزء."
+],
+"jakh.quality.rejection.split_quantity": [
+"The part that needs another decision.",
+"الجزء الذي يحتاج قرارًا آخر."
+],
 "jakh.schedule.activity.actual_finish": [
 "The day it really finished.",
 "يوم الانتهاء الفعلي."
@@ -2918,6 +3374,62 @@
 "jakh.schedule.import.summary": [
 "What the check found: how many lines and activities, and which do not match.",
 "ما وجده الفحص: عدد الأسطر والأنشطة وما لا يطابق."
+],
+"jakh.site.receipt.action_return_to_site": [
+"Sends it back to the site to be corrected.",
+"يعيده إلى الموقع للتصحيح."
+],
+"jakh.site.receipt.action_submit": [
+"Sends the receipt to the store.",
+"يرسل الاستلام إلى المخزن."
+],
+"jakh.site.receipt.action_validate": [
+"Adds the goods to the stock.",
+"يضيف البضاعة إلى المخزون."
+],
+"jakh.site.receipt.current_supplier": [
+"Who delivers.",
+"من يورّد."
+],
+"jakh.site.receipt.delivery_note_ref": [
+"The number on the supplier's paper.",
+"الرقم على ورقة المورد."
+],
+"jakh.site.receipt.line_ids": [
+"What arrived, with the quantity you counted.",
+"ما وصل مع الكمية التي عددتها."
+],
+"jakh.site.receipt.notes": [
+"Damage or missing pieces.",
+"التلف أو النواقص."
+],
+"jakh.site.receipt.order_reference": [
+"The purchase order.",
+"أمر الشراء."
+],
+"jakh.site.receipt.photo_ids": [
+"Photos of the supplier's paper.",
+"صور ورقة المورد."
+],
+"jakh.site.receipt.picking_id": [
+"The receipt in the store.",
+"الاستلام في المخزن."
+],
+"jakh.site.receipt.received_on": [
+"The day the goods arrived on site.",
+"يوم وصول البضاعة إلى الموقع."
+],
+"jakh.site.receipt.request_id": [
+"The requisition the goods were bought for.",
+"طلب الشراء الذي اشتُريت له البضاعة."
+],
+"jakh.site.receipt.validated_at": [
+"When it was taken into stock.",
+"وقت إدخاله إلى المخزون."
+],
+"jakh.site.receipt.validated_by": [
+"The storekeeper who took it into stock.",
+"أمين المخزن الذي أدخله إلى المخزون."
 ],
 "jakh.wbs.action_release": [
 "A director locks the budget and opens the line for costs.",
@@ -3026,6 +3538,90 @@
 "mail.activity.type.summary": [
 "The title a new activity starts with.",
 "العنوان الذي يبدأ به النشاط الجديد."
+],
+"maintenance.request.action_jakh_issue_parts": [
+"Gives the parts out of the store.",
+"يصرف القطع من المخزن."
+],
+"maintenance.request.action_jakh_return_parts": [
+"Takes unused parts back.",
+"يستعيد القطع غير المستخدمة."
+],
+"maintenance.request.cancel_equipment_request": [
+"Stops the repair.",
+"يلغي الإصلاح."
+],
+"maintenance.request.category_id": [
+"The kind of machine.",
+"نوع الآلة."
+],
+"maintenance.request.employee_id": [
+"Who reported it.",
+"من أبلغ عنه."
+],
+"maintenance.request.equipment_id": [
+"The machine to repair.",
+"الآلة المطلوب إصلاحها."
+],
+"maintenance.request.instruction_text": [
+"What to do.",
+"ما يجب فعله."
+],
+"maintenance.request.jakh_part_ids": [
+"The parts the repair needs.",
+"القطع التي يحتاجها الإصلاح."
+],
+"maintenance.request.jakh_parts_cost": [
+"The cost of the parts used.",
+"تكلفة القطع المستخدمة."
+],
+"maintenance.request.jakh_reported_on": [
+"When it was reported.",
+"وقت الإبلاغ."
+],
+"maintenance.request.maintenance_team_id": [
+"The team that repairs it.",
+"الفريق الذي يصلحه."
+],
+"maintenance.request.maintenance_type": [
+"A repair, or a planned service.",
+"إصلاح أو صيانة مخططة."
+],
+"maintenance.request.priority": [
+"The stars. More stars mean more urgent.",
+"النجوم. كلما زادت زادت الأهمية."
+],
+"maintenance.request.recurring_maintenance": [
+"Makes the next service by itself.",
+"ينشئ الصيانة التالية وحده."
+],
+"maintenance.request.repeat_interval": [
+"How many days, weeks or months lie between two services.",
+"المدة بين صيانتين."
+],
+"maintenance.request.repeat_type": [
+"Repeat for ever or until a date.",
+"التكرار دائمًا أو حتى تاريخ."
+],
+"maintenance.request.repeat_unit": [
+"Days, weeks, months or years.",
+"أيام أو أسابيع أو أشهر أو سنوات."
+],
+"maintenance.request.repeat_until": [
+"The last date to repeat.",
+"آخر تاريخ للتكرار."
+],
+"maintenance.request.reset_equipment_request": [
+"Opens a stopped repair again.",
+"يعيد فتح إصلاح ملغى."
+],
+"maintenance.request.stage_id": [
+"How far the repair is.",
+"مرحلة الإصلاح."
+],
+"maintenance.request.user_ids": [
+"The people who repair it.",
+"الأشخاص الذين يصلحونه."
 ],
 "mrp.bom.action_approve_design": [
 "Approves the design. New orders can then use it.",
@@ -3402,6 +3998,254 @@
 "mrp.workorder.tool_id": [
 "The mould or tool that is used. Some steps cannot start without it.",
 "القالب أو الأداة المستخدمة. وبعض الخطوات لا تبدأ بدونها."
+],
+"product.attribute.value.action_add_to_products": [
+"Adds this choice to products that use the attribute.",
+"يضيف هذا الخيار إلى المنتجات التي تستخدم الخاصية."
+],
+"product.attribute.value.action_update_prices": [
+"Changes the extra price on all products.",
+"يغيّر السعر الإضافي في كل المنتجات."
+],
+"product.attribute.value_ids": [
+"The choices, such as the colours.",
+"الخيارات، مثل الألوان."
+],
+"product.category.account_stock_variation_id": [
+"The account for changes of the stock value.",
+"حساب تغيّر قيمة المخزون."
+],
+"product.category.parent_id": [
+"The larger group.",
+"الفئة الأكبر."
+],
+"product.category.parent_route_ids": [
+"The routes of the larger group. They count here too.",
+"مسارات الفئة الأكبر، وتنطبق هنا أيضًا."
+],
+"product.category.property_account_billed_not_received_id": [
+"The account for goods billed but not received.",
+"حساب البضاعة المفوترة غير المستلمة."
+],
+"product.category.property_account_bills_to_receive_id": [
+"The account for goods received without a bill.",
+"حساب البضاعة المستلمة بلا فاتورة."
+],
+"product.category.property_account_invoiced_not_delivered_id": [
+"The account for goods invoiced but not delivered.",
+"حساب البضاعة المفوترة غير المسلّمة."
+],
+"product.category.property_account_invoices_to_issue_id": [
+"The account for goods delivered but not invoiced.",
+"حساب البضاعة المسلّمة غير المفوترة."
+],
+"product.category.property_cost_method": [
+"How the cost of the stock is worked out.",
+"طريقة حساب تكلفة المخزون."
+],
+"product.category.property_price_difference_account_id": [
+"The account for differences between order and bill.",
+"حساب الفروق بين الأمر والفاتورة."
+],
+"product.category.property_stock_valuation_account_id": [
+"The account for the value of the stock.",
+"حساب قيمة المخزون."
+],
+"product.category.property_valuation": [
+"Whether each stock move is written in the accounts at once.",
+"هل تُكتب كل حركة مخزون في الحسابات فورًا."
+],
+"product.category.route_ids": [
+"How these products move, are bought or made.",
+"كيف تُنقل هذه المنتجات أو تُشترى أو تُصنع."
+],
+"product.product.action_open_packaging_barcodes": [
+"Opens the barcodes of boxes and pallets.",
+"يفتح باركودات الصناديق والمنصات."
+],
+"product.product.action_product_forecast_report": [
+"Shows what will come and go.",
+"يعرض ما سيدخل وما سيخرج."
+],
+"product.product.action_view_orderpoints": [
+"Shows the refill rules of the product.",
+"يعرض قواعد إعادة التعبئة للمنتج."
+],
+"product.product.additional_product_tag_ids": [
+"Labels for this variant only.",
+"وسوم لهذا الشكل فقط."
+],
+"product.product.attribute.line.action_open_attribute_values": [
+"Opens the values of this choice, with their extra price.",
+"يفتح قيم هذا الخيار مع سعرها الإضافي."
+],
+"product.product.attribute_line_ids": [
+"Choices such as size or colour. Each combination becomes a variant.",
+"خيارات مثل المقاس أو اللون. وكل تركيبة تصبح نوعًا مستقلًا."
+],
+"product.product.button_bom_cost": [
+"Works out the cost from the recipe: materials and hours.",
+"يحسب التكلفة من الوصفة: المواد والساعات."
+],
+"product.product.categ_id": [
+"The product family. It decides the accounts and how cost is worked out.",
+"فئة المنتج، وهي تحدد الحسابات وطريقة احتساب التكلفة."
+],
+"product.product.combo_ids": [
+"Choices that the customer makes in a combined product.",
+"خيارات العميل في المنتج المركّب."
+],
+"product.product.default_code": [
+"Your own number for the product.",
+"رقم المنتج الخاص بك."
+],
+"product.product.description": [
+"A note for colleagues only.",
+"ملاحظة للزملاء فقط."
+],
+"product.product.description_picking": [
+"Advice for the store when goods move inside.",
+"إرشاد للمخزن عند نقل البضاعة داخليًا."
+],
+"product.product.description_pickingin": [
+"Advice for the store when goods arrive.",
+"إرشاد للمخزن عند وصول البضاعة."
+],
+"product.product.description_pickingout": [
+"Advice for the store when goods leave.",
+"إرشاد للمخزن عند خروج البضاعة."
+],
+"product.product.description_purchase": [
+"Text that is printed on orders to suppliers.",
+"نص يُطبع على أوامر الشراء."
+],
+"product.product.extra_uom_ids": [
+"Other units the product is sold in.",
+"وحدات أخرى يُباع بها المنتج."
+],
+"product.product.fixed_pricelist_rule_ids": [
+"Special prices for customers or quantities.",
+"أسعار خاصة لعملاء أو كميات."
+],
+"product.product.image_1920": [
+"A picture of the product.",
+"صورة المنتج."
+],
+"product.product.is_favorite": [
+"A star that puts the product at the top of lists.",
+"نجمة تضع المنتج في أعلى القوائم."
+],
+"product.product.landed_cost_on_product_ids": [
+"Products that freight and duty are added to.",
+"المنتجات التي تُضاف إليها تكاليف الشحن والجمارك."
+],
+"product.product.name": [
+"What people call the product. It is printed on documents.",
+"اسم المنتج كما يُطبع على المستندات."
+],
+"product.product.next_serial": [
+"The next lot or serial number the ERP will propose.",
+"رقم الدفعة أو التسلسل التالي الذي يقترحه النظام."
+],
+"product.product.product_tag_ids": [
+"Your own keywords for searching.",
+"كلمات من اختيارك للبحث."
+],
+"product.product.product_template_variant_value_ids": [
+"The choices that make this variant, such as the size.",
+"الخيارات التي تكوّن هذا الشكل، مثل المقاس."
+],
+"product.product.project_id": [
+"The project in which the task is made.",
+"المشروع الذي تُنشأ فيه المهمة."
+],
+"product.product.project_template_id": [
+"The project that is copied for each sale.",
+"المشروع الذي يُنسخ لكل عملية بيع."
+],
+"product.product.purchase_line_warn_msg": [
+"A warning that buyers see when they choose the product.",
+"تنبيه يراه المشترون عند اختيار المنتج."
+],
+"product.product.purchase_ok": [
+"On when you buy the product.",
+"يُفعّل عندما تشتري المنتج."
+],
+"product.product.qty_available": [
+"What is in your stores now.",
+"الموجود في مخازنك الآن."
+],
+"product.product.route_from_categ_ids": [
+"Supply rules that come from the category.",
+"قواعد التوريد القادمة من الفئة."
+],
+"product.product.sale_line_warn_msg": [
+"A warning that sellers see when they choose the product.",
+"تنبيه يراه البائعون عند اختيار المنتج."
+],
+"product.product.sale_ok": [
+"On when you sell the product.",
+"يُفعّل عندما تبيع المنتج."
+],
+"product.product.seller_ids": [
+"Who sells you the product, at which price and in how many days.",
+"من يبيعك المنتج وبأي سعر وفي كم يوم."
+],
+"product.product.service_policy": [
+"When a service is invoiced: ordered, delivered or by milestone.",
+"متى تُفوتر الخدمة: عند الطلب أو التسليم أو حسب المراحل."
+],
+"product.product.service_tracking": [
+"What is made when a service is sold, such as a task or project.",
+"ما يُنشأ عند بيع خدمة، مثل مهمة أو مشروع."
+],
+"product.product.service_upsell_threshold_ratio": [
+"From which share of used hours the seller gets a warning.",
+"نسبة الساعات المستخدمة التي يصل عندها تنبيه إلى البائع."
+],
+"product.product.stock.action_open_routes": [
+"Shows where the product comes from and goes to.",
+"يعرض مصدر المنتج ووجهته."
+],
+"product.product.stock.action_view_quants": [
+"Shows where the product is.",
+"يعرض أماكن وجود المنتج."
+],
+"product.product.stock.stock_move_line_action": [
+"Shows every move of the product.",
+"يعرض كل حركة للمنتج."
+],
+"product.product.task_template_id": [
+"The task that is copied for each sale.",
+"المهمة التي تُنسخ لكل عملية بيع."
+],
+"product.product.tax_string": [
+"The price with tax, worked out by the ERP.",
+"السعر مع الضريبة كما يحسبه النظام."
+],
+"product.product.uom_name": [
+"The unit in which stock is counted.",
+"الوحدة التي يُحسب بها المخزون."
+],
+"product.product.variant_seller_ids": [
+"The same list for each variant.",
+"القائمة نفسها لكل نوع من المنتج."
+],
+"product.product.volume": [
+"The volume of one unit.",
+"حجم الوحدة الواحدة."
+],
+"product.product.volume_uom_name": [
+"The unit in which volume is shown.",
+"وحدة الحجم المعروضة."
+],
+"product.product.weight": [
+"The weight of one unit.",
+"وزن الوحدة الواحدة."
+],
+"product.product.weight_uom_name": [
+"The unit in which weight is shown.",
+"وحدة الوزن المعروضة."
 ],
 "product.template.action_open_packaging_barcodes": [
 "Opens the barcodes of boxes and pallets.",
@@ -3927,6 +4771,30 @@
 "Working hours until somebody received the task.",
 "ساعات العمل حتى أُسندت المهمة."
 ],
+"res.config.settings.allow_spontaneous_returns": [
+"Take goods back without a sales order.",
+"استلام مرتجعات بلا أمر بيع."
+],
+"res.config.settings.annual_inventory_day": [
+"The day of the yearly count.",
+"يوم الجرد السنوي."
+],
+"res.config.settings.horizon_days": [
+"How many days ahead the refill looks.",
+"عدد الأيام التي ينظر إليها حساب إعادة التعبئة."
+],
+"res.config.settings.module_stock_barcode_barcodelookup": [
+"Finds product details by barcode on the internet.",
+"يبحث عن بيانات المنتج بالباركود على الإنترنت."
+],
+"res.config.settings.module_stock_fleet": [
+"Plans which vehicle takes which transfer.",
+"يخطط أي مركبة تحمل أي نقل."
+],
+"res.config.settings.stock_text_confirmation": [
+"Sends the client a message when goods leave.",
+"يرسل للعميل رسالة عند خروج البضاعة."
+],
 "res.users.action_jakh_access_setup": [
 "Opens what this person may see and do. Administrators use it.",
 "يفتح ما يحق لهذا الشخص رؤيته وفعله. ويستخدمه مدير النظام."
@@ -4083,6 +4951,66 @@
 "The weight.",
 "الوزن."
 ],
+"stock.landed.cost.account_journal_id": [
+"The journal for the entry.",
+"دفتر اليومية للقيد."
+],
+"stock.landed.cost.account_move_id": [
+"The entry in the accounts.",
+"القيد في الحسابات."
+],
+"stock.landed.cost.amount_total": [
+"All costs together.",
+"مجموع التكاليف."
+],
+"stock.landed.cost.button_cancel": [
+"Stops the record.",
+"يلغي السجل."
+],
+"stock.landed.cost.button_validate": [
+"Adds the cost to the products and writes the entry.",
+"يضيف التكلفة إلى المنتجات ويكتب القيد."
+],
+"stock.landed.cost.compute_landed_cost": [
+"Works out what each product receives.",
+"يحسب ما يتحمله كل منتج."
+],
+"stock.landed.cost.cost_lines": [
+"The costs, such as freight or customs.",
+"التكاليف، مثل الشحن أو الجمارك."
+],
+"stock.landed.cost.mrp_production_ids": [
+"The workshop orders that carry the cost.",
+"أوامر الورشة التي تتحمل التكلفة."
+],
+"stock.landed.cost.picking_ids": [
+"The deliveries that carry the cost.",
+"التسليمات التي تتحمل التكلفة."
+],
+"stock.landed.cost.target_model": [
+"Add the cost to deliveries or to workshop orders.",
+"تُضاف التكلفة إلى التسليمات أو أوامر الورشة."
+],
+"stock.landed.cost.valuation_adjustment_lines": [
+"What each product receives.",
+"ما يتحمله كل منتج."
+],
+"stock.landed.cost.vendor_bill_id": [
+"The bill of the carrier or customs agent.",
+"فاتورة الناقل أو المخلّص الجمركي."
+],
+"stock.location.replenish_location": [
+"Refill rules may order for this place.",
+"يمكن لقواعد إعادة التعبئة الطلب لهذا المكان."
+],
+"stock.location.storage_category_id": [
+"How much this place can hold.",
+"ما يتسع له هذا المكان."
+],
+"stock.location.valuation_account_id": [
+"The account for the value of the goods here.",
+"حساب قيمة البضاعة هنا."
+],
 "stock.lot.location_id": [
 "Where the lot is now.",
 "مكان الدفعة الآن."
@@ -4115,6 +5043,34 @@
 "Shows the lots and places the goods are taken from.",
 "يعرض الدفعات والأماكن التي تؤخذ منها البضاعة."
 ],
+"stock.move.is_scrap": [
+"Whether it was thrown away.",
+"هل أُتلف."
+],
+"stock.move.line.location_dest_id": [
+"Where it went.",
+"إلى أين ذهب."
+],
+"stock.move.line.lot_name": [
+"The new lot or serial number.",
+"رقم الدفعة أو التسلسلي الجديد."
+],
+"stock.move.line.origin": [
+"The order or request behind it.",
+"الأمر أو الطلب وراءه."
+],
+"stock.move.line.package_id": [
+"The package it was taken from.",
+"الطرد الذي أُخذ منه."
+],
+"stock.move.line.reference": [
+"The transfer or count that moved it.",
+"النقل أو الجرد الذي حركه."
+],
+"stock.move.line.write_uid": [
+"Who did it.",
+"من نفذه."
+],
 "stock.move.lot_ids": [
 "The lot or serial numbers that are scrapped.",
 "أرقام الدفعات أو التسلسل التي تُتلف."
@@ -4135,6 +5091,10 @@
 "Filled in when a component is scrapped.",
 "يُملأ عند إتلاف مكوّن."
 ],
+"stock.move.reference": [
+"The transfer or count that moved it.",
+"النقل أو الجرد الذي حركه."
+],
 "stock.move.scrap_reason_tag_ids": [
 "Why the goods cannot be used. Reports count by this reason.",
 "سبب عدم صلاحية البضاعة، وتحسب التقارير حسبه."
@@ -4143,9 +5103,429 @@
 "Turn on to bring the same quantity again.",
 "فعّله لجلب الكمية نفسها من جديد."
 ],
+"stock.package.contained_quant_ids": [
+"What is inside.",
+"ما بداخله."
+],
+"stock.package.pack_date": [
+"When it was packed.",
+"وقت التعبئة."
+],
+"stock.package.package_type_id": [
+"The kind of box or pallet.",
+"نوع الصندوق أو المنصة."
+],
+"stock.package.parent_package_id": [
+"The larger package it is in.",
+"الطرد الأكبر الذي يوجد فيه."
+],
+"stock.package.type.length_uom_name": [
+"The unit of the length.",
+"وحدة الطول."
+],
+"stock.package.type.route_ids": [
+"The routes for these packages.",
+"مسارات هذه الطرود."
+],
+"stock.package.type.sequence_code": [
+"The letters the package numbers begin with.",
+"الحروف التي تبدأ بها أرقام الطرود."
+],
+"stock.package.type.storage_category_capacity_ids": [
+"How many of them fit in each kind of place.",
+"كم يتسع منها كل نوع من الأماكن."
+],
+"stock.package.type.weight_uom_name": [
+"The unit of the weight.",
+"وحدة الوزن."
+],
+"stock.package.unpack": [
+"Takes the goods out of the package.",
+"يخرج البضاعة من الطرد."
+],
+"stock.picking.action_assign": [
+"Keeps the stock for this transfer.",
+"يحجز المخزون لهذا النقل."
+],
+"stock.picking.action_clear_return": [
+"Sets the return quantities to zero.",
+"يجعل كميات الإرجاع صفرًا."
+],
+"stock.picking.action_confirm": [
+"Tells the store that the work can start.",
+"يخبر المخزن أن العمل يمكن أن يبدأ."
+],
+"stock.picking.action_exchange": [
+"Takes the goods back and sends new ones.",
+"يستعيد البضاعة ويرسل بديلة."
+],
+"stock.picking.action_put_in_pack": [
+"Puts the counted goods into a package.",
+"يضع البضاعة المعدودة في طرد."
+],
+"stock.picking.action_return": [
+"Makes a transfer that brings the goods back.",
+"ينشئ نقلًا يعيد البضاعة."
+],
+"stock.picking.action_return_all": [
+"Fills in the full quantity to return.",
+"يملأ الكمية الكاملة للإرجاع."
+],
+"stock.picking.action_toggle_is_locked": [
+"Opens or closes the done quantities for changes.",
+"يفتح الكميات المنفذة للتغيير أو يغلقها."
+],
+"stock.picking.batch.action_assign": [
+"Keeps the stock for the group.",
+"يحجز المخزون للمجموعة."
+],
+"stock.picking.batch.action_confirm": [
+"Starts the group.",
+"يبدأ المجموعة."
+],
+"stock.picking.batch.action_done": [
+"Finishes all transfers of the group. The stock changes now.",
+"ينهي كل عمليات النقل، ويتغير المخزون الآن."
+],
+"stock.picking.batch.action_open_label_layout": [
+"Prints the product labels.",
+"يطبع ملصقات المنتجات."
+],
+"stock.picking.batch.action_print": [
+"Prints the list for the store.",
+"يطبع القائمة للمخزن."
+],
+"stock.picking.batch.action_put_in_pack": [
+"Puts the counted goods into a package.",
+"يضع البضاعة المعدودة في طرد."
+],
+"stock.picking.batch.move_ids": [
+"All products of the group.",
+"كل منتجات المجموعة."
+],
+"stock.picking.batch.picking_ids": [
+"The transfers of the group.",
+"عمليات النقل في المجموعة."
+],
+"stock.picking.batch.picking_type_id": [
+"The kind of transfer in the group.",
+"نوع النقل في المجموعة."
+],
+"stock.picking.batch.priority": [
+"The star puts the group first.",
+"تضع النجمة المجموعة أولًا."
+],
+"stock.picking.batch.scheduled_date": [
+"When the group should be done.",
+"متى يجب تنفيذ المجموعة."
+],
+"stock.picking.batch_id": [
+"The group of transfers one person does together.",
+"مجموعة عمليات النقل التي ينفذها شخص معًا."
+],
+"stock.picking.button_validate": [
+"Finishes the transfer. The stock changes now.",
+"ينهي النقل، ويتغير المخزون الآن."
+],
+"stock.picking.do_print_picking": [
+"Prints the list for the store.",
+"يطبع القائمة للمخزن."
+],
+"stock.picking.location_dest_id": [
+"Where the goods go.",
+"وجهة البضاعة."
+],
+"stock.picking.move_ids": [
+"The products with their quantity.",
+"المنتجات وكمياتها."
+],
+"stock.picking.origin": [
+"The order or request that asked for it.",
+"الأمر أو الطلب الذي طلبه."
+],
+"stock.picking.picking_type_code": [
+"Receipt, delivery or internal move.",
+"استلام أو تسليم أو نقل داخلي."
+],
+"stock.picking.picking_type_id": [
+"The kind of transfer and its store.",
+"نوع النقل ومخزنه."
+],
+"stock.picking.return_reason_id": [
+"Why the goods come back.",
+"سبب رجوع البضاعة."
+],
+"stock.picking.sale_id": [
+"The sales order it belongs to.",
+"أمر البيع الذي يتبعه."
+],
+"stock.picking.type.allocated_location_id": [
+"Where goods for an order are kept.",
+"مكان حفظ البضاعة المخصصة لأمر."
+],
+"stock.picking.type.auto_confirm_production": [
+"New workshop orders start confirmed.",
+"تبدأ أوامر الورشة الجديدة مؤكدة."
+],
+"stock.picking.type.batch_auto_confirm": [
+"New groups start confirmed.",
+"تبدأ المجموعات الجديدة مؤكدة."
+],
+"stock.picking.type.batch_creation_type": [
+"Whether the ERP groups transfers by itself.",
+"هل يجمع النظام عمليات النقل وحده."
+],
+"stock.picking.type.batch_group_by_dest_loc": [
+"One group for each place the goods go to.",
+"مجموعة لكل مكان تذهب إليه البضاعة."
+],
+"stock.picking.type.batch_group_by_destination": [
+"One group for each country.",
+"مجموعة لكل بلد."
+],
+"stock.picking.type.batch_group_by_partner": [
+"One group for each supplier or client.",
+"مجموعة لكل مورد أو عميل."
+],
+"stock.picking.type.batch_group_by_src_loc": [
+"One group for each place the goods come from.",
+"مجموعة لكل مكان تخرج منه البضاعة."
+],
+"stock.picking.type.batch_max_lines": [
+"The most lines in one group.",
+"أقصى عدد للأسطر في المجموعة."
+],
+"stock.picking.type.batch_max_pickings": [
+"The most transfers in one group.",
+"أقصى عدد لعمليات النقل في المجموعة."
+],
+"stock.picking.type.done_mrp_lot_label_to_print": [
+"The kind of lot label for finished products.",
+"نوع ملصق الدفعة للمنتجات المنتهية."
+],
+"stock.picking.type.generated_mrp_lot_label_to_print": [
+"The kind of label for new lot numbers.",
+"نوع الملصق لأرقام الدفعات الجديدة."
+],
+"stock.picking.type.lot_label_format": [
+"The size of the lot label that is printed.",
+"مقاس ملصق الدفعة المطبوع."
+],
+"stock.picking.type.mrp_product_label_to_print": [
+"The kind of label for finished products.",
+"نوع الملصق للمنتجات المنتهية."
+],
+"stock.picking.type.package_label_to_print": [
+"The kind of package label.",
+"نوع ملصق الطرد."
+],
+"stock.picking.type.product_label_format": [
+"The size of the product label that is printed.",
+"مقاس ملصق المنتج المطبوع."
+],
+"stock.picking.type.return_picking_type_id": [
+"The kind of transfer used when goods come back.",
+"نوع النقل المستخدم عند رجوع البضاعة."
+],
+"stock.picking.type.warehouse_id": [
+"The store this kind of transfer belongs to.",
+"المخزن الذي يتبعه هذا النوع من النقل."
+],
+"stock.picking.type.wave_category_ids": [
+"The kinds of product that are grouped.",
+"فئات المنتجات التي تُجمع."
+],
+"stock.picking.type.wave_date_granularity": [
+"Group by hour, day or week.",
+"التجميع بالساعة أو اليوم أو الأسبوع."
+],
+"stock.picking.type.wave_group_by_category": [
+"One group for each kind of product.",
+"مجموعة لكل فئة منتجات."
+],
+"stock.picking.type.wave_group_by_date": [
+"One group for each date.",
+"مجموعة لكل تاريخ."
+],
+"stock.picking.type.wave_group_by_location": [
+"One group for each shelf area.",
+"مجموعة لكل منطقة رفوف."
+],
+"stock.picking.type.wave_group_by_product": [
+"One group for each product.",
+"مجموعة لكل منتج."
+],
+"stock.picking.type.wave_location_ids": [
+"The shelf areas that are grouped.",
+"مناطق الرفوف التي تُجمع."
+],
+"stock.putaway.rule.category_id": [
+"The kind of product the rule is for.",
+"فئة المنتج التي تخصها القاعدة."
+],
+"stock.putaway.rule.location_in_id": [
+"The place the goods arrive at.",
+"المكان الذي تصل إليه البضاعة."
+],
+"stock.putaway.rule.location_out_id": [
+"The place the goods are put.",
+"المكان الذي توضع فيه البضاعة."
+],
+"stock.putaway.rule.package_type_ids": [
+"The kinds of package the rule is for.",
+"أنواع الطرود التي تخصها القاعدة."
+],
+"stock.putaway.rule.storage_category_id": [
+"Only places of this kind are used.",
+"لا تُستخدم إلا الأماكن من هذا النوع."
+],
+"stock.putaway.rule.sublocation": [
+"How the free place is chosen.",
+"طريقة اختيار المكان الخالي."
+],
+"stock.quant.action_apply_all": [
+"Changes the stock to all quantities you counted.",
+"يغيّر المخزون إلى كل الكميات التي عددتها."
+],
+"stock.quant.action_inventory_history": [
+"Shows the earlier counts.",
+"يعرض عمليات الجرد السابقة."
+],
+"stock.quant.action_reset": [
+"Removes the counted quantity.",
+"يزيل الكمية المعدودة."
+],
+"stock.quant.action_stock_quant_relocate": [
+"Moves the stock to another place.",
+"ينقل المخزون إلى مكان آخر."
+],
+"stock.quant.action_view_orderpoints": [
+"Shows the refill rules of the product.",
+"يعرض قواعد إعادة التعبئة للمنتج."
+],
+"stock.quant.action_view_stock_moves": [
+"Shows every move of this stock.",
+"يعرض كل حركة لهذا المخزون."
+],
 "stock.quant.location_id": [
 "The shelf, yard or room where the stock is.",
 "الرف أو الساحة أو الغرفة التي فيها المخزون."
+],
+"stock.quant.stock.action_stock_inventory_adjustement_name": [
+"Changes the stock of this line to what you counted.",
+"يغيّر مخزون هذا السطر إلى ما عددته."
+],
+"stock.quant.stock.action_stock_request_count": [
+"Asks somebody to count on a day.",
+"يطلب من شخص الجرد في يوم معين."
+],
+"stock.route.rule_ids": [
+"The steps of the route.",
+"خطوات المسار."
+],
+"stock.route.sale_selectable": [
+"The route can be chosen on a sales order line.",
+"يمكن اختيار المسار في سطر أمر البيع."
+],
+"stock.route.warehouse_ids": [
+"The stores that use this route.",
+"المخازن التي تستخدم هذا المسار."
+],
+"stock.rule.action": [
+"What the rule does: move, buy or make.",
+"ما تفعله القاعدة: نقل أو شراء أو تصنيع."
+],
+"stock.rule.location_dest_id": [
+"Where the goods go.",
+"وجهة البضاعة."
+],
+"stock.rule.location_src_id": [
+"Where the goods come from.",
+"مصدر البضاعة."
+],
+"stock.rule.picking_type_id": [
+"The kind of transfer it makes.",
+"نوع النقل الذي تنشئه."
+],
+"stock.rule.push_domain": [
+"When the rule applies.",
+"متى تنطبق القاعدة."
+],
+"stock.rule.route_id": [
+"The route it is part of.",
+"المسار الذي تتبعه."
+],
+"stock.rule.rule_message": [
+"The rule in plain words.",
+"القاعدة بكلمات بسيطة."
+],
+"stock.storage.category.allow_new_product": [
+"Whether different products may share the place.",
+"هل يمكن أن تتشارك منتجات مختلفة المكان."
+],
+"stock.storage.category.max_weight": [
+"The most weight it can carry.",
+"أقصى وزن يتحمله."
+],
+"stock.storage.category.package_capacity_ids": [
+"How many packages of each kind fit.",
+"عدد الطرود من كل نوع."
+],
+"stock.storage.category.product_capacity_ids": [
+"How much of each product fits.",
+"الكمية من كل منتج."
+],
+"stock.storage.category.weight_uom_name": [
+"The unit of the weight.",
+"وحدة الوزن."
+],
+"stock.warehouse.jakh_project_ids": [
+"The projects whose store this is.",
+"المشاريع التي يتبعها هذا المخزن."
+],
+"stock.warehouse.orderpoint.action_product_forecast_report": [
+"Shows what will come and go.",
+"يعرض ما سيدخل وما سيخرج."
+],
+"stock.warehouse.orderpoint.action_remove_manual_qty_to_order": [
+"Goes back to the quantity the ERP worked out.",
+"يعود إلى الكمية التي حسبها النظام."
+],
+"stock.warehouse.orderpoint.action_replenish": [
+"Makes the order now.",
+"ينشئ الأمر الآن."
+],
+"stock.warehouse.orderpoint.action_replenish_auto": [
+"Orders now and lets the ERP do it from now on.",
+"يطلب الآن ويترك النظام يفعل ذلك لاحقًا."
+],
+"stock.warehouse.orderpoint.action_stock_replenishment_info": [
+"Shows how the quantity was worked out.",
+"يعرض طريقة حساب الكمية."
+],
+"stock.warehouse.orderpoint.product_max_qty": [
+"The stock you want after the order.",
+"المخزون الذي تريده بعد الطلب."
+],
+"stock.warehouse.orderpoint.product_min_qty": [
+"When stock falls below this, more is ordered.",
+"عندما ينخفض المخزون عن هذا الحد يُطلب المزيد."
+],
+"stock.warehouse.orderpoint.product_uom_name": [
+"The unit of the product.",
+"وحدة المنتج."
+],
+"stock.warehouse.orderpoint.stock.action_orderpoint_snooze": [
+"Hides the line until a later day.",
+"يخفي السطر حتى يوم لاحق."
+],
+"stock.warehouse.orderpoint.stock.action_stock_replenishment_info": [
+"Shows how the quantity was worked out.",
+"يعرض طريقة حساب الكمية."
+],
+"stock.warehouse.orderpoint.warehouse_id": [
+"The store that is refilled.",
+"المخزن الذي يُعاد ملؤه."
 ],
 "timesheets.analysis.report.employee_id": [
 "The person who worked.",
@@ -4162,5 +5542,25 @@
 "timesheets.analysis.report.unit_amount": [
 "The hours.",
 "الساعات."
+],
+"uom.uom.action_open_packaging_barcodes": [
+"Opens the barcodes of each product.",
+"يفتح باركود كل منتج."
+],
+"uom.uom.package_type_id": [
+"The kind of box this unit is.",
+"نوع الصندوق لهذه الوحدة."
+],
+"uom.uom.product_uom_ids": [
+"The barcodes for this unit.",
+"الباركود لهذه الوحدة."
+],
+"uom.uom.relative_uom_id": [
+"The unit it is measured against.",
+"الوحدة التي تُقاس بها."
+],
+"uom.uom.unece_code": [
+"The international code of the unit, for electronic invoices.",
+"الرمز الدولي للوحدة، للفواتير الإلكترونية."
 ]
 }
