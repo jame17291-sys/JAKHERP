@@ -9,6 +9,20 @@ The same articles are inside the application: open **Documentation** in the side
 - [A 20-minute demonstration](guide-demo.md)
 - [Short guide for each role](guide-roles.md)
 
+## Step-by-step guides
+
+- [For everyone](tasks-everyone.md)
+- [Sales and tenders](tasks-sales.md)
+- [Projects and contracts](tasks-projects.md)
+- [Purchasing and subcontractors](tasks-purchasing.md)
+- [Stores](tasks-stores.md)
+- [Site, quality and safety](tasks-site.md)
+- [Workshop](tasks-workshop.md)
+- [Machines and equipment](tasks-plant.md)
+- [Finance](tasks-finance.md)
+- [People and payroll](tasks-hr.md)
+- [Set-up and administration](tasks-setup.md)
+
 ## 1. [Getting started and daily work](01-start.md)
 
 - [Workspace, navigation and personal work](01-start.md#workspace)

@@ -126,7 +126,7 @@ class FinalSettlement(models.Model):
     @api.depends('employee_id', 'end_date')
     def _compute_name(self):
         for settlement in self:
-            settlement.name = '%s / %s' % (settlement.employee_id.name or '', settlement.end_date or '')
+            settlement.name = ' / '.join(str(part) for part in (settlement.employee_id.name, settlement.end_date) if part)
 
     @api.depends('end_date', 'state', 'paid_date')
     def _compute_due(self):

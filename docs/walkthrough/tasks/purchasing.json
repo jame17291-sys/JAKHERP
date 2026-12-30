@@ -1,0 +1,518 @@
+[
+ {
+  "key": "requisition",
+  "area": "purchasing",
+  "topic": "procurement",
+  "roles": [
+   "site_engineer",
+   "project_manager",
+   "procurement"
+  ],
+  "menu": "jakh_operations.menu_purchase_requests",
+  "title": [
+   "Ask for something to be bought, and order it",
+   "طلب شراء وتحويله إلى أمر شراء"
+  ],
+  "when": [
+   "When the project needs material, services or hire that is not in the store.",
+   "عندما يحتاج المشروع إلى مواد أو خدمات أو استئجار غير متوفر في المخزن."
+  ],
+  "shots": [
+   {
+    "person": "procurement",
+    "action": "jakh_operations.action_purchase_requests",
+    "new": true,
+    "fill": [
+     [
+      "field:project_id",
+      "Marina Gate",
+      true
+     ],
+     [
+      "field:wbs_id",
+      "MEP",
+      true
+     ],
+     [
+      "field:material_plan_reference",
+      "MEP plan 12"
+     ],
+     [
+      "add:line_ids",
+      "Ready-mix",
+      true
+     ],
+     [
+      "cell:line_ids.quantity",
+      "20"
+     ]
+    ],
+    "then": [
+     "save",
+     "tab:pricing"
+    ],
+    "steps": [
+     [
+      "field:project_id",
+      "Make a new requisition. Choose the {} and the {field:wbs_id} that pays.",
+      "أنشئ طلبًا جديدًا. اختر {} و{field:wbs_id} التي تتحمل التكلفة."
+     ],
+     [
+      "field:required_date",
+      "Enter the {}: the day the site needs it.",
+      "أدخل {}: اليوم الذي يحتاجه فيه الموقع."
+     ],
+     [
+      "field:material_plan_reference",
+      "Write in {} the plan, drawing or letter that asks for it.",
+      "اكتب في {} الخطة أو المخطط أو الخطاب الذي يطلبها."
+     ],
+     [
+      "cell:line_ids.product_id.0",
+      "Add a line for each {} and its {column:line_ids.quantity}.",
+      "أضف سطرًا لكل {} مع {column:line_ids.quantity}."
+     ]
+    ]
+   },
+   {
+    "person": "procurement",
+    "stay": true,
+    "fill": [
+     [
+      "field:supplier_id",
+      "Gulf Readymix",
+      true
+     ],
+     [
+      "add:cost_ids",
+      "Ready",
+      true
+     ],
+     [
+      "cell:cost_ids.unit_price",
+      "275"
+     ]
+    ],
+    "then": [
+     "button:action_submit"
+    ],
+    "steps": [
+     [
+      "field:supplier_id",
+      "The buyer chooses the {}.",
+      "يختار المشتري {}."
+     ],
+     [
+      "cell:cost_ids.unit_price.0",
+      "Enter the {} the supplier offered, without VAT.",
+      "ويُدخل {} الذي عرضه المورّد من دون ضريبة."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "person": "project_manager",
+    "action": "jakh_operations.action_purchase_requests",
+    "model": "jakh.purchase.request",
+    "domain": [
+     [
+      "state",
+      "=",
+      "submitted"
+     ]
+    ],
+    "order": "id desc",
+    "then": [
+     "button:action_approve"
+    ],
+    "steps": [
+     [
+      "button:action_approve",
+      "The project manager presses {}. The amount is then kept in the budget.",
+      "يضغط مدير المشروع {}، فيُحجز المبلغ في الميزانية."
+     ]
+    ]
+   },
+   {
+    "person": "procurement",
+    "action": "jakh_operations.action_purchase_requests",
+    "model": "jakh.purchase.request",
+    "domain": [
+     [
+      "state",
+      "=",
+      "approved"
+     ]
+    ],
+    "order": "id desc",
+    "steps": [
+     [
+      "button:action_release",
+      "The buyer presses {}, checks the order and confirms it.",
+      "يضغط المشتري {} ويراجع الأمر ثم يؤكده."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The order carries the project and the price that was approved, and the project shows the amount as committed.",
+   "يحمل الأمر المشروع والسعر المعتمد، ويظهر المبلغ التزامًا على المشروع."
+  ],
+  "help": [
+   [
+    "The budget is not enough",
+    "The approval is refused. Ask the project manager for a budget change or a smaller quantity.",
+    "الميزانية لا تكفي",
+    "يُرفض الاعتماد. اطلب من مدير المشروع تعديل الميزانية أو تخفيض الكمية."
+   ]
+  ]
+ },
+ {
+  "key": "ask-quotes",
+  "area": "purchasing",
+  "topic": "procurement",
+  "roles": [
+   "procurement",
+   "purchase_manager"
+  ],
+  "menu": "purchase.menu_purchase_rfq",
+  "title": [
+   "Ask suppliers for prices and compare them",
+   "طلب أسعار من المورّدين ومقارنتها"
+  ],
+  "when": [
+   "When a request is approved and you want the best offer.",
+   "عند اعتماد طلب ورغبتك في أفضل عرض."
+  ],
+  "shots": [
+   {
+    "person": "procurement",
+    "action": "purchase.purchase_rfq",
+    "new": true,
+    "steps": [
+     [
+      "field:partner_id",
+      "Make a request for quotation and choose the {}.",
+      "أنشئ طلب عرض سعر واختر {}."
+     ],
+     [
+      "field:date_order",
+      "Enter the {}, the last day for the answer.",
+      "أدخل {} وهو آخر يوم للرد."
+     ],
+     [
+      "add:order_line",
+      "Add the products and quantities. Leave the price empty.",
+      "أضف المنتجات والكميات واترك السعر فارغًا."
+     ],
+     [
+      "button:action_rfq_send",
+      "Press {} to email it.",
+      "اضغط {} لإرساله بالبريد."
+     ]
+    ]
+   },
+   {
+    "person": "procurement",
+    "action": "purchase.purchase_form_action",
+    "model": "purchase.order",
+    "domain": [
+     [
+      "state",
+      "in",
+      [
+       "draft",
+       "sent"
+      ]
+     ],
+     [
+      "name",
+      "=",
+      "P00051"
+     ]
+    ],
+    "steps": [
+     [
+      "button:action_purchase_comparison",
+      "Enter the prices the suppliers sent and press {}.",
+      "أدخل الأسعار التي أرسلها المورّدون واضغط {}."
+     ],
+     [
+      "button:button_confirm",
+      "On the best offer press {}, and cancel the others.",
+      "في أفضل عرض اضغط {} وألغِ الباقي."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The chosen offer is a purchase order and the project shows the amount as committed.",
+   "يصبح العرض المختار أمر شراء ويُظهر المشروع المبلغ التزامًا."
+  ],
+  "help": []
+ },
+ {
+  "key": "follow-deliveries",
+  "area": "purchasing",
+  "topic": "procurement",
+  "roles": [
+   "procurement",
+   "purchase_manager"
+  ],
+  "menu": "purchase.menu_purchase_form_action",
+  "title": [
+   "Follow deliveries that are late",
+   "متابعة التوريدات المتأخرة"
+  ],
+  "when": [
+   "Every morning, so that the site does not wait.",
+   "كل صباح كي لا ينتظر الموقع."
+  ],
+  "shots": [
+   {
+    "person": "procurement",
+    "action": "purchase.purchase_form_action",
+    "model": "purchase.order",
+    "domain": [
+     [
+      "state",
+      "=",
+      "purchase"
+     ],
+     [
+      "receipt_status",
+      "in",
+      [
+       "pending",
+       "partial"
+      ]
+     ]
+    ],
+    "steps": [
+     [
+      "field:date_planned",
+      "Open an order and check {}.",
+      "افتح أمرًا وتحقق من {}."
+     ],
+     [
+      "field:receipt_status",
+      "Look at {}.",
+      "راجع {}."
+     ],
+     [
+      "css:.o_field_widget[name=order_line] th[data-name=qty_received]",
+      "Compare {} with the ordered quantity.",
+      "قارن {} بالكمية المطلوبة."
+     ],
+     [
+      "button:action_view_picking",
+      "Press {} to see the delivery.",
+      "اضغط {} لرؤية التوريد."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "You know which supplier to call and what the site will miss.",
+   "تعرف أي مورّد تتصل به وما الذي سينقص الموقع."
+  ],
+  "help": []
+ },
+ {
+  "key": "return-to-supplier",
+  "area": "purchasing",
+  "topic": "stores",
+  "roles": [
+   "storekeeper",
+   "inventory_manager"
+  ],
+  "menu": "stock.in_picking",
+  "title": [
+   "Send goods back to a supplier",
+   "إعادة بضاعة إلى المورّد"
+  ],
+  "when": [
+   "When received goods are wrong or too many. Goods that failed a quality check go back from the rejection instead.",
+   "عندما تكون البضاعة المستلمة خاطئة أو زائدة. أما ما رُفض في فحص الجودة فيُعاد من صفحة الرفض."
+  ],
+  "shots": [
+   {
+    "person": "storekeeper",
+    "action": "stock.method_action_picking_tree_incoming",
+    "model": "stock.picking",
+    "domain": [
+     [
+      "picking_type_code",
+      "=",
+      "incoming"
+     ],
+     [
+      "state",
+      "=",
+      "done"
+     ]
+    ],
+    "order": "id desc",
+    "then": [
+     "button:action_return"
+    ],
+    "steps": [
+     [
+      "button:action_return",
+      "Open the finished receipt and press {}.",
+      "افتح الاستلام المنتهي واضغط {}."
+     ]
+    ]
+   },
+   {
+    "person": "storekeeper",
+    "stay": true,
+    "fill": [
+     [
+      "cell:move_ids.product_uom_qty.0",
+      "5"
+     ]
+    ],
+    "steps": [
+     [
+      "cell:move_ids.product_uom_qty.0",
+      "Enter in {} how much goes back.",
+      "أدخل في {} الكمية المعادة."
+     ],
+     [
+      "button:button_validate",
+      "Press {} when the driver has taken it.",
+      "اضغط {} عندما يستلمها السائق."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The stock goes down and the order shows less received. Finance asks the supplier for a credit note.",
+   "ينخفض المخزون ويقل المستلم في الأمر، وتطلب المالية إشعارًا دائنًا من المورّد."
+  ],
+  "help": []
+ },
+ {
+  "key": "subcontract-work",
+  "area": "purchasing",
+  "topic": "subcontracts",
+  "roles": [
+   "subcontractor_manager",
+   "project_manager"
+  ],
+  "menu": "jakh_operations.menu_ses",
+  "title": [
+   "Record the work of a subcontractor",
+   "تسجيل أعمال مقاول باطن"
+  ],
+  "when": [
+   "Every month, when the subcontractor asks for payment.",
+   "كل شهر عندما يطلب مقاول الباطن الدفع."
+  ],
+  "shots": [
+   {
+    "person": "project_manager",
+    "action": "jakh_operations.action_ses",
+    "new": true,
+    "fill": [
+     [
+      "field:purchase_line_id",
+      "Piling",
+      true
+     ]
+    ],
+    "steps": [
+     [
+      "field:purchase_line_id",
+      "Make a new entry and choose the {}: the item of the subcontract order.",
+      "أنشئ إدخالًا جديدًا واختر {}: بند أمر مقاول الباطن."
+     ],
+     [
+      "field:quantity",
+      "Enter the {} you measured on site since the last entry.",
+      "أدخل {} التي قستها في الموقع منذ آخر إدخال."
+     ],
+     [
+      "field:service_date",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "button:action_submit",
+      "Attach the measurement sheet and press {}. Another person approves it.",
+      "أرفق ورقة القياس واضغط {}. ويعتمده شخص آخر."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "After approval the cost shows on the project and the certificate can be made.",
+   "بعد الاعتماد تظهر التكلفة على المشروع ويمكن إصدار المستخلص."
+  ],
+  "help": [
+   [
+    "More work was done than was ordered",
+    "The entry is refused. Ask procurement for an amendment of the order first.",
+    "الأعمال أكثر من المطلوب",
+    "يُرفض الإدخال. اطلب من المشتريات تعديل الأمر أولًا."
+   ]
+  ]
+ },
+ {
+  "key": "subcontract-certificate",
+  "area": "purchasing",
+  "topic": "subcontracts",
+  "roles": [
+   "accountant",
+   "cfo"
+  ],
+  "menu": "jakh_operations.menu_subcontract_payment_certificates",
+  "title": [
+   "Certify and bill a subcontractor",
+   "إصدار مستخلص لمقاول باطن وفوترته"
+  ],
+  "when": [
+   "When the work of the month is accepted.",
+   "عند قبول أعمال الشهر."
+  ],
+  "shots": [
+   {
+    "person": "accountant",
+    "action": "jakh_operations.action_subcontract_payment_certificates",
+    "new": true,
+    "steps": [
+     [
+      "field:service_entry_id",
+      "Choose the accepted {}. Order, project and quantity follow from it.",
+      "اختر {} المقبول. ومنه يُعرف الأمر والمشروع والكمية."
+     ],
+     [
+      "field:quantity",
+      "Enter the {} you certify, not more than {field:available_quantity}.",
+      "أدخل {} التي تعتمدها بما لا يتجاوز {field:available_quantity}."
+     ],
+     [
+      "field:retention_amount",
+      "Check {}, {field:recovery_amount} and {field:net_before_tax}.",
+      "تحقق من {} و{field:recovery_amount} و{field:net_before_tax}."
+     ],
+     [
+      "button:action_submit",
+      "Press {}. After approval make the bill from the same page.",
+      "اضغط {}. وبعد الاعتماد أنشئ الفاتورة من الصفحة نفسها."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The subcontractor bill is made with the retention and the advance recovery taken off.",
+   "تُنشأ فاتورة مقاول الباطن بعد خصم المحتجز واسترداد الدفعة المقدمة."
+  ],
+  "help": []
+ }
+]

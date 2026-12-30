@@ -1,0 +1,642 @@
+[
+ {
+  "key": "receive-goods",
+  "area": "stores",
+  "topic": "stores",
+  "roles": [
+   "storekeeper",
+   "inventory_manager"
+  ],
+  "menu": "stock.in_picking",
+  "title": [
+   "Receive goods from a supplier",
+   "استلام بضاعة من مورّد"
+  ],
+  "when": [
+   "When a delivery arrives at the store.",
+   "عند وصول توريد إلى المخزن."
+  ],
+  "shots": [
+   {
+    "person": "storekeeper",
+    "action": "stock.method_action_picking_tree_incoming",
+    "model": "stock.picking",
+    "domain": [
+     [
+      "picking_type_code",
+      "=",
+      "incoming"
+     ],
+     [
+      "state",
+      "=",
+      "assigned"
+     ]
+    ],
+    "then": [],
+    "steps": [
+     [
+      "field:origin",
+      "Open the receipt of the order. {} shows the order number that is on the delivery note.",
+      "افتح استلام الأمر. يعرض {} رقم الأمر المكتوب في إذن التسليم."
+     ],
+     [
+      "cell:move_ids.quantity.0",
+      "Count the goods and enter in {} only what really arrived.",
+      "عُدّ البضاعة وأدخل في {} ما وصل فعلًا فقط."
+     ],
+     [
+      "button:button_validate",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "person": "storekeeper",
+    "stay": true,
+    "fill": [
+     [
+      "cell:move_ids.quantity.0",
+      "30"
+     ]
+    ],
+    "click": [
+     "button:button_validate"
+    ],
+    "fillFirst": true,
+    "steps": [
+     [
+      "css:.modal-footer .btn-primary",
+      "If less arrived than ordered, press {}. The rest stays open for the next delivery.",
+      "إذا وصل أقل من المطلوب فاضغط {}. ويبقى الباقي مفتوحًا للتوريد التالي."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The goods are in stock, the buyer sees them as received and the supplier bill can be entered.",
+   "تدخل البضاعة المخزون ويراها المشتري مستلمة ويمكن تسجيل فاتورة المورّد."
+  ],
+  "help": [
+   [
+    "The goods must be checked first",
+    "They go to a waiting place, not to stock. See “Check goods that arrived”.",
+    "البضاعة تحتاج إلى فحص أولًا",
+    "تذهب إلى مكان انتظار لا إلى المخزون. راجع «فحص البضاعة الواردة»."
+   ],
+   [
+    "Something is damaged",
+    "Enter only the good quantity, take a photo and tell the buyer.",
+    "جزء من البضاعة تالف",
+    "أدخل الكمية السليمة فقط وصوّر التالف وأبلغ المشتري."
+   ]
+  ]
+ },
+ {
+  "key": "check-goods",
+  "area": "stores",
+  "topic": "receiving-quality",
+  "roles": [
+   "quality_hse"
+  ],
+  "menu": "jakh_operations.menu_quality_checks",
+  "title": [
+   "Check goods that arrived",
+   "فحص البضاعة الواردة"
+  ],
+  "when": [
+   "When goods wait for a quality check after receiving.",
+   "عندما تنتظر البضاعة فحص الجودة بعد الاستلام."
+  ],
+  "shots": [
+   {
+    "person": "quality_hse",
+    "action": "jakh_operations.action_quality_checks",
+    "model": "jakh.quality.check",
+    "domain": [
+     [
+      "state",
+      "=",
+      "waiting"
+     ]
+    ],
+    "steps": [
+     [
+      "css:.o_field_widget[name=line_ids] th[data-name=answer]",
+      "Answer every question in {}.",
+      "أجب عن كل سؤال في {}."
+     ],
+     [
+      "field:evidence_ids",
+      "Attach {}.",
+      "أرفق {}."
+     ],
+     [
+      "field:rejected_quantity",
+      "If part of it fails, enter that quantity in {}.",
+      "إذا رُفض جزء فأدخل كميته في {}."
+     ],
+     [
+      "button:action_complete",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "What passed goes to stock. What failed goes to quarantine and waits for a decision.",
+   "ينتقل المقبول إلى المخزون، والمرفوض إلى الحجر بانتظار قرار."
+  ],
+  "help": [
+   [
+    "Nobody checked in time",
+    "The person responsible gets a reminder. The goods cannot be used until the check is done.",
+    "لم يُجرَ الفحص في وقته",
+    "يصل تذكير إلى المسؤول، ولا يمكن استخدام البضاعة قبل الفحص."
+   ]
+  ]
+ },
+ {
+  "key": "rejected-goods",
+  "area": "stores",
+  "topic": "receiving-quality",
+  "roles": [
+   "quality_hse"
+  ],
+  "menu": "jakh_operations.menu_quality_rejections",
+  "title": [
+   "Decide what happens to rejected goods",
+   "تحديد مصير البضاعة المرفوضة"
+  ],
+  "when": [
+   "When goods failed a check and wait in quarantine.",
+   "عندما ترسب البضاعة في الفحص وتنتظر في الحجر."
+  ],
+  "shots": [
+   {
+    "person": "quality_hse",
+    "action": "jakh_operations.action_quality_rejections",
+    "model": "jakh.quality.rejection",
+    "domain": [
+     [
+      "state",
+      "=",
+      "open"
+     ]
+    ],
+    "steps": [
+     [
+      "field:cause",
+      "Choose the {} and write what was found.",
+      "اختر {} واكتب ما وُجد."
+     ],
+     [
+      "field:decision",
+      "Choose the {}: return to the supplier, use as it is, repair, recycle or dispose.",
+      "اختر {}: إعادة إلى المورّد أو استخدام كما هي أو إصلاح أو إعادة تدوير أو إتلاف."
+     ],
+     [
+      "field:decision_reason",
+      "Give the {}.",
+      "اذكر {}."
+     ],
+     [
+      "button:action_propose",
+      "Press {}. Another person approves it.",
+      "اضغط {}. ويعتمده شخص آخر."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "After approval the ERP makes the next document: the return and a draft credit note or a replacement, or the move to another place.",
+   "بعد الاعتماد ينشئ النظام المستند التالي: الإرجاع ومسودة إشعار دائن أو بديل، أو النقل إلى مكان آخر."
+  ],
+  "help": [
+   [
+    "Only part of the lot is bad",
+    "Enter that quantity in the split field and split it off first. Then decide on each part.",
+    "جزء فقط من الدفعة معيب",
+    "أدخل كميته في حقل الفصل وافصله أولًا، ثم قرر لكل جزء."
+   ]
+  ]
+ },
+ {
+  "key": "site-request",
+  "area": "stores",
+  "topic": "stores",
+  "roles": [
+   "project_manager"
+  ],
+  "menu": "jakh_operations.menu_material_requests",
+  "title": [
+   "Ask the store for material",
+   "طلب مواد من المخزن"
+  ],
+  "when": [
+   "When the site needs material for work that is released.",
+   "عندما يحتاج الموقع إلى مواد لأعمال صدر الإذن بها."
+  ],
+  "shots": [
+   {
+    "person": "project_manager",
+    "action": "jakh_operations.action_material_requests",
+    "new": true,
+    "steps": [
+     [
+      "field:project_id",
+      "Choose the {}, the work package and the BOQ item the material is for.",
+      "اختر {} وحزمة العمل وبند جدول الكميات الذي تُستخدم له المواد."
+     ],
+     [
+      "field:product_id",
+      "Choose the {} and enter the {field:quantity}.",
+      "اختر {} وأدخل {field:quantity}."
+     ],
+     [
+      "field:required_date",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "button:action_submit",
+      "Press {}. When it is approved the store can issue it.",
+      "اضغط {}. وبعد الاعتماد يستطيع المخزن الصرف."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The store sees the request with the quantity it has and the quantity that is short.",
+   "يرى المخزن الطلب مع الكمية المتوفرة والكمية الناقصة."
+  ],
+  "help": [
+   [
+    "You need many products at once",
+    "Use Material requests (several items) and enter all of them on one page.",
+    "تحتاج إلى منتجات كثيرة",
+    "استخدم «طلبات المواد (عدة بنود)» وأدخلها كلها في صفحة واحدة."
+   ]
+  ]
+ },
+ {
+  "key": "issue-material",
+  "area": "stores",
+  "topic": "stores",
+  "roles": [
+   "storekeeper"
+  ],
+  "menu": "jakh_operations.menu_material_requests",
+  "title": [
+   "Issue material to the site",
+   "صرف مواد للموقع"
+  ],
+  "when": [
+   "When a material request is approved and the site comes to collect.",
+   "عند اعتماد طلب مواد وحضور الموقع للاستلام."
+  ],
+  "shots": [
+   {
+    "person": "storekeeper",
+    "action": "jakh_operations.action_material_requests",
+    "model": "jakh.material.request",
+    "domain": [
+     [
+      "state",
+      "=",
+      "approved"
+     ]
+    ],
+    "then": [
+     "button:action_prepare_issue"
+    ],
+    "steps": [
+     [
+      "field:available_quantity",
+      "Compare {} with {field:remaining_quantity}.",
+      "قارن {} مع {field:remaining_quantity}."
+     ],
+     [
+      "button:action_prepare_shortage",
+      "If there is not enough, press {}. The buyer gets a requisition for the rest.",
+      "إذا لم تكفِ الكمية فاضغط {}. ويصل إلى المشتري طلب شراء بالباقي."
+     ],
+     [
+      "button:action_prepare_issue",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "person": "storekeeper",
+    "stay": true,
+    "steps": [
+     [
+      "cell:move_ids.quantity.0",
+      "Enter in {} what you hand over.",
+      "أدخل في {} ما تسلّمه."
+     ],
+     [
+      "button:button_validate",
+      "Press {} when the site has signed for it.",
+      "اضغط {} بعد توقيع الموقع على الاستلام."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The stock goes down and the project is charged with the material.",
+   "ينخفض المخزون وتُحمَّل المواد على المشروع."
+  ],
+  "help": [
+   [
+    "The stock is kept for another project",
+    "The manager of that project or the Director must release it first.",
+    "المخزون محجوز لمشروع آخر",
+    "يجب أن يحرره مدير ذلك المشروع أو المدير أولًا."
+   ]
+  ]
+ },
+ {
+  "key": "return-material",
+  "area": "stores",
+  "topic": "stores",
+  "roles": [
+   "storekeeper"
+  ],
+  "menu": "jakh_operations.menu_material_returns",
+  "title": [
+   "Take unused material back from the site",
+   "إرجاع مواد غير مستخدمة من الموقع"
+  ],
+  "when": [
+   "When the site sends back material that it did not use.",
+   "عندما يعيد الموقع مواد لم يستخدمها."
+  ],
+  "shots": [
+   {
+    "person": "storekeeper",
+    "action": "jakh_operations.action_material_returns",
+    "new": true,
+    "steps": [
+     [
+      "field:issue_move_id",
+      "Choose the {} it was issued with. Project and product follow from it.",
+      "اختر {} التي صُرفت بها. ومنها يُعرف المشروع والمنتج."
+     ],
+     [
+      "field:quantity",
+      "Enter the {} that came back in good condition.",
+      "أدخل {} التي عادت بحالة جيدة."
+     ],
+     [
+      "button:action_submit",
+      "Press {}. After approval open the return again and take the goods into stock.",
+      "اضغط {}. وبعد الاعتماد افتح الإرجاع مرة أخرى وأدخل البضاعة إلى المخزون."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The goods are back in stock and the project gets their cost back.",
+   "تعود البضاعة إلى المخزون وتُخصم تكلفتها من المشروع."
+  ],
+  "help": [
+   [
+    "The material is worn or cut",
+    "Choose the value it still has instead of the full cost. Finance approves it.",
+    "المواد مستهلكة أو مقطوعة",
+    "اختر قيمتها المتبقية بدل التكلفة الكاملة، وتعتمدها المالية."
+   ]
+  ]
+ },
+ {
+  "key": "move-stock",
+  "area": "stores",
+  "topic": "stores",
+  "roles": [
+   "storekeeper",
+   "inventory_manager"
+  ],
+  "menu": "stock.int_picking",
+  "title": [
+   "Move goods between stores",
+   "نقل بضاعة بين المخازن"
+  ],
+  "when": [
+   "When goods go from one store or shelf to another.",
+   "عند نقل البضاعة من مخزن أو رف إلى آخر."
+  ],
+  "shots": [
+   {
+    "person": "storekeeper",
+    "action": "stock.method_action_picking_tree_internal",
+    "new": true,
+    "steps": [
+     [
+      "field:location_id",
+      "Choose the {} where the goods are now.",
+      "اختر {} حيث توجد البضاعة الآن."
+     ],
+     [
+      "field:location_dest_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "add:move_ids",
+      "Press {} and enter product and quantity.",
+      "اضغط {} وأدخل المنتج والكمية."
+     ],
+     [
+      "button:button_validate",
+      "Press {} when the goods have arrived there.",
+      "اضغط {} عند وصول البضاعة."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The stock shows in the new place. The value and the project do not change.",
+   "يظهر المخزون في المكان الجديد، ولا تتغير القيمة ولا المشروع."
+  ],
+  "help": []
+ },
+ {
+  "key": "count-stock",
+  "area": "stores",
+  "topic": "stores",
+  "roles": [
+   "storekeeper",
+   "inventory_manager"
+  ],
+  "menu": "stock.menu_action_inventory_tree",
+  "title": [
+   "Count the stock",
+   "جرد المخزون"
+  ],
+  "when": [
+   "At month end, or when a shelf looks wrong.",
+   "في نهاية الشهر أو عند الشك في رف ما."
+  ],
+  "shots": [
+   {
+    "person": "storekeeper",
+    "action": "stock.action_view_inventory_tree",
+    "click": [
+     "css:.o_facet_remove"
+    ],
+    "steps": [
+     [
+      "column:quantity",
+      "{} is what the ERP expects. Do not show it to the person who counts.",
+      "يمثل {} ما يتوقعه النظام. لا تُظهره لمن يعدّ."
+     ],
+     [
+      "column:inventory_quantity",
+      "Enter what you counted in {}.",
+      "أدخل ما عددته في {}."
+     ],
+     [
+      "column:inventory_diff_quantity",
+      "Look at the {}. Count again when it is large.",
+      "راجع {}. أعد العد إذا كان كبيرًا."
+     ],
+     [
+      "button:action_apply_all",
+      "Press {} when all counts are right.",
+      "اضغط {} عندما تكون كل الأعداد صحيحة."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The stock is corrected and the difference in value goes to the accounts.",
+   "يُصحَّح المخزون وينتقل فرق القيمة إلى الحسابات."
+  ],
+  "help": [
+   [
+    "The difference is large",
+    "Look for an issue or a receipt that was not entered before you apply the count.",
+    "الفرق كبير",
+    "ابحث عن صرف أو استلام غير مسجّل قبل تطبيق الجرد."
+   ]
+  ]
+ },
+ {
+  "key": "trace-lot",
+  "area": "stores",
+  "topic": "material-traceability",
+  "roles": [
+   "storekeeper",
+   "inventory_manager"
+  ],
+  "menu": "stock.menu_action_production_lot_form",
+  "title": [
+   "Find where a lot or serial number is",
+   "معرفة مكان رقم دفعة أو رقم تسلسلي"
+  ],
+  "when": [
+   "When you must know where a batch came from or where it was used.",
+   "عندما تحتاج إلى معرفة مصدر دفعة أو مكان استخدامها."
+  ],
+  "shots": [
+   {
+    "person": "storekeeper",
+    "action": "stock.action_production_lot_form",
+    "model": "stock.lot",
+    "domain": [
+     [
+      "product_qty",
+      ">",
+      0
+     ]
+    ],
+    "steps": [
+     [
+      "field:product_id",
+      "Open the number and check the {}.",
+      "افتح الرقم وتحقق من {}."
+     ],
+     [
+      "button:action_lot_open_quants",
+      "Press {} to see where it is now.",
+      "اضغط {} لمعرفة مكانه الآن."
+     ],
+     [
+      "css:.o-form-buttonbox button:not([name=action_lot_open_quants]):not([name=action_lot_open_transfers]):last-of-type",
+      "Press {} to see every receipt, move and use.",
+      "اضغط {} لرؤية كل استلام ونقل واستخدام."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "You see the supplier delivery it came with and the project that used it.",
+   "ترى توريد المورّد الذي جاء معه والمشروع الذي استخدمه."
+  ],
+  "help": []
+ },
+ {
+  "key": "scrap-stock",
+  "area": "stores",
+  "topic": "stores",
+  "roles": [
+   "storekeeper",
+   "inventory_manager"
+  ],
+  "menu": "stock.menu_stock_scrap",
+  "title": [
+   "Write off damaged stock",
+   "إتلاف مخزون تالف"
+  ],
+  "when": [
+   "When goods in the store are broken, expired or lost.",
+   "عندما تكون بضاعة المخزن مكسورة أو منتهية أو مفقودة."
+  ],
+  "shots": [
+   {
+    "person": "storekeeper",
+    "action": "stock.stock_scrapped_moves_action",
+    "new": true,
+    "steps": [
+     [
+      "field:product_id",
+      "Make a new record and choose the {}.",
+      "أنشئ سجلًا جديدًا واختر {}."
+     ],
+     [
+      "field:quantity",
+      "Enter in {} how much is lost.",
+      "أدخل في {} ما تلف."
+     ],
+     [
+      "field:scrap_reason_tag_ids",
+      "Give the {}.",
+      "اذكر {}."
+     ],
+     [
+      "button:action_scrap",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The stock goes down and its value is booked as a loss.",
+   "ينخفض المخزون وتُسجَّل قيمته خسارة."
+  ],
+  "help": [
+   [
+    "It was damaged on the site",
+    "Do not scrap it here. It was already charged to the project when it was issued.",
+    "تلفت في الموقع",
+    "لا تُتلفها هنا، فقد حُمِّلت على المشروع عند صرفها."
+   ]
+  ]
+ }
+]

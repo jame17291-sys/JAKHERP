@@ -1,0 +1,851 @@
+[
+ {
+  "key": "release-batch",
+  "area": "workshop",
+  "topic": "fabrication",
+  "roles": [
+   "production_manager",
+   "technical_engineer",
+   "director"
+  ],
+  "menu": "jakh_manufacturing.menu_releases",
+  "title": [
+   "Send a batch to the workshop",
+   "إرسال دفعة إلى الورشة"
+  ],
+  "when": [
+   "When the drawing is approved and the site needs the units.",
+   "عند اعتماد المخطط وحاجة الموقع إلى الوحدات."
+  ],
+  "shots": [
+   {
+    "person": "production_manager",
+    "action": "jakh_manufacturing.releases",
+    "new": true,
+    "steps": [
+     [
+      "field:demand_id",
+      "Make a new release and choose the {}. Project and quantity come with it.",
+      "أنشئ إصدارًا جديدًا واختر {}، فيأتي معه المشروع والكمية."
+     ],
+     [
+      "field:trade",
+      "Choose the {} and enter the {field:specification}.",
+      "اختر {} وأدخل {field:specification}."
+     ],
+     [
+      "field:bom_id",
+      "Choose the {} with the materials and the work steps.",
+      "اختر {} التي تحدد المواد وخطوات العمل."
+     ],
+     [
+      "field:revision_id",
+      "Choose the {}. Only an approved drawing can be chosen.",
+      "اختر {}. لا يمكن اختيار إلا مخطط معتمد."
+     ],
+     [
+      "field:mark",
+      "Enter the {}, the {field:width_mm} and the {field:height_mm}.",
+      "أدخل {} و{field:width_mm} و{field:height_mm}."
+     ],
+     [
+      "tab:criteria",
+      "Open {} and enter what will be measured and its limits.",
+      "افتح {} وأدخل ما سيُقاس وحدوده."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "person": "director",
+    "action": "jakh_manufacturing.releases",
+    "model": "jakh.fabrication.release",
+    "domain": [
+     [
+      "state",
+      "=",
+      "review"
+     ]
+    ],
+    "steps": [
+     [
+      "button:action_approve",
+      "Another manager checks the batch and presses {}. The order goes to the workshop.",
+      "يراجع مدير آخر الدفعة ويضغط {}، فيذهب الأمر إلى الورشة."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The workshop sees the order on its screen. Missing materials are listed for purchasing.",
+   "ترى الورشة الأمر على شاشتها، وتُدرج المواد الناقصة للشراء."
+  ],
+  "help": [
+   [
+    "The drawing is not in the list",
+    "It is not approved, or it was replaced by a newer one. Ask the technical office.",
+    "المخطط غير موجود في القائمة",
+    "لم يُعتمد بعد أو حلّ محله إصدار أحدث. اسأل المكتب الفني."
+   ],
+   [
+    "Something changed after approval",
+    "Press Request change on the batch. Do not start a second batch.",
+    "تغيّر شيء بعد الاعتماد",
+    "اضغط طلب تغيير في الدفعة نفسها، ولا تبدأ دفعة ثانية."
+   ]
+  ]
+ },
+ {
+  "key": "workshop-work",
+  "area": "workshop",
+  "topic": "workshop-screen",
+  "roles": [
+   "production_operator",
+   "production_manager"
+  ],
+  "menu": "jakh_manufacturing.menu_screen",
+  "title": [
+   "Work from the workshop screen",
+   "العمل من شاشة الورشة"
+  ],
+  "when": [
+   "At the machine, with a phone, a tablet or a computer.",
+   "عند الآلة بالهاتف أو الجهاز اللوحي أو الحاسوب."
+  ],
+  "shots": [
+   {
+    "person": "production_operator",
+    "action": "jakh_manufacturing.action_screen",
+    "steps": [
+     [
+      "css:.jakh-workshop-centre select",
+      "Choose your work centre, or scan its label.",
+      "اختر مركز عملك أو امسح ملصقه."
+     ],
+     [
+      "css:.jakh-workshop-row",
+      "Press the job at the top.",
+      "اضغط المهمة الأولى في القائمة."
+     ]
+    ]
+   },
+   {
+    "person": "production_operator",
+    "stay": true,
+    "click": [
+     "css:.jakh-workshop-row"
+    ],
+    "steps": [
+     [
+      "css:.jakh-workshop-tool select",
+      "Choose the mould or tool, or scan its label.",
+      "اختر القالب أو الأداة أو امسح ملصقها."
+     ],
+     [
+      "css:.jakh-workshop-buttons .btn-success, .jakh-workshop-buttons .btn-warning",
+      "Press {} when you begin.",
+      "اضغط {} عند البدء."
+     ],
+     [
+      "css:.jakh-workshop-buttons .btn-primary",
+      "Press {} when the units are ready and the check is answered.",
+      "اضغط {} عندما تجهز الوحدات وتُجاب أسئلة الفحص."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "Your time and the finished quantity are recorded. The next job moves up.",
+   "يُسجل وقتك والكمية المنجزة، وتتقدم المهمة التالية."
+  ],
+  "help": [
+   [
+    "The machine stopped",
+    "Press Report a stop, choose the reason and write what happened.",
+    "توقفت الآلة",
+    "اضغط الإبلاغ عن توقف واختر السبب واكتب ما حدث."
+   ],
+   [
+    "Finish cannot be pressed",
+    "The check still needs an answer, or the inspector must do it.",
+    "لا يمكن الضغط على إنهاء",
+    "ما زال الفحص بحاجة إلى إجابة، أو يجب أن يجريه المفتش."
+   ]
+  ]
+ },
+ {
+  "key": "inspect-batch",
+  "area": "workshop",
+  "topic": "workshop-quality",
+  "roles": [
+   "quality_hse"
+  ],
+  "menu": "jakh_manufacturing.menu_workshop_checks",
+  "title": [
+   "Inspect finished units and release them",
+   "فحص الوحدات المنجزة والإفراج عنها"
+  ],
+  "when": [
+   "When the workshop has finished units.",
+   "عندما تنجز الورشة وحدات."
+  ],
+  "shots": [
+   {
+    "person": "quality_hse",
+    "action": "jakh_manufacturing.action_workshop_checks",
+    "model": "jakh.quality.check",
+    "domain": [
+     [
+      "stage",
+      "in",
+      [
+       "operation",
+       "finished"
+      ]
+     ],
+     [
+      "state",
+      "=",
+      "waiting"
+     ]
+    ],
+    "steps": [
+     [
+      "css:.o_field_widget[name=line_ids]",
+      "Open the check and answer each question. Enter the measured values.",
+      "افتح الفحص وأجب عن كل سؤال وأدخل القيم المقاسة."
+     ],
+     [
+      "field:rejected_quantity",
+      "Enter in {} how many units failed.",
+      "أدخل في {} عدد الوحدات التي لم تنجح."
+     ],
+     [
+      "button:action_complete",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "person": "quality_hse",
+    "action": "jakh_manufacturing.releases",
+    "model": "jakh.fabrication.release",
+    "domain": [
+     [
+      "state",
+      "=",
+      "work"
+     ],
+     [
+      "checked_by",
+      "!=",
+      false
+     ]
+    ],
+    "steps": [
+     [
+      "button:action_inspect",
+      "Open the batch. Press {} and decide each finished lot.",
+      "افتح الدفعة واضغط {} واحكم على كل دفعة منجزة."
+     ],
+     [
+      "button:action_release",
+      "When all lots are decided, press {}.",
+      "بعد الحكم على كل الدفعات اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "Good units can go to site. Failed units stay on hold.",
+   "تذهب الوحدات السليمة إلى الموقع، وتبقى غير السليمة محجوزة."
+  ],
+  "help": [
+   [
+    "A unit failed",
+    "See “Decide about a failed unit”.",
+    "لم تنجح إحدى الوحدات",
+    "راجع «القرار بشأن وحدة لم تنجح»."
+   ]
+  ]
+ },
+ {
+  "key": "failed-unit",
+  "area": "workshop",
+  "topic": "workshop-quality",
+  "roles": [
+   "quality_hse",
+   "production_manager",
+   "technical_engineer"
+  ],
+  "menu": "jakh_manufacturing.menu_concessions",
+  "title": [
+   "Decide about a failed unit",
+   "القرار بشأن وحدة لم تنجح"
+  ],
+  "when": [
+   "When a unit did not pass its check.",
+   "عندما لا تجتاز وحدة فحصها."
+  ],
+  "shots": [
+   {
+    "person": "production_manager",
+    "action": "jakh_manufacturing.action_concessions",
+    "new": true,
+    "steps": [
+     [
+      "field:release_id",
+      "If the unit can be used as it is, make a new record. Choose the {} and the {field:lot_id}.",
+      "إذا أمكن استخدام الوحدة كما هي فأنشئ سجلًا جديدًا واختر {} و{field:lot_id}."
+     ],
+     [
+      "field:deviation",
+      "Write {}.",
+      "اكتب {}."
+     ],
+     [
+      "field:reason",
+      "Write {}, and add photos.",
+      "اكتب {} وأضف صورًا."
+     ],
+     [
+      "save",
+      "Save it. The engineer decides.",
+      "احفظه، ثم يقرر المهندس."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The unit goes to site only after the engineer agrees.",
+   "لا تذهب الوحدة إلى الموقع إلا بعد موافقة المهندس."
+  ],
+  "help": [
+   [
+    "The unit can be repaired",
+    "On the batch, press Rework units. Write the repair and the materials. It is checked again.",
+    "يمكن إصلاح الوحدة",
+    "في الدفعة اضغط إعادة العمل على الوحدات واكتب الإصلاح والمواد، ثم تُفحص مرة أخرى."
+   ],
+   [
+    "The unit cannot be used",
+    "On the batch, press Record scrap. Say what can be taken out and used again.",
+    "لا يمكن استخدام الوحدة",
+    "في الدفعة اضغط تسجيل خردة وحدد ما يمكن استخراجه واستخدامه من جديد."
+   ],
+   [
+    "The project still needs it",
+    "On the batch, press Replace units. A second person approves.",
+    "ما زال المشروع يحتاج إليها",
+    "في الدفعة اضغط استبدال الوحدات، ويعتمدها شخص ثانٍ."
+   ]
+  ]
+ },
+ {
+  "key": "cure-unit",
+  "area": "workshop",
+  "topic": "workshop-curing",
+  "roles": [
+   "production_manager",
+   "quality_hse"
+  ],
+  "menu": "jakh_manufacturing.menu_curing",
+  "title": [
+   "Follow the curing of cast units",
+   "متابعة معالجة الوحدات المصبوبة"
+  ],
+  "when": [
+   "Every morning after casting.",
+   "كل صباح بعد الصب."
+  ],
+  "shots": [
+   {
+    "person": "quality_hse",
+    "action": "jakh_manufacturing.action_curing_tests",
+    "steps": [
+     [
+      "column:strength",
+      "Find today's test. Enter the result in {} and the {column:reference}.",
+      "ابحث عن اختبار اليوم، وأدخل النتيجة في {} و{column:reference}."
+     ],
+     [
+      "button:action_record",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "person": "production_manager",
+    "action": "jakh_manufacturing.action_curings",
+    "model": "jakh.curing",
+    "domain": [
+     [
+      "state",
+      "=",
+      "curing"
+     ],
+     [
+      "stripped_at",
+      "=",
+      false
+     ]
+    ],
+    "steps": [
+     [
+      "field:strip_from",
+      "Open the unit. It may leave the mould after the time in {}.",
+      "افتح الوحدة. يمكن فكها من القالب بعد الوقت المبين في {}."
+     ],
+     [
+      "button:action_strip",
+      "When the time and the strength are reached, press {}.",
+      "عند بلوغ الوقت والمقاومة اضغط {}."
+     ],
+     [
+      "tab:temperatures",
+      "Enter readings in {} if your schedule asks for them.",
+      "أدخل القراءات في {} إذا طلبها برنامج المعالجة."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The mould is free for the next unit. When curing is complete, the unit can be inspected.",
+   "يصبح القالب متاحًا للوحدة التالية، وعند اكتمال المعالجة يمكن فحص الوحدة."
+  ],
+  "help": [
+   [
+    "The strength is too low",
+    "Leave the unit in curing and test again. Tell the engineer.",
+    "المقاومة أقل من المطلوب",
+    "أبقِ الوحدة في المعالجة وأعد الاختبار وأبلغ المهندس."
+   ]
+  ]
+ },
+ {
+  "key": "cutting-plan",
+  "area": "workshop",
+  "topic": "workshop-cutting",
+  "roles": [
+   "production_manager",
+   "production_operator"
+  ],
+  "menu": "jakh_manufacturing.menu_cuttings",
+  "title": [
+   "Plan cutting with little waste",
+   "تخطيط القص بأقل هدر"
+  ],
+  "when": [
+   "Before bars or sheets are cut.",
+   "قبل قص القضبان أو الألواح."
+  ],
+  "shots": [
+   {
+    "person": "production_manager",
+    "action": "jakh_manufacturing.action_cuttings",
+    "new": true,
+    "steps": [
+     [
+      "field:title",
+      "Make a new plan and give it a name.",
+      "أنشئ خطة جديدة واكتب اسمها."
+     ],
+     [
+      "field:product_id",
+      "Choose the {} and say if it is bars or sheets in {field:kind}.",
+      "اختر {} وحدد في {field:kind} إن كانت قضبانًا أو ألواحًا."
+     ],
+     [
+      "field:kerf_mm",
+      "Enter the {} and the {field:keep_mm}.",
+      "أدخل {} و{field:keep_mm}."
+     ],
+     [
+      "add:piece_ids",
+      "Press {} for each length and its quantity.",
+      "اضغط {} لكل طول وكميته."
+     ],
+     [
+      "save",
+      "Save it, then press Calculate the plan and Send to the workshop.",
+      "احفظها ثم اضغط حساب الخطة ثم إرسال إلى الورشة."
+     ]
+    ]
+   },
+   {
+    "person": "production_operator",
+    "action": "jakh_manufacturing.action_cuttings",
+    "model": "jakh.fabrication.cutting",
+    "domain": [
+     [
+      "state",
+      "=",
+      "released"
+     ]
+    ],
+    "steps": [
+     [
+      "tab:pieces",
+      "In the workshop, open the plan and cut as shown in {}.",
+      "في الورشة افتح الخطة واقطع كما هو مبين في {}."
+     ],
+     [
+      "button:action_cut",
+      "Then press {}.",
+      "ثم اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The material leaves stock. Pieces long enough to keep come back to stock with their length.",
+   "تخرج المواد من المخزون، وتعود القطع الصالحة للحفظ إلى المخزون بطولها."
+  ],
+  "help": [
+   [
+    "There are kept pieces in stock",
+    "Press Add offcuts from stock before you calculate.",
+    "توجد قطع محفوظة في المخزون",
+    "اضغط إضافة البواقي من المخزون قبل الحساب."
+   ]
+  ]
+ },
+ {
+  "key": "tool-service",
+  "area": "workshop",
+  "topic": "workshop-tools",
+  "roles": [
+   "production_manager"
+  ],
+  "menu": "jakh_manufacturing.menu_tools",
+  "title": [
+   "Look after moulds and tools",
+   "العناية بالقوالب والأدوات"
+  ],
+  "when": [
+   "When a tool is new, damaged or due for service.",
+   "عندما تكون الأداة جديدة أو تالفة أو حان موعد خدمتها."
+  ],
+  "shots": [
+   {
+    "person": "production_manager",
+    "action": "jakh_manufacturing.action_tools",
+    "new": true,
+    "steps": [
+     [
+      "field:code",
+      "Make a new tool. Enter its name and the {}.",
+      "أنشئ أداة جديدة وأدخل اسمها و{}."
+     ],
+     [
+      "field:kind",
+      "Choose the {} and where it is used in {field:workcenter_id}.",
+      "اختر {} ومكان استخدامها في {field:workcenter_id}."
+     ],
+     [
+      "field:life",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:service_every",
+      "Enter {} or {field:service_days}. The ERP warns when it is due.",
+      "أدخل {} أو {field:service_days}، وينبهك النظام عند حلول الموعد."
+     ],
+     [
+      "save",
+      "Save it. Then print its label and fix it on the tool.",
+      "احفظها ثم اطبع الملصق وثبّته على الأداة."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "Each use is counted when the workshop finishes a job with the tool.",
+   "يُحسب كل استخدام عندما تنهي الورشة عملًا بالأداة."
+  ],
+  "help": [
+   [
+    "The tool is due for service",
+    "Open it, press Start its service, write the work done, then press Service is done.",
+    "حان موعد خدمة الأداة",
+    "افتحها واضغط بدء خدمتها واكتب العمل المنجز ثم اضغط اكتملت الخدمة."
+   ],
+   [
+    "The tool is worn or broken",
+    "Open it and press Take out of use.",
+    "الأداة بالية أو مكسورة",
+    "افتحها واضغط إخراج من الاستخدام."
+   ]
+  ]
+ },
+ {
+  "key": "send-out-work",
+  "area": "workshop",
+  "topic": "fabrication-lots",
+  "roles": [
+   "storekeeper",
+   "production_manager"
+  ],
+  "menu": "jakh_manufacturing.menu_custodies",
+  "title": [
+   "Send units to a subcontractor and take them back",
+   "إرسال وحدات إلى مقاول من الباطن واستعادتها"
+  ],
+  "when": [
+   "For galvanising, painting or other work outside.",
+   "للجلفنة أو الدهان أو أي عمل خارجي."
+  ],
+  "shots": [
+   {
+    "person": "storekeeper",
+    "action": "jakh_manufacturing.releases",
+    "model": "jakh.fabrication.release",
+    "domain": [
+     [
+      "state",
+      "=",
+      "work"
+     ],
+     [
+      "accepted_by",
+      "=",
+      false
+     ]
+    ],
+    "steps": [
+     [
+      "button:action_custody",
+      "Open the batch and press {}.",
+      "افتح الدفعة واضغط {}."
+     ]
+    ]
+   },
+   {
+    "person": "storekeeper",
+    "stay": true,
+    "click": [
+     "button:action_custody"
+    ],
+    "steps": [
+     [
+      "field:partner_id",
+      "Choose the {} and enter the {field:work}.",
+      "اختر {} وأدخل {field:work}."
+     ],
+     [
+      "field:quantity",
+      "Enter the {} and the {field:due_on} date.",
+      "أدخل {} وتاريخ {field:due_on}."
+     ],
+     [
+      "field:reference",
+      "Enter the number in {}.",
+      "أدخل الرقم في {}."
+     ],
+     [
+      "button:action_send",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The units stay in your stock, at the subcontractor. The list shows what is late.",
+   "تبقى الوحدات ضمن مخزونك لدى المقاول من الباطن، وتبين القائمة المتأخر منها."
+  ],
+  "help": [
+   [
+    "The units come back",
+    "Open the record and press Receive back. Quality checks them.",
+    "عادت الوحدات",
+    "افتح السجل واضغط استلام العائد، ثم تفحصها الجودة."
+   ],
+   [
+    "Something is lost or damaged",
+    "Press Record loss or damage on the same record.",
+    "فُقد شيء أو تلف",
+    "اضغط تسجيل فقد أو تلف في السجل نفسه."
+   ]
+  ]
+ },
+ {
+  "key": "supplier-recall",
+  "area": "workshop",
+  "topic": "fabrication-lots",
+  "roles": [
+   "quality_hse"
+  ],
+  "menu": "jakh_manufacturing.menu_notices",
+  "title": [
+   "Stop material that a supplier recalled",
+   "إيقاف مواد سحبها المورّد"
+  ],
+  "when": [
+   "When a supplier says that a lot is bad.",
+   "عندما يبلغ المورّد أن دفعة معيبة."
+  ],
+  "shots": [
+   {
+    "person": "quality_hse",
+    "action": "jakh_manufacturing.action_notices",
+    "new": true,
+    "steps": [
+     [
+      "field:supplier_id",
+      "Make a new recall and choose the {}.",
+      "أنشئ سحبًا جديدًا واختر {}."
+     ],
+     [
+      "field:reference",
+      "Enter the number of {} and {field:reason}.",
+      "أدخل رقم {} و{field:reason}."
+     ],
+     [
+      "field:lot_ids",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "button:action_raise",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "Everything made from these lots is found and stopped, in every project.",
+   "يُعثر على كل ما صُنع من هذه الدفعات ويوقف في كل المشاريع."
+  ],
+  "help": [
+   [
+    "You have the test result",
+    "Press Decide lots and choose Safe to use or Take out of use for each lot.",
+    "لديك نتيجة الاختبار",
+    "اضغط البت في الدفعات واختر لكل دفعة آمنة للاستخدام أو إخراج من الاستخدام."
+   ]
+  ]
+ },
+ {
+  "key": "waste-transfer",
+  "area": "workshop",
+  "topic": "fabrication-losses",
+  "roles": [
+   "storekeeper"
+  ],
+  "menu": "jakh_manufacturing.menu_waste",
+  "title": [
+   "Hand waste to a carrier",
+   "تسليم المخلفات إلى ناقل"
+  ],
+  "when": [
+   "When a waste company collects scrap.",
+   "عندما تجمع شركة المخلفات الخردة."
+  ],
+  "shots": [
+   {
+    "person": "storekeeper",
+    "action": "jakh_manufacturing.action_waste",
+    "new": true,
+    "steps": [
+     [
+      "field:stream",
+      "Make a new transfer. Choose the {} and {field:route}.",
+      "أنشئ عملية نقل جديدة واختر {} و{field:route}."
+     ],
+     [
+      "field:mass_kg",
+      "Enter the {} from the weighbridge.",
+      "أدخل {} من ميزان الشاحنات."
+     ],
+     [
+      "field:carrier_id",
+      "Choose who took it in {} and enter the {field:manifest}.",
+      "اختر الناقل في {} وأدخل {field:manifest}."
+     ],
+     [
+      "field:permit",
+      "Enter the {} and {field:permit_until}.",
+      "أدخل {} و{field:permit_until}."
+     ],
+     [
+      "save",
+      "Save it.",
+      "احفظها."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The weight counts in the waste report of the project.",
+   "يدخل الوزن في تقرير مخلفات المشروع."
+  ],
+  "help": []
+ },
+ {
+  "key": "install-unit",
+  "area": "workshop",
+  "topic": "fabrication",
+  "roles": [
+   "project_manager"
+  ],
+  "menu": "jakh_manufacturing.menu_releases",
+  "title": [
+   "Record installed units and accept them",
+   "تسجيل الوحدات المركبة وقبولها"
+  ],
+  "when": [
+   "When units from the workshop are fixed on site.",
+   "عند تركيب وحدات الورشة في الموقع."
+  ],
+  "shots": [
+   {
+    "person": "project_manager",
+    "action": "jakh_manufacturing.releases",
+    "model": "jakh.fabrication.release",
+    "domain": [
+     [
+      "state",
+      "=",
+      "released"
+     ],
+     [
+      "accepted_by",
+      "=",
+      false
+     ]
+    ],
+    "steps": [
+     [
+      "button:action_installation",
+      "Open the batch and press {} for each location.",
+      "افتح الدفعة واضغط {} لكل موقع."
+     ],
+     [
+      "field:acceptance",
+      "After the site inspection, enter its number in {}.",
+      "بعد فحص الموقع أدخل رقمه في {}."
+     ],
+     [
+      "button:action_accept",
+      "Press {}. It must be another person than the installer.",
+      "اضغط {}. ويجب أن يكون شخصًا غير من سجل التركيب."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The units count as installed work in the certificate of the client.",
+   "تُحتسب الوحدات أعمالًا مركبة في مستخلص العميل."
+  ],
+  "help": []
+ }
+]

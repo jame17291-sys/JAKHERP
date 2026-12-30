@@ -23,6 +23,19 @@ The few habits that matter for each role, and the screens where the work happens
 - [Plant & Equipment Manager](#plant_manager)
 - [HR Manager](#hr_manager)
 - [Timekeeper](#timekeeper)
+- [Estimator](#estimator)
+- [Quantity Surveyor](#quantity_surveyor)
+- [Technical Engineer](#technical_engineer)
+- [Accounts Payable Clerk](#ap_clerk)
+- [Accounts Receivable Clerk](#ar_clerk)
+- [Purchasing Manager](#purchase_manager)
+- [Inventory Manager](#inventory_manager)
+- [Payroll Officer](#payroll_officer)
+- [Read-only Auditor](#auditor)
+- [Workshop Supervisor](#workshop_supervisor)
+- [Maintenance Technician](#maintenance_technician)
+- [Fleet Coordinator](#fleet_coordinator)
+- [Administrator](#administrator)
 
 <a id="director"></a>
 ## Construction Director
@@ -337,3 +350,154 @@ The few habits that matter for each role, and the screens where the work happens
 | What you see | Menu | Steps |
 |---|---|---|
 | Attendance of the day. | People & HR > Attendance > Management > Dashboard | [Employees, skills, attendance and time off](08-people.md#people) |
+
+<a id="estimator"></a>
+## Estimator
+
+1. Start every tender in the tender register, so the closing date is on the calendar.
+2. Bring in the client's bill of quantities from Excel. Do not type it again.
+3. Build each price from materials, labour and machines, not from one lump sum.
+4. Send the estimate for approval two days before the tender closes.
+
+| What you see | Menu | Steps |
+|---|---|---|
+
+<a id="quantity_surveyor"></a>
+## Quantity Surveyor
+
+1. Enter the total done since the start, never only this month.
+2. Attach the measurement sheet before you send a certificate.
+3. Record a change on the day you hear about it. The time to claim runs from that day.
+4. Compare the subcontractor's quantity with your own before you certify it.
+
+| What you see | Menu | Steps |
+|---|---|---|
+
+<a id="technical_engineer"></a>
+## Technical Engineer
+
+1. Give every drawing its revision number. The workshop can use only an approved one.
+2. Send a question to the engineer as an RFI, with the date you need the answer.
+3. Look every morning at what waits for the consultant.
+4. Decide the same day about a unit that failed its check.
+
+| What you see | Menu | Steps |
+|---|---|---|
+
+<a id="ap_clerk"></a>
+## Accounts Payable Clerk
+
+1. Enter a bill only from the original of the supplier, with its number and date.
+2. Link the bill to its purchase order and receipt.
+3. Ask the buyer when price or quantity is different. Do not change the bill to fit.
+4. Leave posting and payment to the accountant.
+
+| What you see | Menu | Steps |
+|---|---|---|
+
+<a id="ar_clerk"></a>
+## Accounts Receivable Clerk
+
+1. Prepare the draft invoice with the number of the approved certificate. The accountant posts it.
+2. Look each week at invoices that are past their due date.
+3. Write down what the client promised and when.
+4. Match each payment to its invoice on the day it arrives.
+
+| What you see | Menu | Steps |
+|---|---|---|
+
+<a id="purchase_manager"></a>
+## Purchasing Manager
+
+1. Look each morning at the requests that nobody buys yet.
+2. Ask for three offers when the amount needs it, and keep them on the order.
+3. Follow deliveries that are late before the site calls you.
+4. Read the quality report of a supplier before you order again.
+
+| What you see | Menu | Steps |
+|---|---|---|
+
+<a id="inventory_manager"></a>
+## Inventory Manager
+
+1. Count a part of the store each week, not everything once a year.
+2. Look at goods that wait for a check or for a decision.
+3. Move stock between sites with a transfer, never with a note.
+4. Ask why an item was thrown away before you accept it.
+
+| What you see | Menu | Steps |
+|---|---|---|
+
+<a id="payroll_officer"></a>
+## Payroll Officer
+
+1. Close attendance and leave before you start the payroll.
+2. Compare the total with last month and explain each big change.
+3. Another person approves the payroll. You cannot approve your own.
+4. Pay only after the approval.
+
+| What you see | Menu | Steps |
+|---|---|---|
+
+<a id="auditor"></a>
+## Read-only Auditor
+
+1. Start with the Health Check. It shows what does not agree.
+2. Open the history at the side of a document to see who changed what.
+3. Follow a payment back to its bill, its receipt and its request.
+4. You can read everything in your companies and change nothing.
+
+| What you see | Menu | Steps |
+|---|---|---|
+
+<a id="workshop_supervisor"></a>
+## Workshop Supervisor
+
+1. Answer a reported breakdown the same day.
+2. Book the spare parts on the repair, so its cost is right.
+3. Plan the regular service before the machine stops.
+4. Close a repair only when the machine was tested.
+
+| What you see | Menu | Steps |
+|---|---|---|
+
+<a id="maintenance_technician"></a>
+## Maintenance Technician
+
+1. Open your list of repairs when you start.
+2. Write what you found and what you changed.
+3. Take a photo before and after.
+4. Say at once when a part is missing.
+
+| What you see | Menu | Steps |
+|---|---|---|
+
+<a id="fleet_coordinator"></a>
+## Fleet Coordinator
+
+1. Enter the meter reading each week. The service dates depend on it.
+2. Look each month at licences and insurance that end soon.
+3. Record each service on the vehicle, with its receipt.
+4. Give a vehicle to a named driver.
+
+| What you see | Menu | Steps |
+|---|---|---|
+
+<a id="administrator"></a>
+## Administrator
+
+1. Give access with a preset, not one right at a time.
+2. Take access away on the day a person leaves.
+3. Run the Health Check once a week.
+4. Try a change with one person before you give it to all.
+
+| What you see | Menu | Steps |
+|---|---|---|
+| Users with their designation, companies and projects. | Settings & administration > Users & access > Manage users | [Users, designations, companies and access](10-setup.md#access) |
+| Access presets: one ready set of rights for each designation. | Settings & administration > Users & access > Access presets | [Users, designations, companies and access](10-setup.md#access) |
+| The integration inbox: each record that came from another system, and what happened to it. | Settings & administration > Integration inbox | [Integration inbox, P6 and Jisr sources](10-setup.md#integrations) |
+| Choose a form and open its design. You can add fields, rename them and hide those you do not need. | Studio > Form designer | [Studio: forms, screens, reports and bounded automation](10-setup.md#studio) |
+| A new kind of record with its own list, form and menu. | Studio > Screen builder | [Studio: forms, screens, reports and bounded automation](10-setup.md#studio) |
+| AI apps that people connected. Each one is listed here and can be disconnected. | Settings & administration > AI connections | [AI reviews, consent and connection grants](10-setup.md#ai) |
+| The list of what must be proven before a company starts real work. | Settings & administration > Production readiness | [Configuration, service logs and production readiness](10-setup.md#settings) |
+| One Excel workbook for the first data of a company: download it, fill it in and upload it. | Productivity > Implementation & data centre > Implementation workbook | [Implementation workbooks, imports and exports](10-setup.md#implementation) |

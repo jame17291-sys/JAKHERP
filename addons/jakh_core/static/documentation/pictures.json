@@ -1,4 +1,22 @@
 {
+ "access": [
+  {
+   "caption": {
+    "ar": "المستخدمون مع مسمياتهم وشركاتهم ومشاريعهم.",
+    "en": "Users with their designation, companies and projects."
+   },
+   "name": "users",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "قوالب الصلاحيات: مجموعة صلاحيات جاهزة لكل مسمى وظيفي.",
+    "en": "Access presets: one ready set of rights for each designation."
+   },
+   "name": "access-presets",
+   "phone": false
+  }
+ ],
  "accounting": [
   {
    "caption": {
@@ -22,6 +40,16 @@
     "en": "A trial balance made from posted entries."
    },
    "name": "financial-statements",
+   "phone": false
+  }
+ ],
+ "ai": [
+  {
+   "caption": {
+    "ar": "تطبيقات الذكاء الاصطناعي التي ربطها المستخدمون. يظهر كل منها هنا ويمكن فصله.",
+    "en": "AI apps that people connected. Each one is listed here and can be disconnected."
+   },
+   "name": "ai-connections",
    "phone": false
   }
  ],
@@ -396,6 +424,26 @@
     "en": "Machines hired from suppliers, with their dates."
    },
    "name": "hire-ins",
+   "phone": false
+  }
+ ],
+ "implementation": [
+  {
+   "caption": {
+    "ar": "ملف Excel واحد لبيانات الشركة الأولى: نزّله واملأه ثم ارفعه.",
+    "en": "One Excel workbook for the first data of a company: download it, fill it in and upload it."
+   },
+   "name": "implementation-workbook",
+   "phone": false
+  }
+ ],
+ "integrations": [
+  {
+   "caption": {
+    "ar": "صندوق وارد التكامل: كل سجل وصل من نظام آخر وما حدث له.",
+    "en": "The integration inbox: each record that came from another system, and what happened to it."
+   },
+   "name": "integration-inbox",
    "phone": false
   }
  ],
@@ -933,6 +981,16 @@
    "phone": false
   }
  ],
+ "settings": [
+  {
+   "caption": {
+    "ar": "قائمة ما يجب إثباته قبل أن تبدأ الشركة العمل الفعلي.",
+    "en": "The list of what must be proven before a company starts real work."
+   },
+   "name": "production-readiness",
+   "phone": false
+  }
+ ],
  "stores": [
   {
    "caption": {
@@ -948,6 +1006,24 @@
     "en": "Material asked for and issued to the work."
    },
    "name": "material-requests",
+   "phone": false
+  }
+ ],
+ "studio": [
+  {
+   "caption": {
+    "ar": "اختر نموذجًا وافتح تصميمه. يمكنك إضافة حقول وتغيير أسمائها وإخفاء ما لا تحتاج إليه.",
+    "en": "Choose a form and open its design. You can add fields, rename them and hide those you do not need."
+   },
+   "name": "form-designer",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "نوع سجل جديد له قائمته ونموذجه ومكانه في القائمة.",
+    "en": "A new kind of record with its own list, form and menu."
+   },
+   "name": "screen-builder",
    "phone": false
   }
  ],

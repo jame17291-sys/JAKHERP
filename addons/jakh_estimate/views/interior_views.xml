@@ -50,9 +50,6 @@
       <xpath expr="//field[@name='line_ids']/list/field[@name='item_markup_percent']" position="attributes">
         <attribute name="optional">hide</attribute>
       </xpath>
-      <xpath expr="//field[@name='line_ids']/list/field[@name='quantity']" position="attributes">
-        <attribute name="optional">hide</attribute>
-      </xpath>
       <xpath expr="//page[@name='boq']/group[contains(@class,'oe_subtotal_footer')]" position="replace"/>
     </field>
   </record>

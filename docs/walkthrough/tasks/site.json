@@ -1,0 +1,410 @@
+[
+ {
+  "key": "site-diary",
+  "area": "site",
+  "topic": "quality",
+  "roles": [
+   "site_engineer",
+   "project_manager"
+  ],
+  "menu": "jakh_operations.menu_site_diaries",
+  "title": [
+   "Write the site diary",
+   "كتابة يومية الموقع"
+  ],
+  "when": [
+   "At the end of every working day.",
+   "في نهاية كل يوم عمل."
+  ],
+  "shots": [
+   {
+    "person": "site_engineer",
+    "action": "jakh_operations.action_site_diaries",
+    "new": true,
+    "fill": [
+     [
+      "field:project_id",
+      "Marina Gate",
+      true
+     ],
+     [
+      "field:temperature",
+      "24"
+     ]
+    ],
+    "then": [
+     "tab:work"
+    ],
+    "steps": [
+     [
+      "field:project_id",
+      "Make a new diary and choose the {}.",
+      "أنشئ يومية جديدة واختر {}."
+     ],
+     [
+      "field:weather",
+      "Choose the {} and enter the {field:temperature}. They support a claim for time later.",
+      "اختر {} وأدخل {field:temperature}. فهما يدعمان مطالبة تمديد الوقت لاحقًا."
+     ],
+     [
+      "add:manpower_line_ids",
+      "For each trade add a line with the number of people and hours.",
+      "أضف لكل مهنة سطرًا بعدد العمال والساعات."
+     ]
+    ]
+   },
+   {
+    "person": "site_engineer",
+    "stay": true,
+    "steps": [
+     [
+      "tab:work",
+      "On {} write what was done and what stopped the work.",
+      "في {} اكتب ما أُنجز وما أوقف العمل."
+     ],
+     [
+      "tab:photos",
+      "On {} add pictures of the work.",
+      "في {} أضف صور الأعمال."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The project manager reads and approves the diary. After that nobody can change it.",
+   "يقرأ مدير المشروع اليومية ويعتمدها، وبعد ذلك لا يمكن تغييرها."
+  ],
+  "help": [
+   [
+    "No work today",
+    "Write the diary anyway and give the reason: rest day, rain or no access.",
+    "لا عمل اليوم",
+    "اكتب اليومية على أي حال واذكر السبب: عطلة أو مطر أو تعذر الوصول."
+   ]
+  ]
+ },
+ {
+  "key": "ask-inspection",
+  "area": "site",
+  "topic": "quality",
+  "roles": [
+   "site_engineer",
+   "quality_hse"
+  ],
+  "menu": "jakh_operations.menu_wir",
+  "title": [
+   "Ask for an inspection of the work",
+   "طلب فحص الأعمال"
+  ],
+  "when": [
+   "Before work is covered or the next trade starts.",
+   "قبل تغطية الأعمال أو بدء المهنة التالية."
+  ],
+  "shots": [
+   {
+    "person": "site_engineer",
+    "action": "jakh_operations.action_wir",
+    "new": true,
+    "steps": [
+     [
+      "field:name",
+      "Make a new request and write in {} what is ready and where.",
+      "أنشئ طلبًا جديدًا واكتب في {} ما هو جاهز وأين."
+     ],
+     [
+      "field:project_id",
+      "Choose the {} and the {field:wbs_id}.",
+      "اختر {} و{field:wbs_id}."
+     ],
+     [
+      "field:inspection_activity",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:inspection_itp_id",
+      "Choose the {}. Its questions are filled in.",
+      "اختر {}. وتُملأ أسئلتها تلقائيًا."
+     ],
+     [
+      "field:due_date",
+      "Enter the {}: the day the work will be ready.",
+      "أدخل {}: اليوم الذي تكون فيه الأعمال جاهزة."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The inspector sees the request with the date. Do not cover the work before it is accepted.",
+   "يرى الفاحص الطلب وموعده. لا تغطِّ الأعمال قبل قبولها."
+  ],
+  "help": [
+   [
+    "The work is rejected",
+    "Correct it and ask again from the same request, so the history stays together.",
+    "رُفضت الأعمال",
+    "صحّحها وأعد الطلب من الصفحة نفسها ليبقى السجل متصلًا."
+   ]
+  ]
+ },
+ {
+  "key": "ncr",
+  "area": "site",
+  "topic": "quality",
+  "roles": [
+   "quality_hse",
+   "site_engineer"
+  ],
+  "menu": "jakh_assurance.menu_ncrs",
+  "title": [
+   "Report work that does not meet the specification",
+   "تسجيل عدم مطابقة"
+  ],
+  "when": [
+   "When finished work is wrong and must be corrected or accepted.",
+   "عندما تكون الأعمال المنجزة مخالفة ويجب تصحيحها أو قبولها."
+  ],
+  "shots": [
+   {
+    "person": "quality_hse",
+    "action": "jakh_assurance.action_ncrs",
+    "new": true,
+    "steps": [
+     [
+      "field:name",
+      "Make a new report and write in {} what is wrong and where.",
+      "أنشئ تقريرًا جديدًا واكتب في {} الخطأ ومكانه."
+     ],
+     [
+      "field:project_id",
+      "Choose the {} and the {field:wbs_id}.",
+      "اختر {} و{field:wbs_id}."
+     ],
+     [
+      "field:responsible_id",
+      "Choose who is {} and the {field:due_date}.",
+      "اختر {} و{field:due_date}."
+     ],
+     [
+      "field:severity",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:description",
+      "Describe it so that somebody who was not there understands it.",
+      "صِفه بحيث يفهمه من لم يكن حاضرًا."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The person responsible gets a task. The report closes only after the correction is checked.",
+   "تصل مهمة إلى المسؤول، ولا يُغلق التقرير إلا بعد التحقق من التصحيح."
+  ],
+  "help": []
+ },
+ {
+  "key": "incident",
+  "area": "site",
+  "topic": "quality",
+  "roles": [
+   "quality_hse",
+   "site_engineer"
+  ],
+  "menu": "jakh_assurance.menu_incidents",
+  "title": [
+   "Report an accident or near miss",
+   "تسجيل حادث أو حادث وشيك"
+  ],
+  "when": [
+   "At once, after the injured person has been helped and the area is safe.",
+   "فورًا بعد إسعاف المصاب وتأمين المكان."
+  ],
+  "shots": [
+   {
+    "person": "quality_hse",
+    "action": "jakh_assurance.action_incidents",
+    "new": true,
+    "steps": [
+     [
+      "field:name",
+      "Make a new report. Write in {} what happened, without the name of the injured person.",
+      "أنشئ تقريرًا جديدًا. اكتب في {} ما حدث دون ذكر اسم المصاب."
+     ],
+     [
+      "field:kind",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:project_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:severity",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:description",
+      "Write the facts: time, place, work that was going on and what was done first.",
+      "اكتب الوقائع: الوقت والمكان والعمل الجاري وما تم فعله أولًا."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "HSE investigates and writes the cause and the action on the same page.",
+   "تحقق إدارة السلامة وتكتب السبب والإجراء في الصفحة نفسها."
+  ],
+  "help": [
+   [
+    "Must the authorities be told?",
+    "The ERP does not tell them. Follow the rules of your authority and write the number you get in the authority reference.",
+    "هل يجب إبلاغ الجهات الرسمية؟",
+    "لا يبلغها النظام. اتبع أنظمة الجهة المختصة واكتب الرقم الذي تحصل عليه في مرجع الجهة."
+   ]
+  ]
+ },
+ {
+  "key": "permit",
+  "area": "site",
+  "topic": "quality",
+  "roles": [
+   "quality_hse",
+   "site_engineer"
+  ],
+  "menu": "jakh_assurance.menu_permits",
+  "title": [
+   "Get a permit to work",
+   "الحصول على تصريح عمل"
+  ],
+  "when": [
+   "Before hot work, lifting, digging, work at height or in a closed space.",
+   "قبل الأعمال الساخنة أو الرفع أو الحفر أو العمل على ارتفاع أو في مكان مغلق."
+  ],
+  "shots": [
+   {
+    "person": "quality_hse",
+    "action": "jakh_assurance.action_permits",
+    "new": true,
+    "steps": [
+     [
+      "field:name",
+      "Make a new permit and write in {} the work and the place.",
+      "أنشئ تصريحًا جديدًا واكتب في {} العمل والمكان."
+     ],
+     [
+      "field:project_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:permit_start",
+      "Enter {} and {field:permit_end}. Keep it to one shift.",
+      "أدخل {} و{field:permit_end}. اجعله لوردية واحدة."
+     ],
+     [
+      "field:description",
+      "Write the dangers and what protects the people.",
+      "اكتب المخاطر ووسائل حماية العمال."
+     ],
+     [
+      "button:action_submit",
+      "Press {}. Start only after it is approved.",
+      "اضغط {}. ولا تبدأ إلا بعد الاعتماد."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The approved permit shows on the project and ends by itself at the end time.",
+   "يظهر التصريح المعتمد في المشروع وينتهي في وقته."
+  ],
+  "help": []
+ },
+ {
+  "key": "snag",
+  "area": "site",
+  "topic": "quality",
+  "roles": [
+   "site_engineer",
+   "quality_hse"
+  ],
+  "menu": "jakh_assurance.menu_snags",
+  "title": [
+   "Record a snag and close it",
+   "تسجيل ملاحظة استلام وإغلاقها"
+  ],
+  "when": [
+   "When you walk through finished rooms before handover.",
+   "عند المرور على الغرف المنجزة قبل التسليم."
+  ],
+  "shots": [
+   {
+    "person": "site_engineer",
+    "action": "jakh_assurance.action_snags",
+    "new": true,
+    "steps": [
+     [
+      "field:name",
+      "Make a new snag and write what is wrong in a few words.",
+      "أنشئ ملاحظة جديدة واكتب الخلل في كلمات قليلة."
+     ],
+     [
+      "field:project_id",
+      "Choose the {} and the {field:location_id}.",
+      "اختر {} و{field:location_id}."
+     ],
+     [
+      "field:responsible_partner_id",
+      "Choose the {}: the subcontractor who must repair it.",
+      "اختر {}: مقاول الباطن الذي عليه الإصلاح."
+     ],
+     [
+      "field:due_date",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:photo_before_ids",
+      "Add a picture taken before the repair.",
+      "أضف صورة قبل الإصلاح."
+     ],
+     [
+      "save",
+      "Save it.",
+      "احفظها."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The snag stays on the handover list until the repair and a second picture are accepted.",
+   "تبقى الملاحظة في قائمة التسليم حتى يُقبل الإصلاح مع صورة ثانية."
+  ],
+  "help": []
+ }
+]

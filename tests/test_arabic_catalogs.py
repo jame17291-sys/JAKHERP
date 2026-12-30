@@ -62,6 +62,20 @@ class TestArabicCatalogs(unittest.TestCase):
                     self.assertEqual(sorted(pattern.findall(entry.msgid)),
                                      sorted(pattern.findall(entry.msgstr)), entry.msgid)
 
+    def test_words_added_for_engine_screens_are_complete_and_keep_their_markup(self):
+        catalog = polib.pofile(str(ADDONS / 'jakh_manufacturing/i18n_extra/ar.po'))
+        self.assertEqual(len({entry.msgid for entry in catalog}), len(catalog))
+        tags = re.compile(r'<[^>]*>')
+        for entry in catalog:
+            with self.subTest(entry=entry.msgid):
+                self.assertRegex(entry.msgstr, '[\u0600-\u06ff]|BIC/SWIFT')
+                self.assertRegex(entry.comment, r'^modules?: \w+')
+                self.assertTrue(entry.occurrences)
+                self.assertFalse([path for path, _line in entry.occurrences if ':jakh_' in path])
+                bare = [[re.sub(r'(title|aria-label|placeholder)="[^"]*"', r'\1', tag) for tag in tags.findall(text)]
+                        for text in (entry.msgid, entry.msgstr)]
+                self.assertEqual(*bare)
+
     def test_python_literal_markers_have_native_catalog_entries(self):
         for module in sorted(path.parent for path in ADDONS.glob('*/__manifest__.py')):
             messages = {entry.msgid: entry for entry in polib.pofile(str(module / 'i18n/ar.po'))}

@@ -1,0 +1,276 @@
+[
+ {
+  "key": "add-user",
+  "area": "setup",
+  "topic": "access",
+  "roles": [
+   "administrator"
+  ],
+  "menu": "jakh_core.menu_access_add_user",
+  "title": [
+   "Add a user",
+   "إضافة مستخدم"
+  ],
+  "when": [
+   "When a person needs to sign in.",
+   "عندما يحتاج شخص إلى الدخول إلى النظام."
+  ],
+  "shots": [
+   {
+    "person": "admin",
+    "action": "jakh_core.action_access_setup",
+    "new": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter the {} and the {field:login}.",
+      "أدخل {} و{field:login}."
+     ],
+     [
+      "field:preset_id",
+      "Choose the {}: the job of the person. It decides what he sees.",
+      "اختر {}: وظيفة الشخص. وهي تحدد ما يراه."
+     ],
+     [
+      "field:project_scope",
+      "Choose in {} all projects or only some.",
+      "اختر في {} كل المشاريع أو بعضها."
+     ],
+     [
+      "field:reason",
+      "Write the {}.",
+      "اكتب {}."
+     ],
+     [
+      "button:action_preview",
+      "Press {} and read the list before you confirm.",
+      "اضغط {} واقرأ القائمة قبل التأكيد."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The person can sign in. The change is in the audit history with your reason.",
+   "يستطيع الشخص الدخول، ويُحفظ التغيير في سجل التدقيق مع السبب."
+  ],
+  "help": [
+   [
+    "The person changes job",
+    "Open the user, choose the new preset and review again. Do not add single rights by hand.",
+    "تغيرت وظيفة الشخص",
+    "افتح المستخدم واختر الدور الجديد وراجع مرة أخرى. لا تضف صلاحيات منفردة يدويًا."
+   ],
+   [
+    "The person leaves",
+    "Archive the user on the same day. The records stay.",
+    "غادر الشخص الشركة",
+    "أرشف المستخدم في اليوم نفسه. وتبقى السجلات."
+   ]
+  ]
+ },
+ {
+  "key": "approval-rule",
+  "area": "setup",
+  "topic": "approvals",
+  "roles": [
+   "administrator",
+   "director"
+  ],
+  "menu": "jakh_core.menu_approval_rules",
+  "title": [
+   "Decide who approves what",
+   "تحديد من يعتمد ماذا"
+  ],
+  "when": [
+   "When you start, and when limits or people change.",
+   "عند البداية، وعند تغير الحدود أو الأشخاص."
+  ],
+  "shots": [
+   {
+    "person": "admin",
+    "action": "jakh_core.action_approval_rules",
+    "new": true,
+    "steps": [
+     [
+      "field:document_model",
+      "Make a new rule and choose the {}.",
+      "أنشئ قاعدة جديدة واختر {}."
+     ],
+     [
+      "field:amount_min",
+      "Enter {} and {field:amount_max}. Leave both empty for every amount.",
+      "أدخل {} و{field:amount_max}. اتركهما فارغين لكل المبالغ."
+     ],
+     [
+      "field:separate_submitter",
+      "Keep {} ticked.",
+      "أبقِ {} مفعّلًا."
+     ],
+     [
+      "add:step_ids",
+      "Add the steps in order. Choose a role, not a person, where you can.",
+      "أضف الخطوات بالترتيب. اختر دورًا لا شخصًا كلما أمكن."
+     ],
+     [
+      "save",
+      "Save it.",
+      "احفظها."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "New documents follow the rule. Documents already sent keep the old one.",
+   "تتبع المستندات الجديدة القاعدة، وتبقى المرسلة سابقًا على القاعدة القديمة."
+  ],
+  "help": []
+ },
+ {
+  "key": "import-data",
+  "area": "setup",
+  "topic": "implementation",
+  "roles": [
+   "administrator"
+  ],
+  "menu": "jakh_migration.menu_implementation_import",
+  "title": [
+   "Bring your data in from Excel",
+   "إدخال بياناتك من إكسل"
+  ],
+  "when": [
+   "When you start with the ERP, or for a long list.",
+   "عند بدء استخدام النظام أو لقائمة طويلة."
+  ],
+  "shots": [
+   {
+    "person": "admin",
+    "action": "jakh_migration.action_implementation_import",
+    "new": true,
+    "steps": [
+     [
+      "field:include_existing",
+      "Make a new import. Tick {} if you want to correct data that is already there.",
+      "أنشئ استيرادًا جديدًا. فعّل {} إذا أردت تصحيح بيانات موجودة."
+     ],
+     [
+      "button:action_download_template",
+      "Press {} and fill in the workbook. Do not change the headings.",
+      "اضغط {} واملأ الملف. لا تغيّر العناوين."
+     ],
+     [
+      "css:.o_field_widget[name=upload]",
+      "Choose the filled workbook here and check it.",
+      "اختر الملف بعد تعبئته هنا وافحصه."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The ERP lists every mistake with its row. Nothing is written until you confirm.",
+   "يعرض النظام كل خطأ مع رقم السطر. ولا يُحفظ شيء قبل تأكيدك."
+  ],
+  "help": [
+   [
+    "Many mistakes",
+    "Correct them in the workbook and upload it again. Rows are not doubled.",
+    "أخطاء كثيرة",
+    "صحّحها في الملف وارفعه من جديد. ولا تتكرر الأسطر."
+   ]
+  ]
+ },
+ {
+  "key": "schedule-report",
+  "area": "setup",
+  "topic": "reports",
+  "roles": [
+   "administrator",
+   "cfo",
+   "director"
+  ],
+  "menu": "jakh_operations.menu_report_schedules",
+  "title": [
+   "Get a report every week",
+   "استلام تقرير كل أسبوع"
+  ],
+  "when": [
+   "When you read the same report again and again.",
+   "عندما تقرأ التقرير نفسه مرارًا."
+  ],
+  "shots": [
+   {
+    "person": "admin",
+    "action": "jakh_operations.action_report_schedules",
+    "new": true,
+    "steps": [
+     [
+      "field:name",
+      "Make a new schedule and give it a {}.",
+      "أنشئ جدولًا جديدًا وأعطه {}."
+     ],
+     [
+      "field:report_type",
+      "Choose the {} and the {field:project_id}.",
+      "اختر {} و{field:project_id}."
+     ],
+     [
+      "field:frequency",
+      "Choose the {} and the {field:next_run_on}.",
+      "اختر {} و{field:next_run_on}."
+     ],
+     [
+      "save",
+      "Save it.",
+      "احفظه."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The report waits in My scheduled reports on that day.",
+   "ينتظرك التقرير في تقاريري المجدولة في ذلك اليوم."
+  ],
+  "help": []
+ },
+ {
+  "key": "health-check",
+  "area": "setup",
+  "topic": "health-check",
+  "roles": [
+   "administrator",
+   "director",
+   "auditor"
+  ],
+  "menu": "jakh_health.menu_health",
+  "title": [
+   "Check the company data",
+   "فحص بيانات الشركة"
+  ],
+  "when": [
+   "Before you close a month or start using a new part.",
+   "قبل إقفال الشهر أو بدء استخدام جزء جديد."
+  ],
+  "shots": [
+   {
+    "person": "admin",
+    "action": "jakh_health.action_health",
+    "steps": [
+     [
+      "button:action_request_run",
+      "Press {}.",
+      "اضغط {}."
+     ],
+     [
+      "row:0",
+      "Open the finished check. Start with the red lines.",
+      "افتح الفحص المنتهي وابدأ بالأسطر الحمراء."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "Each line says what is wrong, who can correct it and opens the record.",
+   "يوضح كل سطر الخطأ ومن يصححه ويفتح السجل."
+  ],
+  "help": []
+ }
+]

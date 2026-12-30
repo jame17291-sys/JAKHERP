@@ -2,7 +2,8 @@
 
 The application’s existing `/jakh/home/guides` route and action identity now open
 **Documentation**. Existing bookmarks and the `jakh_guides` client action remain
-valid. Home and the workspace menu point to the same library.
+valid. Home and the workspace menu point to the same library. It has step-by-step guides, knowledge articles
+and a screen reference.
 
 ## Contents and ownership
 
@@ -39,6 +40,25 @@ languages. To renew them after a change:
 
 The steps on those pages are the same text as in the application, so change the article and not the page.
 `tests/test_documentation.py` fails when the pages or the pictures are behind.
+
+## Step-by-step guides
+
+A guide explains one task, such as paying a supplier: when to do it, who does it, the menu, numbered steps, a picture
+with the same numbers, what happens next and what to do when something is different. The Documentation screen opens
+with them, first the guides of the user's own designation. An article lists the guides of its area.
+
+- `docs/walkthrough/tasks/<area>.json` holds the text in both languages. A step names a control of the screen, for
+  example `button:action_submit`, and writes `{}` where its name belongs. The name is read from the screen, so a
+  guide cannot show a button that does not exist.
+- `scripts/capture_tasks.mjs` opens every screen as the person who does the task, on two private copies (English and
+  Arabic), fills in what the task needs and takes the picture. It fails when a control is missing, hidden or outside
+  the picture, and when the menu is not in that person's workspace. It writes records: use throw-away copies only.
+- `python -B scripts/build_walkthrough.py --guides <folder>` converts the pictures and writes
+  `addons/jakh_core/data/documentation/tasks.json`, `docs/walkthrough/task-labels.json` and the `tasks-*.md` pages.
+- `addons/jakh_core/data/documentation/roles.json` holds the few habits that matter for each designation.
+
+After a text change only the last command is needed, without `--guides`. After a change of a screen, capture its
+guides again. `addons/jakh_manufacturing/tests/test_guides.py` checks that each designation can open its own guides.
 
 ## Boundaries
 

@@ -90,6 +90,7 @@ stoppage_viewer,Work centre stoppages,jakh.fabrication.stoppage,group_viewer,r,
 stoppage_operator,Report a stoppage,jakh.fabrication.stoppage,mrp.group_mrp_user,cr,
 stoppage_manager,Manage stoppages,jakh.fabrication.stoppage,jakh_core.group_manager,cru,
 stoppage_production,Manage stoppages in production,jakh.fabrication.stoppage,group_production,cru,
+stoppage_reason_manager,Reasons a manager can give for a stoppage,mrp.workcenter.productivity.loss,jakh_core.group_manager,r,
 stoppage_scope,Stoppage scope,jakh.fabrication.stoppage,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 stoppage_readonly,Read-only staff report no stoppage,jakh.fabrication.stoppage,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 load_manager,Workshop capacity,jakh.fabrication.load,jakh_core.group_manager,r,

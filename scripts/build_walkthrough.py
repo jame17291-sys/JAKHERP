@@ -2,16 +2,19 @@
 
     scripts/capture_walkthrough.mjs writes PNG files to a private folder, then
     python -B scripts/build_walkthrough.py --shots <folder>     converts the pictures and writes the pages
+    python -B scripts/build_walkthrough.py --guides <folder>    the same for the step-by-step guides (scripts/build_tasks.py)
     python -B scripts/build_walkthrough.py                      writes the pages again after a text change
     python -B scripts/build_walkthrough.py --check              says whether the pages are up to date
 
 One source for each fact: the steps come from the handbook and the workshop guide that the application shows, the
 pictures and their captions from docs/walkthrough/screens.json. The role habits come from
-docs/walkthrough/roles.json. In docs/walkthrough/en and /ar only the demonstration guide is written by hand.
+addons/jakh_core/data/documentation/roles.json. In docs/walkthrough/en and /ar only the demonstration guide is written by hand.
 """
 import argparse
 import json
 from pathlib import Path
+
+import build_tasks
 
 ROOT = Path(__file__).resolve().parents[1]
 WALK = ROOT / 'docs/walkthrough'
@@ -66,9 +69,13 @@ def index(screens):
     return found
 
 
+def role_of(row):
+    return 'administrator' if row['person'] == 'admin' else row['person'].partition('.')[2]
+
+
 def caption(row, lang, roles):
     word = WORDS[lang]
-    return '*%s*<br>%s: **%s**. %s: %s.' % (row['caption'][lang], word['menu'], row['menu'][lang], word['signed'], roles[row['person'].partition('.')[2]]['name'][lang])
+    return '*%s*<br>%s: **%s**. %s: %s.' % (row['caption'][lang], word['menu'], row['menu'][lang], word['signed'], roles[role_of(row)]['name'][lang])
 
 
 def role_guide(screens, roles, lang):
@@ -82,7 +89,7 @@ def role_guide(screens, roles, lang):
             '', '| %s | %s | %s |' % (word['screen'], word['menu'], word['steps']), '|---|---|---|']
         seen = set()
         for row in screens:
-            if row['person'] == 'view-as.' + code and row['menu'][lang] not in seen:
+            if role_of(row) == code and row['menu'][lang] not in seen:
                 seen.add(row['menu'][lang])
                 body += ['| %s | %s | [%s](%s#%s) |' % (row['caption'][lang], row['menu'][lang], titles[row['article']]['title'][lang],
                                                         chapter[row['article']], row['article'])]
@@ -97,7 +104,7 @@ def pages(screens):
         raise SystemExit('Every article belongs to exactly one chapter: %s' % sorted(set(placed) ^ set(known)))
     if set(shown) - set(known):
         raise SystemExit('Pictures of unknown articles: %s' % sorted(set(shown) - set(known)))
-    people, roles = {row['name']: row for row in screens}, {row['code']: row for row in load('docs/walkthrough/roles.json')}
+    people, roles = {row['name']: row for row in screens}, {row['code']: row for row in load('addons/jakh_core/data/documentation/roles.json')}
     for side, lang in enumerate(('en', 'ar')):
         word, open_tag, close_tag = WORDS[lang], ('<div dir="rtl">\n\n' if lang == 'ar' else ''), ('\n</div>\n' if lang == 'ar' else '')
         out[WALK / lang / 'guide-roles.md'] = open_tag + role_guide(screens, roles, lang) + close_tag
@@ -107,6 +114,8 @@ def pages(screens):
         if guides:
             listing += ['## %s' % word['extra'], ''] + [
                 '- [%s](%s)' % (next(line[2:] for line in text.splitlines() if line.startswith('# ')), name) for name, text in sorted(guides.items())] + ['']
+        listing += ['## %s' % build_tasks.WORDS[lang]['index'], ''] + [
+            '- [%s](%s)' % (title[side], build_tasks.page_name(area)) for area, *title in build_tasks.AREAS] + ['']
         for number, (name, en, ar, keys) in enumerate(CHAPTERS, 1):
             title, filename = (en, ar)[side], '%02d-%s.md' % (number, name)
             listing += ['## %s. [%s](%s)' % (number, title, filename), '']
@@ -127,6 +136,7 @@ def pages(screens):
                 body += ['### %s' % word['terms'], ''] + ['- %s' % text for text in row['terms'][lang]] + ['']
             out[WALK / lang / filename] = open_tag + '\n'.join(body) + close_tag
         out[WALK / lang / 'README.md'] = open_tag + '\n'.join(listing) + close_tag
+    out.update(build_tasks.pages(roles, WALK))
     out[INDEX] = json.dumps(shown, ensure_ascii=False, indent=1, sort_keys=True) + '\n'
     return out
 
@@ -139,6 +149,8 @@ def convert(screens, shots):
         for lang in ('en', 'ar'):
             source, name = Path(shots) / ('%s-%s.png' % (row['name'], lang)), '%s-%s.webp' % (row['name'], lang)
             wanted.add(name)
+            if not source.is_file() and (PICTURES / name).is_file():
+                continue  # taken with --only: the other pictures stay as they are
             image = Image.open(source).convert('RGB')
             if image.width > WIDTH:
                 image = image.resize((WIDTH, image.height * WIDTH // image.width), Image.LANCZOS)
@@ -151,22 +163,26 @@ def convert(screens, shots):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--shots')
+    parser.add_argument('--guides')
     parser.add_argument('--check', action='store_true')
     options = parser.parse_args()
     screens = load('docs/walkthrough/screens.json')
     if options.shots:
         convert(screens, options.shots)
+    if options.guides:
+        build_tasks.convert(options.guides)
     made = pages(screens)
     if options.check:
         late = [str(path.relative_to(ROOT)) for path, text in made.items() if not path.is_file() or path.read_text() != text]
         missing = [row['name'] for row in screens for lang in ('en', 'ar') if not (PICTURES / ('%s-%s.webp' % (row['name'], lang))).is_file()]
+        missing += build_tasks.missing()
         if late or missing:
             raise SystemExit('Run scripts/build_walkthrough.py. Out of date: %s. Pictures missing: %s' % (late, sorted(set(missing))))
         return
     for path, text in made.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
-    print('%d pages, %d pictures' % (len(made) - 1, 2 * len(screens)))
+    print('%d files, %d pictures of screens' % (len(made), 2 * len(screens)))
 
 
 if __name__ == '__main__':

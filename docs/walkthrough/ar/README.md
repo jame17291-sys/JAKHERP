@@ -11,6 +11,20 @@
 - [عرض النظام في 20 دقيقة](guide-demo.md)
 - [دليل قصير لكل وظيفة](guide-roles.md)
 
+## أدلة خطوة بخطوة
+
+- [للجميع](tasks-everyone.md)
+- [المبيعات والمناقصات](tasks-sales.md)
+- [المشاريع والعقود](tasks-projects.md)
+- [المشتريات ومقاولو الباطن](tasks-purchasing.md)
+- [المخازن](tasks-stores.md)
+- [الموقع والجودة والسلامة](tasks-site.md)
+- [الورشة](tasks-workshop.md)
+- [المعدات والآليات](tasks-plant.md)
+- [المالية](tasks-finance.md)
+- [الموظفون والرواتب](tasks-hr.md)
+- [الإعداد والإدارة](tasks-setup.md)
+
 ## 1. [البداية والعمل اليومي](01-start.md)
 
 - [مساحة العمل والتنقل والعمل الشخصي](01-start.md#workspace)
