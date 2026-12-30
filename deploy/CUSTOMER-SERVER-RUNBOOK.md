@@ -224,6 +224,14 @@ sudo python3 deploy/release/tenant.py --tenant zero route
 `route` installs the customer base plus `zero`'s generated entry and checks it through
 the gateway. From here `https://zero.jakh.net` shows the JAKH login.
 
+### ERP and database settings follow the server's size
+
+`plan` names the size it recognises, `create` starts PostgreSQL with that size's settings and
+checks that it runs with them, and `serve` starts the ERP with that size's workers. On the
+starting size, 4 vCPU / 16 GB, that is 8 ERP workers, 4 GB of PostgreSQL memory
+(`shared_buffers`) and 200 database connections. Other sizes, the measurements behind them and
+what happens when a server changes size later: `deploy/CUSTOMER-SERVER-SIZES.md`.
+
 ## 7. Backups, monitoring, mail
 
 ```bash

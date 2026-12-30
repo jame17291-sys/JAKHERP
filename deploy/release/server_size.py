@@ -5,12 +5,17 @@ and records it; serve starts the ERP with the same row's workers, and a release 
 the system runs with, so the two never drift apart. Only a system alone on its server follows the
 size: beside another system (jakh.net's server included) the settings stay as they were, because
 these rows give one system the whole server.
+
+Workers: the engine's own rule is (CPUs x 2) + 1 processes, one of them for scheduled jobs, and the
+measurement (scripts/measure_server_size.py; results in deploy/CUSTOMER-SERVER-SIZES.md) agrees.
+PostgreSQL: its documentation's starting points for a server that also runs the application, on SSD.
 """
 
-# What a row leaves free: Ubuntu, Docker and the tunnel; the PDF service (its container may take
-# 1 GB); one scheduled-jobs worker and the notifications process; the disk cache.
+# Each row leaves room for Ubuntu, Docker and the tunnel, the PDF service (its container may take 1 GB),
+# the scheduled-jobs worker and the notifications process. max_connections covers every worker, plus the
+# notifications process with its whole pool of 64 (tests/test_server_size.py).
 SIZES = (
-    {'name': '2 vCPU / 8 GB', 'cpus': 2, 'memory_gib': 8, 'workers': 5, 'postgres': {
+    {'name': '2 vCPU / 8 GB', 'cpus': 2, 'memory_gib': 8, 'workers': 4, 'postgres': {
         'max_connections': '150', 'shared_buffers': '1GB', 'effective_cache_size': '3GB', 'work_mem': '16MB',
         'maintenance_work_mem': '256MB', 'autovacuum_work_mem': '128MB', 'max_wal_size': '2GB',
         'random_page_cost': '1.1', 'effective_io_concurrency': '200'}},

@@ -5,9 +5,6 @@ name: Server size measurement
 # database settings (scripts/measure_server_size.py). Started by hand; it takes about an hour.
 on:
   workflow_dispatch:
-  push:
-    branches: ['work/customer-server-sizing-2026-12-30']
-    paths: ['.github/workflows/server-size.yml', 'scripts/measure_server_size.py', 'deploy/release/server_size.py']
 
 permissions:
   contents: read
