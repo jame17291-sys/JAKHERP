@@ -8,6 +8,9 @@ export const ORIGIN = 'https://jakh.net';
 export const SIGN_IN_HREFS = Object.freeze({
   portal: 'https://my.jakh.net/portal/', ops: 'https://ops.jakh.net/', demo: 'https://demo.jakh.net/web/login',
 });
+// JAKH's own channels: the footer links them, and the search data ties them to jakh.net. Company accounts only: never the
+// owner's personal profiles (owner, 15 November 2026).
+export const COMPANY_PROFILES = Object.freeze(['https://www.youtube.com/@JAKHERP', 'https://www.tiktok.com/@erpjakh']);
 export const LOCALES = Object.freeze(['en', 'ar']);
 export const ROUTES = Object.freeze(routeData.map(route => Object.freeze({ ...route })));
 const byPath = new Map(ROUTES.map(route => [route.path, route]));
@@ -45,6 +48,10 @@ for (const locale of LOCALES) {
 export const RETIRED_COUNTRY_PAGES = Object.freeze(['gcc-contractors', 'saudi-arabia', 'egypt', 'middle-east']);
 for (const locale of LOCALES) for (const page of RETIRED_COUNTRY_PAGES) {
   for (const from of [`/${locale}/${page}`, `/${locale}/${page}/`, `/${locale}/${page}/index.html`]) aliases.set(from, `/${locale}/`);
+}
+// Retired Solutions overview (owner, 29 December 2026: merged into Platform). Its five workflow pages keep their addresses.
+for (const locale of LOCALES) {
+  for (const from of [`/${locale}/solutions`, `/${locale}/solutions/`, `/${locale}/solutions/index.html`]) aliases.set(from, `/${locale}/platform/`);
 }
 export const REDIRECTS = Object.freeze([...aliases].map(([from, to]) => Object.freeze({ from, to, status: 308 })));
 export function redirectFor(pathname) { return aliases.get(pathname) ?? null; }

@@ -69,10 +69,8 @@ test('R15 screenshots are sharp: 1x and 2x WebP for every screen in both languag
 
 test('product evidence is present in the built site',async()=>{
   for(const locale of ['en','ar']){
-    // Website R15: the tabbed product preview lives on the Platform page; the homepage keeps one visual.
+    // The homepage keeps one visual; since R39 the Platform page shows each screen once, with its workflow.
     const platform=await built(ROUTES.find(r=>r.id===`${locale}.platform`));
-    assert.ok(platform.includes('role="tablist"'));
-    assert.ok(platform.includes('id="preview-tab-portfolio"'));
     assert.ok(platform.includes('id="documentation"'));
     const html=await built(ROUTES.find(r=>r.id===`${locale}.home`));
     assert.ok(html.includes(`product-portfolio${locale==='ar'?'-ar':''}-20261115-1280.webp`));

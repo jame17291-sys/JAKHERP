@@ -71,7 +71,7 @@ test('every canonical page is reachable from the home HTML without clicking to c
       .filter(url => url.origin === 'https://jakh.net').map(url => url.pathname));
     // Disclosure targets must exist even when collapsed. The native hidden
     // attribute keeps their links out of keyboard and assistive navigation.
-    for (const key of ['platform', 'solutions', 'implementation', 'resources']) {
+    for (const key of ['platform', 'implementation', 'resources']) {
       assert.match(html, new RegExp(`<div class="nav-dropdown" id="nav-${key}" hidden="">`), route.path);
     }
   }
