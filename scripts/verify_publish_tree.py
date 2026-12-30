@@ -422,7 +422,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         report = inspect(args.root, mode='tree' if args.tree else 'tracked')
-    except PublishRejected as error:
+    except PublishRejected:
         report = {'schema': 1, 'ok': False, 'issues': [{'path': '.', 'category': 'candidate-scope-rejected', 'severity': 'error'}]}
     if args.json:
         print(json.dumps(report, indent=2, ensure_ascii=True))

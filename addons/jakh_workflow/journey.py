@@ -3,7 +3,7 @@ certified progress and cost, in order, each with its status and a link to its sc
 
 Mobilisation (1 November 2026, plan M3) follows the contract: done once the mobilisation plan is approved and
 its pre-mobilisation tasks are done, or not applicable for a project from before mobilisation plans."""
-from odoo import api, fields, models, _
+from odoo import fields, models, _
 
 from odoo.addons.jakh_estimate.models.tender import _journey
 

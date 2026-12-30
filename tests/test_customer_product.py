@@ -104,7 +104,7 @@ class CustomerProduct(unittest.TestCase):
             self.assertNotIn(forbidden,source)
 
     def test_customer_image_inventory_and_addon_versions_must_match(self):
-        import tempfile,json
+        import tempfile
         with tempfile.TemporaryDirectory() as directory:
             runtime=Path(directory)
             for name in product.REQUIRED_ADDONS:

@@ -7,9 +7,8 @@ the phase itself was rehearsed on a copy of the R44 rehearsal database (handover
 import ast
 import importlib.util
 from pathlib import Path
-import re
 import sys
-from types import ModuleType, SimpleNamespace
+from types import ModuleType
 import unittest
 from unittest.mock import patch
 

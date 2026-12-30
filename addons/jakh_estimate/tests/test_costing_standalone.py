@@ -47,7 +47,7 @@ class TestCosting(unittest.TestCase):
         self.assertEqual(result['sell_total'], Decimal('435.60'))
         self.assertEqual([row['indirect_allocated'] for row in result['lines']], [Decimal('20.00'), Decimal('10.00')])
         self.assertEqual(result['margin'], Decimal('105.60'))
-        self.assertEqual(costing.calculate_estimate(json_value := costing.json_value(result))['sell_total'], result['sell_total'])
+        self.assertEqual(costing.calculate_estimate(costing.json_value(result))['sell_total'], result['sell_total'])
         tiny = costing.calculate_estimate({'lines': [line(id=str(i), code=str(i), quantity=1, unit_cost=1, item_markup_percent=0) for i in range(3)], 'indirect_amount': '0.02'})
         self.assertEqual(sum(row['indirect_allocated'] for row in tiny['lines']), Decimal('0.02'))
         with self.assertRaises(ValueError):

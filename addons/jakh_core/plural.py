@@ -9,7 +9,6 @@ this module picks one. Numbers stay in Western digits, as on every other JAKH sc
 No framework import: portable tests load this file directly.
 """
 
-ENGLISH_CATEGORIES = ('one', 'other')
 ARABIC_CATEGORIES = ('zero', 'one', 'two', 'few', 'many', 'other')
 
 

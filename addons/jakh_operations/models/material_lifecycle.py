@@ -11,7 +11,7 @@ from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.addons.jakh_core.workflow import has_server_defaults
 from .material_workflow import _MATERIAL_POST
-from .procurement import creation_parents, form_action, lock_records, refuse_read_only, require_role
+from .procurement import creation_parents, lock_records, refuse_read_only, require_role
 
 EDITORS = ['group_manager', 'group_project_manager', 'group_procurement', 'group_quality', 'group_technical']
 _PLAN_STAMPS = {'state', 'approved_by', 'approved_at', 'submitted_by', 'submitted_at'}

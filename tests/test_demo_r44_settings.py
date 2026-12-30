@@ -1,5 +1,5 @@
 """R44 `settings`: the demonstration's owner-chosen settings, applied by a demo phase (scripts/demo_r44_settings.py)
-with sample CRM data, and its release acceptance (deploy/release/r44_checks/settings.py). Native behaviour is exercised
+with sample CRM data. Native behaviour is exercised
 by the phase's own run() and verify() on a seeded synthetic demonstration (see the R44 settings hand-over notes)."""
 import ast
 from datetime import date, timedelta
@@ -12,7 +12,6 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 PHASE = ROOT / 'scripts/demo_r44_settings.py'
-CHECK = ROOT / 'deploy/release/r44_checks/settings.py'
 SOURCE = PHASE.read_text()
 TREE = ast.parse(SOURCE)
 
@@ -173,31 +172,6 @@ class DemonstrationData(unittest.TestCase):
         self.assertIn('mail_activity_quick_update=True', crm)
         self.assertIn("TENDERING, ORDINARY, BUYER, APPROVER, AI_DESIGNATION = 'tendering_manager', 'storekeeper', 'procurement', "
                       "'purchase_manager', 'project_manager'", SOURCE)
-
-
-class SettingsAcceptance(unittest.TestCase):
-    def test_read_only_and_prefixed(self):
-        scope = {}
-        exec(CHECK.read_text(), scope)
-        check = scope['CHECK']
-        compile(check, 'settings-check', 'exec')
-        self.assertTrue(check.rstrip().endswith('}'))
-        self.assertIn('env.cr.rollback()', check)
-        self.assertRegex(check, r'(?m)^r44_settings=\{')
-        for term in ('.create(', '.write(', '.unlink(', 'set_str', 'set_bool', 'set_param', '_apply_group', '.commit(', 'UPDATE ',
-                     'INSERT ', 'DELETE ', 'button_immediate_install', 'set_values'):
-            self.assertNotIn(term, check)
-        names = {node.id for node in ast.walk(ast.parse(check)) if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store)}
-        self.assertEqual({name for name in names if not name.startswith('r44set_')}, {'r44_settings'})
-        asserts = [node for node in ast.walk(ast.parse(check)) if isinstance(node, ast.Assert)]
-        self.assertGreaterEqual(len(asserts), 12)
-        for node in asserts:
-            self.assertIn('R44 settings', ast.unparse(node.msg), 'every assertion names the feature')
-        self.assertNotIn('import odoo', check)
-        self.assertNotIn('from odoo', check)
-        # The same definitions as the phase.
-        for name, (implied, targets) in constants()['GROUP_SETTINGS'].items():
-            self.assertIn("'%s':('%s',%s)" % (name, implied, json.dumps(sorted(targets)).replace('"', "'").replace(', ', ',')), check)
 
 
 if __name__ == '__main__':

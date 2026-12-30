@@ -12,7 +12,6 @@ not imported; opening stock arrives as counted quantities that stores apply.
 """
 from datetime import date, datetime
 import io
-import json
 import math
 import zipfile
 
@@ -20,7 +19,7 @@ from openpyxl import load_workbook
 import xlsxwriter
 from xlsxwriter.utility import xl_col_to_name
 
-from odoo import _, api, Command, fields, models
+from odoo import _, Command, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 MAX_UPLOAD = 20 * 1024 * 1024

@@ -8,7 +8,6 @@ from odoo.exceptions import AccessError
 from odoo.tests import tagged
 from odoo.tests.common import new_test_user
 
-from odoo.addons.jakh_branding.models.demo_access import DEMO_ACCOUNTS_PARAMETER
 from odoo.addons.jakh_mcp.access import SUBSCRIPTION_STATUS, access_state, entitlement
 
 from .. import access as A

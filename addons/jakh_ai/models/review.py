@@ -86,9 +86,8 @@ ERRORS = {
     'provider_off': _lt('The AI part is not set up on this system: these are JAKH checks only.'),
     'expired': _lt('The review waited too long in the queue. Run it again.'),
 }
-SCREEN_ERRORS = {
-    'nothing_saved': _lt('Save the record first: AI review uses the saved record.'),
-}
+
+
 def canonical(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'), default=str)
 

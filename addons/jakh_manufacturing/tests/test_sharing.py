@@ -1,6 +1,6 @@
 """Units and components that one project's batch gives to another's."""
 from odoo import Command, fields
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError
 from odoo.tests import tagged
 from .test_designations import DesignationCase
 from .test_reversal import LossCase

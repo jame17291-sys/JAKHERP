@@ -138,7 +138,6 @@ def grants(c, p):
 
 
 def registers(c, project):
-    env = c.env
     technical, quality = c.actor('technical_engineer'), c.actor('quality_hse')
     manager = c.people['project_manager']
     rfis = technical['jakh.rfi'].browse()
@@ -186,7 +185,7 @@ def run(env, *, commit=False):
     with offline_only(), env.cr.savepoint(), patch.object(type(env['mail.thread']), '_notify_thread', return_value={}):
         c = Coverage(env, manifest)
         p = plan(env)
-        members = c.save('portal_members', grants(c, p))
+        c.save('portal_members', grants(c, p))
         rfis, document, revision, submittal, ncr = registers(c, p['crescent'])
         c.save('consultant_rfis', rfis)
         c.save('consultant_submittal_document', document)

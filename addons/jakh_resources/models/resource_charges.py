@@ -56,7 +56,7 @@ from dateutil.relativedelta import relativedelta
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tools.float_utils import float_compare, float_is_zero, float_round
+from odoo.tools.float_utils import float_compare, float_round
 from odoo.tools.misc import format_date
 
 from odoo.addons.jakh_core.models.budget_lines import COST_SOURCES, COST_TYPES

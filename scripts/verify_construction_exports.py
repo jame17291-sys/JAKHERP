@@ -16,7 +16,6 @@ from pathlib import Path
 import re
 import secrets
 import signal
-import signal
 import smtplib
 import socket
 import subprocess

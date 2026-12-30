@@ -21,7 +21,7 @@ from datetime import date, datetime, time, timedelta
 
 from freezegun import freeze_time
 
-from odoo import Command, fields
+from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.service.model import call_kw
 from odoo.addons.jakh_operations.tests.test_late_prices import an_hour_passes, bill_late, receive_unbilled

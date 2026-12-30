@@ -217,8 +217,8 @@ class StockMove(models.Model):
 
     @api.model
     def _jakh_post_price_changes(self, before, documents, date):
-        moves = self.sudo().browse(before).exists()._jakh_price_follows()
-        for company, moves in moves.grouped('company_id').items():
+        changed = self.sudo().browse(before).exists()._jakh_price_follows()
+        for company, moves in changed.grouped('company_id').items():
             moves = moves.with_company(company)
             currency = company.currency_id
             changes = {move: currency.round((move.value - before[move.id]) * (1 if move.is_in else -1)) for move in moves.sorted('id')}

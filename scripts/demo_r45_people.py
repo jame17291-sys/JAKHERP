@@ -85,10 +85,6 @@ def colleague(env, code):
     return env['res.users'].sudo().search([('login', '=', STAFF + code), ('share', '=', False), ('active', '=', True)], limit=1)
 
 
-def employee_of(env, user, company):
-    return env['hr.employee'].sudo().search([('user_id', '=', user.id), ('company_id', '=', company.id)], limit=1)
-
-
 def as_user(env, code, company):
     user = colleague(env, code)
     if not user:

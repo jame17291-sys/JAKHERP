@@ -64,5 +64,5 @@
     "Automatic assembly/component genealogy or area conversion",
     "Live rollout"
   ],
-  "deployment_transport": "deploy/release/run_public_material_lifecycle.sh"
+  "deployment_transport": "deploy/release/run_demo_release.sh"
 }

@@ -9,7 +9,7 @@ from markupsafe import Markup
 
 from odoo import _, api, Command, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.addons.jakh_operations.models.procurement import form_action, lock_records, refuse_read_only
+from odoo.addons.jakh_operations.models.procurement import lock_records, refuse_read_only
 from .access import require_fabrication
 from .cutting_math import plan_bars, plan_sheets
 

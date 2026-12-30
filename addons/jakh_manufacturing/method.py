@@ -184,11 +184,6 @@ class Design(models.Model):
                 Rule.create({**values, 'product_id': products.id, 'warehouse_id': store.id, 'location_id': store.lot_stock_id.id,
                              'company_id': company.id})
 
-    def action_open_orders(self):
-        self.ensure_one()
-        return {'type': 'ir.actions.act_window', 'name': _('Production orders'), 'res_model': 'mrp.production', 'view_mode': 'list,form',
-                'views': [(False, 'list'), (False, 'form')], 'domain': [('bom_id', '=', self.id)], 'context': {'default_bom_id': self.id}}
-
 
 class DesignRule(models.Model):
     _inherit = 'stock.rule'
@@ -283,11 +278,6 @@ class SiteDemand(models.Model):
             if self.uom_id.compare(self.shortage_quantity, self.in_production) <= 0:
                 raise UserError(_('The workshop is making what is missing. Cancel its order before buying the goods.'))
         return super().action_prepare_shortage()
-
-    def action_open_production(self):
-        self.ensure_one()
-        return {'type': 'ir.actions.act_window', 'name': _('Production orders'), 'res_model': 'mrp.production', 'view_mode': 'list,form',
-                'views': [(False, 'list'), (False, 'form')], 'domain': [('jakh_material_request_id', '=', self.id)]}
 
 
 class MadeStock(models.Model):

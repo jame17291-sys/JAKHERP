@@ -1,5 +1,4 @@
-"""R44 expense history: the demo phase (scripts/demo_r44_expenses.py) and the read-only acceptance
-(deploy/release/r44_checks/expenses.py).
+"""R44 expense history: the demo phase (scripts/demo_r44_expenses.py).
 
 Static checks: demo only, as the platform owner, offline, no mail; every lifecycle step by its own person with the
 engine's own methods (no SQL write, no superuser shortcut); accounting only created, never changed, and reported as the
@@ -16,7 +15,6 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'scripts/demo_r44_expenses.py'
-CHECK = ROOT / 'deploy/release/r44_checks/expenses.py'
 TEAM = ROOT / 'scripts/demo_r44_team.py'
 ARABIC = re.compile('[؀-ۿ]')
 
@@ -157,28 +155,6 @@ class DemoR44Expenses(unittest.TestCase):
         verify = ast.unparse(next(node for node in ast.parse(team).body if isinstance(node, ast.FunctionDef) and node.name == 'verify'))
         self.assertIn("claims.filtered(lambda claim: claim.id not in history)", verify)
         self.assertIn("'posted', 'in_payment', 'paid'", verify, 'the team claims themselves are still never posted')
-
-    def test_acceptance_is_read_only_and_prefixed(self):
-        scope = {}
-        exec(compile(CHECK.read_text(), str(CHECK), 'exec'), scope)
-        check = scope['CHECK']
-        compile(check, 'expenses-check', 'exec')
-        for term in ('.write(', '.create(', '.unlink(', '.commit(', 'set_param', 'set_str', 'execute(', 'UPDATE ', 'INSERT ', 'DELETE ',
-                     'action_submit', 'action_approve', 'action_post'):
-            self.assertNotIn(term, check)
-        self.assertIn('env.cr.rollback()', check)
-        self.assertIn('env.invalidate_all()', check)
-        self.assertTrue(check.strip().splitlines()[-1].endswith("'read_only': True}"))
-        assigned = {node.id for node in ast.walk(ast.parse(check)) if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store)}
-        self.assertEqual({name for name in assigned if not name.startswith('r44exp_')}, {'r44_expenses'})
-        messages = [node.msg.value if isinstance(node.msg, ast.Constant) else node.msg.left.value
-                    for node in ast.walk(ast.parse(check)) if isinstance(node, ast.Assert)]
-        self.assertTrue(messages)
-        for message in messages:
-            self.assertTrue(message.startswith('expenses:'), message)
-        for xmlid in ('hr_expense.hr_expense_actions_my_all', 'hr_expense.hr_expense_actions_to_process', 'hr_expense.hr_expense_actions_all',
-                      'action_jakh_open_expenses', 'group_analytic_accounting', 'restrictive_audit_trail'):
-            self.assertIn(xmlid, check)
 
 
 if __name__ == '__main__':

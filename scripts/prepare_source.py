@@ -4,9 +4,9 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import tarfile
-import urllib.request
 
 PACKAGE = Path(__file__).resolve().parents[1]
+
 
 def sha256(path):
     digest = hashlib.sha256()
@@ -14,6 +14,7 @@ def sha256(path):
         for block in iter(lambda: stream.read(1024 * 1024), b''):
             digest.update(block)
     return digest.hexdigest()
+
 
 def validate_members(members, archive_root):
     paths = set()
@@ -35,6 +36,7 @@ def validate_members(members, archive_root):
     if total > 16 * 1024 * 1024 * 1024:
         raise ValueError('Archive is unexpectedly large')
 
+
 def extract_verified(archive, destination, spec):
     archive = Path(archive)
     if archive.is_symlink() or not archive.is_file():
@@ -53,6 +55,7 @@ def extract_verified(archive, destination, spec):
         source.extractall(destination, members=members, filter='data')
     return destination / spec['archiveRoot']
 
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--component', choices=['odoo', 'postgresql'], default='odoo')
@@ -62,6 +65,7 @@ def main():
     spec = json.loads((PACKAGE / 'vendor.lock.json').read_text())[args.component]
     result = extract_verified(args.archive, args.destination, spec)
     print(json.dumps({'component': args.component, 'source': str(result), 'sha256': spec['sha256'], 'verified': True}))
+
 
 if __name__ == '__main__':
     main()

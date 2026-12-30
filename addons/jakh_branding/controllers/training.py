@@ -1,7 +1,5 @@
 from pathlib import Path
 
-from odoo.tools import config
-
 
 MEDIA_TYPES = {
     'video.mp4': 'video/mp4',

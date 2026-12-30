@@ -21,7 +21,7 @@ by 1.1 (up to 1.5). Money unknown (a notice) counts at the company's AI material
 An item goes only to users whose role fits the watch and who can open every one of its sources.
 Its key is watch, record and deadline: it shows again only if its amount or deadline changes.
 """
-from datetime import date, timedelta
+from datetime import timedelta
 import logging
 
 from odoo import api, fields, models

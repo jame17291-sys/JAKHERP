@@ -12,17 +12,10 @@ from datetime import datetime, time, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
 CENT = Decimal('0.01')
-BANDS = ('normal', 'night', 'rest_day', 'public_holiday', 'ramadan')
 
 
 def _hours(delta):
     return Decimal(int(delta.total_seconds())) / Decimal(3600)
-
-
-def _hour(value):
-    """A float hour of the day (22.5) as a time (22:30)."""
-    minutes = int(round(float(value) * 60))
-    return time(min(minutes // 60, 23), minutes % 60) if minutes < 24 * 60 else time(23, 59, 59, 999999)
 
 
 def night_windows(day, night_start, night_end):

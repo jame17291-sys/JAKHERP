@@ -178,7 +178,6 @@ class TestBrowserBootstrapCompilation(unittest.TestCase):
     def test_actual_native_asset_pipeline_keeps_loader_raw_and_boots_compiled_bundle(self):
         native = Path(os.environ['JAKH_NATIVE_SOURCE']).resolve()
         sys.path.insert(0, str(native))
-        import odoo.init
         import odoo.tools.misc as native_misc
         import odoo.tools.js_transpiler as native_transpiler
         from odoo.addons.base.models.assetsbundle import JavascriptAsset

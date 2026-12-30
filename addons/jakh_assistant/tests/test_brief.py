@@ -205,7 +205,7 @@ class BriefSeededCases(BriefFixtures):
                                  'company_ids': [Command.set(self.company.ids)]})
         journal = self.env['account.journal'].create({'name': 'QA Seed sales', 'code': 'QAS', 'type': 'sale',
                                                       'company_id': self.company.id, 'default_account_id': income.id})
-        contracts, variations = [], []
+        variations = []
         for number, (age, confirmed) in enumerate(((5, True), (5, False), (40, True))):
             project = self.env['project.project'].create({'name': 'QA Seed project %d' % number,
                                                           'company_id': self.company.id})

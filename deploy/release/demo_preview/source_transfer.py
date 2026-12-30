@@ -1,5 +1,4 @@
 """Verify local byte ranges at the private origin, compress before SSH, reverify in Cloud Shell."""
-import gzip
 import hashlib
 import inspect
 import ipaddress

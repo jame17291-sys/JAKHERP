@@ -1,5 +1,5 @@
 """A drawing or bill of materials changes after buying or building has started."""
-from odoo import Command, fields
+from odoo import Command
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 from .common import BatchCase

@@ -47,7 +47,6 @@ from odoo.addons.jakh_assurance.models.documents import claim_photos
 from odoo.addons.jakh_core.workflow import has_server_defaults
 from odoo.tools.float_utils import float_compare, float_round
 
-from .commercial import MeasurementLine as OriginalMeasurement
 from .procurement import FINANCIAL, creation_parents, lock_editable, lock_records, require_role
 
 

@@ -5,7 +5,7 @@ location. The server fills in what no other batch has planned, and the request l
 total of all batches within the approved quantity.
 """
 import math
-from odoo import Command, _, api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.addons.jakh_operations.models.procurement import form_action, lock_records, refuse_read_only
 from .access import authorise, require_fabrication

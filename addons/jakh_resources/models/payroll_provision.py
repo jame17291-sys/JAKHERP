@@ -10,7 +10,7 @@ contribution (5.83% or 8.33% of basic) and the day it is due. Nothing is transfe
 pension get no gratuity; their pension contribution is not calculated here.
 """
 from calendar import monthrange
-from datetime import date, timedelta
+from datetime import timedelta
 from decimal import Decimal
 
 from odoo import Command, api, fields, models

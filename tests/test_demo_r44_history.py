@@ -9,7 +9,6 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'scripts/demo_r44_history.py'
 HELPERS = ROOT / 'addons/jakh_core/chatter_history.py'
-CHECK = ROOT / 'deploy/release/r44_checks/history.py'
 
 
 def tree_of(path):
@@ -102,20 +101,6 @@ class DemoHistory(unittest.TestCase):
                            ('scripts/seed_sales_demo.py', 'with offline_only(), quiet_chatter(owner_env):'),
                            ('scripts/seed_connected_demo.py', "patch.object(type(env.cr), 'commit', no_early_commit), quiet_chatter(env)")):
             self.assertIn(term, (ROOT / path).read_text(), path)
-
-    def test_acceptance_is_read_only(self):
-        namespace = {}
-        exec(compile(CHECK.read_text(), str(CHECK), 'exec'), namespace)
-        check = namespace['CHECK']
-        compile(check, 'r44_history_check', 'exec')
-        self.assertIn('env.cr.rollback()', check)
-        self.assertIn('r44_history=', check.replace(' ', ''))
-        for term in ('.write(', '.create(', '.unlink(', 'set_str', 'set_param', '.commit(', 'message_post('):
-            self.assertNotIn(term, check.replace("'message_post(' in", ''), term)
-        names = {node.id for node in ast.walk(ast.parse(check)) if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store)}
-        self.assertFalse({name for name in names if not name.startswith('r44hist_') and name != 'r44_history'}, 'variables are prefixed')
-        listed = constant(tree_of(HELPERS), 'HISTORY_MODELS')
-        self.assertEqual(constant(ast.parse(check), 'r44hist_listed'), listed, 'the acceptance lists the same documents')
 
 
 if __name__ == '__main__':

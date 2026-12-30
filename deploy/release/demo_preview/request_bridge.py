@@ -1,5 +1,5 @@
 """Preview only. Bounded frames on private SSH stdio, no remote listener or request replay."""
-import inspect, ipaddress, json, queue, re, shlex, subprocess, threading, time
+import inspect, ipaddress, json, queue, shlex, subprocess, threading, time
 
 LIMIT = 32 * 1024**2
 META = 65536

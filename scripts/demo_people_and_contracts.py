@@ -51,7 +51,7 @@ def fail(message):
 
 
 class Examples(Workshop):
-    def __init__(self, env, manifest):       # noqa: the workshop people are not needed here
+    def __init__(self, env, manifest):       # the workshop people are not needed here
         self.env, self.company = env, env['res.company'].browse(manifest['company_id'])
         self.real_today = fields.Date.context_today(env.user)
         self.people = {code: self._person(code) for code in PEOPLE}

@@ -141,7 +141,6 @@ class TestPinnedNativeIdentityInheritance(unittest.TestCase):
         from lxml import etree
         from odoo.tools.template_inheritance import apply_inheritance_specs
         # Registers the pinned engine's actual hasclass XPath extension.
-        from odoo.addons.base.models.ir_ui_view import _hasclass
         cls.etree = etree
         cls.apply_specs = staticmethod(apply_inheritance_specs)
         cls.templates = {}

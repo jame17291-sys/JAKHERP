@@ -1,6 +1,5 @@
 """R44's demo phase (scripts/demo_view_as_dashboards.py): demo only, as the platform owner, offline, no mail,
-accounting never touched, verification read-only. Native behaviour: jakh_branding test_view_as_dashboards and
-tests/native_r44_rehearsal.py."""
+accounting never touched, verification read-only. Native behaviour: jakh_branding test_view_as_dashboards."""
 import ast
 from pathlib import Path
 import re

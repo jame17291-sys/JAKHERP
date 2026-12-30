@@ -556,10 +556,6 @@ class ReturnableWriteOff(models.Model):
         # Finance's approval is the acceptance of its cost: posted now, as Finance.
         self.env['jakh.project.actual.feed'].browse(feed.id).action_accept()
 
-    def action_open_feed(self):
-        self.ensure_one()
-        return form_action(self.feed_id)
-
 
 class ReturnableWriteDown(models.Model):
     _name = 'jakh.returnable.writedown'

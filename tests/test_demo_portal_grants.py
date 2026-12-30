@@ -1,7 +1,6 @@
 """Portal demo grants (scripts/demo_portal_grants.py): the owner's recommended choices, only through the
 normal grant and register actions. Native behaviour runs on a seeded synthetic demo for the R40 handover."""
 import ast
-from datetime import date
 from pathlib import Path
 import unittest
 

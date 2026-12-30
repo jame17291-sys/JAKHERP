@@ -13,7 +13,7 @@ applicable and count only the other five steps, so their set-up progress stays a
 A team member is a person who does the work, never a View-as demonstration account (jakh_branding marks them;
 walkthrough finding 6, R43): applying such a team made that account the project manager again (R44).
 """
-from odoo import _, api, Command, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
 STEPS = ('project', 'boq', 'budget', 'team', 'activate', 'mobilise')

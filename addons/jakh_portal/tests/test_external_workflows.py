@@ -1,7 +1,7 @@
 """Real authenticated portal users in the isolated synthetic DB, never View as/admin sessions."""
 from datetime import timedelta
 from odoo import Command, fields
-from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 from odoo.tools.safe_eval import safe_eval
 from ..models.external_scope import invoice_ids

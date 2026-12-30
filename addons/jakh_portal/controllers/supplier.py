@@ -1,5 +1,4 @@
 """Authenticated supplier workspace and consultant inspection inbox. CSRF remains enabled."""
-import base64
 from odoo import fields, http
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.http import request

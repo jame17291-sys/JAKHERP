@@ -439,7 +439,7 @@ class Workshop:
     # ------------------------------------------------------------ the project
 
     def project_work(self):
-        director, manager = self.by('director'), self.by('project_manager')
+        director = self.by('director')
         with self.on(45):
             project = director['project.project'].create({
                 'name': PROJECT, 'company_id': self.company.id, 'user_id': self.people['project_manager'].id, 'privacy_visibility': 'employees',

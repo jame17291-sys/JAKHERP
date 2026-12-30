@@ -4,7 +4,7 @@ Native screens let a stock, production or accounting manager reopen a finished o
 posted movements, or delete its journals. These guards refuse that for controlled fabrication
 only. Every other order, movement and journal keeps its native behaviour.
 """
-from odoo import _, api, fields, models
+from odoo import _, api, models
 from odoo.exceptions import UserError
 from odoo.tools import SQL
 from .access import _CANCEL, _POST, _posting

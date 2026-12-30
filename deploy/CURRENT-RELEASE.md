@@ -35,12 +35,16 @@ JAKH_DEMO_PROJECT=<project>
 - Tests use synthetic names. Tests of historical scripts read the name from the script under
   test (`tests/pinned_server.py`).
 
-Intentionally retained with the real values, because they already ran and their SHA-256 is pinned
-in READMEs, manifests or other scripts: `deploy/cleanup/*`, the earlier `deploy/release/run_*.sh`
-and the Python helpers they ship, `handover/**/release-controls/*` and other handover scripts,
-the copy under `tests/fixtures/r29/`, and the evidence files
+Intentionally retained with the real values, because their SHA-256 is pinned in READMEs, manifests or
+other scripts: the earlier website release scripts (`deploy/release/run_website_*.sh`),
+`handover/**/release-controls/*` and other handover scripts, and the evidence files
 `handover/server-cleanup-2026-11-14/release-recovery-inventory.json` and `live-result.json`.
 Rewriting Git history is not allowed, so earlier commits keep the values too.
+
+The one-time scripts of the R19–R45 demo releases, their server clean-ups and the role-centre image
+(`deploy/release/run_public_*`, `update_public_*`, `deploy/cleanup/*`, `deploy/role-centre/`, their tests and
+copies) were removed on 29 December 2026 at the owner's request: each had already run or been replaced by
+`deploy/release/run_demo_release.sh`. Older notes still name them; Git history keeps them. Never run them again.
 
 # 22 December 2026 — Demo ERP from `main`: two release-tool attempts ROLLED BACK by the tool (live demo unchanged)
 
