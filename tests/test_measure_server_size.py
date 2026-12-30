@@ -68,14 +68,29 @@ class MeasureServerSize(unittest.TestCase):
         self.assertGreaterEqual(result['p95_ms'], 10)
         self.assertEqual(list(result['failures']), ['fails: no such field'])
 
+    def test_slow_users_go_on_until_the_load_ends_and_their_failures_are_kept(self):
+        done = []
+
+        def slow(value):
+            measure.time.sleep(0.01)
+            done.append(value)
+            if len(done) > 3:
+                raise measure.Failed('refused')
+        user = measure.Again(0, slow, 'export')
+        self.assertEqual(measure.during([user], lambda: measure.time.sleep(0.3) or 'loaded'), 'loaded')
+        self.assertFalse(user.is_alive())
+        self.assertEqual((len(user.times), user.failed, set(done)), (3, 'refused', {'export'}))
+
     def test_the_table_shows_the_median_of_the_rounds_and_every_failure(self):
         def phase(rate, connections, failures):
             return {'actions_per_s': rate, 'p50_ms': 50, 'p95_ms': 200, 'memory_mb': {'app': 1500, 'db': 900},
                     'connections_max': connections, 'failures': failures}
-        rounds = [{'configuration': '8:4x16', 'pace': phase(10, 20, {}), 'capacity': phase(40, 30, {'home: x': 2})},
-                  {'configuration': '8:4x16', 'pace': phase(12, 25, {}), 'capacity': phase(44, 22, {})}]
+        rounds = [{'configuration': '8:4x16', 'pace': phase(10, 20, {}), 'exports': phase(9, 21, {}),
+                   'capacity': phase(40, 30, {'home: x': 2})},
+                  {'configuration': '8:4x16', 'pace': phase(12, 25, {}), 'exports': phase(9, 21, {}),
+                   'capacity': phase(44, 22, {})}]
         self.assertEqual(measure.table({'rounds': rounds}).splitlines()[-1],
-                         '| 8:4x16 | 11.0 | 50.0 / 200.0 | 42.0 | 200.0 | 1500.0 / 900.0 | 30 | 2 |')
+                         '| 8:4x16 | 11.0 | 50.0 / 200.0 | 50.0 / 200.0 | 42.0 | 200.0 | 1500.0 / 900.0 | 30 | 2 |')
         self.assertEqual(measure.percentile([5, 1, 3, 2, 4], 0.5), 3)
         self.assertIsNone(measure.percentile([], 0.5))
 

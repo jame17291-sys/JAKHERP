@@ -15,9 +15,11 @@ A configuration is WORKERS:SETTINGS, the settings being PostgreSQL's defaults ("
 of server_size.py ("2x8", "4x16"). For each one the database and the ERP start again with it, then:
   pace       that many signed-in users, each opening or saving something every --think seconds on
              average, with their notification connections open and one user printing PDFs
+  exports    the same users while --exporting others export 3,000 tasks again and again: each export
+             keeps a worker for seconds, so this shows whether anyone still answers the rest
   capacity   32 clients that never pause: the most the server answers
 Rounds alternate the order of the configurations, so drift of the machine does not favour one.
---heavy N adds, at the end, N users exporting many tasks at once: the memory a heavy request takes.
+--heavy N adds, at the end, N users exporting 20,000 tasks at once: the memory a heavy request takes.
 """
 import argparse
 import base64
@@ -285,6 +287,9 @@ ACTIONS = ((home, 1), (task_list, 4), (task_groups, 2), (task_form, 6), (search,
 
 # ---------------------------------------------------------------- load
 
+PHASES = ('pace', 'exports', 'capacity')
+
+
 def percentile(values, share):
     ordered = sorted(values)
     return ordered[min(len(ordered) - 1, int(share * len(ordered)))] if ordered else None
@@ -352,29 +357,50 @@ def notifications(address, clients):
     return open_ones
 
 
-class Printer(threading.Thread):
-    """One user printing the governed construction report again and again."""
+def print_report(client, project):
+    """The governed construction report as PDF."""
+    report = json.loads(client.call('jakh.construction.report', 'create', [{'project_id': project}]))['result']
+    data = client.http('GET', '/report/pdf/jakh_operations.report_construction_control/%s' % (
+        report[0] if isinstance(report, list) else report))
+    if not data.startswith(b'%PDF-'):
+        raise Failed('no PDF came back')
 
-    def __init__(self, client, project):
+
+EXPORTED = ['id', 'name', 'project_id/name', 'stage_id/name', 'user_ids/name', 'date_deadline', 'description', 'priority']
+
+
+def export(client, rows):
+    client.call('project.task', 'export_data', rows, EXPORTED)
+
+
+class Again(threading.Thread):
+    """One user doing the same slow thing again and again."""
+
+    def __init__(self, pause, action, *given):
         super().__init__(daemon=True)
-        self.client, self.project, self.stopped, self.times, self.failed = client, project, threading.Event(), [], ''
-
-    def once(self):
-        report = json.loads(self.client.call('jakh.construction.report', 'create', [{'project_id': self.project}]))['result']
-        data = self.client.http('GET', '/report/pdf/jakh_operations.report_construction_control/%s' % (
-            report[0] if isinstance(report, list) else report))
-        if not data.startswith(b'%PDF-'):
-            raise Failed('no PDF came back')
+        self.pause, self.action, self.given, self.stopped, self.times, self.failed = pause, action, given, threading.Event(), [], ''
 
     def run(self):
         while not self.stopped.is_set():
             began = time.monotonic()
             try:
-                self.once()
+                self.action(*self.given)
                 self.times.append(time.monotonic() - began)
             except (Failed, OSError, http.client.HTTPException) as error:
                 self.failed = str(error)[:200]
-            self.stopped.wait(3)
+            self.stopped.wait(self.pause)
+
+
+def during(users, load):
+    """load() while these users go on; what it returned."""
+    for user in users:
+        user.start()
+    result = load()
+    for user in users:
+        user.stopped.set()
+    for user in users:
+        user.join()
+    return result
 
 
 # ---------------------------------------------------------------- what the server uses
@@ -512,19 +538,26 @@ def measure(tenant, address, clients, owner, ids, args, seed):
         client.address = address
     drive(clients, ids, 16, 8, 0, seed, warm=0)   # fill the caches a running server has
     result, before = {}, cache(tenant)
-    usage = Usage(tenant, containers)
-    usage.start()
-    channels, printer = notifications(address, clients[:args.users]), Printer(owner, ids['projects'][0])
-    printer.start()
-    result['pace'] = drive(clients, ids, args.users, args.seconds, args.think, seed)
-    printer.stopped.set()
-    printer.join()
-    result['pace'].update(usage.finish(), notification_connections=len(channels), pdfs=len(printer.times), pdf_failed=printer.failed,
+    channels = []
+
+    def used(load):
+        usage = Usage(tenant, containers)
+        usage.start()
+        channels.extend(notifications(address, clients[:args.users]) if not channels else [])
+        return {**load(), **usage.finish()}
+
+    def pace():
+        return drive(clients, ids, args.users, args.seconds, args.think, seed)
+    printer = Again(3, print_report, owner, ids['projects'][0])
+    result['pace'] = used(lambda: during([printer], pace))
+    result['pace'].update(notification_connections=len(channels), pdfs=len(printer.times), pdf_failed=printer.failed,
                           pdf_median_s=round(statistics.median(printer.times), 1) if printer.times else None)
-    usage = Usage(tenant, containers)
-    usage.start()
-    result['capacity'] = drive(clients, ids, 32, args.seconds * 2 // 3, 0, seed + 1, warm=3)
-    result['capacity'].update(usage.finish())
+    exporters = [Again(0, export, client, ids['tasks']) for client in clients[-args.exporting:]]
+    result['exports'] = used(lambda: during(exporters, pace))
+    times = [value for exporter in exporters for value in exporter.times]
+    result['exports'].update(exports=len(times), export_median_s=round(statistics.median(times), 1) if times else None,
+                             export_failed=next((exporter.failed for exporter in exporters if exporter.failed), ''))
+    result['capacity'] = used(lambda: drive(clients, ids, 32, args.seconds * 2 // 3, 0, seed + 1, warm=3))
     for channel in channels:
         channel.close()
     after = cache(tenant)
@@ -534,19 +567,16 @@ def measure(tenant, address, clients, owner, ids, args, seed):
     return result
 
 
-EXPORTED = ['id', 'name', 'project_id/name', 'stage_id/name', 'user_ids/name', 'date_deadline', 'description', 'priority']
-
-
 def heavy(tenant, address, clients, ids, count):
     """`count` users exporting 20,000 tasks each at the same moment."""
     containers = {'app': tenant.app_name(), 'db': tenant.RECORD['db_container'], 'pdf': tenant.pdf_name()}
     rows = [int(value) for value in tenant.db_sql('select id from project_task where project_id is not null order by id limit 20000').split()]
     failures, times = [], []
 
-    def export(client):
+    def one(client):
         began = time.monotonic()
         try:
-            client.call('project.task', 'export_data', rows, EXPORTED)
+            export(client, rows)
             times.append(round(time.monotonic() - began, 1))
         except (Failed, OSError, http.client.HTTPException) as error:
             failures.append(str(error)[:200])
@@ -561,7 +591,7 @@ def heavy(tenant, address, clients, ids, count):
     usage.start()
     watcher = threading.Thread(target=watch, daemon=True)
     watcher.start()
-    threads = [threading.Thread(target=export, args=(client,), daemon=True) for client in clients[:count]]
+    threads = [threading.Thread(target=one, args=(client,), daemon=True) for client in clients[:count]]
     for thread in threads:
         thread.start()
     for thread in threads:
@@ -606,8 +636,8 @@ def stage_run(args):
     clients, owner = sign_in(tenant, address)
     ids = sample_ids(tenant)
     alone, broken = probe(clients[0], ids)
-    for name, check in (('print', Printer(owner, ids['projects'][0]).once), ('notifications', lambda: connected(address, clients[0])),
-                        ('export', lambda: clients[0].call('project.task', 'export_data', ids['tasks'][:20], EXPORTED))):
+    for name, check in (('print', lambda: print_report(owner, ids['projects'][0])), ('notifications', lambda: connected(address, clients[0])),
+                        ('export', lambda: export(clients[0], ids['tasks'][:20]))):
         try:
             check()
         except (Failed, OSError, http.client.HTTPException) as error:
@@ -623,7 +653,7 @@ def stage_run(args):
             result['rounds'].append(row)
             print(json.dumps({'configuration': text, 'round': number + 1,
                               **{phase: {key: row[phase][key] for key in ('actions_per_s', 'p50_ms', 'p95_ms', 'failures')}
-                                 for phase in ('pace', 'capacity')}}), flush=True)
+                                 for phase in PHASES}}), flush=True)
     if args.heavy:
         text, workers, size = wanted[-1]
         address = start(tenant, workers, size, launcher, facts, image)
@@ -639,19 +669,20 @@ def stage_run(args):
 
 
 def details(row):
-    """What one round used, short enough for a log: CPU, memory and connections at pace, then at capacity."""
-    keys = ('cpus_used', 'memory_mb', 'server_available_gb_min', 'connections_max', 'connections_active_max', 'connections_one_process_max',
-            'erp_process_rss_mb_max', 'erp_process_virtual_mb_max')
-    return {'pace': {**{key: row['pace'][key] for key in keys}, **{key: row['pace'][key] for key in (
-                'notification_connections', 'pdfs', 'pdf_median_s', 'pdf_failed')}},
-            'capacity': {key: row['capacity'][key] for key in keys},
+    """What one round used, short enough for a log."""
+    keys = {'cpus_used': 'cpu', 'memory_mb': 'mb', 'server_available_gb_min': 'free_gb', 'connections_max': 'connections',
+            'connections_one_process_max': 'one_process', 'erp_process_rss_mb_max': 'process_mb'}
+    extra = {'pace': ('notification_connections', 'pdfs', 'pdf_median_s', 'pdf_failed'),
+             'exports': ('exports', 'export_median_s', 'export_failed'), 'capacity': ()}
+    return {**{phase: {**{short: row[phase][key] for key, short in keys.items()}, **{key: row[phase][key] for key in extra[phase]}}
+               for phase in PHASES},
             'shared_buffers_hit': row['shared_buffers_hit'], 'temporary_files_mb': row['temporary_files_mb']}
 
 
 def table(result):
     """The rounds of each configuration as one line of medians."""
-    lines = ['| Workers:settings | Actions/s at pace | p50 / p95 ms at pace | Actions/s at capacity | p95 ms at capacity | ERP / database MB | '
-             'Connections | Failures |', '|---|---|---|---|---|---|---|---|']
+    lines = ['| Workers:settings | Actions/s at pace | p50 / p95 ms at pace | p50 / p95 ms with exports | Actions/s at capacity | '
+             'p95 ms at capacity | ERP / database MB | Connections | Failures |', '|---|---|---|---|---|---|---|---|---|']
     names = list(dict.fromkeys(row['configuration'] for row in result['rounds']))
     for name in names:
         rows = [row for row in result['rounds'] if row['configuration'] == name]
@@ -664,11 +695,12 @@ def table(result):
                     value = value[key]
                 values.append(value)
             return round(statistics.median(values), 1)
-        failures = sum(sum(row[phase]['failures'].values()) for row in rows for phase in ('pace', 'capacity'))
-        lines.append('| %s | %s | %s / %s | %s | %s | %s / %s | %s | %d |' % (
-            name, middle('pace', 'actions_per_s'), middle('pace', 'p50_ms'), middle('pace', 'p95_ms'), middle('capacity', 'actions_per_s'),
+        failures = sum(sum(row[phase]['failures'].values()) for row in rows for phase in PHASES)
+        lines.append('| %s | %s | %s / %s | %s / %s | %s | %s | %s / %s | %s | %d |' % (
+            name, middle('pace', 'actions_per_s'), middle('pace', 'p50_ms'), middle('pace', 'p95_ms'), middle('exports', 'p50_ms'),
+            middle('exports', 'p95_ms'), middle('capacity', 'actions_per_s'),
             middle('capacity', 'p95_ms'), middle('capacity', 'memory_mb', 'app'), middle('capacity', 'memory_mb', 'db'),
-            max(max(row[phase]['connections_max'] for phase in ('pace', 'capacity')) for row in rows), failures))
+            max(max(row[phase]['connections_max'] for phase in PHASES) for row in rows), failures))
     return '\n'.join(lines)
 
 
@@ -690,6 +722,7 @@ def main():
     run.add_argument('--think', type=float, default=10)
     run.add_argument('--seconds', type=int, default=45)
     run.add_argument('--rounds', type=int, default=2)
+    run.add_argument('--exporting', type=int, default=3)
     run.add_argument('--heavy', type=int, default=0)
     run.add_argument('--output', required=True)
     args = parser.parse_args()

@@ -29,12 +29,14 @@ jobs:
             cpus: 0-1
             memory: 7G
             users: 50
-            configurations: 3:default 3:2x8 4:2x8 5:2x8 6:2x8
+            exporting: 3
+            configurations: 3:default 3:2x8 4:2x8 5:2x8
           - size: 4x16
             cpus: 0-3
             memory: 15G
             users: 100
-            configurations: 3:default 3:4x16 5:4x16 7:4x16 8:default 8:4x16 9:4x16
+            exporting: 5
+            configurations: 3:default 3:4x16 5:4x16 6:4x16 8:4x16
     steps:
       - name: Check out exact source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -73,6 +75,6 @@ jobs:
       - name: Measure
         run: |
           set -eu
-          scripts/ci_stage.sh measure sudo python3 -B scripts/measure_server_size.py run --users ${{ matrix.users }} --heavy 3 \
+          scripts/ci_stage.sh measure sudo python3 -B scripts/measure_server_size.py run --users ${{ matrix.users }} --exporting ${{ matrix.exporting }} --heavy 3 \
             --output "$PWD/work/server-size.json" --configurations ${{ matrix.configurations }}
           tail -n 12 work/stage.log >> "$GITHUB_STEP_SUMMARY"
