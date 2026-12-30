@@ -1,0 +1,80 @@
+name: Server size measurement
+
+# Where the numbers in deploy/release/server_size.py come from: a synthetic customer, set up on a disposable
+# runner (4 vCPU / 16 GB) with the tools a customer server gets, then measured with several worker counts and
+# database settings (scripts/measure_server_size.py). Started by hand; it takes about an hour.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/customer-server-sizing-2026-12-30']
+    paths: ['.github/workflows/server-size.yml', 'scripts/measure_server_size.py', 'deploy/release/server_size.py']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: server-size-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - size: 2x8
+            # The containers may use two of the four CPUs and 7 GB: 8 GB less about 1 GB for the system itself.
+            cpus: 0-1
+            memory: 7G
+            users: 50
+            exporting: 3
+            configurations: 3:default 3:2x8 4:2x8 5:2x8
+          - size: 4x16
+            cpus: 0-3
+            memory: 15G
+            users: 100
+            exporting: 5
+            configurations: 3:default 3:4x16 5:4x16 6:4x16 8:4x16
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build the customer image as the runbook does
+        run: scripts/ci_stage.sh build python3 -B deploy/release/customer_image.py build
+      - name: Hold every container to this server size
+        run: |
+          set -eu
+          docker builder prune --all --force > /dev/null
+          sudo swapoff --all
+          printf '[Slice]\nAllowedCPUs=%s\nMemoryMax=%s\n' '${{ matrix.cpus }}' '${{ matrix.memory }}' | sudo tee /etc/systemd/system/customer.slice
+          sudo systemctl daemon-reload && sudo systemctl start customer.slice
+          sudo python3 - <<'PY'
+          import json, os
+          path = '/etc/docker/daemon.json'
+          config = json.load(open(path)) if os.path.exists(path) else {}
+          json.dump(dict(config, **{'cgroup-parent': 'customer.slice'}), open(path, 'w'))
+          PY
+          sudo systemctl restart docker
+          docker info --format '{{.ServerVersion}} {{.Driver}} {{.CgroupDriver}} {{.CgroupVersion}}'
+          lscpu | grep -E 'Model name|Thread|^CPU\(s\)'; free -m; df -h /
+      - name: Set the synthetic customer up with the real tools
+        run: |
+          set -eu
+          python3 -B scripts/measure_server_size.py record
+          scripts/ci_stage.sh host sudo python3 -B deploy/release/host.py survey
+          for stage in ship-import pdf-sandbox gateway; do
+            scripts/ci_stage.sh "host $stage" sudo python3 -B deploy/release/host.py --host-of sizing "$stage"
+          done
+          for stage in plan create init facts serve; do
+            scripts/ci_stage.sh "tenant $stage" sudo python3 -B deploy/release/tenant.py --tenant sizing "$stage"
+          done
+          scripts/ci_stage.sh seed sudo python3 -B scripts/measure_server_size.py seed
+      - name: Measure
+        run: |
+          set -eu
+          scripts/ci_stage.sh measure sudo python3 -B scripts/measure_server_size.py run --users ${{ matrix.users }} --exporting ${{ matrix.exporting }} --heavy 3 \
+            --output "$PWD/work/server-size.json" --configurations ${{ matrix.configurations }}
+          tail -n 12 work/stage.log >> "$GITHUB_STEP_SUMMARY"

@@ -13,9 +13,11 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           image-level facts on this host (built by customer_image.py, prepared by
           host.py ship-import), and the system runs that image with this checkout's
           launcher; every container, volume, network and configuration name is free;
-          the record's network ranges are unused; disk and memory headroom
+          the record's network ranges are unused; disk and memory headroom; and which
+          row of server_size.py a server of its own gets (too small a server is refused)
   create  secrets (owner-only files), the database network, PostgreSQL with this
-          system's own cluster secret, a restricted role and an empty database, the
+          system's own cluster secret, a restricted role, an empty database and, on a
+          server of its own, the memory settings for the server's size, the
           data volume (owned by the application user) and the private serving
           configuration
   init    empty database only: install the base system with English and Arabic; set the
@@ -26,8 +28,9 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           email) and invitation-only sign-up; write the enrolment marker
   facts   the launcher facts for this system: the release's image-level facts plus
           this system's database, owner, company, configuration and marker
-  serve   the sandboxed PDF service and the ERP (workers) through the launcher guard,
-          a login check inside the container and a restart check
+  serve   the sandboxed PDF service and the ERP (with the workers of the size create
+          recorded; a release keeps them) through the launcher guard, a login check
+          inside the container and a restart check
   route   no downtime: the gateway entry for this system's address. Installs this
           checkout's gateway/nginx.conf, which must be exactly the live file plus this
           system's generated entry (deploy/release/gateway_config.py), then nginx -t,
@@ -150,6 +153,7 @@ def load(name, path):
 release = load('jakh_release_for_tenant', HERE / 'release.py')
 records = load('jakh_tenant_records_for_tenant', HERE / 'tenant_records.py')
 gateway_config = load('jakh_gateway_config_for_tenant', HERE / 'gateway_config.py')
+server_size = load('jakh_server_size_for_tenant', HERE / 'server_size.py')
 backup_tool = load('jakh_backup_for_tenant', HERE.parent / 'offsite' / 'jakh_backup.py')
 Stop, require, run, out = release.Stop, release.require, release.run, release.out
 TENANTS_ROOT = release.RELEASES.parent / '.jakh-tenants'
@@ -230,14 +234,61 @@ def owner_login():
     return values[0]
 
 
-def memory_available_gb():
+def memory_kib(key):
     meminfo = dict(line.split(':', 1) for line in Path('/proc/meminfo').read_text().splitlines() if ':' in line)
-    return int(meminfo['MemAvailable'].split()[0]) / 1e6
+    return int(meminfo[key].split()[0])
+
+
+def memory_available_gb():
+    return memory_kib('MemAvailable') / 1e6
 
 
 def on_host():
     """Every record on this system's server, this one included."""
     return [record for record in records.load_all() if record['host'] == RECORD['host']]
+
+
+def host_size():
+    """This server's row in server_size.py, or None for a system that shares its server."""
+    if len(on_host()) > 1:
+        return None
+    cpus, memory = os.cpu_count(), memory_kib('MemTotal')
+    size = server_size.for_server(cpus, memory)
+    require(size, 'This server (%d vCPU, %.1f GB memory) is smaller than the smallest size in server_size.py (%s)'
+            % (cpus, memory / 1024 ** 2, server_size.SIZES[0]['name']))
+    return size
+
+
+def database_args(image, size):
+    """docker run for this system's PostgreSQL: its files and secrets from create, and the size's settings."""
+    db_files, pg_secrets = ROOT / 'db', ROOT / 'db-secrets'
+    # /dev/shm holds parallel queries' shared memory: Docker's 64 MB is too little for the size's work_mem.
+    # Stopping writes the changed part of shared_buffers to disk first, which can outlast Docker's 10 seconds.
+    limits = ['--shm-size', '1g', '--stop-timeout', '60'] if size else []
+    settings = [part for name, value in (size['postgres'] if size else {}).items() for part in ('-c', '%s=%s' % (name, value))]
+    return ['docker', 'run', '-d', '--name', RECORD['db_container'], '--network', RECORD['db_network'], '--ip', RECORD['db_ip'],
+            '--network-alias', 'db', '--restart', 'unless-stopped', '--security-opt', 'no-new-privileges', *limits,
+            '-v', '%s:/var/lib/postgresql/data' % RECORD['pg_volume'],
+            '-v', '%s:/deploy/db-entrypoint.sh:ro' % (db_files / 'db-entrypoint.sh'),
+            '-v', '%s:/deploy/init-customer.sql:ro' % (db_files / 'init-customer.sql'),
+            '-v', '%s:/docker-entrypoint-initdb.d/10-customer.sh:ro' % (db_files / 'init-customer.sh'),
+            '-v', '%s:/run/secrets/cluster_password:ro' % (pg_secrets / 'cluster'),
+            '-v', '%s:/run/secrets/db_password:ro' % (pg_secrets / 'db'),
+            '-e', 'POSTGRES_DB=postgres', '-e', 'POSTGRES_USER=' + PG_ADMIN,
+            '-e', 'POSTGRES_PASSWORD_FILE=/run/secrets/cluster_password',
+            '-e', 'POSTGRES_INITDB_ARGS=--data-checksums --auth-host=scram-sha-256',
+            '-e', 'JAKH_DATABASE=' + RECORD['database'], '-e', 'JAKH_DB_USER=' + RECORD['db_role'],
+            '--entrypoint', '/bin/bash', image, '/deploy/db-entrypoint.sh', *settings]
+
+
+def database_ready():
+    for _ in range(90):
+        if run('docker', 'exec', RECORD['db_container'], 'pg_isready', '-h', '127.0.0.1', '-U', PG_ADMIN,
+               check=False).returncode == 0:
+            return
+        require(release.running(RECORD['db_container']), '%s stopped while starting; see docker logs' % RECORD['db_container'])
+        release.time.sleep(2)
+    raise Stop('%s did not become ready' % RECORD['db_container'])
 
 
 def pg_image():
@@ -302,12 +353,14 @@ def stage_plan(_args):
         require(subnet not in taken, '%s %s is already used by %s' % (key, subnet, taken.get(subnet)))
     require(release.running(RECORD['gateway_container']), 'The gateway %s is not running' % RECORD['gateway_container'])
     require(run('docker', 'image', 'inspect', pg_image(), check=False).returncode == 0, 'The PostgreSQL image is not on this host')
+    size = host_size()
     usage = shutil.disk_usage('/')
     available = memory_available_gb()
     require(usage.free / 1e9 >= MIN_FREE_GB, 'Less than %d GB free disk' % MIN_FREE_GB)
     require(available >= MIN_AVAILABLE_GB, 'Less than %d GB memory available' % MIN_AVAILABLE_GB)
     release.report(receipt('plan', {'release': facts['release'], 'image': image, 'free_gb': round(usage.free / 1e9, 2),
-                                    'available_gb': round(available, 2), 'hostname': RECORD['hostname']}))
+                                    'available_gb': round(available, 2), 'hostname': RECORD['hostname'],
+                                    'server_size': size['name'] if size else None}))
 
 
 def stage_create(_args):
@@ -315,6 +368,7 @@ def stage_create(_args):
     read_receipt('plan')
     require(not (ROOT / 'create.receipt.json').exists(), 'Already created; see create.receipt.json')
     facts, _launcher = base_release()
+    size = host_size()
     for name in (RECORD['db_container'],):
         require(not release.exists(name), '%s already exists' % name)
     secret_dir = ROOT / 'secrets'
@@ -346,31 +400,14 @@ def stage_create(_args):
     image = facts['candidate_image_id']
     run('docker', 'run', '--rm', '--network', 'none', '--user', '0:0', '-v', '%s:/data' % RECORD['data_volume'],
         '--entrypoint', '/bin/sh', image, '-c', 'chown 101:101 /data && chmod 700 /data')
-    run('docker', 'run', '-d', '--name', RECORD['db_container'], '--network', RECORD['db_network'], '--ip', RECORD['db_ip'],
-        '--network-alias', 'db', '--restart', 'unless-stopped', '--security-opt', 'no-new-privileges',
-        '-v', '%s:/var/lib/postgresql/data' % RECORD['pg_volume'],
-        '-v', '%s:/deploy/db-entrypoint.sh:ro' % (db_files / 'db-entrypoint.sh'),
-        '-v', '%s:/deploy/init-customer.sql:ro' % (db_files / 'init-customer.sql'),
-        '-v', '%s:/docker-entrypoint-initdb.d/10-customer.sh:ro' % (db_files / 'init-customer.sh'),
-        '-v', '%s:/run/secrets/cluster_password:ro' % (pg_secrets / 'cluster'),
-        '-v', '%s:/run/secrets/db_password:ro' % (pg_secrets / 'db'),
-        '-e', 'POSTGRES_DB=postgres', '-e', 'POSTGRES_USER=' + PG_ADMIN,
-        '-e', 'POSTGRES_PASSWORD_FILE=/run/secrets/cluster_password',
-        '-e', 'POSTGRES_INITDB_ARGS=--data-checksums --auth-host=scram-sha-256',
-        '-e', 'JAKH_DATABASE=' + RECORD['database'], '-e', 'JAKH_DB_USER=' + RECORD['db_role'],
-        '--entrypoint', '/bin/bash', image_pg, '/deploy/db-entrypoint.sh')
-    for _ in range(90):
-        if run('docker', 'exec', RECORD['db_container'], 'pg_isready', '-h', '127.0.0.1', '-U', PG_ADMIN,
-               check=False).returncode == 0:
-            break
-        require(release.running(RECORD['db_container']), '%s stopped while starting; see docker logs' % RECORD['db_container'])
-        release.time.sleep(2)
-    else:
-        raise Stop('%s did not become ready' % RECORD['db_container'])
+    run(*database_args(image_pg, size))
+    database_ready()
     role = db_sql("select rolsuper, rolcreatedb, rolcreaterole from pg_roles where rolname = '%s'" % RECORD['db_role'], 'postgres')
     require(role == 'f|f|f', 'The application role is missing or privileged')
     require(db_sql("select pg_get_userbyid(datdba) from pg_database where datname = '%s'" % RECORD['database'],
                    'postgres') == RECORD['db_role'], 'The database is missing or owned by another role')
+    for name, value in (size['postgres'] if size else {}).items():
+        require(db_sql('show ' + name, 'postgres') == value, 'PostgreSQL does not run with %s = %s' % (name, value))
     # The private serving configuration the launcher guard reads (UID101, 0400).
     runtime_config = load('jakh_runtime_config_for_tenant', SOURCE / 'scripts/runtime_config.py')
     text = runtime_config.config_text(
@@ -385,7 +422,8 @@ def stage_create(_args):
     os.chmod(conf, 0o400)
     release.report(receipt('create', {'db_container': RECORD['db_container'], 'db_network': RECORD['db_network'], 'pg_image': image_pg,
                                       'pg_volume': RECORD['pg_volume'], 'data_volume': RECORD['data_volume'],
-                                      'config_sha256': release.file_sha(conf), 'secrets': sorted(SECRET_NAMES)}))
+                                      'config_sha256': release.file_sha(conf), 'secrets': sorted(SECRET_NAMES),
+                                      'server_size': size}))
 
 
 COMPANY_SCRIPT = '''
@@ -553,18 +591,20 @@ def stage_serve(_args):
     require(not release.exists(app_name()), '%s already exists' % app_name())
     facts = json.loads((ROOT / 'launcher-facts.private.json').read_text())
     image = facts['candidate_image_id']
+    size = read_receipt('create').get('server_size')   # the one PostgreSQL was started for
+    workers = size['workers'] if size else release.WORKERS
     release.pdf_network(release.PDF_NET, release.PDF_SUBNET)
     release.start_pdf(pdf_name(), image, release.PDF_NET)
     release.run_app(app_name(), image, release.DB_NET, release.DATA_VOLUME, ROOT / 'launcher-facts.private.json',
                     ROOT / LAUNCHER.name, extra_networks=[release.PRIVATE_NET, release.PDF_NET],
-                    aliases=[release.APP_ALIAS, None], pdf=True, workers=release.WORKERS)
+                    aliases=[release.APP_ALIAS, None], pdf=True, workers=workers)
     require(login_answers(app_name()), '%s did not answer its login page; see: docker logs %s' % (app_name(), app_name()))
     restartable, reason = release.restart_check(app_name(), network=release.DB_NET)
     require(restartable, '%s would not start again: %s' % (app_name(), reason))
     current = {'app': app_name(), 'pdf': pdf_name(), 'image': image, 'release': facts['release'],
                'release_folder': RELEASE_FOLDER, 'facts': str(ROOT / 'launcher-facts.private.json'),
                'launcher': str(ROOT / LAUNCHER.name), 'facts_sha256': release.file_sha(ROOT / 'launcher-facts.private.json'),
-               'workers': release.WORKERS}
+               'workers': workers}
     write_state(current)
     release.report(receipt('serve', {**current, 'login': True, 'restarts_cleanly': True}))
 
@@ -1264,7 +1304,7 @@ def stage_release_cutover(args):
         facts, launcher = release_facts(current, target, root / 'launcher-facts.private.json')
         release.run_app(app, image, release.DB_NET, release.DATA_VOLUME, facts, launcher,
                         extra_networks=[release.PRIVATE_NET, release.PDF_NET], aliases=[release.APP_ALIAS, None], pdf=True,
-                        workers=release.WORKERS)
+                        workers=current['workers'])   # PostgreSQL keeps running with this size's settings
     except Stop as error:
         raise Stop('%s. %s is stopped: run release-rollback' % (error, RECORD['name'])) from None
     results, versions = release_checks(app, RECORD['db_container'], target, details['counts'], release.DB_NET)
@@ -1278,7 +1318,7 @@ def stage_release_cutover(args):
     previous = {key: value for key, value in current.items() if key != 'previous'}
     write_state({'app': app, 'pdf': pdf, 'image': image, 'release': target['release'], 'release_folder': RELEASE_FOLDER,
                  'facts': str(facts), 'launcher': str(launcher), 'facts_sha256': release.file_sha(facts),
-                 'workers': release.WORKERS, 'previous': previous})
+                 'workers': current['workers'], 'previous': previous})
     release.report(receipt('release-cutover', {'from_release': current['release'], 'to_release': target['release'], 'app': app,
                                                'pdf': pdf, 'image': image, 'results': results, 'versions': versions,
                                                **({'fleet_target': selection} if selection else {}),
