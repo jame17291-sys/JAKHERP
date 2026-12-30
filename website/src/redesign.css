@@ -416,3 +416,9 @@ html[dir=rtl] .product-video :is(h2,h3){letter-spacing:0;line-height:1.5}
 .help-content .workflow-guides{padding-block:36px 0;scroll-margin-block-start:20px}
 .help-content .workflow-guides h2{font-size:26px;line-height:1.3}
 .help-elsewhere{margin:16px 0 0}
+
+/* R41: the phone header fits every width from 320 px. The Arabic labels are longer than the English ones, so the demo button takes
+   two lines when one does not fit; Sign in stays visible and no page slides sideways. */
+@media(max-width:480px){.header-actions .language-link,.header-actions .sign-in,.header-actions .mobile-toggle{flex-shrink:0}.site-header .header-demo{white-space:normal;text-align:center;line-height:1.35;padding-block:4px}}
+@media(max-width:380px){.site-header{gap:8px}.header-actions{gap:6px}.site-header .header-demo{padding-inline:8px}}
+@media(max-width:350px){.site-header{padding-inline:12px}html[dir=rtl] .header-actions .sign-in{width:min-content;white-space:normal;text-align:center;line-height:1.35}}
