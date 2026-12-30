@@ -3,7 +3,7 @@ import { realpath, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createEnquiryMiddleware } from './enquiries.mjs';
+import { createEnquiryMiddleware, permittedOrigin } from './enquiries.mjs';
 import { createChatMiddleware } from './chat.mjs';
 
 const MIME = {
@@ -85,6 +85,8 @@ function routeRegistry(root) {
   }
   // Retired What's new page (27 November 2026) forwards to the Platform page.
   for (const locale of ['en', 'ar']) for (const from of [`/${locale}/whats-new`, `/${locale}/whats-new/`, `/${locale}/whats-new/index.html`]) expectedAliases.set(from, `/${locale}/platform/`);
+  // Retired Solutions overview (29 December 2026) forwards to the Platform page; its five workflow pages stay.
+  for (const locale of ['en', 'ar']) for (const from of [`/${locale}/solutions`, `/${locale}/solutions/`, `/${locale}/solutions/index.html`]) expectedAliases.set(from, `/${locale}/platform/`);
   // Retired country pages (29 December 2026) forward to the homepage in the same language.
   for (const locale of ['en', 'ar']) for (const page of ['gcc-contractors', 'saudi-arabia', 'egypt', 'middle-east']) {
     for (const from of [`/${locale}/${page}`, `/${locale}/${page}/`, `/${locale}/${page}/index.html`]) expectedAliases.set(from, `/${locale}/`);
@@ -132,8 +134,42 @@ async function representation(target, realRoot, header) {
   return null;
 }
 
+// Four visitor steps (R39; owner, 29 December 2026: count them "with no names or cookies"). A count is one fixed line in
+// this private service's log, holding the step's name only: no address, cookie, page or browser is read or kept.
+// deploy/release/website_steps.py adds the lines up. The cap is for the whole site, so it needs no visitor's address.
+export const VISITOR_STEPS = Object.freeze(['tour_opened', 'video_played', 'form_started', 'form_sent']);
+const STEP_WINDOW_MS = 60_000, STEPS_PER_WINDOW = 120, STEP_BODY_BYTES = 64;
+export function createStepCounter({ env = process.env, now = Date.now, log = line => console.log(line) } = {}) {
+  const origins = env.PUBLIC_ORIGIN ? [env.PUBLIC_ORIGIN] : [];
+  let until = 0, counted = 0;
+  const answer = (res, status, headers = {}, body) => {
+    res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', ...headers });
+    res.end(body);
+  };
+  return function steps(req, res, next) {
+    if ((req.url || '').split('?')[0] !== '/api/steps') return next();
+    if (req.method === 'GET') return answer(res, 200, {}, JSON.stringify({ steps: VISITOR_STEPS }));
+    if (req.method !== 'POST') return answer(res, 405, { Allow: 'GET, POST' });
+    if (!permittedOrigin(req, origins)) return answer(res, 403);
+    let body = '', tooLong = false;
+    req.setEncoding('utf8');
+    req.on('data', chunk => { if (body.length + chunk.length > STEP_BODY_BYTES) tooLong = true; else body += chunk; });
+    req.on('error', () => {});
+    req.on('end', () => {
+      let step = null;
+      try { step = tooLong ? null : JSON.parse(body).step; } catch { /* answered below */ }
+      if (!VISITOR_STEPS.includes(step)) return answer(res, 400);
+      const time = now();
+      if (until <= time) { until = time + STEP_WINDOW_MS; counted = 0; }
+      if (++counted <= STEPS_PER_WINDOW) log(JSON.stringify({ event: 'visitor_step', step }));
+      return answer(res, 204);
+    });
+    return undefined;
+  };
+}
+
 /** Keep the standalone listener private; put a reviewed TLS reverse proxy in front. */
-export function createLandingServer({ env = process.env, transport, intake, chatFetch, chatKnowledge, distDir = resolve(dirname(fileURLToPath(import.meta.url)), '../dist/client') } = {}) {
+export function createLandingServer({ env = process.env, transport, intake, chatFetch, chatKnowledge, stepLog, distDir = resolve(dirname(fileURLToPath(import.meta.url)), '../dist/client') } = {}) {
   const root = resolve(distDir);
   const routes = routeRegistry(root);
   // The bilingual "Page not found" answer (public/404.html); plain text if a build has none.
@@ -142,6 +178,7 @@ export function createLandingServer({ env = process.env, transport, intake, chat
   const enquiries = createEnquiryMiddleware({ env, transport, intake });
   // The website assistant (R23): FAQ menu always works; optional Workers Free AI needs explicit server configuration.
   const chat = createChatMiddleware({ env, fetchApi: chatFetch, knowledge: chatKnowledge, knowledgeFile: resolve(root, '../chat/knowledge.txt') });
+  const steps = createStepCounter({ env, ...(stepLog ? { log: stepLog } : {}) });
   const server = createServer((req, res) => {
     const staticHandler = async () => {
       if (!['GET', 'HEAD'].includes(req.method)) {
@@ -210,7 +247,7 @@ export function createLandingServer({ env = process.env, transport, intake, chat
         res.end(req.method === 'HEAD' ? undefined : (notFound || 'Page not found.'));
       }
     };
-    enquiries(req, res, () => chat(req, res, staticHandler)).catch(() => {
+    enquiries(req, res, () => steps(req, res, () => chat(req, res, staticHandler))).catch(() => {
       if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
       res.end('{"ok":false,"message":"We could not process your enquiry. Please try again later."}');
     });

@@ -16,26 +16,26 @@
       "boq-resource-based-estimating"
     ],
     "buyer": {
-      "en": "Estimators and commercial teams who need to explain bid rates and hand over the agreed basis",
-      "ar": "فرق التقدير والإدارة التجارية التي تحتاج إلى تفسير أسعار العطاء وتسليم الأساس المتفق عليه"
+      "en": "Estimators and commercial managers who have to explain a price after the job is won",
+      "ar": "مهندسو التقدير والمديرون التجاريون الذين عليهم شرح السعر بعد الفوز بالمشروع"
     },
     "value": {
-      "en": "Trace every bid rate to its quantities, resources and approved estimate.",
-      "ar": "اربط كل سعر في العطاء بكمياته وموارده والدراسة المعتمدة."
+      "en": "Never hand over a total without the numbers behind it.",
+      "ar": "لا تسلّم إجمالياً دون الأرقام التي بُني عليها."
     },
     "capabilities": {
       "en": [
-        "Review multiple Excel BOQs with file, sheet and row references before committing intake",
-        "Separate direct resource costs, indirect allowances and selling-price decisions",
-        "Compare estimate versions and repeated-building exceptions before approval",
-        "Create linked handover records from the frozen approved estimate; release budgets separately",
-        "Keep a tender register with the bid decision, clarifications and your hit rate, fed by the sales pipeline"
+        "Import several Excel BOQs and see the file, sheet and row each item came from",
+        "Keep direct cost, indirect cost and markup apart, so you know your real margin",
+        "Compare versions and repeated buildings before you approve, and see what was added, removed or repriced",
+        "Turn the approved estimate into a draft quotation, contract and project budget; your team still releases the budget",
+        "Keep a tender register with each bid decision, its questions and your win rate, linked to your sales leads"
       ],
       "ar": [
-        "راجع عدة ملفات Excel للكميات مع مراجع الملف والورقة والصف قبل اعتماد الاستيراد",
-        "افصل تكاليف الموارد المباشرة والمخصصات غير المباشرة وقرارات سعر البيع",
-        "قارن إصدارات الدراسة واستثناءات المباني المتكررة قبل الاعتماد",
-        "أنشئ سجلات تسليم مترابطة من الدراسة المعتمدة والمجمدة، واعتمد إطلاق الميزانيات بصورة مستقلة",
+        "استورد عدة جداول كميات من Excel واعرف الملف والورقة والصف الذي جاء منه كل بند",
+        "افصل التكلفة المباشرة وغير المباشرة ونسبة الإضافة لتعرف هامشك الحقيقي",
+        "قارن النسخ والمباني المتكررة قبل الاعتماد، واعرف ما أُضيف وما حُذف وما تغيّر سعره",
+        "حوّل الدراسة المعتمدة إلى مسودة عرض سعر وعقد وميزانية مشروع، ويبقى إطلاق الميزانية بيد فريقك",
         "احتفظ بسجل للمناقصات يضم قرار التقديم والاستيضاحات ونسبة الفوز، مرتبطاً بفرص المبيعات"
       ]
     }
@@ -58,27 +58,27 @@
       "tender-to-project-handover"
     ],
     "buyer": {
-      "en": "Project managers and commercial teams turning an award into a reviewed delivery plan",
-      "ar": "مديرو المشاريع والفرق التجارية التي تحول الترسية إلى خطة تنفيذ خاضعة للمراجعة"
+      "en": "Project and commercial managers starting a job they have just won",
+      "ar": "مديرو المشاريع والمديرون التجاريون الذين يبدؤون مشروعاً فازوا به للتو"
     },
     "value": {
-      "en": "Give the delivery team a cost budget, not the selling price.",
-      "ar": "امنح فريق التنفيذ ميزانية تكلفة، لا سعر البيع."
+      "en": "Start every job with a cost budget your team can work to.",
+      "ar": "ابدأ كل مشروع بميزانية تكلفة يعمل الفريق على أساسها."
     },
     "capabilities": {
       "en": [
-        "Follow the approved estimate to its draft quotation, commercial contract and awarded project",
-        "Organise execution by company, project, work breakdown structure (WBS), cost code and building or zone",
-        "Keep the contract sales scope separate from the execution cost budget",
-        "Preserve the original budget and controlled revisions rather than overwriting the starting basis",
-        "Plan mobilisation and demobilisation from templates, and follow how much of the preliminaries has been recovered"
+        "Open the quotation, contract and project straight from the approved estimate",
+        "Split the job by company, project, work package (WBS), cost code and building or zone",
+        "Keep what the client pays apart from what you plan to spend",
+        "Keep the first budget and every approved change to it, so you can see what moved",
+        "Plan mobilisation and demobilisation from templates, and see how much of the preliminaries you have recovered"
       ],
       "ar": [
-        "تتبع الدراسة المعتمدة إلى مسودة عرض السعر والعقد التجاري والمشروع الناتج عن الترسية",
-        "نظم التنفيذ حسب الشركة والمشروع وهيكل تجزئة العمل ورمز التكلفة والمبنى أو المنطقة",
-        "افصل نطاق مبيعات العقد عن ميزانية تكلفة التنفيذ",
-        "احتفظ بالميزانية الأصلية والمراجعات المنضبطة بدلاً من استبدال أساس البداية",
-        "خطّط التجهيز وإخلاء الموقع من قوالب جاهزة، وتابع ما استُرد من بند التجهيزات العامة"
+        "افتح عرض السعر والعقد والمشروع مباشرة من الدراسة المعتمدة",
+        "قسّم المشروع حسب الشركة وحزمة العمل (WBS) ورمز التكلفة والمبنى أو المنطقة",
+        "افصل ما يدفعه العميل عمّا تخطط لصرفه",
+        "احتفظ بالميزانية الأولى وكل تعديل معتمد عليها لتعرف ما الذي تغيّر",
+        "خطّط التجهيز وإخلاء الموقع من قوالب جاهزة، واعرف كم استرددت من بند التجهيزات العامة"
       ]
     }
   },
@@ -100,28 +100,28 @@
       "construction-material-receipt-issue-return-bills"
     ],
     "buyer": {
-      "en": "Buyers, stores and site teams reconciling orders, deliveries, consumption and supplier bills",
-      "ar": "فرق الشراء والمخازن والموقع التي تطابق الطلبات والتوريدات والاستهلاك وفواتير الموردين"
+      "en": "Buyers, storekeepers and site teams who have to match orders, deliveries and bills",
+      "ar": "مسؤولو الشراء وأمناء المخازن وفرق الموقع الذين عليهم مطابقة الطلبات والتوريدات والفواتير"
     },
     "value": {
-      "en": "Explain every quantity before it becomes project cost.",
-      "ar": "فسّر كل كمية قبل أن تصبح تكلفة على المشروع."
+      "en": "Know where every bag, pipe and window went.",
+      "ar": "اعرف أين ذهب كل كيس وأنبوب ونافذة."
     },
     "capabilities": {
       "en": [
-        "Follow budget-checked requisitions, with their WBS and cost code, into linked purchase orders",
-        "Record partial deliveries, site issues and unused-material returns separately",
-        "Compare supplier bills with receipts, previous bills and credits",
-        "Plan tracked materials by location, release deliveries after quality checks and record the lot or serial installed",
-        "Use purchase agreements, rate supplier performance, and review slow-moving stock and count differences",
-        "Send suppliers a remittance advice for each payment"
+        "Check the budget before a request becomes a purchase order",
+        "Record part deliveries, what the site took and what came back",
+        "Check each supplier bill against what arrived and what was already billed or credited",
+        "Plan key materials by location, hold deliveries until they pass inspection and record the lot or serial number installed",
+        "Use purchase agreements, rate your suppliers, and find slow-moving stock and count differences",
+        "Send suppliers a payment advice for every payment"
       ],
       "ar": [
-        "تتبع طلبات الشراء الخاضعة لفحص الميزانية، مع هيكل تجزئة العمل ورمز التكلفة، إلى أوامر الشراء المرتبطة",
-        "سجل التوريدات الجزئية والصرف للموقع وإرجاع المواد غير المستخدمة بصورة مستقلة",
-        "قارن فواتير المورد بالاستلامات والفواتير السابقة والإشعارات الدائنة",
-        "خطط المواد المتتبعة حسب الموقع، وأفرج عن التوريدات بعد فحص الجودة، وسجّل رقم الدفعة أو الرقم التسلسلي المركّب",
-        "استخدم اتفاقيات الشراء وقيّم أداء الموردين وراجع المخزون الراكد وفروقات الجرد",
+        "راجع الميزانية قبل أن يصبح الطلب أمر شراء",
+        "سجّل التوريدات الجزئية وما أخذه الموقع وما أُعيد",
+        "طابق كل فاتورة مورد مع ما وصل وما سبق فوترته أو إشعاره",
+        "خطّط المواد المهمة حسب الموقع، وأوقف التوريد حتى يجتاز الفحص، وسجّل رقم الدفعة أو الرقم التسلسلي المركّب",
+        "استخدم اتفاقيات الشراء وقيّم مورديك واكتشف المخزون الراكد وفروقات الجرد",
         "أرسل إلى الموردين إشعار دفع عن كل دفعة"
       ]
     }
@@ -150,35 +150,35 @@
       "retention-release-checklist"
     ],
     "buyer": {
-      "en": "Quantity surveyors, commercial managers and finance teams following earned work and deductions to settlement",
-      "ar": "مهندسو حصر الكميات والمديرون التجاريون والفرق المالية التي تتبع الأعمال المستحقة والاستقطاعات حتى التسوية"
+      "en": "Quantity surveyors, commercial managers and accountants who follow what the company is owed",
+      "ar": "مهندسو حصر الكميات والمديرون التجاريون والمحاسبون الذين يتابعون مستحقات الشركة"
     },
     "value": {
-      "en": "See every stage, from measured work to payment.",
-      "ar": "تابع كل مرحلة، من العمل المقاس حتى الدفع."
+      "en": "See what is measured, certified, billed and paid.",
+      "ar": "اعرف ما قيس وما اعتُمد وما فُوتر وما سُدّد."
     },
     "capabilities": {
       "en": [
-        "Link accepted subcontract work, service entries, certificates and supplier-bill evidence",
-        "Follow owner measurements and approved additions or omissions separately from original scope",
-        "Show retention and advance payment recovery as distinct certificate components",
-        "Keep client retention and subcontract retention separate, because the parties and release conditions differ",
-        "Review linked billing, payment, retention and field evidence before final account or closeout",
-        "Receive subcontractor payment applications and client responses through their own portals",
-        "Track bank guarantees and bonds with their expiry dates, and advance recovery against each guarantee",
-        "Log a claim or change event first, then link the client and subcontract variations to it so no value is counted twice",
-        "Follow subcontractor document expiry, agreement amendments and each subcontractor’s account statement"
+        "Link each subcontractor’s accepted work to its certificate and bill",
+        "Follow the client’s measurements, and keep additions and omissions apart from the original scope",
+        "Show retention and advance recovery on their own lines in every certificate",
+        "Keep the retention your client holds apart from the retention you hold",
+        "Check billing, payments, retention and site records before the final account",
+        "Receive payment applications from subcontractors and replies from clients through their own portals",
+        "Track bank guarantees and bonds with their expiry dates, and the advance recovered against each one",
+        "Log a claim or change first, then link the client and subcontract variations to it, so no value is counted twice",
+        "Watch for expiring subcontractor documents, and follow agreement changes and each subcontractor’s account"
       ],
       "ar": [
-        "اربط أعمال مقاولي الباطن المقبولة ومحاضر قبول الأعمال والمستخلصات ومستندات فواتير المورد",
-        "تتبع قياسات العميل والإضافات أو الحذوفات المعتمدة بصورة مستقلة عن النطاق الأصلي",
-        "أظهر المحتجزات واسترداد الدفعة المقدمة كمكونين مستقلين في المستخلص",
-        "افصل محتجزات العميل عن محتجزات مقاولي الباطن لاختلاف الأطراف وشروط الإفراج",
-        "راجع الفوترة والسداد والمحتجزات والأدلة الميدانية المرتبطة قبل الحساب الختامي أو الإقفال",
+        "اربط الأعمال المقبولة لكل مقاول باطن بمستخلصه وفاتورته",
+        "تابع قياسات العميل، وافصل الإضافات والحذوفات عن النطاق الأصلي",
+        "أظهر المحتجزات واسترداد الدفعة المقدمة في سطرين مستقلين في كل مستخلص",
+        "افصل ما يحتجزه عميلك عمّا تحتجزه أنت",
+        "راجع الفوترة والدفعات والمحتجزات وسجلات الموقع قبل الحساب الختامي",
         "استقبل طلبات الدفع من مقاولي الباطن وردود العملاء عبر بوابات خاصة بهم",
-        "تابع خطابات الضمان والكفالات مع تواريخ انتهائها، واسترداد الدفعة المقدمة مقابل كل ضمان",
-        "سجّل المطالبة أو حدث التغيير أولاً، ثم اربط به أوامر تغيير العميل ومقاولي الباطن حتى لا تُحتسب قيمة مرتين",
-        "تابع انتهاء مستندات مقاولي الباطن وتعديلات الاتفاقيات وكشف حساب كل مقاول باطن"
+        "تابع خطابات الضمان والكفالات مع تواريخ انتهائها، وما استُرد من الدفعة المقدمة مقابل كل منها",
+        "سجّل المطالبة أو التغيير أولاً، ثم اربط به أوامر تغيير العميل ومقاولي الباطن حتى لا تُحتسب قيمة مرتين",
+        "انتبه إلى مستندات مقاولي الباطن التي تقترب من الانتهاء، وتابع تعديلات الاتفاقيات وحساب كل مقاول باطن"
       ]
     }
   },
@@ -200,8 +200,8 @@
       "construction-budget-commitment-actual-forecast"
     ],
     "buyer": {
-      "en": "Finance leads and project controls teams investigating overruns and the expected cost to finish",
-      "ar": "مسؤولو المالية ورقابة المشاريع الذين يراجعون التجاوزات والتكلفة المتوقعة لإتمام الأعمال"
+      "en": "Finance and project control teams who need to explain an overrun before the job is over",
+      "ar": "فرق المالية ورقابة المشاريع التي عليها تفسير التجاوز قبل انتهاء المشروع"
     },
     "value": {
       "en": "Forecast the final cost without counting anything twice.",
@@ -209,22 +209,24 @@
     },
     "capabilities": {
       "en": [
-        "Review approved budgets, posted actuals, commitments and forecasts within the selected company, with currencies shown clearly",
-        "Distinguish physical progress from certified and billed progress",
-        "Follow posted accounting and reconciled payment evidence behind the project figures",
+        "See budget, spending, orders and forecast for the company you choose, with the currency shown clearly",
+        "Tell work done on site from work certified and work billed",
+        "Open the accounting entries and payments behind a project figure",
         "Open more than 80 reports, including CVR, earned value and S-curve, month-end cost history and WIP, and export them to Excel or PDF",
-        "See project cash flow and a rolling 13-week company cash forecast",
-        "Set limits per project and get an alert when cost, margin or progress crosses them",
+        "See project cash flow and a rolling 13-week cash forecast for the company",
+        "Set limits for each project and get an alert when cost, margin or progress crosses them",
+        "Check receivables at month-end against the ledger, even when a customer makes a partial payment later",
         "Close the month with a month-end pack, WIP adjustment drafts, financial statements and a UAE VAT summary by return box",
-        "Charge labour to projects from timesheets after finance accepts it, and view the manpower histogram"
+        "Charge labour to projects from timesheets once finance accepts them, and see the manpower histogram"
       ],
       "ar": [
-        "راجع الميزانيات المعتمدة والفعلي المرحل والالتزامات والتوقعات ضمن الشركة المحددة، مع توضيح العملات",
-        "ميّز الإنجاز الفعلي عن الإنجاز المعتمد والمفوتر",
-        "تتبع القيود المرحلة ومستندات السداد المسوّاة خلف أرقام المشروع",
+        "اطّلع على الميزانية والمصروف وأوامر الشراء والتوقعات للشركة التي تختارها، مع توضيح العملة",
+        "ميّز ما نُفّذ في الموقع عمّا اعتُمد وما فُوتر",
+        "افتح القيود المحاسبية والدفعات وراء أي رقم في المشروع",
         "افتح أكثر من 80 تقريراً، منها مطابقة التكلفة والقيمة والقيمة المكتسبة ومنحنى S وسجل التكلفة الشهري والأعمال تحت التنفيذ، وصدّرها إلى Excel أو PDF",
         "اطّلع على التدفق النقدي للمشروع وتوقع نقدي متجدد للشركة لثلاثة عشر أسبوعاً",
-        "حدد حدوداً لكل مشروع واستلم تنبيهاً عند تجاوز التكلفة أو الهامش أو التقدم لها",
+        "حدّد حدوداً لكل مشروع واستلم تنبيهاً عند تجاوز التكلفة أو الهامش أو التقدم لها",
+        "طابق أرصدة العملاء في نهاية الشهر مع دفتر الأستاذ، حتى إذا سدّد العميل جزءاً من المبلغ لاحقاً",
         "أقفل الشهر بحزمة نهاية الشهر ومسودات تسويات الأعمال تحت التنفيذ والقوائم المالية وملخص ضريبة القيمة المضافة في الإمارات حسب خانات الإقرار",
         "حمّل تكلفة العمالة على المشاريع من سجلات الوقت بعد قبول المالية، واعرض مخطط توزيع العمالة"
       ]

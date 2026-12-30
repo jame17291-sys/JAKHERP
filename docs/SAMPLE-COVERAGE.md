@@ -89,6 +89,7 @@ accounting rows before and after, and change nothing when they run again:
   projects, standard designs, moulds, curing, strength tests, cutting plans, rework, accepted units, scrap and waste.
 - `scripts/demo_people_and_contracts.py`: payroll, provisions, settlements, housing, insurance, document renewals,
   reviews, letters, notice clauses, enquiries, tenders, quotations, permits and a health check.
+  It adds its own payroll, leaver and site hours, so it also works where a payroll or letters are already there.
 
 A coverage check lists every menu without an example, so a new screen cannot be forgotten. Every engineering limit,
 rate and permit number is marked as an example. A customer's database receives none of these records, which

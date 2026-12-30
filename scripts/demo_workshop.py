@@ -17,7 +17,7 @@ Recorded in KEY; a replay finds it and changes nothing. verify() is read-only.
 """
 import json
 from contextlib import contextmanager
-from datetime import datetime, time, timedelta
+from datetime import datetime, timedelta
 from io import BytesIO
 from unittest.mock import patch
 
@@ -27,7 +27,7 @@ from odoo.exceptions import UserError
 from expand_sales_demo import financial_baseline
 from extend_demo_readiness import require_demo
 from seed_construction_demo import offline_only
-from uae_calendar import working_day
+from uae_calendar import working_moment
 
 KEY = 'jakh.sales_demo.workshop.v1'
 PROJECT = 'Silver Palm Boundary Walls and Gates'
@@ -100,6 +100,8 @@ class Workshop:
         preset = self.env['jakh.access.preset'].search([('code', '=', designation), ('available', '=', True)])
         if not preset:
             fail('the designation "%s" is not available.' % designation)
+        if user.active and user.jakh_access_preset_id == preset and self.company in user.company_ids:
+            return user
         if user and not user.active:
             user.active = True
         setup = self.env['jakh.access.setup'].create({
@@ -119,13 +121,11 @@ class Workshop:
         return record.with_env(self.by(code))
 
     @contextmanager
-    def on(self, days_ago, hour=6):
-        """Work as on that day. Hours are UTC, so 6 is ten in the morning in Dubai."""
-        day = working_day(self.real_today - timedelta(days=days_ago)) if days_ago else self.real_today
-        moment = datetime.combine(day, time(hour))
-        now = datetime.utcnow().replace(microsecond=0)
-        with freeze_time(min(moment, now)):
-            yield day
+    def on(self, days_ago, hour=6, after=None):
+        """Work as on that day. Hours are UTC, so 6 is ten in the morning in Dubai. `after`: when the ERP first allows it."""
+        moment = working_moment(self.real_today, days_ago, hour, after)
+        with freeze_time(min(moment, datetime.utcnow().replace(microsecond=0))):
+            yield
 
     def keep(self, key, record):
         if not record:
@@ -568,7 +568,7 @@ class Workshop:
             self.components(batch, order, 'IN-WP-A')
             orders = self.finish(order, (('WP-A-01', 8), ('WP-A-02', 2)), self.wall_mould, wrong=({'Concrete cover to the mesh': 18}, 'Only 18 mm of cover at the lower edge'))
         curing = self.env['jakh.curing'].search([('production_id', 'in', orders.ids)])
-        with self.on(28):
+        with self.on(28, after=curing.strip_from):
             self.strengths(curing, (17.5,))
             self.act('production_manager', curing).action_strip()
         with self.on(26):
@@ -611,7 +611,7 @@ class Workshop:
             self.components(third, order, 'IN-WP-C')
             done = self.finish(order, (('WP-C-01', 4),), self.wall_mould)
         curing = self.env['jakh.curing'].search([('production_id', 'in', done.ids)])
-        with self.on(10):
+        with self.on(10, after=curing.strip_from):
             self.strengths(curing, (16.2,))
             self.act('production_manager', curing).action_strip()
         with self.on(8):
@@ -647,7 +647,7 @@ class Workshop:
             self.components(batch, order, 'IN-WP-D')
             done = self.finish(order, (('WP-D-01', 4),), self.wall_mould)
         curing = self.env['jakh.curing'].search([('production_id', 'in', done.ids)])
-        with self.on(15):
+        with self.on(15, after=curing.strip_from):
             self.strengths(curing, (18.1,))
             self.act('production_manager', curing).action_strip()
         with self.on(13):
@@ -873,7 +873,7 @@ class Workshop:
             rule._procure_orderpoint_confirm(company_id=self.company)
             done = self.finish(self.orders(self.kerb), (('KB-0101', 60),), self.kerb_mould)
         curing = self.env['jakh.curing'].search([('production_id', 'in', done.ids)])
-        with self.on(21):
+        with self.on(21, after=curing.cure_until):
             self.strengths(curing, (31.5,))
             self.act('production_manager', curing).action_strip()
             self.act('quality_hse', curing).action_close()

@@ -35,21 +35,7 @@ p{color:var(--muted)}
 .new-hero-figure img{display:block;width:100%;height:auto;border:1px solid #d4ddd2;box-shadow:0 18px 35px #244b3b12}
 .new-hero-figure figcaption{font-size:11px;color:#536660;margin-top:13px;text-align:end}
 .new-proof{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:26px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line)}
-.product-preview{padding-block:30px 80px}
-.preview-tabs{display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
-.preview-tabs button{padding:12px 19px;border:1px solid transparent;border-radius:6px;background:transparent;color:#466557;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.preview-tabs button[aria-selected=true]{background:var(--teal-dark);color:#fff}
-.preview-tabs button:hover:not([aria-selected=true]){background:#eef2e9}
-.preview-panel{min-width:0}.preview-panel figure{margin:0}.preview-panel img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px}
-.preview-panel figcaption{display:flex;gap:30px;justify-content:space-between;align-items:start;padding-top:20px;font-size:14px;line-height:1.7;color:var(--muted)}
-.preview-panel figcaption>span{max-width:760px}.preview-panel figcaption>a{display:flex;align-items:center;gap:10px;flex-shrink:0;font-size:12px;font-weight:600}
-.ecosystem{padding-block:65px 80px;border-top:1px solid var(--line)}
-.ecosystem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:42px 32px}
-.ecosystem-grid article{padding-top:25px;border-top:1px solid var(--line)}
-.ecosystem-grid article>svg{color:#5e836e;margin-bottom:20px}
-.ecosystem-grid h3{font-size:19px;line-height:1.4;margin-bottom:13px}
-.ecosystem-grid p{font-size:14px;line-height:1.85;margin-bottom:20px}
-.ecosystem-grid a{display:inline-flex;gap:12px;align-items:center;font-size:13px;font-weight:600}
+
 .new-knowledge{background:#eef2e9;padding-block:70px;overflow:hidden}
 .new-knowledge-inner{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:7%;align-items:center}
 .new-knowledge h2{margin-bottom:23px}.new-knowledge p:not(.eyebrow){font-size:17px;line-height:1.8;margin-bottom:25px}
@@ -67,16 +53,13 @@ p{color:var(--muted)}
 .enquiry-aside{padding:30px 0;background:transparent;border:0;border-radius:0}
 .enquiry-aside h2{font-size:30px;line-height:1.25}.enquiry-aside p{font-size:15px;line-height:1.85}
 .form-success{padding:18px 0}.form-success h2{font-size:32px;line-height:1.3}.form-success p{font-size:16px;line-height:1.8}
-.form-invitation{background:#e8efdf;border-block:1px solid #cbd8c6;padding-block:50px}
-.invitation-inner{display:flex;justify-content:space-between;align-items:center;gap:40px}
-.invitation-inner>div{max-width:740px}.invitation-inner h2{font-size:34px;margin-bottom:15px}.invitation-inner p:not(.eyebrow){font-size:16px;line-height:1.8}.invitation-inner .button{flex-shrink:0}
+
 .page-intro{background:#f2f5ee;padding-block:32px 58px;border-bottom:1px solid var(--line)}
 .page-intro h1{font-size:clamp(36px,4.4vw,62px);line-height:1.13;max-width:1050px;letter-spacing:-.05em}
 .page-intro-text{font-size:18px;line-height:1.8;max-width:850px}
 .breadcrumbs{font-size:11px;line-height:1.7;margin-bottom:35px;color:#5b6a5f}
 .capability-section,.language-section,.implementation-layout,.resources-library,.related-section{padding-block:65px}
-.solutions-directory article{border-radius:12px;background:#fff;border-color:var(--line);padding:35px}
-.solutions-directory article h2{line-height:1.3}
+
 .product-figure img{border-radius:9px;border-color:var(--line)}
 .tools-section,.evidence-section{background:#f2f5ee}
 .capability-list li{font-size:16px;line-height:1.8}.capability-list svg{color:#517b65}
@@ -93,19 +76,19 @@ html[dir=rtl] .new-hero-layout{padding-block:60px}
  .site-header{height:76px;gap:15px}.header-actions{gap:16px}.header-actions>.sign-in{display:inline-flex;min-height:44px;align-items:center;font-size:12px}.header-demo{font-size:12px;padding:10px 14px}.language-link>span{display:none}.mobile-toggle{min-width:38px}
  .primary-nav.is-open{background:#fffefb;padding:18px var(--gutter);max-height:calc(100dvh - 76px)}
  .new-hero-layout{gap:4%;padding-block:55px}.new-hero h1{font-size:48px}.new-hero-intro{font-size:16px}.new-hero .hero-actions{gap:15px}.new-hero .hero-actions .text-link{font-size:12px}
- .ecosystem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-description{max-width:320px}.enquiry-layout{gap:30px}.enquiry-panel{padding:28px}
+ .section-description{max-width:320px}.enquiry-layout{gap:30px}.enquiry-panel{padding:28px}
 }
 @media(max-width:800px){
  .new-hero-layout{grid-template-columns:1fr;padding-block:45px;gap:32px}.new-hero h1{font-size:clamp(42px,8vw,62px);max-width:640px}.new-hero-intro{font-size:17px;max-width:600px}.new-hero-figure{transform:none}.preview-caption{font-size:9px}
  .new-proof{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;font-size:12px;padding-block:23px}
- .section-heading{display:block;margin-bottom:28px}.section-heading>.text-link{margin-top:20px}.section-description{max-width:650px;margin-top:20px}.product-preview{padding-block:10px 50px}.preview-tabs{gap:5px}.preview-tabs button{padding:11px 13px;font-size:12px}.preview-panel figcaption{display:block;font-size:13px}.preview-panel figcaption>a{margin-top:14px}.ecosystem{padding-block:45px}.ecosystem-grid{gap:30px 24px}.ecosystem-grid h3{font-size:18px}.ecosystem-grid p{font-size:13px}
+ .section-heading{display:block;margin-bottom:28px}.section-heading>.text-link{margin-top:20px}.section-description{max-width:650px;margin-top:20px}
  .new-knowledge{padding-block:45px}.new-knowledge-inner{grid-template-columns:1fr;gap:30px}.new-knowledge h2{max-width:560px}.new-knowledge p:not(.eyebrow){font-size:16px}.enquiry-layout{padding-block:30px 45px}.enquiry-panel{padding:25px}.enquiry-aside{padding:8px 0;margin-top:30px}.enquiry-form-title{font-size:26px}.enquiry-aside h2{font-size:27px}
- .invitation-inner{display:block}.invitation-inner h2{font-size:29px}.invitation-inner .button{margin-top:25px}.form-invitation{padding-block:35px}.page-intro{padding-block:24px 35px}.page-intro h1{font-size:38px;line-height:1.2}.page-intro-text{font-size:17px}.breadcrumbs{margin-bottom:25px}.cta-inner h2{font-size:31px}.cta-inner{padding-block:40px}.site-footer{padding-top:40px}.footer-top{gap:22px}
+ .page-intro{padding-block:24px 35px}.page-intro h1{font-size:38px;line-height:1.2}.page-intro-text{font-size:17px}.breadcrumbs{margin-bottom:25px}.cta-inner h2{font-size:31px}.cta-inner{padding-block:40px}.site-footer{padding-top:40px}.footer-top{gap:22px}
  html[dir=rtl] .new-hero h1{font-size:clamp(37px,7vw,52px)}html[dir=rtl] .new-hero-layout{padding-block:35px}html[dir=rtl] .new-hero-intro{font-size:16px}.page-platform .platform-screenshot{padding-block:35px}
 }
 @media(max-width:480px){
  :root{--gutter:22px}.site-header{padding-inline:18px;gap:10px}.site-header .brand strong{font-size:27px}.site-header .brand span{font-size:7px}.header-actions{gap:9px}.header-actions .sign-in{font-size:11px}.header-demo{font-size:11px;min-height:40px;padding-inline:10px}.language-link{min-width:25px}.mobile-toggle{min-width:28px}.new-hero h1{font-size:44px}.new-hero-intro{font-size:16px}.new-hero .hero-actions{gap:18px}.new-hero .button{font-size:13px;padding-inline:18px}
- .ecosystem-grid{grid-template-columns:1fr;gap:24px}.ecosystem-grid article{padding-top:24px}.ecosystem-grid h3{font-size:22px}.ecosystem-grid p{font-size:15px}.ecosystem-grid article>svg{margin-bottom:15px}.enquiry-panel{padding:23px}.form-row{grid-template-columns:1fr}.preview-tabs button{font-size:11px;padding-inline:9px}.preview-panel img{border-radius:7px}.site-footer nav a{font-size:12px}.footer-bottom{display:flex;flex-wrap:wrap;gap:12px}.footer-sign-in{width:100%;display:flex;gap:22px}.resource-card h3{font-size:18px}
+ .enquiry-panel{padding:23px}.form-row{grid-template-columns:1fr}.site-footer nav a{font-size:12px}.footer-bottom{display:flex;flex-wrap:wrap;gap:12px}.footer-sign-in{width:100%;display:flex;gap:22px}.resource-card h3{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 /* Website R14: capability pages, material lifecycle, release notes and proof strip */
@@ -215,7 +198,6 @@ img[srcset]{max-width:min(100%,1280px);height:auto}
 .ai-section>.text-link{margin-top:24px}
 @media(max-width:1000px){.ai-principles ul,.ai-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.ai-principles ul,.ai-steps,.ai-questions ul,.ai-two{grid-template-columns:1fr}}
-
 
 /* Pricing (restored 27 November 2026, owner: "return the pricing to the website") */
 .subscription-layout{padding-block:65px 75px;gap:8%}
@@ -424,3 +406,13 @@ html[dir=rtl] .product-video :is(h2,h3){letter-spacing:0;line-height:1.5}
 /* On a phone the chat button is a round icon and the footer leaves room for it, so it covers no text at the page end. */
 @media(max-width:640px){.chat-launcher{width:52px;height:52px;min-height:52px;padding:0;justify-content:center}.chat-launcher span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.site-footer{padding-bottom:86px}}
 @media print{.product-video,.video-figure{display:none}}
+
+/* R39: the Platform menu holds the product pages and the five workflows side by side; Help has every guide. */
+@media(min-width:1101px){#nav-platform:not([hidden]){width:600px;columns:2;column-gap:8px}#nav-platform a{break-inside:avoid}#nav-platform .nav-heading:not(:first-child){break-before:column;margin-top:0;border-top:0;padding-top:12px}}
+.help-content{padding-block:34px 60px}
+.help-topics ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:9px}
+.help-topics a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #d9e4dc;border-radius:999px;background:#fff;color:var(--teal-dark);font-size:14px;font-weight:600}
+.help-topics a:hover{border-color:var(--teal)}
+.help-content .workflow-guides{padding-block:36px 0;scroll-margin-block-start:20px}
+.help-content .workflow-guides h2{font-size:26px;line-height:1.3}
+.help-elsewhere{margin:16px 0 0}

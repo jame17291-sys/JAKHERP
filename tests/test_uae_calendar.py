@@ -1,5 +1,5 @@
 """The demonstration seeds follow the UAE calendar only; no Odoo or database needed."""
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 import re
 import sys
@@ -82,6 +82,21 @@ class UaeCalendar(unittest.TestCase):
         for name in re.findall(r"'name': '([^']+)', 'parent_id'", portals):
             with self.subTest(name=name):
                 self.assertNotRegex(name, r'(?i)\bdemo\b')
+
+    def test_a_sample_step_waits_until_the_product_allows_it(self):
+        """The rehearsal of 30 December 2026: casting and leaving the mould fell on one working day."""
+        cast = calendar.working_moment(date(2026, 12, 30), 12, 6)
+        self.assertEqual(calendar.working_moment(date(2026, 12, 30), 10, 6), cast)
+        for offset in range((calendar.COVERED_UNTIL - date(2026, 12, 1)).days + 1):
+            today = date(2026, 12, 1) + timedelta(days=offset)
+            for cast_ago, next_ago, hours in ((30, 28, 16), (12, 10, 16), (17, 15, 16), (25, 21, 72)):
+                with self.subTest(today=today, cast_ago=cast_ago):
+                    ready = calendar.working_moment(today, cast_ago, 6) + timedelta(hours=hours)
+                    step = calendar.working_moment(today, next_ago, 6, ready)
+                    self.assertGreaterEqual(step, ready)
+                    self.assertTrue(calendar.is_working_day(step.date()))
+                    self.assertLess(step, datetime.combine(today, datetime.min.time()))
+        self.assertEqual(calendar.working_moment(date(2027, 1, 2), 0, 5), datetime(2027, 1, 2, 5))  # today stays today
 
 
 if __name__ == '__main__':

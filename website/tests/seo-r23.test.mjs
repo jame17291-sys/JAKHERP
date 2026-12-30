@@ -32,6 +32,9 @@ test('pricing lists the hosting requirements and the JAKH-run server model in bo
     assert.match(section, locale === 'en' ? /You pay Google\. JAKH runs your server\./ : /تدفع لـ Google، وتشغّل JAKH خادم شركتك\./);
     assert.match(section, locale === 'en' ? /Access to the server itself stays with JAKH/ : /يبقى الدخول إلى الخادم نفسه لدى JAKH/);
     assert.match(section, locale === 'en' ? /Your data stays yours/ : /بياناتك ملك لك/);
+    // The starting size (owner, 29 December 2026), the same as in deploy/CUSTOMER-SERVER-RUNBOOK.md.
+    for (const size of ['4 vCPU', '16 GB', '100 GB']) assert.ok(section.includes(size), `${locale}: ${size}`);
+    assert.doesNotMatch(section, /2 vCPU|\b8 GB|\b50 GB/, locale);
   }
 });
 

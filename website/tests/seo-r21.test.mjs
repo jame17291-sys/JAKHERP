@@ -58,7 +58,7 @@ test('breadcrumb data uses the visible short labels, not full page titles', asyn
     assert.equal(trail[0].name, labels.home, route.path);
     assert.equal(trail[0].item, `${ORIGIN}/${route.locale}/`, route.path);
     if (route.kind === 'article') assert.equal(trail[1].name, labels.resources, route.path);
-    if (route.kind === 'workflow') assert.equal(trail[1].name, labels.solutions, route.path);
+    if (route.kind === 'workflow') assert.equal(trail[1].name, labels.platform, route.path);
     if (route.key !== 'home') {
       assert.equal(trail.at(-1).name, pageLabel(route), route.path);
       if (route.kind !== 'article') assert.ok(pageLabel(route).length <= 40 && !/[|:$]/.test(pageLabel(route)), `${route.path}: ${pageLabel(route)}`);

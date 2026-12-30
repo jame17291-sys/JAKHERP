@@ -24,11 +24,12 @@ test('72 real paired routes, only equivalent aliases and exact native login', ()
     assert.equal(alternateFor(route).key, route.key);
     assert.ok(route.description && route.title && !route.path.includes('#'));
   }
-  assert.equal(REDIRECTS.length, 176);
+  assert.equal(REDIRECTS.length, 182);
   for (const alias of REDIRECTS) {
     assert.ok(resolvePage(alias.to));
     assert.equal(alias.status, 308);
     assert.ok(alias.from === '/' || alias.from === '/index.html' || /^\/(en|ar)\/whats-new(\/|\/index\.html)?$/.test(alias.from) && /^\/(en|ar)\/platform\/$/.test(alias.to)
+      || /^\/(en|ar)\/solutions(\/|\/index\.html)?$/.test(alias.from) && alias.to === `${alias.from.slice(0, 4)}platform/`
       || /^\/(en|ar)\/(gcc-contractors|saudi-arabia|egypt|middle-east)(\/|\/index\.html)?$/.test(alias.from) && alias.to === alias.from.slice(0, 4)
       || alias.from === alias.to.slice(0, -1) || alias.from === `${alias.to}index.html`);
   }
@@ -39,7 +40,7 @@ test('72 real paired routes, only equivalent aliases and exact native login', ()
   assert.deepEqual({ ...SIGN_IN_HREFS }, { portal: 'https://my.jakh.net/portal/', ops: 'https://ops.jakh.net/', demo: 'https://demo.jakh.net/web/login' });
   const manifest = publicRouteManifest();
   assert.equal(manifest.pages.length, 72);
-  assert.equal(manifest.redirects.length, 176);
+  assert.equal(manifest.redirects.length, 182);
   assert.deepEqual(manifest.pages, ROUTES.map(route => ({ id: route.id, path: route.path, locale: route.locale, file: pageFile(route) })));
 });
 
@@ -163,7 +164,7 @@ test('prerender emits all 72 distinct documents with route-specific hydration da
   }
   const manifest = JSON.parse(await readFile(join(outDir, 'site-routes.json'), 'utf8'));
   assert.equal(manifest.pages.length, 72);
-  assert.equal(manifest.redirects.length, 176);
+  assert.equal(manifest.redirects.length, 182);
   assert.ok((await readFile(join(outDir, 'index.html'), 'utf8')).includes('noindex, follow'));
   assert.ok((await readFile(join(outDir, 'robots.txt'), 'utf8')).includes('Disallow: /web'));
 });

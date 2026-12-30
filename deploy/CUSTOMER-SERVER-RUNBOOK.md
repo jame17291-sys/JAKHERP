@@ -49,7 +49,7 @@ the Google Cloud project and granted JAKH admin access.
 | Release | `jakh-customer-20261219-c1`: a clean image built with `customer_image.py` from a commit of `main` the owner accepts for customers |
 | Project | new project `jakh-customer-zero` in JAKH's organization, linked to a billing account that stands in for the customer's (a real customer: JAKH's project, their billing account) |
 | Region | `<zone>`, like jakh.net (a real customer: the region agreed with them) |
-| Server | 2 vCPU / 8 GB like jakh.net, Ubuntu 24.04 LTS, 50 GB balanced disk, Shielded VM |
+| Server | 4 vCPU / 16 GB (`e2-standard-4`), the starting size for up to 100 users; Ubuntu 24.04 LTS, 100 GB balanced disk, Shielded VM |
 | Identity | a dedicated service account `jakh-vm` with only log/metric writing and the backup bucket roles |
 | Public access | Cloudflare Tunnel from the server (no inbound web port), `zero.jakh.net` |
 | Data | fictional company "Customer Zero Contracting LLC (test)", UAE / AED, owner login a mailbox the owner controls |
@@ -136,8 +136,8 @@ printf '{"rule":[{"action":{"type":"Delete"},"condition":{"age":35}}]}\n' > ~/ze
 gcloud storage buckets update $B --lifecycle-file ~/zero-lifecycle.json
 gcloud storage buckets add-iam-policy-binding $B --member serviceAccount:$SA --role roles/storage.objectCreator
 gcloud storage buckets add-iam-policy-binding $B --member serviceAccount:$SA --role roles/storage.objectViewer
-gcloud compute instances create jakh-zero-vm --project $P --zone $Z --machine-type e2-standard-2 \
-  --image-family ubuntu-2404-lts-amd64 --image-project ubuntu-os-cloud --boot-disk-size 50GB --boot-disk-type pd-balanced \
+gcloud compute instances create jakh-zero-vm --project $P --zone $Z --machine-type e2-standard-4 \
+  --image-family ubuntu-2404-lts-amd64 --image-project ubuntu-os-cloud --boot-disk-size 100GB --boot-disk-type pd-balanced \
   --shielded-secure-boot --shielded-vtpm --shielded-integrity-monitoring \
   --service-account $SA --scopes cloud-platform
 gcloud projects get-iam-policy $P --format "table(bindings.role,bindings.members)"
@@ -153,8 +153,11 @@ Until the JAKH Enterprises organization exists, customer zero may be created wit
 `--organization` under the operations account; a real customer's project is not.
 
 The bucket matches jakh.net's (other region than the server, uniform access, public
-access prevented, 35-day lifecycle, create and view but no delete for the server). Use
-the machine type jakh.net runs if it differs (`gcloud compute instances describe`).
+access prevented, 35-day lifecycle, create and view but no delete for the server).
+The machine type and disk are the starting size for up to 100 users, larger than
+jakh.net's own server; a larger team starts bigger. The website's Pricing page
+(`hostingRequirements()` in `website/src/commercial-experience.jsx`) states the same
+size: change both together.
 No firewall rule for web traffic is added: the tunnel connects outwards.
 
 Costs: the customer sees this project's charges in its own billing reports and sets the
@@ -220,6 +223,14 @@ sudo python3 deploy/release/tenant.py --tenant zero route
 
 `route` installs the customer base plus `zero`'s generated entry and checks it through
 the gateway. From here `https://zero.jakh.net` shows the JAKH login.
+
+### ERP and database settings follow the server's size
+
+`plan` names the size it recognises, `create` starts PostgreSQL with that size's settings and
+checks that it runs with them, and `serve` starts the ERP with that size's workers. On the
+starting size, 4 vCPU / 16 GB, that is 8 ERP workers, 4 GB of PostgreSQL memory
+(`shared_buffers`) and 200 database connections. Other sizes, the measurements behind them and
+what happens when a server changes size later: `deploy/CUSTOMER-SERVER-SIZES.md`.
 
 ## 7. Backups, monitoring, mail
 

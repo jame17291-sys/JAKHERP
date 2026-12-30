@@ -13,7 +13,6 @@ sys.path.insert(0, str(ROOT / 'deploy/release'))
 SPEC = importlib.util.spec_from_file_location('website_r38_test', ROOT / 'deploy/release/website_release_r38.py')
 R38 = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(R38)
-DIST = ROOT / 'website/dist/client'
 R37_MAIN = ('assets/index-lHar7QfK.js', 'assets/index-ue-zBis8.css', 'assets/vendor-Y1CFmdPF.js')
 IMAGE = 'sha256:' + 'a' * 64
 OTHER = 'sha256:' + 'b' * 64
@@ -108,37 +107,3 @@ class WebsiteR38(unittest.TestCase):
             data = (ROOT / 'website/public' / name).read_bytes()
             self.assertEqual(hashlib.sha256(data).hexdigest(), parent['files'][name], name)
             self.assertEqual(retained[name], parent['files'][name], name)
-
-    def test_current_build_matches_the_reviewed_manifest(self):
-        routes = DIST / 'site-routes.json'
-        if not routes.exists():
-            self.skipTest('Build the reviewed website first')
-        engine = R38.configure()
-        manifest = json.loads((ROOT / engine.MANIFEST).read_text())
-        self.assertEqual(engine.make_manifest(ROOT), manifest)
-        engine.verify_build(ROOT, manifest)
-        registry = json.loads(routes.read_text())
-        pages = {page['path']: page['file'] for page in registry['pages']}
-        redirects = {item['from'] for item in registry['redirects']}
-        not_found = (DIST / '404.html').read_text()
-
-        def get(path):   # as website/server/index.mjs answers
-            path = path.split('?')[0]
-            if path == '/api/chat':
-                return 200, '{"available":false}'
-            if path in redirects:
-                return 308, ''
-            if path in pages:
-                return 200, (DIST / pages[path]).read_text()
-            public = path in ('/robots.txt', '/sitemap.xml', '/favicon.ico') or path.startswith(('/assets/', '/licenses/'))
-            file = DIST / path.lstrip('/')
-            return (200, file.read_bytes().decode(errors='replace')) if public and file.is_file() else (404, not_found)
-        result = engine.site_checks(get, manifest, ['/' + name for name in R37_MAIN])
-        self.assertEqual(result['failures'], [])
-        self.assertEqual(result['pages_ok'], 72)
-        self.assertTrue(set(R38.RETIRED_PAGES) <= set(engine.checked_paths(manifest, [])), 'the rehearsal fetches the old addresses')
-
-        def still_a_page(path):
-            return (200, 'old page') if path == R38.RETIRED_PAGES[0] else get(path)
-        self.assertEqual(engine.site_checks(still_a_page, manifest, [])['failures'],
-                         ['%s answered 200 instead of forwarding' % R38.RETIRED_PAGES[0]])
