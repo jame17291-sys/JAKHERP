@@ -548,6 +548,25 @@ const MIGRATIONS = [
   ALTER TABLE subscriptions ADD COLUMN mcp_checked_at TEXT;
   ALTER TABLE subscriptions ADD COLUMN mcp_error TEXT;
   `,
+  `
+  -- JAKH's own documents (staff only) and every version of each one's file.
+  CREATE TABLE library_documents (
+    id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    access TEXT NOT NULL,
+    note TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    version INTEGER NOT NULL DEFAULT 1
+  );
+  CREATE TABLE library_files (
+    id INTEGER PRIMARY KEY,
+    document_id INTEGER NOT NULL REFERENCES library_documents(id) ON DELETE CASCADE,
+    file_id INTEGER NOT NULL UNIQUE REFERENCES files(id) ON DELETE CASCADE,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL
+  );
+  CREATE INDEX library_files_document ON library_files(document_id);
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

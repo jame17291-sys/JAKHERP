@@ -301,6 +301,9 @@ into a new `~/.jakh-releases/ops-update-<commit>` folder on the VM, then runs `p
 `update`, `status`, `backup` and `restore-test`. The exact command for a reviewed
 update is given in its handover (first use: `handover/ops-review-2026-11-15/README.md`).
 
+The update that brings the Documents page raises the schema from 12 to 13, so `update-rollback`
+refuses after it: see `handover/ops-documents-2026-12-30/README.md`.
+
 ## Restoring a backup
 
 The newest copies are in `/var/backups/jakh/crm/<stamp>/` and in the bucket

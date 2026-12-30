@@ -136,7 +136,7 @@ function composer(link, id, placeholder = 'What happened? Call notes, an email s
 // ---- Shell ------------------------------------------------------------------------------
 const NAV = [
   ['today', 'Today', 'today'], ['enquiries', 'Enquiries', 'inbox'], ['pipeline', 'Pipeline', 'pipeline'], ['quotes', 'Quotations', 'quote'], ['companies', 'Companies', 'companies'],
-  ['customers', 'Customers', 'customers'], ['billing', 'Billing', 'billing'], ['support', 'Support', 'chat'], ['reports', 'Reports', 'chart'], ['settings', 'Settings', 'settings'],
+  ['customers', 'Customers', 'customers'], ['billing', 'Billing', 'billing'], ['support', 'Support', 'chat'], ['documents', 'Documents', 'folder'], ['reports', 'Reports', 'chart'], ['settings', 'Settings', 'settings'],
 ];
 const TABS = ['today', 'enquiries', 'pipeline', 'customers'];
 
@@ -264,6 +264,7 @@ const ROUTES = [
   [/^\/support$/, 'support', viewSupport],
   [/^\/support\/(\d+)$/, 'support', viewTicket],
   [/^\/announcements$/, 'support', viewAnnouncements],
+  [/^\/documents$/, 'documents', viewLibrary],
   [/^\/reports$/, 'reports', viewReports],
   [/^\/settings$/, 'settings', viewSettings],
 ];
@@ -1549,6 +1550,57 @@ async function viewTicket({ id }) {
   return { title: ticket.number, body };
 }
 
+// ---- Documents --------------------------------------------------------------------------------
+const FILE_ACCEPT = '.png,.jpg,.jpeg,.pdf,.txt,.csv,.xlsx,.docx';
+const FILE_TYPES = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', pdf: 'application/pdf', txt: 'text/plain', csv: 'text/csv',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+const fileSize = bytes => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);
+const asBase64 = (blob, name) => new Promise((resolve, reject) => {
+  const reader = new FileReader();
+  reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+  reader.onerror = () => reject(new Error(`${name} could not be read.`));
+  reader.readAsDataURL(blob);
+});
+/** Sends the file in parts (the gateway takes requests up to 1 MB) and gives the upload to save with the document. */
+async function uploadFile(file) {
+  const problem = message => Object.assign(new Error(message), { field: 'file' });
+  if (!file.size) throw problem('This file is empty.');
+  if (file.size > 5 * 1024 * 1024) throw problem('Files must be under 5 MB.');
+  const type = FILE_TYPES[file.name.split('.').at(-1).toLowerCase()] || file.type;   // some computers call a CSV an Excel file
+  const { upload, part_bytes: size } = await api('POST', '/api/library/uploads', { name: file.name, type, size: file.size });
+  for (let index = 0; index * size < file.size; index += 1) {
+    await api('POST', '/api/library/uploads/part', { upload, index, data: await asBase64(file.slice(index * size, (index + 1) * size), file.name) });
+  }
+  return upload;
+}
+const libraryFields = () => [
+  { name: 'title', label: 'Title', required: true, max: 160, wide: true },
+  { name: 'access', label: 'Who can open it', type: 'select', required: true, wide: true, options: Object.entries(state.meta.libraryAccess) },
+  { name: 'note', label: 'Note', type: 'textarea', rows: 3, max: 1000 },
+];
+const libraryFileField = { name: 'file', label: 'File', type: 'file', required: true, wide: true, accept: FILE_ACCEPT, help: 'PDF, Word, Excel, CSV, text or an image, up to 5 MB.' };
+
+async function viewLibrary() {
+  const { documents } = await api('GET', '/api/library');
+  current = { documents };
+  const link = file => html`<a href="/api/library/files/${file.id}" download>${raw(icon('download'))}<span dir="auto">${file.name}</span></a>`;
+  const about = file => `${fileSize(file.size)} · ${fmtDateTime(file.created_at)}${file.added_by ? ` · ${file.added_by}` : ''}`;
+  const body = html`<div class="toolbar"><p class="muted report-note">JAKH’s own documents. Customers never see this page.</p>
+      ${isAdmin() ? html`<button class="button button-primary" data-action="library-new">${raw(icon('plus'))}<span>Add a document</span></button>` : ''}</div>
+    ${documents.length ? html`<div class="library card">${documents.map(item => {
+      const [newest, ...earlier] = item.files;
+      return html`<section class="library-item">
+      <div class="library-head"><h3 dir="auto">${item.title}</h3>${isAdmin() ? badge(state.meta.libraryAccess[item.access], item.access === 'admin' ? 'amber' : 'blue') : ''}</div>
+      ${item.note ? html`<p class="pre" dir="auto">${item.note}</p>` : ''}
+      <p class="library-file">${link(newest)}<span class="muted">${about(newest)}</span></p>
+      ${earlier.length ? html`<details class="table-view"><summary>${plural(earlier.length, 'earlier version')}</summary>${earlier.map(file => html`<p class="library-file">${link(file)}<span class="muted">${about(file)}</span></p>`)}</details>` : ''}
+      ${isAdmin() ? html`<p class="library-actions"><button class="link-button" data-action="library-version" data-id="${item.id}">Add a new version</button>
+        <button class="link-button" data-action="library-edit" data-id="${item.id}">Change</button><button class="link-button" data-action="library-delete" data-id="${item.id}">Delete</button></p>` : ''}</section>`;
+    })}</div>`
+      : empty('No documents yet', isAdmin() ? 'Keep proposals, price notes and other internal files here, with every version.' : 'An admin adds documents here and chooses who can open them.')}`;
+  return { title: 'Documents', body };
+}
+
 // ---- Reports -------------------------------------------------------------------------------------
 // Charts follow one spec: columns at most 24px wide with a 4px rounded end, square at the
 // baseline, hairline grid, compact ticks, a tooltip per column and the same numbers in a table.
@@ -2510,6 +2562,27 @@ ${state.settings.legal_name}` });
     toast(`Sent to ${plural(result.sent, 'person', 'people')}${result.sent < result.of ? ` (${result.of - result.sent} failed)` : ''}.`);
     rerender();
   },
+  'library-new': () => openForm({
+    title: 'Add a document', fields: [libraryFileField, ...libraryFields()], values: { access: 'admin' }, submitLabel: 'Add',
+    onSubmit: async ({ file, ...data }) => { await api('POST', '/api/library', { ...data, upload: await uploadFile(file) }); toast('Document added.'); rerender(); },
+  }),
+  'library-version': button => {
+    const item = current.documents.find(row => row.id === Number(button.dataset.id));
+    openForm({ title: 'Add a new version', intro: `${item.title}: the earlier versions stay available.`, fields: [libraryFileField], submitLabel: 'Add',
+      onSubmit: async ({ file }) => { await api('POST', `/api/library/${item.id}/files`, { upload: await uploadFile(file) }); toast('New version added.'); rerender(); } });
+  },
+  'library-edit': button => {
+    const item = current.documents.find(row => row.id === Number(button.dataset.id));
+    openForm({ title: 'Change the document', fields: libraryFields(), values: item,
+      onSubmit: async data => { await api('PATCH', `/api/library/${item.id}`, { ...data, version: item.version }); toast('Saved.'); rerender(); } });
+  },
+  'library-delete': async button => {
+    const item = current.documents.find(row => row.id === Number(button.dataset.id));
+    if (!(await confirmDialog({ title: 'Delete this document?', message: `“${item.title}” and ${item.files.length > 1 ? `all ${item.files.length} versions of its file` : 'its file'} are deleted. This cannot be undone.`, confirmLabel: 'Delete', danger: true }))) return;
+    await api('DELETE', `/api/library/${item.id}`);
+    toast('Document deleted.');
+    rerender();
+  },
   'ticket-assign': () => openForm({
     title: 'Assign this ticket',
     intro: 'They get an email with a link to it.',
@@ -2609,12 +2682,7 @@ const forms = {
     if (!body) return;
     const chosen = [...form.elements.files.files];
     if (chosen.length > 3 || chosen.some(file => file.size > 5 * 1024 * 1024)) throw new Error('Attach at most 3 files of up to 5 MB each.');
-    const files = await Promise.all(chosen.map(file => new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve({ name: file.name, type: file.type, data: String(reader.result).split(',')[1] || '' });
-      reader.onerror = () => reject(new Error(`${file.name} could not be read.`));
-      reader.readAsDataURL(file);
-    })));
+    const files = await Promise.all(chosen.map(async file => ({ name: file.name, type: file.type, data: await asBase64(file, file.name) })));
     await api('POST', `/api/tickets/${current.ticket.id}/reply`, { body, internal: form.elements.internal.checked, files });
     toast(form.elements.internal.checked ? 'Note added.' : 'Reply sent.');
     rerender();
