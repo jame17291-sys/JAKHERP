@@ -52,7 +52,7 @@ IDENT=re.compile(r'[a-z][a-z0-9_]{0,62}')
 CLEAN_RECEIPT='clean-build-receipt.json'
 # HTTP workers: 0 for a one-off check, 2 to 4 on jakh.net's server (demo_release.py keeps the count it
 # finds there), and server_size.py's for a customer's own server.
-WORKER_CHOICES=(0,2,3,4,5,8)
+WORKER_CHOICES=(0,2,3,4,8)
 EVENTED_PORT=8072
 # With workers, Odoo starts its evented process by re-running sys.argv[0]; the runtime's own start
 # script can (scripts/build_framework_fork.py CANONICAL_EXECUTABLE writes exactly this text).
