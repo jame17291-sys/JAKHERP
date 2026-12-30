@@ -7,7 +7,7 @@ size: beside another system (jakh.net's server included) the settings stay as th
 these rows give one system the whole server.
 
 Workers: the engine's own rule is (CPUs x 2) + 1 processes, one of them for scheduled jobs, and the
-measurement (scripts/measure_server_size.py; results in deploy/CUSTOMER-SERVER-RUNBOOK.md) agrees.
+measurement (scripts/measure_server_size.py; results in deploy/CUSTOMER-SERVER-SIZES.md) agrees.
 PostgreSQL: its documentation's starting points for a server that also runs the application, on SSD.
 """
 

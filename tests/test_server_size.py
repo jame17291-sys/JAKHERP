@@ -71,6 +71,19 @@ class ServerSize(unittest.TestCase):
                 self.assertLessEqual(kib(postgres['effective_cache_size']), memory // 2)
                 self.assertLessEqual(3 * kib(postgres['autovacuum_work_mem']), memory // 16, 'its three autovacuum workers')
 
+    def test_the_sizes_page_and_the_runbook_state_the_settings_in_use(self):
+        page = (ROOT / 'deploy/CUSTOMER-SERVER-SIZES.md').read_text()
+        for size in server_size.SIZES:
+            postgres = size['postgres']
+            self.assertRegex(page, r'\| %s \(`e2-standard-%d`\) \| %d \| %s \| %s \|\n' % (
+                re.escape(size['name']), size['cpus'], size['workers'], postgres['shared_buffers'].replace('GB', ' GB'),
+                postgres['max_connections']))
+        runbook = ' '.join((ROOT / 'deploy/CUSTOMER-SERVER-RUNBOOK.md').read_text().split())
+        start = next(size for size in server_size.SIZES if size['name'] == '4 vCPU / 16 GB')
+        self.assertIn('starting size, 4 vCPU / 16 GB, that is %d ERP workers, %s of PostgreSQL memory (`shared_buffers`) and %s database '
+                      'connections' % (start['workers'], start['postgres']['shared_buffers'].replace('GB', ' GB'),
+                                       start['postgres']['max_connections']), runbook)
+
     def test_jakh_nets_own_server_keeps_its_launcher_and_worker_count(self):
         promoted = (ROOT / 'deploy/release/promoted_launcher.py').read_text()
         self.assertEqual(release.WORKERS, 3)
