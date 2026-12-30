@@ -1,6 +1,7 @@
-// Files attached to support tickets: a few types only, checked by their first
-// bytes, at most 3 per message and 5 MB each, kept in the database (so the
-// daily SQLite backup has them) and only ever served as downloads.
+// Files attached to support tickets, and JAKH's own documents (library.mjs): a
+// few types only, checked by their first bytes, at most 3 per message and 5 MB
+// each, kept in the database (so the daily SQLite backup has them) and only
+// ever served as downloads.
 import { createHash } from 'node:crypto';
 import { all, get, insert } from './db.mjs';
 import { HttpError } from './validate.mjs';
@@ -19,6 +20,14 @@ const TYPES = {
 };
 export const ACCEPT = '.png,.jpg,.jpeg,.pdf,.txt,.csv,.xlsx,.docx';
 
+/** A file's name, made safe, and its type, if it is one we take. */
+export function checkFile(item) {
+  const name = String(item?.name || 'file').replace(/[\u0000-\u001f\\/"<>]/g, '_').slice(-120);
+  const type = String(item?.type || '');
+  if (!Object.hasOwn(TYPES, type)) throw new HttpError(400, `${name}: attach images (PNG, JPEG), PDF, text, CSV, Excel or Word files.`);
+  return { name, type };
+}
+
 /** [{ name, type, data (base64) }] from a form or the API, checked; [] when none. */
 export function acceptFiles(list) {
   if (list === undefined || list === null || list === '') return [];
@@ -26,9 +35,7 @@ export function acceptFiles(list) {
   if (!Array.isArray(items)) throw new HttpError(400, 'The attachments could not be read.');
   if (items.length > MAX_FILES) throw new HttpError(400, `Attach at most ${MAX_FILES} files.`);
   return items.map(item => {
-    const name = String(item?.name || 'file').replace(/[\u0000-\u001f\\/"<>]/g, '_').slice(-120);
-    const type = String(item?.type || '');
-    if (!Object.hasOwn(TYPES, type)) throw new HttpError(400, `${name}: attach images (PNG, JPEG), PDF, text, CSV, Excel or Word files.`);
+    const { name, type } = checkFile(item);
     const content = Buffer.from(String(item?.data || ''), 'base64');
     if (!content.length || content.length > MAX_FILE_BYTES) throw new HttpError(400, `${name}: files must be under 5 MB.`);
     if (!TYPES[type](content)) throw new HttpError(400, `${name}: the file does not match its type.`);

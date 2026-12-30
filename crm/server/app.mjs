@@ -23,6 +23,7 @@ import * as usage from './usage.mjs';
 import * as demo from './demo.mjs';
 import { createInbound } from './inbound.mjs';
 import * as reports from './reports.mjs';
+import * as library from './library.mjs';
 import * as lifecycle from './lifecycle.mjs';
 import * as tickets from './tickets.mjs';
 import * as store from './store.mjs';
@@ -148,6 +149,7 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   const trustedProxy = env.TRUST_PROXY_IP || '';
   if (trustedProxy && !isIP(trustedProxy)) throw new Error('TRUST_PROXY_IP must be one IP address');
   const limiter = auth.createLimiter();
+  const uploads = library.createUploads();
   const files = publicDir ? loadStatic(publicDir) : new Map();
   const portalOrigin = env.PORTAL_ORIGIN || '';
   if (portalOrigin && !/^https?:\/\/[a-z0-9.-]+(?::\d+)?$/.test(portalOrigin)) throw new Error('PORTAL_ORIGIN must be an origin such as https://my.jakh.net');
@@ -191,7 +193,7 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     res.setHeader('Set-Cookie', cookie(result.token, Math.floor(auth.SESSION_MAX_MS / 1000)));
     return { user: result.user, csrf: result.csrf };
   }, { open: true });
-  route('GET', '/api/session', ({ session }) => ({ user: session.user, csrf: session.csrf, version: VERSION, meta: { ...meta(), teamRoles: team.ROLE_NAMES, announcementLevels: announcements.LEVELS },
+  route('GET', '/api/session', ({ session }) => ({ user: session.user, csrf: session.csrf, version: VERSION, meta: { ...meta(), teamRoles: team.ROLE_NAMES, announcementLevels: announcements.LEVELS, libraryAccess: library.LIBRARY_ACCESS },
     settings: store.publicSettings({ db }), team: team.userOptions(db),
     services: { email: Boolean(mailer), pdf: Boolean(renderPdf), portal: portalOrigin || '/portal/', cards: stripe ? stripe.mode : null } }));
   route('POST', '/api/invite/accept', ({ body }) => team.acceptInvite(db, body, now()), { open: true });
@@ -344,6 +346,17 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     attachments.download(send, res, attachments.fileWithTicket(db, id(params)));
     res.done = true;
   });
+  route('GET', '/api/library', ({ ctx }) => ({ documents: library.listLibrary(ctx) }));
+  route('POST', '/api/library', ({ ctx, body }) => library.createLibraryDocument(ctx, uploads, body));
+  route('POST', '/api/library/uploads', ({ ctx, body }) => uploads.start(ctx, body));
+  route('POST', '/api/library/uploads/part', ({ ctx, body }) => uploads.part(ctx, body), { limit: 1024 * 1024 });
+  route('GET', '/api/library/files/:id', ({ ctx, params, res }) => {
+    attachments.download(send, res, library.libraryFile(ctx, id(params)));
+    res.done = true;
+  });
+  route('PATCH', '/api/library/:id', ({ ctx, params, body }) => library.updateLibraryDocument(ctx, id(params), body));
+  route('DELETE', '/api/library/:id', ({ ctx, params }) => library.deleteLibraryDocument(ctx, id(params)));
+  route('POST', '/api/library/:id/files', ({ ctx, params, body }) => library.addLibraryVersion(ctx, uploads, id(params), body));
   route('POST', '/api/tickets/:id/reply', async ({ ctx, params, body }) => {
     tickets.addMessage(ctx, id(params), { author: 'staff', body: body.body, internal: body.internal === true, status: body.status || null, files: attachments.acceptFiles(body.files) });
     const { ticket } = tickets.getTicket(ctx, id(params));

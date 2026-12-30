@@ -7,7 +7,7 @@ import { HttpError } from './validate.mjs';
 export const FORMAT = 'jakh-crm-backup';
 // Parents before children, so foreign keys hold during a restore.
 export const TABLES = ['companies', 'contacts', 'deals', 'enquiries', 'quotes', 'quote_lines', 'subscriptions', 'invoices', 'invoice_lines', 'payments',
-  'payment_allocations', 'legal_documents', 'emails', 'portal_users', 'tickets', 'ticket_messages', 'files', 'ticket_files', 'subscription_tasks', 'usage_records',
+  'payment_allocations', 'legal_documents', 'emails', 'portal_users', 'tickets', 'ticket_messages', 'files', 'ticket_files', 'library_documents', 'library_files', 'subscription_tasks', 'usage_records',
   'inbound_emails', 'mrr_events', 'announcements', 'stripe_events', 'privacy_log', 'demo_access', 'activities'];
 const PRIVATE_SETTINGS = new Set(['intake_key_sha256', 'inbound_key_sha256', 'demo_access_key']);
 
