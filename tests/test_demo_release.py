@@ -6,7 +6,9 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASE = ROOT / 'deploy/release'
@@ -86,14 +88,61 @@ class SampleRecords(unittest.TestCase):
             self.assertFalse(tool.examples_ok(self.BEFORE, self.after(**changes)), changes)
 
     def test_the_scripts_compile_and_their_last_line_is_what_the_tool_waits_for(self):
+        self.assertEqual(list(tool.EXAMPLES), [name + step for name in tool.SAMPLES for step in ('', '-verify')])
         for step, source in tool.EXAMPLES.items():
             compile(source, step, 'exec')
             self.assertNotIn(tool.EXAMPLES_DONE % step, source, 'an echo of the script must not look like its success')
-        self.assertEqual(list(tool.EXAMPLES)[-1], 'verify')
-        for step, source in tool.EXAMPLES.items():
             # Every script refuses a database with another connection, and the one before leaves one open: a process each.
-            self.assertEqual(source.count('commit=True'), step != 'verify', step)
-        self.assertNotIn('commit', tool.EXAMPLES['verify'])
+            self.assertEqual(source.count('commit=True'), not step.endswith('-verify'), step)
+            self.assertEqual('commit' in source, not step.endswith('-verify'), step)
+
+    def leave_out_or_keep(self, add):
+        """add_or_leave_out on a folder and a list of databases."""
+        databases, said = {'demo': ['earlier']}, []
+        def sql(_db, _user, _database, statement, timeout=0):
+            words = statement.rstrip(';').split()
+            if words[0] == 'CREATE':
+                databases[words[2]] = list(databases[words[6]])
+            elif words[0] == 'DROP':
+                del databases[words[2]]
+            else:
+                self.assertNotIn(words[5], databases)
+                databases[words[5]] = databases.pop(words[2])
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(tool, 'SQL', sql), mock.patch.object(tool, 'log', said.append):
+            store = Path(folder)
+            (store / 'ab').mkdir()
+            (store / 'ab/earlier').write_text('kept')
+            kept = tool.add_or_leave_out('pg', 'erp', 'demo', store, 'people', lambda sample: add(sample, databases, store))
+            return kept, databases, sorted(tool.files_at(store)), said
+
+    def test_samples_that_can_be_added_stay(self):
+        def add(sample, databases, store):
+            databases['demo'].append(sample)
+            (store / 'ab/new').write_text('picture')
+        kept, databases, files, said = self.leave_out_or_keep(add)
+        self.assertTrue(kept)
+        self.assertEqual(databases, {'demo': ['earlier', 'people']})
+        self.assertEqual(files, ['ab/earlier', 'ab/new'])
+        self.assertIn('PASS', said[-1])
+
+    def test_samples_that_fail_are_left_out_and_the_copy_is_as_it_was(self):
+        """On 30 December 2026 the sample records stopped the release of the documentation three times."""
+        def add(sample, databases, store):
+            databases['demo'].append('half of ' + sample)
+            (store / 'ab/new').write_text('picture')
+            raise tool.Hold('UserError: an employee is missing')
+        kept, databases, files, said = self.leave_out_or_keep(add)
+        self.assertFalse(kept)
+        self.assertEqual(databases, {'demo': ['earlier']})
+        self.assertEqual(files, ['ab/earlier'])
+        self.assertEqual(said[-1], 'LEFT OUT the people sample records: UserError: an employee is missing')
+
+    def test_a_copy_that_cannot_be_put_back_stops_the_release(self):
+        def add(_sample, _databases, store):
+            (store / 'ab/earlier').write_text('changed')
+            raise tool.Hold('failed')
+        with self.assertRaisesRegex(tool.Hold, 'could not be put back'):
+            self.leave_out_or_keep(add)
 
 
 class Window(unittest.TestCase):

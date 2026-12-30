@@ -36,6 +36,7 @@ import ast
 import base64
 import datetime as dt
 import fcntl
+from functools import partial
 import hashlib
 import http.client
 import importlib.util
@@ -129,13 +130,11 @@ owners = env.ref('jakh_core.group_platform_owner').sudo().user_ids.filtered(
 owner = env(user=owners[0].id, su=False, context=dict(env.context, allowed_company_ids=[company]))
 import demo_workshop, demo_people_and_contracts
 '''
-# Each script adds its records in a process of its own: it refuses a database with any other connection,
-# and the first one leaves a spare connection of its own open.
-EXAMPLES = {
-    'workshop': EXAMPLES_START + "demo_workshop.run(owner, commit=True)\nprint('JAKH EXAMPLES' + ' workshop DONE')\n",
-    'people': EXAMPLES_START + "demo_people_and_contracts.run(owner, commit=True)\nprint('JAKH EXAMPLES' + ' people DONE')\n",
-    'verify': EXAMPLES_START + "for script in (demo_workshop, demo_people_and_contracts):\n    script.verify(owner)\n\n"
-              "print('JAKH EXAMPLES' + ' verify DONE')\n"}
+SAMPLES = {'workshop': 'demo_workshop', 'people': 'demo_people_and_contracts'}
+# Adding and reading back are processes of their own: a script refuses a database with any other connection,
+# and the one before leaves a spare connection open.
+EXAMPLES = {name + step: EXAMPLES_START + '%s.%s\nprint(\'JAKH EXAMPLES\' + \' %s DONE\')\n' % (script, call, name + step)
+            for name, script in SAMPLES.items() for step, call in (('', 'run(owner, commit=True)'), ('-verify', 'verify(owner)'))}
 
 
 class Hold(RuntimeError):
@@ -761,7 +760,8 @@ def readiness(args, own_unit=None):
     require(query("SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' "
                   "AND c.relkind IN ('r','p','S','v','m','f') AND c.relowner<>(SELECT datdba FROM pg_database "
                   "WHERE datname=current_database())") == '0', 'Database objects have several owners')
-    require(ctx['ram'] >= 5 * 1024 ** 3 and ctx['space'] >= 12 * 1024 ** 3, 'Needs 5 GiB memory and 12 GiB disk free')
+    require(ctx['ram'] >= 5 * 1024 ** 3 and ctx['space'] >= 12 * 1024 ** 3,
+            'Needs 5 GiB memory and 12 GiB disk free; now %.1f and %.1f' % (ctx['ram'] / 1024 ** 3, ctx['space'] / 1024 ** 3))
     n = names(args.run)
     occupied = set(dc('ps', '-a', '--format', '{{.Names}}').splitlines()) & {
         n['app'], n['app'] + '-private', n['maint'], n['scratch_pg'], n['upgrader']}
@@ -777,15 +777,15 @@ def readiness(args, own_unit=None):
     return ctx, plan, found, backup
 
 
-def add_examples(scratch, run_name, name, image, mounts, database, work):
-    """Fill the newly added screens of the copy with sample records (scripts/demo_workshop.py and
-    demo_people_and_contracts.py), then check them in another process. The scripts refuse every database but the marked demonstration company, queues no mail and
+def add_examples(scratch, run_name, name, image, mounts, database, work, sample):
+    """Fill the newly added screens of the copy with one script's sample records, then check them in another
+    process. The script refuses every database but the marked demonstration company, queues no mail and
     changes nothing when the examples are already there, so it is part of every release."""
     query = query_readonly(scratch, 'postgres', database)
     before = {'tables': table_facts(query), 'accounts': account_facts(query), 'modules': module_states(query)}
     last_move, last_user = (int(query('SELECT coalesce(max(id),0) FROM %s' % table)) for table in ('account_move', 'res_users'))
     scripts = HERE.parents[1] / 'scripts'
-    for step in EXAMPLES:
+    for step in (sample, sample + '-verify'):
         runner = dc('create', '-i', '--pull=never', '--name', '%s-%s' % (name, step), '--label', 'jakh.release=' + run_name,
                     '--network', 'none', '--read-only', '--user', '101:101', '--cap-drop', 'ALL',
                     '--security-opt', 'no-new-privileges', '--memory', '2g', '--log-driver', 'none',
@@ -799,25 +799,49 @@ def add_examples(scratch, run_name, name, image, mounts, database, work):
                 result = subprocess.run([*DCLI, 'start', '-ai', runner], input=EXAMPLES[step].encode(), stdout=stream,
                                         stderr=subprocess.STDOUT, timeout=900, check=False)
             state = inspect('container', runner)['State']
-            require(not result.returncode and not state['ExitCode'] and EXAMPLES_DONE % step in output.read_text(errors='replace'),
-                    'The sample records could not be added to the copy (details in %s, root only)' % output.name)
+            said = output.read_text(errors='replace')
+            reasons = re.findall(r'(?m)^[\w.]*(?:Error|Exception)\b.*', said) or ['no reason given']
+            require(not result.returncode and not state['ExitCode'] and EXAMPLES_DONE % step in said,
+                    '%s (details in %s, root only)' % (reasons[-1][:400], output.name))
+        except subprocess.TimeoutExpired:
+            raise Hold('%s took more than 15 minutes' % step) from None
         finally:
             if inspect('container', runner)['State']['Running']:
                 dc('stop', '-t', '12', runner, timeout=25)
     after = {'tables': table_facts(query), 'accounts': account_facts(query),
              'earlier_moves': table_facts(query, last_move)['moves']}
     require(examples_ok(before, after) and module_states(query) == before['modules'],
-            'The sample records changed earlier invoices, accounts, memberships or modules')
+            'they changed earlier invoices, accounts, memberships or modules')
     require(query("SELECT count(*) FROM res_users WHERE id>%d AND (login NOT LIKE 'view-as.%%' OR coalesce(password,'')<>'')"
-                  % last_user) == '0', 'The sample records added an account that somebody can sign in with')
-    log('PASS sample records of the new screens are there; earlier invoices and accounts are unchanged')
+                  % last_user) == '0', 'they added an account that somebody can sign in with')
+
+
+def add_or_leave_out(scratch, owner, database, store, sample, add):
+    """Whether the sample records are in the copy. When they cannot be added, the copy is put back as it was and the
+    release goes on without them: samples must not hold up a release (30 December 2026)."""
+    kept, files = database + '_without', files_at(store)
+    SQL(scratch, 'postgres', 'postgres', 'CREATE DATABASE %s OWNER %s TEMPLATE %s;' % (kept, owner, database), timeout=180)
+    try:
+        add(sample)
+    except Hold as error:
+        SQL(scratch, 'postgres', 'postgres', 'DROP DATABASE %s;' % database, timeout=60)
+        SQL(scratch, 'postgres', 'postgres', 'ALTER DATABASE %s RENAME TO %s;' % (kept, database))
+        for name in set(files_at(store)) - set(files):
+            (store / name).unlink()
+        require(files_at(store) == files, 'The copy could not be put back as it was before the %s samples' % sample)
+        log('LEFT OUT the %s sample records: %s' % (sample, error))
+        return False
+    SQL(scratch, 'postgres', 'postgres', 'DROP DATABASE %s;' % kept, timeout=60)
+    log('PASS the %s sample records are there; earlier invoices and accounts are unchanged' % sample)
+    return True
 
 
 # ---- the upgrade, on a copy with no network --------------------------------------------------
 
-def upgrade_copy(ctx, pair, work, image, plan, addons, run_name, suffix='', before=None):
+def upgrade_copy(ctx, pair, work, image, plan, addons, run_name, suffix='', before=None, samples=tuple(SAMPLES)):
     """Restore a database dump and filestore archive into a networkless PostgreSQL, upgrade it
-    with the candidate, check it and dump it. Returns the upgraded dump, filestore and versions."""
+    with the candidate, add the sample records, check it and dump it. Returns the upgraded dump, filestore,
+    versions and what the copy now holds."""
     database, owner = ctx['database'], ctx['facts']['db_role']
     n = names(run_name)
     scratch_name, upgrader_name = n['scratch_pg'] + suffix, n['upgrader'] + suffix
@@ -908,10 +932,11 @@ def upgrade_copy(ctx, pair, work, image, plan, addons, run_name, suffix='', befo
         after = attachments(query, store)
         require(all(after.get(name) == digest for name, digest in stored.items()),
                 'The upgrade changed or lost stored attachments')
-        add_examples(scratch, run_name, upgrader_name + '-examples', image, [
+        add = partial(add_examples, scratch, run_name, upgrader_name + '-examples', image, [
             '--mount', 'type=bind,src=%s,dst=/run/copy-db,readonly' % socket_dir,
             '--mount', 'type=bind,src=%s,dst=/run/upgrade.conf,readonly' % conf,
             '--mount', 'type=bind,src=%s,dst=/var/lib/jakh-odoo' % data], database, work)
+        added = [sample for sample in samples if add_or_leave_out(scratch, owner, database, store, sample, add)]
         result_facts, result_accounts, after = table_facts(query), account_facts(query), attachments(query, store)
         require(all(after.get(name) == digest for name, digest in stored.items()),
                 'The sample records changed or lost stored attachments')
@@ -928,7 +953,7 @@ def upgrade_copy(ctx, pair, work, image, plan, addons, run_name, suffix='', befo
         SQL(scratch, 'postgres', 'postgres', 'DROP DATABASE %s;' % reload)
         log('PASS upgraded on the copy: %d upgraded, %d installed, accounts and attachments unchanged'
             % (len(plan['upgrades']), len(set(versions) - set(initial))))
-        return dump, store, versions, {'tables': result_facts, 'accounts': result_accounts}
+        return dump, store, versions, {'tables': result_facts, 'accounts': result_accounts, 'samples': added}
     finally:
         if exists('container', scratch) and inspect('container', scratch)['State']['Running']:
             dc('stop', '-t', '15', scratch, timeout=30)
@@ -946,7 +971,7 @@ def rehearse(args):
     work.mkdir(mode=0o700)
     rehearsal = work / 'rehearsal'
     rehearsal.mkdir(mode=0o700)
-    dump, store, versions, _result = upgrade_copy(ctx, ctx['golden'], rehearsal, args.image, plan, found['addons'],
+    dump, store, versions, result = upgrade_copy(ctx, ctx['golden'], rehearsal, args.image, plan, found['addons'],
                                                    args.run, '-rehearsal')
     golden = rehearsal / 'golden'
     golden.mkdir(mode=0o700)
@@ -959,6 +984,7 @@ def rehearse(args):
     facts = facts_for(ctx['facts'], launcher, args.image, args.commit, found['runtime_manifest_sha256'], versions)
     require(set(versions) <= set(found['included']), 'An installed module is not in the candidate image')
     receipt = {'run': args.run, 'image': args.image, 'commit': args.commit, 'plan': plan, 'versions': versions,
+               'samples': result['samples'],
                'runtime_manifest_sha256': found['runtime_manifest_sha256'],
                'launcher_sha256': facts['launcher_sha256'], 'release': facts['release'],
                'live_app': ctx['live']['Id'], 'live_image': ctx['live']['Image'],
@@ -966,7 +992,7 @@ def rehearse(args):
                'golden_manifest_sha256': sha(golden / 'manifest.json'), 'finished': now().isoformat()}
     persist(work / 'rehearsal.json', json_bytes(receipt))
     shutil.rmtree(rehearsal / 'clone')
-    log('REHEARSED ' + json.dumps({k: receipt[k] for k in ('run', 'commit', 'plan', 'golden_source')}, sort_keys=True))
+    log('REHEARSED ' + json.dumps({k: receipt[k] for k in ('run', 'commit', 'plan', 'samples', 'golden_source')}, sort_keys=True))
 
 
 # ---- the switch-over -------------------------------------------------------------------------
@@ -1272,7 +1298,7 @@ def cutover(args):
         log('PASS fresh copy of the live database and filestore taken and checksummed')
         cutoff(20)
         dump, upgraded_store, versions, upgraded = upgrade_copy(
-            ctx, fresh, work, image, plan, found['addons'], args.run,
+            ctx, fresh, work, image, plan, found['addons'], args.run, samples=receipt['samples'],
             before={'tables': tables, 'accounts': accounts, 'attachments': stored_before, 'modules': initial_modules})
         require(versions == receipt['versions'], 'The live data upgraded differently from the rehearsal')
         require(files_at(source) == store_before and session_oid(db, administrator, database) == oid,

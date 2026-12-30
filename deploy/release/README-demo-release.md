@@ -88,12 +88,15 @@ groups; every stored attachment unchanged. The live result must equal the rehear
 ## Sample records of the new screens
 
 After the upgrade checks, the tool adds the sample records of screens that are new since the last
-release to the upgraded copy (`scripts/demo_workshop.py` for quality and the
-workshop, `scripts/demo_people_and_contracts.py` for people, payroll, letters and control). It runs in a container
-without a network, as the platform owner, and a second container then reads every example back. The
-step is refused, and the release with it, when an earlier invoice, account, sign-in, company or
-group membership changes, when a new account could sign in, or when a screen of the walkthrough has
-too few examples. Running a release again finds the records there and adds nothing.
+release to the upgraded copy (`scripts/demo_workshop.py` for quality and the workshop, then
+`scripts/demo_people_and_contracts.py` for people, payroll, letters and control). Each runs in a container
+without a network, as the platform owner, and a second container then reads its examples back.
+
+Samples never hold up a release. When a script fails, when an earlier invoice, account, sign-in, company
+or group membership would change, when a new account could sign in, or when a screen has too few examples,
+the copy is put back as it was before that script. The release goes on without those records and says
+`LEFT OUT the people sample records` with the reason. The next release tries again. The switch-over adds
+only the records that the rehearsal could add. Running a release again finds the records there and adds nothing.
 
 To see which menus have no example at all, run `scripts/check_demo_coverage.py` on a private copy;
 it only reads.
