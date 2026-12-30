@@ -342,10 +342,17 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - R39 retains R38's main JS and stylesheet (the vendor chunk was already retained) and reads its parent image from R38's receipts. Before the
   release after R39, retain R39's main JS, stylesheet and vendor chunk.
 
-## Starting server size (owner, 29 December 2026; prepared as website release R40, not live until the owner runs it)
+## Starting server size (owner, 29 December 2026; prepared as website release R40, live since 30 December 2026)
 - The Pricing page's reference server is 4 vCPU and 16 GB memory (Google `e2-standard-4`) with a 100 GB SSD, for up to 100 users, in both
   languages. This replaces the 2 vCPU / 8 GB / 50 GB of 15 December 2026. Do not call it the demo's size: the demo server is smaller.
 - `deploy/CUSTOMER-SERVER-RUNBOOK.md` creates the same size; change both together (`tests/test_website_r40.py` checks both). No hosting
   prices on the website.
 - R40 retains R39's main JS, stylesheet and vendor chunk and reads its parent image from R39's receipts. Only the two Pricing pages' text
   changes. Before the release after R40, retain R40's main JS.
+
+## Phone header that fits (owner, 30 December 2026: "Fix it"; prepared as website release R41, not live until the owner runs it)
+- Arabic pages were 12 px wider than a 375 px phone, because the Arabic header labels are longer. Up to 480 px wide the demo button may now
+  take two lines; up to 350 px the Arabic Sign in does too. Sign in and Request a demo stay visible on every phone (4 November 2026).
+- After any change to a header label or button, check that no page slides sideways at 320, 360, 375 and 390 px, in both languages.
+- Only the stylesheet changes. R41 retains R40's main JS and reads its parent image from R40's receipts. Before the release after R41,
+  retain R41's main JS and stylesheet.
