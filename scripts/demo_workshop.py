@@ -100,6 +100,8 @@ class Workshop:
         preset = self.env['jakh.access.preset'].search([('code', '=', designation), ('available', '=', True)])
         if not preset:
             fail('the designation "%s" is not available.' % designation)
+        if user.active and user.jakh_access_preset_id == preset and self.company in user.company_ids:
+            return user
         if user and not user.active:
             user.active = True
         setup = self.env['jakh.access.setup'].create({
