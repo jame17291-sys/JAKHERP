@@ -506,13 +506,25 @@ class Examples(Workshop):
         product = self.env['product.product'].search([('can_be_expensed', '=', True), ('standard_price', '=', 0)], limit=1)
         rows = self.env['hr.expense']
         for code, name, amount in (('site_engineer', 'Taxi to the consultant', 48.0), ('planner', 'Printing of the programme', 35.0)):
-            env = self.by(code)
+            env = self.claimant(code)
+            if not env:
+                continue  # only a person with an employee record can claim an expense
             row = env['hr.expense'].create({'name': name, 'employee_id': env.user.employee_id.id, 'product_id': product.id, 'total_amount_currency': amount,
                                             'date': self.real_today, 'company_id': self.company.id})
             with patch.object(type(self.env['hr.expense']), '_send_submitted_expenses_mail', lambda claims: None):
                 row.action_submit()
             rows |= row
-        self.keep('expense_claims', rows.with_env(self.env))
+        if rows:
+            self.keep('expense_claims', rows.with_env(self.env))
+
+    def claimant(self, code):
+        """The environment of the person of this designation who has an employee record. A designation can have two accounts,
+        the named colleague and the one of the first examples, and only one of them is an employee."""
+        for user in self.people[code] | self.env['res.users'].sudo().search([('login', '=', 'view-as.' + code)]):
+            env = self.env(user=user, context=dict(self.env.context, allowed_company_ids=[self.company.id]))
+            if env.user.employee_id:
+                return env
+        return None
 
     def site_controls(self):
         Case = self.by('technical_engineer')['jakh.assurance.case']

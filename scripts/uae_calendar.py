@@ -87,3 +87,12 @@ def working_days(start, count, six_day=False):
 def holidays_between(first, last):
     """The public holidays (first day, last day, occasion) that overlap `first`..`last`."""
     return [holiday for holiday in PUBLIC_HOLIDAYS if holiday[1] >= first and holiday[0] <= last]
+
+
+def next_leave_day(today, ahead=10):
+    """A working day some days ahead for a leave example, and the last day of its balance: the end of that day's own year.
+    Late in December the leave falls in January, where a balance that ends in December cannot pay for it."""
+    day = today + timedelta(days=ahead)
+    while day.weekday() > 4:
+        day += timedelta(days=1)
+    return day, day.replace(month=12, day=31)
