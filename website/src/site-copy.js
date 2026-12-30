@@ -1,7 +1,7 @@
 export const copy = {
   "en": {
     "platform": "Platform",
-    "solutions": "Solutions",
+    "help": "Step-by-step help",
     "implementation": "Implementation",
     "resources": "Resources",
     "partners": "Partners",
@@ -12,19 +12,10 @@ export const copy = {
     "skip": "Skip to content",
     "openMenu": "Open navigation",
     "closeMenu": "Close navigation",
-    "explore": "Explore the platform",
     "eyebrow": "CONSTRUCTION ERP FOR THE MIDDLE EAST AND EGYPT",
-    "heroTitle": "Know your project cost.",
-    "heroAccent": "Keep payments in view.",
-    "heroIntro": "Connect BOQ estimates, budgets, site materials and certificates. Review committed costs, unbilled variations and subcontract payments from the same project records.",
     "demoData": "Illustrative demo data",
     "viewFull": "Open full-size screenshot",
     "connected": "HOW IT WORKS",
-    "awardTitle": "Keep the pricing basis.",
-    "awardAccent": "Build the execution budget.",
-    "awardText": "Carry the approved estimate into a linked quotation, contract and project. Give the delivery team the quantities and cost assumptions behind the award.",
-    "awardMore": "Review the execution budget separately from the selling value, then release it through your approval controls.",
-    "exploreProjects": "Explore projects & contracts",
     "guideLabel": "GUIDE",
     "resourcesTitle": "Practical answers to project control problems.",
     "allResources": "View all resources",
@@ -33,19 +24,19 @@ export const copy = {
     "ctaTitle": "See your project process, end to end.",
     "ctaText": "Bring an Excel handover, a cost figure you cannot explain or a certificate waiting for payment.",
     "workflowLabel": "SOLVE A CONTRACTING PROBLEM",
-    "capabilities": "What your team can control",
+    "capabilities": "What you can do with it",
     "buyerLabel": "For:",
-    "evidence": "See the product in context",
-    "evidenceIntro": "Real JAKH screens using clearly labelled fictional project data.",
-    "relatedGuides": "Continue with a practical guide",
-    "relatedWorkflows": "Connected workflows",
+    "evidence": "See it on screen",
+    "evidenceIntro": "Real JAKH screens with made-up project data.",
+    "relatedGuides": "Read more about this",
+    "relatedWorkflows": "What it connects to",
     "platformLabel": "THE PLATFORM",
-    "platformTitle": "Connect the estimate, site work and commercial review.",
-    "platformIntro": "Follow priced BOQs into project budgets, purchases, site materials and interim certificates. Review retention, subcontract payments and cost-to-complete, then open the records behind each figure.",
+    "platformTitle": "One system from the first price to the last payment.",
+    "platformIntro": "The price you tendered becomes the project budget. Orders are checked against it, and deliveries, site use, certificates, variations and retention are followed until you are paid. Open a total to see what it is made of.",
     "toolsTitle": "Adapt a form. Build a report. Set a follow-up.",
-    "toolsText": "Use JAKH Designer to capture extra information and organize the review work your team needs.",
-    "languagesTitle": "One set of records. English and Arabic.",
-    "languagesText": "Office and site teams can review the same project records in English or Arabic, with right-to-left layouts and access by role and company.",
+    "toolsText": "Add the fields you need, build your own reports and set reminders with JAKH Designer.",
+    "languagesTitle": "One system, in English and Arabic.",
+    "languagesText": "Office and site teams work on the same project in the language they prefer. Arabic screens read from right to left, and each person sees only what their role and company allow.",
     "implementationLabel": "IMPLEMENTATION",
     "implementationTitle": "Plan the move from Excel to daily project control.",
     "implementationIntro": "Plan for around three months, depending on scope, data readiness and your team. Agree workflows, migration, training and acceptance checks before go-live.",
@@ -58,7 +49,7 @@ export const copy = {
     "articleBrand": "JAKH guides",
     "articleNote": "Worked examples use fictional training figures. Review assumptions and contractual requirements for your own project.",
     "published": "Published",
-    "relatedSolution": "Explore this workflow in JAKH",
+    "relatedSolution": "See how JAKH does this",
     "demoTitle": "See the workflow your team needs.",
     "demoIntro": "Choose an estimate handover, procurement process, certificate or cost review. We will focus a 45-minute demonstration on the records and decisions that matter to you.",
     "contactTitle": "Let’s talk about your next step.",
@@ -104,7 +95,7 @@ export const copy = {
   },
   "ar": {
     "platform": "المنصة",
-    "solutions": "الحلول",
+    "help": "المساعدة خطوة بخطوة",
     "implementation": "التنفيذ",
     "resources": "الموارد",
     "partners": "الشركاء",
@@ -115,19 +106,10 @@ export const copy = {
     "skip": "انتقل إلى المحتوى",
     "openMenu": "فتح قائمة التصفح",
     "closeMenu": "إغلاق قائمة التصفح",
-    "explore": "استكشف المنصة",
     "eyebrow": "برنامج مقاولات ومحاسبة للشرق الأوسط ومصر",
-    "heroTitle": "اعرف تكلفة مشروعك.",
-    "heroAccent": "وتابع المستحقات والمدفوعات.",
-    "heroIntro": "اربط دراسات جدول الكميات والميزانيات ومواد الموقع والمستخلصات. راجع الالتزامات وأوامر التغيير غير المفوترة ومدفوعات الباطن من سجلات المشروع نفسها.",
     "demoData": "بيانات تجريبية توضيحية",
     "viewFull": "افتح لقطة الشاشة بالحجم الكامل",
     "connected": "كيف يعمل",
-    "awardTitle": "احتفظ بأساس التسعير.",
-    "awardAccent": "وابنِ ميزانية التنفيذ.",
-    "awardText": "انقل الدراسة المعتمدة إلى عرض سعر وعقد ومشروع مترابطة. سلّم فريق التنفيذ الكميات وافتراضات التكلفة التي بُنيت عليها الترسية.",
-    "awardMore": "راجع ميزانية التنفيذ مستقلة عن قيمة البيع، ثم أطلقها وفق ضوابط الاعتماد.",
-    "exploreProjects": "استكشف المشاريع والعقود",
     "guideLabel": "دليل",
     "resourcesTitle": "إجابات عملية لمشكلات رقابة المشاريع.",
     "allResources": "استعرض جميع الأدلة",
@@ -136,19 +118,19 @@ export const copy = {
     "ctaTitle": "شاهد إجراءات مشروعك من البداية إلى النهاية.",
     "ctaText": "ناقش تسليم تقدير من Excel، أو رقم تكلفة يصعب تفسيره، أو مستخلصاً ينتظر السداد.",
     "workflowLabel": "عالج مشكلة في أعمال المقاولات",
-    "capabilities": "ما الذي يستطيع فريقك ضبطه؟",
+    "capabilities": "ما الذي يمكنك فعله به؟",
     "buyerLabel": "الفئة المستهدفة:",
-    "evidence": "شاهد المنتج في سياق العمل",
-    "evidenceIntro": "شاشات حقيقية من JAKH تعرض بيانات مشاريع خيالية موضحة بوضوح.",
-    "relatedGuides": "تابع القراءة مع دليل عملي",
-    "relatedWorkflows": "مسارات عمل مترابطة",
+    "evidence": "شاهده على الشاشة",
+    "evidenceIntro": "شاشات JAKH حقيقية ببيانات مشاريع خيالية.",
+    "relatedGuides": "اقرأ المزيد عن هذا الموضوع",
+    "relatedWorkflows": "ما الذي يرتبط به؟",
     "platformLabel": "المنصة",
-    "platformTitle": "اربط الدراسة وأعمال الموقع والمراجعة التجارية.",
-    "platformIntro": "تتبع جداول الكميات المسعّرة إلى ميزانيات المشاريع والمشتريات ومواد الموقع والمستخلصات الدورية. راجع المحتجزات ومدفوعات الباطن والتكلفة المتبقية للإكمال، وافتح السجلات وراء كل رقم.",
+    "platformTitle": "نظام واحد من أول سعر إلى آخر دفعة.",
+    "platformIntro": "يصبح السعر الذي قدّمته ميزانية المشروع. تُراجع أوامر الشراء مقابلها، وتُتابع التوريدات واستهلاك الموقع والمستخلصات وأوامر التغيير والمحتجزات حتى تستلم مستحقاتك. افتح الإجمالي لتعرف ممّ يتكوّن.",
     "toolsTitle": "عدّل نموذجاً. أنشئ تقريراً. واضبط المتابعة.",
-    "toolsText": "استخدم مصمم JAKH لتسجيل المعلومات الإضافية وتنظيم أعمال المراجعة التي يحتاجها فريقك.",
-    "languagesTitle": "السجلات نفسها بالعربية والإنجليزية.",
-    "languagesText": "تراجع فرق المكتب والموقع سجلات المشروع نفسها بالعربية أو الإنجليزية، مع تنسيق من اليمين إلى اليسار وصلاحيات بحسب الدور والشركة.",
+    "toolsText": "أضف الحقول التي تحتاجها وأنشئ تقاريرك واضبط التذكيرات باستخدام مصمم JAKH.",
+    "languagesTitle": "نظام واحد بالعربية والإنجليزية.",
+    "languagesText": "يعمل فريقا المكتب والموقع على المشروع نفسه باللغة التي يفضلانها. تُقرأ الشاشات العربية من اليمين إلى اليسار، ولا يرى كل شخص إلا ما يسمح به دوره وشركته.",
     "implementationLabel": "التنفيذ",
     "implementationTitle": "خطّط للانتقال من Excel إلى رقابة المشاريع اليومية.",
     "implementationIntro": "خطّط لنحو ثلاثة أشهر بحسب النطاق وجاهزية البيانات وتفرغ فريقك. اتفق على مسارات العمل والترحيل والتدريب واختبارات القبول قبل التشغيل.",
@@ -161,7 +143,7 @@ export const copy = {
     "articleBrand": "أدلة JAKH",
     "articleNote": "تستخدم الأمثلة أرقاماً تدريبية خيالية. راجع افتراضات مشروعك ومتطلباته التعاقدية.",
     "published": "تاريخ النشر",
-    "relatedSolution": "استكشف مسار العمل في JAKH",
+    "relatedSolution": "شاهد كيف ينفّذ JAKH ذلك",
     "demoTitle": "شاهد مسار العمل الذي يحتاجه فريقك.",
     "demoIntro": "اختر تسليم دراسة أو عملية شراء أو مستخلصًا أو مراجعة تكلفة. نركز عرضًا توضيحيًا مدته 45 دقيقة على السجلات والقرارات التي تهمك.",
     "contactTitle": "لنتحدث عن خطوتك القادمة.",
@@ -211,52 +193,52 @@ export const workflowDetails = {
   "tendering-estimating": {
     "en": {
       "short": "Tendering & estimating",
-      "summary": "Price BOQ items with the Excel source and resource rates in view.",
-      "heading": "A bid total should not hide how it was priced.",
-      "intro": "When the estimate lives in disconnected workbooks, procurement and site teams inherit a total without its assumptions. Keep BOQ quantities, resource rates and the approved estimate available for handover. Compare saved estimates in English or Arabic to see which items changed and how the selling price moved.",
+      "summary": "Know what every BOQ rate is made of before you submit.",
+      "heading": "A price you cannot explain is a price you cannot defend.",
+      "intro": "When prices live in separate Excel files, the project team receives one total and nobody remembers what was in it. JAKH keeps the quantities, the resource rates and the approved estimate together. Compare saved estimates in English or Arabic to see which items changed and what that did to the selling price.",
       "steps": [
-        "Review the Excel source",
-        "Explain each resource rate",
-        "Approve the estimate version",
-        "Hand over the award basis"
+        "Bring in the Excel BOQ",
+        "Price labour, materials and plant",
+        "Approve the estimate",
+        "Pass it to the project team"
       ]
     },
     "ar": {
       "short": "المناقصات والتقدير",
-      "summary": "سعّر بنود جدول الكميات مع الرجوع إلى مصدر Excel وأسعار الموارد.",
-      "heading": "لا ينبغي أن يخفي إجمالي العطاء طريقة تسعيره.",
-      "intro": "عندما تتوزع الدراسة بين ملفات منفصلة، تتسلم المشتريات والموقع إجمالياً بلا افتراضاته. احتفظ بكميات جدول الكميات وأسعار الموارد والدراسة المعتمدة عند التسليم. قارن نسخ الدراسة المحفوظة بالعربية أو الإنجليزية لمعرفة البنود التي تغيّرت وأثرها على سعر البيع.",
+      "summary": "اعرف ممّ يتكوّن كل سعر في جدول الكميات قبل تقديم العطاء.",
+      "heading": "السعر الذي لا تستطيع شرحه لا تستطيع الدفاع عنه.",
+      "intro": "عندما تكون الأسعار في ملفات Excel متفرقة، يتسلم فريق المشروع إجمالياً واحداً ولا يتذكر أحد ما بداخله. يحفظ JAKH الكميات وأسعار الموارد والدراسة المعتمدة معاً. قارن نسخ الدراسة المحفوظة بالعربية أو الإنجليزية لتعرف البنود التي تغيّرت وأثرها على سعر البيع.",
       "steps": [
-        "راجع مصدر Excel",
-        "اشرح تحليل أسعار الموارد",
-        "اعتمد إصدار الدراسة",
-        "سلّم أساس الترسية"
+        "استورد جدول الكميات من Excel",
+        "سعّر العمالة والمواد والآليات",
+        "اعتمد الدراسة",
+        "سلّمها إلى فريق المشروع"
       ]
     }
   },
   "projects-contracts": {
     "en": {
       "short": "Projects & contracts",
-      "summary": "Turn the award into a usable delivery budget.",
-      "heading": "The sales value is not your purchasing budget.",
-      "intro": "The price you won and the budget your team can spend are different numbers. Give project managers the quantities, scope and reviewed cost basis they need without rebuilding the estimate in Excel.",
+      "summary": "Give the project team a budget they can spend, not the contract price.",
+      "heading": "If the site buys against the selling price, the margin is gone.",
+      "intro": "The price you won and the money your team can spend are two different numbers. JAKH builds the project budget from the approved estimate, so the project manager gets the quantities and costs without redoing the estimate in Excel.",
       "steps": [
-        "Review the award changes",
-        "Create linked draft records",
-        "Check WBS and cost codes",
-        "Release the execution budget"
+        "Check what changed at award",
+        "Create the contract and project",
+        "Check work packages and cost codes",
+        "Release the budget"
       ]
     },
     "ar": {
       "short": "المشاريع والعقود",
-      "summary": "حوّل الترسية إلى ميزانية تنفيذ قابلة للاستخدام.",
-      "heading": "قيمة البيع ليست ميزانية الشراء.",
-      "intro": "سعر الترسية والميزانية التي يصرف منها فريقك رقمان مختلفان. امنح مدير المشروع الكميات والنطاق وأساس التكلفة المراجع دون إعادة بناء الدراسة في Excel.",
+      "summary": "امنح فريق المشروع ميزانية يصرف منها، لا سعر العقد.",
+      "heading": "إذا اشترى الموقع على أساس سعر البيع، ضاع الهامش.",
+      "intro": "السعر الذي فزت به والمبلغ الذي يمكن لفريقك صرفه رقمان مختلفان. يبني JAKH ميزانية المشروع من الدراسة المعتمدة، فيحصل مدير المشروع على الكميات والتكاليف دون إعادة الدراسة في Excel.",
       "steps": [
-        "راجع تعديلات الترسية",
-        "أنشئ مسودات مترابطة",
-        "تحقق من هيكل تجزئة العمل ورموز التكلفة",
-        "أطلق ميزانية التنفيذ"
+        "راجع ما تغيّر عند الترسية",
+        "أنشئ العقد والمشروع",
+        "راجع حزم العمل ورموز التكلفة",
+        "أطلق الميزانية"
       ]
     }
   },
@@ -264,24 +246,24 @@ export const workflowDetails = {
     "en": {
       "short": "Procurement & site",
       "summary": "Know what arrived, what was used and what remains.",
-      "heading": "A delivery is not the same as site consumption.",
-      "intro": "A purchase order can be open, a delivery partial and a supplier bill under review at the same time. Follow each quantity movement before deciding what belongs in project cost.",
+      "heading": "Delivered does not mean used, and billed does not mean delivered.",
+      "intro": "An order can be open, a delivery short and the supplier’s bill already on your desk, all on the same day. JAKH follows every quantity from the request to the site, so you pay for what arrived and charge the job for what it used.",
       "steps": [
-        "Approve project demand",
-        "Track ordered quantities",
-        "Record receipt, issue and return",
-        "Review the supplier bill"
+        "Approve the site’s request",
+        "Order from the supplier",
+        "Record what arrives, is used and goes back",
+        "Check the supplier’s bill"
       ]
     },
     "ar": {
       "short": "المشتريات والموقع",
-      "summary": "اعرف ما استُلم وما استُخدم وما تبقى.",
-      "heading": "التوريد ليس هو استهلاك الموقع.",
-      "intro": "قد يظل أمر الشراء مفتوحاً والتوريد جزئياً وفاتورة المورد قيد المراجعة في الوقت نفسه. تتبع كل حركة كمية قبل تحديد ما يدخل في تكلفة المشروع.",
+      "summary": "اعرف ما وصل وما استُخدم وما تبقى.",
+      "heading": "المورَّد ليس كله مستخدماً، والمفوتر ليس كله مورَّداً.",
+      "intro": "قد يكون أمر الشراء مفتوحاً والتوريد ناقصاً وفاتورة المورد على مكتبك في اليوم نفسه. يتابع JAKH كل كمية من الطلب حتى الموقع، فتدفع ثمن ما وصل وتحمّل المشروع ما استهلكه.",
       "steps": [
-        "اعتمد طلب المشروع",
-        "تابع الكميات المطلوبة",
-        "سجل الاستلام والصرف والإرجاع",
+        "اعتمد طلب الموقع",
+        "اطلب من المورد",
+        "سجّل ما يصل وما يُستخدم وما يُعاد",
         "راجع فاتورة المورد"
       ]
     }
@@ -289,52 +271,52 @@ export const workflowDetails = {
   "commercial-certificates-variations": {
     "en": {
       "short": "Certificates & variations",
-      "summary": "Track interim certificates, progress billing and retention.",
-      "heading": "Keep earned work visible before payment.",
-      "intro": "An approved variation can remain unbilled, and a certified amount can remain unpaid. Keep measurement, certification, retention, advance recovery and payment evidence separate and traceable.",
+      "summary": "Bill everything you have done, including the variations.",
+      "heading": "Approved work nobody has invoiced is money you have earned and not asked for.",
+      "intro": "A variation can be approved and never billed. A certificate can be signed and never paid. JAKH shows measured work, certificates, retention, advance recovery and payments side by side, so you can see what is still owed to you.",
       "steps": [
-        "Record measured or accepted work",
-        "Approve changes and certificates",
-        "Follow billing and deductions",
-        "Review payment and final account"
+        "Record the measured work",
+        "Approve variations and certificates",
+        "Send the invoice and check deductions",
+        "Follow payment to the final account"
       ]
     },
     "ar": {
       "short": "المستخلصات وأوامر التغيير",
-      "summary": "تابع المستخلصات الدورية وفوترتها والمحتجزات.",
-      "heading": "أبقِ الأعمال المستحقة واضحة قبل السداد.",
-      "intro": "قد يظل أمر تغيير معتمد بلا فاتورة، وقد يبقى مبلغ مستخلص معتمد دون سداد. افصل القياس والاعتماد والمحتجزات واسترداد الدفعات المقدمة ومستندات السداد مع إمكان تتبعها.",
+      "summary": "أصدر فواتير كل ما نفّذته، بما فيها أوامر التغيير.",
+      "heading": "العمل المعتمد الذي لم يُفوتر مال كسبته ولم تطالب به.",
+      "intro": "قد يُعتمد أمر تغيير ولا تصدر له فاتورة، وقد يُوقَّع مستخلص ولا يُسدَّد. يعرض JAKH الأعمال المقاسة والمستخلصات والمحتجزات واسترداد الدفعة المقدمة والدفعات جنباً إلى جنب، لتعرف ما زال مستحقاً لك.",
       "steps": [
-        "سجل العمل المقاس أو المقبول",
+        "سجّل الأعمال المقاسة",
         "اعتمد أوامر التغيير والمستخلصات",
-        "تابع الفوترة والاستقطاعات",
-        "راجع السداد والحساب الختامي"
+        "أرسل الفاتورة وراجع الاستقطاعات",
+        "تابع السداد حتى الحساب الختامي"
       ]
     }
   },
   "cost-control-finance-reporting": {
     "en": {
       "short": "Cost control & finance",
-      "summary": "Compare budget, commitments, actuals and cost-to-complete.",
-      "heading": "Low posted cost can hide work still to pay for.",
-      "intro": "Review budget, outstanding commitments, posted actuals and forecast together. Find the records behind a variance before a late invoice changes the apparent project position. Check receivables at month-end against the ledger, even when a customer makes a partial payment later.",
+      "summary": "See where the job will finish, not only what it has cost so far.",
+      "heading": "A low cost today can mean the bills have not arrived yet.",
+      "intro": "JAKH puts the budget, what you have spent, what you have ordered and what is still to do side by side. You see an overrun while there is still time to act, and you can open the orders and bills behind it.",
       "steps": [
         "Start from the approved budget",
-        "Identify outstanding commitments",
-        "Check posted and unbilled work",
-        "Review the completion forecast"
+        "Add what is ordered but not billed",
+        "Check spending and unbilled work",
+        "Update the expected final cost"
       ]
     },
     "ar": {
       "short": "رقابة التكلفة والمالية",
-      "summary": "قارن الميزانية والالتزامات والفعلي والتكلفة المتبقية للإكمال.",
-      "heading": "قد تخفي التكلفة المرحلة المنخفضة أعمالاً لم تُدفع بعد.",
-      "intro": "راجع الميزانية والالتزامات المتبقية والتكاليف المرحلة والتوقع معاً. تتبع السجلات وراء الانحراف قبل أن تغير فاتورة متأخرة الموقف الظاهر للمشروع. طابق أرصدة العملاء في نهاية الشهر مع دفتر الأستاذ حتى إذا سدّد العميل جزءًا من المبلغ لاحقًا.",
+      "summary": "اعرف أين ستنتهي تكلفة المشروع، لا ما صرفته حتى اليوم فقط.",
+      "heading": "انخفاض التكلفة اليوم قد يعني أن الفواتير لم تصل بعد.",
+      "intro": "يضع JAKH الميزانية وما صرفته وما طلبته وما بقي تنفيذه جنباً إلى جنب. ترى التجاوز وما زال أمامك وقت للتصرف، وتفتح أوامر الشراء والفواتير وراءه.",
       "steps": [
         "ابدأ بالميزانية المعتمدة",
-        "حدد الالتزامات المتبقية",
-        "راجع الفعلي والأعمال غير المفوترة",
-        "راجع توقع التكلفة عند الإتمام"
+        "أضف ما طُلب ولم يُفوتر",
+        "راجع المصروف والأعمال غير المفوترة",
+        "حدّث التكلفة النهائية المتوقعة"
       ]
     }
   }
@@ -544,7 +526,7 @@ export const outcomeExamples = {
         }
       ],
       "calculation": "100,000 − 10,000 − 20,000 = 70,000",
-      "outcome": "Keep the 10,000 retention balance and 20,000 advance recovery separate. Certification is not a posted supplier bill or proof of payment; each subsequent stage has its own evidence.",
+      "outcome": "Keep the 10,000 retention balance and 20,000 advance recovery separate. A certificate is not yet a bill, and a bill is not yet a payment; each step has its own document.",
       "note": "Fictional training figures in currency units, excluding tax; not customer results or a savings forecast.",
       "sourceArticleSlug": "subcontract-certificates-retention"
     },
@@ -567,7 +549,7 @@ export const outcomeExamples = {
         }
       ],
       "calculation": "100,000 − 10,000 − 20,000 = 70,000",
-      "outcome": "افصل رصيد المحتجز البالغ 10,000 عن استرداد الدفعة المقدمة البالغ 20,000. اعتماد المستخلص ليس فاتورة مورد مرحلة أو دليلاً على السداد؛ ولكل مرحلة تالية مستنداتها.",
+      "outcome": "افصل رصيد المحتجز البالغ 10,000 عن استرداد الدفعة المقدمة البالغ 20,000. المستخلص ليس فاتورة بعد، والفاتورة ليست دفعة بعد؛ ولكل خطوة مستندها.",
       "note": "أرقام تدريبية خيالية بوحدات نقدية دون الضريبة؛ لا تمثل نتائج عملاء أو توقعًا للوفر.",
       "sourceArticleSlug": "subcontract-certificates-retention"
     }

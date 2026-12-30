@@ -37,6 +37,7 @@ export const buyerContent = {
           "paragraphs": [
             "The enquiry service checks the request’s website origin and uses an IP-address-based attempt counter to limit misuse. This counter is held in server memory within a 15-minute rate-limit window; it is separate from the email enquiry.",
             "For half an hour we keep the landing path, referring domain and campaign labels in this tab. When you submit a form we attach them to your enquiry to measure outreach.",
+            "We count four steps on this website: opening the product tour, playing a video, starting the demo or contact form, and sending it. A count holds only the step and its time. It holds no name, cookie, IP address or browsing history.",
             "Google Cloud hosts the current website and demonstration in the United States. Cloudflare handles website traffic, caching, traffic protection and visitor statistics (Cloudflare Web Analytics). These services process technical connection information needed to deliver and protect the site.",
             "Signing in to the ERP uses its own session and security cookies. A website enquiry does not create an ERP account. If we arrange a demo after the call, we create a personal sign-in to a fictional sample company for up to two weeks."
           ]
@@ -165,6 +166,7 @@ export const buyerContent = {
           "paragraphs": [
             "تتحقق خدمة الاستفسارات من مصدر الطلب، وتستخدم عداد محاولات بحسب عنوان IP للحد من إساءة الاستخدام. ويُحفظ هذا العداد في ذاكرة الخادم ضمن نافذة مدتها 15 دقيقة لتحديد معدل الطلبات، بصورة منفصلة عن رسالة الاستفسار.",
             "نحفظ مسار صفحة الدخول ونطاق الإحالة وتسميات الحملة في علامة التبويب لمدة ٣٠ دقيقة ونرفقها باستفسارك عند إرسال النموذج لقياس نتائج التسويق.",
+            "نحصي أربع خطوات على هذا الموقع: فتح جولة المنتج، وتشغيل فيديو، وبدء نموذج العرض أو التواصل، وإرساله. لا يحفظ العدّ إلا الخطوة ووقتها، دون اسم أو ملف تعريف ارتباط أو عنوان IP أو سجل تصفح.",
             "تستضيف Google Cloud الموقع والعرض التجريبي الحاليين في الولايات المتحدة، وتتولى Cloudflare معالجة حركة الموقع والتخزين المؤقت والحماية المرتبطة بها وإحصاءات الزيارات (Cloudflare Web Analytics). وتعالج هذه الخدمات معلومات الاتصال التقنية اللازمة لتقديم الموقع وحمايته.",
             "يستخدم تسجيل الدخول إلى النظام ملفات تعريف ارتباط خاصة بالجلسة والأمان. ولا ينشئ إرسال استفسار عبر الموقع حسابًا في النظام. وإذا رتبنا عرضاً توضيحياً بعد المكالمة، ننشئ لك دخولاً شخصياً إلى شركة نموذجية خيالية لمدة أقصاها أسبوعان."
           ]

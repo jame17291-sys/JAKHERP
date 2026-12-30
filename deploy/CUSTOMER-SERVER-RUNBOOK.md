@@ -49,7 +49,7 @@ the Google Cloud project and granted JAKH admin access.
 | Release | `jakh-customer-20261219-c1`: a clean image built with `customer_image.py` from a commit of `main` the owner accepts for customers |
 | Project | new project `jakh-customer-zero` in JAKH's organization, linked to a billing account that stands in for the customer's (a real customer: JAKH's project, their billing account) |
 | Region | `<zone>`, like jakh.net (a real customer: the region agreed with them) |
-| Server | 2 vCPU / 8 GB like jakh.net, Ubuntu 24.04 LTS, 50 GB balanced disk, Shielded VM |
+| Server | 4 vCPU / 16 GB (`e2-standard-4`), the starting size for up to 100 users; Ubuntu 24.04 LTS, 100 GB balanced disk, Shielded VM |
 | Identity | a dedicated service account `jakh-vm` with only log/metric writing and the backup bucket roles |
 | Public access | Cloudflare Tunnel from the server (no inbound web port), `zero.jakh.net` |
 | Data | fictional company "Customer Zero Contracting LLC (test)", UAE / AED, owner login a mailbox the owner controls |
@@ -136,8 +136,8 @@ printf '{"rule":[{"action":{"type":"Delete"},"condition":{"age":35}}]}\n' > ~/ze
 gcloud storage buckets update $B --lifecycle-file ~/zero-lifecycle.json
 gcloud storage buckets add-iam-policy-binding $B --member serviceAccount:$SA --role roles/storage.objectCreator
 gcloud storage buckets add-iam-policy-binding $B --member serviceAccount:$SA --role roles/storage.objectViewer
-gcloud compute instances create jakh-zero-vm --project $P --zone $Z --machine-type e2-standard-2 \
-  --image-family ubuntu-2404-lts-amd64 --image-project ubuntu-os-cloud --boot-disk-size 50GB --boot-disk-type pd-balanced \
+gcloud compute instances create jakh-zero-vm --project $P --zone $Z --machine-type e2-standard-4 \
+  --image-family ubuntu-2404-lts-amd64 --image-project ubuntu-os-cloud --boot-disk-size 100GB --boot-disk-type pd-balanced \
   --shielded-secure-boot --shielded-vtpm --shielded-integrity-monitoring \
   --service-account $SA --scopes cloud-platform
 gcloud projects get-iam-policy $P --format "table(bindings.role,bindings.members)"
@@ -153,8 +153,11 @@ Until the JAKH Enterprises organization exists, customer zero may be created wit
 `--organization` under the operations account; a real customer's project is not.
 
 The bucket matches jakh.net's (other region than the server, uniform access, public
-access prevented, 35-day lifecycle, create and view but no delete for the server). Use
-the machine type jakh.net runs if it differs (`gcloud compute instances describe`).
+access prevented, 35-day lifecycle, create and view but no delete for the server).
+The machine type and disk are the starting size for up to 100 users, larger than
+jakh.net's own server; a larger team starts bigger. The website's Pricing page
+(`hostingRequirements()` in `website/src/commercial-experience.jsx`) states the same
+size: change both together.
 No firewall rule for web traffic is added: the tunnel connects outwards.
 
 Costs: the customer sees this project's charges in its own billing reports and sets the
@@ -220,6 +223,45 @@ sudo python3 deploy/release/tenant.py --tenant zero route
 
 `route` installs the customer base plus `zero`'s generated entry and checks it through
 the gateway. From here `https://zero.jakh.net` shows the JAKH login.
+
+### ERP and database settings follow the server's size
+
+`plan` names the size it recognises, `create` starts PostgreSQL with that size's settings and
+checks that it runs with them, and `serve` starts the ERP with that size's workers
+(`deploy/release/server_size.py`):
+
+| Server | ERP workers | PostgreSQL memory (`shared_buffers`) | Database connections allowed |
+|---|---|---|---|
+| 2 vCPU / 8 GB (`e2-standard-2`) | 4 | 1 GB | 150 |
+| 4 vCPU / 16 GB (`e2-standard-4`) | 8 | 4 GB | 200 |
+
+A larger server gets the largest row until a row for it is measured; a server smaller than the
+first row is refused. A release keeps the workers the system runs with. A system that shares its
+server with another one, such as those on jakh.net's own server, keeps 3 workers and
+PostgreSQL's defaults.
+
+Measured on 30 December 2026 with invented data (200,000 tasks, 40,000 purchase orders) by
+`.github/workflows/server-size.yml`, which sets a synthetic customer up with these same tools on a
+disposable GitHub machine (4 vCPU / 16 GB, with the containers held to 2 CPUs and 7 GB for the
+smaller size). Everyone opened or saved something every 10 seconds on average; the middle columns
+are their response times (median, and what the slowest 5% take at least) while a few others
+exported 3,000 tasks again and again. The last column is 32 clients that never pause, no exports:
+
+| Server and settings | Users, exporting | Median | Slowest 5% | Most actions per second |
+|---|---|---|---|---|
+| 2 vCPU, 3 workers, PostgreSQL defaults | 50, 3 | 408 ms | 929 ms | 26 |
+| 2 vCPU, 4 workers, its row | 50, 3 | 124 ms | 651 ms | 27 |
+| 4 vCPU, 3 workers, PostgreSQL defaults | 100, 5 | 530 ms | 1,022 ms | 49 |
+| 4 vCPU, 8 workers, its row | 100, 5 | 89 ms | 392 ms | 52 |
+
+Without exports all settings answer alike (median about 40 ms): extra workers keep the ERP quick
+while others run something long, they do not raise the total. The ERP, PostgreSQL and the PDF
+service together used at most 2.4 GB, and the ERP at most 73 database connections. Not
+measured: Google's own processors and disk, a database larger than memory, real customer data.
+Start the workflow again (Actions, "Server size measurement") before changing or adding a row.
+
+Changing an existing server's machine type does not change these settings: they are chosen once,
+at `create`. There is no stage yet that applies a new size to a running system.
 
 ## 7. Backups, monitoring, mail
 

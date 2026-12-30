@@ -248,6 +248,7 @@ class Proof(unittest.TestCase):
 
 class Files(unittest.TestCase):
     files = [RELEASE / 'demo_release.py', RELEASE / 'run_demo_release.sh', RELEASE / 'README-demo-release.md',
+             ROOT / 'deploy/cleanup/demo_leftovers.py', ROOT / 'tests/test_demo_leftovers.py',
              *sorted((RELEASE / 'demo_preview').glob('*.py'))]
 
     def test_no_server_identity_is_written_in_the_tool(self):

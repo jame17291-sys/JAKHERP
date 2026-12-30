@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRightIcon, ArrowUpRightIcon, CaretDownIcon, ChartBarIcon, CheckCircleIcon, ClipboardTextIcon, FileTextIcon, GlobeIcon, ListIcon, ShoppingCartIcon, XIcon } from '@phosphor-icons/react';
-import { ROUTES, SIGN_IN_HREFS, pageById, alternateFor } from '../scripts/site-routes.mjs';
+import { ArrowRightIcon, ArrowUpRightIcon, CaretDownIcon, CheckCircleIcon, GlobeIcon, ListIcon, XIcon } from '@phosphor-icons/react';
+import { COMPANY_PROFILES, ROUTES, SIGN_IN_HREFS, pageById, alternateFor } from '../scripts/site-routes.mjs';
 import { copy, workflowDetails, implementationSteps } from './site-copy.js';
 import { guideCovers } from './guide-covers.js';
 import { buyerContent } from './buyer-content.js';
@@ -11,26 +11,27 @@ import { OutcomeExample, ProductTour, PracticalImplementation, LegalContent, Enq
 import { safeArticleLink } from './enquiry-client.mjs';
 import { AboutContent, PriceRange, PricingContent } from './commercial-experience.jsx';
 import { RolesContent } from './roles-experience.jsx';
-import { RebuiltHome, ProductPreview, Ecosystem, FormInvitation, KnowledgeSection } from './erp-experience.jsx';
+import { RebuiltHome, KnowledgeSection } from './erp-experience.jsx';
 import { fullScreen } from './screens.js';
 import { ScreenPicture } from './screen-picture.jsx';
 import { pageLabel } from './page-labels.js';
 import { PAGE_VIDEOS, ProductVideo } from './product-video.jsx';
 import { PartnerAgreement, PartnerContent } from './partner-experience.jsx';
 import { ChatWidget } from './chat-widget.jsx';
-import { WorkflowGuides } from './workflow-guides.jsx';
+import { HelpContent, forwardOldGuideLink } from './workflow-guides.jsx';
 import { AiSection, CompaniesSection, PeopleSection, PlatformHub, CAPABILITY_PAGES, CapabilityContent, DemoOffer, MaterialLifecycleSection, PlantPage } from './capability-pages.jsx';
 
 const workflowIds = ['tendering-estimating', 'projects-contracts', 'procurement-site-operations', 'commercial-certificates-variations', 'cost-control-finance-reporting'];
-const workflowIcons = [ClipboardTextIcon, FileTextIcon, ShoppingCartIcon, ClipboardTextIcon, ChartBarIcon];
+// The Help topic that matches each workflow page.
+const HELP_TOPIC = { 'tendering-estimating': 'workflow-estimating', 'projects-contracts': 'workflow-projects', 'procurement-site-operations': 'workflow-supply', 'commercial-certificates-variations': 'workflow-contracts', 'cost-control-finance-reporting': 'workflow-finance' };
 const pathFor = (locale, key) => pageById(`${locale}.${key}`).path;
 const demoHref = (locale, workflow) => pathFor(locale, 'demo') + (workflow ? `?workflow=${encodeURIComponent(workflow)}` : '');
 const evidence = {
   'tendering-estimating': [['estimate', 'Approved tender estimate with its cost, selling amount and margin', 'دراسة المناقصة المعتمدة مع التكلفة ومبلغ البيع والهامش'], ['sales-order', 'The sales order linked to its estimate, contract, invoices and awarded project', 'أمر البيع المرتبط بالدراسة والعقد والفواتير والمشروع المُرسى']],
-  'projects-contracts': [['sales-order', 'Sales order with estimate, contract, invoice and project links', 'أمر البيع وروابط الدراسة والعقد والفواتير والمشروع'], ['project-control', 'Project control: revised budget, commitments, actual cost and certified revenue', 'رقابة المشروع: الميزانية المعدلة والالتزامات والتكلفة الفعلية والإيراد المستخلص']],
-  'procurement-site-operations': [['materials', 'An installed window with its plan, lot or serial number and stock evidence', 'نافذة مركّبة مع خطتها ورقم الدفعة أو الرقم التسلسلي وأدلة المخزون'], ['project-control', 'Commitments and actual project cost kept separate', 'فصل الالتزامات عن التكلفة الفعلية للمشروع']],
-  'commercial-certificates-variations': [['certificate', 'Approved interim payment certificate with its draft invoice, contract and project links', 'مستخلص دفع مرحلي معتمد مع مسودة فاتورته وروابط العقد والمشروع'], ['project-control', 'Certified revenue beside budget, commitments and actual cost', 'الإيراد المستخلص بجانب الميزانية والالتزامات والتكلفة الفعلية']],
-  'cost-control-finance-reporting': [['project-control', 'Budget, commitments, actual cost and certified revenue in context', 'الميزانية والالتزامات والتكلفة الفعلية والإيراد المستخلص في سياقها'], ['portfolio-health', 'Portfolio health: budget, actual cost, forecast and margin warnings by project', 'صحة المحفظة: الميزانية والتكلفة الفعلية والتوقعات وتنبيهات الهامش لكل مشروع']],
+  'projects-contracts': [['sales-order', 'Sales order with estimate, contract, invoice and project links', 'أمر البيع وروابط الدراسة والعقد والفواتير والمشروع'], ['project-control', 'One project: its budget, orders placed, actual cost and certified revenue', 'مشروع واحد: ميزانيته وأوامر الشراء الصادرة والتكلفة الفعلية والإيراد المستخلص']],
+  'procurement-site-operations': [['materials', 'An installed window with its plan, lot or serial number and stock movements', 'نافذة مركّبة مع خطتها ورقم الدفعة أو الرقم التسلسلي وحركات المخزون'], ['project-control', 'What you have ordered, apart from what you have spent', 'ما طلبته منفصلاً عمّا صرفته']],
+  'commercial-certificates-variations': [['certificate', 'Approved interim payment certificate with its draft invoice, contract and project links', 'مستخلص دفع مرحلي معتمد مع مسودة فاتورته وروابط العقد والمشروع'], ['project-control', 'Certified revenue beside the budget, orders placed and actual cost', 'الإيراد المستخلص بجانب الميزانية وأوامر الشراء الصادرة والتكلفة الفعلية']],
+  'cost-control-finance-reporting': [['project-control', 'Budget, orders placed, actual cost and certified revenue on one screen', 'الميزانية وأوامر الشراء الصادرة والتكلفة الفعلية والإيراد المستخلص في شاشة واحدة'], ['portfolio-health', 'Portfolio health: budget, actual cost, forecast and margin warnings by project', 'صحة المحفظة: الميزانية والتكلفة الفعلية والتوقعات وتنبيهات الهامش لكل مشروع']],
 };
 
 
@@ -48,11 +49,11 @@ function Header({ page, t }) {
   }, []);
   // A mouse opens a menu by hovering, so the first click on its arrow must not close it again (R37). Keyboard and touch still toggle.
   const groups = [
-    ['platform', t.platform, [['#product', locale === 'ar' ? 'المنتج' : 'Product'], ['platform', locale === 'ar' ? 'نظرة عامة على المنصة' : 'Platform overview'], ['tour', locale === 'ar' ? 'جولة المنتج' : 'Product tour'], ['roles', locale === 'ar' ? 'لكل دور في فريقك' : 'For every role'], ['people', locale === 'ar' ? 'الموظفون والرواتب' : 'People & payroll'], ['ai', locale === 'ar' ? 'الذكاء الاصطناعي و MCP' : 'AI and MCP'], ['portals', locale === 'ar' ? 'البوابات' : 'Portals'], ['plant-equipment', locale === 'ar' ? 'الآليات والمعدات' : 'Plant & equipment'], ['quality-documents', locale === 'ar' ? 'ضبط المستندات والجودة والسلامة' : 'Document Control, Quality & HSE']]],
-    ['solutions', t.solutions, workflowIds.map(id => [`workflow.${id}`, workflowDetails[id][locale].short])],
+    ['platform', t.platform, [['#product', locale === 'ar' ? 'المنتج' : 'Product'], ['platform', locale === 'ar' ? 'نظرة عامة على المنصة' : 'Platform overview'], ['tour', locale === 'ar' ? 'جولة المنتج' : 'Product tour'], ['roles', locale === 'ar' ? 'لكل دور في فريقك' : 'For every role'], ['people', locale === 'ar' ? 'الموظفون والرواتب' : 'People & payroll'], ['ai', locale === 'ar' ? 'الذكاء الاصطناعي و MCP' : 'AI and MCP'], ['portals', locale === 'ar' ? 'البوابات' : 'Portals'], ['plant-equipment', locale === 'ar' ? 'الآليات والمعدات' : 'Plant & equipment'], ['quality-documents', locale === 'ar' ? 'ضبط المستندات والجودة والسلامة' : 'Document Control, Quality & HSE'],
+      ['#workflows', locale === 'ar' ? 'مسارات العمل' : 'Workflows'], ...workflowIds.map(id => [`workflow.${id}`, workflowDetails[id][locale].short])]],
     ['pricing', t.pricing, []],
     ['implementation', t.implementation, [['implementation', t.implementation], ['data-migration', locale === 'ar' ? 'الانتقال من Excel' : 'Move from Excel'], ['demo', t.demo]]],
-    ['resources', t.resources, [['resources', t.allResources], ['article.tender-to-project-handover', pageById(`${locale}.article.tender-to-project-handover`).title], ['article.construction-budget-commitment-actual-forecast', pageById(`${locale}.article.construction-budget-commitment-actual-forecast`).title]]],
+    ['resources', t.resources, [['resources', t.allResources], ['help', t.help], ['article.tender-to-project-handover', pageById(`${locale}.article.tender-to-project-handover`).title], ['article.construction-budget-commitment-actual-forecast', pageById(`${locale}.article.construction-budget-commitment-actual-forecast`).title]]],
   ];
   return <header className="site-header" ref={header} onKeyDown={event => { if (event.key === 'Escape' && !open && mobile) { setMobile(false);header.current?.querySelector('.mobile-toggle')?.focus(); } }}><Brand locale={locale}/>
     <nav id="primary-navigation" className={`primary-nav${mobile ? ' is-open' : ''}`} aria-label={locale === 'ar' ? 'التصفح الرئيسي' : 'Main navigation'}>
@@ -95,7 +96,7 @@ function Home({page,t}) {
 }
 
 function Breadcrumbs({ page, t }) {
-  const parent = page.kind === 'article' ? 'resources' : page.kind === 'workflow' ? 'solutions' : page.kind === 'partner-agreement' ? 'partners' : null;
+  const parent = page.kind === 'article' ? 'resources' : page.kind === 'workflow' ? 'platform' : page.kind === 'partner-agreement' ? 'partners' : null;
   return <nav className="breadcrumbs" aria-label={page.locale === 'ar' ? 'مسار التصفح' : 'Breadcrumb'}><a href={pathFor(page.locale, 'home')}>{t.home}</a>{parent && <><span>/</span><a href={pathFor(page.locale, parent)}>{t[parent]}</a></>}<span>/</span><span aria-current="page">{pageLabel(page)}</span></nav>;
 }
 function PageIntro({ page, t, label, title = page.title, intro = page.description, children }) {
@@ -113,7 +114,7 @@ function WorkflowPage({ page, t }) {
     <ProductVideo name={PAGE_VIDEOS[page.key]} locale={locale}/>
     <section className="evidence-section" id="product-evidence"><div className="container"><div className="section-heading"><div><p className="eyebrow">{t.platform}</p><h2>{t.evidence}</h2><p>{t.evidenceIntro}</p></div></div><div className="workflow-snapshots">{evidence[page.workflowId].map(([file, en, ar]) => <div className="snapshot" key={file}><h3>{locale === 'ar' ? ar : en}</h3><ProductFigure file={file} label={locale === 'ar' ? ar : en} locale={locale}/></div>)}</div></div></section>
     <OutcomeExample locale={locale} id={page.workflowId}/>{plant && <MaterialLifecycleSection locale={locale}/>}<section className="container related-section"><div className="section-heading"><h2>{t.relatedGuides}</h2><TextLink href={pathFor(locale, 'resources')}>{t.allResources}</TextLink></div><ResourceCards locale={locale} slugs={workflow.articleSlugs}/></section>
-    <section className="container connected-pages"><h2>{t.relatedWorkflows}</h2><div>{workflow.secondaryWorkflows.map(id => <TextLink key={id} href={pathFor(locale, `workflow.${id}`)}>{workflowDetails[id][locale].short}</TextLink>)}</div></section><Cta locale={locale} workflow={page.workflowId}/></>;
+    <section className="container connected-pages"><h2>{t.relatedWorkflows}</h2><div>{workflow.secondaryWorkflows.map(id => <TextLink key={id} href={pathFor(locale, `workflow.${id}`)}>{workflowDetails[id][locale].short}</TextLink>)}<TextLink href={`${pathFor(locale, 'help')}#${HELP_TOPIC[page.workflowId]}`}>{locale === 'ar' ? 'خطوات العمل في المساعدة' : 'Step-by-step help'}</TextLink></div></section><Cta locale={locale} workflow={page.workflowId}/></>;
 }
 
 function PlatformPage({ page, t }) {
@@ -124,7 +125,7 @@ function PlatformPage({ page, t }) {
     </PageIntro>
     <section className="container platform-screenshot"><ProductFigure file="portfolio" label={locale === 'ar' ? 'لوحة المشروع التجريبي تعرض الميزانية والتكاليف المرحلة والتكلفة النهائية المتوقعة' : 'Fictional project dashboard showing the budget, posted costs and forecast final cost'} locale={locale} eager/></section>
     <PlatformHub locale={locale}/>
-    <Ecosystem locale={locale}/><ProductPreview locale={locale}/><PlatformModules locale={locale} Figure={ProductFigure}/>
+    <PlatformModules locale={locale} Figure={ProductFigure}/>
     <section className="tools-section" id="designer"><div className="container tools-inner"><div><p className="eyebrow">{locale === 'ar' ? 'النماذج والتقارير والمتابعة' : 'FORMS, REPORTS AND FOLLOW-UP'}</p><h2>{t.toolsTitle}</h2><p>{t.toolsText}</p><ul className="tools-examples">{t.toolsItems.map(item => <li key={item}>{item}</li>)}</ul><p className="example-note">{t.toolsNote}</p></div><ProductFigure file="report-builder" label={locale === 'ar' ? 'اختيار أعمدة التقرير وعوامل التصفية في منشئ التقارير في JAKH' : 'Choosing report columns and filters in the JAKH Report Builder'} locale={locale}/></div></section>
     <KnowledgeSection locale={locale}/>
     <CompaniesSection locale={locale}/>
@@ -134,8 +135,10 @@ function PlatformPage({ page, t }) {
   </>;
 }
 
-function SolutionsPage({ page, t }) {
-  return <><PageIntro page={page} t={t} label={t.workflowLabel} title={page.locale === 'ar' ? 'خمسة مسارات عمل مترابطة، من المناقصة إلى الحساب الختامي.' : 'Five connected workflows, from tender to final account.'}/><section className="container solutions-directory">{workflowIds.map((id, index) => { const story = workflowDetails[id][page.locale], Icon = workflowIcons[index];return <article key={id}><Icon size={34}/><div><h2><a href={pathFor(page.locale, `workflow.${id}`)}>{story.short}</a></h2><p>{story.intro}</p></div><TextLink href={pathFor(page.locale, `workflow.${id}`)}>{page.locale === 'ar' ? 'استكشف مسار العمل' : 'Explore workflow'}</TextLink></article>; })}</section><Cta locale={page.locale} pageKey="solutions"/></>;
+// Every step-by-step guide in one place (R39). Sales pages used to end with their own share of them.
+function HelpPage({ page, t }) {
+  const ar = page.locale === 'ar';
+  return <><PageIntro page={page} t={t} label={t.help} title={ar ? 'كيف تنجز العمل اليومي في JAKH.' : 'How to do everyday work in JAKH.'} intro={ar ? 'خطوات قصيرة لما يسأل عنه الناس أكثر من غيره. اختر موضوعاً، ثم افتح السؤال.' : 'Short steps for the things people ask about most. Pick a topic, then open the question.'}/><HelpContent locale={page.locale}/><Cta locale={page.locale} pageKey="help"/></>;
 }
 
 function ImplementationPage({ page, t }) {
@@ -160,13 +163,16 @@ function EnquiryPage({page,t}) {
   return <><PageIntro page={page} t={t} label={contact?t.contact:t.demo} title={contact?t.contactTitle:t.demoTitle} intro={contact?t.contactIntro:t.demoIntro}/><EnquiryExperience page={page}/>{!contact&&<DemoOffer locale={page.locale}/>}</>;
 }
 
+// The names of COMPANY_PROFILES, in the same order (footer links: owner, 29 December 2026, "Prepare the links").
+const CHANNELS = ['YouTube', 'TikTok'];
 function Footer({ page, t }) {
  const locale=page.locale;
  const extra = locale==='ar' ? {about:'عن JAKH',partners:'برنامج الشركاء',roles:'لكل دور',pricing:'الأسعار',tour:'جولة المنتج',privacy:'الخصوصية',terms:'شروط الموقع',portals:'البوابات','plant-equipment':'الآليات والمعدات','quality-documents':'الجودة والمستندات','data-migration':'الانتقال من Excel'} : {about:'About JAKH',partners:'Partner programme',roles:'For every role',pricing:'Pricing',tour:'Product tour',privacy:'Privacy',terms:'Website terms',portals:'Portals','plant-equipment':'Plant & equipment','quality-documents':'Quality & documents','data-migration':'Move from Excel'};
- return <footer className="site-footer container"><div className="footer-top"><Brand locale={locale}/><p>{locale==='ar'?'نظام ERP واحد للمقاولين في الإمارات والسعودية، من جدول الكميات إلى الحساب الختامي.':'One ERP for contractors in the UAE and Saudi Arabia, from BOQ to final account.'}</p><a className="footer-language" href={alternateFor(page).path}><GlobeIcon size={16}/>{locale==='ar'?'English':'العربية'}</a></div><p className="footer-offer"><a href={pathFor(locale,'pricing')}><PriceRange locale={locale}/> · {locale==='ar'?'جميع التطبيقات مشمولة':'All apps included'}</a></p><nav aria-label={locale==='ar'?'روابط التذييل':'Footer navigation'}>{['about','contact','partners','privacy','terms'].map(key=><a href={pathFor(locale,key)} key={key}>{extra[key]||t[key]}</a>)}</nav><div className="footer-bottom"><p>© 2026 JAKH Enterprises. {locale==='ar'?'جميع الحقوق محفوظة.':'All rights reserved.'}</p><p>{locale==='ar'?'الرد على الاستفسارات خلال يوم واحد.':'Enquiries answered within one day.'}</p><span className="footer-sign-in"><a href={SIGN_IN_HREFS.ops}>{locale==='ar'?'تسجيل دخول OPS':'OPS sign in'}</a><a href={SIGN_IN_HREFS.demo}>{locale==='ar'?'تسجيل دخول DEMO':'DEMO sign in'}</a></span></div></footer>;
+ return <footer className="site-footer container"><div className="footer-top"><Brand locale={locale}/><p>{locale==='ar'?'نظام ERP واحد للمقاولين في الإمارات والسعودية، من جدول الكميات إلى الحساب الختامي.':'One ERP for contractors in the UAE and Saudi Arabia, from BOQ to final account.'}</p><a className="footer-language" href={alternateFor(page).path}><GlobeIcon size={16}/>{locale==='ar'?'English':'العربية'}</a></div><p className="footer-offer"><a href={pathFor(locale,'pricing')}><PriceRange locale={locale}/> · {locale==='ar'?'جميع التطبيقات مشمولة':'All apps included'}</a></p><nav aria-label={locale==='ar'?'روابط التذييل':'Footer navigation'}>{['about','contact','partners','privacy','terms'].map(key=><a href={pathFor(locale,key)} key={key}>{extra[key]||t[key]}</a>)}{COMPANY_PROFILES.map((href,i)=><a href={href} key={href} target="_blank" rel="noopener noreferrer" aria-label={locale==='ar'?`JAKH على ${CHANNELS[i]} (يفتح في تبويب جديد)`:`JAKH on ${CHANNELS[i]} (opens in a new tab)`}><bdi>{CHANNELS[i]}</bdi></a>)}</nav><div className="footer-bottom"><p>© 2026 JAKH Enterprises. {locale==='ar'?'جميع الحقوق محفوظة.':'All rights reserved.'}</p><p>{locale==='ar'?'الرد على الاستفسارات خلال يوم واحد.':'Enquiries answered within one day.'}</p><span className="footer-sign-in"><a href={SIGN_IN_HREFS.ops}>{locale==='ar'?'تسجيل دخول OPS':'OPS sign in'}</a><a href={SIGN_IN_HREFS.demo}>{locale==='ar'?'تسجيل دخول DEMO':'DEMO sign in'}</a></span></div></footer>;
 }
 
 export function App({ initialPage }) {
+  useEffect(() => forwardOldGuideLink(initialPage), [initialPage]);
   const page = initialPage;if (!page || !copy[page.locale]) throw new Error('A canonical page with per-route content is required.');
   const t = copy[page.locale];let content;
   switch (page.kind) {
@@ -185,21 +191,12 @@ export function App({ initialPage }) {
     case 'home': content = <Home page={page} t={t}/>;break;
     case 'workflow': content = <WorkflowPage page={page} t={t}/>;break;
     case 'platform': content = <PlatformPage page={page} t={t}/>;break;
-    case 'workflow-hub': content = <SolutionsPage page={page} t={t}/>;break;
+    case 'help': content = <HelpPage page={page} t={t}/>;break;
     case 'implementation': content = <ImplementationPage page={page} t={t}/>;break;
     case 'resource-index': content = <ResourcesPage page={page} t={t}/>;break;
     case 'article': content = <ArticlePage page={page} t={t}/>;break;
     case 'demo-form': case 'contact-form': content = <EnquiryPage page={page} t={t}/>;break;
     default: throw new Error('Unsupported public page kind.');
   }
-  return <><a className="skip-link" href="#main">{t.skip}</a><Header page={page} t={t}/><main id="main" className={`page-${page.kind}`} tabIndex={-1}>{content}<WorkflowGuides page={page}/></main>{!['home','demo-form','contact-form','partners','partner-agreement'].includes(page.kind)&&!closesWithDemo(page)&&<FormInvitation locale={page.locale}/>}<Footer page={page} t={t}/><ChatWidget locale={page.locale} pagePath={page.path}/></>;
-}
-
-// A page whose closing band already goes to the demo form does not repeat it with the form
-// invitation (R15 page review): workflow pages always close with a demo; other pages by their CTA.
-const CLOSING_CTA_KEY = { tour: 'tour', roles: 'roles', plant: 'plant-equipment', 'workflow-hub': 'solutions' };
-function closesWithDemo(page) {
-  if (page.kind === 'workflow') return true;
-  const key = CLOSING_CTA_KEY[page.kind] || (['portals', 'data-migration', 'quality'].includes(page.kind) ? page.key : undefined);
-  return pageCallsToAction[key]?.en?.target === 'demo';
+  return <><a className="skip-link" href="#main">{t.skip}</a><Header page={page} t={t}/><main id="main" className={`page-${page.kind}`} tabIndex={-1}>{content}</main><Footer page={page} t={t}/><ChatWidget locale={page.locale} pagePath={page.path}/></>;
 }

@@ -3,17 +3,17 @@ export const platformLabels = {
   "en": {
     "sequence": "CONNECTED WORKFLOW",
     "team": "What your team does",
-    "output": "What the system produces",
-    "next": "What it connects to",
-    "explore": "Explore this workflow",
+    "output": "What you get",
+    "next": "Where it goes next",
+    "explore": "See this workflow",
     "tour": "Take the product tour"
   },
   "ar": {
     "sequence": "مسار عمل مترابط",
     "team": "ما يفعله فريقك",
-    "output": "ما ينتجه النظام",
-    "next": "ما يرتبط به",
-    "explore": "استكشف مسار العمل",
+    "output": "ما تحصل عليه",
+    "next": "إلى أين ينتقل بعد ذلك",
+    "explore": "اطّلع على مسار العمل",
     "tour": "ابدأ جولة المنتج"
   }
 };
@@ -24,31 +24,31 @@ export const platformModules = [
     "file": "estimate",
     "en": {
       "eyebrow": "TENDERING & BOQ ESTIMATING",
-      "title": "Keep the reasoning behind every BOQ rate.",
-      "intro": "Keep quantities, resource costs and allowances together so the commercial team can explain each BOQ rate before handover.",
-      "team": "Review Excel sources, units and quantities. Price materials, labour, plant and specialist work, with indirect allowances, overhead and markup shown separately. Compare added, removed and revised items in either language before approval.",
-      "output": "The locked estimate keeps the reviewed pricing basis and source references. Handover creates draft budgets for separate approval.",
+      "title": "Know what every BOQ rate is made of.",
+      "intro": "Keep the quantities, the resource costs and the markup together, so anyone can explain a price after the job is won.",
+      "team": "Import the Excel BOQ, price materials, labour, plant and specialist work, and keep overheads and markup apart. Compare two versions before you approve.",
+      "output": "A locked estimate that still shows how it was priced. It creates draft budgets, which your team approves separately.",
       "next": [
-        "Approved estimate version",
-        "Linked draft quotation",
-        "Project and draft WBS budgets"
+        "Approved estimate",
+        "Draft quotation",
+        "Project and draft budgets"
       ],
       "alt": "JAKH BOQ estimate showing item quantities and reviewed cost and selling values, using fictional demonstration data",
-      "caption": "Actual JAKH estimate with fictional records. The approved estimate is the basis for handover."
+      "caption": "Actual JAKH estimate with fictional records."
     },
     "ar": {
       "eyebrow": "المناقصات وتقدير جدول الكميات",
-      "title": "احتفظ بأساس كل سعر في جدول الكميات.",
-      "intro": "اجمع الكميات وتكاليف الموارد والمخصصات ليشرح الفريق التجاري سعر كل بند قبل تسليم الدراسة للتنفيذ.",
-      "team": "راجع مصدر Excel والوحدات والكميات. سعّر المواد والعمالة والمعدات والأعمال المتخصصة، وافصل المخصصات غير المباشرة والمصاريف العامة ونسبة الإضافة. قارن البنود المضافة والمحذوفة والمعدّلة بأي من اللغتين قبل الاعتماد.",
-      "output": "تحفظ الدراسة المقفلة أساس التسعير ومراجع المصدر. ينشئ التسليم مسودات ميزانيات تحتاج إلى اعتماد مستقل.",
+      "title": "اعرف ممّ يتكوّن كل سعر في جدول الكميات.",
+      "intro": "احفظ الكميات وتكاليف الموارد ونسبة الإضافة معاً، ليتمكن أي شخص من شرح السعر بعد الفوز بالمشروع.",
+      "team": "استورد جدول الكميات من Excel، وسعّر المواد والعمالة والآليات والأعمال المتخصصة، وافصل المصاريف العامة ونسبة الإضافة. قارن نسختين قبل الاعتماد.",
+      "output": "دراسة مقفلة تُظهر كيف سُعّرت. تنشئ مسودات ميزانيات يعتمدها فريقك في خطوة منفصلة.",
       "next": [
-        "إصدار الدراسة المعتمد",
-        "مسودة عرض السعر المرتبطة",
-        "المشروع ومسودات ميزانيات هيكل تجزئة العمل"
+        "الدراسة المعتمدة",
+        "مسودة عرض السعر",
+        "المشروع ومسودات الميزانية"
       ],
       "alt": "دراسة جدول كميات في JAKH تعرض كميات البنود وقيم التكلفة والبيع المراجعة ببيانات تجريبية خيالية",
-      "caption": "شاشة دراسة فعلية من JAKH بسجلات خيالية. الدراسة المعتمدة هي أساس التسليم."
+      "caption": "شاشة دراسة فعلية من JAKH بسجلات خيالية."
     }
   },
   {
@@ -56,31 +56,31 @@ export const platformModules = [
     "file": "sales-order",
     "en": {
       "eyebrow": "PROJECTS & BUDGET HANDOVER",
-      "title": "Give the project team a usable execution budget.",
-      "intro": "Give the project manager the awarded scope and reviewed cost allowances. Keep the selling value and execution budget distinct.",
-      "team": "Follow the sales order to its estimate, contract and project. Review the work breakdown structure (WBS), cost codes and building allocations before releasing the execution budget.",
-      "output": "Linked draft records retain the approved estimate’s cost basis. Keep the original budget visible alongside separately approved revisions.",
+      "title": "Give the project team a budget they can spend.",
+      "intro": "The project manager gets the scope you won and the costs behind it. What the client pays stays apart from what you plan to spend.",
+      "team": "Go from the sales order to its estimate, contract and project. Check the work packages (WBS), cost codes and buildings, then release the budget.",
+      "output": "A project budget built from the approved estimate. The first budget stays visible beside every approved change.",
       "next": [
         "Project and contract",
-        "WBS and released cost budget",
-        "Requisitions and approved budget revisions"
+        "Released cost budget",
+        "Purchase requests and budget changes"
       ],
       "alt": "JAKH sales order with smart buttons for its estimate, contract, client invoices and awarded project, using fictional records",
-      "caption": "Actual JAKH sales order with fictional records. Smart buttons open related records within the user’s access."
+      "caption": "Actual JAKH sales order with fictional records."
     },
     "ar": {
       "eyebrow": "المشاريع وتسليم الميزانية",
-      "title": "حوّل نطاق الترسية إلى أساس واضح للتنفيذ.",
-      "intro": "سلّم مدير المشروع نطاق الترسية ومخصصات التكلفة المراجعة، مع فصل قيمة البيع عن ميزانية التنفيذ.",
-      "team": "تتبع أمر البيع إلى الدراسة والعقد والمشروع. راجع هيكل تجزئة العمل ورموز التكلفة وتوزيعات المباني قبل إطلاق الميزانية.",
-      "output": "تحتفظ المسودات المترابطة بأساس تكلفة الدراسة المعتمدة. راجع الميزانية الأصلية إلى جانب التعديلات المعتمدة عند تغير النطاق.",
+      "title": "امنح فريق المشروع ميزانية يصرف منها.",
+      "intro": "يحصل مدير المشروع على النطاق الذي فزت به والتكاليف وراءه، ويبقى ما يدفعه العميل منفصلاً عمّا تخطط لصرفه.",
+      "team": "انتقل من أمر البيع إلى الدراسة والعقد والمشروع. راجع حزم العمل (WBS) ورموز التكلفة والمباني، ثم أطلق الميزانية.",
+      "output": "ميزانية مشروع مبنية على الدراسة المعتمدة، وتبقى الميزانية الأولى ظاهرة بجانب كل تعديل معتمد.",
       "next": [
         "المشروع والعقد",
-        "هيكل تجزئة العمل وميزانية التكلفة بعد إطلاقها",
-        "طلبات الشراء ومراجعات الميزانية المعتمدة"
+        "ميزانية التكلفة بعد إطلاقها",
+        "طلبات الشراء وتعديلات الميزانية"
       ],
       "alt": "أمر بيع في JAKH بأزرار ذكية للدراسة والعقد وفواتير العميل والمشروع المُرسى، بسجلات خيالية",
-      "caption": "أمر بيع فعلي من JAKH بسجلات خيالية. تفتح الأزرار الذكية السجلات المرتبطة ضمن صلاحيات المستخدم."
+      "caption": "أمر بيع فعلي من JAKH بسجلات خيالية."
     }
   },
   {
@@ -88,31 +88,31 @@ export const platformModules = [
     "file": "materials",
     "en": {
       "eyebrow": "PROCUREMENT & SITE MATERIALS",
-      "title": "See what was ordered, received, issued and returned.",
-      "intro": "Follow material quantities from approved demand to site use, so the team can explain deliveries, consumption and remaining stock.",
-      "team": "Raise requisitions against the WBS and cost code. Review the budget, follow purchase orders, and record partial receipts, site issues and unused-material returns. Match supplier bills to linked receipts and credits.",
-      "output": "Each movement retains its source and project allocation. Stock, consumption, supplier billing and payment remain separate records.",
+      "title": "See what was ordered, received, used and returned.",
+      "intro": "Follow every quantity from the request to the site, so you can explain what arrived, what was used and what is left.",
+      "team": "Request materials for a work package, check the budget and place the order. Record part deliveries, site issues and returns, then match the supplier’s bill to what arrived.",
+      "output": "Each movement shows where it came from and which project it went to. Stock, use, billing and payment stay separate.",
       "next": [
-        "Purchase order and warehouse receipts",
-        "Project issues and material returns",
-        "Supplier bills, credits and payment records"
+        "Purchase orders and receipts",
+        "Site issues and returns",
+        "Supplier bills, credits and payments"
       ],
       "alt": "JAKH material issue record connected to project and source documents, using fictional demonstration records",
-      "caption": "Actual JAKH material screen with fictional records. Receipt and site consumption are different events."
+      "caption": "Actual JAKH material screen with fictional records."
     },
     "ar": {
       "eyebrow": "المشتريات ومواد الموقع",
-      "title": "اعرف ما طُلب وما استُلم وما صُرف وما أُعيد.",
-      "intro": "تتبع كميات المواد من الطلب المعتمد إلى استخدامها في الموقع، لتفسير التوريدات والاستهلاك والمخزون المتبقي.",
-      "team": "أنشئ الطلبات وفق هيكل تجزئة العمل ورمز التكلفة. راجع الميزانية وتابع أوامر الشراء، وسجل الاستلامات الجزئية والصرف للموقع وإرجاع المواد غير المستخدمة. طابق فواتير المورد مع الاستلامات والإشعارات الدائنة المرتبطة.",
-      "output": "تحتفظ كل حركة بمصدرها وتخصيصها للمشروع. وتبقى سجلات المخزون والاستهلاك وفواتير المورد والسداد منفصلة.",
+      "title": "اعرف ما طُلب وما وصل وما استُخدم وما أُعيد.",
+      "intro": "تابع كل كمية من الطلب حتى الموقع، لتتمكن من شرح ما وصل وما استُخدم وما تبقى.",
+      "team": "اطلب المواد لحزمة العمل وراجع الميزانية وأصدر أمر الشراء. سجّل التوريدات الجزئية والصرف للموقع والمرتجعات، ثم طابق فاتورة المورد مع ما وصل.",
+      "output": "تُظهر كل حركة مصدرها والمشروع الذي ذهبت إليه. ويبقى المخزون والاستهلاك والفوترة والدفع منفصلة.",
       "next": [
-        "أمر الشراء واستلامات المخزن",
-        "الصرف للمشروع وإرجاع المواد",
-        "فواتير المورد والإشعارات الدائنة وسجلات السداد"
+        "أوامر الشراء والاستلامات",
+        "الصرف للموقع والمرتجعات",
+        "فواتير الموردين والإشعارات الدائنة والدفعات"
       ],
       "alt": "سجل صرف مواد في JAKH مرتبط بالمشروع ومستندات المصدر، بسجلات تجريبية خيالية",
-      "caption": "شاشة مواد فعلية من JAKH بسجلات خيالية. الاستلام واستهلاك الموقع حدثان مختلفان."
+      "caption": "شاشة مواد فعلية من JAKH بسجلات خيالية."
     }
   },
   {
@@ -120,31 +120,31 @@ export const platformModules = [
     "file": "certificate",
     "en": {
       "eyebrow": "CERTIFICATES, VARIATIONS & SUBCONTRACTS",
-      "title": "Follow measured work through billing and settlement.",
-      "intro": "Review variation orders, client progress billing and subcontract payments. Trace each amount from measured work to its invoice and payment record.",
-      "team": "Review cumulative measurements, eligible approved variations, retention and advance recovery in interim certificates. Connect accepted subcontract service entries to valuations and certificates before reviewing supplier bills.",
-      "output": "Certificates show gross work, deductions and the current amount. Approved certificates can prepare draft invoices or bills; posting and payment are separate steps.",
+      "title": "Follow the work until the money arrives.",
+      "intro": "See every variation, certificate and subcontract payment, from the measured work to the invoice and the payment.",
+      "team": "Measure the work, add approved variations, and take off retention and advance recovery. Do the same for subcontractors, from the work you accepted.",
+      "output": "Certificates that show the gross work, each deduction and the amount due. An approved certificate can prepare a draft invoice or bill; posting and payment are separate steps.",
       "next": [
         "Client invoice or subcontractor bill",
-        "Payment and reconciliation records",
-        "Retention release and final-account review"
+        "Payments",
+        "Retention release and final account"
       ],
       "alt": "JAKH client certificate showing cumulative measured work, retention and advance recovery, using fictional records",
-      "caption": "Actual JAKH certificate with fictional records. Customer and subcontract retention have separate release reviews."
+      "caption": "Actual JAKH certificate with fictional records."
     },
     "ar": {
       "eyebrow": "المستخلصات وأوامر التغيير ومقاولو الباطن",
-      "title": "تتبع الأعمال المقاسة حتى الفوترة والتسوية.",
-      "intro": "راجع أوامر التغيير وفوترة دفعات العميل ومدفوعات الباطن. تتبع كل مبلغ من الأعمال المقاسة إلى الفاتورة وسجل السداد.",
-      "team": "راجع القياسات التراكمية وأوامر التغيير المعتمدة المؤهلة والمحتجزات واسترداد الدفعات المقدمة في المستخلصات المرحلية. اربط محاضر قبول أعمال مقاولي الباطن بالتقييمات والمستخلصات قبل مراجعة فواتير المورد.",
-      "output": "توضح المستخلصات إجمالي الأعمال والاستقطاعات ومبلغ الفترة. يمكن أن تُجهّز المستخلصات المعتمدة مسودات فواتير العميل أو مقاول الباطن؛ ويظل الترحيل والسداد خطوتين مستقلتين.",
+      "title": "تابع العمل حتى تصل الدفعة.",
+      "intro": "اطّلع على كل أمر تغيير ومستخلص ودفعة لمقاول باطن، من الأعمال المقاسة إلى الفاتورة والسداد.",
+      "team": "قِس الأعمال وأضف أوامر التغيير المعتمدة، واخصم المحتجزات واسترداد الدفعة المقدمة. وافعل الشيء نفسه لمقاولي الباطن بناءً على الأعمال التي قبلتها.",
+      "output": "مستخلصات توضح إجمالي الأعمال وكل استقطاع والمبلغ المستحق. يمكن للمستخلص المعتمد تجهيز مسودة فاتورة، ويبقى الترحيل والدفع خطوتين منفصلتين.",
       "next": [
         "فاتورة العميل أو فاتورة مقاول الباطن",
-        "سجلات السداد والتسوية",
-        "الإفراج عن الاحتجاز ومراجعة الحساب الختامي"
+        "الدفعات",
+        "الإفراج عن المحتجزات والحساب الختامي"
       ],
       "alt": "مستخلص عميل في JAKH يعرض الأعمال المقاسة تراكمياً والمحتجزات واسترداد الدفعة المقدمة، بسجلات خيالية",
-      "caption": "مستخلص فعلي من JAKH بسجلات خيالية. الإفراج عن محتجزات العميل والباطن يخضع لمراجعات منفصلة."
+      "caption": "مستخلص فعلي من JAKH بسجلات خيالية."
     }
   },
   {
@@ -152,31 +152,31 @@ export const platformModules = [
     "file": "project-control",
     "en": {
       "eyebrow": "COST CONTROL & REPORTING",
-      "title": "See the expected final cost behind today’s figures.",
-      "intro": "Review budget, commitments, posted actuals and the completion forecast together. Low invoiced cost can hide work still to deliver.",
-      "team": "Trace commitments and costs to their source records. Review cost-to-complete, keeping outstanding commitments separate from uncommitted remaining work to avoid counting the same scope twice.",
-      "output": "Reports keep physical, certified and billed progress apart, within your permissions. Export them to CSV or print them for reconciliation.",
+      "title": "See where the job will finish.",
+      "intro": "Put the budget, the orders, the spending and the forecast side by side. A low cost today can hide work you have not paid for yet.",
+      "team": "Open the orders and bills behind each figure. Estimate what is left to do, and keep it apart from what is already ordered so nothing is counted twice.",
+      "output": "Reports that keep work done, work certified and work billed apart. Export them to CSV or print them.",
       "next": [
-        "Contributing cost and commitment records",
-        "Controlled forecast and budget revisions",
-        "Project reports and financial reconciliation"
+        "Orders and bills behind the cost",
+        "Forecast and budget changes",
+        "Project and finance reports"
       ],
       "alt": "JAKH detailed project dashboard with budget, commitment, posted actual cost and forecast measures, using fictional records",
-      "caption": "Actual JAKH dashboard with fictional records. Review the assumptions behind each forecast."
+      "caption": "Actual JAKH dashboard with fictional records."
     },
     "ar": {
       "eyebrow": "رقابة التكلفة والتقارير",
-      "title": "فسّر التكلفة المتوقعة عند الإتمام، لا تكلفة اليوم فقط.",
-      "intro": "راجع الميزانية والالتزامات والتكاليف المرحلة وتوقع الإتمام معًا، واحتسب تكلفة الأعمال المتبقية عند تقييم موقف المشروع.",
-      "team": "تتبع الالتزامات والتكاليف إلى سجلات المصدر. راجع تكلفة الأعمال المتبقية حتى الإتمام، وافصل الالتزامات القائمة عن الأعمال غير المتعاقد عليها لتجنب احتساب النطاق نفسه مرتين.",
-      "output": "تفصل التقارير بين الإنجاز الفعلي والمعتمد والمفوتر ضمن صلاحياتك. صدّرها إلى CSV أو اطبعها للمطابقة.",
+      "title": "اعرف أين ستنتهي تكلفة المشروع.",
+      "intro": "ضع الميزانية وأوامر الشراء والمصروف والتوقعات جنباً إلى جنب. فانخفاض التكلفة اليوم قد يخفي أعمالاً لم تدفع ثمنها بعد.",
+      "team": "افتح أوامر الشراء والفواتير وراء كل رقم. قدّر ما بقي تنفيذه، وافصله عمّا طُلب بالفعل حتى لا يُحتسب شيء مرتين.",
+      "output": "تقارير تفصل ما نُفّذ وما اعتُمد وما فُوتر. صدّرها إلى CSV أو اطبعها.",
       "next": [
-        "سجلات التكلفة والالتزامات المساهمة",
-        "التوقعات ومراجعات الميزانية الخاضعة للضبط",
-        "تقارير المشروع والتسوية المالية"
+        "أوامر الشراء والفواتير وراء التكلفة",
+        "تعديلات التوقعات والميزانية",
+        "تقارير المشروع والمالية"
       ],
       "alt": "لوحة مشروع تفصيلية في JAKH تعرض الميزانية والالتزامات والتكلفة الفعلية المرحلة والتوقعات، بسجلات خيالية",
-      "caption": "لوحة JAKH فعلية بسجلات خيالية. راجع الافتراضات وراء كل توقع."
+      "caption": "لوحة JAKH فعلية بسجلات خيالية."
     }
   }
 ];

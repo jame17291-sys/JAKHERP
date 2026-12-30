@@ -120,3 +120,10 @@ Use a supported Node LTS runtime. Run `node --test server/*.test.mjs` for local,
 injected-transport tests. Tests do not require credentials and never contact SMTP.
 Configure the provider privately, then obtain a separately authorised real test
 before claiming the deployed delivery path works.
+
+## Visitor steps
+
+`POST /api/steps` with `{"step":"tour_opened"}` (or `video_played`, `form_started`, `form_sent`) from this website's own
+origin writes one line, `{"event":"visitor_step","step":"tour_opened"}`, to the private service log and answers 204.
+Nothing about the visitor is read, logged or kept. One cap, 120 a minute for the whole site, limits a flood without
+an address. `GET` lists the four names. `deploy/release/website_steps.py` turns the lines into weekly totals.

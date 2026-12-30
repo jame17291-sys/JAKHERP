@@ -53,6 +53,25 @@ opens, the tool restores the old ERP, database, filestore and nightly-reset poin
 prints `ROLLED BACK`. On success it prints `COMMITTED`; the old container, database
 (`jakh_before_<run>`) and filestore stay on the server until a clean-up you approve.
 
+## Free the space again
+
+The release tool deletes nothing. On the day after a release, once the demo has been used and the
+daily backup has run (after 7 AM Dubai):
+
+1. On the server, check that the new backup restores: `sudo systemctl start jakh-backup-verify.service`,
+   then `systemctl show jakh-backup-verify.service -p Result` must say `success`.
+2. `bash deploy/release/run_demo_release.sh leftovers` lists every container, database, filestore,
+   folder and image of the demo releases, `GO` or `KEEP` with the reason, and an approval code. It
+   changes nothing.
+3. Read the `GO` lines. `bash deploy/release/run_demo_release.sh clean <code>` removes exactly those,
+   and nothing when the list has changed since. It ends with `CLEANED` and the free space.
+
+It always keeps the live release and the complete copy of the release before it (stopped app,
+database, filestore, image), anything shipped or rehearsed for the next release, and everything it
+does not recognise. If Cloud Shell drops halfway, run `leftovers` again: it lists what is left. The
+older folders, golden copies and the build cache belong to the weekly rule
+(`deploy/cleanup/jakh_retention.py`). The tool is `deploy/cleanup/demo_leftovers.py`.
+
 ## What it checks before changing anything
 
 The running ERP is the one the nightly-reset pointer records and the gateway routes to; no other

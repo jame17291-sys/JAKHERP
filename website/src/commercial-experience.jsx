@@ -83,8 +83,8 @@ export function PricingContent({ locale }) {
 
 function hostingRequirements(locale) {
   return locale === 'ar' ? [
-    ['الخادم', 'معالجان افتراضيان (2 vCPU) وذاكرة 8 GB للبدء، وهو حجم خادم العرض التجريبي. تبدأ الفرق الأكبر بحجم أعلى.'],
-    ['التخزين', 'قرص SSD بسعة 50 GB للبدء. تزيد المخططات والصور والمستندات المرفوعة من الحاجة إلى المساحة مع الوقت.'],
+    ['الخادم', 'أربعة معالجات افتراضية (4 vCPU) وذاكرة 16 GB للبدء، لما يصل إلى 100 مستخدم. تبدأ الفرق الأكبر بحجم أعلى.'],
+    ['التخزين', 'قرص SSD بسعة 100 GB للبدء. تزيد المخططات والصور والمستندات المرفوعة من الحاجة إلى المساحة مع الوقت.'],
     ['السرعة', 'قرص SSD وموقع قريب من مستخدميك. نتحقق من سرعة الاستجابة عند التشغيل، ويمكن تكبير الخادم لاحقاً.'],
     ['الموقع', 'منطقة قريبة من مكاتبك أو المنطقة التي تفرضها قواعد إقامة البيانات لديك. في الخليج تتوفر لدى Google Cloud منطقتا الدوحة (قطر) والدمام (السعودية، وفق قواعد الوصول لدى Google).'],
     ['النظام', 'Ubuntu 24.04 LTS وDocker وقاعدة PostgreSQL 16 في حاوية مستقلة.'],
@@ -92,8 +92,8 @@ function hostingRequirements(locale) {
     ['الوصول', 'عنوان ويب لنظامك عبر نفق Cloudflare، فلا يحتاج الخادم إلى منفذ ويب مفتوح.'],
     ['التكلفة', 'تُصدر Google فاتورتها لشركتك كل شهر، وتختلف بحسب الحجم والمنطقة. نناقشها معك قبل الاشتراك.'],
   ] : [
-    ['Server', '2 vCPU and 8 GB memory to start, the size the JAKH demo runs on. Larger teams start bigger.'],
-    ['Storage', '50 GB SSD to start. Drawings, photos and documents you upload add to it over time.'],
+    ['Server', '4 vCPU and 16 GB memory to start, for up to 100 users. Larger teams start bigger.'],
+    ['Storage', '100 GB SSD to start. Drawings, photos and documents you upload add to it over time.'],
     ['Speed', 'An SSD disk and a region close to your users. We check response times at go-live, and the server can be resized later.'],
     ['Location', 'A region close to your offices, or the one your data-residency rules require. In the Gulf, Google Cloud offers Doha (Qatar) and Dammam (Saudi Arabia, under Google’s access rules).'],
     ['System', 'Ubuntu 24.04 LTS, Docker and a PostgreSQL 16 database in its own container.'],

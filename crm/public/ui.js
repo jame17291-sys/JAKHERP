@@ -145,7 +145,7 @@ export function toast(message, kind = 'ok') {
 
 // ---- Forms in dialogs ------------------------------------------------------------
 // field: { name, label, type, options, required, help, placeholder, rows, wide, min, max, step, section }
-// types: text email tel url textarea select date datetime number money checkbox
+// types: text email tel url textarea select date datetime number money checkbox file (accept)
 function options(list) {
   return Array.isArray(list) ? list : Object.entries(list || {});
 }
@@ -164,6 +164,8 @@ function renderField(field, values) {
     control = html`<select ${common}>${field.required && !field.blank ? '' : html`<option value="">${field.blank || '—'}</option>`}${options(field.options).map(([key, label]) => html`<option value="${key}" ${String(key) === String(value) ? raw('selected') : ''}>${label}</option>`)}</select>`;
   } else if (field.type === 'checkbox') {
     return html`<label class="check ${field.wide ? 'wide' : ''}"><input type="checkbox" id="${id}" name="${field.name}" ${value ? raw('checked') : ''}> <span>${field.label}</span></label>`;
+  } else if (field.type === 'file') {
+    control = html`<input type="file" ${common} accept="${field.accept}">`;
   } else {
     const type = { money: 'text', datetime: 'datetime-local', number: 'number' }[field.type] || field.type || 'text';
     const extra = field.type === 'money' ? raw('inputmode="decimal" autocomplete="off"') : field.type === 'number' ? html`inputmode="numeric" min="${field.min ?? ''}" max="${field.max ?? ''}" step="${field.step || 1}"` : '';
@@ -180,6 +182,7 @@ function readField(form, field) {
   const element = form.elements[field.name];
   if (!element) return undefined;
   if (field.type === 'checkbox') return element.checked;
+  if (field.type === 'file') return element.files[0] || null;
   const value = element.value.trim();
   if (field.type === 'money') return value === '' ? null : inputToCents(value);
   if (field.type === 'number') return value === '' ? null : Number(value);
@@ -281,6 +284,7 @@ const ICONS = {
   link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
   download: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>',
   quote: '<path d="M7 3h7.5L19 7.5V21H7z"/><path d="M14 3v5h5"/><path d="M10 12.5h6M10 16.5h6"/><path d="M4 7v14h2"/>',
+  folder: '<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2.2 2.5h8.3A1.5 1.5 0 0 1 21 9v8.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/>',
   print: '<path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',
   chart: '<path d="M4 20V4"/><path d="M4 20h16"/><rect x="7.5" y="11" width="3" height="6" rx=".8"/><rect x="12.5" y="7" width="3" height="10" rx=".8"/><rect x="17.5" y="13" width="2.5" height="4" rx=".8"/>',
   logout: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/>',

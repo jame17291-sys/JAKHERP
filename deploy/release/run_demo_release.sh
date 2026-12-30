@@ -10,6 +10,8 @@
 #   bash deploy/release/run_demo_release.sh accept RUN      your answers from the preview: go live
 #   bash deploy/release/run_demo_release.sh reject RUN      put everything back now
 #   bash deploy/release/run_demo_release.sh status RUN
+#   bash deploy/release/run_demo_release.sh leftovers       what earlier releases left on the server (read-only)
+#   bash deploy/release/run_demo_release.sh clean CODE      remove exactly the list that leftovers printed
 #
 # The server is named in ~/.jakh-demo-release/server.env, which stays in Cloud Shell and never
 # in Git:  JAKH_DEMO_VM=<account>@<instance>  JAKH_DEMO_ZONE=<zone>  JAKH_DEMO_PROJECT=<project>
@@ -121,6 +123,18 @@ case "$mode" in
     on_server "$mode" --run "$run" --image "$(current_image)" --commit "$commit"
     if [[ "$mode" == rehearse ]]; then echo "Rehearsed run $run. When you are ready: start $run"; fi
     ;;
+  leftovers|clean)
+    code=${2:-}
+    [[ "$mode" == leftovers || "$code" =~ ^[0-9a-f]{12}$ ]] || { echo 'Give the code that leftovers printed.' >&2; exit 2; }
+    connect
+    # Only the two files it needs, in a folder of their own that goes again: no release has to be shipped.
+    git -C "$checkout" archive --format=tar "$commit" deploy/release/demo_release.py deploy/cleanup/demo_leftovers.py \
+      | remote sudo -n sh -c 'set -e
+        t=$(mktemp -d)
+        trap "rm -rf \"$t\"" EXIT
+        tar -x --no-same-owner -C "$t"
+        python3 -IB "$t/deploy/cleanup/demo_leftovers.py" "$@"' sh "$mode" ${code:+"$code"}
+    ;;
   start)
     need_run "${2:-}"; run=$2
     hm=$(date -u +%H%M)
@@ -183,7 +197,7 @@ PYACCEPT
     printf 'FAIL\n' | on_server decide --run "$run"
     ;;
   *)
-    sed -n '2,13p' "$0"
+    sed -n '2,15p' "$0"
     exit 2
     ;;
 esac
