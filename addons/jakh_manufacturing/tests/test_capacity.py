@@ -1,5 +1,6 @@
 """Shifts, stoppages, moved work and the weekly load."""
 from datetime import timedelta
+from freezegun import freeze_time
 from odoo import Command, fields
 from odoo.exceptions import AccessError
 from odoo.tests import tagged
@@ -103,6 +104,21 @@ class TestCapacity(PartCase):
         self.refuse(stoppage.with_user(self.manager).unlink, AccessError)
         cast.button_start()
         self.assertEqual(cast.state, 'progress')
+
+    def test_downtime_counts_its_own_hours(self):
+        """A stoppage blocks the calendar of its centre. Its own hours still count as downtime, a night does not."""
+        self.shifts(self.casting, (6, 14))
+        with freeze_time('2026-12-16 06:00:00'):  # ten in the morning in Dubai
+            stoppage = self.stop(self.casting)
+        with freeze_time('2026-12-16 09:00:00'):
+            stoppage.with_user(self.manager).action_end()
+        self.assertAlmostEqual(stoppage.sudo().timer_id.duration, 180, 0)
+        with freeze_time('2026-12-16 09:30:00'):
+            longer = self.stop(self.casting)
+        with freeze_time('2026-12-17 03:00:00'):  # half an hour left on the first day, one hour on the second
+            longer.with_user(self.manager).action_end()
+        self.assertAlmostEqual(longer.sudo().timer_id.duration, 90, 0)
+        self.assertEqual(longer.sudo().leave_id.date_to, longer.ended_on)
 
     def test_longer_stoppage_moves_work_again(self):
         for centre in (self.casting, self.crane):

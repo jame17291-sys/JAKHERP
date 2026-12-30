@@ -68,6 +68,10 @@ DASHBOARD_TEMPLATES = {
 } | {PurePosixPath('addons/jakh_resources/data/dashboards/D3.osheet.json')}
 # Authored bilingual product documentation; never customer records or exports.
 DOCUMENTATION_SOURCES = {PurePosixPath('addons/jakh_core/data/documentation') / name for name in ('handbook.json', 'roles.json', 'tasks.json')}
+# The manual: one file for each area, and its silent clips of the invented sample company (owner's request, 30 December
+# 2026). tests/test_manual.py checks that each clip belongs to a page and what everything weighs.
+MANUAL_SOURCES = PurePosixPath('addons/jakh_core/data/documentation/manual')
+MANUAL_CLIPS = PurePosixPath('addons/jakh_core/static/documentation/manual')
 
 # Patterns are deliberately high confidence. Report categories and paths only.
 SECRET_PATTERNS = [
@@ -135,7 +139,8 @@ def path_rejection(path, *, directory=False):
         return 'excluded-runtime-or-private-path'
     if 'data' in lower and not (len(parts) >= 3 and parts[0] == 'addons' and parts[2] == 'data'
                                 and (directory or relative.suffix in {'.xml', '.csv'} or relative in DASHBOARD_TEMPLATES
-                                     or relative in DOCUMENTATION_SOURCES)):
+                                     or relative in DOCUMENTATION_SOURCES
+                                     or (relative.parent == MANUAL_SOURCES and relative.suffix == '.json'))):
         return 'excluded-runtime-data'
     name = parts[-1]
     if name.lower() in PRIVATE_NAMES or relative.suffix.lower() in PRIVATE_SUFFIXES:
@@ -154,6 +159,8 @@ def path_rejection(path, *, directory=False):
     if (relative.parent == PurePosixPath('deploy/rtlcss/vendor') and name in VENDOR_ARCHIVES):
         return None
     if name in SPECIAL_SOURCE_NAMES or name.endswith(('.conf.example', '.conf.template')):
+        return None
+    if relative.parent == MANUAL_CLIPS and re.fullmatch(r'clip-[a-z0-9-]+-(?:en|ar)\.webm', name):
         return None
     if relative.suffix.lower() not in SOURCE_SUFFIXES:
         return 'unreviewed-file-type'

@@ -1,0 +1,1240 @@
+[
+ {
+  "key": "mrp-orders",
+  "menu": "mrp.menu_mrp_production_action",
+  "article": "workshop-methods",
+  "person": "production_manager",
+  "tasks": [
+   "workshop-work"
+  ],
+  "related": [
+   "mrp-work-orders",
+   "mrp-boms",
+   "releases",
+   "workshop-screen"
+  ],
+  "purpose": [
+   "Every order to make something, for a project or for stock. An order uses components and brings finished units into the store.",
+   "كل أمر لصنع شيء، لمشروع أو للمخزون. يستهلك الأمر المكونات ويُدخل الوحدات المنتهية إلى المخزن."
+  ],
+  "when": [
+   "To start an order for stock, to see what the workshop is making, and to finish an order.",
+   "لبدء أمر للمخزون، ومعرفة ما تصنعه الورشة، وإنهاء أمر."
+  ],
+  "setup": [
+   [
+    "The product needs a bill of materials. See {menu:mrp.menu_mrp_bom_form_action}.",
+    "يحتاج المنتج إلى قائمة مواد. انظر {menu:mrp.menu_mrp_bom_form_action}."
+   ],
+   [
+    "Units for a project start from a fabrication release, not here.",
+    "تبدأ وحدات المشاريع من إذن تصنيع وليس من هنا."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find an order",
+     "اعثر على أمر"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} to make something for stock.",
+      "اضغط {} لصنع شيء للمخزون."
+     ],
+     [
+      "search:",
+      "Type a product or order number to find an order.",
+      "اكتب منتجًا أو رقم أمر للعثور عليه."
+     ],
+     [
+      "row:0",
+      "Press a row to open the order.",
+      "اضغط سطرًا لفتح الأمر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Start an order for stock",
+     "ابدأ أمرًا للمخزون"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:product_id",
+      [
+       "Precast kerb 900 mm",
+       "Precast kerb 900 mm"
+      ],
+      true
+     ]
+    ],
+    "steps": [
+     [
+      "field:product_id",
+      "Choose the {}. Its materials and steps are filled in.",
+      "اختر {}، فتُملأ المواد والخطوات."
+     ],
+     [
+      "field:product_qty",
+      "Enter how many units you need.",
+      "أدخل عدد الوحدات المطلوبة."
+     ],
+     [
+      "field:date_start",
+      "Choose when work begins in {}.",
+      "اختر وقت بدء العمل في {}."
+     ],
+     [
+      "tab:components",
+      "Check in {} that all material is there.",
+      "تحقق في {} من توفر كل المواد."
+     ],
+     [
+      "button:action_confirm",
+      "Press {}. The workshop now sees the order.",
+      "اضغط {}، فترى الورشة الأمر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Finish an order",
+     "أنهِ أمرًا"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "progress"
+     ],
+     [
+      "product_id.default_code",
+      "=",
+      "WP-GATE"
+     ]
+    ],
+    "steps": [
+     [
+      "field:lot_producing_ids",
+      "{} is the number that the finished units get.",
+      "{} هو الرقم الذي تأخذه الوحدات المنتهية."
+     ],
+     [
+      "tab:operations",
+      "{} shows which steps are finished.",
+      "تعرض {} الخطوات المنتهية."
+     ],
+     [
+      "button:button_mark_done",
+      "When all steps are finished, press {}.",
+      "عند انتهاء كل الخطوات اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Order JSD/MO/00016 made 3 steel gates. Each gate uses 2 bars of hollow section and 2 hinges, so 6 bars and 6 hinges left the store. Three gates came in, each valued at its materials plus the recorded hours.",
+   "صنع الأمر JSD/MO/00016 ثلاث بوابات حديد. تستخدم كل بوابة قضيبين من المقطع المجوف ومفصلتين، فخرج من المخزن 6 قضبان و6 مفصلات. ودخلت ثلاث بوابات بقيمة موادها مع الساعات المسجلة."
+  ],
+  "after": [
+   "Finished units are in stock and can be delivered, once their quality check is passed.",
+   "تصبح الوحدات المنتهية في المخزون ويمكن تسليمها بعد اجتياز فحص الجودة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The design is not approved yet",
+     "التصميم غير معتمد بعد"
+    ],
+    [
+     "Ask the technical office to approve it on {menu:jakh_manufacturing.menu_designs}.",
+     "اطلب من المكتب الفني اعتماده في {menu:jakh_manufacturing.menu_designs}."
+    ]
+   ],
+   [
+    [
+     "Material is missing",
+     "المواد ناقصة"
+    ],
+    [
+     "Look at the components tab. Order what is missing, or start with a smaller quantity.",
+     "انظر تبويب المكونات. اطلب الناقص أو ابدأ بكمية أقل."
+    ]
+   ],
+   [
+    [
+     "Fewer units were made than planned",
+     "صُنعت وحدات أقل من المخطط"
+    ],
+    [
+     "Enter the real number before you finish. The ERP asks whether to keep an order open for the rest.",
+     "أدخل العدد الفعلي قبل الإنهاء. يسألك النظام هل تبقي أمرًا مفتوحًا للباقي."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Component",
+     "المكوّن"
+    ],
+    [
+     "A material or part that is used up in the order.",
+     "مادة أو جزء يُستهلك في الأمر."
+    ]
+   ],
+   [
+    [
+     "Backorder",
+     "أمر متبقٍ"
+    ],
+    [
+     "A new order for the units that were not made yet.",
+     "أمر جديد للوحدات التي لم تُصنع بعد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mrp-work-orders",
+  "menu": "mrp.menu_mrp_workorder_todo",
+  "article": "workshop-screen",
+  "person": "production_manager",
+  "tasks": [
+   "workshop-work"
+  ],
+  "related": [
+   "mrp-orders",
+   "workshop-screen",
+   "mrp-workcenters"
+  ],
+  "purpose": [
+   "The single work steps of all orders, such as cutting or welding, with their machine and time.",
+   "خطوات العمل المفردة لكل الأوامر، مثل القص أو اللحام، مع آلتها ووقتها."
+  ],
+  "when": [
+   "When you plan the day for each machine. Operators use the Workshop screen instead.",
+   "عند تخطيط يوم كل آلة. أما المشغلون فيستخدمون شاشة الورشة."
+  ],
+  "setup": [
+   [
+    "This menu appears when work orders are turned on in {menu:mrp.menu_mrp_config}.",
+    "تظهر هذه القائمة عند تفعيل أوامر العمل في {menu:mrp.menu_mrp_config}."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the steps to do",
+     "اعرف الخطوات المطلوبة"
+    ],
+    "steps": [
+     [
+      "column:workcenter_id",
+      "{} is the machine or work place.",
+      "{} هو الآلة أو مكان العمل."
+     ],
+     [
+      "column:product_id",
+      "{} is what the step works on.",
+      "{} هو ما تعمل عليه الخطوة."
+     ],
+     [
+      "column:duration_expected",
+      "Compare {} with the time already used.",
+      "قارن {} بالوقت المستخدم."
+     ],
+     [
+      "row:0",
+      "Press a row to open the step.",
+      "اضغط سطرًا لفتح الخطوة."
+     ]
+    ],
+    "width": 1800
+   },
+   {
+    "title": [
+     "Read one step",
+     "اقرأ خطوة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "progress"
+     ]
+    ],
+    "order": "id desc",
+    "steps": [
+     [
+      "field:workcenter_id",
+      "The step is done at this {}.",
+      "تُنفذ الخطوة في {} هذا."
+     ],
+     [
+      "field:duration_expected",
+      "{} comes from the bill of materials.",
+      "تأتي {} من قائمة المواد."
+     ],
+     [
+      "tab:time_tracking",
+      "{} lists who worked, from when to when.",
+      "يعرض {} من عمل ومن متى إلى متى."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Order JSD/MO/00017 for five gates has two steps. Cut to length is finished at the saw. Weld the frame is running at the welding bay, planned at 60 minutes for each gate.",
+   "لأمر البوابات الخمس JSD/MO/00017 خطوتان. انتهى القص في المنشار، ولحام الإطار جارٍ في قسم اللحام بتقدير 60 دقيقة لكل بوابة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A step cannot start",
+     "لا يمكن بدء خطوة"
+    ],
+    [
+     "The step before it is not finished, its mould was not chosen, or the machine is stopped.",
+     "لم تنته الخطوة السابقة، أو لم يُختر القالب، أو الآلة متوقفة."
+    ]
+   ],
+   [
+    [
+     "The recorded time is wrong",
+     "الوقت المسجل خاطئ"
+    ],
+    [
+     "Correct the line in the time tab, or delete it and add the right one. The cost of the unit follows.",
+     "صحح السطر في تبويب الوقت، أو احذفه وأضف الصحيح. وتتبعه تكلفة الوحدة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mrp-unbuild",
+  "menu": "mrp.menu_mrp_unbuild",
+  "article": "fabrication-losses",
+  "person": "production_manager",
+  "related": [
+   "reversed-production",
+   "mrp-orders",
+   "mrp-scrap"
+  ],
+  "purpose": [
+   "Takes a finished stock unit apart, so that its components can be used again.",
+   "يفكك وحدة منتهية من المخزون لاستخدام مكوناتها من جديد."
+  ],
+  "when": [
+   "When a unit made for stock is not needed and its parts are good.",
+   "عندما لا تكون وحدة مصنوعة للمخزون مطلوبة وأجزاؤها سليمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See units that were taken apart",
+     "اطلع على الوحدات المفككة"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} to take a unit apart.",
+      "اضغط {} لتفكيك وحدة."
+     ],
+     [
+      "row:0",
+      "Press a row to read an earlier one.",
+      "اضغط سطرًا لقراءة عملية سابقة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Take a unit apart",
+     "فكك وحدة"
+    ],
+    "new": true,
+    "steps": [
+     [
+      "field:product_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:mo_id",
+      "Choose the {} that made it. The same components come back.",
+      "اختر {} الذي صنعها، فتعود المكونات نفسها."
+     ],
+     [
+      "field:product_qty",
+      "Enter how many units you take apart.",
+      "أدخل عدد الوحدات التي تفككها."
+     ],
+     [
+      "button:action_validate",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Two copings of batch CP-C were taken apart. One bag of concrete mix and four dowels went back to the store: half a bag and two dowels for each coping.",
+   "فُككت قطعتا تتويج من الدفعة CP-C. عاد إلى المخزن كيس خلطة خرسانة وأربعة أوتاد: نصف كيس ووتدان لكل قطعة."
+  ],
+  "after": [
+   "The unit leaves the store and its components enter it. Working hours do not come back.",
+   "تخرج الوحدة من المخزن وتدخل مكوناتها إليه. أما ساعات العمل فلا تعود."
+  ],
+  "mistakes": [
+   [
+    [
+     "The unit belongs to a project batch",
+     "الوحدة تخص دفعة مشروع"
+    ],
+    [
+     "Open the batch and press Reverse production. A second person decides there.",
+     "افتح الدفعة واضغط عكس الإنتاج، فيقرر شخص ثانٍ هناك."
+    ]
+   ],
+   [
+    [
+     "Not enough units in stock",
+     "لا توجد وحدات كافية في المخزون"
+    ],
+    [
+     "Check the lot and where it is stored.",
+     "تحقق من رقم الدفعة ومكان تخزينها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mrp-scrap",
+  "menu": "mrp.menu_mrp_scrap",
+  "article": "fabrication-losses",
+  "person": "production_manager",
+  "related": [
+   "scrap-records",
+   "waste-transfers"
+  ],
+  "purpose": [
+   "The list of goods that were thrown away, with quantity, place and date.",
+   "قائمة البضاعة التي أُتلفت مع الكمية والمكان والتاريخ."
+  ],
+  "when": [
+   "To record broken stock that belongs to no project batch, and to look back at what was scrapped.",
+   "لتسجيل مخزون مكسور لا يخص دفعة مشروع، وللرجوع إلى ما أُتلف."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Look at what was scrapped",
+     "اطلع على ما أُتلف"
+    ],
+    "steps": [
+     [
+      "column:product_id",
+      "{} and {column:quantity} show what is gone.",
+      "يبين {} و{column:quantity} ما خرج."
+     ],
+     [
+      "column:location_id",
+      "{} is where the goods were taken from.",
+      "{} هو المكان الذي أُخذت منه البضاعة."
+     ],
+     [
+      "row:0",
+      "Press a row for the details.",
+      "اضغط سطرًا للتفاصيل."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Two wall panels of batch WP-A appear here after Finance approved their scrap record. The store has two panels less, and the value left the stock account.",
+   "يظهر هنا لوحا جدار من الدفعة WP-A بعد أن اعتمدت المالية سجل إتلافهما. نقص المخزن لوحين وخرجت القيمة من حساب المخزون."
+  ],
+  "mistakes": [
+   [
+    [
+     "Record this scrap from its fabrication batch",
+     "سجّل هذا الإتلاف من دفعة التصنيع"
+    ],
+    [
+     "Goods of a project batch need a second person. Use {menu:jakh_manufacturing.menu_scraps}.",
+     "تحتاج بضاعة دفعة المشروع إلى شخص ثانٍ. استخدم {menu:jakh_manufacturing.menu_scraps}."
+    ]
+   ],
+   [
+    [
+     "Something was scrapped by mistake",
+     "أُتلف شيء بالخطأ"
+    ],
+    [
+     "Ask the storekeeper to bring it back with a stock count and a note.",
+     "اطلب من أمين المخزن إعادته عبر جرد مع ملاحظة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mrp-products",
+  "menu": "mrp.menu_mrp_product_form",
+  "article": "products",
+  "person": "production_manager",
+  "related": [
+   "mrp-boms",
+   "mrp-lots"
+  ],
+  "purpose": [
+   "The cards of everything you make, buy or use, with price, stock and tracking.",
+   "بطاقات كل ما تصنعه أو تشتريه أو تستخدمه مع السعر والمخزون والتتبع."
+  ],
+  "when": [
+   "Before the first order of a new product, and when a price or name changes.",
+   "قبل أول أمر لمنتج جديد، وعند تغيير سعر أو اسم."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a product",
+     "اعثر على منتج"
+    ],
+    "steps": [
+     [
+      "search:",
+      "Type a name or number.",
+      "اكتب اسمًا أو رقمًا."
+     ],
+     [
+      "row:0",
+      "Press a card to open it.",
+      "اضغط بطاقة لفتحها."
+     ]
+    ],
+    "tip": [
+     "Products are added by the people who manage products, such as the inventory manager. Ask them for a new one.",
+     "يضيف المنتجات من يدير المنتجات، مثل مدير المخزون. اطلب منه المنتج الجديد."
+    ]
+   },
+   {
+    "title": [
+     "Read a product card",
+     "اقرأ بطاقة منتج"
+    ],
+    "domain": [
+     [
+      "default_code",
+      "=",
+      "WP-GATE"
+     ]
+    ],
+    "steps": [
+     [
+      "field:type",
+      "{} decides whether stock is counted.",
+      "يحدد {} هل يُحتسب المخزون."
+     ],
+     [
+      "field:store_by",
+      "With {} by lots, every unit can be traced later.",
+      "مع {} بالدفعات يمكن تتبع كل وحدة لاحقًا."
+     ],
+     [
+      "field:list_price",
+      "{} is what customers pay.",
+      "{} هو ما يدفعه العملاء."
+     ],
+     [
+      "field:standard_price",
+      "{} follows your purchases and production.",
+      "تتبع {} مشترياتك وإنتاجك."
+     ],
+     [
+      "field:default_code",
+      "{} is your own number.",
+      "{} هو رقمك الخاص."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The steel pedestrian gate has the number WP-GATE and a sales price of AED 2,400.00. It is tracked by lot, so a complaint leads back to the steel it was made from.",
+   "تحمل بوابة المشاة الحديدية الرقم WP-GATE وسعر بيعها 2,400.00 درهم. وتُتتبع بالدفعات، فتقود أي شكوى إلى الحديد الذي صُنعت منه."
+  ],
+  "mistakes": [
+   [
+    [
+     "The product was added twice",
+     "أُضيف المنتج مرتين"
+    ],
+    [
+     "Search before you add. Turn the second card off instead of deleting it.",
+     "ابحث قبل الإضافة. أوقف البطاقة الثانية بدلًا من حذفها."
+    ]
+   ],
+   [
+    [
+     "Tracking cannot be changed",
+     "لا يمكن تغيير التتبع"
+    ],
+    [
+     "There is stock or a movement already. Make a new product with the right tracking.",
+     "يوجد مخزون أو حركة بالفعل. أنشئ منتجًا جديدًا بالتتبع الصحيح."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mrp-boms",
+  "menu": "mrp.menu_mrp_bom_form_action",
+  "article": "workshop-methods",
+  "person": "production_manager",
+  "related": [
+   "standard-designs",
+   "mrp-operations",
+   "mrp-orders",
+   "releases"
+  ],
+  "purpose": [
+   "The recipe of a product: its materials, work steps and minutes.",
+   "وصفة المنتج: مواده وخطوات عمله ودقائقها."
+  ],
+  "when": [
+   "Before a product is made for the first time, and for every new revision.",
+   "قبل صنع المنتج لأول مرة، ولكل إصدار جديد."
+  ],
+  "setup": [
+   [
+    "Add the materials as products, and the machines as work centres.",
+    "أضف المواد كمنتجات والآلات كمراكز عمل."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a recipe",
+     "اعثر على وصفة"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} for a new recipe.",
+      "اضغط {} لوصفة جديدة."
+     ],
+     [
+      "column:code",
+      "{} tells revisions apart.",
+      "يميز {} بين الإصدارات."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط سطرًا لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read or write a recipe",
+     "اقرأ وصفة أو اكتبها"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "GATE-R1"
+     ]
+    ],
+    "steps": [
+     [
+      "field:product_tmpl_id",
+      "{} is what you make.",
+      "{} هو ما تصنعه."
+     ],
+     [
+      "field:product_qty",
+      "All numbers below are for this {}.",
+      "كل الأرقام أدناه لهذه {}."
+     ],
+     [
+      "field:jakh_method",
+      "Choose in {} for whom the product is made.",
+      "اختر في {} لمن يُصنع المنتج."
+     ],
+     [
+      "tab:components",
+      "List the material in {}.",
+      "اذكر المواد في {}."
+     ],
+     [
+      "tab:operations",
+      "List the steps, machines and minutes in {}.",
+      "اذكر الخطوات والآلات والدقائق في {}."
+     ],
+     [
+      "tab:by_products",
+      "Add in {} what else comes out, such as offcuts.",
+      "أضف في {} ما ينتج أيضًا، مثل القطع المتبقية."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Recipe GATE-R1 makes one gate: 2 bars of hollow section, 2 hinges, 15 minutes at the saw and 60 minutes at the welding bay. The saw costs AED 75 an hour and the welding bay AED 110, so the work costs AED 18.75 + 110.00 = AED 128.75.",
+   "تصنع الوصفة GATE-R1 بوابة واحدة: قضيبان من المقطع المجوف ومفصلتان و15 دقيقة على المنشار و60 دقيقة في قسم اللحام. تكلف ساعة المنشار 75 درهمًا وساعة اللحام 110 دراهم، فتكلفة العمل 18.75 + 110.00 = 128.75 درهمًا."
+  ],
+  "after": [
+   "New orders fill in materials and steps from here. Orders that are open keep what they have.",
+   "تأخذ الأوامر الجديدة المواد والخطوات من هنا. وتحتفظ الأوامر المفتوحة بما لديها."
+  ],
+  "mistakes": [
+   [
+    [
+     "This revision is frozen",
+     "هذا الإصدار مجمّد"
+    ],
+    [
+     "An approved batch uses it. Copy the recipe, give it a new number and request a change on the batch.",
+     "تستخدمه دفعة معتمدة. انسخ الوصفة وأعطها رقمًا جديدًا واطلب تغييرًا على الدفعة."
+    ]
+   ],
+   [
+    [
+     "The cost of the product looks wrong",
+     "تبدو تكلفة المنتج خاطئة"
+    ],
+    [
+     "Check the minutes and the hourly cost of each machine first, then the price of the material.",
+     "تحقق أولًا من الدقائق وتكلفة الساعة لكل آلة، ثم من سعر المواد."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Bill of materials",
+     "قائمة المواد"
+    ],
+    [
+     "The recipe. People also say BoM.",
+     "الوصفة، وتُختصر أحيانًا إلى BoM."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mrp-lots",
+  "menu": "mrp.menu_mrp_traceability",
+  "article": "material-traceability",
+  "person": "production_manager",
+  "related": [
+   "lot-numbers",
+   "supplier-recalls",
+   "mrp-products"
+  ],
+  "purpose": [
+   "Every lot and serial number, with how much is left and where it went.",
+   "كل رقم دفعة ورقم تسلسلي مع المتبقي منه ووجهته."
+  ],
+  "when": [
+   "When a customer complains, a supplier warns you, or you must prove which material was used.",
+   "عند شكوى عميل أو تحذير مورد أو الحاجة إلى إثبات المادة المستخدمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a lot",
+     "اعثر على دفعة"
+    ],
+    "click": [],
+    "steps": [
+     [
+      "search:",
+      "Type the number from the label.",
+      "اكتب الرقم من الملصق."
+     ],
+     [
+      "row:0",
+      "Press a row to open the lot.",
+      "اضغط سطرًا لفتح الدفعة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Follow a lot",
+     "تتبع دفعة"
+    ],
+    "domain": [
+     [
+      "name",
+      "like",
+      "WP-A"
+     ]
+    ],
+    "steps": [
+     [
+      "field:name",
+      "This is the number on the label.",
+      "هذا هو الرقم على الملصق."
+     ],
+     [
+      "field:product_id",
+      "{} is what the lot contains.",
+      "{} هو محتوى الدفعة."
+     ],
+     [
+      "field:product_qty",
+      "{} is what is still in stock.",
+      "{} هي الموجودة في المخزون."
+     ],
+     [
+      "css:.oe_stat_button:has([data-icon=arrow_upward]), .oe_stat_button:nth-last-child(1)",
+      "Press {} to see where the lot came from and where it went.",
+      "اضغط {} لمعرفة مصدر الدفعة ووجهتها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A panel on site carries a label that starts with WP-A. The lot leads to order JSD/MO/00001, and from there to the lots of mesh and lifting inserts that were used.",
+   "يحمل لوح في الموقع ملصقًا يبدأ بـ WP-A. تقود الدفعة إلى الأمر JSD/MO/00001 ومنه إلى دفعات الشبك وقطع الرفع المستخدمة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The number cannot be found",
+     "لا يمكن العثور على الرقم"
+    ],
+    [
+     "Look for a longer number: units of one order can end in -001 and -002. A split lot also has a new number.",
+     "ابحث عن رقم أطول، فقد تنتهي وحدات الأمر الواحد بـ -001 و-002. وللدفعة المقسومة رقم جديد أيضًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mrp-work-order-report",
+  "menu": "mrp.menu_mrp_work_order_report",
+  "article": "fabrication-capacity",
+  "person": "production_manager",
+  "related": [
+   "mrp-work-orders",
+   "mrp-effectiveness",
+   "workshop-capacity"
+  ],
+  "purpose": [
+   "Adds up the work steps, so that you can compare planned and real minutes.",
+   "يجمع خطوات العمل لتقارن الدقائق المخططة بالفعلية."
+  ],
+  "when": [
+   "Once a month, to see whether the minutes in your recipes are right.",
+   "مرة في الشهر، لمعرفة صحة الدقائق في وصفاتك."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the chart",
+     "اقرأ الرسم"
+    ],
+    "steps": [
+     [
+      "css:.o_graph_renderer",
+      "Each bar adds up the minutes of one work centre.",
+      "يجمع كل عمود دقائق مركز عمل واحد."
+     ],
+     [
+      "css:.o_view_controller .btn-primary.dropdown-toggle",
+      "Choose here what is added up.",
+      "اختر هنا ما يُجمع."
+     ],
+     [
+      "view:pivot",
+      "Press {} for a table with rows and columns.",
+      "اضغط {} لجدول بصفوف وأعمدة."
+     ]
+    ],
+    "height": 820
+   }
+  ],
+  "example": [
+   "Cutting one gate is planned at 15 minutes. If the report shows 20 minutes for most orders, change the recipe to 20. Dates and prices then become honest.",
+   "خُطط لقص البوابة 15 دقيقة. إذا أظهر التقرير 20 دقيقة لمعظم الأوامر فغيّر الوصفة إلى 20، فتصبح المواعيد والأسعار واقعية."
+  ],
+  "mistakes": [
+   [
+    [
+     "The real minutes are zero",
+     "الدقائق الفعلية صفر"
+    ],
+    [
+     "Nobody pressed Start on the Workshop screen. Without recorded time there is nothing to compare.",
+     "لم يضغط أحد ابدأ في شاشة الورشة. وبدون وقت مسجل لا شيء للمقارنة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mrp-effectiveness",
+  "menu": "mrp.menu_mrp_workcenter_productivity_report",
+  "article": "fabrication-capacity",
+  "person": "production_manager",
+  "related": [
+   "stoppages",
+   "workshop-capacity",
+   "mrp-workcenters"
+  ],
+  "purpose": [
+   "Shows how each work centre spends its time: working, or standing still, and why.",
+   "يعرض كيف يقضي كل مركز عمل وقته: في العمل أو في التوقف، والسبب."
+  ],
+  "when": [
+   "When you want to know which machine loses the most hours.",
+   "عندما تريد معرفة الآلة التي تفقد أكثر الساعات."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See where time goes",
+     "اعرف أين يذهب الوقت"
+    ],
+    "steps": [
+     [
+      "css:.o_graph_renderer",
+      "Each colour is a reason. The largest one is worth attention first.",
+      "كل لون يمثل سببًا. والأكبر يستحق الاهتمام أولًا."
+     ],
+     [
+      "view:list",
+      "Press {} to see every single entry.",
+      "اضغط {} لرؤية كل تسجيل."
+     ]
+    ],
+    "height": 820
+   }
+  ],
+  "example": [
+   "In the sample company the casting bed worked 990 minutes and stood still for 120 minutes while a vibrator was repaired. The welding bay worked 240 minutes and lost 180 to a jammed wire feeder. So the welding bay lost the larger share, and a spare wire feeder may be cheaper than the lost hours.",
+   "في شركة العينة عمل سرير الصب 990 دقيقة وتوقف 120 دقيقة أثناء إصلاح الهزاز. وعمل قسم اللحام 240 دقيقة وفقد 180 دقيقة بسبب تعطل مغذية السلك. لذلك فقد قسم اللحام الحصة الأكبر، وقد تكون مغذية احتياطية أرخص من الساعات الضائعة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A stop is missing",
+     "توقف غير موجود"
+    ],
+    [
+     "It was not reported. Ask operators to press Report a stop on the Workshop screen.",
+     "لم يُبلّغ عنه. اطلب من المشغلين الضغط على الإبلاغ عن توقف في شاشة الورشة."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Effectiveness",
+     "الفعالية"
+    ],
+    [
+     "The share of open hours in which a machine makes good units.",
+     "حصة الساعات المتاحة التي تصنع فيها الآلة وحدات سليمة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mrp-settings",
+  "menu": "mrp.menu_mrp_config",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "mrp-workcenters",
+   "mrp-orders"
+  ],
+  "purpose": [
+   "Turns optional parts of manufacturing on or off for the whole company.",
+   "يفعّل أجزاء اختيارية من التصنيع أو يوقفها للشركة كلها."
+  ],
+  "when": [
+   "Once, before the workshop starts. Change it later only with the production manager.",
+   "مرة واحدة قبل بدء الورشة. ولا تغيّره لاحقًا إلا مع مدير الإنتاج."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose what your workshop uses",
+     "اختر ما تستخدمه ورشتك"
+    ],
+    "steps": [
+     [
+      "field:group_mrp_routings",
+      "Turn work orders on to plan steps, machines and minutes.",
+      "فعّل أوامر العمل لتخطيط الخطوات والآلات والدقائق."
+     ],
+     [
+      "field:group_mrp_byproducts",
+      "Turn by-products on to keep offcuts in stock.",
+      "فعّل المنتجات الثانوية لحفظ القطع المتبقية في المخزون."
+     ],
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Press {}. The page reloads.",
+      "اضغط {}، فتُحمّل الصفحة من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has work orders on, because casting, cutting and welding are timed. By-products are on, so that steel offcuts can go back to the store.",
+   "أوامر العمل مفعّلة في شركة العينة لأن الصب والقص واللحام تُحتسب بالوقت. والمنتجات الثانوية مفعّلة لتعود قطع الحديد المتبقية إلى المخزن."
+  ],
+  "mistakes": [
+   [
+    [
+     "A menu disappeared",
+     "اختفت قائمة"
+    ],
+    [
+     "An option was turned off. Turn it on again; the records are still there.",
+     "أُوقف خيار ما. فعّله من جديد، فالسجلات ما زالت موجودة."
+    ]
+   ],
+   [
+    [
+     "The page does not open for a manager",
+     "لا تفتح الصفحة لأحد المديرين"
+    ],
+    [
+     "Only an administrator changes settings. Tell them which option you need.",
+     "لا يغير الإعدادات إلا مدير النظام. أخبره بالخيار الذي تحتاجه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mrp-workcenters",
+  "menu": "mrp.menu_view_resource_search_mrp",
+  "article": "fabrication-capacity",
+  "person": "production_manager",
+  "related": [
+   "workshop-capacity",
+   "stoppages",
+   "mrp-operations",
+   "workshop-screen"
+  ],
+  "purpose": [
+   "The machines and work places of your workshop, with their hours and cost.",
+   "آلات ورشتك وأماكن العمل فيها مع ساعاتها وتكلفتها."
+  ],
+  "when": [
+   "When you add a machine, change working hours or review hourly costs.",
+   "عند إضافة آلة أو تغيير ساعات العمل أو مراجعة تكلفة الساعة."
+  ],
+  "setup": [
+   [
+    "This menu appears when work orders are turned on in {menu:mrp.menu_mrp_config}.",
+    "تظهر هذه القائمة عند تفعيل أوامر العمل في {menu:mrp.menu_mrp_config}."
+   ],
+   [
+    "Ask your accountant for the cost of one hour: wages, power and wear.",
+    "اسأل محاسبك عن تكلفة الساعة: الأجور والطاقة والاستهلاك."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See your machines",
+     "اطلع على آلاتك"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} to add a machine or work place.",
+      "اضغط {} لإضافة آلة أو مكان عمل."
+     ],
+     [
+      "column:costs_hour",
+      "{} goes into the cost of every unit.",
+      "تدخل {} في تكلفة كل وحدة."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط سطرًا لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Set up one machine",
+     "جهّز آلة"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "WELD"
+     ]
+    ],
+    "steps": [
+     [
+      "field:name",
+      "Use the {} that people say in the workshop.",
+      "استخدم {} المتداول في الورشة."
+     ],
+     [
+      "field:resource_calendar_id",
+      "{} decide how much can be planned.",
+      "تحدد {} ما يمكن تخطيطه."
+     ],
+     [
+      "field:time_efficiency",
+      "100 in {} means that work takes as long as planned.",
+      "تعني 100 في {} أن العمل يستغرق الوقت المخطط."
+     ],
+     [
+      "field:costs_hour",
+      "Enter the {}.",
+      "أدخل {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The welding bay costs AED 110 an hour. Welding one gate takes 60 minutes, so AED 110 of work go into each gate. At the saw, 15 minutes at AED 75 an hour add AED 18.75.",
+   "تكلف ساعة قسم اللحام 110 دراهم. ويستغرق لحام بوابة واحدة 60 دقيقة، فتدخل 110 دراهم عمل في كل بوابة. وتضيف 15 دقيقة على المنشار بسعر 75 درهمًا للساعة 18.75 درهمًا."
+  ],
+  "after": [
+   "The machine can be chosen in recipes and appears on the Workshop screen. Print its label so that operators can scan it.",
+   "يمكن اختيار الآلة في الوصفات وتظهر على شاشة الورشة. اطبع ملصقها ليمسحه المشغلون."
+  ],
+  "mistakes": [
+   [
+    [
+     "Hours are planned at night",
+     "تُخطط ساعات في الليل"
+    ],
+    [
+     "The working hours or the time zone of the machine are wrong.",
+     "ساعات عمل الآلة أو منطقتها الزمنية خاطئة."
+    ]
+   ],
+   [
+    [
+     "A new hourly cost does not change old units",
+     "تكلفة الساعة الجديدة لا تغير الوحدات السابقة"
+    ],
+    [
+     "That is right. It counts for work recorded from now on.",
+     "هذا صحيح، فهي تسري على العمل المسجل من الآن."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mrp-operations",
+  "menu": "mrp.menu_mrp_routing_action",
+  "article": "workshop-methods",
+  "person": "production_manager",
+  "related": [
+   "mrp-boms",
+   "mrp-workcenters",
+   "tools"
+  ],
+  "purpose": [
+   "The work steps of all recipes in one list, so that you can compare and improve them.",
+   "خطوات العمل في كل الوصفات في قائمة واحدة للمقارنة والتحسين."
+  ],
+  "when": [
+   "When a step changes for many products, for example after buying a faster machine.",
+   "عندما تتغير خطوة لمنتجات كثيرة، مثل شراء آلة أسرع."
+  ],
+  "setup": [
+   [
+    "This menu appears when work orders are turned on in {menu:mrp.menu_mrp_config}.",
+    "تظهر هذه القائمة عند تفعيل أوامر العمل في {menu:mrp.menu_mrp_config}."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a step",
+     "اعثر على خطوة"
+    ],
+    "steps": [
+     [
+      "column:bom_id",
+      "{} is the recipe that uses the step.",
+      "{} هي الوصفة التي تستخدم الخطوة."
+     ],
+     [
+      "column:workcenter_id",
+      "{} is where it is done.",
+      "{} هو مكان التنفيذ."
+     ],
+     [
+      "row:0",
+      "Press a row to open the step.",
+      "اضغط سطرًا لفتح الخطوة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Set the time of a step",
+     "حدد وقت الخطوة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Weld the frame"
+     ]
+    ],
+    "steps": [
+     [
+      "field:name",
+      "Say in {} what is done.",
+      "اذكر في {} ما يُنجز."
+     ],
+     [
+      "field:workcenter_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:time_mode",
+      "Choose in {} whether you enter the minutes or the ERP learns them.",
+      "اختر في {} هل تُدخل الدقائق أم يتعلمها النظام."
+     ],
+     [
+      "field:needs_tool",
+      "Turn on {} if the step cannot be done without one.",
+      "فعّل {} إذا كانت الخطوة لا تُنفذ بدونها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Weld the frame needs a jig. Because the option is on, the operator must choose jig J-01 on the Workshop screen before the clock starts.",
+   "تحتاج خطوة لحام الإطار إلى مثبت. ولأن الخيار مفعّل يجب على المشغّل اختيار المثبت J-01 في شاشة الورشة قبل بدء الوقت."
+  ],
+  "mistakes": [
+   [
+    [
+     "The step cannot be changed",
+     "لا يمكن تغيير الخطوة"
+    ],
+    [
+     "Its recipe is frozen by an approved batch or design. Change the design first, or make a new recipe.",
+     "وصفتها مجمّدة بدفعة أو تصميم معتمد. غيّر التصميم أولًا أو أنشئ وصفة جديدة."
+    ]
+   ]
+  ]
+ }
+]

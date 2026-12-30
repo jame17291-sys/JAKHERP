@@ -1,16 +1,18 @@
-/* Takes the pictures of the step-by-step guides from private copies of the sample company, never from a live system.
+/* Takes the pictures of the step-by-step guides and of the manual from private copies of the sample company, never
+   from a live system.
 
    JAKH_CAPTURE_PASSWORD=... node scripts/capture_tasks.mjs --out <private folder> \
-       --en http://127.0.0.1:18081 --ar http://127.0.0.1:18082 [--only key,key] [--part 0/3]
+       --en http://127.0.0.1:18081 --ar http://127.0.0.1:18082 [--manual] [--no-clips] [--only key,key] [--part 0/3]
 
-   docs/walkthrough/tasks/*.json says for each picture who is signed in, what is open and which control belongs to each
+   docs/walkthrough/tasks/*.json (with --manual: docs/walkthrough/manual/*.json) says for each picture who is signed in, what is open and which control belongs to each
    step. The number of the step is drawn next to that control, and {} in the text of the step becomes the name the
    control really has on the screen, in that language. A guide can therefore not name a button that is not there: the
-   script fails instead. scripts/build_tasks.py writes the result into the application. */
+   script fails instead. scripts/build_tasks.py and scripts/build_manual.py write the result into the application. */
 import {createRequire} from 'node:module';
 import {mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
+import {film} from './capture_clip.mjs';
 
 const arg = (name, fallback) => {
     const at = process.argv.indexOf('--' + name);
@@ -23,20 +25,29 @@ for (const url of Object.values(sides).filter(Boolean)) {
 const password = process.env.JAKH_CAPTURE_PASSWORD;
 if (!password) throw new Error('Set JAKH_CAPTURE_PASSWORD to the password of the private copy.');
 const {chromium} = createRequire(import.meta.url)(process.env.JAKH_PLAYWRIGHT || 'playwright');
-const folder = arg('tasks', 'docs/walkthrough/tasks');
+const manual = process.argv.includes('--manual');
+const folder = arg('tasks', manual ? 'docs/walkthrough/manual' : 'docs/walkthrough/tasks');
+/* The manual is read on large screens: twice the pixels, on a window whose text stays readable. */
+const view = manual ? {width: 1280, height: 1500, scale: 2} : {width: 1440, height: 1500, scale: 1.25};
 const only = arg('only', '').split(',').filter(Boolean);
 const [part, parts] = arg('part', '0/1').split('/').map(Number);
 const out = arg('out');
 mkdirSync(out, {recursive: true});
 const tasks = readdirSync(folder).filter(name => name.endsWith('.json')).sort()
+    .filter(name => !['menus.json', 'screens.json', 'labels.json', 'notes.json', 'left-out.json'].includes(name))
     .flatMap(name => JSON.parse(readFileSync(path.join(folder, name), 'utf8')))
     .filter(task => !only.length || only.includes(task.key));
+if (manual) {
+    // A page of the manual names its menu only; what the menu opens is known from the inventory.
+    const known = new Map(JSON.parse(readFileSync(path.join(folder, 'menus.json'), 'utf8')).map(row => [row.menu, row]));
+    for (const task of tasks) Object.assign(task, {action: known.get(task.menu)?.action, model: known.get(task.menu)?.model});
+}
 const problems = [];
 /* Every text in the source is written as [English, Arabic]; a value that is the same in both is written once. */
 const pick = (value, language) => Array.isArray(value) ? value[language === 'ar' ? 1 : 0] : value;
 
 /* Runs in the page: finds the control a mark names, and the name it shows. */
-const find = ({mark, reveal}) => {
+const find = ({mark, reveal, manual}) => {
     const visible = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== 'hidden';
     const dialogs = [...document.querySelectorAll('.modal .modal-content')].filter(visible);
     const root = dialogs.at(-1) || document.querySelector('.o_action_manager');
@@ -66,8 +77,11 @@ const find = ({mark, reveal}) => {
         const tag = widget && [...root.querySelectorAll('label')].find(node => visible(node) && node.htmlFor
             && widget.querySelector(`[id="${CSS.escape(node.htmlFor)}"]`)) || all(`label[for^="${value}_"], label[for="${value}"]`)[0];
         box = [tag, widget].filter(Boolean);
-        label = text(tag) || widget?.querySelector('[placeholder]')?.placeholder;
-    } else if (kind === 'css') { box = all(value).slice(0, 1); if (!box.length) box = [...document.querySelectorAll(value)].filter(visible).slice(0, 1); }
+        // A field without a printed name, or whose labels are its choices, gets its name from the inventory of the manual.
+        label = (manual && widget?.contains(tag) ? '' : text(tag)) || (manual ? '-' : widget?.querySelector('[placeholder]')?.placeholder);
+    } else if (kind === 'filter') { box = all('.o_searchview_facet').slice(Number(value) || 0, (Number(value) || 0) + 1); label = '-'; }
+    else if (kind === 'view') box = all(`.o_switch_view.o_${value}`).slice(0, 1);
+    else if (kind === 'css') { box = all(value).slice(0, 1); if (!box.length) box = [...document.querySelectorAll(value)].filter(visible).slice(0, 1); }
     else throw new Error('Unknown mark ' + mark);
     if (!box.length) return null;
     // Part of a wide table may be beyond the edge of its frame.
@@ -76,14 +90,23 @@ const find = ({mark, reveal}) => {
             const edge = node.getBoundingClientRect();
             if (getComputedStyle(node).overflowX !== 'visible' && (one.left < edge.left - 3 || one.right > edge.right + 3)) return true; }
         return false; };
-    if (reveal && hidden()) box.at(-1).scrollIntoView({block: 'nearest', inline: 'end'});
+    if (reveal && kind !== 'row' && hidden()) box.at(-1).scrollIntoView({block: 'nearest', inline: 'nearest'});
     const rects = box.map(node => node.getBoundingClientRect());
+    if (kind === 'row') {   // The row of a wide table reaches beyond its frame: mark what can be seen of it.
+        const frame = (box[0].closest('.o_list_renderer') || root).getBoundingClientRect(), one = rects[0];
+        rects[0] = {left: Math.max(one.left, frame.left + 3), right: Math.min(one.right, frame.right - 3), top: one.top, bottom: one.bottom};
+        return {label, hidden: false, ...rects[0]};
+    }
     return {label: label || text(box[0]), hidden: hidden(), left: Math.min(...rects.map(r => r.left)), top: Math.min(...rects.map(r => r.top)),
             right: Math.max(...rects.map(r => r.right)), bottom: Math.max(...rects.map(r => r.bottom))};
 };
 
 async function signIn(browser, base, person, language) {
-    const context = await browser.newContext({timezoneId: 'Asia/Dubai', viewport: {width: 1440, height: 1500}, deviceScaleFactor: 1.25});
+    const context = await browser.newContext({timezoneId: 'Asia/Dubai', viewport: {width: view.width, height: view.height}, deviceScaleFactor: view.scale});
+    // Live notifications are not needed, and each one keeps a connection of the small copy busy until it stops answering.
+    await context.routeWebSocket(/websocket/, () => {});
+    // Lists get the width of the side bar too.
+    if (manual) await context.addInitScript(() => { try { localStorage.setItem('jakh.sidebar.collapsed.v1', 'true'); } catch { /* a page without storage */ } });
     const page = await context.newPage();
     await page.goto(base + '/web/login');
     await page.fill('input[name=login]', person === 'admin' ? person : 'view-as.' + person);
@@ -108,7 +131,7 @@ async function settle(page) {
 
 const marked = async (page, mark, reveal) => {
     for (let round = 0; round < 12; round++) {
-        const found = await page.evaluate(find, {mark, reveal});
+        const found = await page.evaluate(find, {mark, reveal, manual});
         if (found) return found;
         await page.waitForTimeout(250);
     }
@@ -121,21 +144,28 @@ async function press(page, mark) {
     await settle(page);
 }
 
+/* Opens what a picture or a clip starts from: a list, a new record or the first record of a search. */
+async function open(page, base, task, shot) {
+    let record = '';
+    if (shot.domain) {
+        const ids = await page.evaluate(async ([model, domain, order]) => {
+            const answer = await (await fetch(`/web/dataset/call_kw/${model}/search`, {method: 'POST', headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({jsonrpc: '2.0', params: {model, method: 'search', args: [domain], kwargs: {limit: 1, order}}})})).json();
+            if (answer.error) throw new Error(answer.error.data.message); return answer.result;
+        }, [shot.model || task.model, shot.domain, shot.order || 'id']);
+        if (!ids.length) throw new Error('no sample record for ' + JSON.stringify(shot.domain));
+        record = '/' + ids[0];
+    }
+    // A list has many columns: a wider window shows them without scrolling sideways.
+    if (manual) await page.setViewportSize({width: shot.width || (shot.domain || shot.new || shot.captions ? view.width : 1500), height: shot.height || view.height});
+    await page.goto(`${base}/odoo/action-${shot.action || task.action}${shot.new ? '/new' : record}`);
+    await page.waitForSelector('.o_action_manager .o_view_controller, .o_action_manager > .o_action > *, .modal .o_form_view', {timeout: 30000});
+    await settle(page);
+}
+
 async function shoot(page, base, task, number, shot, language, first, results) {
     if (!shot.stay) {
-        let record = '';
-        if (shot.domain) {
-            const ids = await page.evaluate(async ([model, domain, order]) => {
-                const answer = await (await fetch(`/web/dataset/call_kw/${model}/search`, {method: 'POST', headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({jsonrpc: '2.0', params: {model, method: 'search', args: [domain], kwargs: {limit: 1, order}}})})).json();
-                if (answer.error) throw new Error(answer.error.data.message); return answer.result;
-            }, [shot.model, shot.domain, shot.order || 'id']);
-            if (!ids.length) throw new Error('no sample record for ' + JSON.stringify(shot.domain));
-            record = '/' + ids[0];
-        }
-        await page.goto(`${base}/odoo/action-${shot.action}${shot.new ? '/new' : record}`);
-        await page.waitForSelector('.o_action_manager .o_view_controller, .o_action_manager > .o_action > *, .modal .o_form_view', {timeout: 30000});
-        await settle(page);
+        await open(page, base, task, shot);
     }
     if (!shot.fillFirst) for (const step of shot.click || []) await press(page, step);
     for (const [mark, value, choose] of shot.fill || []) {
@@ -155,14 +185,18 @@ async function shoot(page, base, task, number, shot, language, first, results) {
         await page.mouse.wheel(0, spot.top - 250);
         await settle(page);
     }
+    if (manual && !shot.width) {
+        const more = await page.evaluate(() => { const list = document.querySelector('.o_action_manager > .o_action .o_list_renderer'); return list && !document.querySelector('.o_form_view') ? list.scrollWidth - list.clientWidth : 0; });
+        if (more > 2) { await page.setViewportSize({width: Math.min(2100, page.viewportSize().width + more + 20), height: page.viewportSize().height}); await settle(page); }
+    }
     const labels = {}, spots = [];
     for (const [mark] of shot.steps) if (mark) await marked(page, mark, true);
     for (const [at, step] of shot.steps.entries()) {
         const mark = step[0], text = step[language === 'ar' ? 2 : 1];
         if (mark) {
             const spot = await marked(page, mark);
-            if (spot.hidden || spot.top < 0 || spot.bottom > 1500) throw new Error('outside the picture: ' + mark);
-            spots.push({...spot, number: first + at});
+            if (spot.hidden || spot.top < 0 || spot.bottom > view.height) throw new Error('outside the picture: ' + mark);
+            spots.push({...spot, number: first + at, row: mark.startsWith('row')});
             labels[mark] = spot.label;
         }
         for (const [, other] of text.matchAll(/\{([^}]+)\}/g)) labels[other] ??= (await marked(page, other)).label;
@@ -170,7 +204,7 @@ async function shoot(page, base, task, number, shot, language, first, results) {
     }
     const error = await page.evaluate(() => document.querySelector('.o_error_dialog, .o_notification.border-danger')?.innerText?.slice(0, 200));
     if (error) throw new Error(error);
-    await page.mouse.move(0, 1499);
+    await page.mouse.move(0, view.height - 1);
     await page.waitForTimeout(250);
     const clip = await page.evaluate(({spots, keep, full}) => {
         document.activeElement?.blur();
@@ -194,7 +228,7 @@ async function shoot(page, base, task, number, shot, language, first, results) {
             layer.append(frame, badge);
         }
         document.body.append(layer);
-        const last = spots.length ? Math.max(area.top + 240, ...spots.map(spot => spot.bottom + (keep || 60))) : innerHeight;
+        const last = spots.length ? Math.max(area.top + 240, ...spots.map(spot => spot.bottom + (keep || (spot.row ? 220 : 60)))) : innerHeight;
         const pad = dialog ? 16 : 0;
         return {x: Math.max(0, area.left - pad), y: Math.max(0, area.top - pad), width: Math.min(innerWidth, area.width + 2 * pad),
                 height: Math.min(innerHeight, area.bottom + pad, last) - Math.max(0, area.top - pad)};
@@ -226,7 +260,9 @@ await Promise.all(Object.entries(sides).filter(([, base]) => base).map(async ([l
         for (const [index, task] of tasks.entries()) {
             if (index % parts !== part) continue;
             let first = 1;
-            for (const [number, shot] of task.shots.entries()) {
+            const shots = task.clip && !process.argv.includes('--no-clips') ? [...task.shots, {...task.clip, film: true, steps: []}] : task.shots;
+            for (const [number, shot] of shots.entries()) {
+                shot.person ??= task.person;
                 try {
                     if (!people.has(shot.person)) {
                         // An open screen takes memory: keep the last few people signed in, not all of them.
@@ -240,7 +276,8 @@ await Promise.all(Object.entries(sides).filter(([, base]) => base).map(async ([l
                     const {page, paths} = people.get(shot.person);
                     page.setDefaultTimeout(20000);
                     if (paths[task.menu]) menus[task.key] = paths[task.menu];
-                    await shoot(page, base, task, number + 1, shot, language, first, results);
+                    if (shot.film) results.push({task: task.key, shot: 'clip', language, labels: await film({page, base, task, language, out, view, open, press, marked, settle, pick})});
+                    else await shoot(page, base, task, number + 1, shot, language, first, results);
                 } catch (error) {
                     problems.push(`${task.key} ${number + 1} ${language}: ${error.message.split('\n')[0].slice(0, 220)}`);
                     if (process.env.JAKH_CAPTURE_DEBUG) await people.get(shot.person)?.page.screenshot({path: path.join(out, `FAILED-${task.key}-${number + 1}-${language}.png`)}).catch(() => {});
@@ -249,7 +286,7 @@ await Promise.all(Object.entries(sides).filter(([, base]) => base).map(async ([l
             }
             const labels = Object.fromEntries(results.filter(row => row.task === task.key).map(row => [row.shot, row.labels]));
             writeFileSync(path.join(out, `labels-${language}-${task.key}.json`), JSON.stringify({menu: menus[task.key], labels}));
-            if (!menus[task.key]) problems.push(`${task.key} ${language}: the menu ${task.menu} is not there for ${task.shots.map(shot => shot.person)}`);
+            if (!menus[task.key]) problems.push(`${task.key} ${language}: the menu ${task.menu} is not there for ${shots.map(shot => shot.person)}`);
         }
     } catch (error) { problems.push(`${language}: ${error.message.split('\n')[0]}`); }
 }));

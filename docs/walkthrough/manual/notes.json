@@ -1,0 +1,2654 @@
+{
+"*.action_cancel": [
+"Cancels this record. It stays in the list for later reference.",
+"يلغي هذا السجل، ويبقى في القائمة للرجوع إليه."
+],
+"*.action_refuse": [
+"Says no. Write the reason in the decision note first.",
+"يرفض الطلب. اكتب السبب في ملاحظة القرار أولًا."
+],
+"*.action_shortage": [
+"Makes a purchase request for the components that are missing.",
+"ينشئ طلب شراء للمكونات الناقصة."
+],
+"*.active": [
+"Turn it off to hide a record that is no longer used. Its history stays.",
+"أوقفه لإخفاء سجل لم يعد مستخدمًا. ويبقى تاريخه محفوظًا."
+],
+"*.approved_by": [
+"Filled in by the ERP: the person who approved.",
+"يملؤه النظام: الشخص الذي اعتمد."
+],
+"*.barcode": [
+"The number behind the barcode. Scan it instead of typing.",
+"الرقم الذي يمثله الباركود. امسحه بدلًا من كتابته."
+],
+"*.bom_id": [
+"The list of materials and work steps used.",
+"قائمة المواد وخطوات العمل المستخدمة."
+],
+"*.check_reference": [
+"The number of the inspection sheet or report. Each number is used once.",
+"رقم ورقة الفحص أو تقريره. يُستخدم كل رقم مرة واحدة."
+],
+"*.checked_by": [
+"Filled in by the ERP: the person who did the check.",
+"يملؤه النظام: الشخص الذي أجرى الفحص."
+],
+"*.code": [
+"A short code for lists and searches.",
+"رمز قصير للقوائم والبحث."
+],
+"*.company_id": [
+"The company that owns this record. You see it when you work for more than one company.",
+"الشركة المالكة لهذا السجل. تظهر عندما تعمل لأكثر من شركة."
+],
+"*.create_uid": [
+"Filled in by the ERP: the person who made this record.",
+"يملؤه النظام: الشخص الذي أنشأ هذا السجل."
+],
+"*.currency_id": [
+"The currency of the amounts on this screen.",
+"عملة المبالغ في هذه الشاشة."
+],
+"*.date": [
+"The date used in the accounts. It must be in an open period.",
+"التاريخ المستخدم في الحسابات. يجب أن يكون في فترة مفتوحة."
+],
+"*.decided_at": [
+"Filled in by the ERP: when it was decided.",
+"يملؤه النظام: وقت اتخاذ القرار."
+],
+"*.decided_by": [
+"Filled in by the ERP: the person who decided.",
+"يملؤه النظام: الشخص الذي اتخذ القرار."
+],
+"*.decided_on": [
+"Filled in by the ERP: when it was decided.",
+"يملؤه النظام: تاريخ اتخاذ القرار."
+],
+"*.decision_note": [
+"Why it was approved or refused. A refusal always needs a reason.",
+"سبب الاعتماد أو الرفض. الرفض يحتاج دائمًا إلى سبب."
+],
+"*.description": [
+"Free text that explains the record.",
+"نص حر يشرح السجل."
+],
+"*.inspection_id": [
+"The quality decision that this record follows from.",
+"قرار الجودة الذي بُني عليه هذا السجل."
+],
+"*.lot_id": [
+"The lot or serial number of the goods, so that they can be traced.",
+"رقم الدفعة أو الرقم التسلسلي للبضاعة، ليمكن تتبعها."
+],
+"*.move_id": [
+"The entry or stock movement that this record made. Open it to see the detail.",
+"القيد أو حركة المخزون الناتجة عن هذا السجل. افتحها لرؤية التفاصيل."
+],
+"*.name": [
+"The name or number by which people find this record.",
+"الاسم أو الرقم الذي يُعثر به على هذا السجل."
+],
+"*.note": [
+"Anything a colleague should know. It has no effect on figures.",
+"أي معلومة يحتاجها زميل. لا تؤثر في الأرقام."
+],
+"*.partner_id": [
+"The company or person on the other side.",
+"الشركة أو الشخص في الطرف الآخر."
+],
+"*.posted_by": [
+"Filled in by the ERP: the person who posted it.",
+"يملؤه النظام: الشخص الذي رحّله."
+],
+"*.posted_on": [
+"Filled in by the ERP: when it was posted.",
+"يملؤه النظام: تاريخ الترحيل."
+],
+"*.product_id": [
+"The product this record is about.",
+"المنتج الذي يخصه هذا السجل."
+],
+"*.product_tmpl_id": [
+"The product this record is about.",
+"المنتج الذي يخصه هذا السجل."
+],
+"*.production_id": [
+"The manufacturing order behind this record.",
+"أمر التصنيع المرتبط بهذا السجل."
+],
+"*.project_id": [
+"The project this record belongs to.",
+"المشروع الذي يتبعه هذا السجل."
+],
+"*.quantity": [
+"How many units this record covers, in the unit shown beside it.",
+"عدد الوحدات في هذا السجل، بالوحدة المبينة بجانبه."
+],
+"*.reason": [
+"A short explanation that a colleague will still understand next year.",
+"شرح قصير يفهمه الزميل حتى بعد سنة."
+],
+"*.release_id": [
+"The fabrication batch this record belongs to.",
+"دفعة التصنيع التي يتبعها هذا السجل."
+],
+"*.requested_by": [
+"Filled in by the ERP: the person who asked.",
+"يملؤه النظام: الشخص الذي قدّم الطلب."
+],
+"*.shortage_id": [
+"The purchase request for components that are missing.",
+"طلب شراء المكونات الناقصة."
+],
+"*.state": [
+"The stage of this record. It moves on when somebody presses a button, never by typing.",
+"مرحلة هذا السجل. تتغير عند الضغط على زر، لا بالكتابة."
+],
+"*.submitted_by": [
+"Filled in by the ERP: the person who sent it for approval. The same person cannot approve it.",
+"يملؤه النظام: الشخص الذي أرسله للاعتماد. ولا يجوز أن يعتمده الشخص نفسه."
+],
+"*.tag_ids": [
+"Your own keywords for grouping and searching.",
+"كلمات من اختيارك للتجميع والبحث."
+],
+"*.uom_id": [
+"The unit in which the quantity is counted, such as pieces or metres.",
+"الوحدة التي تُحسب بها الكمية، مثل القطعة أو المتر."
+],
+"*.user_id": [
+"The person who looks after this record.",
+"الشخص المسؤول عن هذا السجل."
+],
+"*.usual": [
+"Who normally bears such a cost in your company, as set in the settings.",
+"من يتحمل هذه التكلفة عادة في شركتك حسب الإعدادات."
+],
+"*.workcenter_id": [
+"The machine or work place where the work is done.",
+"الآلة أو مكان العمل الذي يُنفذ فيه العمل."
+],
+"jakh.curing.action_cancel": [
+"Only for a unit that was scrapped or never cast.",
+"فقط لوحدة أُتلفت أو لم تُصب أصلًا."
+],
+"jakh.curing.action_close": [
+"Closes curing. The unit can then be accepted and delivered.",
+"يغلق المعالجة، فيمكن قبول الوحدة وتسليمها."
+],
+"jakh.curing.action_strip": [
+"Records that the unit left its mould. The mould is then free.",
+"يسجل خروج الوحدة من قالبها، فيصبح القالب متاحًا."
+],
+"jakh.curing.cast_at": [
+"When the concrete was poured. All times are counted from here.",
+"وقت صب الخرسانة، ومنه تُحسب كل الأوقات."
+],
+"jakh.curing.closed_at": [
+"Filled in by the ERP: when curing was closed.",
+"يملؤه النظام: وقت إغلاق المعالجة."
+],
+"jakh.curing.closed_by": [
+"Filled in by the ERP: who closed it.",
+"يملؤه النظام: من أغلقها."
+],
+"jakh.curing.cure_until": [
+"When curing is complete.",
+"وقت اكتمال المعالجة."
+],
+"jakh.curing.highest": [
+"A reading above this is marked.",
+"تُعلَّم القراءة إذا كانت أعلى من هذا الحد."
+],
+"jakh.curing.instructions": [
+"What the schedule tells the workshop to do.",
+"ما يطلبه الجدول من الورشة."
+],
+"jakh.curing.lot_names": [
+"The lot numbers of these units.",
+"أرقام دفعات هذه الوحدات."
+],
+"jakh.curing.lowest": [
+"A reading below this is marked.",
+"تُعلَّم القراءة إذا كانت أقل من هذا الحد."
+],
+"jakh.curing.open_reason": [
+"What must still happen before the next step.",
+"ما يجب أن يحدث قبل الخطوة التالية."
+],
+"jakh.curing.place": [
+"Where the unit cures, such as a bay or yard.",
+"مكان معالجة الوحدة، مثل القسم أو الساحة."
+],
+"jakh.curing.plan.cure_days": [
+"How many days a unit cures in total.",
+"إجمالي عدد أيام المعالجة."
+],
+"jakh.curing.plan.highest": [
+"The highest temperature allowed while curing.",
+"أعلى درجة حرارة مسموحة أثناء المعالجة."
+],
+"jakh.curing.plan.instructions": [
+"How to keep the units damp, covered or warm.",
+"كيفية إبقاء الوحدات رطبة أو مغطاة أو دافئة."
+],
+"jakh.curing.plan.line_ids": [
+"The tests, with age, purpose and lowest strength.",
+"الاختبارات مع العمر والغرض وأدنى مقاومة."
+],
+"jakh.curing.plan.lowest": [
+"The lowest temperature allowed while curing.",
+"أدنى درجة حرارة مسموحة أثناء المعالجة."
+],
+"jakh.curing.plan.name": [
+"A name that the workshop knows, such as C40 with steam.",
+"اسم تعرفه الورشة، مثل C40 بالبخار."
+],
+"jakh.curing.plan.strip_hours": [
+"How many hours a unit stays in its mould.",
+"عدد ساعات بقاء الوحدة في قالبها."
+],
+"jakh.curing.plan_id": [
+"The schedule that gave the times and strengths.",
+"الجدول الذي حدد الأوقات والمقاومات."
+],
+"jakh.curing.quantity": [
+"How many units were cast together.",
+"عدد الوحدات التي صُبت معًا."
+],
+"jakh.curing.reading_ids": [
+"Temperatures measured while the unit cures.",
+"درجات الحرارة المقيسة أثناء المعالجة."
+],
+"jakh.curing.state": [
+"Curing, cured, or stopped because a strength was too low.",
+"قيد المعالجة أو اكتملت أو متوقفة لأن المقاومة منخفضة."
+],
+"jakh.curing.strip_from": [
+"The earliest time to take the unit out of the mould.",
+"أبكر وقت لإخراج الوحدة من القالب."
+],
+"jakh.curing.stripped_at": [
+"Filled in by the ERP: when the unit left the mould.",
+"يملؤه النظام: وقت خروج الوحدة من القالب."
+],
+"jakh.curing.stripped_by": [
+"Filled in by the ERP: who took it out.",
+"يملؤه النظام: من أخرجها."
+],
+"jakh.curing.test.action_record": [
+"Saves the result as evidence. It cannot be changed after this.",
+"يحفظ النتيجة دليلًا، ولا يمكن تغييرها بعد ذلك."
+],
+"jakh.curing.test.action_repeat": [
+"Asks for one more test after a weak result.",
+"يطلب اختبارًا واحدًا آخر بعد نتيجة ضعيفة."
+],
+"jakh.curing.test.age_days": [
+"How old the concrete is on the day of the test.",
+"عمر الخرسانة في يوم الاختبار."
+],
+"jakh.curing.test.curing_id": [
+"The curing record of the tested unit.",
+"سجل معالجة الوحدة المختبرة."
+],
+"jakh.curing.test.due_at": [
+"When the specimens must be tested.",
+"موعد اختبار العينات."
+],
+"jakh.curing.test.file_ids": [
+"The report itself, as a file.",
+"ملف التقرير نفسه."
+],
+"jakh.curing.test.minimum": [
+"The lowest accepted strength, given by the engineer.",
+"أدنى مقاومة مقبولة يحددها المهندس."
+],
+"jakh.curing.test.name": [
+"What the test is for.",
+"الغرض من الاختبار."
+],
+"jakh.curing.test.needed_for": [
+"Which step waits for this result. \"For the record\" stops nothing.",
+"الخطوة التي تنتظر هذه النتيجة. وما كان للتوثيق لا يوقف شيئًا."
+],
+"jakh.curing.test.previous_id": [
+"The weak result that this test repeats.",
+"النتيجة الضعيفة التي يعيد هذا الاختبار فحصها."
+],
+"jakh.curing.test.reference": [
+"The number of the laboratory report.",
+"رقم تقرير المختبر."
+],
+"jakh.curing.test.specimens": [
+"How many cubes or cylinders are broken.",
+"عدد المكعبات أو الأسطوانات التي تُكسر."
+],
+"jakh.curing.test.state": [
+"Waiting, good or too low.",
+"بانتظار النتيجة أو جيدة أو منخفضة."
+],
+"jakh.curing.test.strength": [
+"The strength that the laboratory measured.",
+"المقاومة التي قاسها المختبر."
+],
+"jakh.curing.test.tested_at": [
+"Filled in by the ERP: when the result was recorded.",
+"يملؤه النظام: وقت تسجيل النتيجة."
+],
+"jakh.curing.test.tested_by": [
+"Filled in by the ERP: who recorded it.",
+"يملؤه النظام: من سجلها."
+],
+"jakh.curing.test_ids": [
+"The strength tests of this unit and their results.",
+"اختبارات مقاومة هذه الوحدة ونتائجها."
+],
+"jakh.curing.tool_id": [
+"The mould that the unit was cast in.",
+"القالب الذي صُبت فيه الوحدة."
+],
+"jakh.fabrication.adjustment.action_post": [
+"Posts the difference to the accounts and the project. A second finance user does this.",
+"يرحّل الفرق إلى الحسابات والمشروع. وينفذه مستخدم مالي ثانٍ."
+],
+"jakh.fabrication.adjustment.check_ids": [
+"The comparison of stock, accounts and project for this batch.",
+"مقارنة المخزون والحسابات والمشروع لهذه الدفعة."
+],
+"jakh.fabrication.adjustment.line_ids": [
+"The movements that were corrected and by how much.",
+"الحركات التي صُححت ومقدار التصحيح."
+],
+"jakh.fabrication.adjustment.project_cost": [
+"How much the project was charged by this correction.",
+"المبلغ الذي حُمّل على المشروع بهذا التصحيح."
+],
+"jakh.fabrication.adjustment.state": [
+"Being prepared, or posted.",
+"قيد الإعداد أو مرحّل."
+],
+"jakh.fabrication.concession.action_approve": [
+"Accepts the unit with its difference. The inspector can then pass it.",
+"يقبل الوحدة مع اختلافها، فيستطيع المفتش تمريرها."
+],
+"jakh.fabrication.concession.deviation": [
+"The difference, with numbers: what the drawing asks and what was measured.",
+"الاختلاف بالأرقام: ما يطلبه المخطط وما قيس."
+],
+"jakh.fabrication.concession.evidence_ids": [
+"Calculations and photos that support the request.",
+"الحسابات والصور التي تدعم الطلب."
+],
+"jakh.fabrication.concession.lot_id": [
+"The lot that differs from the drawing.",
+"الدفعة التي تختلف عن المخطط."
+],
+"jakh.fabrication.concession.reason": [
+"Why the unit is still safe and useful.",
+"سبب بقاء الوحدة آمنة ومفيدة."
+],
+"jakh.fabrication.concession.state": [
+"Waiting for the engineer, accepted or refused.",
+"بانتظار المهندس أو مقبولة أو مرفوضة."
+],
+"jakh.fabrication.cost.action_journals": [
+"Opens the accounting entries behind this row.",
+"يفتح القيود المحاسبية وراء هذا السطر."
+],
+"jakh.fabrication.cost.kind": [
+"Which part of the cost this row compares, such as stock in the workshop or units on site.",
+"جزء التكلفة الذي يقارنه هذا السطر، مثل مخزون الورشة أو وحدات الموقع."
+],
+"jakh.fabrication.cost.status": [
+"In order, needs a correction, or needs a look at the setup.",
+"سليم أو يحتاج إلى تصحيح أو إلى مراجعة الإعداد."
+],
+"jakh.fabrication.custody.action_loss": [
+"Records goods that will not come back.",
+"يسجل بضاعة لن تعود."
+],
+"jakh.fabrication.custody.action_receive": [
+"Records the quantity that came back.",
+"يسجل الكمية العائدة."
+],
+"jakh.fabrication.custody.action_send": [
+"Records that the goods left. They stay in your stock value.",
+"يسجل خروج البضاعة، وتبقى ضمن قيمة مخزونك."
+],
+"jakh.fabrication.custody.away": [
+"How many are still at the subcontractor.",
+"العدد الذي ما زال لدى مقاول الباطن."
+],
+"jakh.fabrication.custody.back_quantity": [
+"How many come back today.",
+"العدد العائد اليوم."
+],
+"jakh.fabrication.custody.back_reference": [
+"The number of the delivery note they come back with.",
+"رقم سند التسليم الذي تعود به."
+],
+"jakh.fabrication.custody.due_on": [
+"The day the goods should be back. After it the record is marked as late.",
+"يوم العودة المتوقع، وبعده يُعلَّم السجل متأخرًا."
+],
+"jakh.fabrication.custody.kind": [
+"Finished units, or components of the batch.",
+"وحدات منتهية أو مكونات الدفعة."
+],
+"jakh.fabrication.custody.lost": [
+"How many were lost or damaged there.",
+"العدد الذي فُقد أو تلف هناك."
+],
+"jakh.fabrication.custody.order_id": [
+"The confirmed order for the work. It pays the subcontractor.",
+"أمر الشراء المؤكد للعمل، ومنه يُدفع لمقاول الباطن."
+],
+"jakh.fabrication.custody.partner_id": [
+"The subcontractor who does the work.",
+"مقاول الباطن الذي ينفذ العمل."
+],
+"jakh.fabrication.custody.quantity": [
+"How many you send.",
+"العدد الذي ترسله."
+],
+"jakh.fabrication.custody.receipt_ids": [
+"Every return, with its delivery note.",
+"كل عملية عودة مع سند تسليمها."
+],
+"jakh.fabrication.custody.reference": [
+"The number of the delivery note that goes with the goods.",
+"رقم سند التسليم المرافق للبضاعة."
+],
+"jakh.fabrication.custody.returned": [
+"How many came back.",
+"العدد الذي عاد."
+],
+"jakh.fabrication.custody.scrap_ids": [
+"What was lost or damaged there.",
+"ما فُقد أو تلف هناك."
+],
+"jakh.fabrication.custody.sent_by": [
+"Filled in by the ERP: who sent the goods.",
+"يملؤه النظام: من أرسل البضاعة."
+],
+"jakh.fabrication.custody.sent_on": [
+"Filled in by the ERP: when they left.",
+"يملؤه النظام: وقت خروجها."
+],
+"jakh.fabrication.custody.state": [
+"Being prepared, at the subcontractor, or back.",
+"قيد الإعداد أو لدى مقاول الباطن أو عادت."
+],
+"jakh.fabrication.custody.work": [
+"What the subcontractor must do, such as galvanising.",
+"ما يجب أن ينفذه مقاول الباطن، مثل الجلفنة."
+],
+"jakh.fabrication.cutting.action_calculate": [
+"Works out the best way to cut. Press it again after every change.",
+"يحسب أفضل طريقة للقص. اضغطه مجددًا بعد كل تغيير."
+],
+"jakh.fabrication.cutting.action_cut": [
+"Confirms that the material was cut like this and closes the plan.",
+"يؤكد أن المادة قُصت وفق الخطة ويغلقها."
+],
+"jakh.fabrication.cutting.action_load_offcuts": [
+"Adds the free offcuts of this material that are in stock.",
+"يضيف القطع المتبقية الحرة من هذه المادة الموجودة في المخزون."
+],
+"jakh.fabrication.cutting.action_release": [
+"Sends the plan to the Workshop screen. After this nobody can change it.",
+"يرسل الخطة إلى شاشة الورشة، وبعدها لا يستطيع أحد تغييرها."
+],
+"jakh.fabrication.cutting.action_reopen": [
+"Takes the plan back from the workshop so that it can be changed.",
+"يسحب الخطة من الورشة ليمكن تغييرها."
+],
+"jakh.fabrication.cutting.bar_ids": [
+"The result: every bar or sheet, what is cut from it and what is left.",
+"النتيجة: كل قضيب أو لوح وما يُقص منه وما يتبقى."
+],
+"jakh.fabrication.cutting.done_at": [
+"Filled in by the ERP: when the cutting was confirmed.",
+"يملؤه النظام: وقت تأكيد القص."
+],
+"jakh.fabrication.cutting.done_by": [
+"Filled in by the ERP: who confirmed the cutting.",
+"يملؤه النظام: من أكد القص."
+],
+"jakh.fabrication.cutting.drawing": [
+"A drawing of each bar or sheet with its cuts.",
+"رسم لكل قضيب أو لوح مع قصّاته."
+],
+"jakh.fabrication.cutting.jakh_manufacturing.print_cutting": [
+"Prints the plan with its drawings for the saw.",
+"يطبع الخطة برسوماتها لاستخدامها عند المنشار."
+],
+"jakh.fabrication.cutting.kept_total": [
+"What is left and long enough to store.",
+"ما يتبقى ويكفي طوله للتخزين."
+],
+"jakh.fabrication.cutting.kind": [
+"Bars are divided by length. Sheets are divided by length and width.",
+"تُقسم القضبان بالطول، وتُقسم الألواح بالطول والعرض."
+],
+"jakh.fabrication.cutting.loss_total": [
+"What is lost in saw cuts, trimming and short ends.",
+"ما يُفقد في القص والتشذيب والأطراف القصيرة."
+],
+"jakh.fabrication.cutting.missing": [
+"Pieces that did not fit on the listed material. Add material and calculate again.",
+"قطع لم تتسع لها المادة المذكورة. أضف مادة واحسب من جديد."
+],
+"jakh.fabrication.cutting.name": [
+"The number of the plan, given by the ERP.",
+"رقم الخطة، يمنحه النظام."
+],
+"jakh.fabrication.cutting.new_count": [
+"How many new bars or sheets you must take from the store.",
+"عدد القضبان أو الألواح الجديدة المطلوبة من المخزن."
+],
+"jakh.fabrication.cutting.old_count": [
+"How many kept offcuts the plan uses.",
+"عدد القطع المحفوظة التي تستخدمها الخطة."
+],
+"jakh.fabrication.cutting.parts_total": [
+"The size of all finished pieces.",
+"حجم كل القطع النهائية."
+],
+"jakh.fabrication.cutting.piece_ids": [
+"The pieces that one unit needs, with their mark, size and number.",
+"القطع التي تحتاجها الوحدة الواحدة: العلامة والمقاس والعدد."
+],
+"jakh.fabrication.cutting.product_id": [
+"The bar, profile, sheet or board that is divided.",
+"القضيب أو المقطع أو اللوح الذي يُقسم."
+],
+"jakh.fabrication.cutting.release_id": [
+"The batch that needs the pieces. Leave it empty for stock work.",
+"الدفعة التي تحتاج القطع. اتركه فارغًا للعمل للمخزون."
+],
+"jakh.fabrication.cutting.released_by": [
+"Filled in by the ERP: who sent the plan to the workshop.",
+"يملؤه النظام: من أرسل الخطة إلى الورشة."
+],
+"jakh.fabrication.cutting.stock_ids": [
+"The material you may cut from. Enter 0 as available for as many as needed.",
+"المادة المتاحة للقص. أدخل 0 في المتاح ليعني أي عدد مطلوب."
+],
+"jakh.fabrication.cutting.stock_total": [
+"The size of all material that the plan uses.",
+"حجم كل المادة التي تستخدمها الخطة."
+],
+"jakh.fabrication.cutting.title": [
+"A short name that the person at the saw understands.",
+"اسم قصير يفهمه من يعمل على المنشار."
+],
+"jakh.fabrication.cutting.trim_mm": [
+"How much is cut off each end or edge because it is not clean.",
+"ما يُقص من كل طرف أو حافة لأنه غير نظيف."
+],
+"jakh.fabrication.cutting.yield_pct": [
+"The share of the material that becomes parts or kept offcuts. 100 would mean no loss.",
+"حصة المادة التي تصبح أجزاء أو قطعًا محفوظة. وتعني 100 عدم وجود فاقد."
+],
+"jakh.fabrication.demand.action_engineering": [
+"Opens the batch of this request, or starts one if there is none.",
+"يفتح دفعة هذا الطلب، أو يبدأ دفعة إن لم توجد."
+],
+"jakh.fabrication.demand.action_plan_remaining": [
+"Starts another batch for the units that are not planned yet.",
+"يبدأ دفعة أخرى للوحدات غير المخططة بعد."
+],
+"jakh.fabrication.demand.allocation_id": [
+"The approved share of the BOQ item for one part of the building. The request comes from it.",
+"الحصة المعتمدة من بند جدول الكميات لجزء من المبنى، ومنها يأتي الطلب."
+],
+"jakh.fabrication.demand.batch_ids": [
+"The batches that make these units.",
+"دفعات التصنيع التي تصنع هذه الوحدات."
+],
+"jakh.fabrication.demand.contract_line_id": [
+"The item of the bill of quantities that these units fulfil.",
+"بند جدول الكميات الذي تحققه هذه الوحدات."
+],
+"jakh.fabrication.demand.planned": [
+"Units that are already in a batch.",
+"وحدات موجودة بالفعل في دفعة تصنيع."
+],
+"jakh.fabrication.demand.quantity": [
+"How many units the approved allocation asks for.",
+"عدد الوحدات التي تطلبها الحصة المعتمدة."
+],
+"jakh.fabrication.demand.remaining": [
+"Units that no batch covers yet. Plan them before the site needs them.",
+"وحدات لا تغطيها أي دفعة بعد. خطط لها قبل حاجة الموقع."
+],
+"jakh.fabrication.demand.wbs_id": [
+"The work package whose budget pays for the units.",
+"حزمة العمل التي تتحمل ميزانيتها تكلفة الوحدات."
+],
+"jakh.fabrication.load.available": [
+"Working hours of the week, less stops and holidays.",
+"ساعات العمل في الأسبوع بعد خصم التوقفات والعطل."
+],
+"jakh.fabrication.load.free": [
+"Hours that you can still plan.",
+"ساعات ما زال يمكن تخطيطها."
+],
+"jakh.fabrication.load.load": [
+"Planned hours as a share of open hours. Above 100 is too much.",
+"الساعات المخططة كنسبة من المتاحة. وما فوق 100 زائد."
+],
+"jakh.fabrication.load.overbooked": [
+"On when more hours are planned than the week has.",
+"يُفعّل عندما تزيد الساعات المخططة على ساعات الأسبوع."
+],
+"jakh.fabrication.load.planned": [
+"Hours of work steps planned in that week.",
+"ساعات خطوات العمل المخططة في ذلك الأسبوع."
+],
+"jakh.fabrication.load.stopped": [
+"On when the work centre stands still now.",
+"يُفعّل عندما يكون مركز العمل متوقفًا الآن."
+],
+"jakh.fabrication.load.waiting": [
+"Hours of open steps that have no planned time yet.",
+"ساعات خطوات مفتوحة بلا وقت مخطط بعد."
+],
+"jakh.fabrication.load.week": [
+"The Monday of the week.",
+"يوم الاثنين من الأسبوع."
+],
+"jakh.fabrication.loss.account_id": [
+"The account that the loss was booked to.",
+"الحساب الذي قُيدت عليه الخسارة."
+],
+"jakh.fabrication.loss.action_post": [
+"Books the cost as a loss. Another person than the one who asked for the repair.",
+"يقيد التكلفة خسارةً. ويجب أن يكون غير من طلب الإصلاح."
+],
+"jakh.fabrication.loss.amount": [
+"The cost that is still open.",
+"التكلفة التي ما زالت مفتوحة."
+],
+"jakh.fabrication.loss.charge": [
+"Who pays: the project or the company.",
+"من يتحمل: المشروع أم الشركة."
+],
+"jakh.fabrication.loss.journal_id": [
+"The accounting entry of this loss.",
+"القيد المحاسبي لهذه الخسارة."
+],
+"jakh.fabrication.loss.note": [
+"Needed when you choose somebody else than usual.",
+"مطلوبة عند اختيار جهة غير المعتادة."
+],
+"jakh.fabrication.loss.reason": [
+"What kind of work added cost without value.",
+"نوع العمل الذي أضاف تكلفة بلا قيمة."
+],
+"jakh.fabrication.loss.reversal_id": [
+"The reversed order that caused the cost.",
+"الأمر المعكوس الذي سبب التكلفة."
+],
+"jakh.fabrication.loss.rework_id": [
+"The repair that caused the cost.",
+"الإصلاح الذي سبب التكلفة."
+],
+"jakh.fabrication.loss.state": [
+"Waiting for a decision, or posted.",
+"بانتظار القرار أو مرحّلة."
+],
+"jakh.fabrication.notice.action_close": [
+"Closes the recall when every lot has its decision.",
+"يغلق الاستدعاء عندما يصدر قرار لكل دفعة."
+],
+"jakh.fabrication.notice.action_find": [
+"Looks again for lots made since the hold started.",
+"يبحث مجددًا عن دفعات صُنعت منذ بدء الحجز."
+],
+"jakh.fabrication.notice.action_lots": [
+"Opens the affected lots, so that you decide each one.",
+"يفتح الدفعات المتأثرة لتتخذ قرارًا لكل منها."
+],
+"jakh.fabrication.notice.action_raise": [
+"Holds these lots and everything made from them, in every project.",
+"يحجز هذه الدفعات وكل ما صُنع منها في جميع المشاريع."
+],
+"jakh.fabrication.notice.closed_by": [
+"Filled in by the ERP: who closed the recall.",
+"يملؤه النظام: من أغلق الاستدعاء."
+],
+"jakh.fabrication.notice.closed_on": [
+"Filled in by the ERP: when it was closed.",
+"يملؤه النظام: وقت الإغلاق."
+],
+"jakh.fabrication.notice.conclusion": [
+"What was found and what was done. Needed before you close.",
+"ما وُجد وما أُنجز. مطلوب قبل الإغلاق."
+],
+"jakh.fabrication.notice.credit_ids": [
+"Credit notes that the supplier gave for the recalled goods.",
+"إشعارات الدائن التي قدمها المورد عن البضاعة المستدعاة."
+],
+"jakh.fabrication.notice.hidden_lots": [
+"Affected lots in projects that you may not open. Ask a manager.",
+"دفعات متأثرة في مشاريع لا يحق لك فتحها. اسأل أحد المديرين."
+],
+"jakh.fabrication.notice.line_ids": [
+"Every lot that contains the recalled goods, in stock and on site.",
+"كل دفعة تحتوي البضاعة المستدعاة في المخزون والموقع."
+],
+"jakh.fabrication.notice.lot_ids": [
+"The lots named in the warning.",
+"الدفعات المذكورة في التحذير."
+],
+"jakh.fabrication.notice.raised_by": [
+"Filled in by the ERP: who placed the hold.",
+"يملؤه النظام: من وضع الحجز."
+],
+"jakh.fabrication.notice.raised_on": [
+"Filled in by the ERP: when the hold started.",
+"يملؤه النظام: وقت بدء الحجز."
+],
+"jakh.fabrication.notice.reason": [
+"What the supplier says is wrong.",
+"ما يقول المورد إنه معيب."
+],
+"jakh.fabrication.notice.reference": [
+"The number of the supplier's letter or e-mail.",
+"رقم خطاب المورد أو رسالته."
+],
+"jakh.fabrication.notice.state": [
+"Being prepared, lots on hold, closed or cancelled.",
+"قيد الإعداد أو الدفعات محجوزة أو مغلق أو ملغى."
+],
+"jakh.fabrication.notice.supplier_id": [
+"The supplier who sent the warning.",
+"المورد الذي أرسل التحذير."
+],
+"jakh.fabrication.notice.waiting": [
+"How many lots still need a decision.",
+"عدد الدفعات التي ما زالت تحتاج إلى قرار."
+],
+"jakh.fabrication.part.action_check": [
+"Confirms that the components of this part were inspected before work starts.",
+"يؤكد فحص مكونات هذا الجزء قبل بدء العمل."
+],
+"jakh.fabrication.part.done": [
+"How many are finished.",
+"العدد المنتهي."
+],
+"jakh.fabrication.part.quantity": [
+"How many of this part the batch needs.",
+"العدد الذي تحتاجه الدفعة من هذا الجزء."
+],
+"jakh.fabrication.relabel.action_number_units": [
+"Fills in one line for each unit, so that every unit has its own number.",
+"يملأ سطرًا لكل وحدة ليكون لكل وحدة رقمها."
+],
+"jakh.fabrication.relabel.action_post": [
+"Changes the numbers. This cannot be undone.",
+"يغير الأرقام، ولا يمكن التراجع عن ذلك."
+],
+"jakh.fabrication.relabel.done_by": [
+"Filled in by the ERP: who gave the new numbers.",
+"يملؤه النظام: من أعطى الأرقام الجديدة."
+],
+"jakh.fabrication.relabel.done_on": [
+"Filled in by the ERP: when the numbers changed.",
+"يملؤه النظام: وقت تغيير الأرقام."
+],
+"jakh.fabrication.relabel.free": [
+"How many units of these lots are still in the workshop.",
+"عدد وحدات هذه الدفعات الموجودة في الورشة."
+],
+"jakh.fabrication.relabel.kind": [
+"Split one lot into several, or join several into one.",
+"تقسيم دفعة إلى عدة دفعات أو ضم عدة دفعات في واحدة."
+],
+"jakh.fabrication.relabel.line_ids": [
+"The new lot numbers and how many units each one gets.",
+"أرقام الدفعات الجديدة وعدد وحدات كل منها."
+],
+"jakh.fabrication.relabel.lot_id": [
+"The lot that you divide.",
+"الدفعة التي تقسمها."
+],
+"jakh.fabrication.relabel.lot_ids": [
+"The lots that become one.",
+"الدفعات التي تصبح دفعة واحدة."
+],
+"jakh.fabrication.relabel.new_name": [
+"The number of the joined lot.",
+"رقم الدفعة بعد الضم."
+],
+"jakh.fabrication.relabel.production_id": [
+"The order that carried out the change of numbers.",
+"الأمر الذي نفّذ تغيير الأرقام."
+],
+"jakh.fabrication.relabel.replacement_id": [
+"Filled in when these units replace rejected ones.",
+"يُملأ عندما تحل هذه الوحدات محل وحدات مرفوضة."
+],
+"jakh.fabrication.relabel.state": [
+"Being prepared, done or cancelled.",
+"قيد الإعداد أو منجز أو ملغى."
+],
+"jakh.fabrication.release.acceptance": [
+"The number of the inspection on site.",
+"رقم الفحص في الموقع."
+],
+"jakh.fabrication.release.accepted_by": [
+"Filled in by the ERP: who accepted the units on site.",
+"يملؤه النظام: من قبل الوحدات في الموقع."
+],
+"jakh.fabrication.release.action_accept": [
+"Accepts the installed units. Another person than the installer.",
+"يقبل الوحدات المركبة. ويجب أن يكون غير من ركّبها."
+],
+"jakh.fabrication.release.action_accept_change": [
+"Approves the change and cancels the old order.",
+"يعتمد التغيير ويلغي الأمر السابق."
+],
+"jakh.fabrication.release.action_alternate": [
+"Uses an approved other material for a component.",
+"يستخدم مادة بديلة معتمدة لأحد المكونات."
+],
+"jakh.fabrication.release.action_approve": [
+"Approves the batch and opens its manufacturing order. Another person than the one who submitted.",
+"يعتمد الدفعة ويفتح أمر تصنيعها. ويجب أن يكون غير من أرسلها."
+],
+"jakh.fabrication.release.action_check": [
+"Confirms that the exact component lots were inspected. Work can start after this.",
+"يؤكد فحص دفعات المكونات نفسها، وبعده يمكن بدء العمل."
+],
+"jakh.fabrication.release.action_concession": [
+"Asks engineering to accept a unit with a small difference.",
+"يطلب من الهندسة قبول وحدة فيها اختلاف بسيط."
+],
+"jakh.fabrication.release.action_correct_cost": [
+"Starts a correction when a bill came late or differed.",
+"يبدأ تصحيحًا عند تأخر فاتورة أو اختلافها."
+],
+"jakh.fabrication.release.action_custody": [
+"Sends units or components out for work.",
+"يرسل وحدات أو مكونات لتنفيذ عمل خارجي."
+],
+"jakh.fabrication.release.action_inspect": [
+"Records the quality decision for one finished lot.",
+"يسجل قرار الجودة لدفعة منتهية واحدة."
+],
+"jakh.fabrication.release.action_installation": [
+"Records which units were installed and where.",
+"يسجل الوحدات المركبة ومكانها."
+],
+"jakh.fabrication.release.action_journal": [
+"Shows the accounting entries behind the figures.",
+"يعرض القيود المحاسبية وراء الأرقام."
+],
+"jakh.fabrication.release.action_losses": [
+"Opens repair and reversal costs that wait for a decision.",
+"يفتح تكاليف الإصلاح والعكس التي تنتظر قرارًا."
+],
+"jakh.fabrication.release.action_lot_records": [
+"Opens the workshop evidence of each lot.",
+"يفتح أدلة الورشة لكل دفعة."
+],
+"jakh.fabrication.release.action_measurements": [
+"Opens the list where quality enters measured values.",
+"يفتح القائمة التي تُدخل فيها الجودة القيم المقيسة."
+],
+"jakh.fabrication.release.action_parts": [
+"Opens the orders of parts that were not started yet.",
+"يفتح أوامر الأجزاء التي لم تبدأ بعد."
+],
+"jakh.fabrication.release.action_plan_part": [
+"Makes only a part of the requested units in this batch.",
+"يصنع جزءًا فقط من الوحدات المطلوبة في هذه الدفعة."
+],
+"jakh.fabrication.release.action_print_labels": [
+"Prints one label for each finished unit.",
+"يطبع ملصقًا لكل وحدة منتهية."
+],
+"jakh.fabrication.release.action_purchase_facts": [
+"Shows the purchases behind the figures.",
+"يعرض المشتريات وراء الأرقام."
+],
+"jakh.fabrication.release.action_recall": [
+"Stops the whole batch, or lifts that stop again. Another quality manager lifts it.",
+"يوقف الدفعة كلها أو يرفع الإيقاف. ويرفعه مدير جودة آخر."
+],
+"jakh.fabrication.release.action_refuse_change": [
+"Refuses the change. Work goes on as before.",
+"يرفض التغيير، ويستمر العمل كما كان."
+],
+"jakh.fabrication.release.action_relabel": [
+"Gives units new lot numbers before they are judged.",
+"يعطي الوحدات أرقام دفعات جديدة قبل الحكم عليها."
+],
+"jakh.fabrication.release.action_release": [
+"Releases the batch to site when every lot is decided.",
+"يفرج عن الدفعة إلى الموقع عند البت في كل أرقامها."
+],
+"jakh.fabrication.release.action_replacement": [
+"Asks for new units instead of rejected or lost ones.",
+"يطلب وحدات جديدة بدل المرفوضة أو المفقودة."
+],
+"jakh.fabrication.release.action_request_change": [
+"Asks for a new drawing or recipe after approval.",
+"يطلب مخططًا أو وصفة جديدة بعد الاعتماد."
+],
+"jakh.fabrication.release.action_reschedule": [
+"Finds a new time for steps that overlap or fall in a stop.",
+"يجد وقتًا جديدًا للخطوات المتداخلة أو الواقعة أثناء توقف."
+],
+"jakh.fabrication.release.action_reverse": [
+"Takes a finished order back and returns its components.",
+"يعكس أمرًا منتهيًا ويعيد مكوناته."
+],
+"jakh.fabrication.release.action_revise": [
+"Takes the batch back to draft before it is approved.",
+"يعيد الدفعة إلى مسودة قبل اعتمادها."
+],
+"jakh.fabrication.release.action_rework": [
+"Starts the repair of a lot that quality sent back.",
+"يبدأ إصلاح دفعة أعادتها الجودة."
+],
+"jakh.fabrication.release.action_schedule": [
+"Gives every open work step a time on its machine.",
+"يحدد لكل خطوة مفتوحة وقتًا على آلتها."
+],
+"jakh.fabrication.release.action_scrap": [
+"Records a unit or component that cannot be used.",
+"يسجل وحدة أو مكوّنًا لا يمكن استخدامه."
+],
+"jakh.fabrication.release.action_share": [
+"Asks for units or components of another batch.",
+"يطلب وحدات أو مكونات من دفعة أخرى."
+],
+"jakh.fabrication.release.action_site": [
+"Shows the store requests that bring the units to site.",
+"يعرض طلبات المخزن التي توصل الوحدات إلى الموقع."
+],
+"jakh.fabrication.release.action_submit": [
+"Sends the engineering to another manager. The data is locked while they check.",
+"يرسل البيانات الهندسية إلى مدير آخر، وتُقفل أثناء المراجعة."
+],
+"jakh.fabrication.release.action_trace": [
+"Shows where every lot came from and where it went.",
+"يعرض مصدر كل دفعة ووجهتها."
+],
+"jakh.fabrication.release.adjustment_ids": [
+"Corrections after a late supplier bill.",
+"تصحيحات بعد وصول فاتورة مورد متأخرة."
+],
+"jakh.fabrication.release.area": [
+"Face area of all units together.",
+"مساحة واجهات كل الوحدات معًا."
+],
+"jakh.fabrication.release.batch_quantity": [
+"How many units the batch makes.",
+"عدد الوحدات التي تصنعها الدفعة."
+],
+"jakh.fabrication.release.billed_value": [
+"What suppliers billed, less their credit notes.",
+"ما أصدره الموردون من فواتير بعد خصم إشعارات الدائن."
+],
+"jakh.fabrication.release.blocked_starts": [
+"Steps planned to start while their machine is stopped.",
+"خطوات مخطط بدؤها أثناء توقف آلتها."
+],
+"jakh.fabrication.release.bom_id": [
+"The recipe with materials and work steps. It is frozen at approval.",
+"الوصفة بالمواد وخطوات العمل، وتُجمّد عند الاعتماد."
+],
+"jakh.fabrication.release.built_action": [
+"What happens to units that are finished: keep or replace.",
+"مصير الوحدات المنتهية: الإبقاء أو الاستبدال."
+],
+"jakh.fabrication.release.cancelled_commitment": [
+"The part of those purchases that was cancelled.",
+"الجزء الملغى من تلك المشتريات."
+],
+"jakh.fabrication.release.cast_at": [
+"When the units were cast.",
+"وقت صب الوحدات."
+],
+"jakh.fabrication.release.change_reason": [
+"Why the drawing or recipe must change after approval.",
+"سبب تغيير المخطط أو الوصفة بعد الاعتماد."
+],
+"jakh.fabrication.release.checked_by": [
+"Filled in by the ERP: who inspected the components.",
+"يملؤه النظام: من فحص المكونات."
+],
+"jakh.fabrication.release.cleared": [
+"Units that quality passed.",
+"وحدات اجتازت الجودة."
+],
+"jakh.fabrication.release.completed": [
+"Units that the workshop finished.",
+"الوحدات التي أنهتها الورشة."
+],
+"jakh.fabrication.release.concessions": [
+"Units that engineering accepted with a difference.",
+"وحدات قبلتها الهندسة رغم اختلافها."
+],
+"jakh.fabrication.release.conflicts": [
+"Steps planned at the same time on one machine, or in the wrong order.",
+"خطوات مخططة في وقت واحد على آلة واحدة أو بترتيب خاطئ."
+],
+"jakh.fabrication.release.consumption_id": [
+"The place that units are issued to when they are used on site.",
+"المكان الذي تُصرف إليه الوحدات عند استخدامها في الموقع."
+],
+"jakh.fabrication.release.cost_ids": [
+"Compares stock, accounts and project for this batch.",
+"يقارن المخزون والحسابات والمشروع لهذه الدفعة."
+],
+"jakh.fabrication.release.criteria": [
+"What is measured on every lot and the limits, taken from the drawing or specification.",
+"ما يُقاس في كل دفعة وحدوده المأخوذة من المخطط أو المواصفة."
+],
+"jakh.fabrication.release.cure_at": [
+"When curing ended.",
+"وقت انتهاء المعالجة."
+],
+"jakh.fabrication.release.custodies": [
+"Goods that were sent out for work.",
+"البضاعة المرسلة لتنفيذ عمل خارجي."
+],
+"jakh.fabrication.release.cut_ref": [
+"The number of the cutting list or plan.",
+"رقم قائمة القص أو خطته."
+],
+"jakh.fabrication.release.cutting_ids": [
+"The cutting plans of this batch.",
+"خطط القص لهذه الدفعة."
+],
+"jakh.fabrication.release.demand_id": [
+"The approved request that this batch fulfils. Project and quantity come with it.",
+"الطلب المعتمد الذي تنفذه هذه الدفعة، ومعه المشروع والكمية."
+],
+"jakh.fabrication.release.depth_mm": [
+"The thickness of one unit.",
+"سماكة الوحدة الواحدة."
+],
+"jakh.fabrication.release.earlier_requests": [
+"Purchase requests made for an earlier revision.",
+"طلبات شراء أُنشئت لإصدار سابق."
+],
+"jakh.fabrication.release.evidence": [
+"The number of the report on the finished units.",
+"رقم تقرير فحص الوحدات المنتهية."
+],
+"jakh.fabrication.release.extra_demand_ids": [
+"More requests of the same contract, cost code and unit in one batch.",
+"طلبات أخرى من العقد نفسه وبند التكلفة والوحدة نفسهما في دفعة واحدة."
+],
+"jakh.fabrication.release.finish_ref": [
+"The record of the coating or surface check.",
+"سجل فحص الطلاء أو السطح."
+],
+"jakh.fabrication.release.finished_value": [
+"What the finished units in stock are worth.",
+"قيمة الوحدات المنتهية في المخزون."
+],
+"jakh.fabrication.release.given_units": [
+"Units given to other batches.",
+"وحدات أُعطيت لدفعات أخرى."
+],
+"jakh.fabrication.release.grain": [
+"The direction in which the wood pattern runs.",
+"اتجاه تعريق الخشب."
+],
+"jakh.fabrication.release.gross_commitment": [
+"The value of approved purchases for this batch.",
+"قيمة المشتريات المعتمدة لهذه الدفعة."
+],
+"jakh.fabrication.release.hardware_ref": [
+"The record of the check on hinges, locks and handles.",
+"سجل فحص المفصلات والأقفال والمقابض."
+],
+"jakh.fabrication.release.height_mm": [
+"The height or length of one unit.",
+"ارتفاع الوحدة الواحدة أو طولها."
+],
+"jakh.fabrication.release.hours": [
+"Hours recorded on the work steps.",
+"الساعات المسجلة على خطوات العمل."
+],
+"jakh.fabrication.release.input_lots": [
+"The lots of material that went into the units.",
+"دفعات المواد التي دخلت في الوحدات."
+],
+"jakh.fabrication.release.inspected_by": [
+"Filled in by the ERP: who judged the finished units.",
+"يملؤه النظام: من حكم على الوحدات المنتهية."
+],
+"jakh.fabrication.release.inspections": [
+"Every quality decision on a lot. It cannot be changed.",
+"كل قرار جودة على دفعة، ولا يمكن تغييره."
+],
+"jakh.fabrication.release.installations": [
+"Units that were installed, where, when and by whom.",
+"الوحدات المركبة ومكانها ووقتها ومن ركّبها."
+],
+"jakh.fabrication.release.interrupted": [
+"Work steps planned while their machine is stopped. Plan them again.",
+"خطوات مخططة أثناء توقف آلتها. أعد تخطيطها."
+],
+"jakh.fabrication.release.late": [
+"On when the site has not accepted the units by the required date.",
+"يُفعّل عندما لا يقبل الموقع الوحدات قبل الموعد المطلوب."
+],
+"jakh.fabrication.release.lift_ref": [
+"The record that allows the units to be lifted.",
+"السجل الذي يسمح برفع الوحدات."
+],
+"jakh.fabrication.release.loss_cost": [
+"Repair and reversal costs that were booked as a loss.",
+"تكاليف الإصلاح والعكس المقيدة خسارةً."
+],
+"jakh.fabrication.release.loss_mm": [
+"Length lost in cuts and short ends.",
+"الطول المفقود في القص والأطراف القصيرة."
+],
+"jakh.fabrication.release.lot_records": [
+"Workshop evidence for each lot.",
+"أدلة الورشة لكل دفعة."
+],
+"jakh.fabrication.release.mark": [
+"The mark on the drawing, such as WP-A.",
+"العلامة على المخطط، مثل WP-A."
+],
+"jakh.fabrication.release.mass_kg": [
+"The weight of one unit.",
+"وزن الوحدة الواحدة."
+],
+"jakh.fabrication.release.material_yield": [
+"The share of the material that became parts.",
+"حصة المادة التي أصبحت أجزاء."
+],
+"jakh.fabrication.release.measurements": [
+"The values that were measured on each lot.",
+"القيم المقيسة لكل دفعة."
+],
+"jakh.fabrication.release.mix_batch": [
+"The number of the concrete delivery or mix.",
+"رقم توريد الخرسانة أو الخلطة."
+],
+"jakh.fabrication.release.mould": [
+"The mould that was used.",
+"القالب المستخدم."
+],
+"jakh.fabrication.release.notice_lines": [
+"Supplier recalls that touch this batch.",
+"استدعاءات الموردين التي تمس هذه الدفعة."
+],
+"jakh.fabrication.release.open_cases": [
+"Non-conformance reports that are still open. Close them before site acceptance.",
+"تقارير عدم مطابقة ما زالت مفتوحة. أغلقها قبل القبول في الموقع."
+],
+"jakh.fabrication.release.open_commitment": [
+"Ordered, but not received yet.",
+"مطلوب ولم يُستلم بعد."
+],
+"jakh.fabrication.release.open_notices": [
+"Lots that a supplier recall holds.",
+"دفعات محجوزة بسبب استدعاء مورد."
+],
+"jakh.fabrication.release.orders": [
+"All manufacturing orders of the batch.",
+"كل أوامر التصنيع في الدفعة."
+],
+"jakh.fabrication.release.output_lots": [
+"The lot numbers of the finished units.",
+"أرقام دفعات الوحدات المنتهية."
+],
+"jakh.fabrication.release.outside": [
+"Lots of this batch that are at a subcontractor now.",
+"دفعات من هذا الإصدار موجودة لدى مقاول باطن الآن."
+],
+"jakh.fabrication.release.parts": [
+"Parts that the batch makes itself, each with its own order.",
+"أجزاء تصنعها الدفعة بنفسها، ولكل منها أمر."
+],
+"jakh.fabrication.release.parts_mm": [
+"Length of all finished parts.",
+"طول كل الأجزاء النهائية."
+],
+"jakh.fabrication.release.pending": [
+"Finished units that still wait for a decision.",
+"وحدات منتهية تنتظر القرار."
+],
+"jakh.fabrication.release.prior_orders": [
+"Orders of earlier revisions, kept as history.",
+"أوامر الإصدارات السابقة محفوظة كسجل."
+],
+"jakh.fabrication.release.process_ref": [
+"The workshop's own record, such as the weld or casting log.",
+"سجل الورشة نفسه، مثل سجل اللحام أو الصب."
+],
+"jakh.fabrication.release.production_id": [
+"The order that the workshop works on.",
+"الأمر الذي تعمل عليه الورشة."
+],
+"jakh.fabrication.release.promised": [
+"The day the site needs the units.",
+"اليوم الذي يحتاج فيه الموقع إلى الوحدات."
+],
+"jakh.fabrication.release.recall_reference": [
+"The number of the record that stopped this batch.",
+"رقم السجل الذي أوقف هذه الدفعة."
+],
+"jakh.fabrication.release.recalled_by": [
+"Filled in by the ERP: who stopped the batch. Somebody else lifts the hold.",
+"يملؤه النظام: من أوقف الدفعة. ويرفع الحجز شخص آخر."
+],
+"jakh.fabrication.release.received_units": [
+"Units taken from other batches.",
+"وحدات أُخذت من دفعات أخرى."
+],
+"jakh.fabrication.release.received_value": [
+"The value of goods received, less returns.",
+"قيمة البضاعة المستلمة بعد خصم المرتجعات."
+],
+"jakh.fabrication.release.recovered_mm": [
+"Total length of offcuts that went back to the store.",
+"إجمالي طول القطع التي عادت إلى المخزن."
+],
+"jakh.fabrication.release.rejected": [
+"Units that quality rejected.",
+"وحدات رفضتها الجودة."
+],
+"jakh.fabrication.release.relabels": [
+"Lots that were split or joined.",
+"الدفعات التي قُسمت أو ضُمت."
+],
+"jakh.fabrication.release.remaining": [
+"Units still to be made on the current revision.",
+"الوحدات المتبقية على الإصدار الحالي."
+],
+"jakh.fabrication.release.remaining_hours": [
+"Planned hours that are not worked yet.",
+"ساعات مخططة لم تُنفذ بعد."
+],
+"jakh.fabrication.release.remaining_value": [
+"An estimate for the units that still have to be made.",
+"تقدير للوحدات التي ما زال يجب صنعها."
+],
+"jakh.fabrication.release.remnant_lots": [
+"Offcuts that went back to the store.",
+"القطع المتبقية التي عادت إلى المخزن."
+],
+"jakh.fabrication.release.remnant_mm": [
+"Length that was kept for later use.",
+"الطول المحفوظ لاستخدام لاحق."
+],
+"jakh.fabrication.release.replacements": [
+"New units made instead of rejected or lost ones.",
+"وحدات جديدة صُنعت بدل المرفوضة أو المفقودة."
+],
+"jakh.fabrication.release.reversals": [
+"Finished orders that were taken back.",
+"أوامر منتهية جرى عكسها."
+],
+"jakh.fabrication.release.revision_id": [
+"The drawing that is approved for construction. Others cannot be chosen.",
+"المخطط المعتمد للتنفيذ. ولا يمكن اختيار غيره."
+],
+"jakh.fabrication.release.revisions": [
+"Drawings and recipes that were in force before.",
+"المخططات والوصفات التي كانت سارية سابقًا."
+],
+"jakh.fabrication.release.rework_cost": [
+"Hours and materials used for repairs.",
+"الساعات والمواد المستخدمة في الإصلاح."
+],
+"jakh.fabrication.release.reworks": [
+"Repairs of this batch and their stage.",
+"إصلاحات هذه الدفعة ومراحلها."
+],
+"jakh.fabrication.release.room": [
+"The rooms that the units belong to.",
+"الغرف التي تخصها الوحدات."
+],
+"jakh.fabrication.release.schedule_risk": [
+"On when the plan ends after the site needs the units.",
+"يُفعّل عندما تنتهي الخطة بعد موعد حاجة الموقع."
+],
+"jakh.fabrication.release.scheduled_end": [
+"When the last planned step ends.",
+"وقت انتهاء آخر خطوة مخططة."
+],
+"jakh.fabrication.release.scrap_cost": [
+"The value of scrap that was posted.",
+"قيمة التلف المرحّل."
+],
+"jakh.fabrication.release.scraps": [
+"Units and components that were thrown away or recycled.",
+"وحدات ومكونات رُميت أو أُعيد تدويرها."
+],
+"jakh.fabrication.release.share_ids": [
+"How the units are divided over the locations of the project.",
+"توزيع الوحدات على مواقع المشروع."
+],
+"jakh.fabrication.release.sheet_m2": [
+"Area of the boards that were used.",
+"مساحة الألواح المستخدمة."
+],
+"jakh.fabrication.release.shortage_count": [
+"How many components are missing.",
+"عدد المكونات الناقصة."
+],
+"jakh.fabrication.release.site_cost": [
+"What the project was charged for units used on site.",
+"ما حُمّل على المشروع مقابل الوحدات المستخدمة في الموقع."
+],
+"jakh.fabrication.release.site_gl": [
+"The same amount in the accounts. It should agree with the site cost.",
+"المبلغ نفسه في الحسابات، ويجب أن يطابق تكلفة الموقع."
+],
+"jakh.fabrication.release.specification": [
+"The section, mix, finish or system, as written in the specification.",
+"المقطع أو الخلطة أو التشطيب أو النظام كما ورد في المواصفة."
+],
+"jakh.fabrication.release.state": [
+"Draft, in review, in production, being changed, or released.",
+"مسودة أو قيد المراجعة أو في الإنتاج أو قيد التغيير أو مُفرج عنها."
+],
+"jakh.fabrication.release.stock_mm": [
+"Length of all bars that were used.",
+"طول كل القضبان المستخدمة."
+],
+"jakh.fabrication.release.strength_ref": [
+"The number of the laboratory report.",
+"رقم تقرير المختبر."
+],
+"jakh.fabrication.release.substitutions": [
+"Approved other materials that were used.",
+"المواد البديلة المعتمدة التي استُخدمت."
+],
+"jakh.fabrication.release.system_test": [
+"The record of the pressure or function test.",
+"سجل اختبار الضغط أو التشغيل."
+],
+"jakh.fabrication.release.to_replace": [
+"Units that need an approved replacement.",
+"وحدات تحتاج إلى بديل معتمد."
+],
+"jakh.fabrication.release.total_mass": [
+"Weight of all units together.",
+"وزن كل الوحدات معًا."
+],
+"jakh.fabrication.release.trade": [
+"Aluminium, steel, precast, joinery or MEP. It decides which sizes are asked for.",
+"ألمنيوم أو حديد أو خرسانة مسبقة أو نجارة أو كهروميكانيك. وهو يحدد المقاسات المطلوبة."
+],
+"jakh.fabrication.release.transfers_in": [
+"Units and components that came from other batches.",
+"الوحدات والمكونات القادمة من دفعات أخرى."
+],
+"jakh.fabrication.release.transfers_out": [
+"Units and components that this batch gave away.",
+"الوحدات والمكونات التي أعطتها هذه الدفعة."
+],
+"jakh.fabrication.release.unbilled_value": [
+"Received, but no bill has arrived yet.",
+"مستلم ولم تصل فاتورته بعد."
+],
+"jakh.fabrication.release.unscheduled": [
+"Work steps without a planned time.",
+"خطوات بلا وقت مخطط."
+],
+"jakh.fabrication.release.usable_m2": [
+"Area of the finished pieces.",
+"مساحة القطع النهائية."
+],
+"jakh.fabrication.release.valid_from": [
+"Production cannot start before this day.",
+"لا يبدأ الإنتاج قبل هذا اليوم."
+],
+"jakh.fabrication.release.valid_until": [
+"Production cannot start after this day.",
+"لا يبدأ الإنتاج بعد هذا اليوم."
+],
+"jakh.fabrication.release.volume": [
+"Volume of all units before openings.",
+"حجم كل الوحدات قبل الفتحات."
+],
+"jakh.fabrication.release.waiting_value": [
+"Units that are made but not on site yet.",
+"وحدات صُنعت ولم تصل إلى الموقع بعد."
+],
+"jakh.fabrication.release.width_mm": [
+"The width of one unit.",
+"عرض الوحدة الواحدة."
+],
+"jakh.fabrication.release.yield_pct": [
+"Released units compared with finished units.",
+"الوحدات المفرج عنها مقارنة بالمنتهية."
+],
+"jakh.fabrication.reversal.action_post": [
+"Takes the units out of stock and returns their components. Another person than the one who asked.",
+"يخرج الوحدات من المخزون ويعيد مكوناتها. ويجب أن يكون غير مقدم الطلب."
+],
+"jakh.fabrication.reversal.cause": [
+"Where the mistake came from.",
+"مصدر الخطأ."
+],
+"jakh.fabrication.reversal.charge": [
+"Who pays for the hours that are lost: the project or the company.",
+"من يتحمل الساعات الضائعة: المشروع أم الشركة."
+],
+"jakh.fabrication.reversal.lot_ids": [
+"The lots that disappear from stock again.",
+"الدفعات التي تخرج من المخزون مرة أخرى."
+],
+"jakh.fabrication.reversal.new_order_id": [
+"The order that makes the units again.",
+"الأمر الذي يصنع الوحدات من جديد."
+],
+"jakh.fabrication.reversal.note": [
+"What happened, in plain words.",
+"ما حدث بكلمات بسيطة."
+],
+"jakh.fabrication.reversal.posted_on": [
+"Filled in by the ERP: when the components came back.",
+"يملؤه النظام: وقت عودة المكونات."
+],
+"jakh.fabrication.reversal.production_id": [
+"The finished order that was wrong.",
+"الأمر المنتهي الذي كان خاطئًا."
+],
+"jakh.fabrication.reversal.quantity": [
+"How many units are taken back.",
+"عدد الوحدات التي تُسترد."
+],
+"jakh.fabrication.reversal.reason": [
+"Entered wrongly, or taken apart.",
+"أُدخل بالخطأ أو فُكك."
+],
+"jakh.fabrication.reversal.state": [
+"Waiting for a decision, done or refused.",
+"بانتظار القرار أو منجز أو مرفوض."
+],
+"jakh.fabrication.revision.approved_on": [
+"The day this revision came into force.",
+"اليوم الذي بدأ فيه سريان هذا الإصدار."
+],
+"jakh.fabrication.revision.built_action": [
+"What engineering decided about units already built: keep them or replace them.",
+"قرار الهندسة بشأن الوحدات المصنوعة: إبقاؤها أو استبدالها."
+],
+"jakh.fabrication.revision.criteria": [
+"The limits that units of this revision were measured against.",
+"الحدود التي قيست عليها وحدات هذا الإصدار."
+],
+"jakh.fabrication.revision.decided_by": [
+"The second manager who approved the change.",
+"المدير الثاني الذي اعتمد التغيير."
+],
+"jakh.fabrication.revision.drawing": [
+"The drawing and revision that was in force.",
+"المخطط ورقم إصداره الذي كان ساريًا."
+],
+"jakh.fabrication.revision.ended_on": [
+"The day this revision was replaced.",
+"اليوم الذي استُبدل فيه هذا الإصدار."
+],
+"jakh.fabrication.revision.level_ids": [
+"The recipes of parts that were made inside the batch.",
+"وصفات الأجزاء التي صُنعت داخل الدفعة."
+],
+"jakh.fabrication.revision.order_ids": [
+"The manufacturing orders that worked on this revision.",
+"أوامر التصنيع التي عملت بهذا الإصدار."
+],
+"jakh.fabrication.revision.planned": [
+"Units the batch planned on this revision.",
+"الوحدات المخططة على هذا الإصدار."
+],
+"jakh.fabrication.revision.quantity": [
+"Units that were finished on this revision before it ended.",
+"الوحدات المنتهية على هذا الإصدار قبل توقفه."
+],
+"jakh.fabrication.revision.reason": [
+"Why the revision was replaced.",
+"سبب استبدال الإصدار."
+],
+"jakh.fabrication.revision.revision_id": [
+"The approved drawing in the document register.",
+"المخطط المعتمد في سجل المستندات."
+],
+"jakh.fabrication.rework.action_approve": [
+"Approves the method and opens the rework order. Another person than the one who asked.",
+"يعتمد الطريقة ويفتح أمر إعادة العمل، ويجب أن يكون غير مقدم الطلب."
+],
+"jakh.fabrication.rework.action_cancel": [
+"Stops the rework before work starts. The lot goes back to its inspector.",
+"يوقف إعادة العمل قبل بدئه، وتعود الدفعة إلى مفتشها."
+],
+"jakh.fabrication.rework.action_check": [
+"Confirms that the repair materials were inspected.",
+"يؤكد فحص مواد الإصلاح."
+],
+"jakh.fabrication.rework.cause": [
+"Where the fault came from, such as material or workmanship.",
+"مصدر العيب، مثل المادة أو جودة التنفيذ."
+],
+"jakh.fabrication.rework.cost": [
+"Hours and materials used for the repair. They do not raise the value of the unit.",
+"ساعات الإصلاح ومواده. وهي لا ترفع قيمة الوحدة."
+],
+"jakh.fabrication.rework.defect": [
+"What is wrong with the unit.",
+"العيب الموجود في الوحدة."
+],
+"jakh.fabrication.rework.done": [
+"On when the repair is finished. The lot then needs a new inspection.",
+"يُفعّل عند انتهاء الإصلاح، ثم تحتاج الدفعة إلى فحص جديد."
+],
+"jakh.fabrication.rework.due_date": [
+"The date by which the repair must be finished.",
+"التاريخ الذي يجب إنهاء الإصلاح قبله."
+],
+"jakh.fabrication.rework.instructions": [
+"Text that the workshop sees while it works.",
+"نص تراه الورشة أثناء العمل."
+],
+"jakh.fabrication.rework.lot_id": [
+"The lot that the inspector sent back.",
+"الدفعة التي أعادها المفتش."
+],
+"jakh.fabrication.rework.material_ids": [
+"Extra materials for the repair.",
+"مواد إضافية للإصلاح."
+],
+"jakh.fabrication.rework.method": [
+"How the unit is repaired. The approver decides on this text.",
+"طريقة إصلاح الوحدة. وعلى هذا النص يعتمد قرار المدير."
+],
+"jakh.fabrication.rework.production_id": [
+"The order that the workshop works on.",
+"الأمر الذي تعمل عليه الورشة."
+],
+"jakh.fabrication.rework.quantity": [
+"How many units are repaired.",
+"عدد الوحدات التي تُصلح."
+],
+"jakh.fabrication.rework.severity": [
+"How serious the fault is.",
+"مدى خطورة العيب."
+],
+"jakh.fabrication.rework.state": [
+"Waiting for a manager, approved, refused or cancelled.",
+"بانتظار المدير أو معتمد أو مرفوض أو ملغى."
+],
+"jakh.fabrication.rework.step_ids": [
+"What is done, where, and how many minutes it takes.",
+"ما يُنجز وأين وكم دقيقة يستغرق."
+],
+"jakh.fabrication.scrap.action_open_recovery": [
+"Records good material that came out of the scrap.",
+"يسجل المواد الصالحة المستخرجة من التلف."
+],
+"jakh.fabrication.scrap.action_post": [
+"Takes the quantity out of stock. Finance does this when the stock has a value.",
+"يخرج الكمية من المخزون. وتنفذه المالية عندما يكون للمخزون قيمة."
+],
+"jakh.fabrication.scrap.action_shortage": [
+"Orders the scrapped component again.",
+"يطلب المكوّن المتلف من جديد."
+],
+"jakh.fabrication.scrap.allowance": [
+"The loss that the recipe already planned for.",
+"الفاقد الذي خططت له الوصفة مسبقًا."
+],
+"jakh.fabrication.scrap.cause": [
+"Where the damage came from.",
+"مصدر التلف."
+],
+"jakh.fabrication.scrap.charge": [
+"Who pays: the project or the company.",
+"من يتحمل: المشروع أم الشركة."
+],
+"jakh.fabrication.scrap.cost": [
+"The value that was written off.",
+"القيمة التي شُطبت."
+],
+"jakh.fabrication.scrap.custody_id": [
+"Filled in when the goods were lost at a subcontractor.",
+"يُملأ عندما تُفقد البضاعة لدى مقاول باطن."
+],
+"jakh.fabrication.scrap.entry_id": [
+"The cost line on the project, if the project pays.",
+"سطر التكلفة في المشروع إذا كان المشروع يتحملها."
+],
+"jakh.fabrication.scrap.estimate": [
+"What this stock is worth today.",
+"قيمة هذا المخزون اليوم."
+],
+"jakh.fabrication.scrap.kind": [
+"A rejected unit, a damaged component or an offcut that is too short.",
+"وحدة مرفوضة أو مكوّن تالف أو قطعة أقصر من أن تُستخدم."
+],
+"jakh.fabrication.scrap.note": [
+"What happened, in plain words.",
+"ما حدث بكلمات بسيطة."
+],
+"jakh.fabrication.scrap.over_allowance": [
+"On when more was lost than planned.",
+"يُفعّل عندما يتجاوز الفاقد المخطط."
+],
+"jakh.fabrication.scrap.posted_on": [
+"Filled in by the ERP: when the stock was taken out.",
+"يملؤه النظام: وقت إخراج المخزون."
+],
+"jakh.fabrication.scrap.quantity": [
+"How much is taken out of stock.",
+"الكمية التي تخرج من المخزون."
+],
+"jakh.fabrication.scrap.recovery_ids": [
+"Good parts and material that came out of the scrap.",
+"الأجزاء والمواد الصالحة التي استُخرجت من التلف."
+],
+"jakh.fabrication.scrap.route": [
+"Whether the material is thrown away, recycled or taken apart.",
+"هل تُرمى المادة أو يُعاد تدويرها أو تُفكك."
+],
+"jakh.fabrication.scrap.scrap_rate": [
+"Scrapped quantity compared with what the batch needed.",
+"الكمية المتلفة مقارنة بما احتاجته الدفعة."
+],
+"jakh.fabrication.scrap.state": [
+"Waiting for a decision, scrapped or refused.",
+"بانتظار القرار أو مُتلف أو مرفوض."
+],
+"jakh.fabrication.scrap.waste_ids": [
+"The transfers that took this scrap away.",
+"عمليات النقل التي أخذت هذا التلف."
+],
+"jakh.fabrication.stoppage.action_end": [
+"Records that the machine works again.",
+"يسجل أن الآلة عادت إلى العمل."
+],
+"jakh.fabrication.stoppage.action_move": [
+"Plans the affected work again, after the stop.",
+"يعيد تخطيط العمل المتأثر إلى ما بعد التوقف."
+],
+"jakh.fabrication.stoppage.affected": [
+"Batches with work planned during the stop.",
+"دفعات لها عمل مخطط أثناء التوقف."
+],
+"jakh.fabrication.stoppage.ended_by": [
+"Filled in by the ERP: who ended the stop.",
+"يملؤه النظام: من أنهى التوقف."
+],
+"jakh.fabrication.stoppage.ended_on": [
+"Filled in by the ERP: when work started again.",
+"يملؤه النظام: وقت عودة العمل."
+],
+"jakh.fabrication.stoppage.expected_end": [
+"When work can probably go on. Plans move to after this time.",
+"الوقت المتوقع لاستئناف العمل، وتنتقل الخطط إلى ما بعده."
+],
+"jakh.fabrication.stoppage.loss_id": [
+"The kind of stop. Reports count hours by this reason.",
+"نوع التوقف، وتحسب التقارير الساعات حسب هذا السبب."
+],
+"jakh.fabrication.stoppage.note": [
+"What happened, so that maintenance can prepare.",
+"ما حدث، لتستعد الصيانة."
+],
+"jakh.fabrication.stoppage.reported_by": [
+"Filled in by the ERP: who reported it.",
+"يملؤه النظام: من أبلغ عنه."
+],
+"jakh.fabrication.stoppage.started_on": [
+"Filled in by the ERP: when the stop was reported.",
+"يملؤه النظام: وقت الإبلاغ عن التوقف."
+],
+"jakh.fabrication.stoppage.workcenter_id": [
+"The machine or work place that stopped.",
+"الآلة أو مكان العمل المتوقف."
+],
+"jakh.fabrication.substitution.action_undo": [
+"Goes back to the original material, before components are inspected.",
+"يعود إلى المادة الأصلية قبل فحص المكونات."
+],
+"jakh.fabrication.tool.acquired_on": [
+"The day your company started to use the tool.",
+"اليوم الذي بدأت فيه شركتك استخدام الأداة."
+],
+"jakh.fabrication.tool.action_retire": [
+"Takes a worn or broken tool out of use. Its history stays.",
+"يُخرج أداة مهترئة أو مكسورة من الاستخدام مع بقاء سجلها."
+],
+"jakh.fabrication.tool.action_return_to_use": [
+"Brings a tool back that was out of use.",
+"يعيد أداة كانت خارج الاستخدام."
+],
+"jakh.fabrication.tool.action_service": [
+"Opens the service of this tool. It cannot be used until the service is done.",
+"يفتح صيانة هذه الأداة. ولا تُستخدم حتى تنتهي الصيانة."
+],
+"jakh.fabrication.tool.code": [
+"The number painted on the tool. It is also on the label.",
+"الرقم المكتوب على الأداة، وهو على الملصق أيضًا."
+],
+"jakh.fabrication.tool.jakh_manufacturing.print_tool_labels": [
+"Prints the label with the code that the workshop scans.",
+"يطبع الملصق بالرمز الذي تمسحه الورشة."
+],
+"jakh.fabrication.tool.kind": [
+"Mould, jig, die, lifting device or other.",
+"قالب أو مثبت أو قالب قطع أو أداة رفع أو غير ذلك."
+],
+"jakh.fabrication.tool.last_service_on": [
+"The day of the last finished service.",
+"يوم آخر صيانة منتهية."
+],
+"jakh.fabrication.tool.name": [
+"What everybody calls this tool, with its size.",
+"الاسم الذي يعرفه الجميع لهذه الأداة مع مقاسها."
+],
+"jakh.fabrication.tool.next_service_on": [
+"The latest day for the next service.",
+"آخر يوم للصيانة التالية."
+],
+"jakh.fabrication.tool.opening_uses": [
+"How often it was used before you recorded it here. It cannot change after the first use.",
+"عدد مرات استخدامها قبل تسجيلها هنا. ولا يتغير بعد أول استخدام."
+],
+"jakh.fabrication.tool.photo_ids": [
+"Pictures and drawings of the tool.",
+"صور الأداة ورسوماتها."
+],
+"jakh.fabrication.tool.place": [
+"Where people find the tool.",
+"المكان الذي توجد فيه الأداة."
+],
+"jakh.fabrication.tool.responsible_id": [
+"The person who gets the reminder when a service is due.",
+"الشخص الذي يصله التذكير عند استحقاق الصيانة."
+],
+"jakh.fabrication.tool.service_days": [
+"A service is due after this many days. 0 means that days do not count.",
+"تستحق الصيانة بعد هذا العدد من الأيام. وتعني 0 عدم احتساب الأيام."
+],
+"jakh.fabrication.tool.service_every": [
+"A service is due after this many uses. 0 means that uses do not count.",
+"تستحق الصيانة بعد هذا العدد من الاستخدامات. وتعني 0 عدم احتساب الاستخدامات."
+],
+"jakh.fabrication.tool.service_ids": [
+"Every service, with what was done and by whom.",
+"كل صيانة مع ما أُنجز ومن أنجزه."
+],
+"jakh.fabrication.tool.state": [
+"Ready, being serviced, or out of use. Only a ready tool can be chosen for work.",
+"جاهزة أو قيد الصيانة أو خارج الاستخدام. ولا تُختار للعمل إلا الأداة الجاهزة."
+],
+"jakh.fabrication.tool.stop_when_due": [
+"When it is on, nobody can start work with an overdue tool.",
+"عند تفعيله لا يستطيع أحد بدء العمل بأداة متأخرة الصيانة."
+],
+"jakh.fabrication.tool.units_per_use": [
+"How many units one use makes. A mould for two panels has 2.",
+"عدد الوحدات في الاستخدام الواحد. فقالب للوحين قيمته 2."
+],
+"jakh.fabrication.tool.use_ids": [
+"Every order that used this tool.",
+"كل أمر استخدم هذه الأداة."
+],
+"jakh.fabrication.tool.uses": [
+"All uses so far, including those before it was recorded here.",
+"كل الاستخدامات حتى الآن، بما فيها ما قبل تسجيلها هنا."
+],
+"jakh.fabrication.tool.uses_left": [
+"How many more uses are possible before the next service.",
+"عدد الاستخدامات الممكنة قبل الصيانة التالية."
+],
+"jakh.fabrication.tool.uses_since": [
+"Uses since the last finished service.",
+"الاستخدامات منذ آخر صيانة منتهية."
+],
+"jakh.fabrication.transfer.action_approve": [
+"Gives the stock to the other batch.",
+"يعطي المخزون للدفعة الأخرى."
+],
+"jakh.fabrication.transfer.action_check": [
+"Confirms that the units were inspected on arrival.",
+"يؤكد فحص الوحدات عند وصولها."
+],
+"jakh.fabrication.transfer.action_return": [
+"Gives the units back, as long as they are not released to site.",
+"يعيد الوحدات ما دامت لم تُصرف إلى الموقع."
+],
+"jakh.fabrication.transfer.action_shortage": [
+"Orders the lent components again for the batch that gave them.",
+"يطلب المكونات المعارة من جديد للدفعة التي أعطتها."
+],
+"jakh.fabrication.transfer.check_reference": [
+"The number of the inspection on arrival.",
+"رقم الفحص عند الوصول."
+],
+"jakh.fabrication.transfer.checked_by": [
+"Filled in by the ERP: who confirmed that the units suit this batch.",
+"يملؤه النظام: من أكد ملاءمة الوحدات لهذه الدفعة."
+],
+"jakh.fabrication.transfer.kind": [
+"Finished units, or components that were bought.",
+"وحدات منتهية أو مكونات مشتراة."
+],
+"jakh.fabrication.transfer.lot_id": [
+"The lot that is given.",
+"الدفعة التي تُعطى."
+],
+"jakh.fabrication.transfer.release_id": [
+"The batch that receives the units or components.",
+"الدفعة التي تستلم الوحدات أو المكونات."
+],
+"jakh.fabrication.transfer.source_id": [
+"The batch that gives the stock.",
+"دفعة التصنيع التي تعطي المخزون."
+],
+"jakh.fabrication.transfer.source_project_id": [
+"The project that gives the stock.",
+"المشروع الذي يعطي المخزون."
+],
+"jakh.fabrication.transfer.state": [
+"Waiting for a manager, approved or refused.",
+"بانتظار المدير أو معتمد أو مرفوض."
+],
+"jakh.fabrication.waste.action_close": [
+"Closes the transfer after another person checked the signed note.",
+"يغلق النقل بعد أن يراجع شخص آخر السند الموقّع."
+],
+"jakh.fabrication.waste.action_dispatch": [
+"Records that the carrier took the waste.",
+"يسجل أن الناقل أخذ المخلفات."
+],
+"jakh.fabrication.waste.bill_line_id": [
+"The carrier's bill for the transport.",
+"فاتورة الناقل عن النقل."
+],
+"jakh.fabrication.waste.carrier_id": [
+"The company that collected the waste.",
+"الشركة التي جمعت المخلفات."
+],
+"jakh.fabrication.waste.closed_by": [
+"Filled in by the ERP: who checked the papers.",
+"يملؤه النظام: من راجع الأوراق."
+],
+"jakh.fabrication.waste.date": [
+"The day the carrier took the waste.",
+"اليوم الذي أخذ فيه الناقل المخلفات."
+],
+"jakh.fabrication.waste.destination": [
+"Where the waste goes.",
+"الجهة التي تذهب إليها المخلفات."
+],
+"jakh.fabrication.waste.dispatched_by": [
+"Filled in by the ERP: who handed the waste over.",
+"يملؤه النظام: من سلّم المخلفات."
+],
+"jakh.fabrication.waste.diverted_kg": [
+"How much of it was not buried. Reports show this share.",
+"الكمية التي لم تُدفن، وتظهر حصتها في التقارير."
+],
+"jakh.fabrication.waste.haulage_cost": [
+"What the transport cost.",
+"تكلفة النقل."
+],
+"jakh.fabrication.waste.manifest": [
+"The number of the transfer note. Each number is used once for a carrier.",
+"رقم سند النقل. يُستخدم كل رقم مرة واحدة لكل ناقل."
+],
+"jakh.fabrication.waste.mass_kg": [
+"The weight from the weighbridge ticket, without the truck.",
+"الوزن من تذكرة الميزان بدون الشاحنة."
+],
+"jakh.fabrication.waste.permit": [
+"The carrier's licence number. Needed for hazardous waste.",
+"رقم ترخيص الناقل، وهو مطلوب للمخلفات الخطرة."
+],
+"jakh.fabrication.waste.permit_until": [
+"The last day the licence is valid.",
+"آخر يوم لسريان الترخيص."
+],
+"jakh.fabrication.waste.rejection_ids": [
+"Rejected goods that left with this load.",
+"البضاعة المرفوضة التي خرجت مع هذه الحمولة."
+],
+"jakh.fabrication.waste.route": [
+"Recycled, sold, treated or taken to landfill.",
+"إعادة تدوير أو بيع أو معالجة أو مكب."
+],
+"jakh.fabrication.waste.sale_amount": [
+"What the scrap was sold for.",
+"ثمن بيع الخردة."
+],
+"jakh.fabrication.waste.sale_line_id": [
+"The invoice line when the scrap was sold.",
+"سطر الفاتورة عند بيع الخردة."
+],
+"jakh.fabrication.waste.scrap_ids": [
+"The scrap records that left with this load.",
+"سجلات الإتلاف التي خرجت مع هذه الحمولة."
+],
+"jakh.fabrication.waste.state": [
+"Being prepared, collected, closed or cancelled.",
+"قيد الإعداد أو جُمعت أو مغلقة أو ملغاة."
+],
+"jakh.fabrication.waste.stream": [
+"What kind of waste it is. Hazardous waste needs a permit.",
+"نوع المخلفات. وتحتاج المخلفات الخطرة إلى تصريح."
+],
+"jakh.quality.check.accepted_quantity": [
+"Worked out by the ERP: checked less rejected.",
+"يحسبه النظام: المفحوص ناقص المرفوض."
+],
+"jakh.quality.check.action_complete": [
+"Closes the check with your answers and counts.",
+"يغلق الفحص بإجاباتك وأعدادك."
+],
+"jakh.quality.check.action_pass_selected": [
+"Accepts every check that you ticked in the list.",
+"يقبل كل الفحوص التي حددتها في القائمة."
+],
+"jakh.quality.check.action_reject_all": [
+"Rejects the whole quantity at once.",
+"يرفض الكمية كلها دفعة واحدة."
+],
+"jakh.quality.check.cause": [
+"Why units were rejected. Needed when something failed.",
+"سبب رفض الوحدات. مطلوب عند وجود رفض."
+],
+"jakh.quality.check.checked_at": [
+"Filled in by the ERP: when the check was completed.",
+"يملؤه النظام: وقت إكمال الفحص."
+],
+"jakh.quality.check.correction": [
+"What was repaired since the last failed check. Needed before the next check.",
+"ما أُصلح منذ آخر فحص فاشل. مطلوب قبل الفحص التالي."
+],
+"jakh.quality.check.due_at": [
+"The check should be done before this time.",
+"يجب إجراء الفحص قبل هذا الوقت."
+],
+"jakh.quality.check.evidence_ids": [
+"Photos and certificates that support the result.",
+"الصور والشهادات التي تدعم النتيجة."
+],
+"jakh.quality.check.hold_location_id": [
+"The place where the goods stay until the decision.",
+"المكان الذي تبقى فيه البضاعة حتى صدور القرار."
+],
+"jakh.quality.check.instructions": [
+"What the control point asks you to look at.",
+"ما تطلب نقطة الفحص النظر إليه."
+],
+"jakh.quality.check.line_ids": [
+"The questions. Answer yes or no, or enter the measured value; it is compared with the limits.",
+"الأسئلة. أجب بنعم أو لا، أو أدخل القيمة المقيسة لتقارن بالحدود."
+],
+"jakh.quality.check.name": [
+"The number of the check, given by the ERP.",
+"رقم الفحص، يمنحه النظام."
+],
+"jakh.quality.check.note": [
+"What you saw, in plain words.",
+"ما رأيته بكلمات بسيطة."
+],
+"jakh.quality.check.owner_id": [
+"Filled in when the goods belong to somebody else, such as the client.",
+"يُملأ عندما تكون البضاعة ملكًا لطرف آخر، مثل العميل."
+],
+"jakh.quality.check.partner_id": [
+"The supplier who delivered the goods.",
+"المورد الذي سلّم البضاعة."
+],
+"jakh.quality.check.picking_id": [
+"The receipt that brought the goods.",
+"سند الاستلام الذي جاءت به البضاعة."
+],
+"jakh.quality.check.point_id": [
+"The rule that asked for this check.",
+"القاعدة التي طلبت هذا الفحص."
+],
+"jakh.quality.check.quantity": [
+"How many units are checked.",
+"عدد الوحدات التي تُفحص."
+],
+"jakh.quality.check.received_by": [
+"The person who took the goods in.",
+"الشخص الذي استلم البضاعة."
+],
+"jakh.quality.check.rejected_quantity": [
+"How many of them failed. The rest is accepted.",
+"عدد الوحدات المرفوضة، والباقي مقبول."
+],
+"jakh.quality.check.result": [
+"Passed, failed, or passed in part.",
+"ناجح أو مرفوض أو ناجح جزئيًا."
+],
+"jakh.quality.check.state": [
+"Waiting until somebody completes the check, then done.",
+"بالانتظار حتى يكمل أحدهم الفحص، ثم منجز."
+],
+"jakh.quality.check.target_location_id": [
+"The place where good units go.",
+"المكان الذي تذهب إليه الوحدات المقبولة."
+],
+"jakh.quality.check.workorder_id": [
+"The work step that waits for this check.",
+"خطوة العمل التي تنتظر هذا الفحص."
+],
+"mrp.bom.action_approve_design": [
+"Approves the design. New orders can then use it.",
+"يعتمد التصميم، فتستطيع الأوامر الجديدة استخدامه."
+],
+"mrp.bom.action_change_design": [
+"Opens the design for a change. Orders that are already open keep the old one.",
+"يفتح التصميم للتعديل. وتحتفظ الأوامر المفتوحة بالتصميم السابق."
+],
+"mrp.bom.action_submit_design": [
+"Sends the design to another person for approval. It cannot be changed while it waits.",
+"يرسل التصميم إلى شخص آخر لاعتماده. ولا يمكن تغييره أثناء الانتظار."
+],
+"mrp.bom.allow_operation_dependencies": [
+"Turn on to say which step must be finished before another one.",
+"فعّله لتحديد الخطوة التي يجب إنهاؤها قبل غيرها."
+],
+"mrp.bom.batch_size": [
+"The size of each order when batch size is on.",
+"حجم كل أمر عند تفعيل حجم الدفعة."
+],
+"mrp.bom.bom_line_ids": [
+"The materials and how much of each one unit needs.",
+"المواد وكمية كل منها للوحدة الواحدة."
+],
+"mrp.bom.byproduct_ids": [
+"What else comes out of the work, such as reusable offcuts.",
+"ما ينتج أيضًا عن العمل، مثل القطع القابلة لإعادة الاستخدام."
+],
+"mrp.bom.code": [
+"Your number for this recipe, such as GATE-R1. Use a new one for each revision.",
+"رقمك لهذه الوصفة، مثل GATE-R1. استخدم رقمًا جديدًا لكل إصدار."
+],
+"mrp.bom.continuous": [
+"The next work step may start before the whole quantity of the previous step is finished.",
+"يجوز بدء الخطوة التالية قبل انتهاء كامل كمية الخطوة السابقة."
+],
+"mrp.bom.days_to_prepare_mo": [
+"How many days before the start the order must be prepared, for example to collect parts.",
+"عدد الأيام اللازمة لتجهيز الأمر قبل بدئه، مثل جمع الأجزاء."
+],
+"mrp.bom.design_approved_at": [
+"Filled in by the ERP: when the design was approved.",
+"يملؤه النظام: وقت اعتماد التصميم."
+],
+"mrp.bom.design_approved_by": [
+"Filled in by the ERP: the engineer or manager who approved the design.",
+"يملؤه النظام: المهندس أو المدير الذي اعتمد التصميم."
+],
+"mrp.bom.design_reference": [
+"The drawing or data sheet, with its revision, that the product is made to.",
+"المخطط أو ورقة البيانات مع رقم الإصدار الذي يُصنع المنتج وفقه."
+],
+"mrp.bom.design_state": [
+"Being prepared, waiting for approval, or approved. Only an approved design can be produced.",
+"قيد الإعداد أو بانتظار الاعتماد أو معتمد. لا يُنتج إلا التصميم المعتمد."
+],
+"mrp.bom.design_submitted_by": [
+"Filled in by the ERP: who asked for approval. Somebody else approves.",
+"يملؤه النظام: من طلب الاعتماد. ويعتمد شخص آخر."
+],
+"mrp.bom.enable_batch_size": [
+"Turn on to split large demand into orders of a fixed size.",
+"فعّله لتقسيم الطلب الكبير إلى أوامر بحجم ثابت."
+],
+"mrp.bom.extra_cost": [
+"An extra cost for each unit, on top of materials and work.",
+"تكلفة إضافية لكل وحدة فوق المواد والعمل."
+],
+"mrp.bom.fabrication_alternate_ids": [
+"Other materials that engineering accepts for a component.",
+"مواد بديلة تقبلها الهندسة لأحد المكونات."
+],
+"mrp.bom.jakh_maximum": [
+"A new order fills the stock up to this number.",
+"يملأ الأمر الجديد المخزون حتى هذا العدد."
+],
+"mrp.bom.jakh_method": [
+"One design for one project, made when somebody orders it, or kept in stock.",
+"تصميم واحد لمشروع واحد، أو يُصنع عند الطلب، أو يُحفظ في المخزون."
+],
+"mrp.bom.jakh_minimum": [
+"When stock falls to this number, a new order opens.",
+"عندما ينخفض المخزون إلى هذا العدد يُفتح أمر جديد."
+],
+"mrp.bom.jakh_warehouse_id": [
+"The store that these levels apply to.",
+"المخزن الذي تنطبق عليه هذه المستويات."
+],
+"mrp.bom.line.action_add_from_catalog": [
+"Shows all products with pictures, so that you can pick several at once.",
+"يعرض كل المنتجات بصورها لتختار عدة منتجات مرة واحدة."
+],
+"mrp.bom.note": [
+"Advice for the people who make the product.",
+"إرشادات لمن يصنع المنتج."
+],
+"mrp.bom.operation_ids": [
+"The work steps in order, each with its work centre and minutes.",
+"خطوات العمل بالترتيب، ولكل منها مركز عمل ودقائق."
+],
+"mrp.bom.product_tmpl_id": [
+"The product that this recipe makes.",
+"المنتج الذي تصنعه هذه الوصفة."
+],
+"mrp.bom.project_id": [
+"A project that orders from this recipe are linked to.",
+"المشروع الذي ترتبط به الأوامر الناتجة عن هذه الوصفة."
+],
+"mrp.bom.ready_to_produce": [
+"Whether an order is ready with the parts of its first step, or only with all parts.",
+"هل يصبح الأمر جاهزًا بتوفر أجزاء الخطوة الأولى أم بتوفر كل الأجزاء."
+],
+"mrp.bom.type": [
+"Make the product, or only group its parts as a kit that is delivered in pieces.",
+"تصنيع المنتج، أو تجميع أجزائه فقط كطقم يُسلّم قطعًا."
+],
+"mrp.production.action_assign": [
+"Reserves components that are in stock.",
+"يحجز المكونات المتوفرة في المخزون."
+],
+"mrp.production.action_clear_lot_producing_ids": [
+"Removes the entered lot numbers.",
+"يزيل أرقام الدفعات المدخلة."
+],
+"mrp.production.action_confirm": [
+"Confirms the draft and reserves work and material.",
+"يؤكد المسودة ويحجز العمل والمواد."
+],
+"mrp.production.action_generate_bom": [
+"Makes a recipe from the materials and steps of this order.",
+"ينشئ وصفة من مواد هذا الأمر وخطواته."
+],
+"mrp.production.action_generate_serial": [
+"Gives the finished units their next lot or serial number.",
+"يعطي الوحدات المنتهية رقم الدفعة أو التسلسل التالي."
+],
+"mrp.production.action_product_forecast_report": [
+"Shows when enough stock will be available.",
+"يعرض متى يتوفر المخزون الكافي."
+],
+"mrp.production.action_reset_to_draft": [
+"Takes the order back to draft.",
+"يعيد الأمر إلى مسودة."
+],
+"mrp.production.action_reset_to_progress": [
+"Opens a finished order again.",
+"يعيد فتح أمر منته."
+],
+"mrp.production.action_start": [
+"Starts the work on this order.",
+"يبدأ العمل على هذا الأمر."
+],
+"mrp.production.action_update_bom": [
+"Brings the order in line with a changed recipe.",
+"يحدّث الأمر وفق وصفة تغيرت."
+],
+"mrp.production.button_mark_done": [
+"Finishes the order: components leave the store and units enter it.",
+"ينهي الأمر: تخرج المكونات من المخزن وتدخل الوحدات إليه."
+],
+"mrp.production.button_plan": [
+"Gives each work step a time on its machine.",
+"يحدد لكل خطوة وقتًا على آلتها."
+],
+"mrp.production.button_unplan": [
+"Removes those times again.",
+"يزيل تلك الأوقات."
+],
+"mrp.production.jakh_material_request_id": [
+"The request from site that this order answers.",
+"طلب الموقع الذي يلبيه هذا الأمر."
+],
+"mrp.production.jakh_method": [
+"How this product is made: for one project, on order or for stock.",
+"طريقة صنع المنتج: لمشروع واحد أو عند الطلب أو للمخزون."
+],
+"mrp.production.lot_producing_ids": [
+"The lot or serial numbers of the finished units.",
+"أرقام الدفعات أو الأرقام التسلسلية للوحدات المنتهية."
+],
+"mrp.production.move_byproduct_ids": [
+"What else comes out of the work, such as offcuts.",
+"ما ينتج أيضًا عن العمل، مثل القطع المتبقية."
+],
+"mrp.production.move_raw_ids": [
+"The materials: how much is needed, reserved and used.",
+"المواد: المطلوب والمحجوز والمستخدم."
+],
+"mrp.production.name": [
+"The number of the order, given by the ERP.",
+"رقم الأمر، يمنحه النظام."
+],
+"mrp.production.picking_type_id": [
+"The workshop and store that the order belongs to.",
+"الورشة والمخزن اللذان يتبعهما الأمر."
+],
+"mrp.production.product_description_variants": [
+"Extra description for a product made to a customer's wish.",
+"وصف إضافي لمنتج يُصنع حسب رغبة العميل."
+],
+"mrp.production.product_qty": [
+"How many units the order must make.",
+"عدد الوحدات التي يجب أن يصنعها الأمر."
+],
+"mrp.production.qty_producing": [
+"How many units you are finishing now.",
+"عدد الوحدات التي تنهيها الآن."
+],
+"mrp.production.workorder_ids": [
+"The work steps with their machine, planned and real time.",
+"خطوات العمل مع آلتها ووقتها المخطط والفعلي."
+],
+"mrp.routing.workcenter.action_open_operation_form": [
+"Adds a new work step to this recipe.",
+"يضيف خطوة عمل جديدة إلى هذه الوصفة."
+],
+"mrp.routing.workcenter.bom_id": [
+"The recipe this step belongs to.",
+"الوصفة التي تتبعها هذه الخطوة."
+],
+"mrp.routing.workcenter.copy_existing_operations": [
+"Copies work steps from another recipe.",
+"ينسخ خطوات عمل من وصفة أخرى."
+],
+"mrp.routing.workcenter.cost_mode": [
+"Cost by the real minutes recorded, or by the planned minutes.",
+"التكلفة حسب الدقائق الفعلية المسجلة أو حسب الدقائق المخططة."
+],
+"mrp.routing.workcenter.cycle_number": [
+"How many times the machine must run for the quantity.",
+"عدد مرات تشغيل الآلة للكمية المطلوبة."
+],
+"mrp.routing.workcenter.name": [
+"What is done in this step, in a few words.",
+"ما يُنجز في هذه الخطوة بكلمات قليلة."
+],
+"mrp.routing.workcenter.needs_tool": [
+"The workshop must choose a mould or tool before it starts this step.",
+"يجب على الورشة اختيار قالب أو أداة قبل بدء هذه الخطوة."
+],
+"mrp.routing.workcenter.time_cycle_manual": [
+"Minutes for one unit, or for one run of the machine.",
+"الدقائق للوحدة الواحدة أو للتشغيلة الواحدة."
+],
+"mrp.routing.workcenter.time_mode": [
+"Enter the minutes yourself, or let the ERP use the average of earlier orders.",
+"أدخل الدقائق بنفسك، أو دع النظام يستخدم متوسط الأوامر السابقة."
+],
+"mrp.routing.workcenter.time_mode_batch": [
+"How many earlier orders the average uses.",
+"عدد الأوامر السابقة التي يُحسب منها المتوسط."
+],
+"mrp.routing.workcenter.time_total": [
+"All minutes together: setup, work and cleaning.",
+"مجموع الدقائق: التجهيز والعمل والتنظيف."
+],
+"mrp.unbuild.action_clear_lots": [
+"Removes the chosen lots.",
+"يزيل الدفعات المختارة."
+],
+"mrp.unbuild.action_validate": [
+"Takes the units out of stock and puts their components back.",
+"يخرج الوحدات من المخزون ويعيد مكوناتها إليه."
+],
+"mrp.unbuild.lot_ids": [
+"The lot or serial numbers of the units.",
+"أرقام دفعات الوحدات أو أرقامها التسلسلية."
+],
+"mrp.unbuild.mo_id": [
+"The order that made the units. Its components come back.",
+"الأمر الذي صنع الوحدات، وتعود مكوناته."
+],
+"mrp.unbuild.name": [
+"The number of the record, given by the ERP.",
+"رقم السجل، يمنحه النظام."
+],
+"mrp.unbuild.product_qty": [
+"How many units you take apart.",
+"عدد الوحدات التي تفككها."
+],
+"mrp.workcenter.name": [
+"The name that people in the workshop use.",
+"الاسم الذي يستخدمه العاملون في الورشة."
+],
+"mrp.workcenter.productivity.date_end": [
+"When it ended.",
+"وقت النهاية."
+],
+"mrp.workcenter.productivity.date_start": [
+"When it began.",
+"وقت البداية."
+],
+"mrp.workcenter.productivity.duration": [
+"Minutes between start and end.",
+"الدقائق بين البداية والنهاية."
+],
+"mrp.workcenter.productivity.loss_id": [
+"Work, or the reason why the machine stood still.",
+"عمل، أو سبب توقف الآلة."
+],
+"mrp.workcenter.productivity.workorder_id": [
+"The work step the time belongs to.",
+"خطوة العمل التي يخصها الوقت."
+],
+"mrp.workcenter.resource_calendar_id": [
+"The hours in which work can be planned here.",
+"الساعات التي يمكن تخطيط العمل فيها هنا."
+],
+"mrp.workcenter.time_start": [
+"Minutes to prepare before the first unit.",
+"دقائق التجهيز قبل الوحدة الأولى."
+],
+"mrp.workcenter.time_stop": [
+"Minutes to clean up after the last unit.",
+"دقائق التنظيف بعد الوحدة الأخيرة."
+],
+"mrp.workorder.action_quality_check": [
+"Opens the check of this step.",
+"يفتح فحص هذه الخطوة."
+],
+"mrp.workorder.blocked_by_workorder_ids": [
+"Steps that must be finished first.",
+"خطوات يجب إنهاؤها أولًا."
+],
+"mrp.workorder.button_finish": [
+"Finishes the step. A step with an open check cannot be finished.",
+"ينهي الخطوة. ولا يمكن إنهاء خطوة لها فحص مفتوح."
+],
+"mrp.workorder.button_pending": [
+"Stops the clock during a break.",
+"يوقف الوقت أثناء الاستراحة."
+],
+"mrp.workorder.button_start": [
+"Starts the clock for this step.",
+"يبدأ احتساب وقت هذه الخطوة."
+],
+"mrp.workorder.date_start": [
+"When the step is planned to start.",
+"الوقت المخطط لبدء الخطوة."
+],
+"mrp.workorder.duration_expected": [
+"How many minutes the step should take.",
+"عدد الدقائق المتوقعة للخطوة."
+],
+"mrp.workorder.move_raw_ids": [
+"Components that are used in this step.",
+"المكونات المستخدمة في هذه الخطوة."
+],
+"mrp.workorder.mrp.action_mrp_workorder_workcenter": [
+"Shows the planned steps of every machine on a calendar.",
+"يعرض الخطوات المخططة لكل آلة على تقويم."
+],
+"mrp.workorder.name": [
+"What is done in this step.",
+"ما يُنجز في هذه الخطوة."
+],
+"mrp.workorder.production_lot_producing_id": [
+"The lot number of the units being made.",
+"رقم دفعة الوحدات قيد الصنع."
+],
+"mrp.workorder.qty_produced": [
+"How many units have passed this step.",
+"عدد الوحدات التي اجتازت هذه الخطوة."
+],
+"mrp.workorder.qty_to_produce": [
+"How many units this step must handle.",
+"عدد الوحدات المطلوبة في هذه الخطوة."
+],
+"mrp.workorder.time_ids": [
+"Who worked on it, from when to when.",
+"من عمل عليها ومن متى إلى متى."
+],
+"mrp.workorder.tool_id": [
+"The mould or tool that is used. Some steps cannot start without it.",
+"القالب أو الأداة المستخدمة. وبعض الخطوات لا تبدأ بدونها."
+],
+"product.template.action_open_packaging_barcodes": [
+"Opens the barcodes of boxes and pallets.",
+"يفتح باركودات الصناديق والمنصات."
+],
+"product.template.attribute.line.action_open_attribute_values": [
+"Opens the values of this choice, with their extra price.",
+"يفتح قيم هذا الخيار مع سعرها الإضافي."
+],
+"product.template.attribute_line_ids": [
+"Choices such as size or colour. Each combination becomes a variant.",
+"خيارات مثل المقاس أو اللون. وكل تركيبة تصبح نوعًا مستقلًا."
+],
+"product.template.button_bom_cost": [
+"Works out the cost from the recipe: materials and hours.",
+"يحسب التكلفة من الوصفة: المواد والساعات."
+],
+"product.template.categ_id": [
+"The product family. It decides the accounts and how cost is worked out.",
+"فئة المنتج، وهي تحدد الحسابات وطريقة احتساب التكلفة."
+],
+"product.template.combo_ids": [
+"Choices that the customer makes in a combined product.",
+"خيارات العميل في المنتج المركّب."
+],
+"product.template.default_code": [
+"Your own number for the product.",
+"رقم المنتج الخاص بك."
+],
+"product.template.description": [
+"A note for colleagues only.",
+"ملاحظة للزملاء فقط."
+],
+"product.template.description_picking": [
+"Advice for the store when goods move inside.",
+"إرشاد للمخزن عند نقل البضاعة داخليًا."
+],
+"product.template.description_pickingin": [
+"Advice for the store when goods arrive.",
+"إرشاد للمخزن عند وصول البضاعة."
+],
+"product.template.description_pickingout": [
+"Advice for the store when goods leave.",
+"إرشاد للمخزن عند خروج البضاعة."
+],
+"product.template.description_purchase": [
+"Text that is printed on orders to suppliers.",
+"نص يُطبع على أوامر الشراء."
+],
+"product.template.fixed_pricelist_rule_ids": [
+"Special prices for customers or quantities.",
+"أسعار خاصة لعملاء أو كميات."
+],
+"product.template.image_1920": [
+"A picture of the product.",
+"صورة المنتج."
+],
+"product.template.is_favorite": [
+"A star that puts the product at the top of lists.",
+"نجمة تضع المنتج في أعلى القوائم."
+],
+"product.template.landed_cost_on_product_ids": [
+"Products that freight and duty are added to.",
+"المنتجات التي تُضاف إليها تكاليف الشحن والجمارك."
+],
+"product.template.name": [
+"What people call the product. It is printed on documents.",
+"اسم المنتج كما يُطبع على المستندات."
+],
+"product.template.next_serial": [
+"The next lot or serial number the ERP will propose.",
+"رقم الدفعة أو التسلسل التالي الذي يقترحه النظام."
+],
+"product.template.product_tag_ids": [
+"Your own keywords for searching.",
+"كلمات من اختيارك للبحث."
+],
+"product.template.project_id": [
+"The project in which the task is made.",
+"المشروع الذي تُنشأ فيه المهمة."
+],
+"product.template.project_template_id": [
+"The project that is copied for each sale.",
+"المشروع الذي يُنسخ لكل عملية بيع."
+],
+"product.template.purchase_line_warn_msg": [
+"A warning that buyers see when they choose the product.",
+"تنبيه يراه المشترون عند اختيار المنتج."
+],
+"product.template.purchase_ok": [
+"On when you buy the product.",
+"يُفعّل عندما تشتري المنتج."
+],
+"product.template.qty_available": [
+"What is in your stores now.",
+"الموجود في مخازنك الآن."
+],
+"product.template.route_from_categ_ids": [
+"Supply rules that come from the category.",
+"قواعد التوريد القادمة من الفئة."
+],
+"product.template.sale_line_warn_msg": [
+"A warning that sellers see when they choose the product.",
+"تنبيه يراه البائعون عند اختيار المنتج."
+],
+"product.template.sale_ok": [
+"On when you sell the product.",
+"يُفعّل عندما تبيع المنتج."
+],
+"product.template.seller_ids": [
+"Who sells you the product, at which price and in how many days.",
+"من يبيعك المنتج وبأي سعر وفي كم يوم."
+],
+"product.template.service_policy": [
+"When a service is invoiced: ordered, delivered or by milestone.",
+"متى تُفوتر الخدمة: عند الطلب أو التسليم أو حسب المراحل."
+],
+"product.template.service_tracking": [
+"What is made when a service is sold, such as a task or project.",
+"ما يُنشأ عند بيع خدمة، مثل مهمة أو مشروع."
+],
+"product.template.service_upsell_threshold_ratio": [
+"From which share of used hours the seller gets a warning.",
+"نسبة الساعات المستخدمة التي يصل عندها تنبيه إلى البائع."
+],
+"product.template.stock.action_open_routes": [
+"Shows where the product comes from and goes to.",
+"يعرض مصدر المنتج ووجهته."
+],
+"product.template.task_template_id": [
+"The task that is copied for each sale.",
+"المهمة التي تُنسخ لكل عملية بيع."
+],
+"product.template.tax_string": [
+"The price with tax, worked out by the ERP.",
+"السعر مع الضريبة كما يحسبه النظام."
+],
+"product.template.uom_name": [
+"The unit in which stock is counted.",
+"الوحدة التي يُحسب بها المخزون."
+],
+"product.template.variant_seller_ids": [
+"The same list for each variant.",
+"القائمة نفسها لكل نوع من المنتج."
+],
+"product.template.volume": [
+"The volume of one unit.",
+"حجم الوحدة الواحدة."
+],
+"product.template.volume_uom_name": [
+"The unit in which volume is shown.",
+"وحدة الحجم المعروضة."
+],
+"product.template.weight": [
+"The weight of one unit.",
+"وزن الوحدة الواحدة."
+],
+"product.template.weight_uom_name": [
+"The unit in which weight is shown.",
+"وحدة الوزن المعروضة."
+],
+"stock.lot.location_id": [
+"Where the lot is now.",
+"مكان الدفعة الآن."
+],
+"stock.lot.partner_ids": [
+"Customers who received goods of this lot.",
+"العملاء الذين استلموا بضاعة من هذه الدفعة."
+],
+"stock.lot.product_qty": [
+"How many units of this lot are in stock.",
+"عدد وحدات هذه الدفعة في المخزون."
+],
+"stock.lot.total_value": [
+"What the stock of this lot is worth.",
+"قيمة مخزون هذه الدفعة."
+],
+"stock.move.action_add_from_catalog_raw": [
+"Shows products with pictures, so that you can pick components.",
+"يعرض المنتجات بصورها لاختيار المكونات."
+],
+"stock.move.action_add_from_catalog_wo": [
+"Adds a component to this work step.",
+"يضيف مكوّنًا إلى هذه الخطوة."
+],
+"stock.move.action_scrap": [
+"Takes the quantity out of stock.",
+"يخرج الكمية من المخزون."
+],
+"stock.move.action_show_details": [
+"Shows the lots and places the goods are taken from.",
+"يعرض الدفعات والأماكن التي تؤخذ منها البضاعة."
+],
+"stock.move.lot_ids": [
+"The lot or serial numbers that are scrapped.",
+"أرقام الدفعات أو التسلسل التي تُتلف."
+],
+"stock.move.picking_id": [
+"The delivery or receipt that the goods belonged to.",
+"سند التسليم أو الاستلام الذي كانت البضاعة ضمنه."
+],
+"stock.move.production_id": [
+"Filled in when a finished unit is scrapped.",
+"يُملأ عند إتلاف وحدة منتهية."
+],
+"stock.move.quantity": [
+"How many units are taken out of stock.",
+"عدد الوحدات التي تخرج من المخزون."
+],
+"stock.move.raw_material_production_id": [
+"Filled in when a component is scrapped.",
+"يُملأ عند إتلاف مكوّن."
+],
+"stock.move.scrap_reason_tag_ids": [
+"Why the goods cannot be used. Reports count by this reason.",
+"سبب عدم صلاحية البضاعة، وتحسب التقارير حسبه."
+],
+"stock.move.should_replenish_scrapped": [
+"Turn on to bring the same quantity again.",
+"فعّله لجلب الكمية نفسها من جديد."
+],
+"stock.quant.location_id": [
+"The shelf, yard or room where the stock is.",
+"الرف أو الساحة أو الغرفة التي فيها المخزون."
+]
+}

@@ -8595,3 +8595,9 @@ msgstr "الوقت"
 #: model:ir.model,name:jakh_core.model_ir_ui_view
 msgid "View"
 msgstr "العرض"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/documentation.py:0
+msgid "This page does not exist."
+msgstr "هذه الصفحة غير موجودة."

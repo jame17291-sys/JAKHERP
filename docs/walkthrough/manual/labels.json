@@ -1,0 +1,846 @@
+{
+ "en": {
+  "clip-workshop-screen": {},
+  "concessions-1": {
+   "column:deviation": "What is different from the drawing",
+   "column:state": "Stage",
+   "row:0": "-"
+  },
+  "concessions-2": {
+   "field:deviation": "What is different from the drawing",
+   "field:reason": "Why it can be used",
+   "field:condition": "Conditions",
+   "field:evidence_ids": "Calculations and photos"
+  },
+  "cost-corrections-1": {
+   "new": "New",
+   "column:state": "Stage",
+   "row:0": "-"
+  },
+  "cost-corrections-2": {
+   "field:release_id": "Fabrication release",
+   "field:reason": "Reason",
+   "field:check_ids": "-",
+   "button:action_post": "Post correction"
+  },
+  "curing-1": {
+   "column:strip_from": "May leave the mould from",
+   "column:next_test": "Next test",
+   "row:0": "-"
+  },
+  "curing-2": {
+   "field:tool_id": "Mould",
+   "field:strip_from": "May leave the mould from",
+   "field:cure_until": "Cure until",
+   "tab:tests": "Strength tests",
+   "tab:temperatures": "Temperatures"
+  },
+  "curing-schedules-1": {
+   "css:.o_field_widget[name=name]": "",
+   "field:reference": "Mix design or specification",
+   "field:strip_hours": "Hours in the mould",
+   "field:cure_days": "Days of curing",
+   "field:lowest": "Lowest temperature (°C)",
+   "field:highest": "Highest temperature (°C)",
+   "add:line_ids": "Add a line",
+   "tab:how": "How to cure"
+  },
+  "curing-schedules-2": {
+   "field:strip_hours": "Hours in the mould",
+   "tab:tests": "Strength tests"
+  },
+  "cutting-plans-1": {
+   "new": "New",
+   "column:yield_pct": "Material used well (%)",
+   "row:0": "-"
+  },
+  "cutting-plans-2": {
+   "field:title": "-",
+   "field:release_id": "Fabrication release",
+   "field:product_id": "Material",
+   "field:kind": "-",
+   "field:kerf_mm": "Saw blade (mm)",
+   "add:piece_ids": "Add a line"
+  },
+  "cutting-plans-3": {
+   "field:yield_pct": "Material used well (%)",
+   "tab:plan": "Plan"
+  },
+  "fabrication-requests-1": {
+   "column:remaining": "Not planned yet",
+   "column:planned": "Planned in batches",
+   "row:0": "-"
+  },
+  "fabrication-requests-2": {
+   "field:quantity": "Requested quantity",
+   "field:allocation_id": "Building allocation",
+   "button:action_engineering": "Open engineering"
+  },
+  "first-pass-rate-1": {
+   "css:.o_graph_renderer": "Accepted (%) Stacked",
+   "view:pivot": "Pivot",
+   "view:list": "List"
+  },
+  "lot-numbers-1": {
+   "column:reason": "Reason",
+   "row:0": "-"
+  },
+  "lot-numbers-2": {
+   "field:lot_id": "Lot to split",
+   "field:line_ids": "-",
+   "field:reference": "Label record",
+   "field:reason": "Reason"
+  },
+  "mrp-boms-1": {
+   "new": "New",
+   "column:code": "Reference",
+   "row:0": "-"
+  },
+  "mrp-boms-2": {
+   "field:product_tmpl_id": "Product",
+   "field:product_qty": "Quantity",
+   "field:jakh_method": "-",
+   "tab:components": "Components",
+   "tab:operations": "Operations",
+   "tab:by_products": "By-products"
+  },
+  "mrp-effectiveness-1": {
+   "css:.o_graph_renderer": "Duration Stacked",
+   "view:list": "List"
+  },
+  "mrp-lots-1": {
+   "search:": "Search...",
+   "row:0": "-"
+  },
+  "mrp-lots-2": {
+   "field:name": "Lot/Serial Number",
+   "field:product_id": "Product",
+   "field:product_qty": "On Hand Quantity",
+   "css:.oe_stat_button:has([data-icon=arrow_upward]), .oe_stat_button:nth-last-child(1)": "Traceability"
+  },
+  "mrp-operations-1": {
+   "column:bom_id": "Bill of Material",
+   "column:workcenter_id": "Work Center",
+   "row:0": "-"
+  },
+  "mrp-operations-2": {
+   "field:name": "-",
+   "field:workcenter_id": "Work Center",
+   "field:time_mode": "-",
+   "field:needs_tool": "Needs a mould or tool"
+  },
+  "mrp-orders-1": {
+   "new": "New",
+   "search:": "Search...",
+   "row:0": "-"
+  },
+  "mrp-orders-2": {
+   "field:product_id": "Product",
+   "field:product_qty": "Quantity",
+   "field:date_start": "Scheduled Date",
+   "tab:components": "Components",
+   "button:action_confirm": "Confirm"
+  },
+  "mrp-orders-3": {
+   "field:lot_producing_ids": "Lot/Serial Number",
+   "tab:operations": "Work Orders",
+   "button:button_mark_done": "Produce"
+  },
+  "mrp-products-1": {
+   "search:": "Search...",
+   "row:0": "-"
+  },
+  "mrp-products-2": {
+   "field:type": "-",
+   "field:store_by": "Tracking",
+   "field:list_price": "Sales Price",
+   "field:standard_price": "Cost",
+   "field:default_code": "Reference"
+  },
+  "mrp-scrap-1": {
+   "column:product_id": "Product",
+   "column:quantity": "Quantity",
+   "column:location_id": "Source Location",
+   "row:0": "-"
+  },
+  "mrp-settings-1": {
+   "field:group_mrp_routings": "-",
+   "field:group_mrp_byproducts": "-",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
+  },
+  "mrp-unbuild-1": {
+   "new": "New",
+   "row:0": "-"
+  },
+  "mrp-unbuild-2": {
+   "field:product_id": "Product",
+   "field:mo_id": "Manufacturing Order",
+   "field:product_qty": "Quantity",
+   "button:action_validate": "Unbuild"
+  },
+  "mrp-work-order-report-1": {
+   "css:.o_graph_renderer": "Expected Duration Stacked",
+   "css:.o_view_controller .btn-primary.dropdown-toggle": "Expected Duration",
+   "view:pivot": "Pivot"
+  },
+  "mrp-work-orders-1": {
+   "column:workcenter_id": "Work Center",
+   "column:product_id": "Product",
+   "column:duration_expected": "Expected Duration",
+   "row:0": "-"
+  },
+  "mrp-work-orders-2": {
+   "field:workcenter_id": "Work Center",
+   "field:duration_expected": "Expected Duration",
+   "tab:time_tracking": "Time Tracking"
+  },
+  "mrp-workcenters-1": {
+   "new": "New",
+   "column:costs_hour": "Cost per hour",
+   "row:0": "-"
+  },
+  "mrp-workcenters-2": {
+   "field:name": "Work Center Name",
+   "field:resource_calendar_id": "Working Hours",
+   "field:time_efficiency": "Time Efficiency",
+   "field:costs_hour": "Cost per hour"
+  },
+  "offcuts-1": {
+   "search:": "Search...",
+   "css:.o_action_manager .o_view_controller .o_content": "Product Lot/Serial Number Location Length in stock Reserved Unit ​ ​ ​ ​"
+  },
+  "project-cost-check-1": {
+   "column:kind": "Cost",
+   "column:stock_value": "Stock value",
+   "column:journal_value": "In the journals",
+   "column:difference": "Difference",
+   "column:status": "Check"
+  },
+  "releases-1": {
+   "new": "New",
+   "search:": "Search...",
+   "row:0": "-"
+  },
+  "releases-2": {
+   "field:demand_id": "Fabrication request",
+   "field:bom_id": "Bill of materials",
+   "field:revision_id": "Construction drawing",
+   "field:trade": "Trade",
+   "field:mark": "Panel mark",
+   "tab:criteria": "Acceptance criteria",
+   "button:action_submit": "Submit engineering"
+  },
+  "releases-3": {
+   "status:work": "Production",
+   "field:production_id": "Production order",
+   "field:cleared": "Released units",
+   "field:pending": "Pending inspection",
+   "field:rejected": "Rejected units"
+  },
+  "repair-losses-1": {
+   "column:amount": "Amount",
+   "column:state": "Stage",
+   "row:0": "-"
+  },
+  "repair-losses-2": {
+   "field:amount": "Amount",
+   "field:charge": "Cost borne by",
+   "field:note": "Decision note",
+   "field:date": "Accounting date",
+   "button:action_post": "Post loss"
+  },
+  "reversed-production-1": {
+   "column:reason": "Reason",
+   "row:0": "-"
+  },
+  "reversed-production-2": {
+   "field:production_id": "Completed order",
+   "field:note": "What happened",
+   "field:charge": "Lost labour and overhead borne by",
+   "field:new_order_id": "New order"
+  },
+  "revisions-1": {
+   "search:": "Search...",
+   "column:quantity": "Units built",
+   "column:reason": "Reason for change",
+   "row:0": "-"
+  },
+  "revisions-2": {
+   "field:drawing": "Drawing revision",
+   "field:ended_on": "In force until",
+   "field:decided_by": "Change approved by",
+   "field:criteria": "-"
+  },
+  "rework-1": {
+   "column:defect": "Defect found",
+   "column:state": "Stage",
+   "row:0": "-"
+  },
+  "rework-2": {
+   "field:lot_id": "Lot to rework",
+   "field:method": "Approved repair method",
+   "tab:steps": "Repair operations",
+   "tab:materials": "Repair materials",
+   "field:done": "Rework finished"
+  },
+  "scrap-records-1": {
+   "column:kind": "What is scrapped",
+   "column:state": "Stage",
+   "row:0": "-"
+  },
+  "scrap-records-2": {
+   "field:quantity": "Quantity",
+   "field:cause": "Cause",
+   "field:charge": "Cost borne by",
+   "button:action_open_recovery": "Recovered material"
+  },
+  "shared-stock-1": {
+   "column:release_id": "Batch that needs it",
+   "column:source_id": "Batch that gives it",
+   "row:0": "-"
+  },
+  "shared-stock-2": {
+   "field:lot_id": "Lot",
+   "field:reason": "Reason",
+   "field:check_reference": "Receiving inspection"
+  },
+  "standard-designs-1": {
+   "column:jakh_method": "How it is made",
+   "column:jakh_minimum": "Make more when stock falls to",
+   "column:design_state": "Standard design",
+   "row:0": "-"
+  },
+  "standard-designs-2": {
+   "button:action_change_design": "Change the design",
+   "field:design_reference": "Drawing or data sheet",
+   "field:jakh_maximum": "Fill the stock up to",
+   "tab:components": "Components",
+   "tab:operations": "Operations"
+  },
+  "stoppages-1": {
+   "new": "New",
+   "column:ended_on": "Back at work",
+   "row:0": "-"
+  },
+  "stoppages-2": {
+   "field:workcenter_id": "Work centre",
+   "field:loss_id": "Reason",
+   "field:note": "What happened",
+   "field:expected_end": "Expected back",
+   "save": "Save manually"
+  },
+  "strength-tests-1": {
+   "column:needed_for": "When it is needed",
+   "column:minimum": "Lowest strength (MPa)",
+   "column:strength": "Strength (MPa)",
+   "column:reference": "Laboratory report",
+   "button:action_record": "Record"
+  },
+  "sub-assemblies-1": {
+   "column:quantity": "Units to make",
+   "column:done": "Units made",
+   "row:0": "-"
+  },
+  "sub-assemblies-2": {
+   "field:production_id": "Production order",
+   "field:check_reference": "Component inspection"
+  },
+  "subcontractor-work-1": {
+   "column:due_on": "Due back",
+   "column:partner_id": "Subcontractor",
+   "row:0": "-"
+  },
+  "subcontractor-work-2": {
+   "field:away": "Still there",
+   "field:back_quantity": "Quantity coming back",
+   "field:back_reference": "Delivery note back",
+   "button:action_receive": "Receive back",
+   "button:action_loss": "Record loss or damage"
+  },
+  "supplier-recalls-1": {
+   "new": "New",
+   "row:0": "-"
+  },
+  "supplier-recalls-2": {
+   "button:action_lots": "Decide lots",
+   "button:action_find": "Look for more lots",
+   "field:waiting": "Lots to decide",
+   "field:line_ids": "-",
+   "field:conclusion": "Conclusion"
+  },
+  "tools-1": {
+   "new": "New",
+   "row:0": "-"
+  },
+  "tools-2": {
+   "button:action_service": "Start its service",
+   "field:service_every": "Service after (uses)",
+   "field:stop_when_due": "Do not use it when a service is due",
+   "field:uses_left": "Uses until the next service",
+   "tab:uses": "Uses"
+  },
+  "waste-transfers-1": {
+   "new": "New",
+   "column:state": "Stage",
+   "row:0": "-"
+  },
+  "waste-transfers-2": {
+   "field:mass_kg": "Net weight (kg)",
+   "field:manifest": "Transfer note number",
+   "field:diverted_kg": "Kept out of landfill (kg)",
+   "button:action_close": "Check and close"
+  },
+  "workshop-capacity-1": {
+   "css:.o_group_header .o_group_name": "Casting bed 8 records",
+   "column:available": "Open hours",
+   "column:planned": "Planned hours",
+   "column:load": "Load (%)",
+   "column:waiting": "Hours without a slot"
+  },
+  "workshop-checks-1": {
+   "filter:0": "-",
+   "row:0": "-"
+  },
+  "workshop-checks-2": {
+   "field:product_id": "Product",
+   "css:.o_field_widget[name=line_ids]": "Question Accepted Yes or no Measured value Measuring tool Written answer Standard or clause Outcome Difference between the diagonals ≤ 3 mm 0.00 Example limit, drawing GT-01 Open Welds complete and ground flush Yes Open ​ ​",
+   "field:rejected_quantity": "Rejected",
+   "button:action_complete": "Complete the check"
+  },
+  "workshop-screen-1": {
+   "css:.jakh-workshop-centre select": "Casting bed Finishing and crane Saw Welding bay",
+   "css:.jakh-workshop-scan input": "Scan or type an order number",
+   "css:.jakh-workshop-row": "Cast the panel Ready [WP-PANEL] Precast boundary wall panel 3.0 × 2.0 m · 2 Units JSD/MO/00002 · Silver Palm Boundary Walls and Gates",
+   "css:.jakh-workshop-head .btn-outline-danger": "Report a stop"
+  },
+  "workshop-screen-2": {
+   "css:.jakh-workshop-facts": "Order JSD/MO/00002 Project Silver Palm Boundary Walls and Gates Mark WP-A Drawing WP-101 / R1 Time 0 of 90 minutes",
+   "css:.jakh-workshop-tool select": "None [M-01] Wall panel steel mould 3.0 × 2.0 m · Holds a unit that cures [M-03] Wall panel steel mould 3.0 × 2.0 m, second",
+   "css:.jakh-workshop-buttons .btn-success, .jakh-workshop-buttons .btn-warning": "Start",
+   "css:.jakh-workshop-buttons .btn-primary": "Finish",
+   "css:.jakh-workshop-material": "[WS-MIX] Precast concrete C40 (bag mix, unit) 4 Units In stock [WS-MESH] Reinforcement mesh A252 sheet 2 Units In stock [WS-INS] Lifting insert 2.5 t 4 Units In stock"
+  }
+ },
+ "ar": {
+  "clip-workshop-screen": {},
+  "concessions-1": {
+   "column:deviation": "الاختلاف عن المخطط",
+   "column:state": "المرحلة",
+   "row:0": "-"
+  },
+  "concessions-2": {
+   "field:deviation": "الاختلاف عن المخطط",
+   "field:reason": "سبب إمكانية استخدامها",
+   "field:condition": "الشروط",
+   "field:evidence_ids": "الحسابات والصور"
+  },
+  "cost-corrections-1": {
+   "new": "جديد",
+   "column:state": "المرحلة",
+   "row:0": "-"
+  },
+  "cost-corrections-2": {
+   "field:release_id": "إذن التصنيع",
+   "field:reason": "السبب",
+   "field:check_ids": "-",
+   "button:action_post": "ترحيل التصحيح"
+  },
+  "curing-1": {
+   "column:strip_from": "يمكن خروجها من القالب من",
+   "column:next_test": "الاختبار التالي",
+   "row:0": "-"
+  },
+  "curing-2": {
+   "field:tool_id": "القالب",
+   "field:strip_from": "يمكن خروجها من القالب من",
+   "field:cure_until": "المعالجة حتى",
+   "tab:tests": "اختبارات المقاومة",
+   "tab:temperatures": "درجات الحرارة"
+  },
+  "curing-schedules-1": {
+   "css:.o_field_widget[name=name]": "",
+   "field:reference": "تصميم الخلطة أو المواصفة",
+   "field:strip_hours": "ساعات البقاء في القالب",
+   "field:cure_days": "أيام المعالجة",
+   "field:lowest": "أدنى درجة حرارة (°م)",
+   "field:highest": "أعلى درجة حرارة (°م)",
+   "add:line_ids": "إضافة بند",
+   "tab:how": "طريقة المعالجة"
+  },
+  "curing-schedules-2": {
+   "field:strip_hours": "ساعات البقاء في القالب",
+   "tab:tests": "اختبارات المقاومة"
+  },
+  "cutting-plans-1": {
+   "new": "جديد",
+   "column:yield_pct": "المواد المستغلة (%)",
+   "row:0": "-"
+  },
+  "cutting-plans-2": {
+   "field:title": "-",
+   "field:release_id": "إذن التصنيع",
+   "field:product_id": "المواد",
+   "field:kind": "-",
+   "field:kerf_mm": "سماكة شفرة المنشار (مم)",
+   "add:piece_ids": "إضافة بند"
+  },
+  "cutting-plans-3": {
+   "field:yield_pct": "المواد المستغلة (%)",
+   "tab:plan": "الخطة"
+  },
+  "fabrication-requests-1": {
+   "column:remaining": "غير مخطط بعد",
+   "column:planned": "مخطط في دفعات",
+   "row:0": "-"
+  },
+  "fabrication-requests-2": {
+   "field:quantity": "الكمية المطلوبة",
+   "field:allocation_id": "توزيع الكميات على المباني",
+   "button:action_engineering": "فتح المراجعة الهندسية"
+  },
+  "first-pass-rate-1": {
+   "css:.o_graph_renderer": "المقبول (%) مكدسة",
+   "view:pivot": "محور",
+   "view:list": "القائمة"
+  },
+  "lot-numbers-1": {
+   "column:reason": "السبب",
+   "row:0": "-"
+  },
+  "lot-numbers-2": {
+   "field:lot_id": "الدفعة المطلوب تقسيمها",
+   "field:line_ids": "-",
+   "field:reference": "سجل الملصقات",
+   "field:reason": "السبب"
+  },
+  "mrp-boms-1": {
+   "new": "جديد",
+   "column:code": "الرقم المرجعي",
+   "row:0": "-"
+  },
+  "mrp-boms-2": {
+   "field:product_tmpl_id": "المنتج",
+   "field:product_qty": "الكمية",
+   "field:jakh_method": "-",
+   "tab:components": "المكونات",
+   "tab:operations": "العمليات",
+   "tab:by_products": "المنتجات الثانوية"
+  },
+  "mrp-effectiveness-1": {
+   "css:.o_graph_renderer": "المدة مكدسة",
+   "view:list": "القائمة"
+  },
+  "mrp-lots-1": {
+   "search:": "بحث...",
+   "row:0": "-"
+  },
+  "mrp-lots-2": {
+   "field:name": "رقم الدفعة/الرقم التسلسلي",
+   "field:product_id": "المنتج",
+   "field:product_qty": "الكمية في اليد",
+   "css:.oe_stat_button:has([data-icon=arrow_upward]), .oe_stat_button:nth-last-child(1)": "إمكانية التتبع"
+  },
+  "mrp-operations-1": {
+   "column:bom_id": "قائمة المواد",
+   "column:workcenter_id": "مركز العمل",
+   "row:0": "-"
+  },
+  "mrp-operations-2": {
+   "field:name": "-",
+   "field:workcenter_id": "مركز العمل",
+   "field:time_mode": "-",
+   "field:needs_tool": "تحتاج إلى قالب أو أداة"
+  },
+  "mrp-orders-1": {
+   "new": "جديد",
+   "search:": "بحث...",
+   "row:0": "-"
+  },
+  "mrp-orders-2": {
+   "field:product_id": "المنتج",
+   "field:product_qty": "الكمية",
+   "field:date_start": "التاريخ المجدول",
+   "tab:components": "المكونات",
+   "button:action_confirm": "تأكيد"
+  },
+  "mrp-orders-3": {
+   "field:lot_producing_ids": "رقم الدفعة/الرقم التسلسلي",
+   "tab:operations": "أوامر العمل",
+   "button:button_mark_done": "ينتج"
+  },
+  "mrp-products-1": {
+   "search:": "بحث...",
+   "row:0": "-"
+  },
+  "mrp-products-2": {
+   "field:type": "-",
+   "field:store_by": "التتبع",
+   "field:list_price": "سعر البيع",
+   "field:standard_price": "التكلفة",
+   "field:default_code": "الرقم المرجعي"
+  },
+  "mrp-scrap-1": {
+   "column:product_id": "المنتج",
+   "column:quantity": "الكمية",
+   "column:location_id": "الموقع المصدري",
+   "row:0": "-"
+  },
+  "mrp-settings-1": {
+   "field:group_mrp_routings": "-",
+   "field:group_mrp_byproducts": "-",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
+  },
+  "mrp-unbuild-1": {
+   "new": "جديد",
+   "row:0": "-"
+  },
+  "mrp-unbuild-2": {
+   "field:product_id": "المنتج",
+   "field:mo_id": "أمر التصنيع",
+   "field:product_qty": "الكمية",
+   "button:action_validate": "التفكيك"
+  },
+  "mrp-work-order-report-1": {
+   "css:.o_graph_renderer": "المدة المتوقعة مكدسة",
+   "css:.o_view_controller .btn-primary.dropdown-toggle": "المدة المتوقعة",
+   "view:pivot": "محور"
+  },
+  "mrp-work-orders-1": {
+   "column:workcenter_id": "مركز العمل",
+   "column:product_id": "المنتج",
+   "column:duration_expected": "المدة المتوقعة",
+   "row:0": "-"
+  },
+  "mrp-work-orders-2": {
+   "field:workcenter_id": "مركز العمل",
+   "field:duration_expected": "المدة المتوقعة",
+   "tab:time_tracking": "تتبع الوقت"
+  },
+  "mrp-workcenters-1": {
+   "new": "جديد",
+   "column:costs_hour": "التكلفة لكل ساعة",
+   "row:0": "-"
+  },
+  "mrp-workcenters-2": {
+   "field:name": "اسم مركز العمل",
+   "field:resource_calendar_id": "ساعات العمل",
+   "field:time_efficiency": "كفاءة الوقت",
+   "field:costs_hour": "التكلفة لكل ساعة"
+  },
+  "offcuts-1": {
+   "search:": "بحث...",
+   "css:.o_action_manager .o_view_controller .o_content": "المنتج رقم الدفعة/الرقم التسلسلي الموقع الطول المتوفر في المخزون محجوز الوحدة ​ ​ ​ ​"
+  },
+  "project-cost-check-1": {
+   "column:kind": "التكلفة",
+   "column:stock_value": "قيمة المخزون",
+   "column:journal_value": "المرحّل في القيود",
+   "column:difference": "الفرق",
+   "column:status": "الفحص"
+  },
+  "releases-1": {
+   "new": "جديد",
+   "search:": "بحث...",
+   "row:0": "-"
+  },
+  "releases-2": {
+   "field:demand_id": "طلب التصنيع",
+   "field:bom_id": "قائمة المواد",
+   "field:revision_id": "مخطط التنفيذ",
+   "field:trade": "التخصص",
+   "field:mark": "رمز اللوح",
+   "tab:criteria": "معايير القبول",
+   "button:action_submit": "إرسال للمراجعة الهندسية"
+  },
+  "releases-3": {
+   "status:work": "الإنتاج",
+   "field:production_id": "أمر الإنتاج",
+   "field:cleared": "الوحدات المفرج عنها",
+   "field:pending": "بانتظار الفحص",
+   "field:rejected": "الوحدات المرفوضة"
+  },
+  "repair-losses-1": {
+   "column:amount": "المبلغ",
+   "column:state": "المرحلة",
+   "row:0": "-"
+  },
+  "repair-losses-2": {
+   "field:amount": "المبلغ",
+   "field:charge": "تتحمل التكلفة",
+   "field:note": "ملاحظة القرار",
+   "field:date": "التاريخ المحاسبي",
+   "button:action_post": "ترحيل الخسارة"
+  },
+  "reversed-production-1": {
+   "column:reason": "السبب",
+   "row:0": "-"
+  },
+  "reversed-production-2": {
+   "field:production_id": "الأمر المكتمل",
+   "field:note": "ما حدث",
+   "field:charge": "من يتحمل العمالة والنفقات العامة المفقودة",
+   "field:new_order_id": "الأمر الجديد"
+  },
+  "revisions-1": {
+   "search:": "بحث...",
+   "column:quantity": "الوحدات المصنّعة",
+   "column:reason": "سبب التغيير",
+   "row:0": "-"
+  },
+  "revisions-2": {
+   "field:drawing": "إصدار المخطط",
+   "field:ended_on": "ساري حتى",
+   "field:decided_by": "معتمد التغيير",
+   "field:criteria": "-"
+  },
+  "rework-1": {
+   "column:defect": "العيب المكتشف",
+   "column:state": "المرحلة",
+   "row:0": "-"
+  },
+  "rework-2": {
+   "field:lot_id": "الدفعة المطلوب إعادة العمل عليها",
+   "field:method": "طريقة الإصلاح المعتمدة",
+   "tab:steps": "عمليات الإصلاح",
+   "tab:materials": "مواد الإصلاح",
+   "field:done": "اكتملت إعادة العمل"
+  },
+  "scrap-records-1": {
+   "column:kind": "المادة المتلفة",
+   "column:state": "المرحلة",
+   "row:0": "-"
+  },
+  "scrap-records-2": {
+   "field:quantity": "الكمية",
+   "field:cause": "سبب الخلل",
+   "field:charge": "تتحمل التكلفة",
+   "button:action_open_recovery": "المواد المستردة"
+  },
+  "shared-stock-1": {
+   "column:release_id": "دفعة التصنيع المحتاجة",
+   "column:source_id": "دفعة التصنيع المانحة",
+   "row:0": "-"
+  },
+  "shared-stock-2": {
+   "field:lot_id": "الدفعة",
+   "field:reason": "السبب",
+   "field:check_reference": "فحص الاستلام"
+  },
+  "standard-designs-1": {
+   "column:jakh_method": "طريقة التصنيع",
+   "column:jakh_minimum": "التصنيع عندما ينخفض المخزون إلى",
+   "column:design_state": "التصميم القياسي",
+   "row:0": "-"
+  },
+  "standard-designs-2": {
+   "button:action_change_design": "تغيير التصميم",
+   "field:design_reference": "المخطط أو ورقة البيانات",
+   "field:jakh_maximum": "تعبئة المخزون حتى",
+   "tab:components": "المكونات",
+   "tab:operations": "العمليات"
+  },
+  "stoppages-1": {
+   "new": "جديد",
+   "column:ended_on": "استؤنف العمل",
+   "row:0": "-"
+  },
+  "stoppages-2": {
+   "field:workcenter_id": "مركز العمل",
+   "field:loss_id": "السبب",
+   "field:note": "ما حدث",
+   "field:expected_end": "الموعد المتوقع للاستئناف",
+   "save": "الحفظ يدوياً"
+  },
+  "strength-tests-1": {
+   "column:needed_for": "متى يلزم",
+   "column:minimum": "أدنى مقاومة (ميغاباسكال)",
+   "column:strength": "المقاومة (ميغاباسكال)",
+   "column:reference": "تقرير المختبر",
+   "button:action_record": "تسجيل"
+  },
+  "sub-assemblies-1": {
+   "column:quantity": "الوحدات المطلوب تصنيعها",
+   "column:done": "الوحدات المنجزة",
+   "row:0": "-"
+  },
+  "sub-assemblies-2": {
+   "field:production_id": "أمر الإنتاج",
+   "field:check_reference": "فحص المكونات"
+  },
+  "subcontractor-work-1": {
+   "column:due_on": "تاريخ الإعادة المطلوب",
+   "column:partner_id": "مقاول الباطن",
+   "row:0": "-"
+  },
+  "subcontractor-work-2": {
+   "field:away": "ما زالت هناك",
+   "field:back_quantity": "الكمية العائدة",
+   "field:back_reference": "سند تسليم الإعادة",
+   "button:action_receive": "استلام العائد",
+   "button:action_loss": "تسجيل فقد أو تلف"
+  },
+  "supplier-recalls-1": {
+   "new": "جديد",
+   "row:0": "-"
+  },
+  "supplier-recalls-2": {
+   "button:action_lots": "البت في الدفعات",
+   "button:action_find": "البحث عن دفعات أخرى",
+   "field:waiting": "دفعات بانتظار القرار",
+   "field:line_ids": "-",
+   "field:conclusion": "الخلاصة"
+  },
+  "tools-1": {
+   "new": "جديد",
+   "row:0": "-"
+  },
+  "tools-2": {
+   "button:action_service": "بدء الصيانة",
+   "field:service_every": "الصيانة بعد (عدد الاستخدامات)",
+   "field:stop_when_due": "لا تستخدمها عند استحقاق الصيانة",
+   "field:uses_left": "الاستخدامات المتبقية حتى الصيانة التالية",
+   "tab:uses": "الاستخدامات"
+  },
+  "waste-transfers-1": {
+   "new": "جديد",
+   "column:state": "المرحلة",
+   "row:0": "-"
+  },
+  "waste-transfers-2": {
+   "field:mass_kg": "الوزن الصافي (كجم)",
+   "field:manifest": "رقم سند النقل",
+   "field:diverted_kg": "المحوّل عن المكب (كجم)",
+   "button:action_close": "تحقق وإغلاق"
+  },
+  "workshop-capacity-1": {
+   "css:.o_group_header .o_group_name": "Casting bed 8 records",
+   "column:available": "ساعات الدوام المتاحة",
+   "column:planned": "الساعات المخططة",
+   "column:load": "التحميل (%)",
+   "column:waiting": "ساعات بلا موعد"
+  },
+  "workshop-checks-1": {
+   "filter:0": "-",
+   "row:0": "-"
+  },
+  "workshop-checks-2": {
+   "field:product_id": "الصنف",
+   "css:.o_field_widget[name=line_ids]": "السؤال مقبول نعم أو لا القيمة المقاسة أداة القياس إجابة مكتوبة المعيار أو البند النتيجة Difference between the diagonals ≤ 3 mm 0.00 Example limit, drawing GT-01 مفتوح Welds complete and ground flush نعم مفتوح ​ ​",
+   "field:rejected_quantity": "مرفوض",
+   "button:action_complete": "إكمال الفحص"
+  },
+  "workshop-screen-1": {
+   "css:.jakh-workshop-centre select": "Casting bed Finishing and crane Saw Welding bay",
+   "css:.jakh-workshop-scan input": "امسح أو اكتب رقم الأمر",
+   "css:.jakh-workshop-row": "Cast the panel جاهز [WP-PANEL] Precast boundary wall panel 3.0 × 2.0 m · 2 الوحدات JSD/MO/00002 · Silver Palm Boundary Walls and Gates",
+   "css:.jakh-workshop-head .btn-outline-danger": "الإبلاغ عن توقف"
+  },
+  "workshop-screen-2": {
+   "css:.jakh-workshop-facts": "الأمر JSD/MO/00002 المشروع Silver Palm Boundary Walls and Gates علامة WP-A المخطط WP-101 / R1 الوقت 0 من 90 دقيقة",
+   "css:.jakh-workshop-tool select": "لا يوجد [M-01] Wall panel steel mould 3.0 × 2.0 m · يحمل وحدة قيد المعالجة [M-03] Wall panel steel mould 3.0 × 2.0 m, second",
+   "css:.jakh-workshop-buttons .btn-success, .jakh-workshop-buttons .btn-warning": "ابدأ",
+   "css:.jakh-workshop-buttons .btn-primary": "إنهاء",
+   "css:.jakh-workshop-material": "[WS-MIX] Precast concrete C40 (bag mix, unit) 4 الوحدات في المخزون [WS-MESH] Reinforcement mesh A252 sheet 2 الوحدات في المخزون [WS-INS] Lifting insert 2.5 t 4 الوحدات في المخزون"
+  }
+ }
+}

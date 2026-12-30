@@ -1,0 +1,1315 @@
+[
+ {
+  "key": "fabrication-requests",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_demands"
+  ],
+  "article": "fabrication",
+  "who": [
+   "production_manager",
+   "director"
+  ],
+  "en": {
+   "title": "Fabrication requests",
+   "path": [
+    "Projects",
+    "Fabrication requests"
+   ],
+   "purpose": "The list of units that the site needs from your workshop. Each line comes from an approved share of a BOQ item."
+  },
+  "ar": {
+   "title": "طلبات التصنيع",
+   "path": [
+    "المشاريع",
+    "طلبات التصنيع"
+   ],
+   "purpose": "قائمة الوحدات التي يحتاجها الموقع من ورشتك. يأتي كل سطر من حصة معتمدة من بند في جدول الكميات."
+  }
+ },
+ {
+  "key": "releases",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_releases"
+  ],
+  "article": "fabrication",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "director",
+   "planner",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Fabrication releases",
+   "path": [
+    "Projects",
+    "Fabrication releases"
+   ],
+   "purpose": "The home of a fabrication batch. Drawing, materials, orders, inspections, deliveries and cost of the same units are kept together from the first plan until the site accepts them."
+  },
+  "ar": {
+   "title": "أذونات التصنيع",
+   "path": [
+    "المشاريع",
+    "أذونات التصنيع"
+   ],
+   "purpose": "بيت دفعة التصنيع. يبقى فيه المخطط والمواد والأوامر والفحوص والتسليم والتكلفة للوحدات نفسها معًا من أول خطة حتى قبول الموقع."
+  }
+ },
+ {
+  "key": "revisions",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_revisions"
+  ],
+  "article": "fabrication",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "director",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Revision history",
+   "path": [
+    "Projects",
+    "Revision history"
+   ],
+   "purpose": "Shows which drawing and recipe a batch was made to before a change. Nothing here can be edited."
+  },
+  "ar": {
+   "title": "سجل الإصدارات",
+   "path": [
+    "المشاريع",
+    "سجل الإصدارات"
+   ],
+   "purpose": "تعرض المخطط والوصفة اللذين صُنعت الدفعة وفقهما قبل التغيير. ولا يمكن تعديل شيء هنا."
+  }
+ },
+ {
+  "key": "workshop-screen",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_screen"
+  ],
+  "article": "workshop-screen",
+  "who": [
+   "production_manager",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Workshop screen",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Workshop screen"
+   ],
+   "purpose": "The screen for the person at the machine. It shows only the work of one work centre, with large buttons for a phone or tablet."
+  },
+  "ar": {
+   "title": "شاشة الورشة",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "شاشة الورشة"
+   ],
+   "purpose": "شاشة من يعمل على الآلة. تعرض عمل مركز عمل واحد فقط، بأزرار كبيرة تناسب الهاتف أو الجهاز اللوحي."
+  }
+ },
+ {
+  "key": "standard-designs",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_designs"
+  ],
+  "article": "workshop-methods",
+  "who": [
+   "production_manager",
+   "director",
+   "technical_engineer"
+  ],
+  "en": {
+   "title": "Standard designs",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Standard designs"
+   ],
+   "purpose": "Products that the workshop makes again and again. Each design is approved once and then used for every order."
+  },
+  "ar": {
+   "title": "التصاميم القياسية",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "التصاميم القياسية"
+   ],
+   "purpose": "المنتجات التي تصنعها الورشة مرارًا. يُعتمد كل تصميم مرة واحدة ثم يُستخدم لكل أمر."
+  }
+ },
+ {
+  "key": "cutting-plans",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_cuttings"
+  ],
+  "article": "workshop-cutting",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Cutting plans",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Cutting plans"
+   ],
+   "purpose": "A cutting plan shows how to divide bars or sheets so that little is lost. It uses offcuts that you kept before it opens new material."
+  },
+  "ar": {
+   "title": "خطط القص",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "خطط القص"
+   ],
+   "purpose": "تبين خطة القص كيف تُقسم القضبان أو الألواح بأقل فاقد. وهي تستخدم القطع المتبقية المحفوظة قبل فتح مادة جديدة."
+  }
+ },
+ {
+  "key": "workshop-checks",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_workshop_checks"
+  ],
+  "article": "workshop-quality",
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "director",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Workshop checks",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Workshop checks"
+   ],
+   "purpose": "All quality checks of the workshop: during a work step and on finished goods."
+  },
+  "ar": {
+   "title": "فحوص الورشة",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "فحوص الورشة"
+   ],
+   "purpose": "كل فحوص الجودة في الورشة: أثناء خطوة العمل وعلى البضاعة المنتهية."
+  }
+ },
+ {
+  "key": "tools",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_tools"
+  ],
+  "article": "workshop-tools",
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Moulds and tools",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Moulds and tools"
+   ],
+   "purpose": "The register of moulds, jigs and lifting devices. It counts every use and says when a service is due."
+  },
+  "ar": {
+   "title": "القوالب والأدوات",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "القوالب والأدوات"
+   ],
+   "purpose": "سجل القوالب والمثبتات وأجهزة الرفع. يحسب كل استخدام ويبين موعد الصيانة."
+  }
+ },
+ {
+  "key": "curing",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_curing"
+  ],
+  "article": "workshop-curing",
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Curing",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Curing"
+   ],
+   "purpose": "Follows every cast unit from the mould to delivery: when it may leave the mould, how long it cures and which strength tests are still open."
+  },
+  "ar": {
+   "title": "المعالجة",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "المعالجة"
+   ],
+   "purpose": "تتابع هذه الشاشة كل وحدة مصبوبة من القالب إلى التسليم: متى تخرج من القالب، وكم تستمر المعالجة، وأي اختبارات المقاومة ما زالت مفتوحة."
+  }
+ },
+ {
+  "key": "strength-tests",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_curing_tests"
+  ],
+  "article": "workshop-curing",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "technical_engineer",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Strength tests",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Strength tests"
+   ],
+   "purpose": "One list of every strength test that the laboratory must do, with the lowest strength that is accepted."
+  },
+  "ar": {
+   "title": "اختبارات المقاومة",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "اختبارات المقاومة"
+   ],
+   "purpose": "قائمة واحدة بكل اختبارات المقاومة المطلوبة من المختبر، مع أدنى مقاومة مقبولة."
+  }
+ },
+ {
+  "key": "curing-schedules",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_curing_plans"
+  ],
+  "article": "workshop-curing",
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "director",
+   "technical_engineer"
+  ],
+  "en": {
+   "title": "Curing schedules",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Curing schedules"
+   ],
+   "purpose": "The rules that a cast product cures by: hours in the mould, days of curing, temperature limits and strength tests."
+  },
+  "ar": {
+   "title": "جداول المعالجة",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "جداول المعالجة"
+   ],
+   "purpose": "القواعد التي يُعالج بها المنتج المصبوب: ساعات القالب وأيام المعالجة وحدود الحرارة واختبارات المقاومة."
+  }
+ },
+ {
+  "key": "sub-assemblies",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_parts"
+  ],
+  "article": "fabrication",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Sub-assemblies",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Sub-assemblies"
+   ],
+   "purpose": "Parts that a batch makes for itself before the final unit, such as a gate post with its hinges."
+  },
+  "ar": {
+   "title": "التجميعات الفرعية",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "التجميعات الفرعية"
+   ],
+   "purpose": "أجزاء تصنعها الدفعة لنفسها قبل الوحدة النهائية، مثل عمود بوابة مع مفصلاته."
+  }
+ },
+ {
+  "key": "rework",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_reworks"
+  ],
+  "article": "fabrication-losses",
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "director",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Rework orders",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Rework orders"
+   ],
+   "purpose": "Repairs of units that quality sent back. Each repair has a method, a second approver, its own order and a new inspection."
+  },
+  "ar": {
+   "title": "أوامر إعادة العمل",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "أوامر إعادة العمل"
+   ],
+   "purpose": "إصلاحات الوحدات التي أعادتها الجودة. لكل إصلاح طريقة ومعتمِد ثانٍ وأمر خاص وفحص جديد."
+  }
+ },
+ {
+  "key": "concessions",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_concessions"
+  ],
+  "article": "workshop-quality",
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "director",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Units accepted as they are",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Units accepted as they are"
+   ],
+   "purpose": "Requests to use a unit although it differs a little from the drawing. An engineer decides."
+  },
+  "ar": {
+   "title": "الوحدات المقبولة كما هي",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "الوحدات المقبولة كما هي"
+   ],
+   "purpose": "طلبات استخدام وحدة رغم اختلافها قليلًا عن المخطط. ويقرر المهندس."
+  }
+ },
+ {
+  "key": "lot-numbers",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_relabels"
+  ],
+  "article": "fabrication-lots",
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "New lot numbers",
+   "path": [
+    "Projects",
+    "Workshop",
+    "New lot numbers"
+   ],
+   "purpose": "Splits a lot into several, or joins several into one, before quality judges them."
+  },
+  "ar": {
+   "title": "أرقام دفعات جديدة",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "أرقام دفعات جديدة"
+   ],
+   "purpose": "تقسّم دفعة إلى عدة دفعات أو تضم عدة دفعات في واحدة، قبل أن تحكم عليها الجودة."
+  }
+ },
+ {
+  "key": "reversed-production",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_reversals"
+  ],
+  "article": "fabrication-losses",
+  "who": [
+   "production_manager",
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Reversed production",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Reversed production"
+   ],
+   "purpose": "Takes back an order that was finished wrongly. The units leave stock and their components return."
+  },
+  "ar": {
+   "title": "الإنتاج المعكوس",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "الإنتاج المعكوس"
+   ],
+   "purpose": "تعكس أمرًا أُنهي بالخطأ، فتخرج الوحدات من المخزون وتعود مكوناتها."
+  }
+ },
+ {
+  "key": "shared-stock",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_transfers"
+  ],
+  "article": "fabrication-lots",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "project_accountant",
+   "storekeeper",
+   "director",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Shared stock",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Shared stock"
+   ],
+   "purpose": "Lets a batch use finished units or bought components of another batch."
+  },
+  "ar": {
+   "title": "المخزون المشترك",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "المخزون المشترك"
+   ],
+   "purpose": "تتيح لدفعة استخدام وحدات منتهية أو مكونات مشتراة تخص دفعة أخرى."
+  }
+ },
+ {
+  "key": "supplier-recalls",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_notices"
+  ],
+  "article": "fabrication-lots",
+  "who": [
+   "production_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "director",
+   "purchase_manager",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Supplier recalls",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Supplier recalls"
+   ],
+   "purpose": "Stops material that a supplier recalled, and finds everything that was made from it in every project."
+  },
+  "ar": {
+   "title": "استدعاءات الموردين",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "استدعاءات الموردين"
+   ],
+   "purpose": "توقف المادة التي استدعاها المورد، وتجد كل ما صُنع منها في جميع المشاريع."
+  }
+ },
+ {
+  "key": "subcontractor-work",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_custodies"
+  ],
+  "article": "fabrication-lots",
+  "who": [
+   "production_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "purchase_manager",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Work at subcontractors",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Work at subcontractors"
+   ],
+   "purpose": "Follows units and components that you send out for work, such as coating or galvanising, until they are back."
+  },
+  "ar": {
+   "title": "أعمال لدى مقاولي الباطن",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "أعمال لدى مقاولي الباطن"
+   ],
+   "purpose": "تتابع الوحدات والمكونات التي ترسلها لتنفيذ عمل خارجي، مثل الطلاء أو الجلفنة، حتى تعود."
+  }
+ },
+ {
+  "key": "workshop-capacity",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_capacity"
+  ],
+  "article": "fabrication-capacity",
+  "who": [
+   "production_manager",
+   "director",
+   "planner"
+  ],
+  "en": {
+   "title": "Workshop capacity",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Workshop capacity"
+   ],
+   "purpose": "Compares the hours that are planned with the hours that each work centre has, for the next eight weeks."
+  },
+  "ar": {
+   "title": "طاقة الورشة",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "طاقة الورشة"
+   ],
+   "purpose": "تقارن الساعات المخططة بالساعات المتاحة لكل مركز عمل للأسابيع الثمانية القادمة."
+  }
+ },
+ {
+  "key": "first-pass-rate",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_first_pass"
+  ],
+  "article": "workshop-quality",
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "director"
+  ],
+  "en": {
+   "title": "First-time pass rate",
+   "path": [
+    "Projects",
+    "Workshop",
+    "First-time pass rate"
+   ],
+   "purpose": "Shows how much of the work passes its first check, week by week."
+  },
+  "ar": {
+   "title": "نسبة النجاح من أول مرة",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "نسبة النجاح من أول مرة"
+   ],
+   "purpose": "تعرض حصة العمل الذي يجتاز فحصه الأول أسبوعًا بعد أسبوع."
+  }
+ },
+ {
+  "key": "stoppages",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_stoppages"
+  ],
+  "article": "fabrication-capacity",
+  "who": [
+   "production_manager",
+   "director",
+   "planner",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Work centre stoppages",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Work centre stoppages"
+   ],
+   "purpose": "The record of machines and work places that stand still, why, and until when."
+  },
+  "ar": {
+   "title": "توقفات مراكز العمل",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "توقفات مراكز العمل"
+   ],
+   "purpose": "سجل الآلات وأماكن العمل المتوقفة وسبب التوقف وموعد انتهائه."
+  }
+ },
+ {
+  "key": "project-cost-check",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_costs"
+  ],
+  "article": "fabrication-cost",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Fabrication cost check",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Fabrication cost check"
+   ],
+   "purpose": "Compares the value of a batch in stock, in the accounts and on the project, and marks what does not agree."
+  },
+  "ar": {
+   "title": "فحص تكلفة التصنيع",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "فحص تكلفة التصنيع"
+   ],
+   "purpose": "تقارن قيمة الدفعة في المخزون والحسابات والمشروع، وتعلّم ما لا يتطابق."
+  }
+ },
+ {
+  "key": "repair-losses",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_losses"
+  ],
+  "article": "fabrication-losses",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Repair and reversal losses",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Repair and reversal losses"
+   ],
+   "purpose": "Costs of repairs and reversals that made nothing new. Finance decides whether the project or the company bears them."
+  },
+  "ar": {
+   "title": "خسائر الإصلاح والعكس",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "خسائر الإصلاح والعكس"
+   ],
+   "purpose": "تكاليف الإصلاح والعكس التي لم تنتج شيئًا جديدًا. وتقرر المالية هل يتحملها المشروع أم الشركة."
+  }
+ },
+ {
+  "key": "cost-corrections",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_adjustments"
+  ],
+  "article": "fabrication-cost",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Cost corrections",
+   "path": [
+    "Projects",
+    "Workshop",
+    "Cost corrections"
+   ],
+   "purpose": "Brings the accounts and the project in line when a supplier bill came late or differed from the order."
+  },
+  "ar": {
+   "title": "تصحيحات التكلفة",
+   "path": [
+    "المشاريع",
+    "الورشة",
+    "تصحيحات التكلفة"
+   ],
+   "purpose": "تطابق الحسابات والمشروع عند تأخر فاتورة المورد أو اختلافها عن الطلب."
+  }
+ },
+ {
+  "key": "scrap-records",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_scraps"
+  ],
+  "article": "fabrication-losses",
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Scrap records",
+   "path": [
+    "Projects",
+    "Scrap and waste",
+    "Scrap records"
+   ],
+   "purpose": "Takes rejected units, damaged components and short offcuts of a batch out of stock, with a second person who decides."
+  },
+  "ar": {
+   "title": "سجلات الإتلاف",
+   "path": [
+    "المشاريع",
+    "الإتلاف والمخلفات",
+    "سجلات الإتلاف"
+   ],
+   "purpose": "تخرج الوحدات المرفوضة والمكونات التالفة والقطع القصيرة من مخزون الدفعة، بقرار من شخص ثانٍ."
+  }
+ },
+ {
+  "key": "offcuts",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_offcuts"
+  ],
+  "article": "workshop-cutting",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director"
+  ],
+  "en": {
+   "title": "Reusable offcuts",
+   "path": [
+    "Projects",
+    "Scrap and waste",
+    "Reusable offcuts"
+   ],
+   "purpose": "Lists the pieces that were left after cutting and are long enough to use again."
+  },
+  "ar": {
+   "title": "بقايا القص القابلة لإعادة الاستخدام",
+   "path": [
+    "المشاريع",
+    "الإتلاف والمخلفات",
+    "بقايا القص القابلة لإعادة الاستخدام"
+   ],
+   "purpose": "تعرض القطع المتبقية بعد القص والكافية لإعادة الاستخدام."
+  }
+ },
+ {
+  "key": "waste-transfers",
+  "file": "workshop",
+  "menus": [
+   "jakh_manufacturing.menu_waste"
+  ],
+  "article": "fabrication-losses",
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Waste transfers",
+   "path": [
+    "Projects",
+    "Scrap and waste",
+    "Waste transfers"
+   ],
+   "purpose": "The paper trail of waste that leaves your site or workshop: who took it, how much and where to."
+  },
+  "ar": {
+   "title": "عمليات نقل المخلفات",
+   "path": [
+    "المشاريع",
+    "الإتلاف والمخلفات",
+    "عمليات نقل المخلفات"
+   ],
+   "purpose": "سجل المخلفات الخارجة من موقعك أو ورشتك: من أخذها وكم كانت وإلى أين ذهبت."
+  }
+ },
+ {
+  "key": "mrp-orders",
+  "file": "manufacturing",
+  "menus": [
+   "mrp.menu_mrp_production_action"
+  ],
+  "article": "workshop-methods",
+  "who": [
+   "production_manager",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Manufacturing orders",
+   "path": [
+    "Manufacturing",
+    "Operations",
+    "Manufacturing orders"
+   ],
+   "purpose": "Every order to make something, for a project or for stock. An order uses components and brings finished units into the store."
+  },
+  "ar": {
+   "title": "أوامر التصنيع",
+   "path": [
+    "التصنيع",
+    "العمليات",
+    "أوامر التصنيع"
+   ],
+   "purpose": "كل أمر لصنع شيء، لمشروع أو للمخزون. يستهلك الأمر المكونات ويُدخل الوحدات المنتهية إلى المخزن."
+  }
+ },
+ {
+  "key": "mrp-work-orders",
+  "file": "manufacturing",
+  "menus": [
+   "mrp.menu_mrp_workorder_todo"
+  ],
+  "article": "workshop-screen",
+  "who": [
+   "production_manager",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Work orders",
+   "path": [
+    "Manufacturing",
+    "Operations",
+    "Work orders"
+   ],
+   "purpose": "The single work steps of all orders, such as cutting or welding, with their machine and time."
+  },
+  "ar": {
+   "title": "أوامر العمل",
+   "path": [
+    "التصنيع",
+    "العمليات",
+    "أوامر العمل"
+   ],
+   "purpose": "خطوات العمل المفردة لكل الأوامر، مثل القص أو اللحام، مع آلتها ووقتها."
+  }
+ },
+ {
+  "key": "mrp-unbuild",
+  "file": "manufacturing",
+  "menus": [
+   "mrp.menu_mrp_unbuild"
+  ],
+  "article": "fabrication-losses",
+  "who": [
+   "production_manager",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Unbuild orders",
+   "path": [
+    "Manufacturing",
+    "Operations",
+    "Unbuild orders"
+   ],
+   "purpose": "Takes a finished stock unit apart, so that its components can be used again."
+  },
+  "ar": {
+   "title": "أوامر التفكيك",
+   "path": [
+    "التصنيع",
+    "العمليات",
+    "أوامر التفكيك"
+   ],
+   "purpose": "يفكك وحدة منتهية من المخزون لاستخدام مكوناتها من جديد."
+  }
+ },
+ {
+  "key": "mrp-scrap",
+  "file": "manufacturing",
+  "menus": [
+   "mrp.menu_mrp_scrap"
+  ],
+  "article": "fabrication-losses",
+  "who": [
+   "production_manager",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Scrap",
+   "path": [
+    "Manufacturing",
+    "Operations",
+    "Scrap"
+   ],
+   "purpose": "The list of goods that were thrown away, with quantity, place and date."
+  },
+  "ar": {
+   "title": "مخلفات التصنيع",
+   "path": [
+    "التصنيع",
+    "العمليات",
+    "مخلفات التصنيع"
+   ],
+   "purpose": "قائمة البضاعة التي أُتلفت مع الكمية والمكان والتاريخ."
+  }
+ },
+ {
+  "key": "mrp-products",
+  "file": "manufacturing",
+  "menus": [
+   "mrp.menu_mrp_product_form"
+  ],
+  "article": "products",
+  "who": [
+   "production_manager",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Products",
+   "path": [
+    "Manufacturing",
+    "Products",
+    "Products"
+   ],
+   "purpose": "The cards of everything you make, buy or use, with price, stock and tracking."
+  },
+  "ar": {
+   "title": "المنتجات",
+   "path": [
+    "التصنيع",
+    "المنتجات",
+    "المنتجات"
+   ],
+   "purpose": "بطاقات كل ما تصنعه أو تشتريه أو تستخدمه مع السعر والمخزون والتتبع."
+  }
+ },
+ {
+  "key": "mrp-boms",
+  "file": "manufacturing",
+  "menus": [
+   "mrp.menu_mrp_bom_form_action"
+  ],
+  "article": "workshop-methods",
+  "who": [
+   "production_manager",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Bills of materials",
+   "path": [
+    "Manufacturing",
+    "Products",
+    "Bills of materials"
+   ],
+   "purpose": "The recipe of a product: its materials, work steps and minutes."
+  },
+  "ar": {
+   "title": "قوائم المواد",
+   "path": [
+    "التصنيع",
+    "المنتجات",
+    "قوائم المواد"
+   ],
+   "purpose": "وصفة المنتج: مواده وخطوات عمله ودقائقها."
+  }
+ },
+ {
+  "key": "mrp-lots",
+  "file": "manufacturing",
+  "menus": [
+   "mrp.menu_mrp_traceability"
+  ],
+  "article": "material-traceability",
+  "who": [
+   "production_manager",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Lots/serial numbers",
+   "path": [
+    "Manufacturing",
+    "Products",
+    "Lots/serial numbers"
+   ],
+   "purpose": "Every lot and serial number, with how much is left and where it went."
+  },
+  "ar": {
+   "title": "أرقام الدفعات/الأرقام التسلسلية",
+   "path": [
+    "التصنيع",
+    "المنتجات",
+    "أرقام الدفعات/الأرقام التسلسلية"
+   ],
+   "purpose": "كل رقم دفعة ورقم تسلسلي مع المتبقي منه ووجهته."
+  }
+ },
+ {
+  "key": "mrp-work-order-report",
+  "file": "manufacturing",
+  "menus": [
+   "mrp.menu_mrp_work_order_report"
+  ],
+  "article": "fabrication-capacity",
+  "who": [
+   "production_manager",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Work orders",
+   "path": [
+    "Manufacturing",
+    "Reporting",
+    "Work orders"
+   ],
+   "purpose": "Adds up the work steps, so that you can compare planned and real minutes."
+  },
+  "ar": {
+   "title": "أوامر العمل",
+   "path": [
+    "التصنيع",
+    "إعداد التقارير",
+    "أوامر العمل"
+   ],
+   "purpose": "يجمع خطوات العمل لتقارن الدقائق المخططة بالفعلية."
+  }
+ },
+ {
+  "key": "mrp-effectiveness",
+  "file": "manufacturing",
+  "menus": [
+   "mrp.menu_mrp_workcenter_productivity_report"
+  ],
+  "article": "fabrication-capacity",
+  "who": [
+   "production_manager",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Overall equipment effectiveness",
+   "path": [
+    "Manufacturing",
+    "Reporting",
+    "Overall equipment effectiveness"
+   ],
+   "purpose": "Shows how each work centre spends its time: working, or standing still, and why."
+  },
+  "ar": {
+   "title": "الفاعلية الشاملة للمعدات",
+   "path": [
+    "التصنيع",
+    "إعداد التقارير",
+    "الفاعلية الشاملة للمعدات"
+   ],
+   "purpose": "يعرض كيف يقضي كل مركز عمل وقته: في العمل أو في التوقف، والسبب."
+  }
+ },
+ {
+  "key": "mrp-settings",
+  "file": "manufacturing",
+  "menus": [
+   "mrp.menu_mrp_config"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Settings",
+   "path": [
+    "Manufacturing",
+    "Configuration",
+    "Settings"
+   ],
+   "purpose": "Turns optional parts of manufacturing on or off for the whole company."
+  },
+  "ar": {
+   "title": "الإعدادات",
+   "path": [
+    "التصنيع",
+    "التهيئة",
+    "الإعدادات"
+   ],
+   "purpose": "يفعّل أجزاء اختيارية من التصنيع أو يوقفها للشركة كلها."
+  }
+ },
+ {
+  "key": "mrp-workcenters",
+  "file": "manufacturing",
+  "menus": [
+   "mrp.menu_view_resource_search_mrp"
+  ],
+  "article": "fabrication-capacity",
+  "who": [
+   "production_manager"
+  ],
+  "en": {
+   "title": "Work centers",
+   "path": [
+    "Manufacturing",
+    "Configuration",
+    "Work centers"
+   ],
+   "purpose": "The machines and work places of your workshop, with their hours and cost."
+  },
+  "ar": {
+   "title": "مراكز العمل",
+   "path": [
+    "التصنيع",
+    "التهيئة",
+    "مراكز العمل"
+   ],
+   "purpose": "آلات ورشتك وأماكن العمل فيها مع ساعاتها وتكلفتها."
+  }
+ },
+ {
+  "key": "mrp-operations",
+  "file": "manufacturing",
+  "menus": [
+   "mrp.menu_mrp_routing_action"
+  ],
+  "article": "workshop-methods",
+  "who": [
+   "production_manager"
+  ],
+  "en": {
+   "title": "Operations",
+   "path": [
+    "Manufacturing",
+    "Configuration",
+    "Operations"
+   ],
+   "purpose": "The work steps of all recipes in one list, so that you can compare and improve them."
+  },
+  "ar": {
+   "title": "العمليات",
+   "path": [
+    "التصنيع",
+    "التهيئة",
+    "العمليات"
+   ],
+   "purpose": "خطوات العمل في كل الوصفات في قائمة واحدة للمقارنة والتحسين."
+  }
+ }
+]

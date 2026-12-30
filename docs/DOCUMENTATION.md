@@ -60,6 +60,41 @@ with them, first the guides of the user's own designation. An article lists the 
 After a text change only the last command is needed, without `--guides`. After a change of a screen, capture its
 guides again. `addons/jakh_manufacturing/tests/test_guides.py` checks that each designation can open its own guides.
 
+## The manual
+
+Every screen of the side menu has one page: what it is for, when and by whom it is used, the menu, the first set-up,
+numbered steps with numbered pictures, a worked example with the sample company's figures, what happens next, common
+mistakes, every field and button, words explained and related pages. Some pages have a short silent clip. The reader shows
+the contents by area on the left, the page in the middle and its outline on the right.
+
+- `docs/walkthrough/manual/<area>.json` holds the text, each value as `[English, Arabic]`. Names of controls are never
+  typed: `{button:action_x}`, `{field:x}`, `{column:x}`, `{tab:English name}` and `{menu:module.id}` become the names on
+  the screen, and `{}` in a step is the control the step points at.
+- `notes.json` explains fields and buttons once for all pages: `model.field`, or `*.field` for a name with the same
+  meaning everywhere. A page can explain one differently. The build fails when a field or button has no explanation.
+- `menus.json` is the inventory of all screens and who has them, `screens.json` what the described screens contain,
+  `labels.json` the names found while taking the pictures. All three are written by the tools.
+- `left-out.json` lists menus without a page, each with its reason: today only those of the developer mode.
+- `addons/jakh_core/data/documentation/manual/missing.json` lists the screens that still wait for their page.
+
+To write or renew a page, on two private copies of the sample company (one English, one Arabic):
+
+1. In `odoo shell`: `import documentation_screens; documentation_screens.write(env, '<folder>')`, then
+   `python -B scripts/build_manual.py --inventory <folder>`.
+2. Write the page, then `node scripts/capture_tasks.mjs --manual --only <key> --out <folder> --en <address> --ar <address>`.
+   It fails when a control is missing, hidden or outside the picture. Look at every picture yourself.
+3. `python -B scripts/build_manual.py --shots <folder>` converts the pictures and writes what the application reads.
+   `--count` prints the number of pages for each module.
+
+**A new screen cannot be merged without its page.** `tests/test_manual.py` compares the declared menus and fails when the
+list of missing pages grows; `addons/jakh_core/tests/test_manual.py` compares the menus of a real database, with every role
+and optional feature, and names each screen without a page by module. Both fail when a page names a screen that is gone.
+
+Size limits, checked by the same test: 260 kB for a picture, 90 kB on average, 900 kB for a clip, 110 MB for everything.
+Faults found while documenting are recorded in [FAULTS.md](FAULTS.md).
+
+No Arabic speaker has reviewed the Arabic text of the manual yet.
+
 ## Boundaries
 
 - No business-record values, defaults, posted facts, credentials or service
