@@ -63,8 +63,10 @@ class CertificateRetentionVat(models.Model):
 
     @api.model
     def _cron_retention_vat(self):
-        """30 days before retention has been held for a year, ask the contract's finance approver once per certificate."""
-        limit = fields.Date.context_today(self) + relativedelta(days=WARNING_DAYS)
+        """30 days before retention has been held for a year, ask the contract's finance approver once per certificate. The to-do
+        is for today, as the activity menu counts only what is due today or late; its text holds the day the VAT can fall due."""
+        today = fields.Date.context_today(self)
+        limit = today + relativedelta(days=WARNING_DAYS)
         due = self.search([('state', '=', 'invoiced'), ('retention_amount', '>', 0), ('retention_vat_reminded', '=', False),
                            ('date', '<=', limit - relativedelta(years=1))])
         for contract in due.contract_id:
@@ -73,13 +75,13 @@ class CertificateRetentionVat(models.Model):
                 continue
             user = (contract.finance_approved_by | contract.project_id.user_id).filtered('active')[:1]
             speaking = contract.with_context(lang=user.lang) if user else contract
-            deadline = certificates[0]._jakh_retention_vat_date()
             message = speaking.env._(
                 'Retention from %(names)s is still held. VAT on it can fall due from %(date)s, even if the client has not paid it. '
                 'Release it with a tax invoice, or ask a tax agent for the date that applies.',
-                names=', '.join(certificates.mapped('name')), date=format_date(speaking.env, deadline))
+                names=', '.join(certificates.mapped('name')),
+                date=format_date(speaking.env, certificates[0]._jakh_retention_vat_date(), date_format='d MMMM yyyy'))
             if user:
-                contract.activity_schedule('mail.mail_activity_data_todo', date_deadline=deadline, user_id=user.id,
+                contract.activity_schedule('mail.mail_activity_data_todo', date_deadline=today, user_id=user.id,
                                            summary=speaking.env._('Retention held for a year: VAT can fall due'), note=message)
             contract.message_post(body=message)
             certificates._transition(retention_vat_reminded=True)

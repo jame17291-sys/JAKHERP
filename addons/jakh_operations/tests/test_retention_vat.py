@@ -3,8 +3,9 @@ from dateutil.relativedelta import relativedelta
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
 from odoo.tests.common import new_test_user
+from odoo.tools import format_date
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -80,9 +81,13 @@ class TestRetentionVat(TransactionCase):
         self.assertTrue(due.contract_id.retention_vat_warning)
         self._remind()
         activity = due.contract_id.activity_ids
-        self.assertEqual((len(activity), activity.user_id, activity.date_deadline), (1, self.manager, due.date + relativedelta(years=1)))
+        self.assertEqual((len(activity), activity.user_id, activity.date_deadline), (1, self.manager, self.today))
         self.assertIn('RV due', activity.note)
-        self.assertNotIn('40', activity.note, 'No amount in the to-do')
+        self.assertIn(format_date(self.env, due.date + relativedelta(years=1), date_format='d MMMM yyyy'), activity.note)
+        self.assertNotIn('40.00', activity.note, 'No amount in the to-do')
+        groups = self.env['res.users'].with_user(self.manager)._get_activity_groups()
+        mine = [group for group in groups if group['model'] == 'jakh.project.contract']
+        self.assertEqual([group['total_count'] for group in mine], [1], 'The activity menu counts it from the first day')
         self._remind()
         self.assertEqual(len(due.contract_id.activity_ids), 1, 'One reminder per certificate')
 
@@ -101,6 +106,15 @@ class TestRetentionVat(TransactionCase):
         self._release(self.taxed, 60)
         self.taxed.invalidate_recordset()
         self.assertFalse(self.taxed.retention_vat_date)
+
+    def test_a_draft_contract_opens_without_a_date_or_notice(self):
+        contract = self.env['jakh.project.contract'].with_user(self.manager).create({
+            'name': 'Draft', 'project_id': self.project.id, 'partner_id': self.customer.id, 'retention_percent': 10,
+            'retention_tax_ids': [Command.set(self.tax.ids)]})
+        for form in (Form(contract), Form(self.env['jakh.project.contract'].with_user(self.manager))):
+            form.retention_percent = 5
+            form.tax_ids.add(self.tax)
+            self.assertFalse(form.retention_vat_date or form.retention_vat_warning)
 
     def test_no_warning_when_the_vat_was_charged_with_the_work(self):
         charged = self._contract('VAT charged with the work', self.env['account.tax'])
