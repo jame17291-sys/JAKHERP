@@ -291,6 +291,142 @@
 "The hours on timesheets.",
 "الساعات في سجلات الوقت."
 ],
+"jakh.advance.recovery.advance": [
+"The advance you received.",
+"الدفعة التي استلمتها."
+],
+"jakh.advance.recovery.advance_state": [
+"How far the advance is.",
+"مرحلة الدفعة."
+],
+"jakh.advance.recovery.cash_document_id": [
+"The advance itself.",
+"الدفعة المقدمة نفسها."
+],
+"jakh.advance.recovery.contract_id": [
+"The client contract.",
+"عقد العميل."
+],
+"jakh.advance.recovery.guarantee_count": [
+"How many guarantees still secure it.",
+"عدد الضمانات التي ما زالت تؤمّنها."
+],
+"jakh.advance.recovery.line": [
+"An advance, or a guarantee without an advance.",
+"دفعة مقدمة، أو ضمان بلا دفعة."
+],
+"jakh.advance.recovery.outstanding": [
+"What you still have to work off.",
+"ما بقي عليك تسديده بالعمل."
+],
+"jakh.advance.recovery.paid": [
+"Whether the client has paid it.",
+"هل دفعها العميل."
+],
+"jakh.advance.recovery.recovered_percent": [
+"The share that is paid back.",
+"النسبة المسددة."
+],
+"jakh.advance.recovery.status": [
+"What needs your attention.",
+"ما يحتاج انتباهك."
+],
+"jakh.assistant.notice.clause.action_confirm": [
+"A director confirms the clause. Only then does the ERP watch it.",
+"يؤكد المدير العام البند، وعندها فقط يراقبه النظام."
+],
+"jakh.assistant.notice.clause.clause": [
+"The number of the clause.",
+"رقم البند."
+],
+"jakh.assistant.notice.clause.confirmed_at": [
+"When a director confirmed it.",
+"وقت تأكيد المدير العام."
+],
+"jakh.assistant.notice.clause.confirmed_by": [
+"The director who confirmed it.",
+"المدير العام الذي أكده."
+],
+"jakh.assistant.notice.clause.contract_id": [
+"The contract the clause stands in.",
+"العقد الذي ورد فيه البند."
+],
+"jakh.assistant.notice.clause.days_limit": [
+"How many days you have.",
+"عدد الأيام المتاحة."
+],
+"jakh.assistant.notice.clause.notify_party": [
+"Who must be told.",
+"من يجب إبلاغه."
+],
+"jakh.assistant.notice.clause.trigger": [
+"What starts the clock, in words.",
+"ما يبدأ العد، بالكلمات."
+],
+"jakh.bank.guarantee.action_activate": [
+"Says that the guarantee is in force.",
+"يبيّن أن الضمان ساري المفعول."
+],
+"jakh.bank.guarantee.action_claimed": [
+"Records that somebody asked the bank for the money.",
+"يسجل أن أحدهم طالب البنك بالمبلغ."
+],
+"jakh.bank.guarantee.action_release": [
+"Records that the paper was given back.",
+"يسجل إعادة الورقة."
+],
+"jakh.bank.guarantee.agreement_id": [
+"The subcontract it belongs to.",
+"عقد الباطن الذي يتبعه."
+],
+"jakh.bank.guarantee.amount": [
+"The value of the guarantee.",
+"قيمة الضمان."
+],
+"jakh.bank.guarantee.bank_id": [
+"The bank that wrote it.",
+"البنك الذي أصدره."
+],
+"jakh.bank.guarantee.contract_id": [
+"The client contract it belongs to.",
+"عقد العميل الذي يتبعه."
+],
+"jakh.bank.guarantee.days_to_expiry": [
+"The days left. A negative number means it is over.",
+"الأيام الباقية، والرقم السالب يعني أنه انتهى."
+],
+"jakh.bank.guarantee.direction": [
+"Given by you, or received from a subcontractor.",
+"صادر منك أو مستلم من مقاول من الباطن."
+],
+"jakh.bank.guarantee.expiry_date": [
+"The last day it is good.",
+"آخر يوم لسريانه."
+],
+"jakh.bank.guarantee.issue_date": [
+"The day the bank wrote it.",
+"يوم إصداره."
+],
+"jakh.bank.guarantee.kind": [
+"What it secures: the tender, the performance, the advance or the retention.",
+"ما يؤمّنه: المناقصة أو الأداء أو الدفعة المقدمة أو المحتجز."
+],
+"jakh.bank.guarantee.lead_id": [
+"The tender it belongs to.",
+"المناقصة التي يتبعها."
+],
+"jakh.bank.guarantee.notes": [
+"Where the paper is kept and other remarks.",
+"مكان حفظ الورقة وملاحظات أخرى."
+],
+"jakh.bank.guarantee.released_date": [
+"The day it was given back.",
+"يوم إعادته."
+],
+"jakh.bank.guarantee.responsible_id": [
+"Who watches the date.",
+"من يتابع التاريخ."
+],
 "jakh.boq.location.budget.action_approve": [
 "A director or Finance approves it. Only then can work be planned on it.",
 "يعتمده المدير العام أو المالية. وعندها فقط يمكن التخطيط عليه."
@@ -358,6 +494,206 @@
 "jakh.boq.location.budget.wbs_id": [
 "The WBS line that holds the budget.",
 "سطر هيكل العمل الذي يحمل الميزانية."
+],
+"jakh.change.event.action_client_approved": [
+"Records that the client agreed.",
+"يسجل موافقة العميل."
+],
+"jakh.change.event.action_client_rejected": [
+"Records that the client refused.",
+"يسجل رفض العميل."
+],
+"jakh.change.event.action_close": [
+"Ends the matter.",
+"ينهي الموضوع."
+],
+"jakh.change.event.action_new_owner_variation": [
+"Starts the price for the client.",
+"يبدأ تسعير العميل."
+],
+"jakh.change.event.action_new_subcontract_variation": [
+"Starts the change for a subcontractor.",
+"يبدأ تغيير المقاول من الباطن."
+],
+"jakh.change.event.action_priced": [
+"Says that price and cost are known.",
+"يبيّن أن السعر والتكلفة معروفان."
+],
+"jakh.change.event.action_reopen": [
+"Opens it again.",
+"يعيد فتحه."
+],
+"jakh.change.event.action_submit_to_client": [
+"Records that the client has it.",
+"يسجل أنه لدى العميل."
+],
+"jakh.change.event.claim_ids": [
+"The claims that belong to it.",
+"المطالبات التابعة له."
+],
+"jakh.change.event.client_value_approved": [
+"What the client has agreed to pay.",
+"ما وافق العميل على دفعه."
+],
+"jakh.change.event.contract_id": [
+"The client contract it touches.",
+"عقد العميل المعني."
+],
+"jakh.change.event.margin": [
+"What the client pays less what it costs.",
+"ما يدفعه العميل ناقص التكلفة."
+],
+"jakh.change.event.origin": [
+"Where it began: an instruction, a question, a drawing or a letter.",
+"من أين بدأ: تعليمات أو سؤال أو مخطط أو رسالة."
+],
+"jakh.change.event.revised_completion_date": [
+"The new last day of the contract.",
+"آخر يوم جديد في العقد."
+],
+"jakh.change.event.scope": [
+"What changes in the work.",
+"ما يتغير في العمل."
+],
+"jakh.change.event.time_granted_days": [
+"The extra days you received.",
+"الأيام الإضافية التي حصلت عليها."
+],
+"jakh.change.event.time_requested_days": [
+"The extra days you ask for.",
+"الأيام الإضافية التي تطلبها."
+],
+"jakh.change.event.title": [
+"What happened, in a few words.",
+"ما حدث بكلمات قليلة."
+],
+"jakh.change.event.variation_ids": [
+"The priced changes that belong to it.",
+"التغييرات المسعّرة التابعة له."
+],
+"jakh.claim.amount_agreed": [
+"The money you received.",
+"المبلغ المتفق عليه."
+],
+"jakh.claim.amount_claimed": [
+"The money you ask for.",
+"المبلغ الذي تطالب به."
+],
+"jakh.claim.change_event_id": [
+"The event behind the claim.",
+"الحدث وراء المطالبة."
+],
+"jakh.claim.contract_id": [
+"The contract you claim under.",
+"العقد الذي تطالب بموجبه."
+],
+"jakh.claim.deadline_status": [
+"Whether you are still in time.",
+"هل ما زلت ضمن المهلة."
+],
+"jakh.claim.detailed_date": [
+"The day the full claim was sent.",
+"يوم إرسال المطالبة الكاملة."
+],
+"jakh.claim.eot_claimed_days": [
+"The extra days you ask for.",
+"الأيام الإضافية التي تطلبها."
+],
+"jakh.claim.eot_granted_days": [
+"The extra days you received.",
+"الأيام الإضافية التي حصلت عليها."
+],
+"jakh.claim.notice_date": [
+"The day the notice was sent.",
+"يوم إرسال الإشعار."
+],
+"jakh.claim.party": [
+"Who claims: you, the client or a subcontractor.",
+"من يطالب: أنت أو العميل أو مقاول من الباطن."
+],
+"jakh.claim.title": [
+"What you claim, in a few words.",
+"ما تطالب به بكلمات قليلة."
+],
+"jakh.contract.boq.revision.action_approve": [
+"A director or Finance changes the contract and the budget together.",
+"يغيّر المدير العام أو المالية العقد والميزانية معًا."
+],
+"jakh.contract.boq.revision.action_reject": [
+"Refuses the change.",
+"يرفض التغيير."
+],
+"jakh.contract.boq.revision.action_submit": [
+"Sends the change for approval.",
+"يرسل التغيير للاعتماد."
+],
+"jakh.contract.boq.revision.approved_number": [
+"The number the change gets when it is approved.",
+"الرقم الذي يأخذه التغيير عند اعتماده."
+],
+"jakh.contract.boq.revision.basis_revision": [
+"The number of the version this change starts from.",
+"رقم الإصدار الذي يبدأ منه التغيير."
+],
+"jakh.contract.boq.revision.budget_revision_ids": [
+"The budget changes made with it.",
+"تغييرات الميزانية المرافقة."
+],
+"jakh.contract.boq.revision.contract_id": [
+"The contract that changes.",
+"العقد الذي يتغير."
+],
+"jakh.contract.boq.revision.line_ids": [
+"The items that are added, changed or left out.",
+"البنود المضافة أو المعدلة أو المحذوفة."
+],
+"jakh.contract.cash.document.action_approve": [
+"A director or Finance approves it.",
+"يعتمده المدير العام أو المالية."
+],
+"jakh.contract.cash.document.action_create_invoice": [
+"Makes the invoice, or opens it.",
+"ينشئ الفاتورة أو يفتحها."
+],
+"jakh.contract.cash.document.action_register_payment": [
+"Records the money the client paid.",
+"يسجل المبلغ الذي دفعه العميل."
+],
+"jakh.contract.cash.document.action_submit": [
+"Sends it for approval.",
+"يرسله للاعتماد."
+],
+"jakh.contract.cash.document.amount": [
+"How much you ask for.",
+"المبلغ الذي تطلبه."
+],
+"jakh.contract.cash.document.contract_id": [
+"The client contract.",
+"عقد العميل."
+],
+"jakh.contract.cash.document.guarantee_ids": [
+"The bank guarantees that secure the advance.",
+"الضمانات البنكية التي تؤمّن الدفعة المقدمة."
+],
+"jakh.contract.cash.document.invoice_id": [
+"The invoice made from it.",
+"الفاتورة المنشأة منه."
+],
+"jakh.contract.cash.document.invoice_state": [
+"Whether the invoice is posted.",
+"هل رُحّلت الفاتورة."
+],
+"jakh.contract.cash.document.kind": [
+"An advance, or a release of money kept back.",
+"دفعة مقدمة أو إفراج عن مبلغ محتجز."
+],
+"jakh.contract.cash.document.payment_state": [
+"Whether the invoice is paid.",
+"هل دُفعت الفاتورة."
+],
+"jakh.contract.cash.document.settled": [
+"On when the payment is matched in the accounts.",
+"مفعّل عند مطابقة الدفعة في الحسابات."
 ],
 "jakh.cost.allocation.action_compute": [
 "Fills in the projects and their shares.",
@@ -2695,6 +3031,130 @@
 "The tasks a new plan receives.",
 "المهام التي تستلمها الخطة الجديدة."
 ],
+"jakh.payment.certificate.action_approve": [
+"A director or Finance approves the amount.",
+"يعتمد المدير العام أو المالية المبلغ."
+],
+"jakh.payment.certificate.action_confirm_reversal": [
+"Takes the certificate back after its invoice was credited.",
+"يلغي المستخلص بعد إصدار إشعار دائن لفاتورته."
+],
+"jakh.payment.certificate.action_create_invoice": [
+"Makes the draft invoice for the client.",
+"ينشئ مسودة فاتورة العميل."
+],
+"jakh.payment.certificate.action_prepare_lines": [
+"Fills in all items of the contract.",
+"يملأ كل بنود العقد."
+],
+"jakh.payment.certificate.action_propose_quantities": [
+"Fills in quantities from progress, time or milestones.",
+"يملأ الكميات من التقدم أو الوقت أو المراحل."
+],
+"jakh.payment.certificate.action_register_payment": [
+"Records the money the client paid.",
+"يسجل المبلغ الذي دفعه العميل."
+],
+"jakh.payment.certificate.action_return": [
+"Sends it back with a reason.",
+"يعيده مع السبب."
+],
+"jakh.payment.certificate.action_review_approve": [
+"Accepts your part of the check.",
+"يقبل جزأك من المراجعة."
+],
+"jakh.payment.certificate.action_submit": [
+"Sends the measurement to the first reviewer.",
+"يرسل القياس إلى أول مراجع."
+],
+"jakh.payment.certificate.approval_sequence": [
+"Who checks it, one after the other.",
+"من يراجعه واحدًا بعد الآخر."
+],
+"jakh.payment.certificate.client_response_ids": [
+"What the client answered in the portal.",
+"ما أجاب به العميل في البوابة."
+],
+"jakh.payment.certificate.contract_id": [
+"The contract the work belongs to.",
+"العقد الذي يتبعه العمل."
+],
+"jakh.payment.certificate.cumulative_gross": [
+"The value of all work until now.",
+"قيمة كل العمل حتى الآن."
+],
+"jakh.payment.certificate.deduction_reason": [
+"Why it is taken off.",
+"سبب الخصم."
+],
+"jakh.payment.certificate.independent_review_snapshot": [
+"Whether another person must approve.",
+"هل يجب أن يعتمده شخص آخر."
+],
+"jakh.payment.certificate.invoice_id": [
+"The invoice made from it.",
+"الفاتورة المنشأة منه."
+],
+"jakh.payment.certificate.invoice_status": [
+"Whether the invoice is posted and paid.",
+"هل رُحّلت الفاتورة ودُفعت."
+],
+"jakh.payment.certificate.line_ids": [
+"The items with the total quantity done until now.",
+"البنود مع مجموع الكمية المنجزة حتى الآن."
+],
+"jakh.payment.certificate.mobilisation_warning": [
+"Tells you when too much is asked for opening the site.",
+"يخبرك عندما يُطلب الكثير لفتح الموقع."
+],
+"jakh.payment.certificate.net_before_tax": [
+"What you may invoice now, before tax.",
+"ما يحق لك فوترته الآن قبل الضريبة."
+],
+"jakh.payment.certificate.other_deductions": [
+"Other money taken off.",
+"مبالغ أخرى مخصومة."
+],
+"jakh.payment.certificate.period_gross": [
+"The value of this period: all work less what was certified before.",
+"قيمة هذه الفترة: كل العمل ناقص المعتمد سابقًا."
+],
+"jakh.payment.certificate.previous_gross": [
+"The value certified before.",
+"القيمة المعتمدة سابقًا."
+],
+"jakh.payment.certificate.recovery_amount": [
+"What pays back the advance.",
+"ما يسدد الدفعة المقدمة."
+],
+"jakh.payment.certificate.retention_amount": [
+"What the client keeps back.",
+"ما يحتجزه العميل."
+],
+"jakh.payment.certificate.return_reason": [
+"Why it was last sent back.",
+"سبب إعادته آخر مرة."
+],
+"jakh.payment.certificate.review_cycle": [
+"How often it was sent.",
+"عدد مرات إرساله."
+],
+"jakh.payment.certificate.review_ids": [
+"Who checked it and when.",
+"من راجعه ومتى."
+],
+"jakh.payment.certificate.review_stage": [
+"Who must act now.",
+"من يجب أن يتصرف الآن."
+],
+"jakh.payment.certificate.variation_line_ids": [
+"The approved changes that are billed here.",
+"التغييرات المعتمدة المفوترة هنا."
+],
+"jakh.payment.certificate.variation_warning": [
+"Items above the contract quantity. They need a variation.",
+"بنود فوق كمية العقد، وتحتاج أمرًا تغييريًا."
+],
 "jakh.plant.fuel.issue.action_jakh_issue": [
 "Takes the fuel out of the store and charges it.",
 "يخرج الوقود من المخزن ويحمّله."
@@ -2850,6 +3310,166 @@
 "jakh.project.cash.forecast.replaces_id": [
 "The approved forecast that this one takes the place of.",
 "التوقع المعتمد الذي يحل هذا محله."
+],
+"jakh.project.contract.action_activate": [
+"A director or Finance approves the money rules. Certificates can then be made.",
+"يعتمد المدير العام أو المالية القواعد المالية، فيمكن عمل المستخلصات."
+],
+"jakh.project.contract.action_current_boq": [
+"Shows the items with all approved changes.",
+"يعرض البنود مع كل التغييرات المعتمدة."
+],
+"jakh.project.contract.action_new_boq_revision": [
+"Starts a change of the items.",
+"يبدأ تغيير البنود."
+],
+"jakh.project.contract.advance_account_id": [
+"The account for the advance.",
+"حساب الدفعة المقدمة."
+],
+"jakh.project.contract.boq_revision_ids": [
+"The approved changes of the items.",
+"التغييرات المعتمدة للبنود."
+],
+"jakh.project.contract.cash_document_ids": [
+"The advances and the releases.",
+"الدفعات المقدمة والإفراجات."
+],
+"jakh.project.contract.current_contract_value": [
+"The value with all approved changes.",
+"القيمة مع كل التغييرات المعتمدة."
+],
+"jakh.project.contract.deduction_account_id": [
+"The account for other deductions.",
+"حساب الخصومات الأخرى."
+],
+"jakh.project.contract.deduction_tax_ids": [
+"The tax on other deductions.",
+"الضريبة على الخصومات الأخرى."
+],
+"jakh.project.contract.final_account_ids": [
+"The last settlement of the contract.",
+"التسوية النهائية للعقد."
+],
+"jakh.project.contract.finance_approved_by": [
+"Who approved the money rules.",
+"من اعتمد القواعد المالية."
+],
+"jakh.project.contract.income_account_id": [
+"The account for the income.",
+"حساب الإيراد."
+],
+"jakh.project.contract.journal_id": [
+"The journal for the client invoices.",
+"دفتر اليومية لفواتير العميل."
+],
+"jakh.project.contract.line.action_open_drawings": [
+"Opens the drawings of this item.",
+"يفتح مخططات هذا البند."
+],
+"jakh.project.contract.line.action_open_location_budgets": [
+"Opens how the item is divided over buildings.",
+"يفتح توزيع البند على المباني."
+],
+"jakh.project.contract.line.action_open_measurement": [
+"Says how progress of this item is measured.",
+"يبيّن طريقة قياس تقدم هذا البند."
+],
+"jakh.project.contract.line_ids": [
+"The items of work with quantity and price.",
+"بنود العمل مع الكمية والسعر."
+],
+"jakh.project.contract.original_contract_value": [
+"The value on the day of signing.",
+"القيمة يوم التوقيع."
+],
+"jakh.project.contract.recovery_percent": [
+"The share of each certificate that pays back the advance.",
+"نسبة كل مستخلص التي تسدد الدفعة المقدمة."
+],
+"jakh.project.contract.recovery_tax_ids": [
+"The tax on the part that pays back the advance.",
+"الضريبة على الجزء الذي يسدد الدفعة."
+],
+"jakh.project.contract.retention_account_id": [
+"The account for the money kept back.",
+"حساب المبلغ المحتجز."
+],
+"jakh.project.contract.retention_cap": [
+"The most the client may keep back.",
+"أقصى مبلغ يحتجزه العميل."
+],
+"jakh.project.contract.retention_held": [
+"What the client keeps back now.",
+"ما يحتجزه العميل الآن."
+],
+"jakh.project.contract.retention_percent": [
+"The share the client keeps back from each certificate.",
+"النسبة التي يحتجزها العميل من كل مستخلص."
+],
+"jakh.project.contract.retention_released": [
+"What the client has paid out of it.",
+"ما أفرج عنه العميل."
+],
+"jakh.project.contract.retention_tax_ids": [
+"The tax on the money kept back.",
+"الضريبة على المبلغ المحتجز."
+],
+"jakh.project.contract.sale_order_id": [
+"The sales order behind the contract.",
+"أمر البيع وراء العقد."
+],
+"jakh.project.contract.settled_advance": [
+"The advance the client has paid.",
+"الدفعة المقدمة التي دفعها العميل."
+],
+"jakh.project.contract.tax_ids": [
+"The tax on the work.",
+"الضريبة على العمل."
+],
+"jakh.project.final.account.action_approve": [
+"A director approves the last settlement.",
+"يعتمد المدير العام التسوية النهائية."
+],
+"jakh.project.final.account.action_close": [
+"Closes the contract and the project. Nothing can be charged after that.",
+"يغلق العقد والمشروع، ولا يُحمّل شيء بعد ذلك."
+],
+"jakh.project.final.account.action_reopen": [
+"A director opens it again with a reason.",
+"يعيد المدير العام فتحه مع السبب."
+],
+"jakh.project.final.account.action_submit": [
+"Sends it for approval. Write the basis first.",
+"يرسله للاعتماد. اكتب الأساس أولًا."
+],
+"jakh.project.final.account.certified_gross": [
+"The value of all certified work.",
+"قيمة كل العمل المعتمد."
+],
+"jakh.project.final.account.closed_at": [
+"When it was closed.",
+"وقت الإغلاق."
+],
+"jakh.project.final.account.closed_by": [
+"Who closed it.",
+"من أغلقه."
+],
+"jakh.project.final.account.contract_id": [
+"The contract that ends.",
+"العقد الذي ينتهي."
+],
+"jakh.project.final.account.recovered_advance": [
+"The advance that was paid back.",
+"الدفعة المقدمة المسددة."
+],
+"jakh.project.final.account.released_retention": [
+"The kept money the client paid out.",
+"المبلغ المحتجز الذي أفرج عنه العميل."
+],
+"jakh.project.final.account.reopen_reason": [
+"Why a closed account was opened again.",
+"سبب إعادة فتح حساب مغلق."
 ],
 "jakh.project.forecast.action_approve": [
 "A director or Finance puts the forecast into the cost report.",
@@ -3062,6 +3682,70 @@
 "jakh.project.stock.warehouse_id": [
 "The store that holds it.",
 "المخزن الذي يحتفظ به."
+],
+"jakh.project.variation.action_approve": [
+"A director or Finance approves it. It can then be billed.",
+"يعتمده المدير العام أو المالية، فيمكن فوترته."
+],
+"jakh.project.variation.action_prepare_subcontract_amendment": [
+"Starts the change of the subcontractor's order.",
+"يبدأ تغيير أمر المقاول من الباطن."
+],
+"jakh.project.variation.action_price": [
+"Confirms quantity, price and cost.",
+"يؤكد الكمية والسعر والتكلفة."
+],
+"jakh.project.variation.action_reject": [
+"Refuses it.",
+"يرفضه."
+],
+"jakh.project.variation.action_submit": [
+"Sends it on. Enter the estimated cost first.",
+"يرسله. أدخل التكلفة التقديرية أولًا."
+],
+"jakh.project.variation.amount": [
+"Quantity times price.",
+"الكمية مضروبة في السعر."
+],
+"jakh.project.variation.basis": [
+"The clause of the contract you rely on.",
+"بند العقد الذي تستند إليه."
+],
+"jakh.project.variation.change_event_id": [
+"The event that caused it.",
+"الحدث الذي سببه."
+],
+"jakh.project.variation.client_response_ids": [
+"What the client answered in the portal.",
+"ما أجاب به العميل في البوابة."
+],
+"jakh.project.variation.contract_id": [
+"The client contract.",
+"عقد العميل."
+],
+"jakh.project.variation.effect": [
+"Adds work, or leaves work out.",
+"يضيف عملًا أو يحذف عملًا."
+],
+"jakh.project.variation.margin": [
+"The price less the estimated cost.",
+"السعر ناقص التكلفة التقديرية."
+],
+"jakh.project.variation.priced_by": [
+"Who confirmed the price.",
+"من أكد السعر."
+],
+"jakh.project.variation.time_requested_days": [
+"The extra days you ask for.",
+"الأيام الإضافية التي تطلبها."
+],
+"jakh.project.variation.unit_price": [
+"The price of one unit.",
+"سعر الوحدة."
+],
+"jakh.project.variation.variation_type": [
+"For the client, or for a subcontractor.",
+"للعميل أو لمقاول من الباطن."
 ],
 "jakh.purchase.request.action_approve": [
 "Keeps the money in the budget and allows the order.",
@@ -3506,6 +4190,314 @@
 "jakh.site.receipt.validated_by": [
 "The storekeeper who took it into stock.",
 "أمين المخزن الذي أدخله إلى المخزون."
+],
+"jakh.subcontract.amendment.action_approve": [
+"A director or Finance changes the order.",
+"يغيّر المدير العام أو المالية الأمر."
+],
+"jakh.subcontract.amendment.action_reject": [
+"Refuses it. The order stays as it was.",
+"يرفضه، ويبقى الأمر كما كان."
+],
+"jakh.subcontract.amendment.action_submit": [
+"Sends the amendment for approval.",
+"يرسل التعديل للاعتماد."
+],
+"jakh.subcontract.amendment.applied_line_id": [
+"The line the ERP added or changed.",
+"السطر الذي أضافه النظام أو غيّره."
+],
+"jakh.subcontract.amendment.commitment_delta": [
+"How much the order grows or shrinks.",
+"مقدار زيادة الأمر أو نقصه."
+],
+"jakh.subcontract.amendment.purchase_line_id": [
+"The line of the order that changes.",
+"سطر الأمر الذي يتغير."
+],
+"jakh.subcontract.amendment.purchase_order_id": [
+"The order of the subcontractor.",
+"أمر المقاول من الباطن."
+],
+"jakh.subcontract.amendment.variation_id": [
+"The approved change behind this amendment.",
+"التغيير المعتمد وراء هذا التعديل."
+],
+"jakh.subcontract.application.action_accept": [
+"Makes a draft work record for each line you accept.",
+"ينشئ مسودة سجل عمل لكل سطر تقبله."
+],
+"jakh.subcontract.application.action_reject": [
+"Sends it back. Write the reason first.",
+"يعيده. اكتب السبب أولًا."
+],
+"jakh.subcontract.application.agreement_id": [
+"The payment terms of this subcontractor.",
+"شروط الدفع لهذا المقاول من الباطن."
+],
+"jakh.subcontract.application.attachment_ids": [
+"Measurements and photos the subcontractor sent.",
+"القياسات والصور التي أرسلها المقاول."
+],
+"jakh.subcontract.application.comment": [
+"What the subcontractor wrote.",
+"ما كتبه المقاول."
+],
+"jakh.subcontract.application.line_ids": [
+"The work the subcontractor says is done.",
+"العمل الذي يقول المقاول إنه أُنجز."
+],
+"jakh.subcontract.application.period_end": [
+"The last day of the work.",
+"آخر يوم في العمل."
+],
+"jakh.subcontract.application.period_start": [
+"The first day of the work.",
+"أول يوم في العمل."
+],
+"jakh.subcontract.application.review_note": [
+"Your answer. The subcontractor can read it.",
+"ردك، ويستطيع المقاول قراءته."
+],
+"jakh.subcontract.application.service_entry_ids": [
+"The work records made from this application.",
+"سجلات العمل المنشأة من هذا الطلب."
+],
+"jakh.subcontract.cash.document.action_approve": [
+"A director or Finance approves it.",
+"يعتمده المدير العام أو المالية."
+],
+"jakh.subcontract.cash.document.action_create_bill": [
+"Makes the supplier bill.",
+"ينشئ فاتورة المورد."
+],
+"jakh.subcontract.cash.document.action_register_payment": [
+"Records the payment of the bill.",
+"يسجل دفع الفاتورة."
+],
+"jakh.subcontract.cash.document.action_submit": [
+"Sends the request for approval.",
+"يرسل الطلب للاعتماد."
+],
+"jakh.subcontract.cash.document.agreement_id": [
+"The payment terms that are used.",
+"شروط الدفع المستخدمة."
+],
+"jakh.subcontract.cash.document.amount": [
+"How much is paid.",
+"المبلغ المدفوع."
+],
+"jakh.subcontract.cash.document.document_type": [
+"An advance, or a release of money kept back.",
+"دفعة مقدمة أو إفراج عن مبلغ محتجز."
+],
+"jakh.subcontract.cash.document.invoice_id": [
+"The bill made from it.",
+"الفاتورة المنشأة منه."
+],
+"jakh.subcontract.cash.document.purchase_order_id": [
+"The order of the subcontractor.",
+"أمر المقاول من الباطن."
+],
+"jakh.subcontract.finance.agreement.action_activate": [
+"Puts the terms into force. Do it before the first bill.",
+"يجعل الشروط نافذة. افعل ذلك قبل أول فاتورة."
+],
+"jakh.subcontract.finance.agreement.action_close": [
+"Ends the terms when everything is paid.",
+"ينهي الشروط عند دفع كل شيء."
+],
+"jakh.subcontract.finance.agreement.action_prepare_advance": [
+"Starts the payment of an advance.",
+"يبدأ دفع دفعة مقدمة."
+],
+"jakh.subcontract.finance.agreement.action_prepare_retention_release": [
+"Starts paying out money that was kept back.",
+"يبدأ صرف المبلغ المحتجز."
+],
+"jakh.subcontract.finance.agreement.action_reopen": [
+"A director opens closed terms again.",
+"يعيد المدير العام فتح شروط مغلقة."
+],
+"jakh.subcontract.finance.agreement.advance_account_id": [
+"The account for the advance.",
+"حساب الدفعة المقدمة."
+],
+"jakh.subcontract.finance.agreement.advance_balance": [
+"The advance that is not yet taken back.",
+"الدفعة المقدمة التي لم تُسترد بعد."
+],
+"jakh.subcontract.finance.agreement.advance_cap": [
+"The most that may be paid early.",
+"أقصى مبلغ يُدفع مقدمًا."
+],
+"jakh.subcontract.finance.agreement.advance_percent": [
+"The share of the order that may be paid early.",
+"نسبة الأمر التي يجوز دفعها مقدمًا."
+],
+"jakh.subcontract.finance.agreement.cash_document_ids": [
+"The advances and releases under these terms.",
+"الدفعات المقدمة والإفراجات وفق هذه الشروط."
+],
+"jakh.subcontract.finance.agreement.certificate_ids": [
+"The certificates under these terms.",
+"المستخلصات وفق هذه الشروط."
+],
+"jakh.subcontract.finance.agreement.journal_id": [
+"The journal for the bills.",
+"دفتر اليومية للفواتير."
+],
+"jakh.subcontract.finance.agreement.purchase_order_id": [
+"The order the terms belong to.",
+"الأمر الذي تتبعه الشروط."
+],
+"jakh.subcontract.finance.agreement.recovery_percent": [
+"The share taken back from each certificate.",
+"النسبة المستردة من كل مستخلص."
+],
+"jakh.subcontract.finance.agreement.retention_account_id": [
+"The account for the money kept back.",
+"حساب المبلغ المحتجز."
+],
+"jakh.subcontract.finance.agreement.retention_balance": [
+"The money kept back until now.",
+"المبلغ المحتجز حتى الآن."
+],
+"jakh.subcontract.finance.agreement.retention_cap": [
+"The most that may be kept back.",
+"أقصى مبلغ يُحتجز."
+],
+"jakh.subcontract.finance.agreement.retention_percent": [
+"The share kept back from each certificate.",
+"النسبة المحتجزة من كل مستخلص."
+],
+"jakh.subcontract.payment.certificate.action_approve": [
+"A director or Finance approves it.",
+"يعتمده المدير العام أو المالية."
+],
+"jakh.subcontract.payment.certificate.action_create_bill": [
+"Makes the supplier bill.",
+"ينشئ فاتورة المورد."
+],
+"jakh.subcontract.payment.certificate.action_register_payment": [
+"Records the payment of the bill.",
+"يسجل دفع الفاتورة."
+],
+"jakh.subcontract.payment.certificate.action_submit": [
+"Sends the certificate for approval.",
+"يرسل المستخلص للاعتماد."
+],
+"jakh.subcontract.payment.certificate.agreement_id": [
+"The payment terms that are used.",
+"شروط الدفع المستخدمة."
+],
+"jakh.subcontract.payment.certificate.available_quantity": [
+"What is accepted after corrections.",
+"الكمية المقبولة بعد التصحيحات."
+],
+"jakh.subcontract.payment.certificate.gross_amount": [
+"The value of the work.",
+"قيمة العمل."
+],
+"jakh.subcontract.payment.certificate.invoice_id": [
+"The bill made from it.",
+"الفاتورة المنشأة منه."
+],
+"jakh.subcontract.payment.certificate.net_before_tax": [
+"What is paid now, before tax.",
+"ما يُدفع الآن قبل الضريبة."
+],
+"jakh.subcontract.payment.certificate.purchase_order_id": [
+"The order of the subcontractor.",
+"أمر المقاول من الباطن."
+],
+"jakh.subcontract.payment.certificate.recovery_amount": [
+"What is taken back of the advance.",
+"ما يُسترد من الدفعة المقدمة."
+],
+"jakh.subcontract.payment.certificate.retention_amount": [
+"What is kept back from it.",
+"ما يُحتجز منه."
+],
+"jakh.subcontract.payment.certificate.service_entry_id": [
+"The accepted work that is paid.",
+"العمل المقبول الذي يُدفع."
+],
+"jakh.subcontract.service.entry.accepted_amount": [
+"The value of the accepted work.",
+"قيمة العمل المقبول."
+],
+"jakh.subcontract.service.entry.action_approve": [
+"A director or Finance accepts the work. The project is charged.",
+"يقبل المدير العام أو المالية العمل، ويُحمّل على المشروع."
+],
+"jakh.subcontract.service.entry.action_create_bill": [
+"Makes the next document: a payment certificate when payment terms exist, otherwise the draft bill.",
+"ينشئ المستند التالي: مستخلص دفع إن وُجدت شروط دفع، وإلا مسودة الفاتورة."
+],
+"jakh.subcontract.service.entry.action_prepare_reversal": [
+"Starts a correction of work that was already accepted.",
+"يبدأ تصحيح عمل سبق قبوله."
+],
+"jakh.subcontract.service.entry.action_reject": [
+"Refuses the record. Nothing is charged.",
+"يرفض السجل، ولا يُحمّل شيء."
+],
+"jakh.subcontract.service.entry.action_submit": [
+"Sends the record for approval.",
+"يرسل السجل للاعتماد."
+],
+"jakh.subcontract.service.entry.invoice_id": [
+"The supplier bill for this work.",
+"فاتورة المورد لهذا العمل."
+],
+"jakh.subcontract.service.entry.net_accepted_quantity": [
+"What is accepted after corrections.",
+"الكمية المقبولة بعد التصحيحات."
+],
+"jakh.subcontract.service.entry.notes": [
+"What was done and where.",
+"ما أُنجز وأين."
+],
+"jakh.subcontract.service.entry.purchase_line_id": [
+"The line of the order the work belongs to. It gives the price.",
+"سطر الأمر الذي يتبعه العمل، ومنه السعر."
+],
+"jakh.subcontract.service.entry.purchase_order_id": [
+"The order of the subcontractor.",
+"أمر المقاول من الباطن."
+],
+"jakh.subcontract.service.entry.reversal_ids": [
+"The corrections of this record.",
+"تصحيحات هذا السجل."
+],
+"jakh.subcontract.service.entry.service_date": [
+"The day the work was done or measured.",
+"يوم تنفيذ العمل أو قياسه."
+],
+"jakh.subcontract.service.reversal.action_approve": [
+"A director or Finance takes the quantity back.",
+"يسترد المدير العام أو المالية الكمية."
+],
+"jakh.subcontract.service.reversal.action_reject": [
+"Refuses the correction.",
+"يرفض التصحيح."
+],
+"jakh.subcontract.service.reversal.action_submit": [
+"Sends the correction for approval.",
+"يرسل التصحيح للاعتماد."
+],
+"jakh.subcontract.service.reversal.purchase_order_id": [
+"The order of the subcontractor.",
+"أمر المقاول من الباطن."
+],
+"jakh.subcontract.service.reversal.reversed_amount": [
+"The value that is taken back.",
+"القيمة التي تُسترد."
+],
+"jakh.subcontract.service.reversal.service_entry_id": [
+"The accepted work that was wrong.",
+"العمل المقبول الذي كان خاطئًا."
 ],
 "jakh.supplier.submission.action_accept": [
 "Accepts what the supplier sent.",

@@ -142,8 +142,10 @@ class SubcontractServiceEntry(models.Model):
                 raise UserError(_('Submit a draft service entry with documented work performed.'))
             if row.purchase_order_id.state not in ('purchase', 'done'):
                 raise UserError(_('Confirm the subcontract purchase order before submitting a service entry.'))
-            # Server-only marker that makes later supplier invoice matching mandatory.
-            super(PurchaseOrderLine, row.purchase_line_id).write({'jakh_requires_ses': True})
+            # Server-only marker that makes later supplier invoice matching mandatory. The system sets it: a project
+            # manager submits the work they measured but has no right to change purchase orders.
+            row.check_access('write')
+            super(PurchaseOrderLine, row.purchase_line_id.sudo()).write({'jakh_requires_ses': True})
             row._transition(state='submitted')
         return True
 

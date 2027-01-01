@@ -1,5 +1,26 @@
 {
  "en": {
+  "accepted-work-1": {
+   "field:purchase_line_id": "Purchase Line",
+   "field:service_date": "Service Date",
+   "field:quantity": "Quantity",
+   "field:notes": "Notes",
+   "button:action_submit": "Submit service entry"
+  },
+  "accepted-work-2": {
+   "field:value_amount": "Amount for approval",
+   "button:action_approve": "Approve service entry",
+   "button:action_reject": "Reject"
+  },
+  "accepted-work-3": {
+   "button:action_create_bill": "Create supplier bill",
+   "button:action_prepare_reversal": "Correct accepted work"
+  },
+  "accepted-work-analysis-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Apex Facade Systems",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "",
+   "view:graph": "Graph"
+  },
   "actual-feeds-1": {
    "column:source_system": "Source System",
    "column:amount": "Amount",
@@ -19,11 +40,30 @@
    "field:amount": "Amount",
    "button:action_submit": "Validate feed"
   },
+  "advance-recovery-1": {
+   "column:recovered": "Recovered",
+   "column:outstanding": "Not yet recovered",
+   "column:guarantee_amount": "Guarantee cover",
+   "column:reducible_by": "Guarantee can be reduced by",
+   "column:status": "Status"
+  },
   "all-timesheets-1": {
    "column:employee_id": "Employee",
    "column:jakh_wbs_id": "WBS",
    "column:unit_amount": "Time Spent",
    "new": "New"
+  },
+  "bank-guarantees-1": {
+   "column:direction": "Direction",
+   "column:expiry_date": "Expiry Date",
+   "column:days_to_expiry": "Days left",
+   "new": "New"
+  },
+  "bank-guarantees-2": {
+   "field:kind": "Kind",
+   "field:amount": "Amount",
+   "field:responsible_id": "Responsible",
+   "button:action_release": "Release"
   },
   "batch-moves-1": {
    "field:user_id": "Responsible",
@@ -31,6 +71,12 @@
    "field:scheduled_date": "Scheduled Date",
    "tab:page_transfers": "Transfers",
    "button:action_confirm": "Confirm"
+  },
+  "boq-revisions-1": {
+   "field:contract_id": "Contract",
+   "field:reason": "-",
+   "field:line_ids": "-",
+   "button:action_submit": "Submit BOQ revision"
   },
   "budget-cost-types-1": {
    "css:.o_group_header": "Al Qudra School Fit-out 12 records 12.000000 6,930,000.00 AED",
@@ -49,14 +95,70 @@
    "button:action_approve": "Approve budget revision",
    "button:action_reject": "Reject"
   },
+  "certificate-register-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Palm Crest Villas — 24 villas",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "",
+   "view:graph": "Graph"
+  },
+  "change-events-1": {
+   "column:title": "Title",
+   "column:client_value": "Client value",
+   "column:cost_estimate": "Cost",
+   "new": "New"
+  },
+  "change-events-2": {
+   "field:origin": "Origin",
+   "field:scope": "Scope",
+   "button:action_new_owner_variation": "New owner variation",
+   "button:action_new_subcontract_variation": "New subcontract variation",
+   "button:action_submit_to_client": "Submit to client"
+  },
   "charge-labour-1": {
    "field:project_ids": "Projects",
    "field:date_to": "Time up to",
    "field:summary": "-",
    "button:action_charge": "Charge labour"
   },
+  "claims-1": {
+   "column:awareness_date": "Aware since",
+   "column:notice_due": "Notice due",
+   "column:detailed_due": "Detailed claim due",
+   "column:deadline_status": "Time bar"
+  },
+  "claims-2": {
+   "field:awareness_date": "Aware since",
+   "field:notice_date": "Notice given",
+   "field:eot_claimed_days": "Time claimed (days)",
+   "field:amount_claimed": "Amount Claimed"
+  },
+  "client-advances-1": {
+   "column:kind": "Kind",
+   "column:settled": "Receivable reconciled",
+   "new": "New"
+  },
+  "client-advances-2": {
+   "field:contract_id": "Contract",
+   "field:kind": "Kind",
+   "field:amount": "Amount",
+   "button:action_submit": "Submit"
+  },
+  "client-contracts-1": {
+   "field:original_contract_value": "Original contract value",
+   "field:current_contract_value": "Revised contract value",
+   "field:line_ids": "-",
+   "button:action_new_boq_revision": "Revise BOQ"
+  },
+  "client-contracts-2": {
+   "field:retention_percent": "Retention Percent",
+   "field:recovery_percent": "Recovery Percent",
+   "tab:jakh_approval_policy": "Approval policy"
+  },
   "clip-my-tasks": {},
   "clip-workshop-screen": {},
+  "commercial-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "Contracts & measured BOQ",
+   "css:.jakh-area-card li button": "BOQ revisions"
+  },
   "concessions-1": {
    "column:deviation": "What is different from the drawing",
    "column:state": "Stage",
@@ -164,6 +266,12 @@
    "field:quantity": "Requested quantity",
    "field:allocation_id": "Building allocation",
    "button:action_engineering": "Open engineering"
+  },
+  "final-accounts-1": {
+   "field:certified_gross": "Certified Gross",
+   "field:recovered_advance": "Recovered Advance",
+   "field:released_retention": "Released Retention",
+   "button:action_close": "Close contract and project"
   },
   "first-pass-rate-1": {
    "css:.o_graph_renderer": "Accepted (%) Stacked",
@@ -496,6 +604,12 @@
    "column:name": "Description",
    "column:unit_amount": "Time Spent"
   },
+  "notice-clauses-1": {
+   "column:clause": "Clause",
+   "column:trigger_event": "Event that starts the clock",
+   "column:days_limit": "Days Limit",
+   "button:action_confirm": "Confirm"
+  },
   "offcuts-1": {
    "search:": "Search...",
    "css:.o_action_manager .o_view_controller .o_content": "Product Lot/Serial Number Location Length in stock Reserved Unit ​ ​ ​ ​"
@@ -508,6 +622,11 @@
    "field:create_backorder": "Create Backorder",
    "field:default_location_dest_id": "Destination Location",
    "tab:hardware": "Hardware"
+  },
+  "order-changes-1": {
+   "field:variation_id": "Variation",
+   "field:purchase_line_id": "Purchase Line",
+   "button:action_submit": "Submit amendment"
   },
   "overhead-allocation-1": {
    "field:description": "-",
@@ -529,6 +648,28 @@
    "column:name": "Package Name",
    "column:location_id": "Location",
    "new": "New"
+  },
+  "payment-certificates-1": {
+   "column:progress": "Status",
+   "column:review_stage": "Waiting for",
+   "new": "New"
+  },
+  "payment-certificates-2": {
+   "field:line_ids": "-",
+   "field:date": "Date"
+  },
+  "payment-certificates-3": {
+   "field:review_stage": "Waiting for",
+   "button:action_review_approve": "Accept review",
+   "button:action_return": "Return for correction"
+  },
+  "payment-certificates-4": {
+   "field:period_gross": "Period Gross",
+   "field:recovery_amount": "Recovery Amount",
+   "field:net_before_tax": "Net Before Tax"
+  },
+  "payment-certificates-5": {
+   "button:action_create_invoice": "Create draft invoice"
   },
   "price-requests-1": {
    "column:partner_id": "Vendor",
@@ -1091,6 +1232,46 @@
    "field:production_id": "Production order",
    "field:check_reference": "Component inspection"
   },
+  "subcontract-applications-1": {
+   "field:period_start": "Period Start",
+   "field:line_ids": "-",
+   "field:review_note": "Review note",
+   "button:action_accept": "Accept and create service entries",
+   "button:action_reject": "Reject"
+  },
+  "subcontract-cash-1": {
+   "field:document_type": "Document Type",
+   "field:amount": "Amount",
+   "field:invoice_id": "Invoice"
+  },
+  "subcontract-certificates-1": {
+   "column:gross_amount": "Gross Amount",
+   "column:retention_amount": "Retention Amount",
+   "column:net_before_tax": "Net Before Tax",
+   "column:state": "Status"
+  },
+  "subcontract-certificates-2": {
+   "field:service_entry_id": "Service Entry",
+   "field:net_before_tax": "Net Before Tax",
+   "field:invoice_id": "Invoice"
+  },
+  "subcontract-orders-1": {
+   "column:partner_id": "Vendor",
+   "column:amount_total": "Total",
+   "row:0": "-"
+  },
+  "subcontract-orders-2": {
+   "column:order_line.product_qty": "Quantity",
+   "column:order_line.price_unit": "Unit Price",
+   "column:order_line.qty_received": "Received"
+  },
+  "subcontract-terms-1": {
+   "field:retention_percent": "Retention Percent",
+   "field:retention_cap": "Retention Cap",
+   "field:advance_percent": "Advance Percent",
+   "field:retention_balance": "Retention Balance",
+   "button:action_prepare_retention_release": "Release retention"
+  },
   "subcontractor-work-1": {
    "column:due_on": "Due back",
    "column:partner_id": "Subcontractor",
@@ -1102,6 +1283,9 @@
    "field:back_reference": "Delivery note back",
    "button:action_receive": "Receive back",
    "button:action_loss": "Record loss or damage"
+  },
+  "subcontracts-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "Agreements"
   },
   "supplier-recalls-1": {
    "new": "New",
@@ -1192,6 +1376,23 @@
    "column:relative_uom_id": "Reference Unit",
    "new": "New"
   },
+  "variations-1": {
+   "column:variation_type": "Variation Type",
+   "column:amount": "Amount",
+   "column:state": "Status"
+  },
+  "variations-2": {
+   "field:variation_type": "Variation Type",
+   "field:effect": "Effect",
+   "field:wbs_id": "WBS",
+   "field:unit_price": "Unit Price",
+   "field:basis": "Contract basis",
+   "button:action_submit": "Submit variation"
+  },
+  "variations-3": {
+   "field:amount": "Amount",
+   "button:action_approve": "Approve commercial impact"
+  },
   "vendor-prices-1": {
    "column:partner_id": "Vendor",
    "column:price": "Unit Price",
@@ -1250,6 +1451,12 @@
    "field:control_forecast": "Forecast at completion",
    "field:cost_breakdown_html": "-"
   },
+  "work-corrections-1": {
+   "field:service_entry_id": "Service Entry",
+   "field:quantity": "Quantity",
+   "field:reason": "Reason",
+   "button:action_submit": "Submit correction"
+  },
   "workshop-capacity-1": {
    "css:.o_group_header .o_group_name": "Casting bed 8 records",
    "column:available": "Open hours",
@@ -1282,6 +1489,27 @@
   }
  },
  "ar": {
+  "accepted-work-1": {
+   "field:purchase_line_id": "بند أمر الشراء",
+   "field:service_date": "تاريخ الخدمة",
+   "field:quantity": "الكمية",
+   "field:notes": "الملاحظات",
+   "button:action_submit": "إرسال مستخلص الخدمات"
+  },
+  "accepted-work-2": {
+   "field:value_amount": "المبلغ المطلوب اعتماده",
+   "button:action_approve": "اعتماد مستخلص الخدمات",
+   "button:action_reject": "رفض"
+  },
+  "accepted-work-3": {
+   "button:action_create_bill": "إنشاء فاتورة المورد",
+   "button:action_prepare_reversal": "تصحيح الأعمال المعتمدة"
+  },
+  "accepted-work-analysis-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Apex Facade Systems",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "",
+   "view:graph": "الرسم البياني"
+  },
   "actual-feeds-1": {
    "column:source_system": "النظام المصدر",
    "column:amount": "المبلغ",
@@ -1301,11 +1529,30 @@
    "field:amount": "المبلغ",
    "button:action_submit": "التحقق من البيانات"
   },
+  "advance-recovery-1": {
+   "column:recovered": "المسترد",
+   "column:outstanding": "غير المسترد بعد",
+   "column:guarantee_amount": "تغطية الضمان",
+   "column:reducible_by": "يمكن تخفيض الضمان بمقدار",
+   "column:status": "الحالة"
+  },
   "all-timesheets-1": {
    "column:employee_id": "الموظف",
    "column:jakh_wbs_id": "هيكل تجزئة العمل",
    "column:unit_amount": "الوقت المقضي",
    "new": "جديد"
+  },
+  "bank-guarantees-1": {
+   "column:direction": "الاتجاه",
+   "column:expiry_date": "تاريخ الانتهاء",
+   "column:days_to_expiry": "الأيام المتبقية",
+   "new": "جديد"
+  },
+  "bank-guarantees-2": {
+   "field:kind": "نوع المصدر",
+   "field:amount": "المبلغ",
+   "field:responsible_id": "المسؤول",
+   "button:action_release": "إفراج"
   },
   "batch-moves-1": {
    "field:user_id": "المسؤول",
@@ -1313,6 +1560,12 @@
    "field:scheduled_date": "التاريخ المجدول",
    "tab:page_transfers": "التحويلات",
    "button:action_confirm": "تأكيد"
+  },
+  "boq-revisions-1": {
+   "field:contract_id": "العقد",
+   "field:reason": "-",
+   "field:line_ids": "-",
+   "button:action_submit": "تقديم مراجعة جدول الكميات"
   },
   "budget-cost-types-1": {
    "css:.o_group_header": "Al Qudra School Fit-out 12 records 12.000000 6,930,000.00 AED",
@@ -1331,14 +1584,70 @@
    "button:action_approve": "اعتماد تعديل الميزانية",
    "button:action_reject": "رفض"
   },
+  "certificate-register-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Palm Crest Villas — 24 villas",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "",
+   "view:graph": "الرسم البياني"
+  },
+  "change-events-1": {
+   "column:title": "العنوان",
+   "column:client_value": "قيمة العميل",
+   "column:cost_estimate": "تكلفة",
+   "new": "جديد"
+  },
+  "change-events-2": {
+   "field:origin": "الأصل",
+   "field:scope": "النطاق",
+   "button:action_new_owner_variation": "تغيير مالك جديد",
+   "button:action_new_subcontract_variation": "تغيير مقاول باطن جديد",
+   "button:action_submit_to_client": "تقديم للعميل"
+  },
   "charge-labour-1": {
    "field:project_ids": "المشاريع",
    "field:date_to": "الوقت حتى",
    "field:summary": "-",
    "button:action_charge": "تحميل العمالة"
   },
+  "claims-1": {
+   "column:awareness_date": "العلم منذ",
+   "column:notice_due": "موعد الإخطار",
+   "column:detailed_due": "موعد المطالبة المفصلة",
+   "column:deadline_status": "المهلة"
+  },
+  "claims-2": {
+   "field:awareness_date": "العلم منذ",
+   "field:notice_date": "تاريخ الإخطار",
+   "field:eot_claimed_days": "المدة المطالب بها (أيام)",
+   "field:amount_claimed": "المبلغ المطالب به"
+  },
+  "client-advances-1": {
+   "column:kind": "نوع المصدر",
+   "column:settled": "ذمة العميل مسوّاة",
+   "new": "جديد"
+  },
+  "client-advances-2": {
+   "field:contract_id": "العقد",
+   "field:kind": "نوع المصدر",
+   "field:amount": "المبلغ",
+   "button:action_submit": "تقديم"
+  },
+  "client-contracts-1": {
+   "field:original_contract_value": "قيمة العقد الأصلية",
+   "field:current_contract_value": "قيمة العقد المعدّلة",
+   "field:line_ids": "-",
+   "button:action_new_boq_revision": "مراجعة جدول الكميات"
+  },
+  "client-contracts-2": {
+   "field:retention_percent": "نسبة المحتجزات",
+   "field:recovery_percent": "نسبة استرداد الدفعة المقدمة",
+   "tab:jakh_approval_policy": "سياسة الاعتماد"
+  },
   "clip-my-tasks": {},
   "clip-workshop-screen": {},
+  "commercial-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "العقود وجداول الكميات المقاسة",
+   "css:.jakh-area-card li button": "إصدارات جدول الكميات"
+  },
   "concessions-1": {
    "column:deviation": "الاختلاف عن المخطط",
    "column:state": "المرحلة",
@@ -1446,6 +1755,12 @@
    "field:quantity": "الكمية المطلوبة",
    "field:allocation_id": "توزيع الكميات على المباني",
    "button:action_engineering": "فتح المراجعة الهندسية"
+  },
+  "final-accounts-1": {
+   "field:certified_gross": "إجمالي المستخلص المعتمد",
+   "field:recovered_advance": "الدفعة المقدمة المستردة",
+   "field:released_retention": "المحتجز المفرج عنه",
+   "button:action_close": "إغلاق العقد والمشروع"
   },
   "first-pass-rate-1": {
    "css:.o_graph_renderer": "المقبول (%) مكدسة",
@@ -1778,6 +2093,12 @@
    "column:name": "الوصف",
    "column:unit_amount": "الوقت المقضي"
   },
+  "notice-clauses-1": {
+   "column:clause": "البند",
+   "column:trigger_event": "الحدث الذي يبدأ عنده احتساب المهلة",
+   "column:days_limit": "المهلة بالأيام",
+   "button:action_confirm": "تأكيد"
+  },
   "offcuts-1": {
    "search:": "بحث...",
    "css:.o_action_manager .o_view_controller .o_content": "المنتج رقم الدفعة/الرقم التسلسلي الموقع الطول المتوفر في المخزون محجوز الوحدة ​ ​ ​ ​"
@@ -1790,6 +2111,11 @@
    "field:create_backorder": "إنشاء طلب متأخر",
    "field:default_location_dest_id": "الموقع الوجهة",
    "tab:hardware": "جهاز"
+  },
+  "order-changes-1": {
+   "field:variation_id": "أمر التغيير",
+   "field:purchase_line_id": "بند أمر الشراء",
+   "button:action_submit": "تقديم التعديل"
   },
   "overhead-allocation-1": {
    "field:description": "-",
@@ -1811,6 +2137,28 @@
    "column:name": "اسم الطرد",
    "column:location_id": "الموقع",
    "new": "جديد"
+  },
+  "payment-certificates-1": {
+   "column:progress": "الحالة",
+   "column:review_stage": "بانتظار",
+   "new": "جديد"
+  },
+  "payment-certificates-2": {
+   "field:line_ids": "-",
+   "field:date": "التاريخ"
+  },
+  "payment-certificates-3": {
+   "field:review_stage": "بانتظار",
+   "button:action_review_approve": "قبول المراجعة",
+   "button:action_return": "إعادة للتصحيح"
+  },
+  "payment-certificates-4": {
+   "field:period_gross": "إجمالي الفترة",
+   "field:recovery_amount": "مبلغ الاسترداد",
+   "field:net_before_tax": "الصافي قبل الضريبة"
+  },
+  "payment-certificates-5": {
+   "button:action_create_invoice": "إنشاء مسودة فاتورة"
   },
   "price-requests-1": {
    "column:partner_id": "المورد",
@@ -2373,6 +2721,46 @@
    "field:production_id": "أمر الإنتاج",
    "field:check_reference": "فحص المكونات"
   },
+  "subcontract-applications-1": {
+   "field:period_start": "بداية الفترة",
+   "field:line_ids": "-",
+   "field:review_note": "ملاحظة المراجعة",
+   "button:action_accept": "قبول وإنشاء إدخالات الخدمة",
+   "button:action_reject": "رفض"
+  },
+  "subcontract-cash-1": {
+   "field:document_type": "نوع المستند",
+   "field:amount": "المبلغ",
+   "field:invoice_id": "الفاتورة"
+  },
+  "subcontract-certificates-1": {
+   "column:gross_amount": "إجمالي الأعمال",
+   "column:retention_amount": "مبلغ المحتجزات",
+   "column:net_before_tax": "الصافي قبل الضريبة",
+   "column:state": "الحالة"
+  },
+  "subcontract-certificates-2": {
+   "field:service_entry_id": "محضر قبول الأعمال",
+   "field:net_before_tax": "الصافي قبل الضريبة",
+   "field:invoice_id": "الفاتورة"
+  },
+  "subcontract-orders-1": {
+   "column:partner_id": "المورد",
+   "column:amount_total": "الإجمالي",
+   "row:0": "-"
+  },
+  "subcontract-orders-2": {
+   "column:order_line.product_qty": "الكمية",
+   "column:order_line.price_unit": "سعر الوحدة",
+   "column:order_line.qty_received": "تم الاستلام"
+  },
+  "subcontract-terms-1": {
+   "field:retention_percent": "نسبة المحتجزات",
+   "field:retention_cap": "سقف المحتجزات",
+   "field:advance_percent": "نسبة الدفعة المقدمة",
+   "field:retention_balance": "رصيد المحتجزات",
+   "button:action_prepare_retention_release": "الإفراج عن المحتجزات"
+  },
   "subcontractor-work-1": {
    "column:due_on": "تاريخ الإعادة المطلوب",
    "column:partner_id": "مقاول الباطن",
@@ -2384,6 +2772,9 @@
    "field:back_reference": "سند تسليم الإعادة",
    "button:action_receive": "استلام العائد",
    "button:action_loss": "تسجيل فقد أو تلف"
+  },
+  "subcontracts-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "الاتفاقيات"
   },
   "supplier-recalls-1": {
    "new": "جديد",
@@ -2474,6 +2865,23 @@
    "column:relative_uom_id": "الوحدة المرجعية",
    "new": "جديد"
   },
+  "variations-1": {
+   "column:variation_type": "نوع أمر التغيير",
+   "column:amount": "المبلغ",
+   "column:state": "الحالة"
+  },
+  "variations-2": {
+   "field:variation_type": "نوع أمر التغيير",
+   "field:effect": "الأثر",
+   "field:wbs_id": "هيكل تجزئة العمل",
+   "field:unit_price": "سعر الوحدة",
+   "field:basis": "الأساس التعاقدي",
+   "button:action_submit": "تقديم التغيير"
+  },
+  "variations-3": {
+   "field:amount": "المبلغ",
+   "button:action_approve": "اعتماد الأثر التجاري"
+  },
   "vendor-prices-1": {
    "column:partner_id": "المورد",
    "column:price": "سعر الوحدة",
@@ -2531,6 +2939,12 @@
    "field:control_remaining": "المتبقي للالتزام",
    "field:control_forecast": "التكلفة المتوقعة عند الإنجاز",
    "field:cost_breakdown_html": "-"
+  },
+  "work-corrections-1": {
+   "field:service_entry_id": "محضر قبول الأعمال",
+   "field:quantity": "الكمية",
+   "field:reason": "السبب",
+   "button:action_submit": "تقديم التصحيح"
   },
   "workshop-capacity-1": {
    "css:.o_group_header .o_group_name": "Casting bed 8 records",

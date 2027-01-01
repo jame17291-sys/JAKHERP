@@ -2428,6 +2428,446 @@
   }
  },
  {
+  "key": "commercial-home",
+  "file": "commercial",
+  "menus": [
+   "jakh_operations.menu_area_commercial"
+  ],
+  "article": "workspace",
+  "who": [
+   "production_manager",
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Commercial",
+   "path": [
+    "Commercial"
+   ],
+   "purpose": "The front page of the commercial area. It shows cards for the screens you may open."
+  },
+  "ar": {
+   "title": "الشؤون التجارية",
+   "path": [
+    "الشؤون التجارية"
+   ],
+   "purpose": "الصفحة الأولى للقسم التجاري. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  }
+ },
+ {
+  "key": "client-contracts",
+  "file": "commercial",
+  "menus": [
+   "jakh_operations.menu_project_contracts"
+  ],
+  "article": "contract",
+  "who": [
+   "production_manager",
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant"
+  ],
+  "en": {
+   "title": "Contracts & measured BOQ",
+   "path": [
+    "Commercial",
+    "Contracts & measured BOQ"
+   ],
+   "purpose": "The contract with the client: its items and prices, and the rules for payment."
+  },
+  "ar": {
+   "title": "العقود وجداول الكميات المقاسة",
+   "path": [
+    "الشؤون التجارية",
+    "العقود وجداول الكميات المقاسة"
+   ],
+   "purpose": "العقد مع العميل: بنوده وأسعاره وقواعد الدفع."
+  }
+ },
+ {
+  "key": "boq-revisions",
+  "file": "commercial",
+  "menus": [
+   "jakh_operations.menu_boq_revisions"
+  ],
+  "article": "changes",
+  "who": [
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "subcontractor_manager",
+   "accountant"
+  ],
+  "en": {
+   "title": "BOQ revisions",
+   "path": [
+    "Commercial",
+    "Contracts & measured BOQ",
+    "BOQ revisions"
+   ],
+   "purpose": "Changes the items of a running contract, and the project budget with them."
+  },
+  "ar": {
+   "title": "إصدارات جدول الكميات",
+   "path": [
+    "الشؤون التجارية",
+    "العقود وجداول الكميات المقاسة",
+    "إصدارات جدول الكميات"
+   ],
+   "purpose": "يغيّر بنود عقد قائم وميزانية المشروع معها."
+  }
+ },
+ {
+  "key": "change-events",
+  "file": "commercial",
+  "menus": [
+   "jakh_operations.menu_change_events"
+  ],
+  "article": "changes",
+  "who": [
+   "commercial_manager",
+   "director",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Change events",
+   "path": [
+    "Commercial",
+    "Change events"
+   ],
+   "purpose": "Keeps everything about one change together: what happened, the price, the cost, the time and the client's answer."
+  },
+  "ar": {
+   "title": "أحداث التغيير",
+   "path": [
+    "الشؤون التجارية",
+    "أحداث التغيير"
+   ],
+   "purpose": "يجمع كل ما يخص تغييرًا واحدًا: ما حدث والسعر والتكلفة والوقت ورد العميل."
+  }
+ },
+ {
+  "key": "variations",
+  "file": "commercial",
+  "menus": [
+   "jakh_operations.menu_variations"
+  ],
+  "article": "changes",
+  "who": [
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Variations",
+   "path": [
+    "Commercial",
+    "Variations"
+   ],
+   "purpose": "The price of extra or left out work, for the client or for a subcontractor."
+  },
+  "ar": {
+   "title": "التغييرات",
+   "path": [
+    "الشؤون التجارية",
+    "التغييرات"
+   ],
+   "purpose": "سعر العمل الإضافي أو المحذوف، للعميل أو لمقاول من الباطن."
+  }
+ },
+ {
+  "key": "claims",
+  "file": "commercial",
+  "menus": [
+   "jakh_operations.menu_claims"
+  ],
+  "article": "changes",
+  "who": [
+   "commercial_manager",
+   "director",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Claims",
+   "path": [
+    "Commercial",
+    "Claims"
+   ],
+   "purpose": "Keeps your claims for money or time, and counts the days you have left to send them."
+  },
+  "ar": {
+   "title": "المطالبات",
+   "path": [
+    "الشؤون التجارية",
+    "المطالبات"
+   ],
+   "purpose": "يحفظ مطالباتك بالمال أو الوقت ويعدّ الأيام الباقية لإرسالها."
+  }
+ },
+ {
+  "key": "payment-certificates",
+  "file": "commercial",
+  "menus": [
+   "jakh_operations.menu_payment_certificates"
+  ],
+  "article": "contract",
+  "who": [
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Payment certificates",
+   "path": [
+    "Commercial",
+    "Payment certificates"
+   ],
+   "purpose": "Measures the work done until now and works out what the client must pay."
+  },
+  "ar": {
+   "title": "مستخلصات الدفع",
+   "path": [
+    "الشؤون التجارية",
+    "مستخلصات الدفع"
+   ],
+   "purpose": "يقيس العمل المنجز حتى الآن ويحسب ما على العميل دفعه."
+  }
+ },
+ {
+  "key": "client-advances",
+  "file": "commercial",
+  "menus": [
+   "jakh_operations.menu_contract_cash_documents"
+  ],
+  "article": "contract",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Advances & retention releases",
+   "path": [
+    "Commercial",
+    "Advances & retention releases"
+   ],
+   "purpose": "Asks the client for the advance, and at the end for the money that was kept back."
+  },
+  "ar": {
+   "title": "الدفعات المقدمة والإفراج عن المحتجزات",
+   "path": [
+    "الشؤون التجارية",
+    "الدفعات المقدمة والإفراج عن المحتجزات"
+   ],
+   "purpose": "يطلب من العميل الدفعة المقدمة، وفي النهاية المبلغ المحتجز."
+  }
+ },
+ {
+  "key": "bank-guarantees",
+  "file": "commercial",
+  "menus": [
+   "jakh_operations.menu_bank_guarantees"
+  ],
+  "article": "changes",
+  "who": [
+   "commercial_manager",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Guarantees & bonds",
+   "path": [
+    "Commercial",
+    "Guarantees & bonds"
+   ],
+   "purpose": "The bank guarantees you gave and received, with the day each one ends."
+  },
+  "ar": {
+   "title": "الضمانات والكفالات",
+   "path": [
+    "الشؤون التجارية",
+    "الضمانات والكفالات"
+   ],
+   "purpose": "الضمانات البنكية التي أصدرتها واستلمتها مع يوم انتهاء كل منها."
+  }
+ },
+ {
+  "key": "final-accounts",
+  "file": "commercial",
+  "menus": [
+   "jakh_operations.menu_project_final_accounts"
+  ],
+  "article": "contract",
+  "who": [
+   "commercial_manager",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Final accounts & closeout",
+   "path": [
+    "Commercial",
+    "Final accounts & closeout"
+   ],
+   "purpose": "The last settlement of a contract. Closing it also closes the project."
+  },
+  "ar": {
+   "title": "الحسابات الختامية والإغلاق",
+   "path": [
+    "الشؤون التجارية",
+    "الحسابات الختامية والإغلاق"
+   ],
+   "purpose": "التسوية النهائية للعقد. وإغلاقها يغلق المشروع أيضًا."
+  }
+ },
+ {
+  "key": "certificate-register",
+  "file": "commercial",
+  "menus": [
+   "jakh_operations.menu_certificate_register"
+  ],
+  "article": "reports",
+  "who": [
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Payment certificate register",
+   "path": [
+    "Commercial",
+    "Analysis",
+    "Payment certificate register"
+   ],
+   "purpose": "Adds up the certificates of all contracts by month."
+  },
+  "ar": {
+   "title": "سجل مستخلصات الدفع",
+   "path": [
+    "الشؤون التجارية",
+    "التحليل",
+    "سجل مستخلصات الدفع"
+   ],
+   "purpose": "يجمع مستخلصات كل العقود حسب الشهر."
+  }
+ },
+ {
+  "key": "advance-recovery",
+  "file": "commercial",
+  "menus": [
+   "jakh_operations.menu_advance_recovery"
+  ],
+  "article": "reports",
+  "who": [
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Advance recovery and guarantee balance",
+   "path": [
+    "Commercial",
+    "Analysis",
+    "Advance recovery and guarantee balance"
+   ],
+   "purpose": "Shows how much of each advance is paid back, and whether the bank guarantee still fits."
+  },
+  "ar": {
+   "title": "استرداد الدفعات المقدمة ورصيد الضمانات",
+   "path": [
+    "الشؤون التجارية",
+    "التحليل",
+    "استرداد الدفعات المقدمة ورصيد الضمانات"
+   ],
+   "purpose": "يبيّن ما سُدد من كل دفعة مقدمة، وهل ما زال الضمان البنكي مناسبًا."
+  }
+ },
+ {
+  "key": "notice-clauses",
+  "file": "commercial",
+  "menus": [
+   "jakh_assistant.menu_notice_clauses"
+  ],
+  "article": "changes",
+  "who": [
+   "commercial_manager",
+   "director",
+   "project_manager",
+   "quantity_surveyor"
+  ],
+  "en": {
+   "title": "Contract notice clauses",
+   "path": [
+    "Commercial",
+    "Contract notice clauses"
+   ],
+   "purpose": "The clauses of your contracts that give you only a few days to send a notice."
+  },
+  "ar": {
+   "title": "بنود الإشعار في العقود",
+   "path": [
+    "الشؤون التجارية",
+    "بنود الإشعار في العقود"
+   ],
+   "purpose": "بنود عقودك التي تعطيك أيامًا قليلة لإرسال إشعار."
+  }
+ },
+ {
   "key": "procurement-home",
   "file": "procurement",
   "menus": [
@@ -2885,6 +3325,324 @@
     "تحليل طلبات الشراء"
    ],
    "purpose": "يبيّن كم طلب كل مشروع أن يصرف حسب الشهر والمرحلة."
+  }
+ },
+ {
+  "key": "subcontracts-home",
+  "file": "subcontracts",
+  "menus": [
+   "jakh_operations.menu_area_subcontracts"
+  ],
+  "article": "workspace",
+  "who": [
+   "procurement",
+   "project_accountant",
+   "director",
+   "purchase_manager",
+   "project_manager",
+   "quantity_surveyor",
+   "cfo",
+   "subcontractor_manager",
+   "accountant"
+  ],
+  "en": {
+   "title": "Subcontracts",
+   "path": [
+    "Subcontracts"
+   ],
+   "purpose": "The front page of the subcontracts area. It shows cards for the screens you may open."
+  },
+  "ar": {
+   "title": "عقود الباطن",
+   "path": [
+    "عقود الباطن"
+   ],
+   "purpose": "الصفحة الأولى لقسم عقود الباطن. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  }
+ },
+ {
+  "key": "subcontract-orders",
+  "file": "subcontracts",
+  "menus": [
+   "jakh_operations.menu_subcontract_agreements"
+  ],
+  "article": "subcontracts",
+  "who": [
+   "procurement",
+   "project_accountant",
+   "director",
+   "purchase_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Agreements",
+   "path": [
+    "Subcontracts",
+    "Agreements"
+   ],
+   "purpose": "The orders to your subcontractors, with the price of each kind of work."
+  },
+  "ar": {
+   "title": "الاتفاقيات",
+   "path": [
+    "عقود الباطن",
+    "الاتفاقيات"
+   ],
+   "purpose": "الأوامر إلى مقاولي الباطن مع سعر كل نوع من العمل."
+  }
+ },
+ {
+  "key": "subcontract-applications",
+  "file": "subcontracts",
+  "menus": [
+   "jakh_portal.menu_applications"
+  ],
+  "article": "portal",
+  "who": [
+   "director",
+   "quantity_surveyor",
+   "cfo",
+   "subcontractor_manager",
+   "accountant"
+  ],
+  "en": {
+   "title": "Subcontractor applications",
+   "path": [
+    "Subcontracts",
+    "Subcontractor applications"
+   ],
+   "purpose": "What subcontractors ask to be paid for, sent from their own page."
+  },
+  "ar": {
+   "title": "طلبات مقاولي الباطن",
+   "path": [
+    "عقود الباطن",
+    "طلبات مقاولي الباطن"
+   ],
+   "purpose": "ما يطلب المقاولون دفعه، يرسلونه من صفحتهم."
+  }
+ },
+ {
+  "key": "order-changes",
+  "file": "subcontracts",
+  "menus": [
+   "jakh_operations.menu_subcontract_amendments"
+  ],
+  "article": "changes",
+  "who": [
+   "procurement",
+   "director",
+   "purchase_manager",
+   "cfo",
+   "subcontractor_manager",
+   "accountant"
+  ],
+  "en": {
+   "title": "Subcontract order amendments",
+   "path": [
+    "Subcontracts",
+    "Subcontract order amendments"
+   ],
+   "purpose": "Changes the order of a subcontractor after a variation was approved."
+  },
+  "ar": {
+   "title": "تعديلات أوامر مقاولي الباطن",
+   "path": [
+    "عقود الباطن",
+    "تعديلات أوامر مقاولي الباطن"
+   ],
+   "purpose": "يغيّر أمر المقاول من الباطن بعد اعتماد أمر تغييري."
+  }
+ },
+ {
+  "key": "accepted-work",
+  "file": "subcontracts",
+  "menus": [
+   "jakh_operations.menu_ses"
+  ],
+  "article": "subcontracts",
+  "who": [
+   "procurement",
+   "director",
+   "purchase_manager",
+   "project_manager",
+   "cfo",
+   "subcontractor_manager",
+   "accountant"
+  ],
+  "en": {
+   "title": "Subcontract service entries",
+   "path": [
+    "Subcontracts",
+    "Subcontract service entries"
+   ],
+   "purpose": "Records what a subcontractor has done. Approval makes it a cost of the project."
+  },
+  "ar": {
+   "title": "إدخالات خدمات المقاولين الفرعيين",
+   "path": [
+    "عقود الباطن",
+    "إدخالات خدمات المقاولين الفرعيين"
+   ],
+   "purpose": "يسجل ما أنجزه المقاول من الباطن. والاعتماد يجعله تكلفة على المشروع."
+  }
+ },
+ {
+  "key": "work-corrections",
+  "file": "subcontracts",
+  "menus": [
+   "jakh_operations.menu_service_reversals"
+  ],
+  "article": "subcontracts",
+  "who": [
+   "director",
+   "cfo",
+   "subcontractor_manager",
+   "accountant"
+  ],
+  "en": {
+   "title": "Subcontract work corrections",
+   "path": [
+    "Subcontracts",
+    "Subcontract work corrections"
+   ],
+   "purpose": "Takes back work that was accepted by mistake."
+  },
+  "ar": {
+   "title": "تصحيحات أعمال مقاولي الباطن",
+   "path": [
+    "عقود الباطن",
+    "تصحيحات أعمال مقاولي الباطن"
+   ],
+   "purpose": "يسترد عملًا قُبل بالخطأ."
+  }
+ },
+ {
+  "key": "subcontract-terms",
+  "file": "subcontracts",
+  "menus": [
+   "jakh_operations.menu_subcontract_finance"
+  ],
+  "article": "subcontracts",
+  "who": [
+   "director",
+   "cfo",
+   "subcontractor_manager",
+   "accountant"
+  ],
+  "en": {
+   "title": "Subcontract finance",
+   "path": [
+    "Subcontracts",
+    "Subcontract finance"
+   ],
+   "purpose": "The payment terms of a subcontractor: what is kept back, what is paid early and how it is paid back."
+  },
+  "ar": {
+   "title": "مالية مقاولي الباطن",
+   "path": [
+    "عقود الباطن",
+    "مالية مقاولي الباطن"
+   ],
+   "purpose": "شروط الدفع للمقاول: ما يُحتجز وما يُدفع مقدمًا وكيف يُسترد."
+  }
+ },
+ {
+  "key": "subcontract-certificates",
+  "file": "subcontracts",
+  "menus": [
+   "jakh_operations.menu_subcontract_payment_certificates"
+  ],
+  "article": "subcontracts",
+  "who": [
+   "director",
+   "cfo",
+   "subcontractor_manager",
+   "accountant"
+  ],
+  "en": {
+   "title": "Supplier certificates",
+   "path": [
+    "Subcontracts",
+    "Subcontract finance",
+    "Supplier certificates"
+   ],
+   "purpose": "Works out what a subcontractor is paid for accepted work, and makes the bill."
+  },
+  "ar": {
+   "title": "مستخلصات الموردين",
+   "path": [
+    "عقود الباطن",
+    "مالية مقاولي الباطن",
+    "مستخلصات الموردين"
+   ],
+   "purpose": "يحسب ما يُدفع للمقاول عن العمل المقبول وينشئ الفاتورة."
+  }
+ },
+ {
+  "key": "subcontract-cash",
+  "file": "subcontracts",
+  "menus": [
+   "jakh_operations.menu_subcontract_cash_documents"
+  ],
+  "article": "subcontracts",
+  "who": [
+   "director",
+   "cfo",
+   "subcontractor_manager",
+   "accountant"
+  ],
+  "en": {
+   "title": "Supplier advances and retention releases",
+   "path": [
+    "Subcontracts",
+    "Subcontract finance",
+    "Supplier advances and retention releases"
+   ],
+   "purpose": "Pays a subcontractor early, or pays out the money that was kept back."
+  },
+  "ar": {
+   "title": "دفعات الموردين المقدمة والإفراج عن المحتجزات",
+   "path": [
+    "عقود الباطن",
+    "مالية مقاولي الباطن",
+    "دفعات الموردين المقدمة والإفراج عن المحتجزات"
+   ],
+   "purpose": "يدفع للمقاول مقدمًا أو يصرف له المبلغ المحتجز."
+  }
+ },
+ {
+  "key": "accepted-work-analysis",
+  "file": "subcontracts",
+  "menus": [
+   "jakh_operations.menu_service_entry_analysis"
+  ],
+  "article": "reports",
+  "who": [
+   "director",
+   "project_manager",
+   "cfo",
+   "subcontractor_manager",
+   "accountant"
+  ],
+  "en": {
+   "title": "Service entry analysis",
+   "path": [
+    "Subcontracts",
+    "Analysis",
+    "Service entry analysis"
+   ],
+   "purpose": "Adds up the accepted work of all subcontractors by project and month."
+  },
+  "ar": {
+   "title": "تحليل محاضر استلام الأعمال",
+   "path": [
+    "عقود الباطن",
+    "التحليل",
+    "تحليل محاضر استلام الأعمال"
+   ],
+   "purpose": "يجمع العمل المقبول لكل المقاولين حسب المشروع والشهر."
   }
  },
  {

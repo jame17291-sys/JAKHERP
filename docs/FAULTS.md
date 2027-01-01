@@ -24,6 +24,9 @@ A line is never removed: its status changes.
 | 16 | Arabic screens: mobilisation | Two different words are used, التعبئة والحشد and التجهيز, on menus of the same group; budget is also written both الميزانية and الموازنة. | The Arabic pictures. | Open: an Arabic speaker should choose the words |
 | 17 | Eleven supplied screens, such as Timesheets and Time off | They name an opening filter that does not exist any more. The list simply opens without it. | The same comparison as no. 11. | Open, low: nothing is wrong on the screen |
 | 18 | Product form | The sales price of a new product shows dollars while its cost shows dirhams, in a company that works in dirhams. A product without a company takes the currency of the first company of the database. | The picture of a new product. | Open: it depends on how the first company is set up on the live server, to be checked there |
+| 19 | Subcontracts: service entries | A project manager could fill in the measured work but not submit it: the ERP answered that they may not change purchase orders. It tried to set its own mark on the order with the manager's rights. | Entering measured work for the guide as the project manager. | **Fixed** 1 January 2027: `jakh_operations` 20.0.6.36.1, test `test_project_manager_submits_and_finance_accepts`. Nobody gains the right to change an order. |
+| 20 | Sample data: subcontractor application | The application of Titan Piling for the piling package says "Second-fix MEP on levels 3 and 4" and carries that photo. | The picture of that application. | Open |
+| 21 | Sample data: advance payment guarantees | No guarantee names the advance it secures, so the report Advance recovery and guarantee balance shows every advance as not secured. | The picture of that report. | Open |
 
 ## Questions for the owner
 
@@ -31,3 +34,5 @@ A line is never removed: its status changes.
 |---|---|
 | A | No designation could add a product; only an administrator could. **Answered** by the owner on 1 January 2027: the inventory manager can. Done in `jakh_core` 20.0.2.37.2, test `test_product_editor.py`. Product groups, units and deleting products stay with the administrator. |
 | B | Work orders, work centres and by-products are hidden until an administrator turns them on in the manufacturing settings, although the workshop uses them. Should they be on from the start? |
+| C | The designation Subcontractor Manager sees the screens for measured work, payment terms, certificates and payments, but can enter nothing in them; they can only answer applications. The step-by-step guide "Record the work of a subcontractor" is meant for them. Should they be able to record measured work, as the project manager can? |
+| D | The Project Accountant may enter payment terms, certificates and corrections of subcontractors, but these screens are not in their menu. Should they be? |
