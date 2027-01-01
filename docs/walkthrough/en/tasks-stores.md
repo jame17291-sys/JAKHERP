@@ -34,6 +34,7 @@ Menu: **Stores & inventory > Inventory > Operations > Transfers > Receipts**
 
 ### If something is different
 
+- **The rest will not come.** Press **No Backorder**. Purchasing then gets a to-do to close the rest of the order.
 - **The goods must be checked first.** They go to a waiting place, not to stock. See “Check goods that arrived”.
 - **Something is damaged.** Enter only the good quantity, take a photo and tell the buyer.
 

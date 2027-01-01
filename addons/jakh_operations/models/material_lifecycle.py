@@ -642,7 +642,7 @@ class PlannedPurchase(models.Model):
                 ordered = self.env['purchase.order.line'].search([('order_id.jakh_request_id.wbs_id', '=', request.wbs_id.id),
                     ('product_id', '=', line.product_id.id), ('order_id.state', '!=', 'cancel'),
                     ('order_id.jakh_request_id', '!=', request.id)])
-                quantity = sum(item.uom_id._compute_quantity(item.product_qty, plan.uom_id) for item in ordered)
+                quantity = sum(item.uom_id._compute_quantity(item._jakh_expected_quantity(), plan.uom_id) for item in ordered)
                 quantity += sum(request.line_ids.filtered(lambda item: item.product_id == line.product_id).mapped('quantity'))
                 if plan.uom_id.compare(quantity, plan.gross_quantity) > 0:
                     raise UserError(_('Procurement exceeds the approved material plan including allowance and spares. Review the budget and plan revision.'))

@@ -477,6 +477,7 @@ class HireOrder(models.Model):
                     partner=hire.partner_id, contract=source.contract_line_id.contract_id, contract_line=source.contract_line_id,
                     location=source.location_id, discipline=source.discipline_id, reverses=key,
                     notes=self.env._('Hire closed: what it did not use is no longer committed.'))
+                source.request_id._jakh_free_reservation(committed.amount - used)
 
     # Bill check (critique 45).
 

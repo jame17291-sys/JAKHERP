@@ -5,6 +5,7 @@
 - [Ask for something to be bought, and order it](#requisition)
 - [Ask suppliers for prices and compare them](#ask-quotes)
 - [Follow deliveries that are late](#follow-deliveries)
+- [Close the rest of an order that will not come](#close-order)
 - [Send goods back to a supplier](#return-to-supplier)
 - [Record the work of a subcontractor](#subcontract-work)
 - [Certify and bill a subcontractor](#subcontract-certificate)
@@ -79,6 +80,33 @@ Menu: **Procurement > Purchasing > Orders > Purchase orders**
 <img src="../../../addons/jakh_core/static/documentation/guides/follow-deliveries-1-en.webp" alt="Follow deliveries that are late" width="900">
 
 **What happens next.** You know which supplier to call and what the site will miss.
+
+<a id="close-order"></a>
+## Close the rest of an order that will not come
+
+When: When a supplier delivered less than ordered and the rest will not come. The store answered “No Backorder”, or you agreed it with the supplier.  
+For: Procurement Officer, Purchasing Manager  
+Menu: **Procurement > Purchasing > Orders > Purchase orders**
+
+1. Open your to-do “Close the rest of the order”, or the order itself, and compare **Received** with the ordered quantity.
+2. Press **Close the rest**.
+
+<img src="../../../addons/jakh_core/static/documentation/guides/close-order-1-en.webp" alt="Close the rest of an order that will not come" width="900">
+
+3. Check **To close**. Remove a line that the supplier will still deliver.
+4. **Freed in the project budget** shows how much money the project gets back.
+5. Write the **Reason**.
+6. Press **Close the rest**. This cannot be undone.
+
+<img src="../../../addons/jakh_core/static/documentation/guides/close-order-2-en.webp" alt="Close the rest of an order that will not come" width="900">
+
+**What happens next.** The money is free in the project budget again, and the project can be closed. The order, its price and its approval stay on record.
+
+### If something is different
+
+- **You still need the goods.** Close the rest first, then ask for them again with a new requisition.
+- **The supplier billed more than arrived.** Correct the draft bill, or enter the credit note of the supplier, before you close the rest.
+- **Nothing arrived at all.** Cancel the order instead.
 
 <a id="return-to-supplier"></a>
 ## Send goods back to a supplier

@@ -228,14 +228,15 @@ class PurchaseOrderLine(models.Model):
                                             _('Revise the budget or reduce the order.'))
 
     def _jakh_sync_direct_commitment(self):
-        """Keep each direct line's commitment equal to its untaxed value while the order is
-        confirmed, and zero after it is cancelled. Facts are appended, never edited."""
+        """Keep each direct line's commitment equal to the untaxed value of what it still stands for while the
+        order is confirmed, and zero after it is cancelled. Facts are appended, never edited."""
         Entry = self.env['jakh.project.control.entry']
         for line in self.filtered(lambda row: row._jakh_is_direct()):
             order = line.order_id
             if order.state in ('purchase', 'done') and order.currency_id != order.company_id.currency_id:
                 raise UserError(_('Orders charged to a WBS line must be in company currency until an approved FX workflow is enabled.'))
-            target = line.price_subtotal if order.state in ('purchase', 'done') else 0.0
+            expected = line._jakh_expected_quantity() if order.state in ('purchase', 'done') else 0.0
+            target = line.price_subtotal * expected / line.product_qty if line.product_qty else 0.0
             facts = Entry.sudo().search([('source_model', '=', line._name), ('source_id', '=', line.id), ('entry_type', '=', 'commitment')])
             delta = order.company_id.currency_id.round(target - sum(facts.mapped('amount')))
             if not delta:
@@ -246,7 +247,7 @@ class PurchaseOrderLine(models.Model):
                 name=order.name, company=order.company_id, project=line.jakh_wbs_id.project_id, wbs=line.jakh_wbs_id,
                 entry_type='commitment', amount=delta, source_model=line._name, source_id=line.id,
                 source_key='%s:%s:direct_commitment:%d' % (line._name, line.id, len(facts)),
-                entry_date=fields.Date.context_today(self), quantity=line.product_qty if delta > 0 else -line.product_qty,
+                entry_date=fields.Date.context_today(self), quantity=expected - sum(facts.mapped('quantity')),
                 partner=order.partner_id, notes=line.name,
             )
 

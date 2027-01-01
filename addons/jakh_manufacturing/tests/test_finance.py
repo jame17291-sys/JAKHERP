@@ -615,6 +615,27 @@ class TestCostPaths(FinanceCase, ReworkCase):
         self.make_and_release()
         self.agree()
 
+    def test_what_a_supplier_will_not_deliver_is_bought_again(self):
+        self.bill(self.buy(self.fitting, 10, 10), 10)
+        request = self.env['jakh.purchase.request'].browse(self.approved.action_shortage()['res_id'])
+        bought = {line.product_id: line.quantity for line in request.line_ids}
+        self.receive(request, share=0.5)
+        facts = lambda: (self.books.gross_commitment, self.books.received_value, self.books.open_commitment, self.books.cancelled_commitment)
+        self.env.invalidate_all()
+        self.assertEqual(facts(), (600, 300, 300, 0))
+        self.assertEqual(self.approved.action_shortage()['res_id'], request.id)
+        order = request.sudo().purchase_order_id.with_user(self.manager)
+        order._jakh_close_rest(order.order_line, 'The supplier has no more stock')
+        self.env.invalidate_all()
+        self.assertEqual(facts(), (600, 300, 0, 300))
+        again = self.env['jakh.purchase.request'].browse(self.approved.action_shortage()['res_id'])
+        self.assertNotEqual(again, request)
+        self.assertEqual({line.product_id: line.quantity for line in again.line_ids}, {product: quantity / 2 for product, quantity in bought.items()})
+        self.assertIn(request, self.release.sudo().earlier_requests)
+        self.receive(again)
+        self.time_passes()
+        self.make_and_release()
+
     def test_the_forecast_shows_what_fabrication_will_still_charge(self):
         self.supply(20, 10)
         wbs = self.release.demand_id.wbs_id

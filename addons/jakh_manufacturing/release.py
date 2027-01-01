@@ -386,7 +386,7 @@ class Release(models.Model):
             wanted = moves.product_id & request.line_ids.product_id
             po = request.purchase_order_id
             if wanted and (not po or po.state not in ('purchase','done')
-                    or any(l.uom_id.compare(l.qty_received,l.product_qty)<0 for l in po.order_line
+                    or any(l.uom_id.compare(l.qty_received,l._jakh_expected_quantity())<0 for l in po.order_line
                            if not l.display_type and l.product_id in wanted)):
                 raise UserError(_('Receive the component order before inspection.'))
         waiting = moves.filtered(lambda m: m.state != 'done')
@@ -443,11 +443,11 @@ class Release(models.Model):
         require_role(self.env,['group_manager'])
         self._check_stage('work')
         batch = authorise(self, ['group_manager'])
-        if self.shortage_id and batch.shortage_id.state != 'cancelled':
+        if self.shortage_id and not batch.shortage_id._jakh_may_buy_again():
             return form_action(self.shortage_id)
         made = batch._make_parts()
-        # Sub-assemblies started now, or whose requisition was cancelled, are bought for together.
-        parts = batch.parts.filtered(lambda part: part.open and (not part.shortage_id or part.shortage_id.state == 'cancelled'))
+        # Sub-assemblies started now, or whose requisition was cancelled or closed, are bought for together.
+        parts = batch.parts.filtered(lambda part: part.open and (not part.shortage_id or part.shortage_id._jakh_may_buy_again()))
         earlier, orders = batch.shortage_id | parts.shortage_id, batch._workshop_orders()
         for part in parts:
             orders |= part._workshop_orders()

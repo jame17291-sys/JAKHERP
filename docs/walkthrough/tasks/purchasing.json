@@ -323,6 +323,113 @@
   "help": []
  },
  {
+  "key": "close-order",
+  "area": "purchasing",
+  "topic": "procurement",
+  "roles": [
+   "procurement",
+   "purchase_manager"
+  ],
+  "menu": "purchase.menu_purchase_form_action",
+  "title": [
+   "Close the rest of an order that will not come",
+   "إغلاق المتبقي من أمر شراء"
+  ],
+  "when": [
+   "When a supplier delivered less than ordered and the rest will not come. The store answered “No Backorder”, or you agreed it with the supplier.",
+   "عندما يورّد المورّد أقل من المطلوب ولن يصل المتبقي: اختار المخزن «لا توجد طلبات متأخرة» أو اتفقت على ذلك مع المورّد."
+  ],
+  "shots": [
+   {
+    "person": "procurement",
+    "action": "purchase.purchase_form_action",
+    "model": "purchase.order",
+    "domain": [
+     [
+      "jakh_rest_waiting",
+      "=",
+      true
+     ]
+    ],
+    "order": "id desc",
+    "then": [
+     "button:action_jakh_close_rest"
+    ],
+    "steps": [
+     [
+      "css:.o_field_widget[name=order_line] th[data-name=qty_received]",
+      "Open your to-do “Close the rest of the order”, or the order itself, and compare {} with the ordered quantity.",
+      "افتح مهمتك «إغلاق المتبقي من الأمر» أو الأمر نفسه، وقارن {} بالكمية المطلوبة."
+     ],
+     [
+      "button:action_jakh_close_rest",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "person": "procurement",
+    "stay": true,
+    "fill": [
+     [
+      "field:reason",
+      [
+       "The supplier has no more stock",
+       "نفد المخزون لدى المورّد"
+      ]
+     ]
+    ],
+    "steps": [
+     [
+      "cell:line_ids.jakh_rest_quantity.0",
+      "Check {}. Remove a line that the supplier will still deliver.",
+      "تحقق من {}. واحذف السطر الذي سيورّده المورّد لاحقًا."
+     ],
+     [
+      "field:amount",
+      "{} shows how much money the project gets back.",
+      "يعرض {} المبلغ الذي يعود إلى المشروع."
+     ],
+     [
+      "field:reason",
+      "Write the {}.",
+      "اكتب {}."
+     ],
+     [
+      "button:action_close",
+      "Press {}. This cannot be undone.",
+      "اضغط {}. لا يمكن التراجع عن ذلك."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The money is free in the project budget again, and the project can be closed. The order, its price and its approval stay on record.",
+   "يعود المبلغ إلى ميزانية المشروع ويمكن إغلاق المشروع. ويبقى الأمر وسعره واعتماده محفوظة."
+  ],
+  "help": [
+   [
+    "You still need the goods",
+    "Close the rest first, then ask for them again with a new requisition.",
+    "ما زلت تحتاج إلى البضاعة",
+    "أغلق المتبقي أولًا ثم اطلبها من جديد بطلب شراء جديد."
+   ],
+   [
+    "The supplier billed more than arrived",
+    "Correct the draft bill, or enter the credit note of the supplier, before you close the rest.",
+    "فاتورة المورّد أكثر مما وصل",
+    "صحّح مسودة الفاتورة أو سجّل الإشعار الدائن من المورّد قبل إغلاق المتبقي."
+   ],
+   [
+    "Nothing arrived at all",
+    "Cancel the order instead.",
+    "لم يصل شيء إطلاقًا",
+    "ألغِ الأمر بدلًا من ذلك."
+   ]
+  ]
+ },
+ {
   "key": "return-to-supplier",
   "area": "purchasing",
   "topic": "stores",

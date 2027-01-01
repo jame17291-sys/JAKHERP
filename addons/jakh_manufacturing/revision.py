@@ -101,7 +101,8 @@ class ChangeControl(models.Model):
             row.remaining = row.batch_quantity - sum(row.revisions.mapped('quantity'))
             row.built = sum(row._workshop_orders().filtered(lambda order: order.state == 'done').mapped('qty_produced'))
 
-    @api.depends('earlier_requests.state', 'earlier_requests.purchase_order_id.order_line.qty_received')
+    @api.depends('earlier_requests.state', 'earlier_requests.purchase_order_id.order_line.qty_received',
+                 'earlier_requests.purchase_order_id.order_line.jakh_closed_quantity')
     def _open_earlier(self):
         for row in self:
             row.open_earlier = any(row._outstanding(product, row.earlier_requests)
