@@ -1,6 +1,7 @@
 # JAKH CRM: a Documents page for JAKH's own files — 30 December 2026
 
-**In source, not live.** ops.jakh.net gets it with the next owner-run CRM update (below).
+**Live on ops.jakh.net since 30 December 2026, between 10:57 and 11:00 UTC**, from commit
+`59dbd37ccf8d27dcbd7583ad275afaa759390abe` (PR #82). See "Live result" below. Don't run that update again.
 
 ## What it does
 
@@ -26,7 +27,7 @@
   ok, the same records, `restore-test` of its backup ok.
 - In a browser on a local copy with sample data: add (1.3 MB, three parts), a wrong file refused, a new
   version, both downloads complete, change of access, the sales role's view, delete; at 1280 and 375 px.
-- Not run here: Docker (CI builds the image) and anything on the server.
+- Docker was not run on the laptop; CI built the image. The server part is under "Live result".
 
 ## Schema 12 → 13
 
@@ -34,9 +35,23 @@ Two new tables, `library_documents` and `library_files`; nothing existing change
 image supports schema 12 only, so `update-rollback` refuses after this update. Going back means
 restoring the backup the update makes first (`deploy/CRM-RUNBOOK.md`, "Restoring a backup").
 
-## Update ops.jakh.net — owner-run, Google Cloud Shell
+## Live result — 30 December 2026
 
-After this work is merged into `main`, with `<commit>` = the full reviewed commit:
+- The owner ran `plan`, `update`, `status`, `backup` and `restore-test` from the shipped commit and
+  reported that the run reached its last line. Each stage has to pass before the next one starts. The
+  stage output itself was not returned, so no receipt values are recorded here.
+- Before the stages, the shipped copy was checked against the commit: all 3,603 files, one SHA-256.
+- Checked from outside: `ui.js` and `app.css` equal the commit's; `app.js` differs only in the version
+  stamps the server adds to its imports. `/api/library` asks for a sign-in (401; it was 404 before).
+- Signed in as an admin: **Documents** is in the menu; a PDF was added as "Admins only" and downloaded
+  back with the same SHA-256. The other roles' view was checked on the local copy only.
+- The shipping step took about 15 minutes: the source is about 150 MB and the copy prints nothing. The
+  first window was closed meanwhile and the copy went on by itself. What to do then is in
+  `deploy/CRM-RUNBOOK.md`, "Later CRM releases".
+
+## The update as planned (done; kept for reference)
+
+With `<commit>` = the full reviewed commit:
 
 ```bash
 [ "$(hostname)" != <vm> ] && (
@@ -51,8 +66,8 @@ It ships that commit to a new folder on the VM and runs `plan`, `update` (backup
 offline on a copy of it, then the swap and the gateway checks), `status`, `backup`, `restore-test`.
 
 Expected: `update` reports `"tag": "jakh-crm:e8e1c754aad2"`, `status` shows schema 13 and `healthy`,
-`restore-test` reports `"integrity": "ok"` and `"foreign_key_problems": 0`. `main` before this
-change is `jakh-crm:dde58d4b71ba`; its page files are the ones ops.jakh.net served on 30 December.
+`restore-test` reports `"integrity": "ok"` and `"foreign_key_problems": 0`. The image before this
+change was `jakh-crm:dde58d4b71ba`.
 If a stage stops, read its output before running anything again.
 
 Then sign in: **Documents** is in the menu between Support and Reports.

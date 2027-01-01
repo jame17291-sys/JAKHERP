@@ -46,6 +46,16 @@ The one-time scripts of the R19–R45 demo releases, their server clean-ups and 
 copies) were removed on 29 December 2026 at the owner's request: each had already run or been replaced by
 `deploy/release/run_demo_release.sh`. Older notes still name them; Git history keeps them. Never run them again.
 
+# 30 December 2026 — JAKH CRM (ops.jakh.net): Documents page LIVE
+
+Owner-run CRM update from `59dbd37ccf8d27dcbd7583ad275afaa759390abe` (PR #82), live between 10:57 and 11:00 UTC.
+The image built from that source is `jakh-crm:e8e1c754aad2`; the one before it was `jakh-crm:dde58d4b71ba`. The
+database went from schema 12 to 13, so an image-only rollback is refused; going back means restoring the
+backup the update made first. The owner reported that all five stages finished, with the closing backup and
+restore test; their output was not returned. The live page files were checked against the commit, and a file
+was added and downloaded back unchanged. The ERP demo and the website were not part of this update.
+Details: [Documents page](../handover/ops-documents-2026-12-30/README.md).
+
 # 22 December 2026 — Demo ERP from `main`: two release-tool attempts ROLLED BACK by the tool (live demo unchanged)
 
 The first run of the new release tool (`deploy/release/run_demo_release.sh`, PRs #40 and #41), owner-run
