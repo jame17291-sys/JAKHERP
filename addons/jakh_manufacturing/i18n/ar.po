@@ -11041,3 +11041,33 @@ msgstr "إظهار زر نسخ العمليات"
 #: model:ir.model.fields,help:jakh_manufacturing.field_mrp_bom__show_copy_operations_button
 msgid "Technical field used to control the visibility of the 'Copy Existing Operations' button."
 msgstr "حقل تقني يتحكم في إظهار زر «نسخ العمليات الموجودة»."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/drawing.xml:0
+msgid "Open on the full screen"
+msgstr "فتح على الشاشة كاملة"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/drawing.xml:0
+msgid "Save"
+msgstr "حفظ"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/drawing.py:0
+msgid "The office has a newer revision of this drawing. Ask before you go on."
+msgstr "لدى المكتب مراجعة أحدث لهذا الرسم. اسأل قبل أن تتابع."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/drawing.py:0
+msgid "The office is changing this drawing. Ask before you go on."
+msgstr "يعدّل المكتب هذا الرسم الآن. اسأل قبل أن تتابع."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/drawing.py:0
+msgid "This batch is on quality hold. Do not go on."
+msgstr "هذا الإذن موقوف من الجودة. لا تتابع العمل."

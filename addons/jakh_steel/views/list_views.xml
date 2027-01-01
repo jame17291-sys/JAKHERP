@@ -1,0 +1,127 @@
+<odoo>
+  <record id="list_form" model="ir.ui.view">
+    <field name="name">jakh.steel.list.form</field><field name="model">jakh.steel.list</field>
+    <field name="arch" type="xml">
+      <form duplicate="0">
+        <header>
+          <button name="action_read_file" type="object" string="Read the file" class="btn-primary" invisible="not id or state != 'draft' or not source or mark_count" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>
+          <button name="action_issue" type="object" string="Send to the workshop" class="btn-primary" invisible="state != 'draft' or not mark_count" groups="jakh_core.group_technical,jakh_core.group_manager"/>
+          <button name="action_read_file" type="object" string="Read the file again" invisible="state != 'draft' or not source or not mark_count" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>
+          <button name="action_scan" type="object" string="Scan steel" class="btn-primary" invisible="state != 'issued'"/>
+          <button name="action_cutting_plans" type="object" string="Make cutting plans" invisible="state != 'issued'" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>
+          <button name="action_take_files" type="object" string="Download machine files" invisible="state != 'issued' or not file_count"/>
+          <button name="action_new_revision" type="object" string="New revision" invisible="state != 'issued'" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>
+          <button name="action_cancel" type="object" string="Cancel" invisible="not id or state not in ('draft', 'issued')" groups="jakh_core.group_technical,jakh_core.group_manager" confirm="Cancel this parts list?"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,issued"/>
+        </header>
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_pieces" type="object" class="oe_stat_button" icon="qr_code" invisible="state not in ('issued', 'replaced')"><field name="assembly_count" widget="statinfo" string="Pieces"/></button>
+            <button name="action_parts" type="object" class="oe_stat_button" icon="list_alt" invisible="not mark_count"><span>All parts</span></button>
+            <button name="action_model" type="object" class="oe_stat_button" icon="deployed_code" invisible="state != 'issued' or not has_model"><span>3D progress</span></button>
+            <button name="action_machine_files" type="object" class="oe_stat_button" icon="manufacturing" invisible="not file_count"><field name="file_count" widget="statinfo" string="Machine files"/></button>
+          </div>
+          <div class="alert alert-warning" role="alert" invisible="not notes"><field name="notes" readonly="1"/></div>
+          <div class="alert alert-danger" role="alert" invisible="not changed_count"><field name="changed_count" class="oe_inline"/> pieces changed after work began. <button name="action_changed" type="object" class="btn btn-link p-0" string="Decide what happens to them"/></div>
+          <div class="alert alert-danger" role="alert" invisible="not misfit_count"><field name="misfit_count" class="oe_inline"/> machine files do not fit this list. They are not handed out.</div>
+          <div class="oe_title"><h1><field name="title" readonly="state != 'draft'" placeholder="For example: main frames, phase 1"/></h1><field name="name" invisible="name == '/'"/></div>
+          <group>
+            <group>
+              <field name="project_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="revision" readonly="state != 'draft'" placeholder="For example: R2"/>
+              <field name="replaces_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+              <field name="source" filename="source_name" readonly="state != 'draft'" options="{'accepted_file_extensions': '.xlsx,.csv,.txt,.ifc'}"/><field name="source_name" invisible="1"/>
+              <field name="model_file" filename="model_name" invisible="not mark_count or state not in ('draft', 'issued')" options="{'accepted_file_extensions': '.ifc'}"/><field name="model_name" invisible="1"/>
+              <button name="action_read_model" type="object" string="Take the 3D picture from this model" class="btn-secondary" colspan="2" invisible="not model_file or not mark_count" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+            </group>
+            <group invisible="not mark_count">
+              <field name="mark_count"/><field name="assembly_count"/><field name="total_weight"/><field name="total_surface"/><field name="progress" widget="progressbar" invisible="state != 'issued'"/>
+              <field name="unweighed" invisible="not unweighed"/><field name="read_by"/><field name="issued_by" invisible="not issued_by"/><field name="issued_on" invisible="not issued_on"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Assemblies" name="assemblies"><group><field name="steps_bom_id" options="{'no_create': True}" readonly="state not in ('draft', 'issued')"/></group><field name="mark_ids" readonly="1"><list limit="80"><field name="name"/><field name="title"/><field name="phase" optional="show"/><field name="quantity"/><field name="weight"/><field name="surface" optional="hide"/><field name="release_id" optional="show"/></list></field></page>
+            <page string="Machine files" name="machines" invisible="not mark_count or state not in ('draft', 'issued')">
+              <p class="text-muted">Add the DSTV files (.nc or .nc1) of the same export, one by one or in a zip. Each is compared with the part of the same mark.</p>
+              <group><group><field name="machine_upload" filename="machine_upload_name" string="Files" options="{'accepted_file_extensions': '.nc,.nc1,.zip'}"/><field name="machine_upload_name" invisible="1"/>
+                <button name="action_add_machine_files" type="object" string="Add these files" class="btn-secondary" colspan="2" invisible="not machine_upload" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/></group>
+                <group><field name="file_count"/><field name="misfit_count"/><field name="without_file"/></group></group>
+            </page>
+          </notebook>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="list_list" model="ir.ui.view">
+    <field name="name">jakh.steel.list.list</field><field name="model">jakh.steel.list</field>
+    <field name="arch" type="xml"><list decoration-muted="state in ('replaced', 'cancelled')"><field name="name"/><field name="title"/><field name="revision"/><field name="project_id"/><field name="assembly_count" sum="Pieces"/><field name="total_weight" sum="Weight"/><field name="progress" widget="progressbar"/><field name="changed_count" optional="hide"/><field name="issued_on" optional="hide"/><field name="state" widget="badge" decoration-success="state == 'issued'" decoration-info="state == 'draft'"/></list></field>
+  </record>
+  <record id="list_search" model="ir.ui.view">
+    <field name="name">jakh.steel.list.search</field><field name="model">jakh.steel.list</field>
+    <field name="arch" type="xml"><search><field name="title" string="Parts list" filter_domain="['|', ('name', 'ilike', self), ('title', 'ilike', self)]"/><field name="project_id"/><field name="mark_ids" string="Assembly mark" filter_domain="[('mark_ids.name', 'ilike', self)]"/>
+      <filter name="current" string="Draft or in the workshop" domain="[('state', 'in', ('draft', 'issued'))]"/><separator/><filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/></search></field>
+  </record>
+  <record id="action_lists" model="ir.actions.act_window">
+    <field name="name">Steel parts lists</field><field name="res_model">jakh.steel.list</field><field name="view_mode">list,form</field><field name="context">{'search_default_current': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No steel parts list yet</p><p>Export the list from Tekla or another drawing program as Excel, CSV or IFC. Every assembly and part is read from it, so nobody types them.</p></field>
+  </record>
+  <menuitem id="menu_lists" name="Parts lists" parent="menu_steel" action="action_lists" sequence="10" groups="jakh_manufacturing.group_viewer,mrp.group_mrp_user"/>
+
+  <record id="mark_form" model="ir.ui.view">
+    <field name="name">jakh.steel.mark.form</field><field name="model">jakh.steel.mark</field>
+    <field name="arch" type="xml">
+      <form create="0" delete="0" duplicate="0">
+        <header><button name="action_make_bom" type="object" string="Make the product and its bill of materials" invisible="state != 'issued'" groups="product.group_product_manager"/><field name="state" widget="statusbar" statusbar_visible="draft,issued"/></header>
+        <sheet><div class="oe_title"><h1><field name="name"/></h1><field name="title"/></div>
+          <group><group><field name="list_id"/><field name="project_id"/><field name="phase"/><field name="release_id" options="{'no_create': True}" readonly="state not in ('draft', 'issued')"/></group><group><field name="quantity"/><field name="weight"/><field name="surface"/></group></group>
+          <notebook><page string="Parts of one piece" name="parts"><field name="part_ids" readonly="1"><list><field name="name"/><field name="profile"/><field name="grade"/><field name="length_mm"/><field name="width_mm" optional="show"/><field name="quantity"/><field name="weight"/><field name="total"/></list></field></page>
+            <page string="Pieces" name="pieces"><field name="piece_ids" readonly="1"><list decoration-muted="state == 'cancelled'" decoration-danger="state in ('changed', 'hold')"><field name="name"/><field name="stage" widget="badge"/><field name="state"/><field name="stage_on"/><field name="lot_id" optional="show"/></list></field></page></notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="mark_list" model="ir.ui.view">
+    <field name="name">jakh.steel.mark.list</field><field name="model">jakh.steel.mark</field>
+    <field name="arch" type="xml"><list create="0" delete="0" multi_edit="1"><header><button name="action_make_bom" type="object" string="Make products and bills of materials" groups="product.group_product_manager"/></header><field name="name" readonly="1"/><field name="title" readonly="1"/><field name="phase" optional="show" readonly="1"/><field name="list_id" readonly="1"/><field name="project_id" readonly="1" optional="hide"/><field name="quantity" readonly="1" sum="Pieces"/><field name="weight"/><field name="release_id" options="{'no_create': True}"/><field name="state" widget="badge"/></list></field>
+  </record>
+  <record id="mark_search" model="ir.ui.view">
+    <field name="name">jakh.steel.mark.search</field><field name="model">jakh.steel.mark</field>
+    <field name="arch" type="xml"><search><field name="name"/><field name="title"/><field name="project_id"/><field name="list_id"/><field name="phase"/><filter name="issued" string="In the workshop" domain="[('list_id.state', '=', 'issued')]"/><filter name="without_batch" string="Without a fabrication release" domain="[('release_id', '=', False)]"/><separator/><filter name="by_list" string="Parts list" context="{'group_by': 'list_id'}"/><filter name="by_phase" string="Phase" context="{'group_by': 'phase'}"/></search></field>
+  </record>
+  <record id="action_marks" model="ir.actions.act_window">
+    <field name="name">Steel assemblies</field><field name="res_model">jakh.steel.mark</field><field name="view_mode">list,form</field><field name="context">{'search_default_issued': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No assembly in the workshop yet</p><p>Assemblies come from a steel parts list. Tie each one to the fabrication release that makes it.</p></field>
+  </record>
+  <menuitem id="menu_marks" name="Assemblies" parent="menu_steel" action="action_marks" sequence="15" groups="jakh_manufacturing.group_viewer,mrp.group_mrp_user"/>
+
+  <record id="part_list" model="ir.ui.view">
+    <field name="name">jakh.steel.part.list</field><field name="model">jakh.steel.part</field>
+    <field name="arch" type="xml"><list create="0" edit="0" delete="0"><field name="name"/><field name="mark_id"/><field name="profile"/><field name="grade"/><field name="length_mm"/><field name="width_mm" optional="show"/><field name="quantity"/><field name="total" sum="Needed"/><field name="weight"/><field name="kind" optional="hide"/></list></field>
+  </record>
+  <record id="part_form" model="ir.ui.view">
+    <field name="name">jakh.steel.part.form</field><field name="model">jakh.steel.part</field>
+    <field name="arch" type="xml"><form create="0" edit="0" delete="0"><sheet><h1><field name="name"/></h1><group><group><field name="mark_id"/><field name="profile"/><field name="grade"/><field name="kind"/></group><group><field name="length_mm"/><field name="width_mm"/><field name="quantity"/><field name="total"/><field name="weight"/><field name="surface"/></group></group></sheet></form></field>
+  </record>
+  <record id="part_search" model="ir.ui.view">
+    <field name="name">jakh.steel.part.search</field><field name="model">jakh.steel.part</field>
+    <field name="arch" type="xml"><search><field name="name"/><field name="profile"/><field name="grade"/><field name="mark_id"/><filter name="by_profile" string="Section" context="{'group_by': 'profile'}"/><filter name="by_grade" string="Steel grade" context="{'group_by': 'grade'}"/></search></field>
+  </record>
+
+  <record id="machine_file_list" model="ir.ui.view">
+    <field name="name">jakh.steel.machine.file.list</field><field name="model">jakh.steel.machine.file</field>
+    <field name="arch" type="xml"><list create="0" edit="0" decoration-danger="not fits"><header><button name="action_take" type="object" string="Download for the machine" class="btn-primary"/></header><field name="name"/><field name="filename" optional="show"/><field name="profile"/><field name="grade"/><field name="length_mm"/><field name="holes" optional="hide"/><field name="needed"/><field name="fits"/><field name="problem"/><field name="taken_by" optional="show"/><field name="taken_on" optional="show"/><field name="list_id" optional="hide"/></list></field>
+  </record>
+  <record id="machine_file_form" model="ir.ui.view">
+    <field name="name">jakh.steel.machine.file.form</field><field name="model">jakh.steel.machine.file</field>
+    <field name="arch" type="xml"><form create="0" edit="0"><header><button name="action_take" type="object" string="Download for the machine" class="btn-primary" invisible="not fits"/></header><sheet><div class="alert alert-danger" role="alert" invisible="fits"><field name="fits" invisible="1"/><field name="problem"/></div><h1><field name="name"/></h1><group><group><field name="filename"/><field name="profile"/><field name="grade"/><field name="length_mm"/><field name="holes"/></group><group><field name="list_id"/><field name="needed"/><field name="quantity"/><field name="taken_by"/><field name="taken_on"/></group></group></sheet></form></field>
+  </record>
+  <record id="machine_file_search" model="ir.ui.view">
+    <field name="name">jakh.steel.machine.file.search</field><field name="model">jakh.steel.machine.file</field>
+    <field name="arch" type="xml"><search><field name="name"/><field name="profile"/><field name="list_id"/><field name="project_id"/><filter name="current" string="In the workshop" domain="[('list_id.state', '=', 'issued')]"/><filter name="wrong" string="Does not fit the list" domain="[('fits', '=', False)]"/><filter name="new" string="Not taken yet" domain="[('taken_on', '=', False)]"/><separator/><filter name="by_profile" string="Section" context="{'group_by': 'profile'}"/></search></field>
+  </record>
+  <record id="action_machine_files" model="ir.actions.act_window">
+    <field name="name">Machine files</field><field name="res_model">jakh.steel.machine.file</field><field name="view_mode">list,form</field><field name="context">{'search_default_current': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No machine file yet</p><p>Add the cutting files from Tekla on a steel parts list. Files that do not fit the list are never handed out.</p></field>
+  </record>
+  <menuitem id="menu_machine_files" name="Machine files" parent="menu_steel" action="action_machine_files" sequence="20" groups="jakh_manufacturing.group_viewer,mrp.group_mrp_user"/>
+</odoo>

@@ -1,0 +1,62 @@
+<odoo>
+  <record id="certificate_form" model="ir.ui.view">
+    <field name="name">jakh.steel.certificate.form</field><field name="model">jakh.steel.certificate</field>
+    <field name="arch" type="xml">
+      <form duplicate="0">
+        <header>
+          <button name="action_accept" type="object" string="Accept" class="btn-primary" invisible="not id or state != 'new'" groups="jakh_core.group_quality"/>
+          <button name="action_refuse" type="object" string="Refuse" invisible="not id or state != 'new'" groups="jakh_core.group_quality"/>
+          <button name="action_reopen" type="object" string="Check again" invisible="state not in ('accepted', 'refused')" groups="jakh_core.group_quality"/>
+          <button name="action_find_lots" type="object" string="Find the lots by heat number" invisible="not id or state != 'new'" groups="jakh_core.group_storekeeper,jakh_core.group_quality,jakh_core.group_procurement,jakh_core.group_manager"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="oe_title"><h1><field name="name" readonly="state == 'accepted'" placeholder="Certificate number"/></h1></div>
+          <group>
+            <group><field name="heats" readonly="state == 'accepted'" placeholder="For example: 48213, 48214"/><field name="grade" readonly="state == 'accepted'"/><field name="kind" readonly="state == 'accepted'"/><field name="issued_on" readonly="state == 'accepted'"/></group>
+            <group><field name="supplier_id" readonly="state == 'accepted'" options="{'no_create': True}"/><field name="mill" readonly="state == 'accepted'"/><field name="file" filename="filename" readonly="state == 'accepted'"/><field name="filename" invisible="1"/><field name="company_id" groups="base.group_multi_company" readonly="id"/><field name="checked_by" invisible="not checked_by"/><field name="checked_on" invisible="not checked_on"/></group>
+          </group>
+          <field name="lot_ids" readonly="state == 'accepted'" nolabel="1" options="{'no_create': True}"><list><field name="name" string="Lot"/><field name="product_id"/></list></field>
+          <p class="text-muted">Choose every lot of steel from these heats. Only materials marked "Needs a mill certificate" are offered.</p>
+          <field name="remark" placeholder="Remarks"/>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="certificate_list" model="ir.ui.view">
+    <field name="name">jakh.steel.certificate.list</field><field name="model">jakh.steel.certificate</field>
+    <field name="arch" type="xml"><list><field name="name"/><field name="heats"/><field name="grade"/><field name="kind"/><field name="supplier_id"/><field name="issued_on" optional="show"/><field name="lot_ids" widget="many2many_tags" optional="show"/><field name="state" widget="badge" decoration-success="state == 'accepted'" decoration-danger="state == 'refused'" decoration-info="state == 'new'"/></list></field>
+  </record>
+  <record id="certificate_search" model="ir.ui.view">
+    <field name="name">jakh.steel.certificate.search</field><field name="model">jakh.steel.certificate</field>
+    <field name="arch" type="xml"><search><field name="name"/><field name="heats"/><field name="supplier_id"/><field name="lot_ids"/><filter name="new" string="To check" domain="[('state', '=', 'new')]"/><separator/><filter name="by_supplier" string="Supplier" context="{'group_by': 'supplier_id'}"/></search></field>
+  </record>
+  <record id="action_certificates" model="ir.actions.act_window">
+    <field name="name">Mill certificates</field><field name="res_model">jakh.steel.certificate</field><field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No mill certificate yet</p><p>Store each certificate once, with the lots it covers. It then follows everything made from that steel.</p></field>
+  </record>
+  <menuitem id="menu_certificates" name="Mill certificates" parent="menu_steel" action="action_certificates" sequence="40" groups="jakh_manufacturing.group_viewer"/>
+
+  <record id="product_certificate" model="ir.ui.view">
+    <field name="name">product.template.form.mill.certificate</field><field name="model">product.template</field><field name="inherit_id" ref="stock.product_template_form_view_stock"/>
+    <field name="arch" type="xml"><xpath expr="//group[@name='traceability']" position="inside"><field name="needs_certificate"/></xpath></field>
+  </record>
+  <record id="lot_certificate" model="ir.ui.view">
+    <field name="name">stock.lot.form.mill.certificate</field><field name="model">stock.lot</field><field name="inherit_id" ref="stock.view_production_lot_form"/>
+    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_certificates" type="object" class="oe_stat_button" icon="verified" groups="jakh_manufacturing.group_viewer"><field name="certificate_state" widget="statinfo" string="Mill certificate"/></button></xpath></field>
+  </record>
+  <record id="lot_certificate_search" model="ir.ui.view">
+    <field name="name">stock.lot.search.mill.certificate</field><field name="model">stock.lot</field><field name="inherit_id" ref="stock.search_product_lot_filter"/>
+    <field name="arch" type="xml"><xpath expr="//filter[@name='creation_date']" position="after"><filter name="certificate_missing" string="Mill certificate missing" domain="[('certificate_state', '=', 'missing')]"/></xpath></field>
+  </record>
+  <record id="release_certificate" model="ir.ui.view">
+    <field name="name">jakh.fabrication.release.form.mill.certificate</field><field name="model">jakh.fabrication.release</field><field name="inherit_id" ref="jakh_manufacturing.release_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header/field[@name='state']" position="before">
+        <button name="action_certificates" type="object" string="Mill certificates" invisible="not certificate_count and not certificate_missing"/>
+        <button name="action_certificate_pack" type="object" string="Certificates in one PDF" invisible="not certificate_count"/>
+      </xpath>
+      <xpath expr="//sheet/group" position="before"><div class="alert alert-warning" role="status" invisible="not certificate_missing"><field name="certificate_count" invisible="1"/><label for="certificate_missing" class="fw-bold"/> · <field name="certificate_missing" class="oe_inline"/></div></xpath>
+    </field>
+  </record>
+</odoo>

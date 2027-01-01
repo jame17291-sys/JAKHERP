@@ -41,7 +41,7 @@ class TestArabicCatalogs(unittest.TestCase):
             'jakh_core', 'jakh_estimate', 'jakh_operations', 'jakh_assurance',
             'jakh_migration', 'jakh_workflow', 'jakh_branding', 'jakh_designer', 'jakh_resources', 'jakh_portal',
             'jakh_mcp', 'jakh_meeting', 'jakh_ai', 'jakh_assistant', 'jakh_health', 'jakh_manufacturing',
-            'jakh_einvoice'})
+            'jakh_einvoice', 'jakh_steel'})
         for module in modules:
             with self.subTest(module=module.name):
                 catalog = polib.pofile(str(module / 'i18n/ar.po'))

@@ -1,0 +1,15 @@
+<odoo>
+  <record id="section_list" model="ir.ui.view">
+    <field name="name">jakh.steel.section.list</field><field name="model">jakh.steel.section</field>
+    <field name="arch" type="xml"><list editable="bottom" decoration-danger="not metre_weight and kind == 'bar'"><field name="name"/><field name="grade"/><field name="kind"/><field name="metre_weight"/><field name="metre_surface" optional="show"/><field name="product_id"/><field name="stock_length_mm"/><field name="stock_width_mm" optional="show"/><field name="own_weight" optional="show"/><field name="own_surface" optional="hide"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list></field>
+  </record>
+  <record id="section_search" model="ir.ui.view">
+    <field name="name">jakh.steel.section.search</field><field name="model">jakh.steel.section</field>
+    <field name="arch" type="xml"><search><field name="name"/><field name="grade"/><field name="product_id"/><filter name="no_product" string="Without a stock material" domain="[('product_id', '=', False)]"/></search></field>
+  </record>
+  <record id="action_sections" model="ir.actions.act_window">
+    <field name="name">Steel sections</field><field name="res_model">jakh.steel.section</field><field name="view_mode">list</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Name the sections you keep in stock</p><p>The usual European and British sections already have their weight. Add a row to tie a section to its bar or sheet in the store, or to enter a weight that is missing.</p></field>
+  </record>
+  <menuitem id="menu_sections" name="Steel sections" parent="menu_steel" action="action_sections" sequence="60" groups="jakh_manufacturing.group_viewer"/>
+</odoo>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="jakh_steel.Scan">
+    <main class="jakh-workshop jakh-steel-scan jakh-scroll-root o_action" tabindex="-1">
+      <header class="jakh-workshop-head"><h1>Scan steel</h1></header>
+      <p t-if="this.state.loading" role="status">Loading…</p>
+      <p t-elif="!this.state.modes.length" class="jakh-workshop-empty">Your role does not record steps of steel pieces.</p>
+      <t t-else="">
+        <div class="jakh-workshop-choices" role="group" aria-label="What are you doing?">
+          <button t-foreach="this.state.modes" t-as="mode" t-key="mode" type="button" class="btn btn-lg btn-outline-primary" t-att-class="{ active: this.state.mode === mode }" t-att-aria-pressed="this.state.mode === mode ? 'true' : 'false'" t-on-click="() => this.choose(mode)" t-out="this.modeNames[mode]"/>
+        </div>
+        <section class="jakh-workshop-card">
+          <div t-if="this.state.mode === 'work'" class="jakh-workshop-choices" role="group" aria-label="Finished step">
+            <button t-foreach="this.state.steps" t-as="step" t-key="step.key" type="button" class="btn btn-lg btn-outline-secondary" t-att-class="{ active: this.state.step === step.key }" t-att-aria-pressed="this.state.step === step.key ? 'true' : 'false'" t-on-click="() => this.state.step = step.key" t-out="step.name"/>
+          </div>
+          <label t-if="this.needsLoad">Truck loading list
+            <select class="form-select form-select-lg" t-att-disabled="this.state.busy" t-on-change="(ev) => this.pick(ev.target.value)">
+              <option value="0" t-att-selected="!this.state.loadId">Choose, or scan its label</option>
+              <option t-foreach="this.openLoads" t-as="load" t-key="load.id" t-att-value="load.id" t-att-selected="this.state.loadId === load.id" t-out="load.name"/>
+            </select>
+          </label>
+          <div t-if="this.state.mode === 'in' and this.state.load" class="jakh-steel-damage">
+            <label class="form-check"><input type="checkbox" class="form-check-input" t-att-checked="this.state.damaged" t-on-change="(ev) => this.state.damaged = ev.target.checked"/> The next piece is damaged</label>
+            <label t-if="this.state.damaged">What is damaged<input type="text" class="form-control form-control-lg" t-model.proxy="this.state.note"/></label>
+          </div>
+          <div class="jakh-workshop-head">
+            <label class="jakh-workshop-scan"><span>Scan a piece</span>
+              <input type="text" class="form-control form-control-lg" autocomplete="off" placeholder="Scan the label, or type B12/3" t-att-disabled="!this.ready and !this.needsLoad" t-model.proxy="this.state.code" t-on-keydown="(ev) => this.onCode(ev)"/>
+            </label>
+            <button t-if="this.camera" type="button" class="btn btn-lg btn-primary" t-att-disabled="this.state.busy or (!this.ready and !this.needsLoad)" t-on-click="() => this.scan()">Use the camera</button>
+          </div>
+          <p t-if="this.state.mode === 'work' and !this.state.step" class="text-muted">Choose the step that is finished, then scan each piece.</p>
+          <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error"/>
+          <div t-if="this.state.message" class="alert alert-success" role="status"><bdi t-out="this.state.message"/></div>
+        </section>
+
+        <section t-if="this.state.load" class="jakh-workshop-card">
+          <h2><bdi t-out="this.state.load.name"/> · <t t-out="this.state.load.project"/> <span class="badge text-bg-light" t-out="this.state.load.state_name"/></h2>
+          <dl class="jakh-workshop-facts">
+            <div t-if="this.state.load.truck"><dt>Truck</dt><dd><bdi t-out="this.state.load.truck"/></dd></div>
+            <div t-if="this.state.mode === 'in'"><dt>Received</dt><dd><bdi><t t-out="this.state.load.received"/> / <t t-out="this.state.load.count"/></bdi></dd></div>
+            <div t-else=""><dt>Loaded</dt><dd><bdi><t t-out="this.state.load.loaded"/> / <t t-out="this.state.load.count"/></bdi></dd></div>
+            <div><dt>Weight</dt><dd><bdi t-out="this.weight(this.state.load)"/></dd></div>
+          </dl>
+          <ul class="jakh-steel-lines" aria-label="Pieces on the list">
+            <li t-foreach="this.state.load.lines" t-as="line" t-key="line.id" t-att-class="{ done: this.state.mode === 'in' ? line.received : line.loaded, bad: line.condition === 'damaged' or line.condition === 'missing' }">
+              <span><strong><bdi t-out="line.name"/></strong> <t t-out="line.title"/></span>
+              <span><bdi><t t-out="line.weight"/> kg</bdi></span>
+              <span t-if="line.condition === 'damaged'">Damaged</span><span t-elif="line.condition === 'missing'">Missing</span>
+              <span t-elif="this.state.mode === 'in' ? line.received : line.loaded">✓</span><span t-else="">Waiting</span>
+              <button t-if="this.state.mode === 'out' and ['draft', 'loading'].includes(this.state.load.state)" type="button" class="btn btn-outline-secondary" t-att-disabled="this.state.busy" t-on-click="() => this.takeOff(line)">Take off</button>
+            </li>
+          </ul>
+          <div class="jakh-workshop-buttons">
+            <button t-if="this.state.mode === 'out' and this.state.load.state === 'loading'" type="button" class="btn btn-lg btn-success" t-att-disabled="this.state.busy" t-on-click="() => this.finish('leave')">The truck leaves</button>
+            <button t-if="this.state.mode === 'in' and this.state.load.state === 'left'" type="button" class="btn btn-lg btn-warning" t-att-disabled="this.state.busy" t-on-click="() => this.finish('arrived')">The truck is empty</button>
+          </div>
+          <p t-if="this.state.mode === 'in' and this.state.load.state === 'left' and this.waiting.length" class="text-muted">Press this only when nothing is left on the truck. Pieces that were not scanned are then recorded as missing.</p>
+        </section>
+
+        <section t-if="this.state.done.length" class="jakh-workshop-card">
+          <h2>Scanned now</h2>
+          <ul class="jakh-steel-lines"><li t-foreach="this.state.done" t-as="piece" t-key="piece.key" class="done"><span><strong><bdi t-out="piece.name"/></strong> <t t-out="piece.title"/></span><span t-out="piece.stage"/><span><bdi><t t-out="piece.weight"/> kg</bdi></span></li></ul>
+        </section>
+      </t>
+    </main>
+  </t>
+
+  <t t-inherit="jakh_manufacturing.WorkshopScreen" t-inherit-mode="extension">
+    <xpath expr="//section[@t-if=&quot;work.check.state !== 'none'&quot;]" position="before">
+      <section t-if="work.machine_files and work.machine_files.length" class="jakh-workshop-card">
+        <h2>Machine files</h2>
+        <ul class="jakh-steel-lines">
+          <li t-foreach="work.machine_files" t-as="file" t-key="file.id" t-att-class="{ bad: !file.fits }"><span><strong><bdi t-out="file.name"/></strong> <bdi t-out="file.profile"/></span><span><bdi><t t-out="file.length"/> mm</bdi></span><span><bdi><t t-out="file.count"/> ×</bdi></span><span t-if="!file.fits" t-out="file.problem"/></li>
+        </ul>
+        <div class="jakh-workshop-buttons"><button t-if="work.machine_files.some((file) => file.fits)" type="button" class="btn btn-lg btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.takeMachineFiles()">Save the files for the machine</button></div>
+        <p t-if="work.machine_files.some((file) => !file.fits)" class="text-danger">A file that does not fit the parts list is not handed out. Tell the office.</p>
+      </section>
+    </xpath>
+  </t>
+</templates>

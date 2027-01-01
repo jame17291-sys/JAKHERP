@@ -1,0 +1,2865 @@
+# Arabic translation of JAKH Steelwork.
+msgid ""
+msgstr ""
+"Project-Id-Version: JAKH ERP 2.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.js:0
+msgid "%(loaded)s of %(limit)s kg"
+msgstr "%(loaded)s من %(limit)s كغ"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "%(piece)s belongs to another project: %(project)s"
+msgstr "القطعة %(piece)s تخص مشروعاً آخر: %(project)s"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "%(piece)s is at \"%(stage)s\" already."
+msgstr "القطعة %(piece)s في مرحلة \"%(stage)s\" بالفعل."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "%(piece)s is at \"%(stage)s\". It cannot pass quality now."
+msgstr "القطعة %(piece)s في مرحلة \"%(stage)s\". لا يمكن أن تجتاز الجودة الآن."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "%(piece)s is at \"%(stage)s\". Only pieces that passed quality go on a truck."
+msgstr "القطعة %(piece)s في مرحلة \"%(stage)s\". لا توضع على الشاحنة إلا القطع التي اجتازت الجودة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "%(piece)s is on %(load)s already."
+msgstr "القطعة %(piece)s موجودة على %(load)s بالفعل."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "%(piece)s is on hold: %(reason)s"
+msgstr "القطعة %(piece)s موقوفة: %(reason)s"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "%(piece)s is too heavy for this truck: %(total)s kg of %(limit)s kg."
+msgstr "القطعة %(piece)s أثقل مما تحمله هذه الشاحنة: %(total)s كغ من %(limit)s كغ."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.js:0
+msgid "%(piece)s: %(stage)s"
+msgstr "%(piece)s: %(stage)s"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "%s is kept in a unit that is neither weight, length nor area."
+msgstr "يُحفظ %s بوحدة ليست وزناً ولا طولاً ولا مساحة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "%s is no longer in the parts list. Do not use it."
+msgstr "لم تعد القطعة %s في قائمة القطع. لا تستخدمها."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "%s is not back from a truck or a site."
+msgstr "لم تعد القطعة %s من شاحنة أو موقع."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "%s is not on this list."
+msgstr "القطعة %s ليست في هذه القائمة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "%s is not on this truck. Keep it aside and ask the workshop."
+msgstr "القطعة %s ليست على هذه الشاحنة. ضعها جانباً واسأل الورشة."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.js:0
+msgid "%s is off the list."
+msgstr "أُزيلت القطعة %s من القائمة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "%s is on a truck loading list. Take it off first."
+msgstr "القطعة %s في قائمة تحميل شاحنة. أزلها من القائمة أولاً."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "%s is on this truck already."
+msgstr "القطعة %s على هذه الشاحنة بالفعل."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.js:0
+msgid "%s kg"
+msgstr "%s كغ"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "%s parts have a shape that cannot be shown here. They are in the list, but not in the 3D picture."
+msgstr "%s من القطع لها شكل لا يمكن عرضه هنا. هي موجودة في القائمة ولكنها لا تظهر في الصورة ثلاثية الأبعاد."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "%s passed quality already."
+msgstr "اجتازت القطعة %s الجودة بالفعل."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "%s passed quality with its lot. The lot stays as it is."
+msgstr "اجتازت القطعة %s الجودة مع دفعتها. تبقى الدفعة كما هي."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "%s pieces in the model have no assembly mark. Number the model in the drawing program, then export it again."
+msgstr "%s من القطع في النموذج بلا علامة تجميعة. رقّم النموذج في برنامج الرسم ثم صدّره مرة أخرى."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "%s was received already."
+msgstr "استُلمت القطعة %s بالفعل."
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__model_file
+msgid "3D model (IFC)"
+msgstr "النموذج ثلاثي الأبعاد (IFC)"
+
+#. module: jakh_steel
+#. odoo-javascript
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0 code:addons/jakh_steel/static/src/model.xml:0 model:ir.actions.client,name:jakh_steel.action_model model:ir.ui.menu,name:jakh_steel.menu_model
+msgid "3D progress"
+msgstr "التقدم ثلاثي الأبعاد"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "<span>3D progress</span>"
+msgstr "<span>التقدم ثلاثي الأبعاد</span>"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "<span>All parts</span>"
+msgstr "<span>كل القطع الداخلية</span>"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.certificate_cover
+msgid "<strong>No accepted certificate</strong>"
+msgstr "<strong>لا توجد شهادة مقبولة</strong>"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/certificate.py:0
+msgid "A checked certificate is kept."
+msgstr "تُحفظ الشهادة التي تم فحصها."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "A file that does not fit the parts list is not handed out. Tell the office."
+msgstr "لا يُسلَّم ملف لا يطابق قائمة القطع. أخبر المكتب."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "A list that was loaded is kept. Cancel it instead."
+msgstr "تُحفظ القائمة التي بدأ تحميلها. ألغها بدلاً من حذفها."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "A list that went to the workshop is kept."
+msgstr "تُحفظ القائمة التي أُرسلت إلى الورشة."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.certificate_form
+msgid "Accept"
+msgstr "قبول"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_certificate__state__accepted model:ir.model.fields.selection,name:jakh_steel.selection__stock_lot__certificate_state__accepted
+msgid "Accepted"
+msgstr "مقبول"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__message_needaction model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__message_needaction model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__active
+msgid "Active"
+msgstr "نشطة"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/machine_file.py:0
+msgid "Add machine files with the button on the parts list."
+msgstr "أضف ملفات الآلات بالزر الموجود في قائمة القطع."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.load_form
+msgid "Add pieces that are ready"
+msgstr "إضافة القطع الجاهزة"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "Add the DSTV files (.nc or .nc1) of the same export, one by one or in a zip. Each is compared with the part of the same mark."
+msgstr "أضف ملفات DSTV (.nc أو .nc1) من التصدير نفسه، واحداً واحداً أو في ملف zip. يُقارن كل ملف بالقطعة التي تحمل العلامة نفسها."
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_machine_files
+msgid "Add the cutting files from Tekla on a steel parts list. Files that do not fit the list are never handed out."
+msgstr "أضف ملفات القص من Tekla في قائمة قطع الفولاذ. لا تُسلَّم أبداً الملفات التي لا تطابق القائمة."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "Add these files"
+msgstr "إضافة هذه الملفات"
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_takeoff__allowance_percent
+msgid "Added to the weight when the rows hold only the main members."
+msgstr "تُضاف إلى الوزن عندما تحتوي الأسطر على العناصر الرئيسية فقط."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0
+msgid "All phases"
+msgstr "كل المراحل"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.price_form model_terms:ir.ui.view,arch_db:jakh_steel.price_search
+msgid "Archived"
+msgstr "مؤرشفة"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_load__state__arrived
+msgid "Arrived"
+msgstr "وصلت"
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_certificate__heats
+msgid "As printed on the certificate. Separate several with commas."
+msgstr "كما هي مطبوعة على الشهادة. افصل بين الأرقام بفواصل."
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_section__name
+msgid "As the drawings write it, for example IPE300, UB406*178*60 or PL10*200."
+msgstr "كما تكتبه الرسومات، مثل IPE300 أو UB406*178*60 أو PL10*200."
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_piece__stage__made model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_step__before__made model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_step__stage__made model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
+msgid "Assembled and welded"
+msgstr "تم التجميع واللحام"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__mark_ids model:ir.ui.menu,name:jakh_steel.menu_marks model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "Assemblies"
+msgstr "التجميعات"
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_marks
+msgid "Assemblies come from a steel parts list. Tie each one to the fabrication release that makes it."
+msgstr "تأتي التجميعات من قائمة قطع الفولاذ. اربط كل تجميعة بإذن التصنيع الذي يصنعها."
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__mark_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__mark_id model_terms:ir.ui.view,arch_db:jakh_steel.piece_search
+msgid "Assembly"
+msgstr "التجميعة"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Assembly %(value)s has no parts."
+msgstr "التجميعة %(value)s بلا قطع."
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__name model_terms:ir.ui.view,arch_db:jakh_steel.list_search
+msgid "Assembly mark"
+msgstr "علامة التجميعة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__message_attachment_count model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__message_attachment_count model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_estimate_resource
+msgid "BOQ Resource Assembly"
+msgstr "تحليل موارد بند جدول الكميات"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__line_id
+msgid "BOQ line"
+msgstr "بند جدول الكميات"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0 model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
+msgid "Back in the workshop"
+msgstr "عادت إلى الورشة"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_part__kind__bar model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_section__kind__bar
+msgid "Bar or profile"
+msgstr "قضيب أو مقطع"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__stock_length_mm
+msgid "Bar or sheet length (mm)"
+msgstr "طول القضيب أو اللوح (مم)"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Bills of materials"
+msgstr "قوائم المواد"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_step__user_id
+msgid "By"
+msgstr "بواسطة"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form model_terms:ir.ui.view,arch_db:jakh_steel.load_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.load_form
+msgid "Cancel this loading list? Its pieces are free for another truck."
+msgstr "هل تريد إلغاء قائمة التحميل هذه؟ تصبح قطعها متاحة لشاحنة أخرى."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "Cancel this parts list?"
+msgstr "هل تريد إلغاء قائمة القطع هذه؟"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_list__state__cancelled model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_load__state__cancelled model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_piece__state__cancelled
+msgid "Cancelled"
+msgstr "ملغى"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.certificate_cover
+msgid "Certificate"
+msgstr "الشهادة"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/certificate.py:0
+msgid "Certificate %s is neither a PDF nor a picture."
+msgstr "الشهادة %s ليست ملف PDF ولا صورة."
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__file
+msgid "Certificate (PDF or picture)"
+msgstr "الشهادة (PDF أو صورة)"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__name model_terms:ir.ui.view,arch_db:jakh_steel.certificate_form
+msgid "Certificate number"
+msgstr "رقم الشهادة"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.release_certificate
+msgid "Certificates in one PDF"
+msgstr "الشهادات في ملف PDF واحد"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_piece__state__changed
+msgid "Changed after work began"
+msgstr "تغيرت بعد بدء العمل"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.certificate_form
+msgid "Check again"
+msgstr "إعادة الفحص"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__checked_by
+msgid "Checked by"
+msgstr "تحقق منه"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__checked_on
+msgid "Checked on"
+msgstr "تاريخ الفحص"
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_takeoffs
+msgid "Choose a BOQ line of a tender study, then read the list from the drawing office or type the sections. Weight, hours, surface and cost follow."
+msgstr "اختر بنداً من جدول كميات دراسة مناقصة، ثم اقرأ القائمة من مكتب الرسم أو اكتب المقاطع. بعدها يُحسب الوزن والساعات والمساحة والتكلفة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/price.py:0
+msgid "Choose a BOQ line of this study that is not a heading."
+msgstr "اختر بنداً من هذه الدراسة ليس عنواناً."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Choose a list of this project that is in the workshop."
+msgstr "اختر قائمة من هذا المشروع موجودة في الورشة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "Choose a lot of the batch that makes this piece."
+msgstr "اختر دفعة من إذن التصنيع الذي يصنع هذه القطعة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Choose a steel batch of this project."
+msgstr "اختر إذن تصنيع للفولاذ من هذا المشروع."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.certificate_form
+msgid "Choose every lot of steel from these heats. Only materials marked \"Needs a mill certificate\" are offered."
+msgstr "اختر كل دفعات الفولاذ من هذه الصبات. تظهر فقط المواد المحددة بأنها \"يحتاج إلى شهادة مصنع\"."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Choose the 3D model file first."
+msgstr "اختر ملف النموذج ثلاثي الأبعاد أولاً."
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_list__replaces_id
+msgid "Choose the earlier list when this is a new revision. Pieces that did not change keep their progress."
+msgstr "اختر القائمة السابقة إذا كانت هذه مراجعة جديدة. تحتفظ القطع التي لم تتغير بتقدمها."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0 code:addons/jakh_steel/models/price.py:0
+msgid "Choose the file from the drawing office first."
+msgstr "اختر الملف القادم من مكتب الرسم أولاً."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "Choose the finished lot of %s first."
+msgstr "اختر الدفعة المنتهية للقطعة %s أولاً."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/certificate.py:0
+msgid "Choose the lots that this certificate covers."
+msgstr "اختر الدفعات التي تغطيها هذه الشهادة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/machine_file.py:0
+msgid "Choose the machine files first."
+msgstr "اختر ملفات الآلات أولاً."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "Choose the step that is finished, then scan each piece."
+msgstr "اختر الخطوة المنتهية ثم امسح كل قطعة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "Choose the step that is finished."
+msgstr "اختر الخطوة المنتهية."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Choose the stock material of %s first, under Steel sections."
+msgstr "اختر مادة المخزون للمقطع %s أولاً في مقاطع الفولاذ."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Choose the stock material of these sections first, under Steel sections: %s"
+msgstr "اختر مادة المخزون لهذه المقاطع أولاً في مقاطع الفولاذ: %s"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/screen.py:0
+msgid "Choose the truck loading list first, or scan its label."
+msgstr "اختر قائمة تحميل الشاحنة أولاً أو امسح ملصقها."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/screen.py:0
+msgid "Choose what you are doing first."
+msgstr "اختر أولاً ما تفعله."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "Choose, or scan its label"
+msgstr "اختر أو امسح ملصقها"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__company_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__company_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__company_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__company_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__company_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__company_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__company_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__company_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__company_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__company_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_step__company_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__company_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__allowance_percent
+msgid "Connections and small parts (%)"
+msgstr "الوصلات والقطع الصغيرة (%)"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_estimate
+msgid "Construction BOQ Estimate"
+msgstr "دراسة تكاليف جدول كميات الإنشاءات"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__content
+msgid "Contents"
+msgstr "المحتوى"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
+msgid "Correct the last step"
+msgstr "تصحيح الخطوة الأخيرة"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "Correct this step on the truck loading list."
+msgstr "صحح هذه الخطوة في قائمة تحميل الشاحنة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "Corrected"
+msgstr "تم التصحيح"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__hour_cost
+msgid "Cost of one workshop hour"
+msgstr "تكلفة ساعة العمل في الورشة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__create_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__create_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__create_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__create_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__create_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__create_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__create_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__create_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__create_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__create_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_step__create_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__create_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__create_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__create_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__create_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__create_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__create_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__create_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__create_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__create_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__create_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__create_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_step__create_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__create_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__currency_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_piece__state__live
+msgid "Current"
+msgstr "حالية"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_search
+msgid "Current pieces"
+msgstr "القطع الحالية"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_piece__stage__cut model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_step__before__cut model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_step__stage__cut model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
+msgid "Cut"
+msgstr "تم القص"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Cutting plans"
+msgstr "خطط القص"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0 model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_load_line__condition__damaged
+msgid "Damaged"
+msgstr "تالفة"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_piece__state__hold
+msgid "Damaged or missing"
+msgstr "تالفة أو مفقودة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__issued_on
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "Decide what happens to them"
+msgstr "قرر ما يحدث لها"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__place
+msgid "Deliver to"
+msgstr "التسليم إلى"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__name
+msgid "Description"
+msgstr "الوصف"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__mark_count
+msgid "Different assemblies"
+msgstr "عدد التجميعات المختلفة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__cost
+msgid "Direct cost"
+msgstr "التكلفة المباشرة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_documentation__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_estimate__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_estimate_resource__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_fabrication_inspection__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_fabrication_release__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_screen__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_step__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__display_name model:ir.model.fields,field_description:jakh_steel.field_jakh_workshop_screen__display_name model:ir.model.fields,field_description:jakh_steel.field_product_template__display_name model:ir.model.fields,field_description:jakh_steel.field_stock_lot__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.machine_file_search
+msgid "Does not fit the list"
+msgstr "لا يطابق القائمة"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.machine_file_form model_terms:ir.ui.view,arch_db:jakh_steel.machine_file_list
+msgid "Download for the machine"
+msgstr "تنزيل للآلة"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "Download machine files"
+msgstr "تنزيل ملفات الآلات"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_list__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_search
+msgid "Draft or in the workshop"
+msgstr "مسودة أو في الورشة"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0
+msgid "Drag to turn. Use two fingers, or hold Shift, to move. Press a piece to see what it is."
+msgstr "اسحب للتدوير. استخدم إصبعين أو اضغط مفتاح Shift للتحريك. اضغط قطعة لتعرف ما هي."
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__driver
+msgid "Driver"
+msgstr "السائق"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
+msgid "Drop it"
+msgstr "إسقاطها"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_list
+msgid "Drop them"
+msgstr "إسقاط القطع"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_list
+msgid "Drop these pieces? New ones are planned when the list needs them."
+msgstr "هل تريد إسقاط هذه القطع؟ تُخطط قطع جديدة إذا احتاجتها القائمة."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
+msgid "Drop this piece? A new one is planned when the list needs it."
+msgstr "هل تريد إسقاط هذه القطعة؟ تُخطط قطعة جديدة إذا احتاجتها القائمة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "Dropped"
+msgstr "أُسقطت"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_certificate__kind__2_2
+msgid "EN 10204 type 2.2"
+msgstr "EN 10204 النوع 2.2"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_certificate__kind__3_1
+msgid "EN 10204 type 3.1"
+msgstr "EN 10204 النوع 3.1"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_certificate__kind__3_2
+msgid "EN 10204 type 3.2"
+msgstr "EN 10204 النوع 3.2"
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_pieces
+msgid "Each piece gets its record and label when its parts list goes to the workshop."
+msgstr "تحصل كل قطعة على سجلها وملصقها عند إرسال قائمة القطع إلى الورشة."
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_price__grade model:ir.model.fields,help:jakh_steel.field_jakh_steel_section__grade
+msgid "Empty: every grade."
+msgstr "فارغ: كل الرتب."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/price.py:0
+msgid "Enter a weight and a steel price for these sections first: %s"
+msgstr "أدخل أولاً الوزن وسعر الفولاذ لهذه المقاطع: %s"
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_section__own_weight
+msgid "Enter it only when the calculated weight is missing or differs from your supplier's table."
+msgstr "أدخله فقط إذا كان الوزن المحسوب ناقصاً أو مختلفاً عن جدول المورد."
+
+#. module: jakh_steel
+#: model:ir.model.constraint,message:jakh_steel.constraint_jakh_steel_load_limit model:ir.model.constraint,message:jakh_steel.constraint_jakh_steel_mark_quantity model:ir.model.constraint,message:jakh_steel.constraint_jakh_steel_price_numbers model:ir.model.constraint,message:jakh_steel.constraint_jakh_steel_section_numbers model:ir.model.constraint,message:jakh_steel.constraint_jakh_steel_takeoff_row_numbers model:ir.model.constraint,message:jakh_steel.constraint_jakh_steel_takeoff_share
+msgid "Enter positive numbers."
+msgstr "أدخل أرقاماً موجبة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/price.py:0
+msgid "Enter the quantity of the BOQ line first."
+msgstr "أدخل كمية بند جدول الكميات أولاً."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/section.py:0
+msgid "Enter the section, for example IPE300."
+msgstr "أدخل المقطع، مثل IPE300."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/price.py:0
+msgid "Enter the sections and their lengths first."
+msgstr "أدخل المقاطع وأطوالها أولاً."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "Enter the truck number first."
+msgstr "أدخل رقم الشاحنة أولاً."
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_prices
+msgid "Enter your steel prices"
+msgstr "أدخل أسعار الفولاذ لديك"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.js:0 model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_piece__stage__erected model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_step__before__erected model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_step__stage__erected model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
+msgid "Erected"
+msgstr "مركّبة"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/price.py:0
+msgid "Erection"
+msgstr "التركيب"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__erection_price
+msgid "Erection, for one tonne"
+msgstr "التركيب للطن الواحد"
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_lists
+msgid "Export the list from Tekla or another drawing program as Excel, CSV or IFC. Every assembly and part is read from it, so nobody types them."
+msgstr "صدّر القائمة من Tekla أو من برنامج رسم آخر بصيغة Excel أو CSV أو IFC. تُقرأ منها كل تجميعة وكل قطعة، فلا يكتبها أحد يدوياً."
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_fabrication_release model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__release_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__release_id
+msgid "Fabrication release"
+msgstr "إذن التصنيع"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__filename
+msgid "File"
+msgstr "الملف"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__source
+msgid "File (Excel, CSV or IFC)"
+msgstr "الملف (Excel أو CSV أو IFC)"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__source
+msgid "File from the drawing office"
+msgstr "الملف من مكتب الرسم"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__filename
+msgid "Filename"
+msgstr "اسم الملف"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "Files"
+msgstr "الملفات"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__file_count
+msgid "Files read"
+msgstr "الملفات المقروءة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__misfit_count
+msgid "Files that do not fit"
+msgstr "الملفات غير المطابقة"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.certificate_form
+msgid "Find the lots by heat number"
+msgstr "البحث عن الدفعات برقم الصبة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__fingerprint
+msgid "Fingerprint"
+msgstr "البصمة الرقمية"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__lot_id model_terms:ir.ui.view,arch_db:jakh_steel.certificate_cover
+msgid "Finished lot"
+msgstr "الدفعة المنتهية"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_fabrication_inspection
+msgid "Finished lot inspection"
+msgstr "فحص دفعة الإنتاج"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "Finished step"
+msgstr "الخطوة المنتهية"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__fits
+msgid "Fits the list"
+msgstr "يطابق القائمة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__message_follower_ids model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__message_follower_ids model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__message_partner_ids model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__message_partner_ids model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_takeoff_row__profile
+msgid "For example IPE300, UB406*178*60, SHS100*6 or PL12."
+msgstr "مثل IPE300 أو UB406*178*60 أو SHS100*6 أو PL12."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.certificate_form
+msgid "For example: 48213, 48214"
+msgstr "مثال: 48213، 48214"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "For example: R2"
+msgstr "مثال: R2"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.price_form
+msgid "For example: light beams, S355"
+msgstr "مثال: كمرات خفيفة، S355"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "For example: main frames, phase 1"
+msgstr "مثال: الإطارات الرئيسية، المرحلة 1"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__tonne_cost
+msgid "For one tonne"
+msgstr "تكلفة الطن"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_step__before
+msgid "From"
+msgstr "من"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__weight_from
+msgid "From (kg/m)"
+msgstr "من (كغ/م)"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0
+msgid "From above"
+msgstr "من الأعلى"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_estimate_resource__steel_takeoff_id
+msgid "From steel takeoff"
+msgstr "من حصر الفولاذ"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0
+msgid "From the front"
+msgstr "من الأمام"
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_load__place
+msgid "Gate, zone or crane position at the site."
+msgstr "البوابة أو المنطقة أو موضع الرافعة في الموقع."
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_prices
+msgid "Give a price for every section, or for a family, a grade or a weight for one metre. An estimate always uses the closest match."
+msgstr "أدخل سعراً لكل المقاطع، أو لعائلة أو رتبة أو لوزن المتر. يستخدم التسعير دائماً أقرب سعر مطابق."
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_load_line__condition__good
+msgid "Good"
+msgstr "سليمة"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/machine_file.py:0
+msgid "Grade %(file)s, in the list %(list)s"
+msgstr "الرتبة في الملف %(file)s، وفي القائمة %(list)s"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__has_message model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__has_message model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__has_model
+msgid "Has a 3D model"
+msgstr "له نموذج ثلاثي الأبعاد"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__heats model_terms:ir.ui.view,arch_db:jakh_steel.certificate_cover
+msgid "Heat numbers"
+msgstr "أرقام الصبات"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_fabrication_release__certificate_missing
+msgid "Heats without a mill certificate"
+msgstr "صبات بلا شهادة مصنع"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__step_ids model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
+msgid "History"
+msgstr "السجل"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__holes
+msgid "Holes"
+msgstr "الثقوب"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_documentation__id model:ir.model.fields,field_description:jakh_steel.field_jakh_estimate__id model:ir.model.fields,field_description:jakh_steel.field_jakh_estimate_resource__id model:ir.model.fields,field_description:jakh_steel.field_jakh_fabrication_inspection__id model:ir.model.fields,field_description:jakh_steel.field_jakh_fabrication_release__id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_screen__id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_step__id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__id model:ir.model.fields,field_description:jakh_steel.field_jakh_workshop_screen__id model:ir.model.fields,field_description:jakh_steel.field_product_template__id model:ir.model.fields,field_description:jakh_steel.field_stock_lot__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_certificate__message_needaction model:ir.model.fields,help:jakh_steel.field_jakh_steel_list__message_needaction model:ir.model.fields,help:jakh_steel.field_jakh_steel_load__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تحتاج إلى انتباهك."
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_certificate__message_has_error model:ir.model.fields,help:jakh_steel.field_jakh_steel_certificate__message_has_sms_error model:ir.model.fields,help:jakh_steel.field_jakh_steel_list__message_has_error model:ir.model.fields,help:jakh_steel.field_jakh_steel_list__message_has_sms_error model:ir.model.fields,help:jakh_steel.field_jakh_steel_load__message_has_error model:ir.model.fields,help:jakh_steel.field_jakh_steel_load__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فبعض الرسائل بها خطأ في التسليم."
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__quantity
+msgid "In one assembly"
+msgstr "في التجميعة الواحدة"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_list__state__issued model_terms:ir.ui.view,arch_db:jakh_steel.machine_file_search model_terms:ir.ui.view,arch_db:jakh_steel.mark_search
+msgid "In the workshop"
+msgstr "في الورشة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__message_is_follower model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__message_is_follower model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__issued_by
+msgid "Issued by"
+msgstr "أرسلها"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__issued_on
+msgid "Issued on"
+msgstr "تاريخ الإرسال"
+
+#. module: jakh_steel
+#: model:ir.module.module,shortdesc:base.module_jakh_steel
+msgid "JAKH Steelwork"
+msgstr "أعمال الفولاذ من JAKH"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_documentation
+msgid "JAKH documentation and screen reference"
+msgstr "وثائق JAKH ومرجع الشاشات"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "Kept after a check"
+msgstr "أُبقيت بعد الفحص"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__kind model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__kind
+msgid "Kind"
+msgstr "النوع"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__write_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__write_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__write_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__write_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__write_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__write_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__write_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__write_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__write_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__write_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_step__write_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__write_uid model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__write_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__write_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__write_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__write_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__write_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__write_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__write_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__write_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__write_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__write_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_step__write_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__write_date model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__taken_by
+msgid "Last taken by"
+msgstr "آخر من أخذه"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__taken_on
+msgid "Last taken on"
+msgstr "تاريخ آخر أخذ"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__left_on
+msgid "Left on"
+msgstr "وقت المغادرة"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/machine_file.py:0
+msgid "Length %(file)s mm, in the list %(list)s mm"
+msgstr "الطول في الملف %(file)s مم، وفي القائمة %(list)s مم"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__length_mm model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__length_mm model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__length_mm
+msgid "Length (mm)"
+msgstr "الطول (مم)"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.js:0
+msgid "Load a truck"
+msgstr "تحميل شاحنة"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0 model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__loaded_count model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet
+msgid "Loaded"
+msgstr "محمّلة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__loaded_by
+msgid "Loaded by"
+msgstr "حمّلها"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet
+msgid "Loaded by: ______________________   Driver: ______________________   Received by: ______________________"
+msgstr "التحميل بواسطة: ______________________   السائق: ______________________   الاستلام بواسطة: ______________________"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__loaded_on
+msgid "Loaded on"
+msgstr "وقت التحميل"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__loaded_kg
+msgid "Loaded weight (kg)"
+msgstr "الوزن المحمّل (كغ)"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_load__state__loading
+msgid "Loading"
+msgstr "قيد التحميل"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0
+msgid "Loading the model…"
+msgstr "جارٍ تحميل النموذج…"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "Loading…"
+msgstr "جارٍ التحميل…"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.certificate_form
+msgid "Lot"
+msgstr "الدفعة"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "Lot %(lot)s has %(made)s units, but %(count)s pieces name it."
+msgstr "تحتوي الدفعة %(lot)s على %(made)s وحدات، لكن %(count)s قطع تذكرها."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "Lot %(lot)s of %(piece)s has not passed its inspection yet."
+msgstr "لم تجتز الدفعة %(lot)s للقطعة %(piece)s فحصها بعد."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "Lot %s holds steel that its supplier recalled."
+msgstr "تحتوي الدفعة %s على فولاذ استدعاه المورد."
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_stock_lot
+msgid "Lot/Serial"
+msgstr "رقم الدفعة/الرقم التسلسلي"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__lot_ids
+msgid "Lots of steel"
+msgstr "دفعات الفولاذ"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__lot_choice_ids
+msgid "Lots to choose from"
+msgstr "الدفعات المتاحة للاختيار"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__machine_upload_name
+msgid "Machine Upload Name"
+msgstr "اسم ملف الآلة المرفوع"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_steel_machine_file
+msgid "Machine file of a steel part"
+msgstr "ملف آلة لقطعة فولاذ"
+
+#. module: jakh_steel
+#. odoo-javascript
+#. odoo-python
+#: code:addons/jakh_steel/models/machine_file.py:0 code:addons/jakh_steel/static/src/scan.xml:0 model:ir.actions.act_window,name:jakh_steel.action_machine_files model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__machine_file_ids model:ir.ui.menu,name:jakh_steel.menu_machine_files model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "Machine files"
+msgstr "ملفات الآلات"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__machine_upload
+msgid "Machine files (.nc, .nc1 or a zip of them)"
+msgstr "ملفات الآلات (.nc أو .nc1 أو ملف zip منها)"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__progress
+msgid "Made (% of weight)"
+msgstr "المصنوع (% من الوزن)"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "Make cutting plans"
+msgstr "إنشاء خطط القص"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.mark_list
+msgid "Make products and bills of materials"
+msgstr "إنشاء المنتجات وقوائم المواد"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.mark_form
+msgid "Make the product and its bill of materials"
+msgstr "إنشاء المنتج وقائمة مواده"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Mark %s: the pieces with this mark do not all have the same parts. Number the model again."
+msgstr "العلامة %s: القطع التي تحمل هذه العلامة ليست لها كلها الأجزاء نفسها. رقّم النموذج من جديد."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.certificate_cover
+msgid "Material"
+msgstr "المواد"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__message_has_error model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__message_has_error model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__message_ids model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__message_ids model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_steel_certificate model:ir.model.fields,field_description:jakh_steel.field_stock_lot__certificate_state model_terms:ir.ui.view,arch_db:jakh_steel.lot_certificate
+msgid "Mill certificate"
+msgstr "شهادة المصنع"
+
+#. module: jakh_steel
+#: model:ir.actions.report,name:jakh_steel.print_certificate_cover
+msgid "Mill certificate list"
+msgstr "قائمة شهادات المصنع"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.lot_certificate_search
+msgid "Mill certificate missing"
+msgstr "شهادة المصنع ناقصة"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/certificate.py:0 model:ir.actions.act_window,name:jakh_steel.action_certificates model:ir.model.fields,field_description:jakh_steel.field_jakh_fabrication_release__certificate_count model:ir.model.fields,field_description:jakh_steel.field_stock_lot__certificate_ids model:ir.ui.menu,name:jakh_steel.menu_certificates model_terms:ir.ui.view,arch_db:jakh_steel.release_certificate
+msgid "Mill certificates"
+msgstr "شهادات المصنع"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.certificate_cover
+msgid "Mill certificates ·"
+msgstr "شهادات المصنع ·"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0 model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_load_line__condition__missing model:ir.model.fields.selection,name:jakh_steel.selection__stock_lot__certificate_state__missing
+msgid "Missing"
+msgstr "مفقودة"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "Missing at the site: %s"
+msgstr "مفقودة في الموقع: %s"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "Missing from %s"
+msgstr "مفقودة من %s"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__problem_count model_terms:ir.ui.view,arch_db:jakh_steel.load_search
+msgid "Missing or damaged"
+msgstr "مفقودة أو تالفة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__model_name
+msgid "Model Name"
+msgstr "اسم ملف النموذج"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/screen.py:0
+msgid "More than one project has a piece %s. Scan its label."
+msgstr "توجد القطعة %s في أكثر من مشروع. امسح ملصقها."
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__title model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__title model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet
+msgid "Name"
+msgstr "الاسم"
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_sections
+msgid "Name the sections you keep in stock"
+msgstr "سجّل المقاطع التي تحتفظ بها في المخزن"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__needed model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__total model_terms:ir.ui.view,arch_db:jakh_steel.part_list
+msgid "Needed"
+msgstr "المطلوب"
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_list__model_file
+msgid "Needed only when the list came from Excel or CSV. An IFC file holds the list and the model together."
+msgstr "يلزم فقط إذا جاءت القائمة من Excel أو CSV. يحتوي ملف IFC على القائمة والنموذج معاً."
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_product_product__needs_certificate model:ir.model.fields,field_description:jakh_steel.field_product_template__needs_certificate model:ir.model.fields,field_description:jakh_steel.field_stock_lot__needs_certificate
+msgid "Needs a mill certificate"
+msgstr "يحتاج إلى شهادة مصنع"
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_list__steps_bom_id
+msgid "New bills of materials of these assemblies get the operations of this one, such as saw, weld and paint."
+msgstr "تأخذ قوائم المواد الجديدة لهذه التجميعات عمليات هذه القائمة، مثل النشر واللحام والطلاء."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "New revision"
+msgstr "مراجعة جديدة"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/certificate.py:0
+msgid "No accepted mill certificate belongs to this batch yet."
+msgstr "لا توجد بعد شهادة مصنع مقبولة لهذا الإذن."
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_marks
+msgid "No assembly in the workshop yet"
+msgstr "لا توجد تجميعات في الورشة بعد"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "No assembly mark in this model is in the list."
+msgstr "لا توجد في القائمة أي علامة تجميعة من هذا النموذج."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "No cutting plan was made for sections without a stock material: %s"
+msgstr "لم تُنشأ خطة قص للمقاطع التي لا مادة مخزون لها: %s"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/machine_file.py:0
+msgid "No file here is a machine file in the DSTV form (.nc or .nc1)."
+msgstr "لا يوجد هنا ملف آلة بصيغة DSTV (.nc أو .nc1)."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "No heading row was found. The file needs columns for the mark, the profile and the length."
+msgstr "لم يُعثر على سطر العناوين. يحتاج الملف إلى أعمدة للعلامة والمقطع والطول."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/machine_file.py:0
+msgid "No machine file fits this work."
+msgstr "لا يوجد ملف آلة يناسب هذا العمل."
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_machine_files
+msgid "No machine file yet"
+msgstr "لا توجد ملفات آلات بعد"
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_certificates
+msgid "No mill certificate yet"
+msgstr "لا توجد شهادات مصنع بعد"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/screen.py:0
+msgid "No open operation belongs to this label."
+msgstr "لا توجد عملية مفتوحة لهذا الملصق."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/certificate.py:0
+msgid "No other lot has one of these heat numbers. Choose the lots yourself."
+msgstr "لا توجد دفعة أخرى تحمل أحد أرقام هذه الصبات. اختر الدفعات بنفسك."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "No other piece of this project is ready and fits on this truck."
+msgstr "لا توجد قطعة أخرى جاهزة من هذا المشروع تناسب هذه الشاحنة."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0
+msgid "No project has a 3D model in the workshop yet. Read an IFC file on its parts list first."
+msgstr "لا يوجد بعد مشروع له نموذج ثلاثي الأبعاد في الورشة. اقرأ ملف IFC في قائمة قطعه أولاً."
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_lists
+msgid "No steel parts list yet"
+msgstr "لا توجد قوائم قطع فولاذ بعد"
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_pieces
+msgid "No steel piece yet"
+msgstr "لا توجد قطع فولاذ بعد"
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_takeoffs
+msgid "No steel takeoff yet"
+msgstr "لا يوجد حصر فولاذ بعد"
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_loads
+msgid "No truck loading list yet"
+msgstr "لا توجد قوائم تحميل بعد"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "No weight is known for these sections. Enter it under Steel sections, then read the file again: %s"
+msgstr "لا يُعرف وزن هذه المقاطع. أدخله في مقاطع الفولاذ ثم اقرأ الملف مرة أخرى: %s"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__number model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet
+msgid "No."
+msgstr "الرقم"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.load_search
+msgid "Not arrived yet"
+msgstr "لم تصل بعد"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "Not loaded: %s"
+msgstr "لم تُحمّل: %s"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_search
+msgid "Not ready yet"
+msgstr "غير جاهزة بعد"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.machine_file_search
+msgid "Not taken yet"
+msgstr "لم يؤخذ بعد"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "Nothing waits for a decision on this piece."
+msgstr "لا قرار مطلوب لهذه القطعة."
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__name
+msgid "Number"
+msgstr "الرقم"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__message_needaction_counter model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__message_needaction_counter model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__message_has_error_counter model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__message_has_error_counter model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_certificate__message_needaction_counter model:ir.model.fields,help:jakh_steel.field_jakh_steel_list__message_needaction_counter model:ir.model.fields,help:jakh_steel.field_jakh_steel_load__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_certificate__message_has_error_counter model:ir.model.fields,help:jakh_steel.field_jakh_steel_list__message_has_error_counter model:ir.model.fields,help:jakh_steel.field_jakh_steel_load__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_estimate__steel_takeoff_count
+msgid "Number of steel takeoffs"
+msgstr "عدد مرات حصر الفولاذ"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__condition
+msgid "On arrival"
+msgstr "عند الوصول"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_piece__stage__site model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_step__before__site model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_step__stage__site
+msgid "On site"
+msgstr "في الموقع"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_search
+msgid "On site or erected"
+msgstr "في الموقع أو مركّبة"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_load__state__left
+msgid "On the road"
+msgstr "في الطريق"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_piece__stage__loaded model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_step__before__loaded model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_step__stage__loaded
+msgid "On the truck"
+msgstr "على الشاحنة"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "One list holds up to %s pieces. Export the project in parts."
+msgstr "تتسع القائمة الواحدة لعدد %s قطعة. صدّر المشروع على أجزاء."
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_price__profile
+msgid "One section (IPE300), a family (IPE, UB, PL, SHS), or empty for every section. The closest match is used."
+msgstr "مقطع واحد (IPE300) أو عائلة (IPE أو UB أو PL أو SHS) أو فارغ لكل المقاطع. يُستخدم أقرب سعر مطابق."
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_takeoff_row__width_mm
+msgid "Only for a plate whose name gives just its thickness."
+msgstr "فقط للوح لا يذكر اسمه إلا السماكة."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0
+msgid "Open this piece"
+msgstr "فتح هذه القطعة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__steps_bom_id
+msgid "Operations like"
+msgstr "العمليات مثل"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_certificate__kind__other
+msgid "Other"
+msgstr "غير ذلك"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/price.py:0
+msgid "Paint or galvanising"
+msgstr "الطلاء أو الجلفنة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__paint_price
+msgid "Paint or galvanising, for one m²"
+msgstr "الطلاء أو الجلفنة للمتر المربع"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_piece__stage__finished model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_step__before__finished model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_step__stage__finished model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
+msgid "Painted or galvanised"
+msgstr "تم الطلاء أو الجلفنة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__name
+msgid "Part mark"
+msgstr "علامة القطعة الداخلية"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0 model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__part_ids
+msgid "Parts"
+msgstr "القطع الداخلية"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__list_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__list_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__list_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__list_id model_terms:ir.ui.view,arch_db:jakh_steel.list_search model_terms:ir.ui.view,arch_db:jakh_steel.mark_search
+msgid "Parts list"
+msgstr "قائمة القطع"
+
+#. module: jakh_steel
+#: model:ir.ui.menu,name:jakh_steel.menu_lists
+msgid "Parts lists"
+msgstr "قوائم القطع"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__part_ids model_terms:ir.ui.view,arch_db:jakh_steel.mark_form
+msgid "Parts of one piece"
+msgstr "أجزاء القطعة الواحدة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__without_file
+msgid "Parts without a machine file"
+msgstr "قطع داخلية بلا ملف آلة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__unweighed
+msgid "Parts without a weight"
+msgstr "قطع داخلية بلا وزن"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0 model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__phase model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__phase model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet model_terms:ir.ui.view,arch_db:jakh_steel.mark_search model_terms:ir.ui.view,arch_db:jakh_steel.piece_label model_terms:ir.ui.view,arch_db:jakh_steel.piece_search
+msgid "Phase"
+msgstr "المرحلة الإنشائية"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__piece_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_step__piece_id model_terms:ir.ui.view,arch_db:jakh_steel.load_search model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet
+msgid "Piece"
+msgstr "القطعة"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_steel_load_line
+msgid "Piece on a truck"
+msgstr "قطعة على شاحنة"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0 model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__piece_ids model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__line_ids model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__quantity model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__quantity model:ir.ui.menu,name:jakh_steel.menu_pieces model_terms:ir.ui.view,arch_db:jakh_steel.list_form model_terms:ir.ui.view,arch_db:jakh_steel.list_list model_terms:ir.ui.view,arch_db:jakh_steel.mark_form model_terms:ir.ui.view,arch_db:jakh_steel.mark_list
+msgid "Pieces"
+msgstr "القطع"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "Pieces are made when the parts list goes to the workshop."
+msgstr "تُنشأ القطع عند إرسال قائمة القطع إلى الورشة."
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__piece_ids
+msgid "Pieces made"
+msgstr "القطع المصنوعة"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0 model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__piece_count
+msgid "Pieces on the list"
+msgstr "عدد القطع في القائمة"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0 model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__changed_count
+msgid "Pieces to decide after a revision"
+msgstr "قطع تنتظر قراراً بعد المراجعة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__assembly_count
+msgid "Pieces to deliver"
+msgstr "القطع المطلوب تسليمها"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__guid
+msgid "Place in the 3D model"
+msgstr "المكان في النموذج ثلاثي الأبعاد"
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_loads
+msgid "Plan a truck, scan each piece onto it, and scan the pieces again at the site. Missing and damaged pieces show at once."
+msgstr "خطط الشاحنة وامسح كل قطعة عند تحميلها ثم امسح القطع مرة أخرى في الموقع. تظهر القطع المفقودة والتالفة فوراً."
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_load__state__draft
+msgid "Planned"
+msgstr "مخطط"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__planned_on
+msgid "Planned for"
+msgstr "موعد الشاحنة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__planned_kg
+msgid "Planned weight (kg)"
+msgstr "الوزن المخطط (كغ)"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_part__kind__sheet model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_section__kind__sheet
+msgid "Plate"
+msgstr "لوح"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "Press this only when nothing is left on the truck. Pieces that were not scanned are then recorded as missing."
+msgstr "اضغط هذا الزر فقط عندما لا يبقى شيء على الشاحنة. تُسجل القطع التي لم تُمسح مفقودة."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.load_form
+msgid "Print"
+msgstr "طباعة"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_list
+msgid "Print labels"
+msgstr "طباعة الملصقات"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
+msgid "Print the label"
+msgstr "طباعة الملصق"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_product_template
+msgid "Product"
+msgstr "المنتج"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0 model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__project_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__project_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__project_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__project_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__project_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__project_id model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__project_id model_terms:ir.ui.view,arch_db:jakh_steel.list_search model_terms:ir.ui.view,arch_db:jakh_steel.load_search model_terms:ir.ui.view,arch_db:jakh_steel.piece_search
+msgid "Project"
+msgstr "المشروع"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.takeoff_form
+msgid "Put the cost into the BOQ line"
+msgstr "وضع التكلفة في بند جدول الكميات"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet
+msgid "QR"
+msgstr "QR"
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_product_product__needs_certificate model:ir.model.fields,help:jakh_steel.field_product_template__needs_certificate model:ir.model.fields,help:jakh_steel.field_stock_lot__needs_certificate
+msgid "Quality cannot pass a finished lot while a heat of this material has no accepted certificate."
+msgstr "لا تستطيع الجودة إجازة دفعة منتهية ما دامت صبة من هذه المادة بلا شهادة مقبولة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/certificate.py:0
+msgid "Quality checks the certificate with its own button."
+msgstr "تفحص الجودة الشهادة بالزر الخاص بها."
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_piece__stage__passed model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_step__before__passed model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_step__stage__passed model_terms:ir.ui.view,arch_db:jakh_steel.piece_form model_terms:ir.ui.view,arch_db:jakh_steel.piece_list
+msgid "Quality passed"
+msgstr "اجتازت الجودة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__quantity
+msgid "Quantity in the file"
+msgstr "الكمية في الملف"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__rating_ids model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__rating_ids model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__read_by
+msgid "Read by"
+msgstr "قرأ الملف"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form model_terms:ir.ui.view,arch_db:jakh_steel.takeoff_form
+msgid "Read the file"
+msgstr "قراءة الملف"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "Read the file again"
+msgstr "قراءة الملف مرة أخرى"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Read the file first."
+msgstr "اقرأ الملف أولاً."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.takeoff_form
+msgid "Read the file? It replaces the rows below."
+msgstr "هل تريد قراءة الملف؟ يحل محل الأسطر الموجودة أدناه."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_search
+msgid "Ready to load"
+msgstr "جاهزة للتحميل"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.js:0
+msgid "Receive at the site"
+msgstr "استلام في الموقع"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "Receive the piece at the site first."
+msgstr "استلم القطعة في الموقع أولاً."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0 model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__arrived_count model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet
+msgid "Received"
+msgstr "مستلمة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__arrived_by model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__received_by
+msgid "Received by"
+msgstr "استلمه"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__arrived_on model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__received_on
+msgid "Received on"
+msgstr "تاريخ الاستلام"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.certificate_form
+msgid "Refuse"
+msgstr "رفض"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_certificate__state__refused
+msgid "Refused"
+msgstr "مرفوضة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__remark model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__note model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_step__note model_terms:ir.ui.view,arch_db:jakh_steel.certificate_form model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet
+msgid "Remarks"
+msgstr "ملاحظات"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_list__state__replaced
+msgid "Replaced"
+msgstr "مستبدلة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__replaces_id
+msgid "Replaces"
+msgstr "تحل محل"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__revision
+msgid "Revision"
+msgstr "المراجعة"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Row %(row)s has a part but no mark."
+msgstr "السطر %(row)s فيه قطعة بلا علامة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Row %(row)s: \"%(value)s\" is not a number."
+msgstr "السطر %(row)s: \"%(value)s\" ليس رقماً."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Row %(row)s: mark %(value)s is in the list twice."
+msgstr "السطر %(row)s: العلامة %(value)s مكررة في القائمة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Row %(row)s: part %(value)s has no length."
+msgstr "السطر %(row)s: القطعة %(value)s بلا طول."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Row %(row)s: part %(value)s has no profile."
+msgstr "السطر %(row)s: القطعة %(value)s بلا مقطع."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Row %(row)s: the quantity \"%(value)s\" is not a whole number."
+msgstr "السطر %(row)s: الكمية \"%(value)s\" ليست عدداً صحيحاً."
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__message_has_sms_error model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__message_has_sms_error model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "Save the files for the machine"
+msgstr "حفظ الملفات للآلة"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "Say what is damaged."
+msgstr "اكتب ما هو التلف."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "Scan a piece"
+msgstr "امسح قطعة"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.load_form
+msgid "Scan pieces"
+msgstr "مسح القطع"
+
+#. module: jakh_steel
+#. odoo-javascript
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0 code:addons/jakh_steel/models/parts_list.py:0 code:addons/jakh_steel/static/src/scan.xml:0 model:ir.actions.client,name:jakh_steel.action_scan model:ir.ui.menu,name:jakh_steel.menu_scan model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "Scan steel"
+msgstr "مسح الفولاذ"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/screen.py:0
+msgid "Scan the label of a steel piece, or type its number, for example B12/3."
+msgstr "امسح ملصق قطعة فولاذ أو اكتب رقمها، مثل B12/3."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "Scan the label, or type B12/3"
+msgstr "امسح الملصق أو اكتب B12/3"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "Scan the piece off the truck first."
+msgstr "أزل القطعة من الشاحنة بالمسح أولاً."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "Scan the piece to record a step."
+msgstr "امسح القطعة لتسجيل الخطوة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "Scan the pieces onto the truck first."
+msgstr "امسح القطع على الشاحنة أولاً."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "Scan the pieces to load or receive them."
+msgstr "امسح القطع لتحميلها أو استلامها."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "Scanned now"
+msgstr "مُسحت الآن"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__profile model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__profile model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__profile model_terms:ir.ui.view,arch_db:jakh_steel.machine_file_search model_terms:ir.ui.view,arch_db:jakh_steel.part_search
+msgid "Section"
+msgstr "المقطع"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/machine_file.py:0
+msgid "Section %(file)s, in the list %(list)s"
+msgstr "المقطع في الملف %(file)s، وفي القائمة %(list)s"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__profile
+msgid "Sections"
+msgstr "المقاطع"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__unpriced
+msgid "Sections without a price or weight"
+msgstr "مقاطع بلا سعر أو وزن"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Send the list to the workshop first."
+msgstr "أرسل القائمة إلى الورشة أولاً."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "Send to the workshop"
+msgstr "إرسال إلى الورشة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__left_by
+msgid "Sent by"
+msgstr "أرسله"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__shapes
+msgid "Shapes"
+msgstr "الأشكال"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__stock_width_mm
+msgid "Sheet width (mm)"
+msgstr "عرض اللوح (مم)"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0
+msgid "Show all"
+msgstr "عرض الكل"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__stage_on
+msgid "Since"
+msgstr "منذ"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Some parts have no weight yet. Read the notes on this list."
+msgstr "بعض القطع بلا وزن بعد. اقرأ الملاحظات في هذه القائمة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Somebody else checks the list and sends it to the workshop."
+msgstr "يراجع القائمة شخص آخر ويرسلها إلى الورشة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "Somebody who did not work on %s checks it."
+msgstr "يفحص القطعة %s شخص لم يعمل عليها."
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__source_name model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__source_name
+msgid "Source Name"
+msgstr "اسم الملف المصدر"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0 model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__stage model_terms:ir.ui.view,arch_db:jakh_steel.piece_search
+msgid "Stage"
+msgstr "المرحلة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__state model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__state model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__state model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__state model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__state
+msgid "Status"
+msgstr "الحالة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__estimate_state
+msgid "Status of the study"
+msgstr "حالة الدراسة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__state
+msgid "Status of the truck"
+msgstr "حالة الشاحنة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__row_ids
+msgid "Steel"
+msgstr "الفولاذ"
+
+#. module: jakh_steel
+#: model:ir.actions.act_window,name:jakh_steel.action_marks
+msgid "Steel assemblies"
+msgstr "تجميعات الفولاذ"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_steel_mark
+msgid "Steel assembly"
+msgstr "تجميعة فولاذ"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/price.py:0
+msgid "Steel cannot move to another takeoff."
+msgstr "لا يمكن نقل الفولاذ إلى حصر آخر."
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__grade model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__grade model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__grade model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__grade model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__grade model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__grade model_terms:ir.ui.view,arch_db:jakh_steel.part_search
+msgid "Steel grade"
+msgstr "رتبة الفولاذ"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_steel_takeoff_row
+msgid "Steel in a takeoff"
+msgstr "فولاذ ضمن الحصر"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.certificate_cover
+msgid "Steel lot"
+msgstr "دفعة الفولاذ"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__mill
+msgid "Steel maker"
+msgstr "صانع الفولاذ"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_steel_part
+msgid "Steel part"
+msgstr "قطعة فولاذ داخلية"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_steel_list
+msgid "Steel parts list"
+msgstr "قائمة قطع الفولاذ"
+
+#. module: jakh_steel
+#: model:ir.actions.act_window,name:jakh_steel.action_lists
+msgid "Steel parts lists"
+msgstr "قوائم قطع الفولاذ"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_steel_piece
+msgid "Steel piece"
+msgstr "قطعة فولاذ"
+
+#. module: jakh_steel
+#: model:ir.actions.report,name:jakh_steel.print_piece_labels
+msgid "Steel piece labels (QR)"
+msgstr "ملصقات قطع الفولاذ (QR)"
+
+#. module: jakh_steel
+#. odoo-javascript
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0 code:addons/jakh_steel/static/src/model.js:0 model:ir.actions.act_window,name:jakh_steel.action_pieces
+msgid "Steel pieces"
+msgstr "قطع الفولاذ"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_steel_price
+msgid "Steel price"
+msgstr "سعر الفولاذ"
+
+#. module: jakh_steel
+#: model:ir.actions.act_window,name:jakh_steel.action_prices model:ir.ui.menu,name:jakh_steel.menu_prices
+msgid "Steel prices"
+msgstr "أسعار الفولاذ"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_steel_screen
+msgid "Steel scanning and 3D progress"
+msgstr "مسح الفولاذ والتقدم ثلاثي الأبعاد"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_steel_section
+msgid "Steel section"
+msgstr "مقطع فولاذ"
+
+#. module: jakh_steel
+#: model:ir.actions.act_window,name:jakh_steel.action_sections model:ir.ui.menu,name:jakh_steel.menu_sections
+msgid "Steel sections"
+msgstr "مقاطع الفولاذ"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_steel_takeoff model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__takeoff_id
+msgid "Steel takeoff"
+msgstr "حصر الفولاذ"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/price.py:0 model:ir.actions.act_window,name:jakh_steel.action_takeoffs model:ir.model.fields,field_description:jakh_steel.field_jakh_estimate__steel_takeoff_ids model:ir.ui.menu,name:jakh_steel.menu_takeoffs model_terms:ir.ui.view,arch_db:jakh_steel.estimate_steel
+msgid "Steel takeoffs"
+msgstr "حصر الفولاذ"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__steel_price
+msgid "Steel, for one tonne"
+msgstr "الفولاذ للطن الواحد"
+
+#. module: jakh_steel
+#: model:ir.ui.menu,name:jakh_steel.menu_steel
+msgid "Steelwork"
+msgstr "أعمال الفولاذ"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_steel_step
+msgid "Step of a steel piece"
+msgstr "خطوة لقطعة فولاذ"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__product_id
+msgid "Stock material"
+msgstr "مادة المخزون"
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_certificates
+msgid "Store each certificate once, with the lots it covers. It then follows everything made from that steel."
+msgstr "احفظ كل شهادة مرة واحدة مع الدفعات التي تغطيها. بعدها تتبع كل ما يُصنع من ذلك الفولاذ."
+
+#. module: jakh_steel
+#: model:ir.module.module,summary:base.module_jakh_steel
+msgid "Structural steel from the drawing office to the site: parts lists from Excel, CSV or IFC, one record and label for each piece, machine files, mill certificates, truck loading lists, steel estimating and progress in 3D"
+msgstr "الفولاذ الإنشائي من مكتب الرسم إلى الموقع: قوائم القطع من Excel أو CSV أو IFC، وسجل وملصق لكل قطعة، وملفات الآلات، وشهادات المصنع، وقوائم تحميل الشاحنات، وتسعير الفولاذ، والتقدم ثلاثي الأبعاد"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__supplier_id model_terms:ir.ui.view,arch_db:jakh_steel.certificate_search
+msgid "Supplier"
+msgstr "المورد"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.takeoff_form
+msgid "Surface"
+msgstr "المساحة السطحية"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__total_surface model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__surface model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__total_surface
+msgid "Surface (m²)"
+msgstr "المساحة السطحية (م²)"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__metre_surface
+msgid "Surface (m²/m)"
+msgstr "المساحة السطحية (م²/م)"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__surface model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__surface
+msgid "Surface of one (m²)"
+msgstr "المساحة السطحية للواحدة (م²)"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__own_surface
+msgid "Surface to use (m²/m)"
+msgstr "المساحة السطحية المعتمدة (م²/م)"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "Take off"
+msgstr "إزالة"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "Take the 3D picture from this model"
+msgstr "أخذ الصورة ثلاثية الأبعاد من هذا النموذج"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "Take the pieces off the list before you change the project."
+msgstr "أزل القطع من القائمة قبل تغيير المشروع."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "Taken off %s"
+msgstr "أُزيلت من %s"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__estimate_id model_terms:ir.ui.view,arch_db:jakh_steel.takeoff_search
+msgid "Tender study"
+msgstr "دراسة مناقصة"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.js:0
+msgid "The 3D model could not be read."
+msgstr "تعذرت قراءة النموذج ثلاثي الأبعاد."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "The assembly of %s is not in the new list. It can only be dropped."
+msgstr "تجميعة القطعة %s ليست في القائمة الجديدة. لا يمكن إلا إسقاطها."
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_section__product_id
+msgid "The bar or sheet in the store that this section is cut from."
+msgstr "القضيب أو اللوح في المخزن الذي يُقص منه هذا المقطع."
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_mark__release_id model:ir.model.fields,help:jakh_steel.field_jakh_steel_piece__release_id
+msgid "The batch that makes this assembly. Its drawing, lots and inspections then belong to these pieces."
+msgstr "الإذن الذي يصنع هذه التجميعة. بعدها يتبع رسمه ودفعاته وفحوصه هذه القطع."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "The bill of materials of %s exists already."
+msgstr "قائمة مواد %s موجودة بالفعل."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "The cutting plans of this list exist already."
+msgstr "خطط القص لهذه القائمة موجودة بالفعل."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
+msgid "The drawing changed after work began on this piece. Somebody from the office decides whether it can be used."
+msgstr "تغير الرسم بعد بدء العمل على هذه القطعة. يقرر شخص من المكتب إن كان يمكن استخدامها."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "The drawing of %s changed after work began. The office decides first."
+msgstr "تغير رسم القطعة %s بعد بدء العمل. يقرر المكتب أولاً."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "The file holds no steel part."
+msgstr "لا يحتوي الملف على أي قطعة فولاذ."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "The file was read: %(marks)s assemblies, %(weight)s kg."
+msgstr "تمت قراءة الملف: %(marks)s تجميعات، %(weight)s كغ."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/piece.py:0
+msgid "The history of a piece is read-only."
+msgstr "سجل القطعة للقراءة فقط."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "The list went to the workshop."
+msgstr "أُرسلت القائمة إلى الورشة."
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_piece__lot_id
+msgid "The lot number of the production order that made this piece. Its mill certificates follow from it."
+msgstr "رقم دفعة أمر الإنتاج الذي صنع هذه القطعة. تتبعه شهادات المصنع الخاصة بها."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "The model file is damaged. Export it again."
+msgstr "ملف النموذج تالف. صدّره مرة أخرى."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "The next piece is damaged"
+msgstr "القطعة التالية تالفة"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "The parts list is filled in from its file."
+msgstr "تُملأ قائمة القطع من ملفها."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0
+msgid "The steel of the project in 3D. Arrow keys turn it, plus and minus change the distance. The table beside it holds the same facts."
+msgstr "فولاذ المشروع بأبعاد ثلاثية. تدوّره مفاتيح الأسهم، ويغيّر زائد وناقص المسافة. يعرض الجدول المجاور المعلومات نفسها."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.js:0
+msgid "The truck has left."
+msgstr "غادرت الشاحنة."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "The truck is empty"
+msgstr "الشاحنة فارغة"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.js:0
+msgid "The truck is received."
+msgstr "تم استلام الشاحنة."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0 model_terms:ir.ui.view,arch_db:jakh_steel.load_form
+msgid "The truck leaves"
+msgstr "غادرت الشاحنة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__limit_kg
+msgid "The truck may carry (kg)"
+msgstr "الوزن المسموح للشاحنة (كغ)"
+
+#. module: jakh_steel
+#: model_terms:ir.actions.act_window,help:jakh_steel.action_sections
+msgid "The usual European and British sections already have their weight. Add a row to tie a section to its bar or sheet in the store, or to enter a weight that is missing."
+msgstr "للمقاطع الأوروبية والبريطانية المعتادة أوزانها بالفعل. أضف سطراً لربط مقطع بالقضيب أو اللوح في المخزن، أو لإدخال وزن ناقص."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "The weight in the file differs from the section table for these parts: %s"
+msgstr "يختلف الوزن في الملف عن جدول المقاطع لهذه القطع: %s"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/machine_file.py:0
+msgid "These files could not be read and were left out: %s"
+msgstr "تعذرت قراءة هذه الملفات فاستُبعدت: %s"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/machine_file.py:0
+msgid "These files do not fit the parts list: %s"
+msgstr "هذه الملفات لا تطابق قائمة القطع: %s"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/certificate.py:0
+msgid "These heats have no accepted mill certificate yet: %s"
+msgstr "لا توجد بعد شهادة مصنع مقبولة لهذه الصبات: %s"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "These marks are already in another list of this project: %s. Choose the list that this one replaces."
+msgstr "هذه العلامات موجودة بالفعل في قائمة أخرى من هذا المشروع: %s. اختر القائمة التي تحل هذه محلها."
+
+#. module: jakh_steel
+#: model:ir.model.constraint,message:jakh_steel.constraint_jakh_steel_takeoff_once
+msgid "This BOQ line has a steel takeoff already."
+msgstr "لهذا البند حصر فولاذ بالفعل."
+
+#. module: jakh_steel
+#: model:ir.model.constraint,message:jakh_steel.constraint_jakh_steel_mark_once
+msgid "This assembly is in the list already."
+msgstr "هذه التجميعة موجودة في القائمة بالفعل."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/certificate.py:0
+msgid "This certificate is accepted. Quality reopens it before anything changes."
+msgstr "هذه الشهادة مقبولة. تعيد الجودة فتحها قبل أي تغيير."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0
+msgid "This device cannot show 3D pictures. The table holds the same progress."
+msgstr "لا يستطيع هذا الجهاز عرض الصور ثلاثية الأبعاد. يعرض الجدول التقدم نفسه."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "This file has too many rows. Export the project in parts."
+msgstr "في هذا الملف أسطر كثيرة جداً. صدّر المشروع على أجزاء."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "This file is too large. Export the project in parts."
+msgstr "هذا الملف كبير جداً. صدّر المشروع على أجزاء."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "This is not a file that can be read here. Use Excel (.xlsx), CSV or IFC."
+msgstr "لا يمكن قراءة هذا الملف هنا. استخدم Excel (.xlsx) أو CSV أو IFC."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/screen.py:0
+msgid "This label is not known here, or you may not open it."
+msgstr "هذا الملصق غير معروف هنا، أو لا يمكنك فتحه."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "This list is in the workshop. Make a new revision instead."
+msgstr "هذه القائمة في الورشة. أنشئ مراجعة جديدة بدلاً من ذلك."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/machine_file.py:0
+msgid "This list is not in the workshop, or a newer one replaced it. Do not cut from it."
+msgstr "هذه القائمة ليست في الورشة أو حلت محلها قائمة أحدث. لا تقص منها."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/machine_file.py:0
+msgid "This mark is not in the parts list"
+msgstr "هذه العلامة ليست في قائمة القطع"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "This model has too many parts. Export it in parts."
+msgstr "في هذا النموذج قطع كثيرة جداً. صدّره على أجزاء."
+
+#. module: jakh_steel
+#: model:ir.model.constraint,message:jakh_steel.constraint_jakh_steel_machine_file_once
+msgid "This part has a machine file already."
+msgstr "لهذه القطعة ملف آلة بالفعل."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
+msgid "This piece is no longer in the parts list."
+msgstr "لم تعد هذه القطعة في قائمة القطع."
+
+#. module: jakh_steel
+#: model:ir.model.constraint,message:jakh_steel.constraint_jakh_steel_load_line_once
+msgid "This piece is on the list already."
+msgstr "هذه القطعة في القائمة بالفعل."
+
+#. module: jakh_steel
+#: model:ir.model.constraint,message:jakh_steel.constraint_jakh_steel_piece_once
+msgid "This piece number is used already."
+msgstr "رقم هذه القطعة مستخدم بالفعل."
+
+#. module: jakh_steel
+#: model:ir.model.constraint,message:jakh_steel.constraint_jakh_steel_section_once
+msgid "This section and grade are in the list already."
+msgstr "هذا المقطع وهذه الرتبة موجودان في القائمة بالفعل."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.js:0
+msgid "This step could not be recorded."
+msgstr "تعذر تسجيل هذه الخطوة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/certificate.py:0 code:addons/jakh_steel/models/load.py:0 code:addons/jakh_steel/models/parts_list.py:0 code:addons/jakh_steel/models/screen.py:0
+msgid "This step does not fit the current stage. Refresh the page."
+msgstr "لا تناسب هذه الخطوة المرحلة الحالية. حدّث الصفحة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/load.py:0
+msgid "This truck has left. Its list stays as it is."
+msgstr "غادرت هذه الشاحنة. تبقى قائمتها كما هي."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/machine_file.py:0
+msgid "This zip cannot be opened. Make it again, without a password."
+msgstr "لا يمكن فتح ملف zip هذا. أنشئه من جديد بلا كلمة مرور."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/machine_file.py:0
+msgid "This zip holds too many files. Divide it."
+msgstr "يحتوي ملف zip هذا على ملفات كثيرة جداً. قسّمه."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/machine_file.py:0
+msgid "This zip is too large. Divide it."
+msgstr "ملف zip هذا كبير جداً. قسّمه."
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_step__stage
+msgid "To"
+msgstr "إلى"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__weight_to
+msgid "To (kg/m)"
+msgstr "إلى (كغ/م)"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__notes model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_certificate__state__new model:ir.model.fields.selection,name:jakh_steel.selection__stock_lot__certificate_state__new model_terms:ir.ui.view,arch_db:jakh_steel.certificate_search
+msgid "To check"
+msgstr "للمراجعة"
+
+#. module: jakh_steel
+#: model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_piece__stage__planned model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_step__before__planned model:ir.model.fields.selection,name:jakh_steel.selection__jakh_steel_step__stage__planned
+msgid "To make"
+msgstr "مطلوب صنعها"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0
+msgid "Tonnes"
+msgstr "أطنان"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/price.py:0
+msgid "Transport to the site"
+msgstr "النقل إلى الموقع"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__transport_price
+msgid "Transport, for one tonne"
+msgstr "النقل للطن الواحد"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "Truck"
+msgstr "الشاحنة"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0 model:ir.actions.report,name:jakh_steel.print_load model:ir.model,name:jakh_steel.model_jakh_steel_load model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__load_id
+msgid "Truck loading list"
+msgstr "قائمة تحميل الشاحنة"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet
+msgid "Truck loading list ·"
+msgstr "قائمة تحميل الشاحنة ·"
+
+#. module: jakh_steel
+#: model:ir.actions.act_window,name:jakh_steel.action_loads model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__load_line_ids model:ir.ui.menu,name:jakh_steel.menu_loads
+msgid "Truck loading lists"
+msgstr "قوائم تحميل الشاحنات"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__truck
+msgid "Truck number"
+msgstr "رقم الشاحنة"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet
+msgid "Truck:"
+msgstr "الشاحنة:"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
+msgid "Trucks"
+msgstr "الشاحنات"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__kind model_terms:ir.ui.view,arch_db:jakh_steel.certificate_cover
+msgid "Type"
+msgstr "النوع"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__unweighed
+msgid "Unweighed"
+msgstr "بلا وزن"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
+msgid "Use it"
+msgstr "استخدامها"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "Use the camera"
+msgstr "استخدام الكاميرا"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_list
+msgid "Use them"
+msgstr "استخدام القطع"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_list
+msgid "Use these pieces as they are? The office has compared them with the current drawing."
+msgstr "هل تريد استخدام هذه القطع كما هي؟ قارنها المكتب بالرسم الحالي."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
+msgid "Use this piece as it is? The office has compared it with the current drawing."
+msgstr "هل تريد استخدام هذه القطعة كما هي؟ قارنها المكتب بالرسم الحالي."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "Waiting"
+msgstr "قيد الانتظار"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.js:0 model_terms:ir.ui.view,arch_db:jakh_steel.piece_search
+msgid "Waiting for a decision"
+msgstr "بانتظار القرار"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__waste_percent
+msgid "Waste (%)"
+msgstr "الهدر (%)"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0 model_terms:ir.ui.view,arch_db:jakh_steel.list_list model_terms:ir.ui.view,arch_db:jakh_steel.load_form model_terms:ir.ui.view,arch_db:jakh_steel.load_list model_terms:ir.ui.view,arch_db:jakh_steel.piece_list model_terms:ir.ui.view,arch_db:jakh_steel.takeoff_form model_terms:ir.ui.view,arch_db:jakh_steel.takeoff_list
+msgid "Weight"
+msgstr "الوزن"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__total_weight model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load_line__weight model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__weight model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__weight model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__total_weight model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet
+msgid "Weight (kg)"
+msgstr "الوزن (كغ)"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__metre_weight
+msgid "Weight (kg/m)"
+msgstr "الوزن (كغ/م)"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_mark__weight model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__weight model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__unit_weight
+msgid "Weight of one (kg)"
+msgstr "وزن الواحدة (كغ)"
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_takeoff_row__own_weight
+msgid "Weight of one piece. Enter it only when none is calculated."
+msgstr "وزن القطعة الواحدة. أدخله فقط إذا لم يُحسب وزن."
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__own_weight
+msgid "Weight to use (kg)"
+msgstr "الوزن المعتمد (كغ)"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_section__own_weight
+msgid "Weight to use (kg/m)"
+msgstr "الوزن المعتمد (كغ/م)"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "What are you doing?"
+msgstr "ماذا تفعل؟"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "What is damaged"
+msgstr "ما هو التلف"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__problem
+msgid "What is wrong"
+msgstr "ما المشكلة"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.price_form
+msgid "What it costs"
+msgstr "ما هي التكلفة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__title
+msgid "What it covers"
+msgstr "ماذا يشمل"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_step__done_on
+msgid "When"
+msgstr "متى"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.price_form
+msgid "Which steel"
+msgstr "أي فولاذ"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_machine_file__problem
+msgid "Why it does not fit"
+msgstr "سبب عدم المطابقة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_part__width_mm model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff_row__width_mm
+msgid "Width (mm)"
+msgstr "العرض (مم)"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.mark_search
+msgid "Without a fabrication release"
+msgstr "بلا إذن تصنيع"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.section_search
+msgid "Without a stock material"
+msgstr "بلا مادة مخزون"
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Work on this list has begun. Make a new revision instead."
+msgstr "بدأ العمل على هذه القائمة. أنشئ مراجعة جديدة بدلاً من ذلك."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/price.py:0 model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_takeoff__hours
+msgid "Workshop hours"
+msgstr "ساعات الورشة"
+
+#. module: jakh_steel
+#: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_price__hours
+msgid "Workshop hours for one tonne"
+msgstr "ساعات الورشة للطن الواحد"
+
+#. module: jakh_steel
+#: model:ir.model,name:jakh_steel.model_jakh_workshop_screen
+msgid "Workshop screen"
+msgstr "شاشة الورشة"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.js:0
+msgid "Workshop step"
+msgstr "خطوة في الورشة"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "Your role does not record steps of steel pieces."
+msgstr "وظيفتك لا تسجل خطوات قطع الفولاذ."
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_load__limit_kg
+msgid "Zero: no limit is checked."
+msgstr "صفر: لا يُفحص أي حد."
+
+#. module: jakh_steel
+#: model:ir.model.fields,help:jakh_steel.field_jakh_steel_price__weight_to
+msgid "Zero: no upper limit."
+msgstr "صفر: لا يوجد حد أعلى."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0 code:addons/jakh_steel/static/src/scan.xml:0 model_terms:ir.ui.view,arch_db:jakh_steel.piece_label
+msgid "kg"
+msgstr "كغ"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "machine files do not fit this list. They are not handed out."
+msgstr "ملفات آلات لا تطابق هذه القائمة، ولا تُسلَّم."
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/scan.xml:0
+msgid "mm"
+msgstr "مم"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "pieces changed after work began."
+msgstr "قطع تغيرت بعد بدء العمل."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.load_form
+msgid "pieces were missing or damaged on arrival."
+msgstr "قطع كانت مفقودة أو تالفة عند الوصول."
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet
+msgid "· Deliver to:"
+msgstr "· التسليم إلى:"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet
+msgid "· Driver:"
+msgstr "· السائق:"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet
+msgid "· Left on:"
+msgstr "· وقت المغادرة:"
+
+#. module: jakh_steel
+#. odoo-javascript
+#: code:addons/jakh_steel/static/src/model.xml:0
+msgid "· Waiting for a decision"
+msgstr "· بانتظار القرار"

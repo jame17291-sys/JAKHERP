@@ -95,6 +95,7 @@ jobs:
           node tests/test_locked_files_frontend.mjs
           node tests/test_my_team_frontend.mjs
           node tests/test_workshop_screen_frontend.mjs
+          node tests/test_steel_frontend.mjs
           node tests/test_project_overview_frontend.mjs
           node tests/test_project_workspace_frontend.mjs
           node tests/test_report_hub_frontend.mjs
@@ -432,7 +433,7 @@ jobs:
           modules = ','.join(json.loads(Path('deploy/runtime-modules.json').read_text())['installedModules'])
           subprocess.run([sys.executable, '-B', 'scripts/native_staging.py', 'install', '--root', 'work/ci', '--customer', 'a', '--modules', modules], check=True)
           PY
-          python -B scripts/native_staging.py test --root work/ci --customer a --modules jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer,jakh_resources,jakh_portal,jakh_mcp,jakh_meeting,jakh_health,jakh_assistant,jakh_manufacturing,jakh_einvoice,jakh_ai
+          python -B scripts/native_staging.py test --root work/ci --customer a --modules jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer,jakh_resources,jakh_portal,jakh_mcp,jakh_meeting,jakh_health,jakh_assistant,jakh_manufacturing,jakh_einvoice,jakh_steel,jakh_ai
       - name: Show failing native tests (error records only, synthetic secrets redacted)
         if: failure()
         run: |

@@ -1,0 +1,63 @@
+<odoo>
+  <record id="piece_form" model="ir.ui.view">
+    <field name="name">jakh.steel.piece.form</field><field name="model">jakh.steel.piece</field>
+    <field name="arch" type="xml">
+      <form create="0" delete="0" duplicate="0">
+        <header>
+          <button name="action_cut" type="object" string="Cut" invisible="state != 'live' or stage != 'planned'" groups="mrp.group_mrp_user,jakh_core.group_manager"/>
+          <button name="action_made" type="object" string="Assembled and welded" invisible="state != 'live' or stage not in ('planned', 'cut')" groups="mrp.group_mrp_user,jakh_core.group_manager"/>
+          <button name="action_finished" type="object" string="Painted or galvanised" invisible="state != 'live' or stage not in ('planned', 'cut', 'made')" groups="mrp.group_mrp_user,jakh_core.group_manager"/>
+          <button name="action_pass" type="object" string="Quality passed" class="btn-primary" invisible="state != 'live' or stage not in ('cut', 'made', 'finished')" groups="jakh_core.group_quality"/>
+          <button name="action_erected" type="object" string="Erected" class="btn-primary" invisible="state != 'live' or stage != 'site'" groups="jakh_core.group_project_manager,jakh_core.group_manager"/>
+          <button name="action_keep" type="object" string="Use it" class="btn-primary" invisible="state not in ('changed', 'hold')" groups="jakh_core.group_manager,jakh_core.group_technical" confirm="Use this piece as it is? The office has compared it with the current drawing."/>
+          <button name="action_drop" type="object" string="Drop it" invisible="state not in ('changed', 'hold')" groups="jakh_core.group_manager,jakh_core.group_technical" confirm="Drop this piece? A new one is planned when the list needs it."/>
+          <button name="action_return" type="object" string="Back in the workshop" invisible="stage not in ('loaded', 'site') or state not in ('live', 'hold')" groups="jakh_core.group_storekeeper,jakh_manufacturing.group_production,jakh_core.group_manager,jakh_core.group_quality"/>
+          <button name="action_back" type="object" string="Correct the last step" invisible="stage not in ('cut', 'made', 'finished', 'passed', 'erected') or state == 'cancelled'" groups="jakh_core.group_manager,jakh_core.group_technical,jakh_core.group_quality,jakh_manufacturing.group_production"/>
+          <button name="action_print_labels" type="object" string="Print the label" invisible="state == 'cancelled'"/>
+          <field name="stage" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="alert alert-danger" role="alert" invisible="state != 'changed'">The drawing changed after work began on this piece. Somebody from the office decides whether it can be used.</div>
+          <div class="alert alert-danger" role="alert" invisible="state != 'hold'"><field name="problem"/></div>
+          <div class="alert alert-secondary" role="alert" invisible="state != 'cancelled'">This piece is no longer in the parts list.</div>
+          <div class="oe_title"><h1><field name="name"/></h1></div>
+          <group>
+            <group><field name="mark_id"/><field name="list_id"/><field name="project_id"/><field name="phase" invisible="not phase"/></group>
+            <group><field name="state" invisible="1"/><field name="weight"/><field name="stage_on"/><field name="release_id" invisible="not release_id"/><field name="lot_choice_ids" invisible="1"/>
+              <field name="lot_id" invisible="not release_id" readonly="stage not in ('planned', 'cut', 'made', 'finished')" domain="[('id', 'in', lot_choice_ids)]" options="{'no_create': True}"/></group>
+          </group>
+          <notebook><page string="History" name="history"><field name="step_ids" readonly="1"><list><field name="done_on"/><field name="before"/><field name="stage"/><field name="user_id"/><field name="note"/></list></field></page>
+            <page string="Trucks" name="trucks" invisible="not load_line_ids"><field name="load_line_ids" readonly="1"><list><field name="load_id"/><field name="loaded_on"/><field name="received_on"/><field name="condition"/><field name="note"/></list></field></page></notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="piece_list" model="ir.ui.view">
+    <field name="name">jakh.steel.piece.list</field><field name="model">jakh.steel.piece</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0" decoration-danger="state in ('changed', 'hold')" decoration-muted="state == 'cancelled'">
+        <header><button name="action_print_labels" type="object" string="Print labels"/><button name="action_pass" type="object" string="Quality passed" groups="jakh_core.group_quality"/><button name="action_keep" type="object" string="Use them" groups="jakh_core.group_manager,jakh_core.group_technical" confirm="Use these pieces as they are? The office has compared them with the current drawing."/><button name="action_drop" type="object" string="Drop them" groups="jakh_core.group_manager,jakh_core.group_technical" confirm="Drop these pieces? New ones are planned when the list needs them."/></header>
+        <field name="name"/><field name="mark_id" optional="hide"/><field name="project_id" optional="show"/><field name="phase" optional="show"/><field name="weight" sum="Weight"/><field name="stage" widget="badge" decoration-success="stage in ('passed', 'loaded', 'site', 'erected')" decoration-info="stage in ('cut', 'made', 'finished')"/><field name="stage_on"/><field name="state" optional="show"/><field name="problem" optional="show"/><field name="release_id" optional="hide"/><field name="lot_id" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="piece_search" model="ir.ui.view">
+    <field name="name">jakh.steel.piece.search</field><field name="model">jakh.steel.piece</field>
+    <field name="arch" type="xml">
+      <search><field name="name"/><field name="project_id"/><field name="list_id"/><field name="phase"/><field name="lot_id"/>
+        <filter name="current" string="Current pieces" domain="[('state', '!=', 'cancelled')]"/><filter name="decide" string="Waiting for a decision" domain="[('state', 'in', ('changed', 'hold'))]"/><separator/>
+        <filter name="open" string="Not ready yet" domain="[('stage', 'in', ('planned', 'cut', 'made', 'finished'))]"/><filter name="ready" string="Ready to load" domain="[('stage', '=', 'passed')]"/><filter name="site" string="On site or erected" domain="[('stage', 'in', ('site', 'erected'))]"/><separator/>
+        <filter name="by_stage" string="Stage" context="{'group_by': 'stage'}"/><filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="by_phase" string="Phase" context="{'group_by': 'phase'}"/><filter name="by_mark" string="Assembly" context="{'group_by': 'mark_id'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="piece_pivot" model="ir.ui.view">
+    <field name="name">jakh.steel.piece.pivot</field><field name="model">jakh.steel.piece</field>
+    <field name="arch" type="xml"><pivot><field name="project_id" type="row"/><field name="phase" type="row"/><field name="stage" type="col"/><field name="weight" type="measure"/></pivot></field>
+  </record>
+  <record id="action_pieces" model="ir.actions.act_window">
+    <field name="name">Steel pieces</field><field name="res_model">jakh.steel.piece</field><field name="view_mode">list,form,pivot</field><field name="context">{'search_default_current': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No steel piece yet</p><p>Each piece gets its record and label when its parts list goes to the workshop.</p></field>
+  </record>
+  <menuitem id="menu_pieces" name="Pieces" parent="menu_steel" action="action_pieces" sequence="17" groups="jakh_manufacturing.group_viewer,mrp.group_mrp_user"/>
+</odoo>

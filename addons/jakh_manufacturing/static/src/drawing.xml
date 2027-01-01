@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="jakh_manufacturing.WorkshopDrawing">
+    <section t-if="this.props.files.length" class="jakh-workshop-card jakh-workshop-drawing">
+      <h2>Drawing</h2>
+      <p t-if="this.props.notice" class="alert alert-danger" role="alert" t-out="this.props.notice"/>
+      <div class="jakh-workshop-buttons">
+        <t t-foreach="this.props.files" t-as="file" t-key="file.id">
+          <a t-if="file.kind === 'file'" class="btn btn-lg btn-outline-secondary" t-att-href="file.url">Save <bdi t-out="file.name"/></a>
+          <button t-else="" type="button" class="btn btn-lg btn-outline-primary" t-att-class="{ active: this.state.open === file.id }" t-att-aria-expanded="this.state.open === file.id ? 'true' : 'false'" t-on-click="() => this.toggle(file)"><bdi t-out="file.name"/></button>
+        </t>
+      </div>
+      <t t-if="this.shown">
+        <div class="jakh-workshop-sheet">
+          <iframe t-if="this.shown.kind === 'pdf'" t-att-src="this.source(this.shown)" t-att-title="this.shown.name"/>
+          <img t-else="" t-att-src="this.source(this.shown)" t-att-alt="this.shown.name"/>
+        </div>
+        <a class="btn btn-outline-secondary" target="_blank" rel="noopener" t-att-href="this.source(this.shown)">Open on the full screen</a>
+      </t>
+    </section>
+  </t>
+  <t t-inherit="jakh_manufacturing.WorkshopScreen" t-inherit-mode="extension">
+    <xpath expr="//section[@t-if=&quot;work.check.state !== 'none'&quot;]" position="before">
+      <JakhWorkshopDrawing files="work.drawing_files" notice="work.drawing_notice"/>
+    </xpath>
+  </t>
+</templates>

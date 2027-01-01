@@ -18,6 +18,7 @@ export const MODULE_ICONS = Object.freeze({
     "jakh_operations": "contract",
     "jakh_portal": "forum",
     "jakh_resources": "badge",
+    "jakh_steel": "factory",
     "jakh_workflow": "rocket_launch"
 });
 export const NATIVE_ICONS = Object.freeze({

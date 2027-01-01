@@ -14,13 +14,13 @@ KINDS = {
     'lot': 'stock.lot', 'order': 'mrp.production', 'work': 'mrp.workorder', 'centre': 'mrp.workcenter', 'tool': 'jakh.fabrication.tool',
     'place': 'stock.location', 'batch': 'jakh.fabrication.release',
 }
-PATTERN = re.compile(r'/jakh/scan/(%s)/(\d+)/?$' % '|'.join(KINDS))
+PATTERN = re.compile(r'/jakh/scan/([a-z]+)/(\d+)/?$')
 
 
 def read_code(env, text):
     """The record behind a scanned label, when this person may read it."""
     match = PATTERN.search((text or '').strip().split('?')[0])
-    if not match:
+    if not match or KINDS.get(match[1]) not in env:  # Another addon may add its own kind, such as a steel piece.
         return None
     record = env[KINDS[match[1]]].browse(int(match[2])).exists()
     return record if record and record.has_access('read') else None

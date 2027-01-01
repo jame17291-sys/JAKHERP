@@ -1,0 +1,86 @@
+id,name,model_id,group_id/id,operation,domain
+list_viewer,Parts lists for viewer,jakh.steel.list,jakh_manufacturing.group_viewer,r,
+list_operator,Parts lists for operator,jakh.steel.list,mrp.group_mrp_user,r,
+list_production,Parts lists for production,jakh.steel.list,jakh_manufacturing.group_production,crud,
+list_technical,Parts lists for technical,jakh.steel.list,jakh_core.group_technical,crud,
+list_manager,Parts lists for manager,jakh.steel.list,jakh_core.group_manager,crud,
+list_scope,Parts lists scope,jakh.steel.list,,crud,"[('company_id', 'in', company_ids), ('project_id', 'access', 'read')]"
+list_readonly,Read-only staff change no parts lists,jakh.steel.list,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+mark_viewer,Steel assemblies for viewer,jakh.steel.mark,jakh_manufacturing.group_viewer,r,
+mark_operator,Steel assemblies for operator,jakh.steel.mark,mrp.group_mrp_user,r,
+mark_production,Steel assemblies for production,jakh.steel.mark,jakh_manufacturing.group_production,ru,
+mark_technical,Steel assemblies for technical,jakh.steel.mark,jakh_core.group_technical,ru,
+mark_manager,Steel assemblies for manager,jakh.steel.mark,jakh_core.group_manager,ru,
+mark_scope,Steel assemblies scope,jakh.steel.mark,,crud,"[('company_id', 'in', company_ids), ('project_id', 'access', 'read')]"
+mark_readonly,Read-only staff change no steel assemblies,jakh.steel.mark,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+part_viewer,Steel parts for viewer,jakh.steel.part,jakh_manufacturing.group_viewer,r,
+part_operator,Steel parts for operator,jakh.steel.part,mrp.group_mrp_user,r,
+part_scope,Steel parts scope,jakh.steel.part,,crud,"[('company_id', 'in', company_ids), ('project_id', 'access', 'read')]"
+part_readonly,Read-only staff change no steel parts,jakh.steel.part,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+piece_viewer,Steel pieces for viewer,jakh.steel.piece,jakh_manufacturing.group_viewer,r,
+piece_operator,Steel pieces for operator,jakh.steel.piece,mrp.group_mrp_user,r,
+piece_production,Steel pieces for production,jakh.steel.piece,jakh_manufacturing.group_production,ru,
+piece_technical,Steel pieces for technical,jakh.steel.piece,jakh_core.group_technical,ru,
+piece_manager,Steel pieces for manager,jakh.steel.piece,jakh_core.group_manager,ru,
+piece_quality,Steel pieces for quality,jakh.steel.piece,jakh_core.group_quality,ru,
+piece_scope,Steel pieces scope,jakh.steel.piece,,crud,"[('company_id', 'in', company_ids), ('project_id', 'access', 'read')]"
+piece_readonly,Read-only staff change no steel pieces,jakh.steel.piece,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+step_viewer,Steps of steel pieces for viewer,jakh.steel.step,jakh_manufacturing.group_viewer,r,
+step_operator,Steps of steel pieces for operator,jakh.steel.step,mrp.group_mrp_user,r,
+step_scope,Steps of steel pieces scope,jakh.steel.step,,crud,"[('company_id', 'in', company_ids), ('piece_id', 'access', 'read')]"
+step_readonly,Read-only staff change no steps of steel pieces,jakh.steel.step,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+machine_file_viewer,Machine files for viewer,jakh.steel.machine.file,jakh_manufacturing.group_viewer,r,
+machine_file_operator,Machine files for operator,jakh.steel.machine.file,mrp.group_mrp_user,r,
+machine_file_production,Machine files for production,jakh.steel.machine.file,jakh_manufacturing.group_production,rd,
+machine_file_technical,Machine files for technical,jakh.steel.machine.file,jakh_core.group_technical,rd,
+machine_file_manager,Machine files for manager,jakh.steel.machine.file,jakh_core.group_manager,rd,
+machine_file_scope,Machine files scope,jakh.steel.machine.file,,crud,"[('company_id', 'in', company_ids), ('project_id', 'access', 'read')]"
+machine_file_readonly,Read-only staff change no machine files,jakh.steel.machine.file,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+certificate_viewer,Mill certificates for viewer,jakh.steel.certificate,jakh_manufacturing.group_viewer,r,
+certificate_store,Mill certificates for store,jakh.steel.certificate,jakh_core.group_storekeeper,crud,
+certificate_quality,Mill certificates for quality,jakh.steel.certificate,jakh_core.group_quality,crud,
+certificate_procurement,Mill certificates for procurement,jakh.steel.certificate,jakh_core.group_procurement,crud,
+certificate_manager,Mill certificates for manager,jakh.steel.certificate,jakh_core.group_manager,crud,
+certificate_scope,Mill certificates scope,jakh.steel.certificate,,crud,"[('company_id', 'in', company_ids)]"
+certificate_readonly,Read-only staff change no mill certificates,jakh.steel.certificate,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+load_viewer,Truck loading lists for viewer,jakh.steel.load,jakh_manufacturing.group_viewer,r,
+load_production,Truck loading lists for production,jakh.steel.load,jakh_manufacturing.group_production,crud,
+load_store,Truck loading lists for store,jakh.steel.load,jakh_core.group_storekeeper,crud,
+load_manager,Truck loading lists for manager,jakh.steel.load,jakh_core.group_manager,crud,
+load_scope,Truck loading lists scope,jakh.steel.load,,crud,"[('company_id', 'in', company_ids), ('project_id', 'access', 'read')]"
+load_readonly,Read-only staff change no truck loading lists,jakh.steel.load,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+load_line_viewer,Pieces on trucks for viewer,jakh.steel.load.line,jakh_manufacturing.group_viewer,r,
+load_line_production,Pieces on trucks for production,jakh.steel.load.line,jakh_manufacturing.group_production,crud,
+load_line_store,Pieces on trucks for store,jakh.steel.load.line,jakh_core.group_storekeeper,crud,
+load_line_manager,Pieces on trucks for manager,jakh.steel.load.line,jakh_core.group_manager,crud,
+load_line_scope,Pieces on trucks scope,jakh.steel.load.line,,crud,"[('company_id', 'in', company_ids), ('load_id', 'access', 'read')]"
+load_line_readonly,Read-only staff change no pieces on trucks,jakh.steel.load.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+section_viewer,Steel sections for viewer,jakh.steel.section,jakh_manufacturing.group_viewer,r,
+section_operator,Steel sections for operator,jakh.steel.section,mrp.group_mrp_user,r,
+section_production,Steel sections for production,jakh.steel.section,jakh_manufacturing.group_production,crud,
+section_technical,Steel sections for technical,jakh.steel.section,jakh_core.group_technical,crud,
+section_manager,Steel sections for manager,jakh.steel.section,jakh_core.group_manager,crud,
+section_scope,Steel sections scope,jakh.steel.section,,crud,"[('company_id', 'in', company_ids)]"
+section_readonly,Read-only staff change no steel sections,jakh.steel.section,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+price_estimator,Steel prices for estimator,jakh.steel.price,jakh_core.group_estimator,crud,
+price_manager,Steel prices for manager,jakh.steel.price,jakh_core.group_manager,crud,
+price_commercial,Steel prices for commercial,jakh.steel.price,jakh_core.group_commercial,crud,
+price_financial,Steel prices for financial,jakh.steel.price,jakh_core.group_financial,r,
+price_auditor,Steel prices for auditor,jakh.steel.price,jakh_core.group_auditor,r,
+price_scope,Steel prices scope,jakh.steel.price,,crud,"[('company_id', 'in', company_ids)]"
+price_readonly,Read-only staff change no steel prices,jakh.steel.price,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+takeoff_estimator,Steel takeoffs for estimator,jakh.steel.takeoff,jakh_core.group_estimator,crud,
+takeoff_manager,Steel takeoffs for manager,jakh.steel.takeoff,jakh_core.group_manager,crud,
+takeoff_commercial,Steel takeoffs for commercial,jakh.steel.takeoff,jakh_core.group_commercial,crud,
+takeoff_financial,Steel takeoffs for financial,jakh.steel.takeoff,jakh_core.group_financial,r,
+takeoff_auditor,Steel takeoffs for auditor,jakh.steel.takeoff,jakh_core.group_auditor,r,
+takeoff_scope,Steel takeoffs scope,jakh.steel.takeoff,,crud,"[('company_id', 'in', company_ids), ('estimate_id', 'access', 'read')]"
+takeoff_readonly,Read-only staff change no steel takeoffs,jakh.steel.takeoff,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+takeoff_row_estimator,Steel in takeoffs for estimator,jakh.steel.takeoff.row,jakh_core.group_estimator,crud,
+takeoff_row_manager,Steel in takeoffs for manager,jakh.steel.takeoff.row,jakh_core.group_manager,crud,
+takeoff_row_commercial,Steel in takeoffs for commercial,jakh.steel.takeoff.row,jakh_core.group_commercial,crud,
+takeoff_row_financial,Steel in takeoffs for financial,jakh.steel.takeoff.row,jakh_core.group_financial,r,
+takeoff_row_auditor,Steel in takeoffs for auditor,jakh.steel.takeoff.row,jakh_core.group_auditor,r,
+takeoff_row_scope,Steel in takeoffs scope,jakh.steel.takeoff.row,,crud,"[('company_id', 'in', company_ids), ('takeoff_id', 'access', 'read')]"
+takeoff_row_readonly,Read-only staff change no steel in takeoffs,jakh.steel.takeoff.row,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+section_estimator,Steel sections for estimator,jakh.steel.section,jakh_core.group_estimator,r,

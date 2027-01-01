@@ -27,6 +27,7 @@ MODULE_ICONS = {
     'jakh_operations': 'contract',      # Commercial
     'jakh_portal': 'forum',             # Contract administration
     'jakh_resources': 'badge',          # People & HR
+    'jakh_steel': 'factory',            # Steelwork
     'jakh_workflow': 'rocket_launch',   # Project onboarding
 }
 # Other addons by exact name, matching the sidebar glyph where the app has one.

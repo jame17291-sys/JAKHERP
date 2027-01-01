@@ -1,0 +1,39 @@
+<odoo>
+  <record id="load_form" model="ir.ui.view">
+    <field name="name">jakh.steel.load.form</field><field name="model">jakh.steel.load</field>
+    <field name="arch" type="xml">
+      <form duplicate="0">
+        <header>
+          <button name="action_scan" type="object" string="Scan pieces" class="btn-primary" invisible="not id or state == 'cancelled' or state == 'arrived' and not problem_count"/>
+          <button name="action_add_ready" type="object" string="Add pieces that are ready" invisible="not id or state not in ('draft', 'loading')" groups="jakh_core.group_storekeeper,jakh_manufacturing.group_production,jakh_core.group_manager"/>
+          <button name="action_leave" type="object" string="The truck leaves" invisible="state != 'loading'" groups="jakh_core.group_storekeeper,jakh_manufacturing.group_production,jakh_core.group_manager"/>
+          <button name="%(jakh_steel.print_load)d" type="action" string="Print" invisible="not id or state == 'cancelled'"/>
+          <button name="action_cancel" type="object" string="Cancel" invisible="not id or state not in ('draft', 'loading')" groups="jakh_core.group_storekeeper,jakh_manufacturing.group_production,jakh_core.group_manager" confirm="Cancel this loading list? Its pieces are free for another truck."/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,loading,left,arrived"/>
+        </header>
+        <sheet>
+          <div class="alert alert-danger" role="alert" invisible="not problem_count"><field name="problem_count" class="oe_inline"/> pieces were missing or damaged on arrival.</div>
+          <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+          <group>
+            <group><field name="project_id" readonly="state not in ('draft', 'loading')" options="{'no_create': True}"/><field name="place" readonly="state not in ('draft', 'loading')"/><field name="planned_on" readonly="state not in ('draft', 'loading')"/><field name="company_id" groups="base.group_multi_company" readonly="id"/></group>
+            <group><field name="truck" readonly="state not in ('draft', 'loading')"/><field name="driver" readonly="state not in ('draft', 'loading')"/><field name="limit_kg" readonly="state not in ('draft', 'loading')"/><field name="planned_kg"/><field name="loaded_kg"/><field name="loaded_count"/><field name="arrived_count" invisible="state not in ('left', 'arrived')"/><field name="left_on" invisible="not left_on"/><field name="arrived_on" invisible="not arrived_on"/></group>
+          </group>
+          <field name="line_ids" readonly="state not in ('draft', 'loading')" nolabel="1"><list editable="bottom" decoration-danger="condition in ('damaged', 'missing')"><field name="piece_id" options="{'no_create': True}" readonly="id"/><field name="title"/><field name="weight" sum="Weight"/><field name="loaded_on" readonly="1"/><field name="loaded_by" readonly="1" optional="hide"/><field name="received_on" readonly="1"/><field name="received_by" readonly="1" optional="hide"/><field name="condition" readonly="1"/><field name="note" readonly="1" optional="show"/></list></field>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="load_list" model="ir.ui.view">
+    <field name="name">jakh.steel.load.list</field><field name="model">jakh.steel.load</field>
+    <field name="arch" type="xml"><list decoration-muted="state == 'cancelled'" decoration-danger="problem_count"><field name="name"/><field name="project_id"/><field name="planned_on"/><field name="truck"/><field name="piece_count"/><field name="loaded_kg" sum="Weight"/><field name="problem_count"/><field name="state" widget="badge" decoration-success="state == 'arrived'" decoration-warning="state == 'left'" decoration-info="state in ('draft', 'loading')"/></list></field>
+  </record>
+  <record id="load_search" model="ir.ui.view">
+    <field name="name">jakh.steel.load.search</field><field name="model">jakh.steel.load</field>
+    <field name="arch" type="xml"><search><field name="name"/><field name="truck"/><field name="project_id"/><field name="line_ids" string="Piece" filter_domain="[('line_ids.piece_id.name', 'ilike', self)]"/><filter name="open" string="Not arrived yet" domain="[('state', 'in', ('draft', 'loading', 'left'))]"/><filter name="problem" string="Missing or damaged" domain="[('problem_count', '>', 0)]"/><separator/><filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/></search></field>
+  </record>
+  <record id="action_loads" model="ir.actions.act_window">
+    <field name="name">Truck loading lists</field><field name="res_model">jakh.steel.load</field><field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No truck loading list yet</p><p>Plan a truck, scan each piece onto it, and scan the pieces again at the site. Missing and damaged pieces show at once.</p></field>
+  </record>
+  <menuitem id="menu_loads" name="Truck loading lists" parent="menu_steel" action="action_loads" sequence="25" groups="jakh_manufacturing.group_viewer"/>
+</odoo>

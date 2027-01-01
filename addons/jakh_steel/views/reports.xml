@@ -1,0 +1,45 @@
+<odoo>
+  <template id="piece_label">
+    <t t-call="web.basic_layout"><t t-foreach="docs" t-as="o">
+      <t t-call="jakh_manufacturing.label_box"><t t-set="last" t-value="o_last"/>
+        <div style="font-size:24px;font-weight:bold"><bdi t-field="o.name"/></div><div t-if="o.mark_id.title" t-field="o.mark_id.title"/>
+        <div t-field="o.project_id"/><div t-if="o.phase">Phase <bdi t-field="o.phase"/></div>
+        <div><bdi><t t-out="'%g' % round(o.weight, 1)"/> kg</bdi></div><div><bdi t-field="o.list_id.name"/><t t-if="o.list_id.revision"> · <bdi t-field="o.list_id.revision"/></t></div><div t-field="o.company_id"/>
+      </t>
+    </t></t>
+  </template>
+  <template id="load_sheet">
+    <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
+      <div class="page" t-att-dir="'rtl' if o.env.lang == 'ar_001' else 'ltr'">
+        <table style="width:100%;border:0"><tr>
+          <td style="border:0"><h2>Truck loading list · <bdi t-field="o.name"/></h2><p style="font-size:16px" t-field="o.project_id"/>
+            <p><t t-if="o.truck">Truck: <bdi t-field="o.truck"/></t><t t-if="o.driver"> · Driver: <bdi t-field="o.driver"/></t><t t-if="o.place"> · Deliver to: <bdi t-field="o.place"/></t><t t-if="o.left_on"> · Left on: <bdi t-field="o.left_on"/></t></p></td>
+          <td style="border:0;width:40mm"><img t-att-src="o._jakh_label_image()" style="width:36mm;height:36mm" alt="QR"/></td>
+        </tr></table>
+        <table class="table table-sm">
+          <thead><tr><th>No.</th><th>Piece</th><th>Name</th><th>Phase</th><th class="text-end">Weight (kg)</th><th>Loaded</th><th>Received</th><th>Remarks</th></tr></thead>
+          <tbody><tr t-foreach="o.line_ids" t-as="line" style="page-break-inside:avoid"><td t-out="line_index + 1"/><td><strong><bdi t-field="line.piece_id.name"/></strong></td><td><span t-field="line.title"/></td><td><span t-field="line.piece_id.phase"/></td><td class="text-end"><span t-field="line.weight"/></td><td><t t-if="line.loaded_on">✓</t></td><td><t t-if="line.received_on">✓</t></td><td><span t-field="line.condition"/> <span t-field="line.note"/></td></tr></tbody>
+          <tfoot><tr><th colspan="4">Total</th><th class="text-end"><t t-out="'%.1f' % (o.loaded_kg if o.state in ('left', 'arrived') else o.planned_kg)"/></th><th colspan="3"/></tr></tfoot>
+        </table>
+        <p style="margin-top:24px">Loaded by: ______________________ &#160; Driver: ______________________ &#160; Received by: ______________________</p>
+      </div>
+    </t></t></t>
+  </template>
+  <template id="certificate_cover">
+    <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
+      <div class="page" t-att-dir="'rtl' if o.env.lang == 'ar_001' else 'ltr'">
+        <h2>Mill certificates · <bdi t-field="o.mark"/></h2><p><span t-field="o.project_id"/><t t-if="o.drawing"> · <bdi t-field="o.drawing"/></t></p>
+        <table class="table table-sm">
+          <thead><tr><th>Finished lot</th><th>Steel lot</th><th>Material</th><th>Certificate</th><th>Heat numbers</th><th>Type</th></tr></thead>
+          <tbody><t t-foreach="o._certificate_rows()" t-as="row"><t t-foreach="row[1]" t-as="source">
+            <tr t-foreach="source[1]" t-as="certificate" style="page-break-inside:avoid"><td><bdi t-field="row[0].name"/></td><td><bdi t-field="source[0].name"/></td><td><span t-field="source[0].product_id"/></td><td><bdi t-field="certificate.name"/></td><td><bdi t-field="certificate.heats"/></td><td><span t-field="certificate.kind"/></td></tr>
+            <tr t-if="not source[1]"><td><bdi t-field="row[0].name"/></td><td><bdi t-field="source[0].name"/></td><td><span t-field="source[0].product_id"/></td><td colspan="3"><strong>No accepted certificate</strong></td></tr>
+          </t></t></tbody>
+        </table>
+      </div>
+    </t></t></t>
+  </template>
+  <record id="print_piece_labels" model="ir.actions.report"><field name="name">Steel piece labels (QR)</field><field name="model">jakh.steel.piece</field><field name="binding_model_id" ref="model_jakh_steel_piece"/><field name="binding_type">report</field><field name="report_type">qweb-pdf</field><field name="report_name">jakh_steel.piece_label</field><field name="paperformat_id" ref="jakh_manufacturing.paper_label"/></record>
+  <record id="print_load" model="ir.actions.report"><field name="name">Truck loading list</field><field name="model">jakh.steel.load</field><field name="binding_model_id" ref="model_jakh_steel_load"/><field name="binding_type">report</field><field name="report_type">qweb-pdf</field><field name="report_name">jakh_steel.load_sheet</field><field name="paperformat_id" ref="jakh_operations.paperformat_construction_control"/></record>
+  <record id="print_certificate_cover" model="ir.actions.report"><field name="name">Mill certificate list</field><field name="model">jakh.fabrication.release</field><field name="report_type">qweb-pdf</field><field name="report_name">jakh_steel.certificate_cover</field><field name="paperformat_id" ref="jakh_operations.paperformat_construction_control"/></record>
+</odoo>

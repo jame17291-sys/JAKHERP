@@ -44,7 +44,7 @@ RELEASE_FOLDER='customer-20261219-c1'
 # Every JAKH addon this release carries: exactly the addons/ folder of the commit it is built from.
 JAKH_MODULES=frozenset({'jakh_ai','jakh_assistant','jakh_assurance','jakh_branding','jakh_core','jakh_designer',
  'jakh_einvoice','jakh_estimate','jakh_health','jakh_manufacturing','jakh_mcp','jakh_meeting','jakh_migration','jakh_operations','jakh_portal','jakh_resources',
- 'jakh_workflow'})
+ 'jakh_steel','jakh_workflow'})
 # Standard modules releases r4 onwards added to every system (as promoted_launcher.ADDED_REQUIRED_MODULES).
 STANDARD_MODULES=frozenset({'hr','hr_holidays','hr_attendance','hr_timesheet','maintenance','fleet','purchase_requisition'})
 # ---- end of release identity

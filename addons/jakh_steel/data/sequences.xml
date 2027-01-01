@@ -1,0 +1,6 @@
+<odoo>
+  <data noupdate="1">
+    <record id="sequence_list" model="ir.sequence"><field name="name">Steel parts list</field><field name="code">jakh.steel.list</field><field name="prefix">SPL/%(year)s/</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
+    <record id="sequence_load" model="ir.sequence"><field name="name">Truck loading list</field><field name="code">jakh.steel.load</field><field name="prefix">TLL/%(year)s/</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
+  </data>
+</odoo>

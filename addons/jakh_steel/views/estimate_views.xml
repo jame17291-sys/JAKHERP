@@ -1,0 +1,56 @@
+<odoo>
+  <record id="price_list" model="ir.ui.view">
+    <field name="name">jakh.steel.price.list</field><field name="model">jakh.steel.price</field>
+    <field name="arch" type="xml"><list><field name="name"/><field name="profile"/><field name="grade"/><field name="weight_from" optional="show"/><field name="weight_to" optional="show"/><field name="currency_id" column_invisible="True"/><field name="steel_price"/><field name="waste_percent"/><field name="hours"/><field name="hour_cost"/><field name="paint_price"/><field name="transport_price"/><field name="erection_price"/></list></field>
+  </record>
+  <record id="price_form" model="ir.ui.view">
+    <field name="name">jakh.steel.price.form</field><field name="model">jakh.steel.price</field>
+    <field name="arch" type="xml">
+      <form><sheet><widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/><field name="active" invisible="1"/><field name="currency_id" invisible="1"/><div class="oe_title"><h1><field name="name" placeholder="For example: light beams, S355"/></h1></div>
+        <group><group string="Which steel"><field name="profile"/><field name="grade"/><field name="weight_from"/><field name="weight_to"/><field name="company_id" groups="base.group_multi_company"/></group>
+          <group string="What it costs"><field name="steel_price"/><field name="waste_percent"/><field name="hours"/><field name="hour_cost"/><field name="paint_price"/><field name="transport_price"/><field name="erection_price"/></group></group></sheet></form>
+    </field>
+  </record>
+  <record id="price_search" model="ir.ui.view">
+    <field name="name">jakh.steel.price.search</field><field name="model">jakh.steel.price</field>
+    <field name="arch" type="xml"><search><field name="name"/><field name="profile"/><field name="grade"/><filter name="archived" string="Archived" domain="[('active', '=', False)]"/></search></field>
+  </record>
+  <record id="action_prices" model="ir.actions.act_window">
+    <field name="name">Steel prices</field><field name="res_model">jakh.steel.price</field><field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Enter your steel prices</p><p>Give a price for every section, or for a family, a grade or a weight for one metre. An estimate always uses the closest match.</p></field>
+  </record>
+  <menuitem id="menu_prices" name="Steel prices" parent="jakh_estimate.menu_estimates" action="action_prices" sequence="17" groups="jakh_core.group_financial"/>
+
+  <record id="takeoff_form" model="ir.ui.view">
+    <field name="name">jakh.steel.takeoff.form</field><field name="model">jakh.steel.takeoff</field>
+    <field name="arch" type="xml">
+      <form duplicate="0">
+        <header><button name="action_price" type="object" string="Put the cost into the BOQ line" class="btn-primary" invisible="not id or estimate_state != 'draft'" groups="jakh_core.group_estimator,jakh_core.group_manager,jakh_core.group_commercial"/>
+          <button name="action_read_file" type="object" string="Read the file" invisible="not id or not source or estimate_state != 'draft'" groups="jakh_core.group_estimator,jakh_core.group_manager,jakh_core.group_commercial" confirm="Read the file? It replaces the rows below."/></header>
+        <sheet>
+          <div class="alert alert-warning" role="status" invisible="not unpriced"><label for="unpriced" class="fw-bold"/> · <field name="unpriced" class="oe_inline"/></div>
+          <group><group><field name="estimate_state" invisible="1"/><field name="estimate_id" readonly="id" options="{'no_create': True}"/><field name="line_id" readonly="estimate_state not in (False, 'draft')" options="{'no_create': True}"/><field name="source" filename="source_name" readonly="estimate_state not in (False, 'draft')" options="{'accepted_file_extensions': '.xlsx,.csv,.txt,.ifc'}"/><field name="source_name" invisible="1"/><field name="allowance_percent" readonly="estimate_state not in (False, 'draft')"/></group>
+            <group><field name="weight"/><field name="surface"/><field name="hours"/><field name="currency_id" invisible="1" groups="jakh_core.group_financial"/><field name="cost" groups="jakh_core.group_financial"/><field name="tonne_cost" groups="jakh_core.group_financial"/></group></group>
+          <field name="row_ids" readonly="estimate_state not in (False, 'draft')" nolabel="1"><list editable="bottom" decoration-danger="length_mm and not unit_weight"><field name="profile"/><field name="grade"/><field name="quantity"/><field name="length_mm"/><field name="width_mm" optional="show"/><field name="own_weight" optional="show"/><field name="unit_weight"/><field name="total_weight" sum="Weight"/><field name="total_surface" sum="Surface"/></list></field>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="takeoff_list" model="ir.ui.view">
+    <field name="name">jakh.steel.takeoff.list</field><field name="model">jakh.steel.takeoff</field>
+    <field name="arch" type="xml"><list><field name="estimate_id"/><field name="line_id"/><field name="weight" sum="Weight"/><field name="surface"/><field name="hours"/><field name="currency_id" column_invisible="True" groups="jakh_core.group_financial"/><field name="cost" groups="jakh_core.group_financial"/><field name="tonne_cost" groups="jakh_core.group_financial"/></list></field>
+  </record>
+  <record id="takeoff_search" model="ir.ui.view">
+    <field name="name">jakh.steel.takeoff.search</field><field name="model">jakh.steel.takeoff</field>
+    <field name="arch" type="xml"><search><field name="estimate_id"/><field name="line_id"/><filter name="by_estimate" string="Tender study" context="{'group_by': 'estimate_id'}"/></search></field>
+  </record>
+  <record id="action_takeoffs" model="ir.actions.act_window">
+    <field name="name">Steel takeoffs</field><field name="res_model">jakh.steel.takeoff</field><field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No steel takeoff yet</p><p>Choose a BOQ line of a tender study, then read the list from the drawing office or type the sections. Weight, hours, surface and cost follow.</p></field>
+  </record>
+  <menuitem id="menu_takeoffs" name="Steel takeoffs" parent="jakh_estimate.menu_estimates" action="action_takeoffs" sequence="15" groups="jakh_core.group_financial,jakh_core.group_estimator,jakh_core.group_manager"/>
+  <record id="estimate_steel" model="ir.ui.view">
+    <field name="name">jakh.estimate.form.steel</field><field name="model">jakh.estimate</field><field name="inherit_id" ref="jakh_estimate.view_estimate_form"/>
+    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_steel_takeoffs" type="object" class="oe_stat_button" icon="balance"><field name="steel_takeoff_count" widget="statinfo" string="Steel takeoffs"/></button></xpath></field>
+  </record>
+</odoo>

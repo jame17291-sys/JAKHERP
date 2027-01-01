@@ -10,7 +10,7 @@ from pathlib import Path
 
 REQUIRED_ADDONS = ('jakh_ai', 'jakh_assistant', 'jakh_assurance', 'jakh_branding', 'jakh_core', 'jakh_designer',
     'jakh_einvoice', 'jakh_estimate', 'jakh_health', 'jakh_manufacturing', 'jakh_mcp', 'jakh_meeting', 'jakh_migration', 'jakh_operations',
-    'jakh_portal', 'jakh_resources', 'jakh_workflow')
+    'jakh_portal', 'jakh_resources', 'jakh_steel', 'jakh_workflow')
 
 
 FEATURE_GROUPS = (

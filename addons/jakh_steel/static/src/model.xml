@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="jakh_steel.Model">
+    <main class="jakh-steel-model jakh-scroll-root o_action" tabindex="-1">
+      <header>
+        <h1>3D progress</h1>
+        <label t-if="this.state.data.projects.length">Project
+          <select class="form-select" t-att-disabled="this.state.loading" t-on-change="(ev) => this.load(ev.target.value)"><option t-foreach="this.state.data.projects" t-as="project" t-key="project.id" t-att-value="project.id" t-att-selected="project.id === this.state.data.project.id" t-out="project.name"/></select>
+        </label>
+        <label t-if="this.state.data.phases.length">Phase
+          <select class="form-select" t-on-change="(ev) => this.setPhase(ev.target.value)"><option value="" t-att-selected="!this.state.phase">All phases</option><option t-foreach="this.state.data.phases" t-as="phase" t-key="phase" t-att-value="phase" t-att-selected="phase === this.state.phase" t-out="phase"/></select>
+        </label>
+      </header>
+      <div class="jakh-steel-view">
+        <canvas t-ref="this.canvas" tabindex="0" role="img" aria-label="The steel of the project in 3D. Arrow keys turn it, plus and minus change the distance. The table beside it holds the same facts."/>
+        <div t-if="!this.state.plain and this.state.data.project" class="jakh-steel-tools">
+          <button type="button" class="btn btn-light border" t-on-click="() => this.viewer.fit()">Show all</button>
+          <button type="button" class="btn btn-light border" t-on-click="() => this.viewer.fit(1.55, 0)">From above</button>
+          <button type="button" class="btn btn-light border" t-on-click="() => this.viewer.fit(0, 0)">From the front</button>
+        </div>
+        <p t-if="this.state.loading" class="jakh-steel-note position-relative mt-5" role="status">Loading the model…</p>
+        <p t-elif="this.state.error" class="jakh-steel-note position-relative mt-5 text-danger" role="alert" t-out="this.state.error"/>
+        <p t-elif="!this.state.data.project" class="jakh-steel-note position-relative">No project has a 3D model in the workshop yet. Read an IFC file on its parts list first.</p>
+        <p t-elif="this.state.plain" class="jakh-steel-note position-relative">This device cannot show 3D pictures. The table holds the same progress.</p>
+      </div>
+      <aside>
+        <section t-if="this.state.chosen" class="card p-3 mb-3" aria-live="polite">
+          <h2 class="h5"><bdi t-out="this.state.chosen.name"/></h2>
+          <p class="mb-1"><t t-out="this.stageName(this.state.chosen)"/><t t-if="this.state.chosen.state !== 'live'"> · Waiting for a decision</t></p>
+          <p><bdi><t t-out="Math.round(this.state.chosen.weight)"/> kg</bdi></p>
+          <button type="button" class="btn btn-primary" t-on-click="() => this.openPiece()">Open this piece</button>
+        </section>
+        <table t-if="this.state.data.project" class="jakh-steel-legend">
+          <thead><tr><th>Stage</th><th>Pieces</th><th>Tonnes</th></tr></thead>
+          <tbody><tr t-foreach="this.rows" t-as="row" t-key="row.key">
+            <td><label><input type="checkbox" t-att-checked="row.shown" t-on-change="() => this.toggle(row.key)"/><i t-attf-style="background: {{row.colour}}"/><span t-out="row.name"/></label></td>
+            <td><button t-if="row.count" type="button" class="btn btn-link p-0" t-on-click="() => this.openStage(row.key)" t-out="row.count"/><t t-else="">0</t></td><td t-out="row.tonnes"/>
+          </tr></tbody>
+        </table>
+        <p t-if="this.state.data.project" class="text-muted mt-3">Drag to turn. Use two fingers, or hold Shift, to move. Press a piece to see what it is.</p>
+      </aside>
+    </main>
+  </t>
+</templates>
