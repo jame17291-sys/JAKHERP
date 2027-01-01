@@ -89,6 +89,7 @@ A company with one person in a role must know this before it starts. The system 
 | Every three months | A person opens a restored copy, signs in, and compares ten records and the trial balance with the live system | JAKH with the customer | Signed note with the date and the differences |
 | Before every update | Backup, then a rehearsal of the update on a copy | JAKH | Rehearsal receipt |
 | Within 7 days before the first working day | Restore test of the latest backup | JAKH | Receipt in the go-live file |
+| Once before the first working day | The latest backup is put back into the customer's own system (`tenant.py restore`), then undone | JAKH | Both receipts, with the time each took |
 
 The nightly backup and the monthly restore test are the timers that `deploy/offsite/jakh_backup.py` installs. They
 work for a customer only after that customer's own install, first backup and first restore test have passed. The

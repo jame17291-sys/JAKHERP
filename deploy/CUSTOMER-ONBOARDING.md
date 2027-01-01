@@ -92,7 +92,7 @@ needed for each decision and the backup and restore schedule.
 - [ ] Every item above ticked with evidence.
 - [ ] `tenant.py --tenant <customer> restart-check` true; one real restart done.
 - [ ] Restore test of the latest backup passed within the last 7 days.
-- [ ] Rollback path written for the go-live day (what to restore, who decides).
+- [ ] Rollback path written for the go-live day (which backup `tenant.py restore` puts back, who decides), and tried once.
 - [ ] Customer sign-off on acceptance, in writing.
 
 ## 5. Running and leaving

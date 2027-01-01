@@ -706,6 +706,9 @@ class ApprovalRequest(models.Model):
         today = fields.Date.context_today(self)
         for request in self.sudo().search([('state', '=', 'pending'), ('step_deadline', '<', today)]):
             record = request._record()
+            if record and record.state not in record._jakh_approval['waiting']:
+                record._jakh_close_left_requests()  # cancelled before cancelling closed its request
+                continue
             if record and hasattr(record, 'message_post'):
                 names = ', '.join(user.name for user in request._current_approvers())
                 record.message_post(body=self.env._('Reminder: “%(step)s” has waited since %(date)s for %(people)s.',
@@ -991,8 +994,20 @@ class ApprovalMixin(models.AbstractModel):
             raise AttributeError("'%s' has no action_cancel" % self._name)
         before = self._jakh_states()
         result = cancel()
+        self._jakh_close_left_requests()
         self._jakh_history_note(before, 'cancel')
         return result
+
+    def _jakh_close_left_requests(self):
+        """A document that no longer waits for approval leaves My Approvals, with its approvers' to-dos. Until January 2027
+        a cancelled requisition stayed in the list, and nobody could decide it any more."""
+        for record in self.exists():
+            if record.state in record._jakh_approval['waiting']:
+                continue
+            request = record._jakh_pending_request()
+            if request:
+                request.write({'state': 'cancelled', 'step_id': False})
+                request._notify()
 
 
 class ApprovalInbox(models.AbstractModel):

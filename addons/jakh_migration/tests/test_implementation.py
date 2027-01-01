@@ -44,7 +44,7 @@ class TestImplementationWorkbook(TransactionCase):
         return {
             'partners': [{'code': 'IMP-CL1', 'name': 'Synthetic implementation client', 'kind': 'client'},
                          {'code': 'IMP-SUP1', 'name': 'Synthetic implementation supplier', 'kind': 'supplier'}],
-            'cost_codes': [{'code': 'IMP-CIV', 'name': 'Civil works'}],
+            'cost_codes': [{'code': 'IMP-CIV', 'name': 'Civil works'}, {'code': 'IMP-LAB', 'name': 'Masons', 'kind': 'labour'}],
             'products': [{'code': 'IMP-CEM', 'name': 'Synthetic cement', 'kind': 'material', 'unit': self.unit, 'cost': 12}],
             'projects': [{'name': 'Synthetic implementation project', 'client': 'IMP-CL1', 'manager': 'impl.director',
                           'start': '2026-01-05'}],
@@ -81,6 +81,8 @@ class TestImplementationWorkbook(TransactionCase):
                          ('IMP-CL1', self.director, '2026-01-05'))
         wbs = self.env['jakh.wbs'].search([('project_id', '=', project.id), ('code', '=', 'IMP-1')])
         self.assertEqual((wbs.state, wbs.budget_amount, wbs.cost_code_id.code), ('released', 900, 'IMP-CIV'))
+        codes = self.env['jakh.cost.code'].search([('code', 'in', ['IMP-CIV', 'IMP-LAB'])], order='code')
+        self.assertEqual(codes.mapped('resource_type'), ['material', 'labour'], 'each code has its own type; material when left empty')
         contract = self.env['jakh.project.contract'].search([('project_id', '=', project.id)])
         self.assertEqual((contract.state, contract.line_ids.code, contract.line_ids.quantity, contract.line_ids.unit_price),
                          ('draft', '1.1', 10, 80))
@@ -117,6 +119,17 @@ class TestImplementationWorkbook(TransactionCase):
             self.importer(self.workbook({'partners': data['partners']}, formula=True)).action_preview()
         with self.assertRaises(AccessError):
             self.importer(self.workbook({'partners': data['partners']}), user=self.engineer).action_preview()
+
+    def test_cost_code_types_are_checked_and_an_empty_one_keeps_the_type(self):
+        code = self.env['jakh.cost.code'].create({'code': 'IMP-PLANT', 'name': 'Plant', 'resource_type': 'equipment'})
+        record = self.importer(self.workbook({'cost_codes': [{'code': 'IMP-PLANT', 'name': 'Plant and cranes'}]}))
+        record.action_preview()
+        record.reviewed = True
+        record.action_import()
+        self.assertEqual((code.name, code.resource_type), ('Plant and cranes', 'equipment'))
+        record = self.importer(self.workbook({'cost_codes': [{'code': 'IMP-PLANT', 'name': 'Plant', 'kind': 'machines'}]}))
+        record.action_preview()
+        self.assertNotIn(('لا توجد أخطاء' if self.env.lang == 'ar_001' else 'No errors'), record.result)
 
     def test_data_centre_setup_subset_and_history(self):
         job = self.env['jakh.data.import.job'].with_user(self.director).create({'engine': 'setup', 'setup_sheet': 'partners',

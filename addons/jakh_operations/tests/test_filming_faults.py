@@ -30,6 +30,38 @@ class TestFilmingFaultsStores(QualityCase):
         self.time_passes()
         return order
 
+    def test_an_order_from_a_requisition_takes_the_suppliers_payment_terms(self):
+        self.vendor.property_supplier_payment_term_id = self.env.ref('account.account_payment_term_30days')
+        order = self.requested(5)
+        self.assertEqual(order.payment_term_id, self.env.ref('account.account_payment_term_30days'))
+        self.assertEqual(order._prepare_invoice()['invoice_payment_term_id'], order.payment_term_id.id, 'its bill is due in 30 days')
+
+    def test_a_cancelled_requisition_leaves_my_approvals(self):
+        planner = new_test_user(self.env, login='film.project.manager', groups='jakh_core.group_project_manager',
+                                context={'no_reset_password': True})
+        self.project.sudo().user_id = planner
+        self.env['jakh.approval.rule'].create({
+            'name': 'Synthetic requisitions', 'document_model': 'jakh.purchase.request', 'step_ids': [Command.create({
+                'name': 'Director approval', 'approver_kind': 'group', 'group_id': self.env.ref('jakh_core.group_manager').id})]})
+        request = self.env['jakh.purchase.request'].with_user(self.manager).create({
+            'name': 'Film requisition to cancel', 'project_id': self.project.id, 'wbs_id': self.wbs.id,
+            'material_plan_reference': 'Synthetic plan', 'supplier_id': self.vendor.id,
+            'line_ids': [Command.create({'name': 'Steel', 'product_id': self.steel.id, 'quantity': 5, 'uom_id': self.steel.uom_id.id})]})
+        request.action_submit()
+        waiting = self.env['jakh.approval.request'].sudo().search([('res_model', '=', request._name), ('res_id', '=', request.id)])
+        todos = waiting.activity_ids
+        self.assertEqual((waiting.state, bool(todos)), ('pending', True))
+        request.with_user(planner).action_cancel()  # may not change purchase orders, and there is none yet
+        self.assertEqual((request.state, waiting.state, waiting.step_id.id), ('cancelled', 'cancelled', False))
+        self.assertFalse(todos.exists(), "the approvers' to-dos go with it")
+        for user in (self.manager, self.director):
+            inbox = self.env['jakh.approval.inbox'].with_user(user).get_inbox()
+            self.assertNotIn((request._name, request.id), {(row['model'], row['id']) for row in inbox['waiting'] + inbox['mine']})
+        # One left from before cancelling closed its request goes at the next daily reminder.
+        waiting.write({'state': 'pending', 'step_deadline': fields.Date.subtract(fields.Date.today(), days=2)})
+        self.env['jakh.approval.request']._cron_remind()
+        self.assertEqual(waiting.state, 'cancelled')
+
     def test_goods_bought_for_a_project_go_back_to_the_supplier(self):
         order = self.requested(10)
         row = self.reject(order, 3)

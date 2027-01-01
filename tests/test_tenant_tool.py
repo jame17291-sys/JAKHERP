@@ -121,7 +121,8 @@ class TenantTool(unittest.TestCase):
         for stage in (tenant.stage_plan, tenant.stage_create, tenant.stage_init, tenant.stage_facts, tenant.stage_serve,
                       tenant.stage_restart_check, tenant.stage_release_plan, tenant.stage_release_rehearse,
                       tenant.stage_release_cutover, tenant.stage_release_rollback, tenant.stage_retire_export,
-                      tenant.stage_retire_undo, tenant.stage_retire_remove, tenant.stage_discard):
+                      tenant.stage_retire_undo, tenant.stage_retire_remove, tenant.stage_discard, tenant.stage_restore,
+                      tenant.stage_restore_undo):
             with self.subTest(stage=stage.__name__), self.assertRaisesRegex(release.Stop, 'adopted'):
                 stage(None)
 
@@ -282,7 +283,7 @@ class TenantTool(unittest.TestCase):
                 self.assertIn('JAKH_SUPPORT_LOGIN=support@jakh.example', ' '.join(mounts))
                 self.assertIn('JAKH_CHART=ae', ' '.join(mounts))
                 return SimpleNamespace(returncode=0, stderr=b'',
-                                       stdout=b'TENANT_RESULT {"owner_uid": 2, "company_id": 1, "chart": "ae", "support_user": true}\n')
+                                       stdout=b'TENANT_RESULT {"owner_uid": 2, "company_id": 1, "chart": "ae", "support_user": true, "product_defaults": 180}\n')
             if '-i' in args:
                 steps.append('install ' + args[args.index('-i') + 1])
                 self.assertIn('/opt/jakh-runtime/bootstrap_addons', text)
@@ -324,7 +325,7 @@ class TenantTool(unittest.TestCase):
 
         def fake_image_run(image, *args, mounts=(), input=None, timeout=3600):
             if input and b'group_platform_owner' in input:
-                return SimpleNamespace(returncode=0, stderr=b'', stdout=b'TENANT_RESULT {"owner_uid": 2, "chart": "ae", "support_user": false}\n')
+                return SimpleNamespace(returncode=0, stderr=b'', stdout=b'TENANT_RESULT {"owner_uid": 2, "chart": "ae", "support_user": false, "product_defaults": 180}\n')
             if input:
                 return SimpleNamespace(returncode=0, stderr=b'', stdout=b'TENANT_RESULT {"company_id": 1}\n')
             return OK
@@ -1409,6 +1410,86 @@ class TenantTool(unittest.TestCase):
         for name in ('COMPANY_SCRIPT', 'OWNER_SCRIPT', 'LOGIN_CHECK'):
             compile(getattr(tenant, name), name, 'exec')
         self.assertIn("owner.login == 'admin'", tenant.OWNER_SCRIPT, 'refuses an owner that is already enrolled')
+
+    def test_init_applies_the_product_defaults_after_the_chart_and_before_the_owner(self):
+        script = tenant.OWNER_SCRIPT
+        order = [script.index(step) for step in ('try_loading(chart', 'apply_fresh_product_defaults(env', "owner.write({'login'", 'env.cr.commit()')]
+        self.assertEqual(order, sorted(order))
+
+    # ------------------------------------------------------------ putting a backup back
+
+    def restore(self, stage='restore', logins=(True,), versions='jakh_core=20.0.2.1.0', counts=None, confirm='atlas', after=None, fetched=b'chosen'):
+        """Run restore or restore-undo with Docker and the bucket simulated. Returns what was put into the database, in order."""
+        current, _target = self.served() if stage == 'restore' else (tenant.select('atlas') and tenant.state(), None)
+        tested = {'restored': '2027-01-02T025000Z', 'users': 4, 'companies': 1, 'installed_modules': 180, 'attachments': 10,
+                  'filestore_entries': 9, 'lines': ['jakh_core=20.0.2.1.0']}
+        live, put, answers, answer = {'running': True, 'counts': (5, 1, 180, 12)}, [], iter(logins), {}
+
+        def fake_sql(query, database=None):
+            if 'pg_database_size' in query:
+                return '1000'
+            return versions if 'latest_version' in query else '|'.join(map(str, live['counts']))
+
+        def fake_backup(folder, image=None):
+            folder.mkdir()
+            (folder / 'jakh_prod.dump').write_bytes(b'present')
+            (folder / 'data.tar').write_bytes(b'present files')
+            return {'dump_sha256': release.sha(b'present'), 'data_sha256': release.sha(b'present files')}
+
+        def fake_restore(db, volume, folder, user, clear_files=False, image=None):
+            self.assertFalse(live['running'], 'the ERP is stopped while its data is replaced')
+            self.assertEqual((db, volume, user, clear_files, image), ('jakh-atlas-db', 'jakh-atlas-data', tenant.PG_ADMIN, True, OLD))
+            put.append((folder / 'jakh_prod.dump').read_bytes())
+            live['counts'] = (after or (4, 1, 180, 10)) if put[-1] == fetched else (5, 1, 180, 12)
+
+        def fake_fetch(folder, work):
+            self.assertTrue(folder.endswith('/atlas/daily/2027-01-02T025000Z/'))
+            (work / 'jakh_prod.dump').write_bytes(fetched)
+            with tenant.gzip.open(work / 'data.tar.gz', 'wb') as stream:
+                stream.write(b'files')
+
+        def login(app):
+            live['running'] = True
+            return next(answers)
+        with mock.patch.multiple(tenant, db_sql=fake_sql, data_bytes=lambda image: 1000, login_answers=login, run=lambda *args, **kwargs: OK), \
+                mock.patch.object(tenant.shutil, 'disk_usage', return_value=SimpleNamespace(free=100e9)), \
+                mock.patch.multiple(tenant.backup_tool, load_config=lambda name: {'bucket': 'gs://jakh-zero', 'tenant': name}, fetch=fake_fetch,
+                                    verify=lambda config, stamp, query: tested), \
+                mock.patch.multiple(release, exists=lambda name: True, inspect=lambda name: {'Image': current['image']},
+                                    running=lambda name: live['running'], restart_check=lambda name, network: (True, ''),
+                                    stop_app=lambda name: live.update(running=False), backup_into=fake_backup, restore_into=fake_restore), \
+                redirect_stdout(io.StringIO()):
+            try:
+                tenant.STAGES[stage](SimpleNamespace(confirm=confirm, backup=None))
+            except release.Stop as error:
+                answer['stopped'] = str(error)
+        return put, live, answer.get('stopped')
+
+    def test_restore_puts_the_tested_backup_into_the_running_system_and_can_be_undone(self):
+        put, live, stopped = self.restore()
+        self.assertEqual((put, live['running'], live['counts'], stopped), ([b'chosen'], True, (4, 1, 180, 10), None))
+        root = self.home / '.jakh-tenants/atlas'
+        self.assertEqual(sorted(path.name for path in (root / 'restore').iterdir()), ['before'], 'the downloaded copy is removed')
+        self.assertEqual(release.read_receipt('restore')['restored'], '2027-01-02T025000Z')
+        put, live, stopped = self.restore('restore-undo')
+        self.assertEqual((put, live['counts'], stopped), ([b'present'], (5, 1, 180, 12), None))
+        self.assertFalse((root / 'restore.receipt.json').exists(), 'undone once')
+
+    def test_a_restore_that_fails_puts_the_state_from_before_back(self):
+        for name, options, reason in (('login', {'logins': (False, True)}, 'did not answer its login page'),
+                                      ('counts', {'after': (1, 1, 180, 0)}, 'The restored system holds')):
+            with self.subTest(name):
+                put, live, stopped = self.restore(**options)
+                self.assertEqual((put, live['running'], live['counts']), ([b'chosen', b'present'], True, (5, 1, 180, 12)))
+                self.assertIn(reason, stopped)
+                self.assertIn('The state from before is back', stopped)
+                self.assertFalse((self.home / '.jakh-tenants/atlas/restore.receipt.json').exists())
+
+    def test_restore_needs_the_typed_name_and_a_backup_of_the_release_that_runs(self):
+        for options, reason in (({'confirm': None}, r'add --confirm atlas'), ({'versions': 'jakh_core=20.0.2.2.0'}, 'of another release')):
+            put, live, stopped = self.restore(**options)
+            self.assertEqual((put, live['running']), ([], True), 'nothing was touched')
+            self.assertIn(reason, stopped)
 
 
 if __name__ == '__main__':

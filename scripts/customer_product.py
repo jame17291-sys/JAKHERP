@@ -190,7 +190,8 @@ def require_empty_customer(env):
 
 
 def verify_release_inventory(env, runtime):
-    """Use the selected verified image; never an independent smaller customer list."""
+    """Use the selected verified image; never an independent smaller customer list. The image holds every country's
+    localisation, and a customer system (deploy/release/tenant.py) installs its own country's only."""
     runtime = Path(runtime)
     from build_framework_fork import verify_runtime
     manifest, _ = verify_runtime(runtime)
@@ -198,7 +199,7 @@ def verify_release_inventory(env, runtime):
     if not set(REQUIRED_ADDONS).issubset(expected):
         raise ValueError('Customer image omits a shared JAKH product addon')
     actual = set(env['ir.module.module'].sudo().search([('state','=','installed')]).mapped('name'))
-    if actual != expected:
+    if actual - expected or any(not name.startswith('l10n_') for name in expected - actual):
         raise ValueError('Customer installed-module inventory differs from the selected product image')
     manifests = sorted((runtime/'addons').glob('jakh_*/__manifest__.py'))
     if not set(REQUIRED_ADDONS).issubset(path.parent.name for path in manifests):
