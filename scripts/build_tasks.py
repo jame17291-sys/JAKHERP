@@ -84,20 +84,31 @@ def compiled(labels):
 def convert(folder):
     from PIL import Image
     PICTURES.mkdir(parents=True, exist_ok=True)
-    wanted = set()
+    pictures = set()
     for task in sources():
         for at in range(1, len(task['shots']) + 1):
             for lang in LANGUAGES:
                 name = '%s-%d-%s' % (task['key'], at, lang)
-                wanted.add(name + '.webp')
-                image = Image.open(Path(folder) / (name + '.png')).convert('RGB')
+                pictures.add(name + '.webp')
+                shot = Path(folder) / (name + '.png')
+                if not shot.is_file() and (PICTURES / (name + '.webp')).is_file():
+                    continue
+                image = Image.open(shot).convert('RGB')
                 if image.width > WIDTH:
                     image = image.resize((WIDTH, image.height * WIDTH // image.width), Image.LANCZOS)
                 image.save(PICTURES / (name + '.webp'), quality=70, method=6)
     for old in PICTURES.glob('*.webp'):
-        if old.name not in wanted:
+        if old.name not in pictures:
             old.unlink()
-    LABELS.write_text(json.dumps(read_labels(folder), ensure_ascii=False, indent=1, sort_keys=True) + '\n')
+    # A folder with only some guides brings those up to date; the others keep the names they have.
+    known, fresh = json.loads(LABELS.read_text()) if LABELS.is_file() else {}, read_labels(folder)
+    tasks = {task['key']: len(task['shots']) for task in sources()}
+    shots = {'%s-%d' % (key, at) for key, count in tasks.items() for at in range(1, count + 1)}
+    for lang in LANGUAGES:
+        old = known.get(lang, {'menus': {}, 'labels': {}})
+        for part, wanted in (('menus', tasks), ('labels', shots)):
+            fresh[lang][part] = {key: value for key, value in {**old[part], **fresh[lang][part]}.items() if key in wanted}
+    LABELS.write_text(json.dumps(fresh, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
 
 
 def page_name(area):

@@ -485,6 +485,34 @@
    "phone": false
   }
  ],
+ "manufacturing": [
+  {
+   "caption": {
+    "ar": "الصفحة الأولى: ما يجري، وما ينتظر إجراءً، وجميع الأقسام.",
+    "en": "The first page: what runs, what waits for somebody, and every section."
+   },
+   "name": "manufacturing-start",
+   "phone": false
+  }
+ ],
+ "material-plan": [
+  {
+   "caption": {
+    "ar": "ما الناقص، وما يصل متأخرًا، وآخر يوم لطلبه.",
+    "en": "What is missing, what comes too late, and the last day to order it."
+   },
+   "name": "material-plan",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "كيف حُسبت الكمية: كل احتياج وكل توريد حسب التاريخ، والخطوة التي تحل النقص.",
+    "en": "How it was worked out: every need and delivery by date, and the step that solves it."
+   },
+   "name": "material-need",
+   "phone": false
+  }
+ ],
  "material-traceability": [
   {
    "caption": {
@@ -662,6 +690,24 @@
     "en": "The Emiratisation check. The rates are examples."
    },
    "name": "emiratisation",
+   "phone": false
+  }
+ ],
+ "planning-board": [
+  {
+   "caption": {
+    "ar": "الأوامر التي بلا موعد في الأعلى، وأسبوع كل مركز عمل في الأسفل.",
+    "en": "Orders without a time on top, and the week at each work centre below."
+   },
+   "name": "planning-board",
+   "phone": false
+  },
+  {
+   "caption": {
+    "ar": "الخطوة نفسها دون سحب: اضغط على الأمر واختر اليوم ثم خططه.",
+    "en": "The same step without dragging: press an order, choose the day and plan it."
+   },
+   "name": "planning-board-move",
    "phone": false
   }
  ],

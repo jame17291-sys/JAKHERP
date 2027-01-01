@@ -68,10 +68,13 @@ class Check(models.Model):
     def _editable(self):
         return super()._editable | {'correction'}
 
-    def _require_inspector(self):
-        if self.stage == 'operation' and self.point_id.sudo().operator_checks and self.env.user.has_group(OPERATOR):
-            return
-        super()._require_inspector()
+    def _is_inspector(self):
+        own_work = self.stage == 'operation' and self.point_id.sudo().operator_checks and self.env.user.has_group(OPERATOR)
+        return own_work or super()._is_inspector()
+
+    @api.depends('stage', 'point_id.operator_checks')
+    def _compute_may_decide(self):
+        super()._compute_may_decide()
 
     def _separate_person(self):
         return super()._separate_person() and not (self.stage == 'operation' and self.point_id.sudo().operator_checks)

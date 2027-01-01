@@ -326,7 +326,7 @@
     <field name="inherit_id" ref="demand_form"/>
     <field name="arch" type="xml">
       <xpath expr="//sheet" position="before">
-        <header><button name="action_engineering" type="object" string="Open engineering" class="btn-primary"/>
+        <header><button name="action_engineering" type="object" string="Open engineering" class="btn-primary" groups="jakh_core.group_manager,jakh_manufacturing.group_production"/>
           <button name="action_plan_remaining" type="object" string="Plan remaining quantity" groups="jakh_core.group_manager,jakh_manufacturing.group_production" invisible="not batch_ids or remaining &lt;= 0"/></header>
       </xpath>
     </field>

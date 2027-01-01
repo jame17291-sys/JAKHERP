@@ -3382,7 +3382,8 @@
    "title": "Send a batch to the workshop",
    "when": "When the drawing is approved and the site needs the units.",
    "path": [
-    "Projects",
+    "Manufacturing",
+    "Requests and releases",
     "Fabrication releases"
    ],
    "shots": [
@@ -3445,7 +3446,8 @@
    "title": "إرسال دفعة إلى الورشة",
    "when": "عند اعتماد المخطط وحاجة الموقع إلى الوحدات.",
    "path": [
-    "المشاريع",
+    "التصنيع",
+    "الطلبات وأذونات التصنيع",
     "أذونات التصنيع"
    ],
    "shots": [
@@ -3506,6 +3508,235 @@
   }
  },
  {
+  "key": "plan-week",
+  "area": "workshop",
+  "topic": "planning-board",
+  "roles": [
+   "production_manager",
+   "director"
+  ],
+  "menu": "jakh_manufacturing.menu_board",
+  "en": {
+   "title": "Plan the week of the workshop",
+   "when": "Every week, and again when a machine stops or an order changes.",
+   "path": [
+    "Manufacturing",
+    "Planning",
+    "Planning board"
+   ],
+   "shots": [
+    {
+     "picture": "plan-week-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Start with the orders without a time. The date each one is needed is on its card."
+      },
+      {
+       "number": 2,
+       "text": "Press **Give them all the first free time** to plan them all, or press one card to plan only that order."
+      },
+      {
+       "number": 3,
+       "text": "Each row is a work centre and each column a day. The bar shows how many of its hours are used."
+      }
+     ]
+    },
+    {
+     "picture": "plan-week-2-en.webp",
+     "steps": [
+      {
+       "number": 4,
+       "text": "Drag an operation to another day, or press it and choose the day here."
+      },
+      {
+       "number": 5,
+       "text": "Choose another work centre if this one is full or stopped."
+      },
+      {
+       "number": 6,
+       "text": "Press **Move**. The later operations of the order move along when they have to."
+      }
+     ]
+    }
+   ],
+   "result": "The workshop screen shows the work in the new order. Orders that end after the day they are needed are marked as late.",
+   "help": [
+    {
+     "title": "A work centre broke down",
+     "text": "Enter the stoppage on the work centre. The board then says which operations lost their time and offers a new time for them."
+    },
+    {
+     "title": "The operation cannot be moved",
+     "text": "Work that has started stays where it is until the workshop finishes it."
+    }
+   ]
+  },
+  "ar": {
+   "title": "تخطيط أسبوع الورشة",
+   "when": "كل أسبوع، ومرة أخرى عند توقف آلة أو تغيّر أمر.",
+   "path": [
+    "التصنيع",
+    "التخطيط",
+    "لوحة التخطيط"
+   ],
+   "shots": [
+    {
+     "picture": "plan-week-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "ابدأ بالأوامر التي لا وقت لها. يظهر على كل بطاقة تاريخ الحاجة إليها."
+      },
+      {
+       "number": 2,
+       "text": "اضغط **منحها جميعًا أول وقت متاح** لتخطيطها كلها، أو اضغط بطاقة واحدة لتخطيط ذلك الأمر فقط."
+      },
+      {
+       "number": 3,
+       "text": "كل صف مركز عمل وكل عمود يوم. يبيّن الشريط كم ساعة استُخدمت منه."
+      }
+     ]
+    },
+    {
+     "picture": "plan-week-2-ar.webp",
+     "steps": [
+      {
+       "number": 4,
+       "text": "اسحب عملية إلى يوم آخر، أو اضغط عليها واختر اليوم هنا."
+      },
+      {
+       "number": 5,
+       "text": "اختر مركز عمل آخر إذا كان هذا ممتلئًا أو متوقفًا."
+      },
+      {
+       "number": 6,
+       "text": "اضغط **نقل**. تتحرك العمليات التالية للأمر معها عند الحاجة."
+      }
+     ]
+    }
+   ],
+   "result": "تعرض شاشة الورشة العمل بالترتيب الجديد. وتُعلَّم الأوامر التي تنتهي بعد يوم الحاجة إليها بأنها متأخرة.",
+   "help": [
+    {
+     "title": "تعطّل مركز عمل",
+     "text": "سجّل التوقف على مركز العمل. عندها تبيّن اللوحة العمليات التي فقدت وقتها وتقترح لها وقتًا جديدًا."
+    },
+    {
+     "title": "لا يمكن نقل العملية",
+     "text": "العمل الذي بدأ يبقى في مكانه حتى تنهيه الورشة."
+    }
+   ]
+  }
+ },
+ {
+  "key": "order-missing-material",
+  "area": "workshop",
+  "topic": "material-plan",
+  "roles": [
+   "production_manager",
+   "procurement",
+   "storekeeper"
+  ],
+  "menu": "jakh_manufacturing.menu_material_plan",
+  "en": {
+   "title": "Order the material the workshop will miss",
+   "when": "After you plan the week, and whenever a delivery is late.",
+   "path": [
+    "Manufacturing",
+    "Planning",
+    "Material plan"
+   ],
+   "shots": [
+    {
+     "picture": "order-missing-material-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open a product that is missing. Red is missing and orange comes too late."
+      },
+      {
+       "number": 2,
+       "text": "**Still to order** is the quantity nobody has ordered yet. **Order by** is the last day to order it."
+      }
+     ]
+    },
+    {
+     "picture": "order-missing-material-2-en.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "Check how it was worked out: every need and every delivery by date, and what is left after each."
+      },
+      {
+       "number": 4,
+       "text": "Press **Ask a supplier for a price**. A request for quotation opens with the supplier, the quantity and the day filled in."
+      }
+     ]
+    }
+   ],
+   "result": "The product leaves the list of missing material once the order is confirmed.",
+   "help": [
+    {
+     "title": "The material is for one project",
+     "text": "The button opens the document of that project. Ask for the material there, so the budget of the project is checked first."
+    },
+    {
+     "title": "The workshop makes it itself",
+     "text": "The production manager sees a button that starts a manufacturing order for the missing quantity."
+    }
+   ]
+  },
+  "ar": {
+   "title": "طلب المواد التي ستنقص الورشة",
+   "when": "بعد تخطيط الأسبوع، وكلما تأخر توريد.",
+   "path": [
+    "التصنيع",
+    "التخطيط",
+    "خطة المواد"
+   ],
+   "shots": [
+    {
+     "picture": "order-missing-material-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح منتجًا ناقصًا. الأحمر ناقص والبرتقالي يصل متأخرًا."
+      },
+      {
+       "number": 2,
+       "text": "**المتبقي للطلب** هي الكمية التي لم يطلبها أحد بعد. و**الطلب قبل** هو آخر يوم لطلبها."
+      }
+     ]
+    },
+    {
+     "picture": "order-missing-material-2-ar.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "راجع كيف حُسبت: كل احتياج وكل توريد حسب التاريخ، والمتبقي بعد كل منها."
+      },
+      {
+       "number": 4,
+       "text": "اضغط **طلب سعر من مورد**. يُفتح طلب عرض سعر وفيه المورّد والكمية واليوم."
+      }
+     ]
+    }
+   ],
+   "result": "يخرج المنتج من قائمة المواد الناقصة بعد تأكيد الأمر.",
+   "help": [
+    {
+     "title": "المادة مطلوبة لمشروع واحد",
+     "text": "يفتح الزر مستند ذلك المشروع. اطلب المادة منه لتُراجع ميزانية المشروع أولًا."
+    },
+    {
+     "title": "الورشة تصنعها بنفسها",
+     "text": "يرى مدير الإنتاج زرًا يبدأ أمر تصنيع بالكمية الناقصة."
+    }
+   ]
+  }
+ },
+ {
   "key": "workshop-work",
   "area": "workshop",
   "topic": "workshop-screen",
@@ -3518,7 +3749,7 @@
    "title": "Work from the workshop screen",
    "when": "At the machine, with a phone, a tablet or a computer.",
    "path": [
-    "Projects",
+    "Manufacturing",
     "Workshop",
     "Workshop screen"
    ],
@@ -3570,7 +3801,7 @@
    "title": "العمل من شاشة الورشة",
    "when": "عند الآلة بالهاتف أو الجهاز اللوحي أو الحاسوب.",
    "path": [
-    "المشاريع",
+    "التصنيع",
     "الورشة",
     "شاشة الورشة"
    ],
@@ -3631,8 +3862,8 @@
    "title": "Inspect finished units and release them",
    "when": "When the workshop has finished units.",
    "path": [
-    "Projects",
-    "Workshop",
+    "Manufacturing",
+    "Quality",
     "Workshop checks"
    ],
    "shots": [
@@ -3679,8 +3910,8 @@
    "title": "فحص الوحدات المنجزة والإفراج عنها",
    "when": "عندما تنجز الورشة وحدات.",
    "path": [
-    "المشاريع",
-    "الورشة",
+    "التصنيع",
+    "الجودة",
     "فحوص الورشة"
    ],
    "shots": [
@@ -3738,8 +3969,8 @@
    "title": "Decide about a failed unit",
    "when": "When a unit did not pass its check.",
    "path": [
-    "Projects",
-    "Workshop",
+    "Manufacturing",
+    "Quality",
     "Units accepted as they are"
    ],
    "shots": [
@@ -3785,8 +4016,8 @@
    "title": "القرار بشأن وحدة لم تنجح",
    "when": "عندما لا تجتاز وحدة فحصها.",
    "path": [
-    "المشاريع",
-    "الورشة",
+    "التصنيع",
+    "الجودة",
     "الوحدات المقبولة كما هي"
    ],
    "shots": [
@@ -3842,8 +4073,8 @@
    "title": "Follow the curing of cast units",
    "when": "Every morning after casting.",
    "path": [
-    "Projects",
-    "Workshop",
+    "Manufacturing",
+    "Curing and tools",
     "Curing"
    ],
    "shots": [
@@ -3890,8 +4121,8 @@
    "title": "متابعة معالجة الوحدات المصبوبة",
    "when": "كل صباح بعد الصب.",
    "path": [
-    "المشاريع",
-    "الورشة",
+    "التصنيع",
+    "المعالجة والأدوات",
     "المعالجة"
    ],
    "shots": [
@@ -3948,8 +4179,8 @@
    "title": "Plan cutting with little waste",
    "when": "Before bars or sheets are cut.",
    "path": [
-    "Projects",
-    "Workshop",
+    "Manufacturing",
+    "Designs and materials",
     "Cutting plans"
    ],
    "shots": [
@@ -4004,8 +4235,8 @@
    "title": "تخطيط القص بأقل هدر",
    "when": "قبل قص القضبان أو الألواح.",
    "path": [
-    "المشاريع",
-    "الورشة",
+    "التصنيع",
+    "التصاميم والمواد",
     "خطط القص"
    ],
    "shots": [
@@ -4069,8 +4300,8 @@
    "title": "Look after moulds and tools",
    "when": "When a tool is new, damaged or due for service.",
    "path": [
-    "Projects",
-    "Workshop",
+    "Manufacturing",
+    "Curing and tools",
     "Moulds and tools"
    ],
    "shots": [
@@ -4116,8 +4347,8 @@
    "title": "العناية بالقوالب والأدوات",
    "when": "عندما تكون الأداة جديدة أو تالفة أو حان موعد خدمتها.",
    "path": [
-    "المشاريع",
-    "الورشة",
+    "التصنيع",
+    "المعالجة والأدوات",
     "القوالب والأدوات"
    ],
    "shots": [
@@ -4173,8 +4404,8 @@
    "title": "Send units to a subcontractor and take them back",
    "when": "For galvanising, painting or other work outside.",
    "path": [
-    "Projects",
-    "Workshop",
+    "Manufacturing",
+    "Requests and releases",
     "Work at subcontractors"
    ],
    "shots": [
@@ -4225,8 +4456,8 @@
    "title": "إرسال وحدات إلى مقاول من الباطن واستعادتها",
    "when": "للجلفنة أو الدهان أو أي عمل خارجي.",
    "path": [
-    "المشاريع",
-    "الورشة",
+    "التصنيع",
+    "الطلبات وأذونات التصنيع",
     "أعمال لدى مقاولي الباطن"
    ],
    "shots": [
@@ -4286,8 +4517,8 @@
    "title": "Stop material that a supplier recalled",
    "when": "When a supplier says that a lot is bad.",
    "path": [
-    "Projects",
-    "Workshop",
+    "Manufacturing",
+    "Quality",
     "Supplier recalls"
    ],
    "shots": [
@@ -4325,8 +4556,8 @@
    "title": "إيقاف مواد سحبها المورّد",
    "when": "عندما يبلغ المورّد أن دفعة معيبة.",
    "path": [
-    "المشاريع",
-    "الورشة",
+    "التصنيع",
+    "الجودة",
     "استدعاءات الموردين"
    ],
    "shots": [
@@ -4373,7 +4604,7 @@
    "title": "Hand waste to a carrier",
    "when": "When a waste company collects scrap.",
    "path": [
-    "Projects",
+    "Manufacturing",
     "Scrap and waste",
     "Waste transfers"
    ],
@@ -4411,7 +4642,7 @@
    "title": "تسليم المخلفات إلى ناقل",
    "when": "عندما تجمع شركة المخلفات الخردة.",
    "path": [
-    "المشاريع",
+    "التصنيع",
     "الإتلاف والمخلفات",
     "عمليات نقل المخلفات"
    ],
@@ -4458,7 +4689,8 @@
    "title": "Record installed units and accept them",
    "when": "When units from the workshop are fixed on site.",
    "path": [
-    "Projects",
+    "Manufacturing",
+    "Requests and releases",
     "Fabrication releases"
    ],
    "shots": [
@@ -4487,7 +4719,8 @@
    "title": "تسجيل الوحدات المركبة وقبولها",
    "when": "عند تركيب وحدات الورشة في الموقع.",
    "path": [
-    "المشاريع",
+    "التصنيع",
+    "الطلبات وأذونات التصنيع",
     "أذونات التصنيع"
    ],
    "shots": [

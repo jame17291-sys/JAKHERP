@@ -70,8 +70,9 @@
       <filter name="by_cause" string="Reason for rejection" context="{'group_by': 'cause'}"/><filter name="by_point" string="Control point" context="{'group_by': 'point_id'}"/></search></field></record>
   <record id="quality_check_form" model="ir.ui.view"><field name="name">jakh.quality.check.form</field><field name="model">jakh.quality.check</field><field name="arch" type="xml">
     <form create="false"><header>
-      <button name="action_complete" type="object" string="Complete the check" class="btn-primary" invisible="state != 'waiting'" groups="jakh_core.group_quality,jakh_core.group_manager"/>
-      <button name="action_reject_all" type="object" string="Reject everything" invisible="state != 'waiting' or rejected_quantity == quantity" groups="jakh_core.group_quality,jakh_core.group_manager"/>
+      <button name="action_complete" type="object" string="Complete the check" class="btn-primary" invisible="state != 'waiting' or not may_decide"/>
+      <button name="action_reject_all" type="object" string="Reject everything" invisible="state != 'waiting' or not may_decide or rejected_quantity == quantity"/>
+      <field name="may_decide" invisible="1"/>
       <field name="state" widget="statusbar"/>
     </header><sheet>
       <div class="oe_button_box" name="button_box"><button name="action_open_rejections" type="object" class="oe_stat_button" icon="block" invisible="not rejection_count"><field name="rejection_count" widget="statinfo" string="Rejected goods"/></button></div>

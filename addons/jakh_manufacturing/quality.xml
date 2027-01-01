@@ -17,8 +17,6 @@
     <field name="model">jakh.quality.check</field>
     <field name="inherit_id" ref="jakh_operations.quality_check_form"/>
     <field name="arch" type="xml">
-      <xpath expr="//header/button[@name='action_complete']" position="attributes"><attribute name="groups">jakh_core.group_quality,jakh_core.group_manager,mrp.group_mrp_user</attribute></xpath>
-      <xpath expr="//header/button[@name='action_reject_all']" position="attributes"><attribute name="groups">jakh_core.group_quality,jakh_core.group_manager,mrp.group_mrp_user</attribute></xpath>
       <xpath expr="//sheet/div[hasclass('alert-info')]" position="attributes"><attribute name="invisible">state != 'waiting' or stage == 'operation'</attribute></xpath>
       <xpath expr="//sheet/div[hasclass('alert-info')]" position="after">
         <field name="stage" invisible="1"/>

@@ -266,6 +266,11 @@ class TestManufacturingArea(QualityCase):
                 Model.search([], limit=1).read(names, load='web')
         arch = etree.fromstring(self.env['mrp.production'].with_user(self.production).get_view(False, 'form')['arch'])
         self.assertNotEqual(arch.find(".//page[@name='operations']").get('invisible'), 'True')
+        # A reader gets no button that would only refuse; the workshop keeps them all.
+        produce = lambda user: {node.get('invisible') for node in etree.fromstring(
+            self.env['mrp.production'].with_user(user).get_view(False, 'form')['arch']).iter('button') if node.get('name') == 'button_mark_done'}
+        self.assertEqual(produce(self.store), {'True'})
+        self.assertNotIn('True', produce(self.production))
 
     def test_operations_are_on_from_the_start(self):
         """Work orders, work centres and by-products need no setting. The screens open, the rights stay as they were."""

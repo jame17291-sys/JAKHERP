@@ -10,7 +10,7 @@ def create(coverage, presentation_records):
     today = fields.Date.today()
     hr = coverage.actor('hr_manager')
     employee = presenter_employee(coverage)
-    annual = hr['hr.work.entry.type'].search([('code', '=', '016.00')], limit=1)
+    annual = hr['hr.work.entry.type'].search([('code', '=', 'AE-ANNUAL')], limit=1)
     if not annual:
         raise UserError('The installed annual-leave type is required.')
     allocation = save('presenter_leave_balance', hr['hr.leave.allocation'].create({

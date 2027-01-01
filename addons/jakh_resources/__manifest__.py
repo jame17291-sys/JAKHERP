@@ -47,6 +47,7 @@
                                # Employee 360 (R45): the employee record's Overview tab.
                                'jakh_resources/static/src/employee_360.js', 'jakh_resources/static/src/employee_360.xml',
                                'jakh_resources/static/src/employee_360.scss']},
+    'post_init_hook': 'post_init_hook',
     'uninstall_hook': 'uninstall_hook',
     'application': False,
     'installable': True,

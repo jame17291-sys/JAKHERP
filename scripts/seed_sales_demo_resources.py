@@ -222,7 +222,7 @@ class Resources:
         demo, env = self.demo, self.hr
         # Public holidays first, so leave durations leave them out.
         self.public_holidays()
-        annual, sick, compensatory = self._type('016.00'), self._type('013.00'), self._type('LEAVE105')
+        annual, sick, compensatory = self._type('AE-ANNUAL'), self._type('AE-SICK-FULL'), self._type('LEAVE105')
         if not (annual and sick and compensatory):
             from seed_construction_demo import RecoveryRejected
             raise RecoveryRejected('The standard paid, sick and compensatory time-off types are missing.')

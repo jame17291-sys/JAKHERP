@@ -1,6 +1,12 @@
 """Small corrections of the engine's own screens: choices that its Arabic catalogue leaves in English (docs/FAULTS.md, no. 31), and two
 figures that refused the whole screen to people who may read an order or a design but not the work on it."""
+from lxml import etree
+
 from odoo import api, fields, models
+
+ORDER_WORK = ('button_mark_done', 'action_confirm', 'button_plan', 'button_unplan', 'action_start', 'action_assign', 'do_unreserve', 'action_cancel',
+              'action_reset_to_draft', 'action_reset_to_progress', 'action_toggle_is_locked', 'button_unbuild', 'action_generate_bom',
+              'action_update_bom', 'action_generate_serial', 'action_clear_lot_producing_ids')
 
 
 class AnalyticLine(models.Model):
@@ -61,6 +67,19 @@ class OperationType(models.Model):
 
 class Order(models.Model):
     _inherit = 'mrp.production'
+
+    @api.model
+    def get_view(self, view_id=None, view_type='form', **options):
+        """Who may only read an order, such as the storekeeper, sees no buttons that change it. They would all refuse."""
+        result = super().get_view(view_id, view_type, **options)
+        if view_type == 'form' and not self.env.su and not self.has_access('write'):
+            arch = etree.fromstring(result['arch'])
+            resize = str(self.env.ref('mrp.action_change_production_qty').id)
+            for button in arch.iter('button'):
+                if button.get('name') in ORDER_WORK or button.get('name') == resize:
+                    button.set('invisible', 'True')
+            result['arch'] = etree.tostring(arch, encoding='unicode')
+        return result
 
     active_workcenter_ids = fields.Many2many(compute_sudo=True)
 

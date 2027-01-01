@@ -19,7 +19,7 @@ from expand_sales_demo import financial_baseline
 from extend_demo_readiness import require_demo
 
 KEY = 'jakh.sales_demo.planning.v1'
-PEOPLE = ('technical_engineer', 'purchase_manager', 'storekeeper')
+PEOPLE = ('technical_engineer', 'purchase_manager', 'storekeeper', 'quality_hse', 'director')
 # Product, units, and the first day it may start, counted from today. None: left without a time.
 ORDERS = (('WP-BOLLARD', 12, 0), ('WP-GATE', 4, 0), ('WP-KERB', 40, 1), ('WP-BOLLARD', 16, 1), ('WP-GATE', 6, 3), ('WP-KERB', 60, 4),
           ('WP-BOLLARD', 24, 6), ('WP-GATE', 5, 7), ('WP-BOLLARD', 20, None), ('WP-KERB', 80, None))
@@ -34,7 +34,7 @@ class Planning(Workshop):
         self.env, self.company = env, env['res.company'].browse(manifest['company_id'])
         self.real_today = fields.Date.context_today(env.user)
         self.people = {code: self._person(code) for code in PEOPLE}
-        self.people['production_manager'] = self._workshop_person('production_manager', *WORKSHOP_PEOPLE['production_manager'])
+        self.people.update({code: self._workshop_person(code, *WORKSHOP_PEOPLE[code]) for code in ('production_manager', 'production_operator')})
         self.store = env['stock.warehouse'].search([('company_id', '=', self.company.id)], limit=1).lot_stock_id
         self.records = {}
 
@@ -114,8 +114,39 @@ class Planning(Workshop):
         made.action_assign()
         self.keep('orders', made)
 
+    def offcuts(self):
+        """Handrail posts are cut from full bars. What is left of each bar goes back to the store with its own number."""
+        tube, rest, kerb = self.product('WS-RHS'), self.product('WS-OFF'), self.product('WP-KERB')
+        post = self.env['product.product'].create({
+            'name': 'Handrail post 1.1 m', 'default_code': 'WP-RAIL', 'type': 'consu', 'is_storable': True, 'company_id': self.company.id,
+            'categ_id': kerb.categ_id.id, 'uom_id': kerb.uom_id.id, 'tracking': 'lot', 'list_price': 95, 'taxes_id': [Command.clear()],
+            'supplier_taxes_id': [Command.clear()]})
+        bom = self.env['mrp.bom'].create({
+            'product_id': post.id, 'product_tmpl_id': post.product_tmpl_id.id, 'code': 'RAIL-R1', 'product_qty': 4, 'type': 'normal',
+            'company_id': self.company.id, 'bom_line_ids': [Command.create({'product_id': tube.id, 'product_qty': 1})],
+            'byproduct_ids': [Command.create({'product_id': rest.id, 'product_qty': 1580, 'cost_share': 5})],
+            'operation_ids': [Command.create({'name': 'Cut the posts to length', 'workcenter_id': self.centre('SAW').id, 'time_mode': 'manual',
+                                              'time_cycle_manual': 12, 'cost_mode': 'actual'})]})
+        self.design(bom, 'order', 'HP-110 rev 1')
+        lots = self.env['stock.lot']
+        for number in (1, 2):
+            with self.on(6 - number):
+                order = self.by('production_manager')['mrp.production'].create({'product_id': post.id, 'product_qty': 4, 'bom_id': bom.id})
+                order.action_confirm()
+                order.action_assign()
+                self.operate(order)
+                order.write({'lot_producing_ids': [Command.set(self.lot(post, 'RAIL-%02d' % number).ids)], 'qty_producing': 4})
+                order._set_qty_producing()
+                left = self.env['stock.lot'].create({'name': 'OFF-%03d' % number, 'product_id': rest.id, 'company_id': self.company.id})
+                order.move_byproduct_ids.move_line_ids.lot_id = left
+                order.button_mark_done()
+                if order.state != 'done':
+                    fail('the order %s for handrail posts was not completed.' % order.name)
+                lots |= left
+        self.keep('offcuts', lots)
+
     def run(self):
-        for step in (self.parts, self.materials, self.orders_and_times):
+        for step in (self.parts, self.materials, self.offcuts, self.orders_and_times):
             step()
             self.env.flush_all()
             print('PLANNING', step.__name__, flush=True)

@@ -8,6 +8,11 @@ from .models.access import SELF_SERVICE_GROUPS
 ENABLED_PRESETS = ('jakh_core.access_preset_hr_manager', 'jakh_core.access_preset_timekeeper')
 
 
+def post_init_hook(env):
+    # Only a new database: an existing one keeps the kinds of leave that its administrator offers.
+    env['hr.work.entry.type']._jakh_hide_replaced_kinds()
+
+
 def uninstall_hook(env):
     for xmlid in ENABLED_PRESETS:
         preset = env.ref(xmlid, raise_if_not_found=False)
