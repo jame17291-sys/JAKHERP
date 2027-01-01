@@ -51,7 +51,7 @@ body.o_web_client.jakh-sidebar-enabled {
             .nav-link { border: 0; border-bottom: 2px solid transparent; color: #789099; border-radius: 0; padding: 12px 13px; font-size: 13px; font-weight: 550; }
             .nav-link.active { border-bottom-color: #3d8d78; color: #296d5d; background: transparent; }
         }
-        .o_notebook .o_list_renderer { padding: 0; }
+        .o_notebook .o_list_renderer, .o_form_nosheet .o_list_renderer { padding: 0; } // A dialog's list fits its dialog.
         .oe_button_box { margin-bottom: 16px; .oe_stat_button { border-radius: 8px; margin: 3px; color: #4d7474; } }
         .o_input { border-radius: 5px; }
     }

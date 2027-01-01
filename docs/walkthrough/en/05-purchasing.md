@@ -13,7 +13,7 @@
 2. Record the procurement price and cost basis using the financial fields available to the buyer. Distinguish purchase, hire and subcontract acquisitions.
 3. Submit the request; its approval checks company, scope, budget and the configured separation of duties.
 4. Release the approved request to the linked order. Inspect vendor, delivery operation, quantities, currency, taxes and dates before order confirmation.
-5. Receive goods through stores, accept subcontract services through service entries, or manage hire through the hire-in workflow.
+5. Receive goods through stores, accept subcontract services through service entries, or manage hire through the hire-in workflow. Goods that will not come are closed on the order with Close the rest and a reason: the budget is free again, and the order and its approval stay on record.
 6. Create and review the vendor bill separately. Compare ordered, received/accepted and billed quantities before posting or payment.
 
 ### Screens
@@ -51,7 +51,7 @@
 ### Steps
 
 1. Open the expected incoming transfer, verify the actual products, quantities, units, lot/serial numbers and destination store, then attach delivery evidence where required.
-2. Record discrepancies and validate only what arrived. Process the backorder decision for the remaining quantity instead of marking an incomplete delivery as complete.
+2. Record discrepancies and validate only what arrived. Process the backorder decision for the remaining quantity instead of marking an incomplete delivery as complete. When the supplier will not deliver the rest, answer No Backorder; purchasing then closes the rest of the order.
 3. Raise a multi-product request for the correct project, WBS and BOQ/location, choosing source stock and the permitted consumption location.
 4. Review and approve the demand, resolve a shortage through procurement where needed, then prepare and validate its linked stock issue.
 5. For unused material, create a return against the original completed issue. State quantity, reason and evidence; use the review and return actions to reverse stock and job cost correctly.

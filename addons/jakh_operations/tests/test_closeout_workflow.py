@@ -189,6 +189,43 @@ class TestCloseoutWorkflow(TransactionCase):
         final.action_close()
         self.assertEqual(final.state, 'closed')
 
+    def test_a_short_delivery_is_closed_before_the_project(self):
+        self._settle(self._certificate().invoice_id)
+        retention = self._cash('retention', 100)
+        retention.invoice_id.action_post()
+        self._settle(retention.invoice_id)
+        payable = self.env['account.account'].create({'code': 'JCL9006', 'name': 'Closeout payables', 'account_type': 'liability_payable',
+                                                      'reconcile': True, 'company_ids': [Command.set(self.env.company.ids)]})
+        cost = self.env['account.account'].create({'code': 'JCL9007', 'name': 'Closeout cost', 'account_type': 'expense_direct_cost',
+                                                   'company_ids': [Command.set(self.env.company.ids)]})
+        journal = self.env['account.journal'].create({'name': 'Closeout purchases', 'code': 'JCLP', 'type': 'purchase',
+                                                      'company_id': self.env.company.id, 'default_account_id': cost.id})
+        product = self.env['product.product'].create({'name': 'Closeout sealant', 'type': 'consu', 'purchase_method': 'receive',
+                                                      'property_account_expense_id': cost.id, 'supplier_taxes_id': [Command.clear()]})
+        request = self.env['jakh.purchase.request'].with_user(self.manager).create({
+            'name': 'Sealant', 'project_id': self.project.id, 'wbs_id': self.wbs.id, 'material_plan_reference': 'Closeout plan',
+            'supplier_id': self.env['res.partner'].create({'name': 'Closeout supplier', 'property_account_payable_id': payable.id}).id,
+            'line_ids': [Command.create({'name': product.name, 'product_id': product.id, 'uom_id': product.uom_id.id, 'quantity': 10})]})
+        self.env['jakh.purchase.request.cost'].with_user(self.manager).create({'line_id': request.line_ids.id, 'unit_price': 10})
+        request.action_submit()
+        request.action_approve()
+        request.action_release()
+        order = request.purchase_order_id
+        order.button_confirm()
+        order.picking_ids.move_ids.write({'quantity': 6, 'picked': True})
+        order.picking_ids.move_ids._action_done(cancel_backorder=True)
+        bill = self.env['account.move'].browse(order.with_context(default_journal_id=journal.id).action_create_invoice()['res_id'])
+        bill.invoice_date = fields.Date.today()
+        bill.action_post()
+        final = self._final()
+        english = (self.env.user.lang or 'en_US').startswith('en')
+        with self.assertRaisesRegex(UserError, 'Close the rest' if english else '.'), self.cr.savepoint():
+            final.action_approve()
+        order._jakh_close_rest(order.order_line, 'Enough was delivered')
+        # Only the unpaid bill is left in the way.
+        with self.assertRaisesRegex(UserError, 'settle every project supplier invoice' if english else '.'), self.cr.savepoint():
+            final.action_approve()
+
     def test_cash_invoice_identity_and_state_cannot_be_forged(self):
         document = self._cash('advance', 100)
         invoice = document.invoice_id

@@ -83,7 +83,7 @@ class CustomerProduct(unittest.TestCase):
         for model in ('jakh.quality.gauge', 'jakh.quality.check', 'jakh.quality.rejection', 'jakh.quality.recovery', 'jakh.fabrication.release',
                       'jakh.fabrication.tool', 'jakh.fabrication.cutting', 'jakh.curing', 'jakh.curing.plan', 'mrp.production'):
             self.assertIn(model, product.EMPTY_BUSINESS_MODELS)
-        for script in ('demo_workshop.py', 'demo_people_and_contracts.py'):
+        for script in ('demo_workshop.py', 'demo_people_and_contracts.py', 'demo_order_closing.py'):
             source = (ROOT/'scripts'/script).read_text()
             key = next(ast.literal_eval(n.value) for n in ast.parse(source).body if isinstance(n, ast.Assign) and n.targets[0].id == 'KEY')
             self.assertIn(key, product.DEMO_PARAMETERS)

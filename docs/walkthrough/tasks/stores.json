@@ -80,6 +80,12 @@
   ],
   "help": [
    [
+    "The rest will not come",
+    "Press **No Backorder**. Purchasing then gets a to-do to close the rest of the order.",
+    "لن يصل المتبقي",
+    "اضغط **لا توجد طلبات متأخرة**. وتصل إلى المشتريات مهمة لإغلاق المتبقي من الأمر."
+   ],
+   [
     "The goods must be checked first",
     "They go to a waiting place, not to stock. See “Check goods that arrived”.",
     "البضاعة تحتاج إلى فحص أولًا",

@@ -804,3 +804,7 @@ purchase_document_accountant,Orders and bills for those who enter bills,purchase
 purchase_order_pm,Project managers read the orders of their projects,purchase.order,jakh_core.group_project_manager,r,"[('jakh_request_id.project_id', 'access', 'read')]"
 purchase_order_line_pm,Project managers read the order lines of their projects,purchase.order.line,jakh_core.group_project_manager,r,"[('order_id', 'access', 'read')]"
 variation_procurement,Procurement reads the approved subcontract variations it adds to orders,jakh.project.variation,jakh_core.group_procurement,r,"[('variation_type', '=', 'subcontract'), ('state', '=', 'approved')]"
+order_closing_procurement,Procurement closes the rest of an order,jakh.order.closing,jakh_core.group_procurement,crud,
+order_closing_manager,Manager closes the rest of an order,jakh.order.closing,jakh_core.group_manager,crud,
+order_closing_creator,Personal closing scope,jakh.order.closing,,crud,"[('create_uid', '=', user.id)]"
+managed_readonly_order_closing,managed readonly order closing,jakh.order.closing,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"

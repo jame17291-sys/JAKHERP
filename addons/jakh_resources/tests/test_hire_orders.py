@@ -605,6 +605,8 @@ class TestHireOrders(TransactionCase):
         hire.with_user(self.finance).action_close()
         self.wbs.invalidate_recordset()
         self.assertEqual(self.wbs.control_committed, 19000, 'What the hire and its extension did not use is released')
+        requests = hire.sudo()._jakh_terms().jakh_request_line_id.request_id
+        self.assertEqual(sum(requests.mapped('reserved_amount')), 19000, 'and other requisitions may use it')
         # Its orders are not cancelled any more, by the order or by its requisition: that would release them twice.
         with self.assertRaisesRegex(UserError, ('مغلق' if self.env.lang == 'ar_001' else 'is closed')), self.cr.savepoint():
             second.with_user(self.director).button_cancel()

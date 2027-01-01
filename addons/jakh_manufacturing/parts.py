@@ -206,7 +206,7 @@ class Part(models.Model):
     def action_shortage(self):
         row = authorise(self, ['group_manager'])
         self._check_open()
-        if not row.shortage_id or row.shortage_id.state == 'cancelled':
+        if not row.shortage_id or row.shortage_id._jakh_may_buy_again():
             earlier = row.shortage_id
             request = self.release_id._requisition(row._workshop_orders(), row.production_id.name)
             self._set_change(dict(shortage_id=request.id))

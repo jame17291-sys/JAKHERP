@@ -754,6 +754,7 @@ msgstr "امسح نتائج دفتر الأستاذ بإعادة إنشاء ال
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_contract
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_final_account
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__state__closed
+#: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_order_form_rest
 msgid "Closed"
 msgstr "مقفلة"
 
@@ -1113,6 +1114,7 @@ msgstr "أنشئ أوامر الشراء المرتبطة من خلال طلب �
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__create_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__create_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__create_uid
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_order_closing__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -1208,6 +1210,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__create_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__create_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__create_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_order_closing__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -1327,6 +1330,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__currency_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wip_policy__currency_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_order_closing__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -1550,6 +1554,7 @@ msgstr "لا يمكن أن تتجاوز الخصومات إجمالي الفتر
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__display_name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock__display_name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__display_name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_order_closing__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -2008,6 +2013,7 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock__id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_order_closing__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -2456,6 +2462,7 @@ msgstr "التسمية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__write_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__write_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__write_uid
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_order_closing__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -2551,6 +2558,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__write_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__write_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__write_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_order_closing__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -9074,6 +9082,7 @@ msgstr "جاهز لاعتماد العملية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__reason
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__reason
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_order_closing__reason
 msgid "Reason"
 msgstr "السبب"
 
@@ -9081,16 +9090,6 @@ msgstr "السبب"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_cash_document__settled
 msgid "Receivable reconciled"
 msgstr "ذمة العميل مسوّاة"
-
-#. module: jakh_operations
-#. odoo-python
-#: code:addons/jakh_operations/models/closeout_workflow.py:0
-msgid ""
-"Receive or accept and invoice every committed purchase quantity before final"
-" closure."
-msgstr ""
-"استلم المواد أو اعتمد الخدمات وأكمل فوترة جميع كميات الشراء المتعاقد عليها "
-"قبل الإغلاق النهائي."
 
 #. module: jakh_operations
 #. odoo-python
@@ -9108,6 +9107,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__receipt
 #: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.order_closing_form
 msgid "Received"
 msgstr "مستلم"
 
@@ -14217,6 +14217,7 @@ msgstr "الاتفاقيات المالية"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.agreement_process_navigation
 #: model_terms:ir.ui.view,arch_db:jakh_operations.ses_process_navigation
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost_line__order_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_order_closing__order_id
 msgid "Purchase order"
 msgstr "أمر الشراء"
 
@@ -16707,6 +16708,7 @@ msgstr "الضمان البنكي"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.landed_cost_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.month_end_pack_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.order_closing_form
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -28814,8 +28816,11 @@ msgstr "أصبح «%s» التقرير %s من %s."
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.js:0
-msgid "Your report order could not be saved. It will reset when you leave this page."
-msgstr "تعذّر حفظ ترتيب التقارير، وسيعود إلى الترتيب السابق عند مغادرة هذه الصفحة."
+msgid ""
+"Your report order could not be saved. It will reset when you leave this "
+"page."
+msgstr ""
+"تعذّر حفظ ترتيب التقارير، وسيعود إلى الترتيب السابق عند مغادرة هذه الصفحة."
 
 #. module: jakh_operations
 #. odoo-python
@@ -28996,8 +29001,12 @@ msgstr "تغيّر السعر: %s"
 #. odoo-python
 #: code:addons/jakh_operations/models/late_prices.py:0
 #, python-format
-msgid "Some of these goods were already used. Their cost changed by %(amount)s, posted in %(entry)s."
-msgstr "استُخدم جزء من هذه البضاعة من قبل. تغيّرت تكلفته بمقدار %(amount)s، ورُحّل الفرق في القيد %(entry)s."
+msgid ""
+"Some of these goods were already used. Their cost changed by %(amount)s, "
+"posted in %(entry)s."
+msgstr ""
+"استُخدم جزء من هذه البضاعة من قبل. تغيّرت تكلفته بمقدار %(amount)s، ورُحّل "
+"الفرق في القيد %(entry)s."
 
 #. module: jakh_operations
 #. odoo-python
@@ -29010,8 +29019,11 @@ msgstr "المشروع %(project)s مغلق، لذلك لم يُضف %(amount)s 
 #. odoo-python
 #: code:addons/jakh_operations/models/late_prices.py:0
 #, python-format
-msgid "%(value)s for %(quantity)s %(unit)s sent back to the supplier, at the billed price"
-msgstr "%(value)s مقابل %(quantity)s %(unit)s أُعيدت إلى المورد، بسعر الفاتورة"
+msgid ""
+"%(value)s for %(quantity)s %(unit)s sent back to the supplier, at the billed"
+" price"
+msgstr ""
+"%(value)s مقابل %(quantity)s %(unit)s أُعيدت إلى المورد، بسعر الفاتورة"
 
 #. module: jakh_operations
 #. odoo-python
@@ -29022,8 +29034,10 @@ msgstr "يطلب %(person)s استخدام مخزون محفوظ لمشروع %(
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_stock.py:0
-msgid "%(project)s holds only %(left)s %(unit)s of this that it has not reserved."
-msgstr "لا يملك مشروع %(project)s من هذا الصنف سوى %(left)s %(unit)s غير محجوزة."
+msgid ""
+"%(project)s holds only %(left)s %(unit)s of this that it has not reserved."
+msgstr ""
+"لا يملك مشروع %(project)s من هذا الصنف سوى %(left)s %(unit)s غير محجوزة."
 
 #. module: jakh_operations
 #. odoo-python
@@ -29050,8 +29064,11 @@ msgstr "طلب استخدام مخزون مشروع آخر"
 
 #. module: jakh_operations
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_project_stock_releases
-msgid "Ask to use stock that another project holds, or give your project's surplus to all projects."
-msgstr "اطلب استخدام مخزون يملكه مشروع آخر، أو أتح فائض مشروعك لجميع المشاريع."
+msgid ""
+"Ask to use stock that another project holds, or give your project's surplus "
+"to all projects."
+msgstr ""
+"اطلب استخدام مخزون يملكه مشروع آخر، أو أتح فائض مشروعك لجميع المشاريع."
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__submitted_by
@@ -29147,8 +29164,11 @@ msgstr "في مخزن موقعه"
 
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_jakh_material_request__kept_quantity
-msgid "In this store and not reserved, but bought for or released to other projects."
-msgstr "موجود في هذا المخزن وغير محجوز، لكنه اشتُري لمشاريع أخرى أو أُفرج عنه لها."
+msgid ""
+"In this store and not reserved, but bought for or released to other "
+"projects."
+msgstr ""
+"موجود في هذا المخزن وغير محجوز، لكنه اشتُري لمشاريع أخرى أو أُفرج عنه لها."
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_res_company__jakh_keep_project_stock
@@ -29179,8 +29199,12 @@ msgstr "اتركه فارغًا ليتمكن أي مشروع من استخدام
 
 #. module: jakh_operations
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_project_stock
-msgid "Material bought for one project is kept for it when the company switches this on in the Purchase settings."
-msgstr "تُحفظ المواد المشتراة لمشروع معيّن له عندما تفعّل الشركة ذلك في إعدادات المشتريات."
+msgid ""
+"Material bought for one project is kept for it when the company switches "
+"this on in the Purchase settings."
+msgstr ""
+"تُحفظ المواد المشتراة لمشروع معيّن له عندما تفعّل الشركة ذلك في إعدادات "
+"المشتريات."
 
 #. module: jakh_operations
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_project_stock_releases
@@ -29190,8 +29214,11 @@ msgstr "لا توجد طلبات إفراج بعد"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_stock.py:0
-msgid "No stock in this store is kept for other projects, or this request is not approved."
-msgstr "لا يوجد في هذا المخزن مخزون محفوظ لمشاريع أخرى، أو أن هذا الطلب غير معتمد."
+msgid ""
+"No stock in this store is kept for other projects, or this request is not "
+"approved."
+msgstr ""
+"لا يوجد في هذا المخزن مخزون محفوظ لمشاريع أخرى، أو أن هذا الطلب غير معتمد."
 
 #. module: jakh_operations
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_project_stock
@@ -29202,20 +29229,34 @@ msgstr "لا يوجد مخزون محفوظ لمشروع"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_settings_budget
 #: model:ir.model.fields,help:jakh_operations.field_res_company__jakh_keep_project_stock
 #: model:ir.model.fields,help:jakh_operations.field_res_config_settings__jakh_keep_project_stock
-msgid "On: material bought for one project is issued to another only after the project that holds it, or a Director, releases it. Off: any project may use any stock."
-msgstr "مفعّل: لا تُصرف المواد المشتراة لمشروع إلى مشروع آخر إلا بعد أن يفرج عنها المشروع المالك لها أو أحد المديرين. غير مفعّل: يمكن لأي مشروع استخدام أي مخزون."
+msgid ""
+"On: material bought for one project is issued to another only after the "
+"project that holds it, or a Director, releases it. Off: any project may use "
+"any stock."
+msgstr ""
+"مفعّل: لا تُصرف المواد المشتراة لمشروع إلى مشروع آخر إلا بعد أن يفرج عنها "
+"المشروع المالك لها أو أحد المديرين. غير مفعّل: يمكن لأي مشروع استخدام أي "
+"مخزون."
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_stock.py:0
-msgid "Only %(left)s %(unit)s is free for this project. Another %(kept)s %(unit)s is kept for other projects: ask to use it, or buy the shortage."
-msgstr "المتاح لهذا المشروع %(left)s %(unit)s فقط. وهناك %(kept)s %(unit)s محفوظة لمشاريع أخرى: اطلب استخدامها أو اشترِ النقص."
+msgid ""
+"Only %(left)s %(unit)s is free for this project. Another %(kept)s %(unit)s "
+"is kept for other projects: ask to use it, or buy the shortage."
+msgstr ""
+"المتاح لهذا المشروع %(left)s %(unit)s فقط. وهناك %(kept)s %(unit)s محفوظة "
+"لمشاريع أخرى: اطلب استخدامها أو اشترِ النقص."
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_stock.py:0
-msgid "Only %(left)s %(unit)s of %(product)s in %(store)s can be used here. The rest is kept for other projects. Ask to use it first."
-msgstr "يمكن استخدام %(left)s %(unit)s فقط من %(product)s في %(store)s هنا. الباقي محفوظ لمشاريع أخرى. اطلب استخدامه أولًا."
+msgid ""
+"Only %(left)s %(unit)s of %(product)s in %(store)s can be used here. The "
+"rest is kept for other projects. Ask to use it first."
+msgstr ""
+"يمكن استخدام %(left)s %(unit)s فقط من %(product)s في %(store)s هنا. الباقي "
+"محفوظ لمشاريع أخرى. اطلب استخدامه أولًا."
 
 #. module: jakh_operations
 #. odoo-python
@@ -29231,8 +29272,12 @@ msgstr "فقط لموقع خارج جميع المخازن."
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_stock.py:0
-msgid "Only stocked material that is issued to site can be released. Items on loan are transferred."
-msgstr "يمكن الإفراج فقط عن المواد المخزنية التي تُصرف إلى الموقع. أما الأصناف المعارة فتُنقل."
+msgid ""
+"Only stocked material that is issued to site can be released. Items on loan "
+"are transferred."
+msgstr ""
+"يمكن الإفراج فقط عن المواد المخزنية التي تُصرف إلى الموقع. أما الأصناف "
+"المعارة فتُنقل."
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__from_project_id
@@ -29316,14 +29361,22 @@ msgstr "أرسل مسودة مع ذكر سببها."
 #: model:ir.model.fields,help:jakh_operations.field_jakh_quality_recovery_line__tracking
 #: model:ir.model.fields,help:jakh_operations.field_jakh_quality_rejection__tracking
 #: model:ir.model.fields,help:jakh_operations.field_jakh_project_stock_release__tracking
-msgid "Technical field holding the tracking method. False on a storable product means it's tracked by quantity only."
-msgstr "حقل تقني يحمل طريقة التتبع. إذا كان فارغًا لمنتج مخزني فإنه يُتتبع بالكمية فقط."
+msgid ""
+"Technical field holding the tracking method. False on a storable product "
+"means it's tracked by quantity only."
+msgstr ""
+"حقل تقني يحمل طريقة التتبع. إذا كان فارغًا لمنتج مخزني فإنه يُتتبع بالكمية "
+"فقط."
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_stock.py:0
-msgid "The manager of the project that holds the stock, or a Director, decides. The person who asked cannot."
-msgstr "يبتّ في الطلب مدير المشروع المالك للمخزون أو أحد المديرين، ولا يجوز ذلك لمن قدّم الطلب."
+msgid ""
+"The manager of the project that holds the stock, or a Director, decides. The"
+" person who asked cannot."
+msgstr ""
+"يبتّ في الطلب مدير المشروع المالك للمخزون أو أحد المديرين، ولا يجوز ذلك لمن "
+"قدّم الطلب."
 
 #. module: jakh_operations
 #. odoo-python
@@ -29339,14 +29392,22 @@ msgstr "يمكن لمن قدّم الطلب إلغاؤه ما لم يُبتّ ف
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_stock_release_form
-msgid "The project that uses the material pays for it when it is issued to its site. The project that gives it buys again if it still needs it."
-msgstr "يتحمل المشروع المستخدِم تكلفة المواد عند صرفها إلى موقعه. ويشتري المشروع الذي أعطاها بديلًا عنها إذا كان لا يزال بحاجة إليها."
+msgid ""
+"The project that uses the material pays for it when it is issued to its "
+"site. The project that gives it buys again if it still needs it."
+msgstr ""
+"يتحمل المشروع المستخدِم تكلفة المواد عند صرفها إلى موقعه. ويشتري المشروع "
+"الذي أعطاها بديلًا عنها إذا كان لا يزال بحاجة إليها."
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_stock.py:0
-msgid "This is the project's own site store. Choose the project that uses the stock, or move the stock to a general store first."
-msgstr "هذا مخزن موقع المشروع نفسه. اختر المشروع الذي سيستخدم المخزون، أو انقل المخزون إلى مخزن عام أولًا."
+msgid ""
+"This is the project's own site store. Choose the project that uses the "
+"stock, or move the stock to a general store first."
+msgstr ""
+"هذا مخزن موقع المشروع نفسه. اختر المشروع الذي سيستخدم المخزون، أو انقل "
+"المخزون إلى مخزن عام أولًا."
 
 #. module: jakh_operations
 #. odoo-python
@@ -31001,6 +31062,7 @@ msgstr ""
 #: model:ir.ui.menu,name:jakh_operations.menu_quality_rejections
 #: model:ir.ui.menu,name:jakh_operations.menu_quality_rejections_stores
 #: model_terms:ir.ui.view,arch_db:jakh_operations.quality_check_form
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order_line__jakh_rejection_ids
 msgid "Rejected goods"
 msgstr "البضاعة المرفوضة"
 
@@ -32040,3 +32102,204 @@ msgstr "فحوص بانتظار الإكمال"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__jakh_payment_due
 msgid "Payment due"
 msgstr "الدفعة المستحقة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/order_closing.py:0
+msgid "%(product)s: %(rest)s of %(ordered)s %(unit)s missing"
+msgstr "%(product)s: ينقص %(rest)s من أصل %(ordered)s %(unit)s"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/order_closing.py:0
+msgid ""
+"%s is billed for more than arrived. Correct the draft bill or record the "
+"credit note of the supplier first."
+msgstr ""
+"فُوتر %s بأكثر مما وصل. صحّح مسودة الفاتورة أو سجّل إشعار دائن المورد أولًا."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/order_closing.py:0
+msgid "%s, rest closed"
+msgstr "%s، أُغلق المتبقي"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.order_closing_form
+msgid "A delivery is still open for these goods. It will be cancelled."
+msgstr "لا يزال هناك توريد مفتوح لهذه البضاعة، وسيُلغى."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/order_closing.py:0
+msgid "Choose lines of this order."
+msgstr "اختر بنودًا من هذا الأمر."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.order_closing_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_order_form_rest
+msgid "Close the rest"
+msgstr "إغلاق المتبقي"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_order_closing
+msgid "Close the rest of a purchase order"
+msgstr "إغلاق المتبقي من أمر شراء"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/order_closing.py:0
+#: model:mail.activity.type,summary:jakh_operations.activity_order_rest
+#: model_terms:ir.ui.view,arch_db:jakh_operations.order_closing_form
+msgid "Close the rest of the order"
+msgstr "إغلاق المتبقي من الأمر"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.order_closing_form
+msgid ""
+"Close what the supplier will not deliver. The order, its price and its "
+"approval stay on record, and what arrived is not changed. If you still need "
+"the goods, order them again. This cannot be undone."
+msgstr ""
+"أغلق ما لن يورّده المورد. يبقى الأمر وسعره واعتماده مسجّلة، ولا يتغير ما "
+"وصل. إذا كنت لا تزال بحاجة إلى البضاعة فاطلبها من جديد. لا يمكن التراجع عن "
+"ذلك."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order_line__jakh_closed_quantity
+msgid "Closed quantity"
+msgstr "الكمية المغلقة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/order_closing.py:0
+msgid "Closed, will not be delivered: %(lines)s. Reason: %(reason)s"
+msgstr "أُغلق ولن يُورَّد: %(lines)s. السبب: %(reason)s"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_order_closing__delivery_open
+msgid "Delivery still open"
+msgstr "التوريد لا يزال مفتوحًا"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.order_closing_form
+msgid "For example: the supplier has no more stock"
+msgstr "مثال: لم يعد لدى المورد مخزون"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_order_closing__amount
+msgid "Freed in the project budget"
+msgstr "المبلغ المحرَّر في ميزانية المشروع"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/order_closing.py:0
+msgid "Give the reason why the rest will not come."
+msgstr "اذكر سبب عدم وصول المتبقي."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_order_closing__line_ids
+msgid "Goods that will not come"
+msgstr "البضاعة التي لن تصل"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order_line__jakh_rest_quantity
+msgid "Not delivered"
+msgstr "غير مورَّد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/order_closing.py:0
+msgid "Nothing is left to close on this order."
+msgstr "لا يوجد ما يمكن إغلاقه في هذا الأمر."
+
+#. module: jakh_operations
+#: model:mail.activity.type,name:jakh_operations.activity_order_rest
+msgid "Order not fully delivered"
+msgstr "أمر لم يُورَّد بالكامل"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.order_closing_form
+msgid "Ordered"
+msgstr "المطلوب"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_purchase_order_line__jakh_rest_quantity
+msgid ""
+"Ordered and neither received nor closed. A replacement on its way for "
+"rejected goods is not counted."
+msgstr "مطلوب ولم يُستلم ولم يُغلق. لا يُحتسب البديل القادم عن بضاعة مرفوضة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/order_closing.py:0
+msgid "Ordered goods that will not be delivered."
+msgstr "بضاعة مطلوبة لن تُورَّد."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_purchase_order_line__jakh_closed_quantity
+msgid "Ordered, but closed by purchasing because it will not be delivered."
+msgstr "مطلوب، لكن المشتريات أغلقته لأنه لن يُورَّد."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_purchase_order__jakh_rest_waiting
+msgid "Part of the order did not arrive and no delivery is open for it."
+msgstr "لم يصل جزء من الأمر ولا يوجد توريد مفتوح له."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/order_closing.py:0
+msgid "Part of this line is closed. Order more on a new purchase order."
+msgstr "أُغلق جزء من هذا البند. اطلب المزيد في أمر شراء جديد."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_order_form_rest
+msgid ""
+"Part of this order did not arrive and no delivery is open for it. The "
+"project budget holds its money until purchasing closes the rest."
+msgstr ""
+"لم يصل جزء من هذا الأمر ولا يوجد توريد مفتوح له. تبقى قيمته محجوزة في "
+"ميزانية المشروع إلى أن تغلق المشتريات المتبقي."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/order_closing.py:0
+msgid "Purchasing closes the rest of an order with its button."
+msgstr "تغلق المشتريات المتبقي من الأمر بالزر المخصص لذلك."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/closeout_workflow.py:0
+msgid ""
+"Receive or accept and invoice every committed purchase quantity before final"
+" closure. Close the rest of an order that will not be delivered."
+msgstr ""
+"استلم المواد أو اعتمد الخدمات وأكمل فوترة جميع كميات الشراء المتعاقد عليها "
+"قبل الإغلاق النهائي. أغلق المتبقي من الأمر الذي لن يُورَّد."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order__jakh_can_close_rest
+msgid "Rest can be closed"
+msgstr "يمكن إغلاق المتبقي"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order__jakh_has_closed
+msgid "Rest closed"
+msgstr "أُغلق المتبقي"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order__jakh_rest_waiting
+#: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_order_search_rest
+msgid "Rest to close"
+msgstr "متبقٍّ للإغلاق"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/order_closing.py:0
+msgid "Select the company of the order before acting."
+msgstr "اختر شركة الأمر قبل تنفيذ الإجراء."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.order_closing_form
+msgid "To close"
+msgstr "للإغلاق"

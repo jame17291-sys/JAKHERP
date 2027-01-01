@@ -247,7 +247,7 @@ class Transfer(models.Model):
         source = row.source_id
         lock_records(source, touch=True)
         earlier = row.shortage_id
-        if earlier and earlier.state != 'cancelled':
+        if earlier and not earlier._jakh_may_buy_again():
             return form_action(self.env['jakh.purchase.request'].browse(earlier.id))
         if row.state != 'approved' or row.kind != 'component' or source.state != source._open_stage():
             raise UserError(_('Only components that were lent can be bought again.'))

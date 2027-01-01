@@ -1500,6 +1500,138 @@
   }
  },
  {
+  "key": "close-order",
+  "area": "purchasing",
+  "topic": "procurement",
+  "roles": [
+   "procurement",
+   "purchase_manager"
+  ],
+  "menu": "purchase.menu_purchase_form_action",
+  "en": {
+   "title": "Close the rest of an order that will not come",
+   "when": "When a supplier delivered less than ordered and the rest will not come. The store answered “No Backorder”, or you agreed it with the supplier.",
+   "path": [
+    "Procurement",
+    "Purchasing",
+    "Orders",
+    "Purchase orders"
+   ],
+   "shots": [
+    {
+     "picture": "close-order-1-en.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "Open your to-do “Close the rest of the order”, or the order itself, and compare **Received** with the ordered quantity."
+      },
+      {
+       "number": 2,
+       "text": "Press **Close the rest**."
+      }
+     ]
+    },
+    {
+     "picture": "close-order-2-en.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "Check **To close**. Remove a line that the supplier will still deliver."
+      },
+      {
+       "number": 4,
+       "text": "**Freed in the project budget** shows how much money the project gets back."
+      },
+      {
+       "number": 5,
+       "text": "Write the **Reason**."
+      },
+      {
+       "number": 6,
+       "text": "Press **Close the rest**. This cannot be undone."
+      }
+     ]
+    }
+   ],
+   "result": "The money is free in the project budget again, and the project can be closed. The order, its price and its approval stay on record.",
+   "help": [
+    {
+     "title": "You still need the goods",
+     "text": "Close the rest first, then ask for them again with a new requisition."
+    },
+    {
+     "title": "The supplier billed more than arrived",
+     "text": "Correct the draft bill, or enter the credit note of the supplier, before you close the rest."
+    },
+    {
+     "title": "Nothing arrived at all",
+     "text": "Cancel the order instead."
+    }
+   ]
+  },
+  "ar": {
+   "title": "إغلاق المتبقي من أمر شراء",
+   "when": "عندما يورّد المورّد أقل من المطلوب ولن يصل المتبقي: اختار المخزن «لا توجد طلبات متأخرة» أو اتفقت على ذلك مع المورّد.",
+   "path": [
+    "المشتريات",
+    "الشراء",
+    "الطلبات",
+    "أوامر الشراء"
+   ],
+   "shots": [
+    {
+     "picture": "close-order-1-ar.webp",
+     "steps": [
+      {
+       "number": 1,
+       "text": "افتح مهمتك «إغلاق المتبقي من الأمر» أو الأمر نفسه، وقارن **تم الاستلام** بالكمية المطلوبة."
+      },
+      {
+       "number": 2,
+       "text": "اضغط **إغلاق المتبقي**."
+      }
+     ]
+    },
+    {
+     "picture": "close-order-2-ar.webp",
+     "steps": [
+      {
+       "number": 3,
+       "text": "تحقق من **للإغلاق**. واحذف السطر الذي سيورّده المورّد لاحقًا."
+      },
+      {
+       "number": 4,
+       "text": "يعرض **المبلغ المحرَّر في ميزانية المشروع** المبلغ الذي يعود إلى المشروع."
+      },
+      {
+       "number": 5,
+       "text": "اكتب **السبب**."
+      },
+      {
+       "number": 6,
+       "text": "اضغط **إغلاق المتبقي**. لا يمكن التراجع عن ذلك."
+      }
+     ]
+    }
+   ],
+   "result": "يعود المبلغ إلى ميزانية المشروع ويمكن إغلاق المشروع. ويبقى الأمر وسعره واعتماده محفوظة.",
+   "help": [
+    {
+     "title": "ما زلت تحتاج إلى البضاعة",
+     "text": "أغلق المتبقي أولًا ثم اطلبها من جديد بطلب شراء جديد."
+    },
+    {
+     "title": "فاتورة المورّد أكثر مما وصل",
+     "text": "صحّح مسودة الفاتورة أو سجّل الإشعار الدائن من المورّد قبل إغلاق المتبقي."
+    },
+    {
+     "title": "لم يصل شيء إطلاقًا",
+     "text": "ألغِ الأمر بدلًا من ذلك."
+    }
+   ]
+  }
+ },
+ {
   "key": "return-to-supplier",
   "area": "purchasing",
   "topic": "stores",
@@ -1797,6 +1929,10 @@
    "result": "The goods are in stock, the buyer sees them as received and the supplier bill can be entered.",
    "help": [
     {
+     "title": "The rest will not come",
+     "text": "Press **No Backorder**. Purchasing then gets a to-do to close the rest of the order."
+    },
+    {
      "title": "The goods must be checked first",
      "text": "They go to a waiting place, not to stock. See “Check goods that arrived”."
     },
@@ -1846,6 +1982,10 @@
    ],
    "result": "تدخل البضاعة المخزون ويراها المشتري مستلمة ويمكن تسجيل فاتورة المورّد.",
    "help": [
+    {
+     "title": "لن يصل المتبقي",
+     "text": "اضغط **لا توجد طلبات متأخرة**. وتصل إلى المشتريات مهمة لإغلاق المتبقي من الأمر."
+    },
     {
      "title": "البضاعة تحتاج إلى فحص أولًا",
      "text": "تذهب إلى مكان انتظار لا إلى المخزون. راجع «فحص البضاعة الواردة»."

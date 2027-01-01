@@ -535,8 +535,10 @@ class ProjectFinalAccount(models.Model):
                 # Corrections reduce both accepted scope and posted billing.
                 # Historical original SES rows are evidence, not net receipts.
                 received = float(line._jakh_service_totals()[0])
-            if received + 1e-6 < line.product_qty or line.qty_invoiced + 1e-6 < line.product_qty:
-                raise UserError(_('Receive or accept and invoice every committed purchase quantity before final closure.'))
+            expected = line._jakh_expected_quantity()
+            if received + 1e-6 < expected or line.qty_invoiced + 1e-6 < expected:
+                raise UserError(_('Receive or accept and invoice every committed purchase quantity before final closure. Close the rest of an '
+                                  'order that will not be delivered.'))
         vendor_invoices = purchase_lines.invoice_lines.move_id.filtered(lambda row: row.move_type in ('in_invoice', 'in_refund') and row.state != 'cancel')
         if vendor_invoices.filtered(lambda row: row.state != 'posted' or not row.currency_id.is_zero(row.amount_residual)):
             raise UserError(_('Post and settle every project supplier invoice before final closure.'))

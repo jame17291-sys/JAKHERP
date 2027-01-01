@@ -171,6 +171,8 @@ class ReleaseReport(models.Model):
                 line = move.purchase_line_id.jakh_request_line_id
                 qty = move.uom_id._compute_quantity(entry.quantity, line.uom_id, round=False)
                 received[line.id] = received.get(line.id, 0) + qty
+            for item in requests.purchase_order_id.order_line.filtered('jakh_closed_quantity'):  # Will not come: no longer awaited.
+                received[item.jakh_request_line_id.id] = received.get(item.jakh_request_line_id.id, 0) + item.jakh_closed_quantity
             outstanding = 0
             for entry in approved:
                 line = costs[entry.source_id]

@@ -320,7 +320,7 @@ class MaterialReceiptMove(models.Model):
                 returns[move.origin_returned_move_id.id] += _quantity(move.quantity)
         for purchase in purchases:
             net = _received(purchase) + quantities[purchase.id]
-            if net < 0 or net > _quantity(purchase.product_qty):
+            if net < 0 or net > _quantity(purchase.sudo()._jakh_expected_quantity()):
                 raise UserError(_('Combined material receipts less supplier returns cannot exceed the approved PO quantity or become negative.'))
         for original_id, quantity in returns.items():
             original = self.browse(original_id)
