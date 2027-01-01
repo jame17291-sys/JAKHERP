@@ -245,6 +245,8 @@ class TestHomeVat(TransactionCase):
             'invoice_line_ids': [Command.create({'product_id': product.id, 'quantity': 1, 'price_unit': 1000})]})
         self.assertEqual(later.amount_tax, 0)
         self.assertFalse(later.jakh_trn_missing)
+        supplier.country_id = supplier.state_id = False
+        self.assertEqual(order().amount_tax, 0, 'Also without a country on the contact')
         # What we sell to them is taxed as before.
         quotation = self.env['sale.order'].with_company(company).with_context(allowed_company_ids=company.ids).create({
             'partner_id': supplier.id, 'company_id': company.id,

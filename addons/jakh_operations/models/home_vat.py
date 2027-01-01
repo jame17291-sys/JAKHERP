@@ -89,7 +89,7 @@ class AccountFiscalPosition(models.Model):
         """The position of a purchase: ``found``, or the one without purchase VAT when the contact says so. A position that
         somebody set on the contact always wins."""
         supplier = partner.commercial_partner_id.sudo()
-        if (not supplier.jakh_not_vat_registered or found.country_id.code != 'AE'
+        if (not supplier.jakh_not_vat_registered or supplier.country_id.code not in (False, 'AE')
                 or partner.with_company(company).property_account_position_id):
             return found
         return self.sudo()._jakh_for_unregistered(company).sudo(False) or found
