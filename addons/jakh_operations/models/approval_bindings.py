@@ -4,7 +4,7 @@ Each binding names the document's own approver groups (the last rule step must b
 them), its waiting states, the amount and project rules match on, and whether it can be
 rejected or returned. Documents with no matching rule keep their existing approval.
 """
-from odoo import models
+from odoo import api, models
 
 MANAGER, FINANCE, PROJECT_MANAGER = 'jakh_core.group_manager', 'jakh_core.group_finance', 'jakh_core.group_project_manager'
 TECHNICAL, COMMERCIAL = 'jakh_core.group_technical', 'jakh_core.group_commercial'
@@ -39,6 +39,51 @@ class PurchaseRequest(models.Model):
         if code == 'requisition_from_request':
             return self.sudo().jakh_need_approved
         return super()._jakh_approval_step_applies(code)
+
+    def _jakh_approval_submitter(self):
+        event = self.env['jakh.audit.event'].sudo().search(
+            [('resource_model', '=', self._name), ('resource_id', '=', self.id), ('operation', '=', 'requisition.submitted')],
+            order='id desc', limit=1)
+        return event.actor_id or super()._jakh_approval_submitter()
+
+
+class PurchaseRequestLine(models.Model):
+    _inherit = 'jakh.purchase.request.line'
+
+    def write(self, values):
+        result = super().write(values)
+        if 'quantity' in values:
+            self.request_id._jakh_refresh_approval()
+        return result
+
+    def unlink(self):
+        requests = self.request_id
+        result = super().unlink()
+        requests._jakh_refresh_approval()
+        return result
+
+
+class PurchaseRequestCost(models.Model):
+    """Quantities can be submitted before they are priced: the approval rule follows the price when it comes."""
+    _inherit = 'jakh.purchase.request.cost'
+
+    @api.model_create_multi
+    def create(self, values_list):
+        costs = super().create(values_list)
+        costs.line_id.request_id._jakh_refresh_approval()
+        return costs
+
+    def write(self, values):
+        result = super().write(values)
+        if 'unit_price' in values:
+            self.line_id.request_id._jakh_refresh_approval()
+        return result
+
+    def unlink(self):
+        requests = self.line_id.request_id
+        result = super().unlink()
+        requests._jakh_refresh_approval()
+        return result
 
 
 class Variation(models.Model):

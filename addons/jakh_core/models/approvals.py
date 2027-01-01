@@ -804,20 +804,64 @@ class ApprovalMixin(models.AbstractModel):
             rule = self.env['jakh.approval.rule']._jakh_rule_for(record)
             if not rule or not rule.step_ids:
                 continue
-            request = Request.create({
-                'name': record.display_name, 'res_model': record._name, 'res_id': record.id,
-                'company_id': record._jakh_approval_company().id, 'project_id': record._jakh_approval_project().id,
-                'amount': record._jakh_approval_amount(), 'rule_id': rule.id, 'submitted_by_id': self.env.user.id,
-            })
-            labels = dict(self.env['jakh.approval.step']._fields['condition_code']._description_selection(self.env))
-            route = ' → '.join(step.name + (' (%s)' % labels.get(step.condition_code, step.condition_code) if step.condition_code else '')
-                               for step in rule.step_ids.sorted())
+            route = record._jakh_open_route(rule, self.env.user)
             if hasattr(record, 'message_post'):
                 record.message_post(body=self.env._('Submitted for approval under “%(rule)s”: %(route)s.', rule=rule.name, route=route))
-            # Conditions are checked as the route reaches each step; with no approval yet, a step always waits.
-            first, skipped = request._next_step()
-            request._go_to(first, skipped)
-            request._notify()
+
+    def _jakh_open_route(self, rule, submitter):
+        """Start ``rule`` for this document, submitted by ``submitter``. Returns the route in words."""
+        self.ensure_one()
+        request = self.env['jakh.approval.request'].sudo().create({
+            'name': self.display_name, 'res_model': self._name, 'res_id': self.id,
+            'company_id': self._jakh_approval_company().id, 'project_id': self._jakh_approval_project().id,
+            'amount': self._jakh_approval_amount(), 'rule_id': rule.id, 'submitted_by_id': submitter.id,
+        })
+        # Conditions are checked as the route reaches each step; with no approval yet, a step always waits.
+        first, skipped = request._next_step()
+        request._go_to(first, skipped)
+        request._notify()
+        labels = dict(self.env['jakh.approval.step']._fields['condition_code']._description_selection(self.env))
+        return ' → '.join(step.name + (' (%s)' % labels.get(step.condition_code, step.condition_code) if step.condition_code else '')
+                          for step in rule.step_ids.sorted())
+
+    def _jakh_approval_submitter(self):
+        """Who submitted this document, when no rule matched it then and the engine kept no request."""
+        self.ensure_one()
+        return self.sudo().create_uid
+
+    def _jakh_refresh_approval(self):
+        """The amount of a waiting document changed (a requisition priced after it was submitted): choose its rule
+        again. The rule it has stays while it still fits, with the decisions already made. Otherwise the route starts
+        again under the rule for the new amount, and decisions made for the old one no longer count. Until January
+        2027 the rule followed the amount of the day it was submitted: quantities sent without a price counted as
+        zero, and a price of 76,000 added later never reached Finance."""
+        for record in self:
+            if record._jakh_approval.get('rules') is False or record.state not in record._jakh_approval['waiting']:
+                continue
+            request = record._jakh_pending_request()
+            amount = record._jakh_approval_amount()
+            if request and not request.currency_id.compare_amounts(amount, request.amount):
+                continue
+            rule = self.env['jakh.approval.rule']._jakh_rule_for(record)
+            if request and rule == request.rule_id:
+                request.amount = amount
+                continue
+            if not request and not rule.step_ids:
+                continue
+            submitter = request.submitted_by_id or record._jakh_approval_submitter()
+            if request:
+                request.write({'state': 'cancelled', 'step_id': False})
+                request._notify()
+            # No amounts in the history: people without financial access read it.
+            if rule.step_ids:
+                route = record._jakh_open_route(rule, submitter)
+                body = self.env._('The value changed after it was submitted, so it is approved under “%(rule)s” now: %(route)s. '
+                                  'Approvals given before the change do not count.', rule=rule.name, route=route)
+            else:
+                body = self.env._('The value changed after it was submitted, and no approval rule covers the new value. '
+                                  'Whoever may approve this document can approve it.')
+            if hasattr(record, 'message_post'):
+                record.sudo().message_post(body=body, author_id=self.env.user.partner_id.id)
 
     def _jakh_decide(self, decision, comment=False):
         """Record the current user's decision on the pending request. Returns the request."""

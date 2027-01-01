@@ -4613,6 +4613,18 @@ msgstr "تذكير: الخطوة «%(step)s» بانتظار %(people)s منذ %
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/approvals.py:0
+msgid "The value changed after it was submitted, so it is approved under “%(rule)s” now: %(route)s. Approvals given before the change do not count."
+msgstr "تغيّرت القيمة بعد التقديم، لذلك يُعتمد الآن وفق «%(rule)s»: %(route)s. ولا تُحتسب الاعتمادات التي سبقت التغيير."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "The value changed after it was submitted, and no approval rule covers the new value. Whoever may approve this document can approve it."
+msgstr "تغيّرت القيمة بعد التقديم، ولا توجد قاعدة اعتماد تشمل القيمة الجديدة. يمكن لمن يملك صلاحية اعتماد هذا المستند اعتماده."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
 msgid "Submitted for approval under “%(rule)s”: %(route)s."
 msgstr "قُدّم للاعتماد وفق «%(rule)s»: %(route)s."
 

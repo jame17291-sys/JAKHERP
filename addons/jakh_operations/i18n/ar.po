@@ -4210,6 +4210,12 @@ msgstr "يجب أن يتبع بند القياس هذا العقد."
 
 #. module: jakh_operations
 #. odoo-python
+#: code:addons/jakh_operations/models/procurement.py:0
+msgid "Budget of %(wbs)s: %(budget)s. Already committed, with subcontracts and direct orders: %(committed)s. This requisition: %(amount)s."
+msgstr "ميزانية %(wbs)s: %(budget)s. الملتزم به حتى الآن، مع عقود الباطن والأوامر المباشرة: %(committed)s. هذا الطلب: %(amount)s."
+
+#. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/services.py:0
 msgid "The requested commitment exceeds the released WBS budget."
 msgstr "يتجاوز الالتزام المطلوب ميزانية هيكل تجزئة العمل المعتمدة."

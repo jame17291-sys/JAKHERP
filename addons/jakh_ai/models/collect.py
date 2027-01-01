@@ -1244,9 +1244,10 @@ class AiCollector(models.AbstractModel):
                 facts['budget'] = {'unpriced': len(unpriced) or 1}
             else:
                 requested = sum(currency.round(cost.line_id.quantity * cost.unit_price) for cost in request.cost_ids)
-                others = self.env['jakh.purchase.request'].search([('wbs_id', '=', wbs.id), ('state', 'in', ['approved', 'released']),
-                                                                   ('id', '!=', request.id)])
-                remaining = wbs.control_budget - sum(others.mapped('reserved_amount'))
+                # As the approval itself: everything committed on the line, subcontracts and direct orders too.
+                Entry = self.env['jakh.project.control.entry'].sudo()
+                own = request.reserved_amount if request.state in ('approved', 'released') else 0
+                remaining = wbs.control_budget - max(float(Entry._sum(wbs, ['commitment'])) - own, 0)
                 requested_fact = pack.add_fact(self.env._('Requisition amount'), money_text(requested, currency), raw=requested,
                                                currency=currency.name, tax='tax_exclusive')
                 remaining_fact = pack.add_fact(self.env._('WBS budget remaining without this requisition'),
