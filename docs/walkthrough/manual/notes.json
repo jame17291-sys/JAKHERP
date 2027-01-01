@@ -259,6 +259,358 @@
 "The department, if you use departments in the accounts.",
 "القسم، إن كنت تستخدم الأقسام في الحسابات."
 ],
+"crm.activity.report.author_id": [
+"Who did it.",
+"من نفذه."
+],
+"crm.activity.report.body": [
+"What was written about it.",
+"ما كُتب عنه."
+],
+"crm.activity.report.country_id": [
+"The country of the customer.",
+"بلد العميل."
+],
+"crm.activity.report.date": [
+"When it was done.",
+"متى نُفذ."
+],
+"crm.activity.report.date_closed": [
+"When the opportunity was won or lost.",
+"متى رُبحت الفرصة أو خُسرت."
+],
+"crm.activity.report.date_conversion": [
+"When the lead became an opportunity.",
+"متى أصبح العميل المحتمل فرصة."
+],
+"crm.activity.report.date_deadline": [
+"When you expect the answer.",
+"متى تتوقع الرد."
+],
+"crm.activity.report.lead_create_date": [
+"When the opportunity was made.",
+"متى أُنشئت الفرصة."
+],
+"crm.activity.report.lead_id": [
+"The opportunity.",
+"الفرصة."
+],
+"crm.activity.report.mail_activity_type_id": [
+"Call, email, meeting or another kind.",
+"مكالمة أو رسالة أو اجتماع أو نوع آخر."
+],
+"crm.activity.report.stage_id": [
+"The stage of the opportunity.",
+"مرحلة الفرصة."
+],
+"crm.activity.report.subtype_id": [
+"The kind of message.",
+"نوع الرسالة."
+],
+"crm.activity.report.tag_ids": [
+"The tags of the opportunity.",
+"وسوم الفرصة."
+],
+"crm.activity.report.team_id": [
+"The sales team.",
+"فريق المبيعات."
+],
+"crm.activity.report.won_status": [
+"Won, lost or still open.",
+"رابحة أو خاسرة أو ما زالت مفتوحة."
+],
+"crm.lead.action_convert_to_opportunity": [
+"Makes a real chance out of the first contact.",
+"يحول التواصل الأول إلى فرصة حقيقية."
+],
+"crm.lead.action_jakh_bid": [
+"Records that you will make an offer. Write the reasons first.",
+"يسجل أنك ستقدم عرضًا. اكتب الأسباب أولًا."
+],
+"crm.lead.action_jakh_linked_contracts": [
+"Opens the contract.",
+"يفتح العقد."
+],
+"crm.lead.action_jakh_linked_projects": [
+"Opens the project that came out of it.",
+"يفتح المشروع الذي نتج عنها."
+],
+"crm.lead.action_jakh_new_estimate": [
+"Opens an estimate for this tender.",
+"يفتح دراسة تكاليف لهذه المناقصة."
+],
+"crm.lead.action_jakh_no_bid": [
+"Records that you will not. Write the reasons first.",
+"يسجل أنك لن تقدم عرضًا. اكتب الأسباب أولًا."
+],
+"crm.lead.action_jakh_tender_lost": [
+"Records that you lost it.",
+"يسجل أنك خسرتها."
+],
+"crm.lead.action_jakh_tender_submitted": [
+"Records that the offer was handed in.",
+"يسجل أن العرض سُلّم."
+],
+"crm.lead.action_jakh_tender_won": [
+"Records that you won the tender.",
+"يسجل أنك فزت بالمناقصة."
+],
+"crm.lead.action_restore": [
+"Opens a lost one again.",
+"يعيد فتح فرصة خاسرة."
+],
+"crm.lead.action_sale_quotations_new": [
+"Starts a quotation for this customer.",
+"يبدأ عرض سعر لهذا العميل."
+],
+"crm.lead.action_set_won_rainbowman": [
+"Marks it as won.",
+"يضع عليها علامة الفوز."
+],
+"crm.lead.action_view_sale_order": [
+"Opens the order.",
+"يفتح أمر البيع."
+],
+"crm.lead.automated_probability": [
+"The chance that the ERP works out from earlier sales.",
+"الاحتمال الذي يحسبه النظام من المبيعات السابقة."
+],
+"crm.lead.campaign_id": [
+"The campaign it came from.",
+"الحملة التي جاء منها."
+],
+"crm.lead.city": [
+"The city.",
+"المدينة."
+],
+"crm.lead.contact_name": [
+"The person you talk to.",
+"الشخص الذي تتحدث معه."
+],
+"crm.lead.country_id": [
+"The country.",
+"البلد."
+],
+"crm.lead.crm.action_crm_send_mass_convert": [
+"Turns all ticked leads into opportunities.",
+"يحول كل العملاء المحتملين المحددين إلى فرص."
+],
+"crm.lead.crm.action_lead_mass_mail": [
+"Writes one email to all ticked contacts.",
+"يكتب رسالة واحدة لكل جهات الاتصال المحددة."
+],
+"crm.lead.crm.crm_lead_lost_action": [
+"Marks it as lost and asks why.",
+"يضع عليها علامة الخسارة ويسأل عن السبب."
+],
+"crm.lead.crm_sms.crm_lead_act_window_sms_composer_single": [
+"Writes a text message.",
+"يكتب رسالة نصية."
+],
+"crm.lead.email_from": [
+"The email address of the contact.",
+"البريد الإلكتروني لجهة الاتصال."
+],
+"crm.lead.expected_revenue": [
+"What the work is worth.",
+"قيمة العمل المتوقعة."
+],
+"crm.lead.jakh_bid_decided_at": [
+"When it was decided.",
+"متى تقرر ذلك."
+],
+"crm.lead.jakh_bid_decided_by": [
+"Who decided it.",
+"من قرر ذلك."
+],
+"crm.lead.jakh_bid_decision": [
+"Whether you make an offer.",
+"هل ستقدم عرضًا."
+],
+"crm.lead.jakh_bond_amount": [
+"The amount of the bond.",
+"مبلغ الضمان."
+],
+"crm.lead.jakh_bond_expiry": [
+"Until when it is valid.",
+"حتى متى هو سارٍ."
+],
+"crm.lead.jakh_bond_issuer": [
+"The bank that gives it.",
+"البنك الذي يصدره."
+],
+"crm.lead.jakh_bond_required": [
+"On when the client wants a bid bond.",
+"مفعّل عندما يطلب العميل ضمان مناقصة."
+],
+"crm.lead.jakh_bond_status": [
+"Whether the bond is missing, ends too early or is fine.",
+"هل الضمان ناقص أو ينتهي مبكرًا أو سليم."
+],
+"crm.lead.jakh_clarification_ids": [
+"Questions to and from the client.",
+"الأسئلة من العميل وإليه."
+],
+"crm.lead.jakh_estimator_id": [
+"Who works out the price.",
+"من يحسب السعر."
+],
+"crm.lead.jakh_open_clarifications": [
+"How many questions still wait for an answer.",
+"كم سؤالًا ما زال ينتظر ردًا."
+],
+"crm.lead.jakh_received_on": [
+"The day the invitation came.",
+"يوم وصول الدعوة."
+],
+"crm.lead.jakh_submission_deadline": [
+"The last moment to hand in the offer.",
+"آخر موعد لتسليم العرض."
+],
+"crm.lead.jakh_tender_reference": [
+"The client's number for the tender.",
+"رقم المناقصة لدى العميل."
+],
+"crm.lead.jakh_tender_status": [
+"Invitation, estimating, submitted, won or lost.",
+"دعوة أو قيد التقدير أو مقدم أو فائز أو خاسر."
+],
+"crm.lead.lost_reason_id": [
+"Why you did not get it.",
+"لماذا لم تحصل عليها."
+],
+"crm.lead.mail_action_blacklist_remove": [
+"The customer asked for no more mass emails. Press it only when they agree again.",
+"طلب العميل عدم تلقي رسائل جماعية. اضغطه فقط إذا وافق من جديد."
+],
+"crm.lead.medium_id": [
+"How it reached you, such as email.",
+"كيف وصل إليك، مثل البريد."
+],
+"crm.lead.partner_name": [
+"The company, before it is a customer.",
+"الشركة قبل أن تصبح عميلًا."
+],
+"crm.lead.phone": [
+"The phone number of the contact.",
+"هاتف جهة الاتصال."
+],
+"crm.lead.phone_action_blacklist_remove": [
+"The customer asked for no more text messages. Press it only when they agree again.",
+"طلب العميل عدم تلقي رسائل نصية. اضغطه فقط إذا وافق من جديد."
+],
+"crm.lead.priority": [
+"More stars mean more important.",
+"نجوم أكثر تعني أهمية أكبر."
+],
+"crm.lead.probability": [
+"The chance that you win, in percent.",
+"احتمال الفوز بالنسبة المئوية."
+],
+"crm.lead.recurring_plan": [
+"How often it comes back.",
+"كم مرة يتكرر."
+],
+"crm.lead.recurring_revenue": [
+"Income that comes back every period.",
+"دخل يتكرر كل فترة."
+],
+"crm.lead.referred": [
+"Who recommended you.",
+"من رشّحك."
+],
+"crm.lead.source_id": [
+"Where it came from, such as your website.",
+"من أين جاء، مثل موقعك."
+],
+"crm.lead.stage_id": [
+"How far the sale has come.",
+"إلى أين وصلت عملية البيع."
+],
+"crm.lead.state_id": [
+"The emirate or region.",
+"الإمارة أو المنطقة."
+],
+"crm.lead.team_id": [
+"The sales team.",
+"فريق المبيعات."
+],
+"crm.lead.type": [
+"A lead is a first contact. An opportunity is a real chance.",
+"العميل المحتمل تواصل أول. والفرصة احتمال حقيقي."
+],
+"crm.lead.user_id": [
+"The salesperson who follows it.",
+"البائع الذي يتابعها."
+],
+"crm.lead.utm_reference": [
+"The record that the contact came from.",
+"السجل الذي جاءت منه جهة الاتصال."
+],
+"crm.recurring.plan.name": [
+"The name of the plan.",
+"اسم الخطة."
+],
+"crm.recurring.plan.number_of_months": [
+"After how many months it comes back.",
+"بعد كم شهر يتكرر."
+],
+"crm.stage.is_won": [
+"On for the stage that means won.",
+"مفعّل للمرحلة التي تعني الفوز."
+],
+"crm.stage.name": [
+"The title of the column.",
+"عنوان العمود."
+],
+"crm.stage.rotting_threshold_days": [
+"After how many days without work a card is marked.",
+"بعد كم يوم بلا عمل توضع علامة على البطاقة."
+],
+"crm.stage.team_ids": [
+"Only these teams use it. Empty means all.",
+"هذه الفرق فقط تستخدمها. والفارغ يعني الكل."
+],
+"crm.tag.color": [
+"The colour on the cards.",
+"اللون على البطاقات."
+],
+"crm.tag.name": [
+"The word.",
+"الكلمة."
+],
+"crm.team.action_assign_leads": [
+"Shares the waiting leads among the team.",
+"يوزع العملاء المحتملين المنتظرين على الفريق."
+],
+"crm.team.alias_domain_id": [
+"The part of the address after the @ sign.",
+"الجزء من العنوان بعد علامة @."
+],
+"crm.team.alias_email": [
+"The address of the team.",
+"عنوان الفريق."
+],
+"crm.team.alias_full_name": [
+"Mails to this address become leads.",
+"الرسائل إلى هذا العنوان تصبح عملاء محتملين."
+],
+"crm.team.assignment_optout": [
+"On when the team gets no leads by itself.",
+"مفعّل عندما لا يتلقى الفريق عملاء محتملين تلقائيًا."
+],
+"crm.team.member_warning": [
+"A person is already in another team.",
+"شخص موجود في فريق آخر."
+],
+"crm.team.name": [
+"The name of the team.",
+"اسم الفريق."
+],
+"crm.team.user_id": [
+"The leader of the team.",
+"قائد الفريق."
+],
 "fleet.vehicle.acquisition_date": [
 "The day it was registered.",
 "يوم تسجيلها."
@@ -1142,6 +1494,70 @@
 "jakh.bank.guarantee.responsible_id": [
 "Who watches the date.",
 "من يتابع التاريخ."
+],
+"jakh.boq.import.batch.action_commit": [
+"Adds the lines to the estimate.",
+"يضيف الأسطر إلى دراسة التكاليف."
+],
+"jakh.boq.import.batch.action_download_template": [
+"Gives you an empty Excel file with the right columns.",
+"يعطيك ملف Excel فارغًا بالأعمدة الصحيحة."
+],
+"jakh.boq.import.batch.action_preview": [
+"Reads the files. Nothing is added yet.",
+"يقرأ الملفات، ولا يُضاف شيء بعد."
+],
+"jakh.boq.import.batch.action_reset": [
+"Starts again with other files.",
+"يبدأ من جديد بملفات أخرى."
+],
+"jakh.boq.import.batch.action_review": [
+"Says that the lines are right.",
+"يؤكد أن الأسطر صحيحة."
+],
+"jakh.boq.import.batch.committed_at": [
+"When the lines were added.",
+"متى أُضيفت الأسطر."
+],
+"jakh.boq.import.batch.confirmed": [
+"Tick it after you compared the totals with the files.",
+"ضع علامة بعد مقارنة المجاميع بالملفات."
+],
+"jakh.boq.import.batch.error_count": [
+"How many lines have a mistake. It must be zero.",
+"كم سطرًا فيه خطأ. ويجب أن يكون صفرًا."
+],
+"jakh.boq.import.batch.estimate_id": [
+"The estimate that gets the lines.",
+"دراسة التكاليف التي تأخذ الأسطر."
+],
+"jakh.boq.import.batch.file_ids": [
+"The Excel or CSV files.",
+"ملفات Excel أو CSV."
+],
+"jakh.boq.import.batch.name": [
+"A name for the import.",
+"اسم للاستيراد."
+],
+"jakh.boq.import.batch.preview_text": [
+"What the ERP read from the files.",
+"ما قرأه النظام من الملفات."
+],
+"jakh.boq.import.batch.reviewed_at": [
+"When it was checked.",
+"متى رُوجع."
+],
+"jakh.boq.import.batch.reviewed_by": [
+"Who checked it.",
+"من راجعه."
+],
+"jakh.boq.import.batch.row_ids": [
+"The lines as they will be added.",
+"الأسطر كما ستُضاف."
+],
+"jakh.boq.import.batch.source_document_ids": [
+"The client's PDF as proof.",
+"ملف PDF من العميل كدليل."
 ],
 "jakh.boq.location.budget.action_approve": [
 "A director or Finance approves it. Only then can work be planned on it.",
@@ -2266,6 +2682,158 @@
 "jakh.equipment.whereabouts.type_id": [
 "The exact sort of machine.",
 "النوع المحدد للمعدة."
+],
+"jakh.estimate.action_approve": [
+"Accepts the price and locks it.",
+"يعتمد السعر ويقفله."
+],
+"jakh.estimate.action_boq_intake": [
+"Reads the items from Excel files.",
+"يقرأ البنود من ملفات Excel."
+],
+"jakh.estimate.action_handover": [
+"Makes the quotation, the project and its budget.",
+"ينشئ عرض السعر والمشروع وميزانيته."
+],
+"jakh.estimate.action_new_revision": [
+"Copies it, so that you can change the price.",
+"ينسخها لتتمكن من تغيير السعر."
+],
+"jakh.estimate.action_return_to_draft": [
+"Gives it back for changes.",
+"يعيدها للتعديل."
+],
+"jakh.estimate.action_save_version": [
+"Keeps a fixed copy of today's numbers.",
+"يحفظ نسخة ثابتة من أرقام اليوم."
+],
+"jakh.estimate.action_submit": [
+"Sends it to a director.",
+"يرسلها إلى المدير العام."
+],
+"jakh.estimate.approved_by_id": [
+"Who approved it.",
+"من اعتمدها."
+],
+"jakh.estimate.approved_version_id": [
+"The version that was approved.",
+"النسخة التي اعتُمدت."
+],
+"jakh.estimate.building_ids": [
+"Buildings whose quantities differ.",
+"المباني التي تختلف كمياتها."
+],
+"jakh.estimate.cost_amount": [
+"What the work will cost you.",
+"كم سيكلفك العمل."
+],
+"jakh.estimate.create_date": [
+"When it was started.",
+"متى بدأت."
+],
+"jakh.estimate.currency_id": [
+"The currency.",
+"العملة."
+],
+"jakh.estimate.estimator_id": [
+"Who works out the price.",
+"من يحسب السعر."
+],
+"jakh.estimate.line_ids": [
+"The items of the bill of quantities with their cost.",
+"بنود جدول الكميات مع تكلفتها."
+],
+"jakh.estimate.margin_amount": [
+"The difference between the two.",
+"الفرق بين الاثنين."
+],
+"jakh.estimate.name": [
+"The number, given by the ERP.",
+"الرقم، ويعطيه النظام."
+],
+"jakh.estimate.origin_estimate_id": [
+"The earlier estimate that it was copied from.",
+"الدراسة السابقة التي نُسخت منها."
+],
+"jakh.estimate.partner_id": [
+"The client.",
+"العميل."
+],
+"jakh.estimate.prelim_ids": [
+"Costs of the site as a whole, such as cabins and staff.",
+"تكاليف الموقع ككل، مثل الكبائن والموظفين."
+],
+"jakh.estimate.pricing_basis": [
+"How overhead and profit are added.",
+"كيف تُضاف المصاريف العامة والربح."
+],
+"jakh.estimate.project_manager_id": [
+"Who will run the project.",
+"من سيدير المشروع."
+],
+"jakh.estimate.sell_amount": [
+"What you ask for.",
+"ما تطلبه."
+],
+"jakh.estimate.title": [
+"What is priced.",
+"ما يُسعّر."
+],
+"jakh.estimate.unit_count": [
+"How many equal buildings or units.",
+"كم مبنى أو وحدة متماثلة."
+],
+"jakh.estimate.version.added_count": [
+"Items added since the version before.",
+"بنود أُضيفت منذ النسخة السابقة."
+],
+"jakh.estimate.version.comparison_text": [
+"What is different, in words.",
+"ما الذي اختلف بالكلمات."
+],
+"jakh.estimate.version.cost_amount": [
+"The cost at that time.",
+"التكلفة في ذلك الوقت."
+],
+"jakh.estimate.version.create_date": [
+"When it was saved.",
+"متى حُفظت."
+],
+"jakh.estimate.version.created_by_id": [
+"Who saved it.",
+"من حفظها."
+],
+"jakh.estimate.version.estimate_id": [
+"The estimate.",
+"دراسة التكاليف."
+],
+"jakh.estimate.version.modified_count": [
+"Items changed since then.",
+"بنود تغيرت منذ ذلك الوقت."
+],
+"jakh.estimate.version.name": [
+"The name of the version.",
+"اسم النسخة."
+],
+"jakh.estimate.version.number": [
+"The number of the version.",
+"رقم النسخة."
+],
+"jakh.estimate.version.removed_count": [
+"Items removed since then.",
+"بنود حُذفت منذ ذلك الوقت."
+],
+"jakh.estimate.version.sell_amount": [
+"The price at that time.",
+"السعر في ذلك الوقت."
+],
+"jakh.estimate.version.snapshot_text": [
+"All numbers of that version.",
+"كل أرقام تلك النسخة."
+],
+"jakh.estimate.version_ids": [
+"The saved versions.",
+"النسخ المحفوظة."
 ],
 "jakh.fabrication.adjustment.action_post": [
 "Posts the difference to the accounts and the project. A second finance user does this.",
@@ -7463,6 +8031,42 @@
 "The last day the price is good.",
 "آخر يوم لصلاحية السعر."
 ],
+"jakh.tender.clarification.addendum": [
+"The number of the change paper the client sent.",
+"رقم ملحق المناقصة الذي أرسله العميل."
+],
+"jakh.tender.clarification.date": [
+"The day it was asked.",
+"يوم السؤال."
+],
+"jakh.tender.clarification.direction": [
+"We asked, or the client asked.",
+"نحن سألنا أو العميل سأل."
+],
+"jakh.tender.clarification.lead_id": [
+"The tender it belongs to.",
+"المناقصة التي يتبعها."
+],
+"jakh.tender.clarification.number": [
+"Your number for the question.",
+"رقمك للسؤال."
+],
+"jakh.tender.clarification.question": [
+"The question.",
+"السؤال."
+],
+"jakh.tender.clarification.response": [
+"The answer.",
+"الرد."
+],
+"jakh.tender.clarification.response_date": [
+"The day the answer came.",
+"يوم وصول الرد."
+],
+"jakh.tender.clarification.spec_reference": [
+"The drawing or clause it is about.",
+"المخطط أو البند الذي يخصه."
+],
 "jakh.wbs.action_release": [
 "A director locks the budget and opens the line for costs.",
 "يقفل المدير العام الميزانية ويفتح السطر للتكاليف."
@@ -8187,6 +8791,34 @@
 "The mould or tool that is used. Some steps cannot start without it.",
 "القالب أو الأداة المستخدمة. وبعض الخطوات لا تبدأ بدونها."
 ],
+"payment.provider.allow_tokenization": [
+"Lets customers keep their card for the next time. The number stays with the payment company.",
+"يتيح للعملاء حفظ بطاقتهم للمرة القادمة. ويبقى الرقم لدى شركة الدفع."
+],
+"payment.provider.available_pricelist_ids": [
+"Only for these price lists.",
+"لقوائم الأسعار هذه فقط."
+],
+"payment.provider.button_immediate_install": [
+"Adds this payment company to the ERP.",
+"يضيف شركة الدفع هذه إلى النظام."
+],
+"payment.provider.is_live": [
+"On when real money is moved.",
+"مفعّل عندما تُنقل أموال حقيقية."
+],
+"payment.provider.minimum_amount": [
+"The smallest amount that can be paid.",
+"أصغر مبلغ يمكن دفعه."
+],
+"payment.provider.name": [
+"The name of the payment company.",
+"اسم شركة الدفع."
+],
+"payment.provider.primary_payment_method_ids": [
+"Cards and other ways to pay.",
+"البطاقات وطرق الدفع الأخرى."
+],
 "product.attribute.value.action_add_to_products": [
 "Adds this choice to products that use the attribute.",
 "يضيف هذا الخيار إلى المنتجات التي تستخدم الخاصية."
@@ -8246,6 +8878,26 @@
 "product.category.route_ids": [
 "How these products move, are bought or made.",
 "كيف تُنقل هذه المنتجات أو تُشترى أو تُصنع."
+],
+"product.pricelist.action_open_pricelist_report": [
+"Makes a price list to print.",
+"ينشئ قائمة أسعار للطباعة."
+],
+"product.pricelist.country_group_ids": [
+"Only for customers in these countries.",
+"للعملاء في هذه البلدان فقط."
+],
+"product.pricelist.currency_id": [
+"The currency of the prices.",
+"عملة الأسعار."
+],
+"product.pricelist.item_ids": [
+"The prices and discounts that differ from the product page.",
+"الأسعار والخصومات التي تختلف عن صفحة المنتج."
+],
+"product.pricelist.name": [
+"The name of the list.",
+"اسم القائمة."
 ],
 "product.product.action_open_packaging_barcodes": [
 "Opens the barcodes of boxes and pallets.",
@@ -9055,6 +9707,26 @@
 "The supplier of the agreement.",
 "مورد الاتفاق."
 ],
+"quotation.document.add_by_default": [
+"On when every new quotation gets it.",
+"مفعّل عندما يحصل عليه كل عرض سعر جديد."
+],
+"quotation.document.document_type": [
+"Header comes before the quotation, footer after it.",
+"الترويسة تأتي قبل عرض السعر والتذييل بعده."
+],
+"quotation.document.name": [
+"The name of the file.",
+"اسم الملف."
+],
+"quotation.document.quotation_template_ids": [
+"Only for these templates.",
+"لهذه القوالب فقط."
+],
+"quotation.document.raw": [
+"The PDF file itself.",
+"ملف PDF نفسه."
+],
 "rating.rating.feedback": [
 "What the client wrote.",
 "ما كتبه العميل."
@@ -9231,9 +9903,21 @@
 "The day of the yearly count.",
 "يوم الجرد السنوي."
 ],
+"res.config.settings.crm_use_auto_assignment": [
+"Shares new leads among the teams by rules.",
+"يوزع العملاء المحتملين الجدد على الفرق حسب قواعد."
+],
 "res.config.settings.delay_alert_contract": [
 "How many days before the end of a vehicle contract somebody is warned.",
 "قبل كم يومًا من نهاية عقد المركبة يُنبَّه أحد."
+],
+"res.config.settings.display_product_images_on_so": [
+"Prints the picture of each product.",
+"يطبع صورة كل منتج."
+],
+"res.config.settings.group_services_and_material": [
+"Shows hours and material that can be invoiced to the customer.",
+"يعرض الساعات والمواد التي يمكن فوترتها للعميل."
 ],
 "res.config.settings.horizon_days": [
 "How many days ahead the refill looks.",
@@ -9243,6 +9927,10 @@
 "Asks several suppliers for the same goods and compares them.",
 "يطلب من عدة موردين البضاعة نفسها ويقارنهم."
 ],
+"res.config.settings.module_sale_shopee": [
+"Connects the web shop Shopee.",
+"يربط المتجر الإلكتروني شوبي."
+],
 "res.config.settings.module_stock_barcode_barcodelookup": [
 "Finds product details by barcode on the internet.",
 "يبحث عن بيانات المنتج بالباركود على الإنترنت."
@@ -9250,6 +9938,22 @@
 "res.config.settings.module_stock_fleet": [
 "Plans which vehicle takes which transfer.",
 "يخطط أي مركبة تحمل أي نقل."
+],
+"res.config.settings.module_website_partnership": [
+"Adds a page with your partners to a website.",
+"يضيف صفحة بشركائك إلى موقع إلكتروني."
+],
+"res.config.settings.predictive_lead_scoring_field_labels": [
+"The facts from which the ERP works out the chance to win.",
+"البيانات التي يحسب منها النظام احتمال الفوز."
+],
+"res.config.settings.sale_order_mandatory_product": [
+"Asks for a product on every line of a quotation.",
+"يطلب منتجًا في كل سطر من عرض السعر."
+],
+"res.config.settings.show_sol_numbers": [
+"Shows a number before each line.",
+"يعرض رقمًا قبل كل سطر."
 ],
 "res.config.settings.stock_text_confirmation": [
 "Sends the client a message when goods leave.",
@@ -9447,6 +10151,190 @@
 "Opens what this person may see and do. Administrators use it.",
 "يفتح ما يحق لهذا الشخص رؤيته وفعله. ويستخدمه مدير النظام."
 ],
+"sale.order.action_confirm": [
+"Press it when the customer said yes. The quotation becomes an order.",
+"اضغطه عندما يوافق العميل. فيصبح عرض السعر أمرًا."
+],
+"sale.order.action_copy_reinvoiced_expense_receipts": [
+"Copies the receipts of expenses that the customer pays.",
+"ينسخ إيصالات المصروفات التي يدفعها العميل."
+],
+"sale.order.action_draft": [
+"Makes it a quotation again.",
+"يعيده إلى عرض سعر."
+],
+"sale.order.action_open_discount_wizard": [
+"Gives a discount on the whole document.",
+"يعطي خصمًا على المستند كله."
+],
+"sale.order.action_preview_sale_order": [
+"Shows what the customer sees.",
+"يعرض ما يراه العميل."
+],
+"sale.order.action_quotation_send": [
+"Sends it to the customer by email.",
+"يرسله إلى العميل بالبريد."
+],
+"sale.order.action_reopen_order": [
+"Lets you invoice more on a finished order.",
+"يتيح لك فوترة المزيد على أمر منتهٍ."
+],
+"sale.order.action_unlock": [
+"Opens a locked order for changes.",
+"يفتح أمرًا مقفلًا للتعديل."
+],
+"sale.order.amount_tax": [
+"The tax.",
+"الضريبة."
+],
+"sale.order.amount_total": [
+"What the customer pays.",
+"ما يدفعه العميل."
+],
+"sale.order.amount_untaxed": [
+"The total before tax.",
+"المجموع قبل الضريبة."
+],
+"sale.order.client_order_ref": [
+"The customer's order number.",
+"رقم أمر العميل."
+],
+"sale.order.commitment_date": [
+"The day you promised the customer.",
+"اليوم الذي وعدت به العميل."
+],
+"sale.order.date_order": [
+"The day of the quotation or order.",
+"يوم عرض السعر أو الأمر."
+],
+"sale.order.delivery_date": [
+"When it should be delivered.",
+"متى يجب التسليم."
+],
+"sale.order.document_tax_mode": [
+"Whether the prices are with or without tax.",
+"هل الأسعار شاملة الضريبة أم لا."
+],
+"sale.order.duplicated_order_ids": [
+"Other orders with the same customer reference.",
+"أوامر أخرى بمرجع العميل نفسه."
+],
+"sale.order.incoterm_location": [
+"The place named in the delivery terms.",
+"المكان المذكور في شروط التسليم."
+],
+"sale.order.invoice_status": [
+"Nothing to invoice, to invoice, or fully invoiced.",
+"لا شيء للفوترة أو للفوترة أو مفوتر بالكامل."
+],
+"sale.order.name": [
+"The number, given by the ERP.",
+"الرقم، ويعطيه النظام."
+],
+"sale.order.opportunity_id": [
+"The opportunity it came from.",
+"الفرصة التي جاء منها."
+],
+"sale.order.order_line": [
+"What you sell, with quantity and price.",
+"ما تبيعه مع الكمية والسعر."
+],
+"sale.order.partner_credit_warning": [
+"The customer already owes more than agreed.",
+"العميل مدين بأكثر من المتفق عليه."
+],
+"sale.order.partner_id": [
+"The customer.",
+"العميل."
+],
+"sale.order.payment_action_capture": [
+"Takes a card payment that was only reserved.",
+"يسحب دفعة بطاقة كانت محجوزة فقط."
+],
+"sale.order.payment_action_void": [
+"Gives a reserved card payment free.",
+"يلغي حجز دفعة البطاقة."
+],
+"sale.order.payment_term_id": [
+"When the customer must pay.",
+"متى يجب أن يدفع العميل."
+],
+"sale.order.preferred_payment_method_line_id": [
+"How the customer pays.",
+"كيف يدفع العميل."
+],
+"sale.order.prepayment_amount": [
+"The same part as an amount.",
+"الجزء نفسه كمبلغ."
+],
+"sale.order.prepayment_percent": [
+"The part the customer pays first.",
+"الجزء الذي يدفعه العميل أولًا."
+],
+"sale.order.pricelist_id": [
+"The list that gives the prices and the currency.",
+"القائمة التي تحدد الأسعار والعملة."
+],
+"sale.order.sale.action_report_saleorder": [
+"Makes the document as a PDF.",
+"ينشئ المستند بصيغة PDF."
+],
+"sale.order.sale.action_view_sale_advance_payment_inv": [
+"Makes the invoice or a down payment.",
+"ينشئ الفاتورة أو دفعة مقدمة."
+],
+"sale.order.sale_order_template_id": [
+"A ready quotation to start from.",
+"عرض سعر جاهز تبدأ منه."
+],
+"sale.order.tag_ids": [
+"Words to find it by.",
+"كلمات للعثور عليه."
+],
+"sale.order.team_id": [
+"The sales team.",
+"فريق المبيعات."
+],
+"sale.order.template.name": [
+"The name of the template.",
+"اسم القالب."
+],
+"sale.order.template.quotation_document_ids": [
+"Pages that are added before or after the quotation.",
+"صفحات تُضاف قبل عرض السعر أو بعده."
+],
+"sale.order.template.sale_order_template_line_ids": [
+"The lines that every quotation starts with.",
+"الأسطر التي يبدأ بها كل عرض سعر."
+],
+"sale.order.template.share_template": [
+"On when other companies may use it.",
+"مفعّل عندما يجوز لشركات أخرى استخدامه."
+],
+"sale.order.template.team_ids": [
+"Only these teams see it.",
+"هذه الفرق فقط تراه."
+],
+"sale.order.template.template_type": [
+"What the template is for.",
+"الغرض من القالب."
+],
+"sale.order.user_id": [
+"The salesperson.",
+"البائع."
+],
+"sale.order.utm_reference": [
+"The record that the customer came from.",
+"السجل الذي جاء منه العميل."
+],
+"sale.order.validity_date": [
+"The last day the customer may accept.",
+"آخر يوم يستطيع فيه العميل القبول."
+],
+"sale.order.warehouse_id": [
+"The store that delivers.",
+"المخزن الذي يسلّم."
+],
 "sale.report.campaign_id": [
 "The marketing campaign, if there was one.",
 "الحملة التسويقية إن وجدت."
@@ -9462,6 +10350,10 @@
 "sale.report.country_id": [
 "The client's country.",
 "بلد العميل."
+],
+"sale.report.date": [
+"The day of the order.",
+"يوم الأمر."
 ],
 "sale.report.discount": [
 "The discount in percent.",
@@ -9480,12 +10372,12 @@
 "هل بقي في الأمر ما يُفوتر."
 ],
 "sale.report.line_invoice_status": [
-"Whether the line still has something to invoice.",
-"هل بقي في السطر ما يُفوتر."
+"Whether it was invoiced.",
+"هل صدرت به فاتورة."
 ],
 "sale.report.line_name": [
-"The text of the order line.",
-"نص سطر الأمر."
+"The text of the line.",
+"نص السطر."
 ],
 "sale.report.margin": [
 "Price less expected cost.",
@@ -9504,8 +10396,12 @@
 "عدد أسطر الأوامر."
 ],
 "sale.report.order_reference": [
-"The sales order.",
-"أمر البيع."
+"The order.",
+"الأمر."
+],
+"sale.report.partner_id": [
+"The customer.",
+"العميل."
 ],
 "sale.report.partner_tag_ids": [
 "The labels on the client.",
@@ -9516,28 +10412,32 @@
 "الرمز البريدي للعميل."
 ],
 "sale.report.price_subtotal": [
-"The value sold, before tax.",
-"القيمة المباعة قبل الضريبة."
+"The amount before tax.",
+"المبلغ قبل الضريبة."
 ],
 "sale.report.price_total": [
-"The value sold, with tax.",
-"القيمة المباعة مع الضريبة."
+"The amount with tax.",
+"المبلغ مع الضريبة."
 ],
 "sale.report.price_unit": [
-"The price of one unit.",
-"سعر الوحدة."
+"The price of one.",
+"سعر الواحد."
 ],
 "sale.report.pricelist_id": [
-"The price list of the order.",
-"قائمة أسعار الأمر."
+"The price list.",
+"قائمة الأسعار."
+],
+"sale.report.product_id": [
+"What was sold.",
+"ما بيع."
 ],
 "sale.report.product_uom_id": [
 "The unit.",
 "الوحدة."
 ],
 "sale.report.product_uom_qty": [
-"The quantity sold.",
-"الكمية المباعة."
+"How many were ordered.",
+"كم طُلب."
 ],
 "sale.report.purchase_price": [
 "The cost you expect for one unit.",
@@ -9582,6 +10482,10 @@
 "sale.report.untaxed_delivered_amount": [
 "The value already delivered, before tax.",
 "القيمة المسلّمة قبل الضريبة."
+],
+"sale.report.user_id": [
+"The salesperson.",
+"البائع."
 ],
 "sale.report.utm_reference": [
 "The record the marketing data comes from.",

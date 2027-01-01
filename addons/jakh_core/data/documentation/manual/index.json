@@ -1,5 +1,1316 @@
 [
  {
+  "key": "sales-home",
+  "file": "sales",
+  "menus": [
+   "jakh_core.menu_area_sales"
+  ],
+  "article": "crm",
+  "who": [
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "director",
+   "technical_engineer",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "production_operator",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Sales & tenders",
+   "path": [
+    "Sales & tenders"
+   ],
+   "purpose": "The front page of the sales and tenders area. It shows cards for the screens you may open."
+  },
+  "ar": {
+   "title": "المبيعات والمناقصات",
+   "path": [
+    "المبيعات والمناقصات"
+   ],
+   "purpose": "الصفحة الأولى لقسم المبيعات والمناقصات. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  }
+ },
+ {
+  "key": "my-pipeline",
+  "file": "sales",
+  "menus": [
+   "crm.menu_crm_opportunities",
+   "crm.crm_menu_config"
+  ],
+  "article": "crm",
+  "who": [
+   "estimator",
+   "director",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "My pipeline",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Sales",
+    "My pipeline"
+   ],
+   "purpose": "Your chances to win work, as cards on a board. Each card moves to the right until it is won."
+  },
+  "ar": {
+   "title": "مخطط سير عملي",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "المبيعات",
+    "مخطط سير عملي"
+   ],
+   "purpose": "فرصك للفوز بالأعمال كبطاقات على لوحة. وتتحرك كل بطاقة إلى أن تفوز بها."
+  }
+ },
+ {
+  "key": "my-sales-activities",
+  "file": "sales",
+  "menus": [
+   "crm.crm_lead_menu_my_activities"
+  ],
+  "article": "crm",
+  "who": [
+   "estimator",
+   "director",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "My activities",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Sales",
+    "My activities"
+   ],
+   "purpose": "Your chances sorted by what you must do next."
+  },
+  "ar": {
+   "title": "أنشطتي",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "المبيعات",
+    "أنشطتي"
+   ],
+   "purpose": "فرصك مرتبة حسب ما يجب أن تفعله تاليًا."
+  }
+ },
+ {
+  "key": "my-quotations",
+  "file": "sales",
+  "menus": [
+   "sale_crm.sale_order_menu_quotations_crm"
+  ],
+  "article": "sales",
+  "who": [
+   "estimator",
+   "director",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "My quotations",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Sales",
+    "My quotations"
+   ],
+   "purpose": "The quotations that you wrote."
+  },
+  "ar": {
+   "title": "عروض أسعاري",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "المبيعات",
+    "عروض أسعاري"
+   ],
+   "purpose": "عروض الأسعار التي كتبتها."
+  }
+ },
+ {
+  "key": "sales-teams-board",
+  "file": "sales",
+  "menus": [
+   "crm.sales_team_menu_team_pipeline"
+  ],
+  "article": "crm",
+  "who": [
+   "estimator",
+   "director",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Teams",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Sales",
+    "Teams"
+   ],
+   "purpose": "One card for each sales team, as a way into its chances."
+  },
+  "ar": {
+   "title": "الفِرَق",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "المبيعات",
+    "الفِرَق"
+   ],
+   "purpose": "بطاقة لكل فريق مبيعات، كمدخل إلى فرصه."
+  }
+ },
+ {
+  "key": "sales-customers",
+  "file": "sales",
+  "menus": [
+   "crm.res_partner_menu_customer"
+  ],
+  "article": "crm",
+  "who": [
+   "estimator",
+   "director",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Customers",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Sales",
+    "Customers"
+   ],
+   "purpose": "All companies and people you know: clients, suppliers and contacts."
+  },
+  "ar": {
+   "title": "العملاء",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "المبيعات",
+    "العملاء"
+   ],
+   "purpose": "كل الشركات والأشخاص الذين تعرفهم: العملاء والموردون وجهات الاتصال."
+  }
+ },
+ {
+  "key": "leads",
+  "file": "sales",
+  "menus": [
+   "crm.crm_menu_leads"
+  ],
+  "article": "crm",
+  "who": [
+   "estimator",
+   "director",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Leads",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Leads"
+   ],
+   "purpose": "First contacts that nobody has checked yet, such as an email from your website."
+  },
+  "ar": {
+   "title": "العملاء المهتمين",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "العملاء المهتمين"
+   ],
+   "purpose": "أول تواصل لم يراجعه أحد بعد، مثل رسالة من موقعك."
+  }
+ },
+ {
+  "key": "sales-forecast",
+  "file": "sales",
+  "menus": [
+   "crm.crm_menu_forecast"
+  ],
+  "article": "crm",
+  "who": [
+   "estimator",
+   "director",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Forecast",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Reporting",
+    "Forecast"
+   ],
+   "purpose": "Shows how much work you can expect in each month."
+  },
+  "ar": {
+   "title": "المتوقع",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "إعداد التقارير",
+    "المتوقع"
+   ],
+   "purpose": "يبيّن كم من العمل تتوقع في كل شهر."
+  }
+ },
+ {
+  "key": "pipeline-report",
+  "file": "sales",
+  "menus": [
+   "crm.crm_opportunity_report_menu"
+  ],
+  "article": "crm",
+  "who": [
+   "estimator",
+   "director",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Pipeline",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Reporting",
+    "Pipeline"
+   ],
+   "purpose": "Shows the value of all chances by stage and month."
+  },
+  "ar": {
+   "title": "مخطط سير العمل",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "إعداد التقارير",
+    "مخطط سير العمل"
+   ],
+   "purpose": "يبيّن قيمة كل الفرص حسب المرحلة والشهر."
+  }
+ },
+ {
+  "key": "leads-report",
+  "file": "sales",
+  "menus": [
+   "crm.crm_opportunity_report_menu_lead"
+  ],
+  "article": "crm",
+  "who": [
+   "estimator",
+   "director",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Leads",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Reporting",
+    "Leads"
+   ],
+   "purpose": "Counts the first contacts by month and by where they came from."
+  },
+  "ar": {
+   "title": "العملاء المهتمين",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "إعداد التقارير",
+    "العملاء المهتمين"
+   ],
+   "purpose": "يعدّ التواصل الأول حسب الشهر ومصدره."
+  }
+ },
+ {
+  "key": "sales-activity-report",
+  "file": "sales",
+  "menus": [
+   "crm.crm_activity_report_menu"
+  ],
+  "article": "crm",
+  "who": [
+   "estimator",
+   "director",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Activities",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Reporting",
+    "Activities"
+   ],
+   "purpose": "Shows what was really done: calls, emails and meetings."
+  },
+  "ar": {
+   "title": "الأنشطة",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "إعداد التقارير",
+    "الأنشطة"
+   ],
+   "purpose": "يبيّن ما نُفذ فعلًا: المكالمات والرسائل والاجتماعات."
+  }
+ },
+ {
+  "key": "sales-crm-settings",
+  "file": "sales",
+  "menus": [
+   "crm.crm_config_settings_menu"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Settings",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Configuration",
+    "Settings"
+   ],
+   "purpose": "Turns optional parts of sales work on or off for the whole company."
+  },
+  "ar": {
+   "title": "الإعدادات",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "التهيئة",
+    "الإعدادات"
+   ],
+   "purpose": "يفعّل أجزاء اختيارية من المبيعات أو يوقفها للشركة كلها."
+  }
+ },
+ {
+  "key": "sales-teams",
+  "file": "sales",
+  "menus": [
+   "crm.crm_team_config",
+   "sale.sales_team_config"
+  ],
+  "article": "crm",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Sales teams",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Configuration",
+    "Sales teams"
+   ],
+   "purpose": "The sales teams with their leader and members."
+  },
+  "ar": {
+   "title": "فرق المبيعات",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "التهيئة",
+    "فرق المبيعات"
+   ],
+   "purpose": "فرق المبيعات مع قائدها وأعضائها."
+  }
+ },
+ {
+  "key": "sales-activity-types",
+  "file": "sales",
+  "menus": [
+   "crm.crm_team_menu_config_activity_types"
+  ],
+  "article": "communication",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Activity types",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Configuration",
+    "Activities",
+    "Activity types"
+   ],
+   "purpose": "The kinds of reminder for sales, such as a call or a meeting."
+  },
+  "ar": {
+   "title": "أنواع الأنشطة",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "التهيئة",
+    "الأنشطة",
+    "أنواع الأنشطة"
+   ],
+   "purpose": "أنواع التذكير للمبيعات، مثل مكالمة أو اجتماع."
+  }
+ },
+ {
+  "key": "activity-plans",
+  "file": "sales",
+  "menus": [
+   "crm.mail_activity_plan_menu_config_lead"
+  ],
+  "article": "communication",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Activity plans",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Configuration",
+    "Activities",
+    "Activity plans"
+   ],
+   "purpose": "A ready list of steps that you start on a chance with one press."
+  },
+  "ar": {
+   "title": "خطط النشاط",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "التهيئة",
+    "الأنشطة",
+    "خطط النشاط"
+   ],
+   "purpose": "قائمة خطوات جاهزة تبدؤها على الفرصة بضغطة واحدة."
+  }
+ },
+ {
+  "key": "recurring-plans",
+  "file": "sales",
+  "menus": [
+   "crm.crm_recurring_plan_menu_config"
+  ],
+  "article": "crm",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Recurring plans",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Configuration",
+    "Recurring plans"
+   ],
+   "purpose": "How often an income comes back, for example each month. Use it for maintenance contracts."
+  },
+  "ar": {
+   "title": "الخطط المتكررة",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "التهيئة",
+    "الخطط المتكررة"
+   ],
+   "purpose": "كم مرة يتكرر الدخل، مثل كل شهر. استخدمه لعقود الصيانة."
+  }
+ },
+ {
+  "key": "sales-stages",
+  "file": "sales",
+  "menus": [
+   "crm.menu_crm_lead_stage_act"
+  ],
+  "article": "crm",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Stages",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Configuration",
+    "Pipeline",
+    "Stages"
+   ],
+   "purpose": "The columns of the board, from first talk to won."
+  },
+  "ar": {
+   "title": "المراحل",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "التهيئة",
+    "مخطط سير العمل",
+    "المراحل"
+   ],
+   "purpose": "أعمدة اللوحة من أول حديث إلى الفوز."
+  }
+ },
+ {
+  "key": "sales-tags",
+  "file": "sales",
+  "menus": [
+   "crm.menu_crm_lead_categ"
+  ],
+  "article": "crm",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Tags",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Configuration",
+    "Pipeline",
+    "Tags"
+   ],
+   "purpose": "Short coloured words on chances and quotations, to group them."
+  },
+  "ar": {
+   "title": "علامات التصنيف",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "التهيئة",
+    "مخطط سير العمل",
+    "علامات التصنيف"
+   ],
+   "purpose": "كلمات قصيرة ملونة على الفرص وعروض الأسعار لتجميعها."
+  }
+ },
+ {
+  "key": "lost-reasons",
+  "file": "sales",
+  "menus": [
+   "crm.menu_crm_lost_reason"
+  ],
+  "article": "crm",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Lost reasons",
+   "path": [
+    "Sales & tenders",
+    "CRM & opportunities",
+    "Configuration",
+    "Pipeline",
+    "Lost reasons"
+   ],
+   "purpose": "The reasons people choose when a chance is lost."
+  },
+  "ar": {
+   "title": "أسباب الضياع",
+   "path": [
+    "المبيعات والمناقصات",
+    "إدارة علاقات العملاء",
+    "التهيئة",
+    "مخطط سير العمل",
+    "أسباب الضياع"
+   ],
+   "purpose": "الأسباب التي يختارها الناس عند خسارة فرصة."
+  }
+ },
+ {
+  "key": "quotations",
+  "file": "sales",
+  "menus": [
+   "sale.menu_sale_quotations"
+  ],
+  "article": "sales",
+  "who": [
+   "director",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Quotations",
+   "path": [
+    "Sales & tenders",
+    "Sales & quotations",
+    "Orders",
+    "Quotations"
+   ],
+   "purpose": "Written offers to clients, with quantities and prices."
+  },
+  "ar": {
+   "title": "عروض الأسعار",
+   "path": [
+    "المبيعات والمناقصات",
+    "المبيعات",
+    "الطلبات",
+    "عروض الأسعار"
+   ],
+   "purpose": "عروض مكتوبة للعملاء بالكميات والأسعار."
+  }
+ },
+ {
+  "key": "sales-orders",
+  "file": "sales",
+  "menus": [
+   "sale.menu_sale_order"
+  ],
+  "article": "sales",
+  "who": [
+   "director",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Orders",
+   "path": [
+    "Sales & tenders",
+    "Sales & quotations",
+    "Orders",
+    "Orders"
+   ],
+   "purpose": "Offers that a client accepted."
+  },
+  "ar": {
+   "title": "الطلبات",
+   "path": [
+    "المبيعات والمناقصات",
+    "المبيعات",
+    "الطلبات",
+    "الطلبات"
+   ],
+   "purpose": "العروض التي قبلها العميل."
+  }
+ },
+ {
+  "key": "services-material",
+  "file": "sales",
+  "menus": [
+   "sale.menu_service_material"
+  ],
+  "article": "sales",
+  "who": [
+   "production_manager",
+   "director",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Services & material",
+   "path": [
+    "Sales & tenders",
+    "Sales & quotations",
+    "Orders",
+    "Services & material"
+   ],
+   "purpose": "Hours, materials and costs that a client pays extra, and that are not invoiced yet."
+  },
+  "ar": {
+   "title": "الخدمات والمواد",
+   "path": [
+    "المبيعات والمناقصات",
+    "المبيعات",
+    "الطلبات",
+    "الخدمات والمواد"
+   ],
+   "purpose": "ساعات ومواد وتكاليف يدفعها العميل إضافيًا ولم تُفوتر بعد."
+  }
+ },
+ {
+  "key": "customers",
+  "file": "sales",
+  "menus": [
+   "sale.res_partner_menu"
+  ],
+  "article": "sales",
+  "who": [
+   "director",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Customers",
+   "path": [
+    "Sales & tenders",
+    "Sales & quotations",
+    "Orders",
+    "Customers"
+   ],
+   "purpose": "The companies that buy from you."
+  },
+  "ar": {
+   "title": "العملاء",
+   "path": [
+    "المبيعات والمناقصات",
+    "المبيعات",
+    "الطلبات",
+    "العملاء"
+   ],
+   "purpose": "الشركات التي تشتري منك."
+  }
+ },
+ {
+  "key": "sales-products",
+  "file": "sales",
+  "menus": [
+   "sale.menu_product_template_action"
+  ],
+  "article": "products",
+  "who": [
+   "director",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Products",
+   "path": [
+    "Sales & tenders",
+    "Sales & quotations",
+    "Products",
+    "Products"
+   ],
+   "purpose": "The works and goods that you can put on a quotation, with their normal price."
+  },
+  "ar": {
+   "title": "المنتجات",
+   "path": [
+    "المبيعات والمناقصات",
+    "المبيعات",
+    "المنتجات",
+    "المنتجات"
+   ],
+   "purpose": "الأعمال والبضائع التي يمكن وضعها في عرض السعر بسعرها العادي."
+  }
+ },
+ {
+  "key": "price-lists",
+  "file": "sales",
+  "menus": [
+   "sale.menu_product_pricelist_main"
+  ],
+  "article": "sales",
+  "who": [
+   "director",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Pricelists",
+   "path": [
+    "Sales & tenders",
+    "Sales & quotations",
+    "Products",
+    "Pricelists"
+   ],
+   "purpose": "Special prices: another currency, a discount, or a price for a large quantity."
+  },
+  "ar": {
+   "title": "قوائم الأسعار",
+   "path": [
+    "المبيعات والمناقصات",
+    "المبيعات",
+    "المنتجات",
+    "قوائم الأسعار"
+   ],
+   "purpose": "أسعار خاصة: عملة أخرى أو خصم أو سعر لكمية كبيرة."
+  }
+ },
+ {
+  "key": "sales-report",
+  "file": "sales",
+  "menus": [
+   "sale.menu_reporting_sales"
+  ],
+  "article": "sales",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Sales",
+   "path": [
+    "Sales & tenders",
+    "Sales & quotations",
+    "Reporting",
+    "Sales"
+   ],
+   "purpose": "Shows what was sold, month by month."
+  },
+  "ar": {
+   "title": "المبيعات",
+   "path": [
+    "المبيعات والمناقصات",
+    "المبيعات",
+    "إعداد التقارير",
+    "المبيعات"
+   ],
+   "purpose": "يبيّن ما بيع شهرًا بعد شهر."
+  }
+ },
+ {
+  "key": "sales-by-person",
+  "file": "sales",
+  "menus": [
+   "sale.menu_reporting_salespeople"
+  ],
+  "article": "sales",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Salespersons",
+   "path": [
+    "Sales & tenders",
+    "Sales & quotations",
+    "Reporting",
+    "Salespersons"
+   ],
+   "purpose": "Shows what each salesperson sold."
+  },
+  "ar": {
+   "title": "مندوبي المبيعات",
+   "path": [
+    "المبيعات والمناقصات",
+    "المبيعات",
+    "إعداد التقارير",
+    "مندوبي المبيعات"
+   ],
+   "purpose": "يبيّن ما باعه كل بائع."
+  }
+ },
+ {
+  "key": "sales-by-product",
+  "file": "sales",
+  "menus": [
+   "sale.menu_reporting_product"
+  ],
+  "article": "sales",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Products",
+   "path": [
+    "Sales & tenders",
+    "Sales & quotations",
+    "Reporting",
+    "Products"
+   ],
+   "purpose": "Shows which works and goods were sold most."
+  },
+  "ar": {
+   "title": "المنتجات",
+   "path": [
+    "المبيعات والمناقصات",
+    "المبيعات",
+    "إعداد التقارير",
+    "المنتجات"
+   ],
+   "purpose": "يبيّن أي الأعمال والبضائع بيعت أكثر."
+  }
+ },
+ {
+  "key": "sales-by-customer",
+  "file": "sales",
+  "menus": [
+   "sale.menu_reporting_customer"
+  ],
+  "article": "sales",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Customers",
+   "path": [
+    "Sales & tenders",
+    "Sales & quotations",
+    "Reporting",
+    "Customers"
+   ],
+   "purpose": "Shows how much each client bought."
+  },
+  "ar": {
+   "title": "العملاء",
+   "path": [
+    "المبيعات والمناقصات",
+    "المبيعات",
+    "إعداد التقارير",
+    "العملاء"
+   ],
+   "purpose": "يبيّن كم اشترى كل عميل."
+  }
+ },
+ {
+  "key": "sales-settings",
+  "file": "sales",
+  "menus": [
+   "sale.menu_sale_general_settings"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Settings",
+   "path": [
+    "Sales & tenders",
+    "Sales & quotations",
+    "Configuration",
+    "Settings"
+   ],
+   "purpose": "Turns optional parts of quotations and orders on or off for the whole company."
+  },
+  "ar": {
+   "title": "الإعدادات",
+   "path": [
+    "المبيعات والمناقصات",
+    "المبيعات",
+    "التهيئة",
+    "الإعدادات"
+   ],
+   "purpose": "يفعّل أجزاء اختيارية من عروض الأسعار والأوامر أو يوقفها للشركة كلها."
+  }
+ },
+ {
+  "key": "payment-companies",
+  "file": "sales",
+  "menus": [
+   "sale.payment_provider_menu"
+  ],
+  "article": "sales",
+  "who": [],
+  "en": {
+   "title": "Payments",
+   "path": [
+    "Sales & tenders",
+    "Sales & quotations",
+    "Configuration",
+    "Payments"
+   ],
+   "purpose": "Companies that take card payments from your clients over the internet."
+  },
+  "ar": {
+   "title": "المدفوعات",
+   "path": [
+    "المبيعات والمناقصات",
+    "المبيعات",
+    "التهيئة",
+    "المدفوعات"
+   ],
+   "purpose": "شركات تستلم مدفوعات البطاقات من عملائك عبر الإنترنت."
+  }
+ },
+ {
+  "key": "quotation-templates",
+  "file": "sales",
+  "menus": [
+   "sale_management.sale_order_template_menu"
+  ],
+  "article": "sales",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Templates",
+   "path": [
+    "Sales & tenders",
+    "Sales & quotations",
+    "Configuration",
+    "Sales orders",
+    "Templates"
+   ],
+   "purpose": "Ready offers with the usual lines, texts and conditions."
+  },
+  "ar": {
+   "title": "القوالب",
+   "path": [
+    "المبيعات والمناقصات",
+    "المبيعات",
+    "التهيئة",
+    "أوامر البيع",
+    "القوالب"
+   ],
+   "purpose": "عروض جاهزة بالأسطر والنصوص والشروط المعتادة."
+  }
+ },
+ {
+  "key": "quotation-pages",
+  "file": "sales",
+  "menus": [
+   "sale_pdf_quote_builder.sale_menu_quotation_document_action"
+  ],
+  "article": "sales",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Headers/footers",
+   "path": [
+    "Sales & tenders",
+    "Sales & quotations",
+    "Configuration",
+    "Sales orders",
+    "Headers/footers"
+   ],
+   "purpose": "PDF pages that are printed before or after your offers, such as a cover or your conditions."
+  },
+  "ar": {
+   "title": "الترويسات / التذييلات",
+   "path": [
+    "المبيعات والمناقصات",
+    "المبيعات",
+    "التهيئة",
+    "أوامر البيع",
+    "الترويسات / التذييلات"
+   ],
+   "purpose": "صفحات PDF تُطبع قبل عروضك أو بعدها، مثل غلاف أو شروطك."
+  }
+ },
+ {
+  "key": "estimating-home",
+  "file": "sales",
+  "menus": [
+   "jakh_estimate.menu_estimates"
+  ],
+  "article": "estimate",
+  "who": [
+   "estimator",
+   "commercial_manager",
+   "director",
+   "technical_engineer",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Tender & estimating",
+   "path": [
+    "Sales & tenders",
+    "Tender & estimating"
+   ],
+   "purpose": "The front page for tenders and prices. It shows cards for the screens you may open."
+  },
+  "ar": {
+   "title": "المناقصات والتقدير",
+   "path": [
+    "المبيعات والمناقصات",
+    "المناقصات والتقدير"
+   ],
+   "purpose": "الصفحة الأولى للمناقصات والأسعار. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  }
+ },
+ {
+  "key": "tender-register",
+  "file": "sales",
+  "menus": [
+   "jakh_estimate.menu_tender_register"
+  ],
+  "article": "estimate",
+  "who": [
+   "estimator",
+   "director",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Tender register",
+   "path": [
+    "Sales & tenders",
+    "Tender & estimating",
+    "Tender register"
+   ],
+   "purpose": "All tenders with their number, deadline, bid decision and bond."
+  },
+  "ar": {
+   "title": "سجل المناقصات",
+   "path": [
+    "المبيعات والمناقصات",
+    "المناقصات والتقدير",
+    "سجل المناقصات"
+   ],
+   "purpose": "كل المناقصات مع رقمها وموعدها وقرار المشاركة والضمان."
+  }
+ },
+ {
+  "key": "tender-questions",
+  "file": "sales",
+  "menus": [
+   "jakh_estimate.menu_tender_clarifications"
+  ],
+  "article": "estimate",
+  "who": [
+   "estimator",
+   "commercial_manager",
+   "director",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Tender clarifications",
+   "path": [
+    "Sales & tenders",
+    "Tender & estimating",
+    "Tender clarifications"
+   ],
+   "purpose": "The questions about tenders, with the answers of the clients."
+  },
+  "ar": {
+   "title": "استيضاحات المناقصات",
+   "path": [
+    "المبيعات والمناقصات",
+    "المناقصات والتقدير",
+    "استيضاحات المناقصات"
+   ],
+   "purpose": "الأسئلة عن المناقصات مع ردود العملاء."
+  }
+ },
+ {
+  "key": "boq-import",
+  "file": "sales",
+  "menus": [
+   "jakh_estimate.menu_boq_intake"
+  ],
+  "article": "estimate",
+  "who": [
+   "estimator",
+   "commercial_manager",
+   "director",
+   "quantity_surveyor",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "BOQ workbook intake",
+   "path": [
+    "Sales & tenders",
+    "Tender & estimating",
+    "BOQ workbook intake"
+   ],
+   "purpose": "Reads the client's bill of quantities from Excel into an estimate, and lets you check it first."
+  },
+  "ar": {
+   "title": "استيراد ملفات جدول الكميات",
+   "path": [
+    "المبيعات والمناقصات",
+    "المناقصات والتقدير",
+    "استيراد ملفات جدول الكميات"
+   ],
+   "purpose": "يقرأ جدول كميات العميل من Excel إلى دراسة تكلفة ويتيح لك مراجعته أولًا."
+  }
+ },
+ {
+  "key": "boq-estimates",
+  "file": "sales",
+  "menus": [
+   "jakh_estimate.menu_boq_estimates"
+  ],
+  "article": "estimate",
+  "who": [
+   "estimator",
+   "commercial_manager",
+   "director",
+   "technical_engineer",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "BOQ estimates",
+   "path": [
+    "Sales & tenders",
+    "Tender & estimating",
+    "BOQ estimates"
+   ],
+   "purpose": "Works out what a job will cost and what you ask for."
+  },
+  "ar": {
+   "title": "دراسات جداول الكميات",
+   "path": [
+    "المبيعات والمناقصات",
+    "المناقصات والتقدير",
+    "دراسات جداول الكميات"
+   ],
+   "purpose": "يحسب كم سيكلف العمل وكم ستطلب."
+  }
+ },
+ {
+  "key": "study-versions",
+  "file": "sales",
+  "menus": [
+   "jakh_estimate.menu_estimate_versions"
+  ],
+  "article": "estimate",
+  "who": [
+   "estimator",
+   "commercial_manager",
+   "director",
+   "technical_engineer",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Study versions",
+   "path": [
+    "Sales & tenders",
+    "Tender & estimating",
+    "Study versions"
+   ],
+   "purpose": "Fixed copies of an estimate, so that you can see what changed between two prices."
+  },
+  "ar": {
+   "title": "إصدارات الدراسة",
+   "path": [
+    "المبيعات والمناقصات",
+    "المناقصات والتقدير",
+    "إصدارات الدراسة"
+   ],
+   "purpose": "نسخ ثابتة من دراسة التكاليف لترى ما تغير بين سعرين."
+  }
+ },
+ {
+  "key": "estimate-analysis",
+  "file": "sales",
+  "menus": [
+   "jakh_estimate.menu_estimate_analysis"
+  ],
+  "article": "estimate",
+  "who": [
+   "estimator",
+   "commercial_manager",
+   "director",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Estimate analysis",
+   "path": [
+    "Sales & tenders",
+    "Tender & estimating",
+    "Estimate analysis"
+   ],
+   "purpose": "Compares cost, price and margin of all estimates in the currency of the company."
+  },
+  "ar": {
+   "title": "تحليل دراسات التكاليف",
+   "path": [
+    "المبيعات والمناقصات",
+    "المناقصات والتقدير",
+    "تحليل دراسات التكاليف"
+   ],
+   "purpose": "يقارن تكلفة كل الدراسات وسعرها وهامشها بعملة الشركة."
+  }
+ },
+ {
   "key": "projects-home",
   "file": "projects",
   "menus": [

@@ -21,6 +21,11 @@
    "css:.o_pivot table tbody tr:nth-child(2) td": "",
    "view:graph": "Graph"
   },
+  "activity-plans-1": {
+   "column:name": "Name",
+   "column:steps_count": "Steps Count",
+   "new": "New"
+  },
   "actual-feeds-1": {
    "column:source_system": "Source System",
    "column:amount": "Amount",
@@ -87,6 +92,29 @@
    "field:scheduled_date": "Scheduled Date",
    "tab:page_transfers": "Transfers",
    "button:action_confirm": "Confirm"
+  },
+  "boq-estimates-1": {
+   "column:title": "Title",
+   "column:sell_amount": "Selling amount, excluding tax",
+   "column:state": "Status",
+   "new": "New"
+  },
+  "boq-estimates-2": {
+   "css:.o_form_sheet .o_group, .o_form_sheet .jakh-estimate-summary": "Customer Creekside Healthcare Opportunity? Creekside Clinic Extension Estimator? Anil Varghese Project Manager Currency AED Repeated buildings? 1",
+   "field:line_ids": "-",
+   "css:.o_notebook .nav-item:last-child button, .o_notebook .nav-item:last-child a": "Pricing setup"
+  },
+  "boq-import-1": {
+   "button:action_download_template": "Download BOQ template",
+   "field:name": "Name",
+   "field:estimate_id": "Estimate",
+   "field:file_ids": "-"
+  },
+  "boq-import-2": {
+   "field:error_count": "Error Count",
+   "field:confirmed": "I reconciled each file and approve these rows for the draft BOQ",
+   "button:action_review": "Approve reviewed intake",
+   "button:action_reset": "Reset preview / mapping"
   },
   "boq-revisions-1": {
    "field:contract_id": "Contract",
@@ -277,6 +305,11 @@
    "column:lost": "Lost",
    "column:overdue": "Overdue"
   },
+  "customers-1": {
+   "column:display_name": "Name",
+   "column:phone": "Phone",
+   "new": "New"
+  },
   "cutting-plans-1": {
    "new": "New",
    "column:yield_pct": "Material used well (%)",
@@ -390,6 +423,14 @@
    "field:line_ids": "-",
    "field:transport_mode": "Transport",
    "button:action_submit": "Submit for consent"
+  },
+  "estimate-analysis-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Draft",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "",
+   "view:graph": "Graph"
+  },
+  "estimating-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "Tender register"
   },
   "fabrication-requests-1": {
    "column:remaining": "Not planned yet",
@@ -535,6 +576,19 @@
    "field:cost_lines": "-",
    "button:button_validate": "Validate"
   },
+  "leads-1": {
+   "column:name": "Lead",
+   "row:0": "-",
+   "new": "New"
+  },
+  "leads-2": {
+   "css:.o_statusbar_buttons button.btn-primary, .o_statusbar_buttons button:first-child": "Convert to Opportunity",
+   "css:.o_statusbar_buttons button:nth-of-type(2)": "Lost"
+  },
+  "leads-report-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "Pivot"
+  },
   "letter-approval-steps-1": {
    "column:project_id": "Project",
    "column:kind": "Kind",
@@ -566,6 +620,10 @@
    "field:reason": "What happened, and the evidence",
    "button:action_confirm": "Confirm (plant team)",
    "button:action_reject": "Reject"
+  },
+  "lost-reasons-1": {
+   "column:name": "Description",
+   "new": "New"
   },
   "lot-numbers-1": {
    "column:reason": "Reason",
@@ -917,6 +975,27 @@
    "field:time_efficiency": "Time Efficiency",
    "field:costs_hour": "Cost per hour"
   },
+  "my-pipeline-1": {
+   "css:.o_kanban_group:nth-child(1) .o_kanban_header": "New 31,740k AED",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Boundary wall, second section 890,000.00 AED Silver Palm Investments",
+   "css:.o_searchview_facet": "My Opportunities",
+   "new": "New"
+  },
+  "my-pipeline-2": {
+   "field:expected_revenue": "Expected Revenue",
+   "field:date_deadline": "Expected Closing",
+   "button:action_sale_quotations_new": "New Quotation",
+   "button:action_set_won_rainbowman": "Won"
+  },
+  "my-quotations-1": {
+   "css:.o_searchview_facet": "My Quotations",
+   "column:state": "Status",
+   "row:0": "-"
+  },
+  "my-sales-activities-1": {
+   "css:.o_searchview_input": "Search...",
+   "css:.o_control_panel .o_switch_view.o_activity": "Activity"
+  },
   "my-tasks-1": {
    "css:.o_kanban_group .o_kanban_header": "Inbox 12",
    "css:.o_kanban_record:not(.o_kanban_ghost)": "Confirm workfront and material readiness — Shopfront and finishes Oasis Mall Retail Fit-out (completed) Tomorrow"
@@ -1016,6 +1095,10 @@
   "payment-certificates-5": {
    "button:action_create_invoice": "Create draft invoice"
   },
+  "payment-companies-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Demo Install",
+   "css:.o_searchview_input": "Search..."
+  },
   "permits-1": {
    "field:name": "Name",
    "field:responsible_id": "Responsible",
@@ -1028,6 +1111,11 @@
    "field:description": "-",
    "button:action_start": "Accept / Start",
    "button:action_cancel": "Cancel"
+  },
+  "pipeline-report-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "Pivot",
+   "view:list": "List"
   },
   "plan-submissions-1": {
    "field:subject": "-",
@@ -1069,6 +1157,15 @@
    "css:.o_graph_renderer canvas": "",
    "view:pivot": "Pivot",
    "view:list": "List"
+  },
+  "price-lists-1": {
+   "column:name": "Pricelist Name",
+   "column:currency_id": "Currency",
+   "new": "New"
+  },
+  "price-lists-2": {
+   "field:name": "-",
+   "field:item_ids": "-"
   },
   "price-requests-1": {
    "column:partner_id": "Vendor",
@@ -1350,6 +1447,30 @@
    "field:change_event_id": "Change Event",
    "button:action_close": "Close"
   },
+  "quotation-pages-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Crescent Tower quotation cover — fictional Document type:",
+   "new": "New"
+  },
+  "quotation-templates-1": {
+   "column:name": "Template",
+   "new": "New"
+  },
+  "quotation-templates-2": {
+   "field:name": "Template",
+   "field:sale_order_template_line_ids": "-"
+  },
+  "quotations-1": {
+   "column:state": "Status",
+   "column:amount_total": "Total",
+   "new": "New"
+  },
+  "quotations-2": {
+   "field:partner_id": "Customer",
+   "field:validity_date": "Expiration",
+   "field:order_line": "-",
+   "css:.o_statusbar_buttons button[name=action_quotation_send] ~ button[name=action_quotation_send]": "Send",
+   "button:action_confirm": "Confirm"
+  },
   "rate-cards-1": {
    "column:resource_id": "Machine",
    "column:category_id": "Equipment type or category",
@@ -1395,6 +1516,11 @@
    "css:.o_pivot table tbody tr:nth-child(2) th": "Generator 100 kVA/GN-024",
    "css:.o_pivot table tbody tr:nth-child(2) td:nth-of-type(3)": "3,150.00 AED",
    "view:list": "List"
+  },
+  "recurring-plans-1": {
+   "column:name": "Plan Name",
+   "column:number_of_months": "# Months",
+   "new": "New"
   },
   "rejected-goods-1": {
    "column:decision": "Decision",
@@ -1544,6 +1670,88 @@
    "button:action_start": "Accept / Start",
    "css:.o_notebook .nav-item:nth-child(2) button": "Resolution"
   },
+  "sales-activity-report-1": {
+   "css:.o_graph_renderer canvas": "",
+   "css:.o_searchview_input": "Search...",
+   "view:pivot": "Pivot"
+  },
+  "sales-activity-types-1": {
+   "column:name": "Name",
+   "column:delay_label": "Planned in",
+   "new": "New"
+  },
+  "sales-by-customer-1": {
+   "css:.o_graph_renderer canvas": "",
+   "css:.o_action_manager button.btn-primary.dropdown-toggle": "Qty Ordered",
+   "view:pivot": "Pivot"
+  },
+  "sales-by-person-1": {
+   "css:.o_graph_renderer canvas": "",
+   "css:.o_action_manager button.btn-primary.dropdown-toggle": "Qty Ordered",
+   "view:pivot": "Pivot"
+  },
+  "sales-by-product-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "Pivot"
+  },
+  "sales-crm-settings-1": {
+   "css:.o_setting_box": "Recurring Revenues Define recurring plans and revenues on Opportunities Manage Recurring Plans",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
+  },
+  "sales-customers-1": {
+   "css:.o_searchview_input": "Search...",
+   "column:phone": "Phone",
+   "new": "New"
+  },
+  "sales-forecast-1": {
+   "css:.o_kanban_group:nth-child(1) .o_kanban_header": "None 7,395k AED",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Boundary wall, second section 630,387.00 AED Silver Palm Investments"
+  },
+  "sales-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "CRM & opportunities",
+   "css:.jakh-area-card li button": "My pipeline"
+  },
+  "sales-orders-1": {
+   "column:partner_id": "Customer",
+   "column:invoice_status": "Invoice Status",
+   "row:0": "-"
+  },
+  "sales-products-1": {
+   "css:.o_searchview_input": "Search...",
+   "column:list_price": "Sales Price",
+   "row:0": "-"
+  },
+  "sales-report-1": {
+   "css:.o_graph_renderer canvas": "",
+   "css:.o_action_manager button.btn-primary.dropdown-toggle": "Qty Ordered",
+   "view:pivot": "Pivot"
+  },
+  "sales-settings-1": {
+   "css:.o_setting_box": "Variants Sell variants of a product using attributes (size, color, etc.) Attributes",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
+  },
+  "sales-stages-1": {
+   "column:name": "Stage Name",
+   "css:.o_data_row:first-child .o_row_handle": "",
+   "column:is_won": "Is Won Stage",
+   "new": "New"
+  },
+  "sales-tags-1": {
+   "column:name": "Tag Name",
+   "new": "New"
+  },
+  "sales-teams-1": {
+   "column:name": "Sales Team",
+   "new": "New"
+  },
+  "sales-teams-2": {
+   "field:name": "Sales Team",
+   "field:user_id": "Team Leader",
+   "css:.o_field_widget[name=member_ids], .o_field_widget[name=crm_team_member_ids]": "Administrator Yousef Hamdan Add Salespersons"
+  },
+  "sales-teams-board-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Sales"
+  },
   "sample-requests-1": {
    "field:subject": "Subject",
    "field:recipient_ids": "To",
@@ -1598,6 +1806,10 @@
    "field:cause": "Cause",
    "field:charge": "Cost borne by",
    "button:action_open_recovery": "Recovered material"
+  },
+  "services-material-1": {
+   "css:.o_searchview_facet": "My",
+   "new": "New"
   },
   "shared-stock-1": {
    "column:release_id": "Batch that needs it",
@@ -1790,6 +2002,11 @@
    "column:reference": "Laboratory report",
    "button:action_record": "Record"
   },
+  "study-versions-1": {
+   "column:number": "Number",
+   "column:modified_count": "Modified Count",
+   "row:0": "-"
+  },
   "sub-assemblies-1": {
    "column:quantity": "Units to make",
    "column:done": "Units made",
@@ -1915,6 +2132,26 @@
    "css:.o_graph_renderer": "Count Stacked",
    "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle": "Count",
    "view:pivot": "Pivot View"
+  },
+  "tender-questions-1": {
+   "column:lead_id": "Tender",
+   "column:question": "Question",
+   "column:response": "Response",
+   "column:state": "Status"
+  },
+  "tender-register-1": {
+   "column:jakh_submission_deadline": "Submission deadline",
+   "column:jakh_tender_status": "Tender status",
+   "new": "New"
+  },
+  "tender-register-2": {
+   "field:jakh_tender_reference": "Tender number",
+   "field:jakh_submission_deadline": "Submission deadline",
+   "field:jakh_estimator_id": "Estimator",
+   "field:jakh_bid_decision": "Bid decision",
+   "field:jakh_bond_status": "Bond check",
+   "button:action_jakh_new_estimate": "Prepare BOQ estimate",
+   "button:action_jakh_tender_submitted": "Tender submitted"
   },
   "timesheet-settings-1": {
    "css:.o_setting_box": "Encoding Method Time unit used to record your timesheets Hours / Minutes Days / Half-Days",
@@ -2222,6 +2459,11 @@
    "css:.o_pivot table tbody tr:nth-child(2) td": "",
    "view:graph": "الرسم البياني"
   },
+  "activity-plans-1": {
+   "column:name": "الاسم",
+   "column:steps_count": "عدد الخطوات",
+   "new": "جديد"
+  },
   "actual-feeds-1": {
    "column:source_system": "النظام المصدر",
    "column:amount": "المبلغ",
@@ -2288,6 +2530,29 @@
    "field:scheduled_date": "التاريخ المجدول",
    "tab:page_transfers": "التحويلات",
    "button:action_confirm": "تأكيد"
+  },
+  "boq-estimates-1": {
+   "column:title": "العنوان",
+   "column:sell_amount": "مبلغ البيع غير شامل الضريبة",
+   "column:state": "الحالة",
+   "new": "جديد"
+  },
+  "boq-estimates-2": {
+   "css:.o_form_sheet .o_group, .o_form_sheet .jakh-estimate-summary": "العميل Creekside Healthcare الفرصة? Creekside Clinic Extension مهندس التكاليف والتقدير? Anil Varghese مدير المشروع العملة AED المباني المتكررة? 1",
+   "field:line_ids": "-",
+   "css:.o_notebook .nav-item:last-child button, .o_notebook .nav-item:last-child a": "إعداد التسعير"
+  },
+  "boq-import-1": {
+   "button:action_download_template": "تنزيل قالب جدول الكميات",
+   "field:name": "الاسم",
+   "field:estimate_id": "دراسة التكاليف",
+   "field:file_ids": "-"
+  },
+  "boq-import-2": {
+   "field:error_count": "عدد الأخطاء",
+   "field:confirmed": "راجعت مطابقة إجماليات كل ملف وأوافق على إضافة هذه البنود إلى المسودة",
+   "button:action_review": "اعتماد دفعة الاستيراد المراجعة",
+   "button:action_reset": "إعادة ضبط المعاينة / ربط الأعمدة"
   },
   "boq-revisions-1": {
    "field:contract_id": "العقد",
@@ -2478,6 +2743,11 @@
    "column:lost": "مفقود",
    "column:overdue": "متأخرة"
   },
+  "customers-1": {
+   "column:display_name": "الاسم",
+   "column:phone": "رقم الهاتف",
+   "new": "جديد"
+  },
   "cutting-plans-1": {
    "new": "جديد",
    "column:yield_pct": "المواد المستغلة (%)",
@@ -2591,6 +2861,14 @@
    "field:line_ids": "-",
    "field:transport_mode": "نقل",
    "button:action_submit": "تقديم للموافقة"
+  },
+  "estimate-analysis-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "مسودة",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "",
+   "view:graph": "الرسم البياني"
+  },
+  "estimating-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "سجل المناقصات"
   },
   "fabrication-requests-1": {
    "column:remaining": "غير مخطط بعد",
@@ -2736,6 +3014,19 @@
    "field:cost_lines": "-",
    "button:button_validate": "تصديق"
   },
+  "leads-1": {
+   "column:name": "عميل مهتم",
+   "row:0": "-",
+   "new": "جديد"
+  },
+  "leads-2": {
+   "css:.o_statusbar_buttons button.btn-primary, .o_statusbar_buttons button:first-child": "تحويل إلى فرصة",
+   "css:.o_statusbar_buttons button:nth-of-type(2)": "ضائع"
+  },
+  "leads-report-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "محور"
+  },
   "letter-approval-steps-1": {
    "column:project_id": "المشروع",
    "column:kind": "النوع",
@@ -2767,6 +3058,10 @@
    "field:reason": "ما حدث، والمستندات",
    "button:action_confirm": "تأكيد (فريق الآليات والمعدات)",
    "button:action_reject": "رفض"
+  },
+  "lost-reasons-1": {
+   "column:name": "الوصف",
+   "new": "جديد"
   },
   "lot-numbers-1": {
    "column:reason": "السبب",
@@ -3118,6 +3413,27 @@
    "field:time_efficiency": "كفاءة الوقت",
    "field:costs_hour": "التكلفة لكل ساعة"
   },
+  "my-pipeline-1": {
+   "css:.o_kanban_group:nth-child(1) .o_kanban_header": "جديد 31,740k AED",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Boundary wall, second section 890,000.00 AED Silver Palm Investments",
+   "css:.o_searchview_facet": "فرصي",
+   "new": "جديد"
+  },
+  "my-pipeline-2": {
+   "field:expected_revenue": "الإيرادات المتوقعة",
+   "field:date_deadline": "إقفال متوقع",
+   "button:action_sale_quotations_new": "عرض سعر جديد",
+   "button:action_set_won_rainbowman": "تم الفوز بها"
+  },
+  "my-quotations-1": {
+   "css:.o_searchview_facet": "عروض أسعاري",
+   "column:state": "الحالة",
+   "row:0": "-"
+  },
+  "my-sales-activities-1": {
+   "css:.o_searchview_input": "بحث...",
+   "css:.o_control_panel .o_switch_view.o_activity": "النشاط"
+  },
   "my-tasks-1": {
    "css:.o_kanban_group .o_kanban_header": "Inbox 12",
    "css:.o_kanban_record:not(.o_kanban_ghost)": "Confirm workfront and material readiness — Shopfront and finishes Oasis Mall Retail Fit-out (completed) غدًا"
@@ -3217,6 +3533,10 @@
   "payment-certificates-5": {
    "button:action_create_invoice": "إنشاء مسودة فاتورة"
   },
+  "payment-companies-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "النسخة التجريبية تثبيت",
+   "css:.o_searchview_input": "بحث..."
+  },
   "permits-1": {
    "field:name": "الاسم",
    "field:responsible_id": "المسؤول",
@@ -3229,6 +3549,11 @@
    "field:description": "-",
    "button:action_start": "قبول أو بدء",
    "button:action_cancel": "إلغاء"
+  },
+  "pipeline-report-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "محور",
+   "view:list": "القائمة"
   },
   "plan-submissions-1": {
    "field:subject": "-",
@@ -3270,6 +3595,15 @@
    "css:.o_graph_renderer canvas": "",
    "view:pivot": "محور",
    "view:list": "القائمة"
+  },
+  "price-lists-1": {
+   "column:name": "اسم قائمة الأسعار",
+   "column:currency_id": "العملة",
+   "new": "جديد"
+  },
+  "price-lists-2": {
+   "field:name": "-",
+   "field:item_ids": "-"
   },
   "price-requests-1": {
    "column:partner_id": "المورد",
@@ -3551,6 +3885,30 @@
    "field:change_event_id": "حدث التغيير",
    "button:action_close": "إغلاق"
   },
+  "quotation-pages-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Crescent Tower quotation cover — fictional نوع المستند:",
+   "new": "جديد"
+  },
+  "quotation-templates-1": {
+   "column:name": "القالب",
+   "new": "جديد"
+  },
+  "quotation-templates-2": {
+   "field:name": "القالب",
+   "field:sale_order_template_line_ids": "-"
+  },
+  "quotations-1": {
+   "column:state": "الحالة",
+   "column:amount_total": "الإجمالي",
+   "new": "جديد"
+  },
+  "quotations-2": {
+   "field:partner_id": "العميل",
+   "field:validity_date": "تاريخ الانتهاء",
+   "field:order_line": "-",
+   "css:.o_statusbar_buttons button[name=action_quotation_send] ~ button[name=action_quotation_send]": "إرسال",
+   "button:action_confirm": "تأكيد"
+  },
   "rate-cards-1": {
    "column:resource_id": "الآلة",
    "column:category_id": "نوع المعدات أو فئتها",
@@ -3596,6 +3954,11 @@
    "css:.o_pivot table tbody tr:nth-child(2) th": "Generator 100 kVA/GN-024",
    "css:.o_pivot table tbody tr:nth-child(2) td:nth-of-type(3)": "3,150.00 AED",
    "view:list": "القائمة"
+  },
+  "recurring-plans-1": {
+   "column:name": "اسم الخطة",
+   "column:number_of_months": "عدد الشهور",
+   "new": "جديد"
   },
   "rejected-goods-1": {
    "column:decision": "القرار",
@@ -3745,6 +4108,88 @@
    "button:action_start": "قبول أو بدء",
    "css:.o_notebook .nav-item:nth-child(2) button": "المعالجة"
   },
+  "sales-activity-report-1": {
+   "css:.o_graph_renderer canvas": "",
+   "css:.o_searchview_input": "بحث...",
+   "view:pivot": "محور"
+  },
+  "sales-activity-types-1": {
+   "column:name": "الاسم",
+   "column:delay_label": "مخطط في",
+   "new": "جديد"
+  },
+  "sales-by-customer-1": {
+   "css:.o_graph_renderer canvas": "",
+   "css:.o_action_manager button.btn-primary.dropdown-toggle": "الكمية المطلوبة",
+   "view:pivot": "محور"
+  },
+  "sales-by-person-1": {
+   "css:.o_graph_renderer canvas": "",
+   "css:.o_action_manager button.btn-primary.dropdown-toggle": "الكمية المطلوبة",
+   "view:pivot": "محور"
+  },
+  "sales-by-product-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "محور"
+  },
+  "sales-crm-settings-1": {
+   "css:.o_setting_box": "الإيرادات المتكررة قم بتحديد الخطط الدورية والإيرادات في الفرص إدارة الخطط المتكررة",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
+  },
+  "sales-customers-1": {
+   "css:.o_searchview_input": "بحث...",
+   "column:phone": "رقم الهاتف",
+   "new": "جديد"
+  },
+  "sales-forecast-1": {
+   "css:.o_kanban_group:nth-child(1) .o_kanban_header": "لا شيء 7,395k AED",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Boundary wall, second section 630,387.00 AED Silver Palm Investments"
+  },
+  "sales-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "إدارة علاقات العملاء",
+   "css:.jakh-area-card li button": "مخطط سير عملي"
+  },
+  "sales-orders-1": {
+   "column:partner_id": "العميل",
+   "column:invoice_status": "حالة الفاتورة",
+   "row:0": "-"
+  },
+  "sales-products-1": {
+   "css:.o_searchview_input": "بحث...",
+   "column:list_price": "سعر البيع",
+   "row:0": "-"
+  },
+  "sales-report-1": {
+   "css:.o_graph_renderer canvas": "",
+   "css:.o_action_manager button.btn-primary.dropdown-toggle": "الكمية المطلوبة",
+   "view:pivot": "محور"
+  },
+  "sales-settings-1": {
+   "css:.o_setting_box": "المتغيرات بع متغيرات منتج ما باستخدام الخصائص (الحجم، اللون، إلخ). الخصائص",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
+  },
+  "sales-stages-1": {
+   "column:name": "اسم المرحلة",
+   "css:.o_data_row:first-child .o_row_handle": "",
+   "column:is_won": "مرحلة ربح الصفقة؟",
+   "new": "جديد"
+  },
+  "sales-tags-1": {
+   "column:name": "اسم علامة التصنيف",
+   "new": "جديد"
+  },
+  "sales-teams-1": {
+   "column:name": "فريق المبيعات",
+   "new": "جديد"
+  },
+  "sales-teams-2": {
+   "field:name": "فريق المبيعات",
+   "field:user_id": "قائد الفريق",
+   "css:.o_field_widget[name=member_ids], .o_field_widget[name=crm_team_member_ids]": "Administrator Yousef Hamdan إضافة مندوبي المبيعات"
+  },
+  "sales-teams-board-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "المبيعات"
+  },
   "sample-requests-1": {
    "field:subject": "الموضوع",
    "field:recipient_ids": "إلى",
@@ -3799,6 +4244,10 @@
    "field:cause": "سبب الخلل",
    "field:charge": "تتحمل التكلفة",
    "button:action_open_recovery": "المواد المستردة"
+  },
+  "services-material-1": {
+   "css:.o_searchview_facet": "بحث",
+   "new": "جديد"
   },
   "shared-stock-1": {
    "column:release_id": "دفعة التصنيع المحتاجة",
@@ -3991,6 +4440,11 @@
    "column:reference": "تقرير المختبر",
    "button:action_record": "تسجيل"
   },
+  "study-versions-1": {
+   "column:number": "الرقم",
+   "column:modified_count": "عدد البنود المعدّلة",
+   "row:0": "-"
+  },
   "sub-assemblies-1": {
    "column:quantity": "الوحدات المطلوب تصنيعها",
    "column:done": "الوحدات المنجزة",
@@ -4116,6 +4570,26 @@
    "css:.o_graph_renderer": "التعداد مكدسة",
    "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle": "التعداد",
    "view:pivot": "محور View"
+  },
+  "tender-questions-1": {
+   "column:lead_id": "المناقصة",
+   "column:question": "السؤال",
+   "column:response": "الرد",
+   "column:state": "الحالة"
+  },
+  "tender-register-1": {
+   "column:jakh_submission_deadline": "الموعد النهائي للتقديم",
+   "column:jakh_tender_status": "حالة المناقصة",
+   "new": "جديد"
+  },
+  "tender-register-2": {
+   "field:jakh_tender_reference": "رقم المناقصة",
+   "field:jakh_submission_deadline": "الموعد النهائي للتقديم",
+   "field:jakh_estimator_id": "مهندس التكاليف والتقدير",
+   "field:jakh_bid_decision": "قرار التقديم",
+   "field:jakh_bond_status": "فحص الضمان",
+   "button:action_jakh_new_estimate": "إعداد دراسة جدول الكميات",
+   "button:action_jakh_tender_submitted": "تقديم المناقصة"
   },
   "timesheet-settings-1": {
    "css:.o_setting_box": "طريقة التشفير الوحدة الزمنية المستخدمة لتسجيل جداولك الزمنية الساعات / الدقائق الأيام / أنصاف الأيام",

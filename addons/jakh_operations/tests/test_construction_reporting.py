@@ -87,6 +87,11 @@ class TestConstructionReporting(TransactionCase):
         policy.action_approve()
         return policy
 
+    def test_cost_detail_opens_for_a_person_who_is_not_an_administrator(self):
+        report = self.env['jakh.construction.report'].with_user(self.manager).create({'project_id': self.project.id})
+        action = report.action_open_detail()
+        self.assertEqual((action['res_model'], action['domain']), ('jakh.construction.report.line', [('report_id', '=', report.id)]))
+
     def test_portfolio_pages_bound_detail_and_preserve_full_permission_scoped_totals(self):
         Project = self.env['project.project'].with_user(self.manager)
         Project.create([{'name': 'AAAA dashboard page %s' % number, 'company_id': self.company.id,
