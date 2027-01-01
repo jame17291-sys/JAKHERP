@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import importlib.util
 import json
 from pathlib import Path
+import re
 import threading
 import unittest
 from urllib.parse import parse_qs, urlsplit
@@ -43,6 +44,22 @@ def line(**values):
     return {**invoice()['lines'][0], **values}
 
 
+class TestSystemOnly(unittest.TestCase):
+    """Wafeq's test and live systems share an address and the key picks one, so the key is what must never be live."""
+
+    def test_the_add_on_names_no_other_address_and_accepts_no_live_key(self):
+        addon = LIB.parent
+        sources = {path.relative_to(addon).as_posix(): path.read_text() for path in sorted(addon.rglob('*'))
+                   if path.suffix in ('.py', '.xml', '.csv') and 'tests' not in path.parts}
+        addresses = {found for text in sources.values() for found in re.findall(r'https?://[^\s\'"<>)]+', text)}
+        self.assertEqual(addresses, {'https://api.wafeq.com/ae/v1'})
+        self.assertEqual([name for name, text in sources.items() if re.search(r'^\s*(?:import|from) (?:requests|urllib|http|socket)', text, re.M)],
+                         ['lib/wafeq.py'])
+        for key in ('pk_live_' + 'x' * 24, 'pk_test', '', None, ' ' + KEY, KEY + '\npk_live_' + 'x' * 24):
+            with self.subTest(key=str(key)[:9]), self.assertRaises(W.KeyRefused):
+                W.Wafeq(key, 'txpay_sample')
+
+
 class Mapping(unittest.TestCase):
     def codes(self, **values):
         request, problems = D.build(invoice(**values))
@@ -70,11 +87,58 @@ class Mapping(unittest.TestCase):
         self.assertEqual(problems, [])
         self.assertEqual(request['line_items'][0]['discounts'], [{'amount': 25, 'reason': 'Discount'}])
 
-    def test_minus_lines_and_certificates_wait(self):
+    def test_minus_lines_are_refused(self):
         minus = [line(), line(description='Retention control', quantity=1, unit_price=-37.65)]
         self.assertEqual(self.codes(lines=minus), ['minus_line'])
         self.assertEqual(D.build(invoice(lines=minus))[1], [('minus_line', 'Retention control')])
-        self.assertEqual(self.codes(waits_for_method=True), ['certificate_method'])
+
+    def certificate(self, *others, **values):
+        """100,000 of work, 10,000 retention and 10,000 of the advance, as JAKH posts it."""
+        def row(name, amount, role, **more):
+            return line(description=name, quantity=1, unit_price=amount, role=role, **more)
+        lines = [row('Gross', 100000, 'work'), row('Retention control', -10000, 'held'), row('Advance recovery', -10000, 'held'), *others]
+        document = {'certificate': 'PC-007', 'lines': lines, 'continuous_supply': True, 'contract_reference': 'C-12', 'advance_recovered': True,
+                    'advances': [{'number': 'INV/1', 'issue_date': date(2026, 12, 1)}], 'net': 80000, 'tax': 4000, 'total': 84000, **values}
+        return D.build(invoice(**document))
+
+    def test_a_certificate_goes_out_as_the_amount_payable(self):
+        request, problems = self.certificate()
+        self.assertEqual(problems, [])
+        self.assertEqual(request['line_items'], [{'description': 'Progress payment under certificate PC-007', 'quantity': 1, 'unit_price': 80000,
+                                                  'unit_code': 'MTK', 'tax_category': 'S', 'tax_percent': 5}])
+        self.assertEqual((request['transaction_type_code'], request['contract_reference']), ('00001000', 'C-12'))
+        self.assertEqual(request['preceding_invoices'], [{'invoice_number': 'INV/1', 'issue_date': '2026-12-01'}])
+
+    def test_a_deduction_without_vat_stays_off_the_einvoice(self):
+        damages = {**line(description='Delay damages', quantity=1, unit_price=-5000, role='deduction'), 'tax_category': '', 'tax_percent': None}
+        request, problems = self.certificate({**damages, 'untaxed': True}, net=75000, total=79000)
+        self.assertEqual((problems, request['line_items'][0]['unit_price']), ([], 80000))
+        self.assertEqual(self.certificate({**damages, 'untaxed': False}, net=75000, total=79000)[1], [('deduction_vat', 'Delay damages')])
+        # The VAT posted must still be the VAT of what is sent.
+        self.assertEqual(self.certificate({**damages, 'untaxed': True}, net=75000, tax=3750, total=78750)[1], [('totals', '')])
+
+    def test_certificates_that_cannot_be_right_are_refused(self):
+        gross, held = line(quantity=1, unit_price=1000, role='work'), line(description='Retention', quantity=1, unit_price=-100, role='held')
+        for lines, code in (([gross, {**held, 'tax_category': '', 'tax_percent': None, 'untaxed': True}], 'held_vat'),
+                            ([gross, {**held, 'unit_price': -1000}], 'nothing_payable'), ([gross, {**held, 'role': ''}], 'minus_line'),
+                            ([held], 'certificate_lines'), ([gross, gross], 'certificate_lines')):
+            with self.subTest(code=code):
+                request, problems = self.certificate(lines=lines)
+                self.assertIsNone(request)
+                self.assertIn(code, [found for found, _label in problems])
+        self.assertEqual(self.certificate(advances=[])[1], [('advance_invoice', '')])
+
+    def test_a_release_whose_vat_was_charged_before_needs_no_einvoice(self):
+        released = line(quantity=1, unit_price=10000)
+        values = {'release': True, 'lines': [released], 'net': 10000, 'tax': 500, 'total': 10500}
+        self.assertEqual(self.codes(**values), [])
+        values['lines'] = [{**released, 'tax_category': '', 'tax_percent': None, 'untaxed': True}]
+        self.assertEqual(self.codes(**values), ['release_without_vat'])
+
+    def test_a_certificate_credit_note_credits_the_amount_payable(self):
+        request, problems = self.certificate(kind='credit_note', reason='DL8.61.1.C', original={'document_id': 'inv_1'})
+        self.assertEqual((problems, request['line_items'][0]['unit_price']), ([], 80000))
+        self.assertNotIn('preceding_invoices', request)
 
     def test_a_minus_price_with_a_minus_quantity_is_positive(self):
         self.assertEqual(self.codes(lines=[line(quantity=-3, unit_price=-125.5)]), [])
