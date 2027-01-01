@@ -53,6 +53,7 @@ A line is never removed: its status changes.
 | 45 | Reports: Saved dashboards | People without any dashboard, such as the site engineer, still see the menu and then an empty page with the words No available dashboard. | Opening the screen as the site engineer. | Open. Hide the menu when the person has no dashboard, or say where the reports are. |
 | 46 | Arabic: My dashboard | The explanation on the empty page is half English, half Arabic. | The Arabic picture of that screen. | Open. |
 | 47 | Sample data: expense claims | The demo claims for a taxi and for printing stand under the kind Communication (phone bills, postage), because the script takes the first kind it finds (`scripts/demo_people_and_contracts.py`, `expense_claims`). | Taking the pictures of the expense guide. | Open. Use Travel & Accommodation for the taxi. |
+| 48 | People & HR: Payroll, New | A payroll month could not be made on the screen. Saving always stopped with "Use payroll actions to change the period", because the page sent the status Draft along with the new month and the program refuses a status from a page. | Filming the payroll lesson as the HR manager. | **Fixed** 1 January 2027: `jakh_resources` 20.0.1.53.11, tests `test_hr_opens_a_payroll_month_on_its_screen_but_never_sets_its_status` and `test_hr_starts_a_month_in_the_browser`. The status is still set only by the payroll buttons, and a status handed over as a default is now refused too. |
 
 ## Questions for the owner
 
