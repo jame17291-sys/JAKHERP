@@ -40,9 +40,11 @@ tax agent confirms it before live use.
 
 ## Before live use
 
-A live mode, a tax agent's confirmation of the above, a warning when retention is still held a year after the work (its VAT
-can fall due then), receiving supplier invoices, exports, locking a sent invoice against reset to
-draft, and a guard for restored copies: a copy of a live database must never send.
+A live mode, a tax agent's confirmation of the above, receiving supplier invoices, exports, locking a sent invoice against
+reset to draft, and a guard for restored copies: a copy of a live database must never send.
+
+Retention still held a year after the work can owe its VAT: `jakh_operations` reminds finance 30 days before, and shows the
+date on the contract (`models/retention_vat.py`).
 
 ## Tests
 
