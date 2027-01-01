@@ -23,15 +23,25 @@ repository, a ticket or a chat.
 
 ## What is refused, on purpose
 
-- Invoices made from payment certificates, advances and retention releases, and any line that takes money off. How
-  JAKH shows retention and advances waits for the accountant. Lift the guard in `_jakh_einvoice_document`
-  (`waits_for_method`) and `lib/document.py` (`minus_line`) only with that answer.
+- A minus line on an ordinary invoice, and a live key or any system but the test one.
+- A certificate whose retention or advance line has another VAT than the work, one with a taxed deduction, and a retention
+  release whose VAT was charged with the work (that one needs no e-invoice).
 - A customer outside the UAE, a private individual, and a VAT rate without a clear category.
 - Totals that differ from the posted ones by even one fils.
 
+## Payment certificates
+
+One line goes out with the amount payable now: the work less retention and the advance recovered, as a continuous supply,
+naming the contract and the advance invoices (Ministry of Finance guidelines version 2.1, 10.4 scenario 5, 17.1.1, 17.2).
+The advance and each retention release are their own invoices. A deduction without VAT, such as delay damages, stays off the
+e-invoice and only lowers the payment. A certificate that goes down credits the contract's latest invoice that covers it. The
+posted invoice and the accounts stay as they are. This is JAKH's reading of the published rules, not tax advice: a registered
+tax agent confirms it before live use.
+
 ## Before live use
 
-A live mode, the accountant's method, receiving supplier invoices, exports, locking a sent invoice against reset to
+A live mode, a tax agent's confirmation of the above, a warning when retention is still held a year after the work (its VAT
+can fall due then), receiving supplier invoices, exports, locking a sent invoice against reset to
 draft, and a guard for restored copies: a copy of a live database must never send.
 
 ## Tests
