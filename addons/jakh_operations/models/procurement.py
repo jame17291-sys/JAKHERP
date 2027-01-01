@@ -191,13 +191,23 @@ class PurchaseRequest(models.Model):
                 raise UserError(_('Every requisition line needs exactly one approved cost record.'))
             if rec.cost_ids.tax_ids.filtered('price_include'):
                 raise UserError(_('This first release requires tax-exclusive approved unit prices.'))
-            others = self.search([('wbs_id', '=', rec.wbs_id.id), ('state', 'in', ['approved', 'released']), ('id', '!=', rec.id)])
+            # Everything promised on this WBS line counts, from the one cost ledger: other requisitions and subcontracts,
+            # orders charged to it directly, subcontract amendments and plant bookings. Until January 2027 only
+            # requisitions did, so 76,000 was approved beside a subcontract of 175,050 on a budget of 232,600.
+            committed = max(self.env['jakh.project.control.entry'].sudo()._sum(rec.wbs_id, ['commitment']), 0)
+            places = rec.currency_id.decimal_places
             try:
-                amount = commitment([{'quantity': cost.line_id.quantity, 'unit_price': cost.unit_price} for cost in rec.cost_ids], rec.currency_id.decimal_places, translate=self.env._)
-                effective_budget = self.env['jakh.project.control.entry']._effective_budget(rec.wbs_id)
-                availability(effective_budget, sum(others.mapped('reserved_amount')), amount, rec.currency_id.decimal_places, translate=self.env._)
+                amount = commitment([{'quantity': cost.line_id.quantity, 'unit_price': cost.unit_price} for cost in rec.cost_ids], places, translate=self.env._)
             except ValueError as exc:
                 raise UserError(str(exc))
+            effective_budget = self.env['jakh.project.control.entry']._effective_budget(rec.wbs_id)
+            try:
+                availability(effective_budget, committed, amount, places, translate=self.env._)
+            except ValueError as exc:
+                raise UserError('%s\n\n%s' % (exc, _(
+                    'Budget of %(wbs)s: %(budget)s. Already committed, with subcontracts and direct orders: %(committed)s. This requisition: %(amount)s.',
+                    wbs=rec.wbs_id.display_name, budget=rec.currency_id.format(float(effective_budget)),
+                    committed=rec.currency_id.format(float(committed)), amount=rec.currency_id.format(float(amount)))))
             rec._transition(state='approved', approved_by=self.env.user.id, approved_at=fields.Datetime.now(), reserved_amount=float(amount))
             Entry = self.env['jakh.project.control.entry']
             for cost in rec.cost_ids:

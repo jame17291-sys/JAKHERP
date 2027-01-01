@@ -73,3 +73,4 @@ from . import linked_counts
 from . import bill_matching
 from . import order_closing
 from . import saved_dashboards
+from . import home_vat
