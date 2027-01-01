@@ -272,6 +272,16 @@ describe('money', () => {
     assert.match(statement, /250\.00/);
   });
 
+  test('3: a new quotation, invoice or deal for a customer starts in that customer’s currency', async () => {
+    const quote = await t.api('GET', `/api/quotes/${(await t.api('POST', '/api/quotes', { company_id: c.company })).id}`);
+    assert.deepEqual([quote.quote.currency, quote.lines[0].unit_cents], ['AED', 4407]);
+    const draft = (await t.api('POST', '/api/invoices', { company_id: c.company, description: 'Training', amount_cents: 1000 })).id;
+    assert.equal((await t.api('GET', `/api/invoices/${draft}`)).invoice.currency, 'AED');
+    await t.api('DELETE', `/api/invoices/${draft}`);
+    const deal = (await t.api('POST', '/api/deals', { company_id: c.company, title: 'More users', stage: 'proposal', source: 'referral', users: 20 })).id;
+    assert.equal((await t.api('GET', `/api/deals/${deal}`)).deal.currency, 'AED');
+  });
+
   test('4: a payment on account counts in the balance, is shown as held, and can be applied', async () => {
     const payment = await t.api('POST', '/api/payments', { company_id: c.company, amount_cents: 400000, currency: 'AED', date: '2027-01-04', method: 'bank_transfer', allocations: [] });
     let page = (await owner.get('/portal/invoices')).visible;

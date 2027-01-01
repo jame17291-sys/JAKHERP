@@ -411,8 +411,8 @@ export function getDeal(ctx, id) {
 }
 
 export function createDeal(ctx, input) {
-  const base = defaults(ctx);
-  const values = validate(DEAL, { currency: base.currency, stage: 'new', owner_id: ctx.user?.id ?? null, ...withPackPrice(ctx, input) });
+  const base = defaults(ctx, Number(input.company_id) || null);
+  const values = validate(DEAL, { stage: 'new', owner_id: ctx.user?.id ?? null, ...withPackPrice(ctx, { ...input, currency: input.currency || base.currency }) });
   return transaction(ctx.db, () => {
     checkOwner(ctx, values.owner_id);
     const companyId = findOrCreateCompany(ctx, input);
@@ -664,8 +664,7 @@ export function createQuote(ctx, input) {
     const contact = deal?.contact_id ? get(ctx.db, 'SELECT id, language FROM contacts WHERE id = ?', deal.contact_id) : null;
     const language = values.language || contact?.language || 'en';
     const settings = businessSettings(ctx.db);
-    const base = defaults(ctx);
-    const currency = deal?.currency || base.currency;
+    const currency = deal?.currency || defaults(ctx, companyId).currency;
     const id = insert(ctx.db, 'quotes', {
       number: nextQuoteNumber(ctx), company_id: companyId, deal_id: deal?.id ?? null, contact_id: contact?.id ?? null, status: 'draft', language,
       currency, issue_date: today(ctx), valid_until: addDays(today(ctx), Number(settings.quote_validity_days) || 30),

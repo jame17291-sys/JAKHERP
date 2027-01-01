@@ -1316,11 +1316,13 @@ async function newInvoice({ companyId = null } = {}) {
 
 async function paymentForm({ invoiceId = null, companyId = null } = {}) {
   const invoice = invoiceId ? (await api('GET', `/api/invoices/${invoiceId}`)) : null;
-  const { companies } = await api('GET', '/api/options');
+  const { companies, subscriptions } = await api('GET', '/api/options');
+  const currencyOf = id => subscriptions.findLast(sub => sub.company_id === id)?.currency || state.settings.default_currency;
   openForm({
     title: 'Record a payment',
+    onChange: (name, data, form) => { if (name === 'company_id' && data.company_id) form.elements.currency.value = currencyOf(data.company_id); },
     intro: invoice ? `Applied to ${invoice.invoice.number}; anything above its balance is held as credit.` : 'Applied to the customer’s oldest unpaid invoices in the same currency.',
-    values: { company_id: invoice?.company.id ?? companyId, amount_cents: invoice?.balance_cents ?? null, currency: invoice?.invoice.currency ?? state.settings.default_currency,
+    values: { company_id: invoice?.company.id ?? companyId, amount_cents: invoice?.balance_cents ?? null, currency: invoice?.invoice.currency ?? currencyOf(companyId),
       date: todayUae(), method: 'bank_transfer', language: invoice?.invoice.language ?? 'en', email_receipt: Boolean(state.services.email) },
     fields: [
       ...(invoice ? [] : [{ name: 'company_id', label: 'Customer', type: 'select', numeric: true, required: true, blank: 'Choose…', options: companies.map(item => [item.id, item.name]), wide: true }]),
@@ -1985,10 +1987,11 @@ async function viewSettings() {
 
 // ---- New-record dialogs ------------------------------------------------------------------------
 async function newDeal(companyId = null) {
-  const { companies } = await api('GET', '/api/options');
+  const { companies, subscriptions } = await api('GET', '/api/options');
+  const currency = subscriptions.findLast(sub => sub.company_id === companyId)?.currency || state.settings.default_currency;
   openForm({
     title: 'New deal',
-    values: { company_id: companyId, stage: 'new', source: 'outbound', owner_id: state.user.id, price_cents: listRate(state.settings.default_currency), currency: state.settings.default_currency, next_step_date: workday(1),
+    values: { company_id: companyId, stage: 'new', source: 'outbound', owner_id: state.user.id, price_cents: listRate(currency), currency, next_step_date: workday(1),
       title: companyId ? `${companies.find(item => item.id === companyId)?.name} — JAKH ERP` : '' },
     fields: [
       { name: 'company_id', label: 'Company', type: 'select', numeric: true, blank: 'Create a new company', options: companies.map(item => [item.id, item.name]), wide: true },
@@ -1998,7 +2001,7 @@ async function newDeal(companyId = null) {
       { name: 'source', label: 'Source', type: 'select', required: true, options: state.meta.sources },
       salesPersonField(),
       { name: 'users', label: 'Users (estimate)', type: 'number', min: 1, max: 100000 },
-      priceField({ currency: state.settings.default_currency, auto: true }),
+      priceField({ currency, auto: true }),
       { name: 'currency', label: 'Currency', type: 'select', required: true, options: Object.keys(state.meta.currencies).map(code => [code, code]) },
       { name: 'expected_close', label: 'Expected close', type: 'date' },
       { name: 'next_step', label: 'Next step', type: 'textarea', rows: 2, max: 2000 },

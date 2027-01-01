@@ -3,7 +3,7 @@
 // An issued document is never edited: corrections are credit notes, and the
 // supplier and customer details are frozen into it when it is issued.
 import { all, get, insert, run, touch, transaction, update } from './db.mjs';
-import { activities, businessSettings, iso, log, need, nextNumber, today } from './common.mjs';
+import { activities, businessSettings, defaults, iso, log, need, nextNumber, today } from './common.mjs';
 import { CURRENCIES, CYCLE_MONTHS, INVOICE_KINDS, LANGUAGES, PAYMENT_METHODS, addDays, dubaiDate, periodEnd } from './domain.mjs';
 import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
 import { packName, packOf } from '../public/pricing.js';
@@ -174,7 +174,7 @@ export function createInvoice(ctx, input) {
   const kind = r.choice(INVOICE_KINDS)(input.kind || 'invoice', 'kind', 'Type');
   if (kind === 'credit_note') throw new HttpError(400, 'Make a credit note from the invoice it corrects.');
   const companyId = r.id({ required: true })(input.company_id, 'company_id', 'Customer');
-  const header = validate(HEADER, { language: 'en', currency: businessSettings(ctx.db).default_currency, issue_date: today(ctx), ...input }, { partial: false });
+  const header = validate(HEADER, { language: 'en', currency: defaults(ctx, companyId).currency, issue_date: today(ctx), ...input }, { partial: false });
   const subscriptionId = r.id()(input.subscription_id, 'subscription_id', 'Subscription');
   // A single amount (the simple form) becomes one line.
   const items = Array.isArray(input.lines) ? input.lines.map(line => validate(LINE, line))

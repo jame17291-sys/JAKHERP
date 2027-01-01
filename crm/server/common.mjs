@@ -1,5 +1,5 @@
 // Helpers every business module shares: UAE time, lookups, history lines, settings.
-import { all, insert, run, settings } from './db.mjs';
+import { all, get, insert, run, settings } from './db.mjs';
 import { DEFAULT_SETTINGS, dubaiDate } from './domain.mjs';
 import { FieldError, HttpError } from './validate.mjs';
 import { PACK_MAX_USERS, PACK_RATES, listRate, packTerms } from '../public/pricing.js';
@@ -49,8 +49,10 @@ export function businessSettings(db) {
   return { ...DEFAULT_SETTINGS, ...settings(db) };
 }
 
-export function defaults(ctx) {
-  return { currency: businessSettings(ctx.db).default_currency };
+/** What a new record starts with: a customer's own currency, or the default one for everybody else. */
+export function defaults(ctx, companyId = null) {
+  const own = companyId ? get(ctx.db, "SELECT currency FROM subscriptions WHERE company_id = ? AND status != 'cancelled' ORDER BY id DESC LIMIT 1", companyId) : null;
+  return { currency: own?.currency || businessSettings(ctx.db).default_currency };
 }
 
 const given = value => value !== undefined && value !== null && value !== '';
