@@ -21,3 +21,4 @@ from . import delete_guard
 from . import field_access
 from . import engine_messages
 from . import company_choice
+from . import record_titles

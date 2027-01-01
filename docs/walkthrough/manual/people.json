@@ -1,0 +1,6778 @@
+[
+ {
+  "key": "people-home",
+  "menu": "jakh_core.menu_area_people",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "employees",
+   "staff-directory",
+   "leave-requests"
+  ],
+  "purpose": [
+   "The front page for people, leave, attendance and pay. It shows cards for the screens you may open.",
+   "الصفحة الأولى للموظفين والإجازات والحضور والرواتب. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  ],
+  "when": [
+   "When you look for a screen and do not know its place in the menu.",
+   "عندما تبحث عن شاشة ولا تعرف مكانها في القائمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find your screen",
+     "اعثر على شاشتك"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.jakh-area-card .jakh-area-title",
+      "Press the title of a card to open that screen.",
+      "اضغط عنوان البطاقة لفتح شاشتها."
+     ],
+     [
+      "css:.jakh-area-card li button",
+      "Or press one of the names under it.",
+      "أو اضغط أحد الأسماء تحته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The HR manager of the sample company sees everything here. Everybody else sees leave, attendance, expenses, payslips and training of their own.",
+   "يرى مدير الموارد البشرية في شركة العينة كل شيء هنا. ويرى الآخرون إجازاتهم وحضورهم ومصروفاتهم وقسائمهم وتدريبهم فقط."
+  ],
+  "mistakes": [
+   [
+    [
+     "A screen from this guide is missing",
+     "شاشة من هذا الدليل غير موجودة"
+    ],
+    [
+     "Your designation does not include it. Ask an administrator.",
+     "وظيفتك لا تشملها. اسأل مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "employees",
+  "menu": "hr.menu_hr_employee_payroll",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "departments",
+   "job-positions",
+   "document-renewals"
+  ],
+  "purpose": [
+   "The page of every person: work, contract, papers, pay facts and skills.",
+   "صفحة كل شخص: العمل والعقد والأوراق وبيانات الأجر والمهارات."
+  ],
+  "when": [
+   "When somebody starts, changes the job or leaves.",
+   "عندما يبدأ شخص أو يغير وظيفته أو يغادر."
+  ],
+  "setup": [
+   [
+    "Only HR sees these pages. Others see the short page in {menu:hr.menu_hr_employee}.",
+    "لا يرى هذه الصفحات إلا الموارد البشرية. ويرى الآخرون الصفحة القصيرة في {menu:hr.menu_hr_employee}."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a person",
+     "اعثر على شخص"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name here.",
+      "اكتب هنا اسمًا."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Press a card to open the page.",
+      "اضغط بطاقة لفتح الصفحة."
+     ],
+     [
+      "new",
+      "Press {} for a new person.",
+      "اضغط {} لشخص جديد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read the overview",
+     "اقرأ الملخص"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Ahmed Raza"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "This is the person.",
+      "هذا هو الشخص."
+     ],
+     [
+      "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a",
+      "The first tab sums up contract, pay, leave and hours.",
+      "يلخص التبويب الأول العقد والأجر والإجازات والساعات."
+     ],
+     [
+      "css:.o_notebook .nav-item:nth-child(3) button, .o_notebook .nav-item:nth-child(3) a",
+      "Press {} to change department and position.",
+      "اضغط {} لتغيير القسم والوظيفة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Fill in the work facts",
+     "املأ بيانات العمل"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Ahmed Raza"
+     ]
+    ],
+    "click": [
+     "css:.o_notebook .nav-item:nth-child(3) button, .o_notebook .nav-item:nth-child(3) a"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:department_id",
+      "Choose the {} and the {field:job_id}.",
+      "اختر {} و{field:job_id}."
+     ],
+     [
+      "field:parent_id",
+      "Choose the {}. This person approves the leave.",
+      "اختر {}. فهو من يوافق على الإجازة."
+     ],
+     [
+      "css:.o_notebook .nav-item:nth-child(2) button, .o_notebook .nav-item:nth-child(2) a",
+      "Press {} for the contract and the wage.",
+      "اضغط {} للعقد والأجر."
+     ],
+     [
+      "css:.o_notebook .nav-item:nth-child(5) button, .o_notebook .nav-item:nth-child(5) a",
+      "Press {} for passport, visa and private facts.",
+      "اضغط {} لجواز السفر والتأشيرة والبيانات الخاصة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Ahmed Raza is site engineer in the department Site since April 2020. He reports to Bilal Chaudhry.",
+   "أحمد رضا مهندس موقع في قسم المواقع منذ أبريل 2020. ويتبع بلال شودري."
+  ],
+  "after": [
+   "The person can be put on projects, gets leave days and appears in the payroll.",
+   "يمكن وضع الشخص في المشاريع، ويحصل على أيام إجازة ويظهر في مسيرة الرواتب."
+  ],
+  "mistakes": [
+   [
+    [
+     "The person is missing in the payroll",
+     "الشخص غير موجود في مسيرة الرواتب"
+    ],
+    [
+     "The first day or the wage is missing in the contract.",
+     "ينقص أول يوم أو الأجر في العقد."
+    ]
+   ],
+   [
+    [
+     "Somebody left",
+     "غادر شخص"
+    ],
+    [
+     "Do not delete the page. Enter the last day and the reason; the page is then hidden.",
+     "لا تحذف الصفحة. أدخل آخر يوم والسبب فتُخفى الصفحة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "staff-directory",
+  "menu": "hr.menu_hr_employee",
+  "article": "people",
+  "person": "production_manager",
+  "related": [
+   "employees",
+   "departments"
+  ],
+  "purpose": [
+   "A short page for each colleague with phone, email and position.",
+   "صفحة قصيرة لكل زميل فيها الهاتف والبريد والوظيفة."
+  ],
+  "when": [
+   "When you look for a colleague.",
+   "عندما تبحث عن زميل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a colleague",
+     "اعثر على زميل"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name here.",
+      "اكتب هنا اسمًا."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Press a card for the details.",
+      "اضغط بطاقة للتفاصيل."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The directory of the sample company shows about sixty people. Pay, papers and private addresses are not shown.",
+   "يعرض الدليل في شركة العينة نحو ستين شخصًا. ولا يعرض الأجر ولا الأوراق ولا العناوين الخاصة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A phone number is wrong",
+     "رقم هاتف خاطئ"
+    ],
+    [
+     "Tell HR. Only they can change it.",
+     "أخبر الموارد البشرية. فهم وحدهم من يغيره."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "departments",
+  "menu": "hr.menu_hr_department_kanban",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "employees",
+   "job-positions"
+  ],
+  "purpose": [
+   "The departments with their head.",
+   "الأقسام مع رئيس كل منها."
+  ],
+  "when": [
+   "When the company is organised anew.",
+   "عندما يُعاد تنظيم الشركة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the departments",
+     "شاهد الأقسام"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Each card is one department, with its people and what waits.",
+      "كل بطاقة قسم واحد مع أشخاصه وما ينتظر."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Set up a department",
+     "أعدّ قسمًا"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Plant"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter the name.",
+      "أدخل الاسم."
+     ],
+     [
+      "field:manager_id",
+      "Choose the head.",
+      "اختر الرئيس."
+     ],
+     [
+      "field:parent_id",
+      "Choose the department above it, if there is one.",
+      "اختر القسم الذي فوقه إن وُجد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Samir Khoury leads the department Plant with eleven people.",
+   "يرأس سمير خوري قسم المعدات وفيه أحد عشر شخصًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "A head does not see the leave of the team",
+     "الرئيس لا يرى إجازات فريقه"
+    ],
+    [
+     "Enter the person as manager on the page of each employee.",
+     "أدخل الشخص كمدير في صفحة كل موظف."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "certificates",
+  "menu": "hr_skills.hr_certification_menu",
+  "article": "training",
+  "person": "hr_manager",
+  "related": [
+   "skill-types",
+   "training-records",
+   "skills-report"
+  ],
+  "purpose": [
+   "Certificates of your people with their last day, such as a crane licence.",
+   "شهادات موظفيك مع آخر يوم لها، مثل رخصة رافعة."
+  ],
+  "when": [
+   "When somebody brings a certificate, and each month to see what ends.",
+   "عندما يحضر شخص شهادة، وكل شهر لترى ما ينتهي."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Enter a certificate",
+     "أدخل شهادة"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "css:.o_list_table thead",
+      "Each line is one certificate of one person.",
+      "كل سطر شهادة لشخص واحد."
+     ],
+     [
+      "css:.o_view_nocontent button, .o_view_nocontent a",
+      "Press {} first, and make a group that is ticked as certificate. Then New appears here.",
+      "اضغط {} أولًا وأنشئ مجموعة عليها علامة شهادة. فيظهر زر الجديد هنا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has not entered certificates here yet, so the list is empty.",
+   "لم تدخل شركة العينة شهادات هنا بعد، فالقائمة فارغة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The certificate cannot be chosen",
+     "لا يمكن اختيار الشهادة"
+    ],
+    [
+     "Make it first in the skill types, and tick that it is a certificate.",
+     "أنشئها أولًا في أنواع المهارات وضع علامة أنها شهادة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "training-records",
+  "menu": "hr_skills.menu_learnings_training_attendances",
+  "article": "training",
+  "person": "hr_manager",
+  "related": [
+   "training-assignments",
+   "certificates"
+  ],
+  "purpose": [
+   "Courses that your people took, with day and hours.",
+   "الدورات التي حضرها موظفوك مع اليوم والساعات."
+  ],
+  "when": [
+   "After a course outside the company.",
+   "بعد دورة خارج الشركة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the courses",
+     "شاهد الدورات"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a person or a course here.",
+      "اكتب هنا شخصًا أو دورة."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Omar Farouk took a course on receiving and tracking material. It stands on his page too.",
+   "حضر عمر فاروق دورة عن استلام المواد وتتبعها. وتظهر في صفحته أيضًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "A safety training is not here",
+     "تدريب سلامة غير موجود هنا"
+    ],
+    [
+     "Training with a test or a renewal is kept in {menu:jakh_resources.menu_training_assignments}.",
+     "التدريب الذي له اختبار أو تجديد محفوظ في {menu:jakh_resources.menu_training_assignments}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "skills-report",
+  "menu": "hr_skills.hr_employee_skill_inventory_report_menu",
+  "article": "training",
+  "person": "hr_manager",
+  "related": [
+   "skill-types",
+   "certificates"
+  ],
+  "purpose": [
+   "Shows who can do what, and how well.",
+   "يبيّن من يستطيع فعل ماذا وبأي مستوى."
+  ],
+  "when": [
+   "When you look for the right person for a job.",
+   "عندما تبحث عن الشخص المناسب لعمل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Search by skill",
+     "ابحث حسب المهارة"
+    ],
+    "width": 1600,
+    "height": 800,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a skill here.",
+      "اكتب هنا مهارة."
+     ],
+     [
+      "view:pivot",
+      "Press {} to compare departments.",
+      "اضغط {} لمقارنة الأقسام."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company only Omar Farouk has a skill entered: site progress reporting. The report is as good as what you enter.",
+   "في شركة العينة أُدخلت مهارة لعمر فاروق فقط: إعداد تقارير تقدم الموقع. فالتقرير جيد بقدر ما تدخله."
+  ],
+  "mistakes": [
+   [
+    [
+     "A person is missing",
+     "شخص غير موجود"
+    ],
+    [
+     "No skill is entered on the page of that person.",
+     "لم تُدخل مهارة في صفحة ذلك الشخص."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "employee-settings",
+  "menu": "hr.hr_menu_configuration",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "employees",
+   "document-renewals"
+  ],
+  "purpose": [
+   "Turns optional parts of the employee pages on or off for the whole company.",
+   "يفعّل أجزاء اختيارية من صفحات الموظفين أو يوقفها للشركة كلها."
+  ],
+  "when": [
+   "Once, at the start.",
+   "مرة واحدة عند البداية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose what HR uses",
+     "اختر ما تستخدمه الموارد البشرية"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_setting_box",
+      "Each box is one option. Its text says what changes.",
+      "كل مربع خيار، ويشرح نصه ما يتغير."
+     ],
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Press {}. The page reloads.",
+      "اضغط {}، فتُحمّل الصفحة من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses skills and working hours of 40 a week.",
+   "تستخدم شركة العينة المهارات وساعات عمل 40 في الأسبوع."
+  ],
+  "mistakes": [
+   [
+    [
+     "You do not see this screen",
+     "لا ترى هذه الشاشة"
+    ],
+    [
+     "Only an administrator may change settings.",
+     "لا يغير الإعدادات إلا مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "joining-plans",
+  "menu": "hr.menu_config_plan_plan",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "employees",
+   "applicant-activity-plans"
+  ],
+  "purpose": [
+   "Ready lists of steps for a new person, or for one who leaves.",
+   "قوائم خطوات جاهزة لموظف جديد أو لمن يغادر."
+  ],
+  "when": [
+   "When you want nothing to be forgotten.",
+   "عندما لا تريد أن يُنسى شيء."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the plans",
+     "شاهد الخطط"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:name",
+      "{} is what you start on the page of a person.",
+      "{} هو ما تبدؤه في صفحة الشخص."
+     ],
+     [
+      "column:steps_count",
+      "{} is the number of reminders it makes.",
+      "{} هو عدد التذكيرات التي تنشئها."
+     ],
+     [
+      "new",
+      "Press {} to write one.",
+      "اضغط {} لكتابة خطة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one plan with two steps, Site employee induction.",
+   "لدى شركة العينة خطة واحدة من خطوتين لتعريف الموظف الجديد بالموقع."
+  ],
+  "after": [
+   "Open the person and press Launch Plan. Each step becomes a reminder for somebody.",
+   "افتح صفحة الشخص واضغط إطلاق الخطة. فتصبح كل خطوة تذكيرًا لشخص ما."
+  ],
+  "mistakes": [
+   [
+    [
+     "A step goes to nobody",
+     "خطوة لا تذهب إلى أحد"
+    ],
+    [
+     "The person has no manager, or the step names nobody.",
+     "ليس للشخص مدير أو لا تحدد الخطوة أحدًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "employee-kinds",
+  "menu": "hr.menu_view_hr_contract_type",
+  "article": "people",
+  "person": "hr_manager",
+  "also": [
+   "hr_recruitment.menu_hr_recruitment_contract_type"
+  ],
+  "related": [
+   "employees",
+   "job-positions"
+  ],
+  "purpose": [
+   "The kinds of employment, such as employee or trainee.",
+   "أنواع التوظيف، مثل موظف أو متدرب."
+  ],
+  "when": [
+   "Only when a kind is missing.",
+   "فقط عندما ينقص نوع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the kinds",
+     "شاهد الأنواع"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is what you choose on the page of a person.",
+      "{} هو ما تختاره في صفحة الشخص."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has not chosen a kind for anybody yet. The supplied list holds eight, such as employee and student.",
+   "لم تختر شركة العينة نوعًا لأحد بعد. وتضم القائمة الجاهزة ثمانية أنواع، مثل موظف وطالب."
+  ],
+  "mistakes": [
+   [
+    [
+     "The list holds kinds you do not need",
+     "القائمة فيها أنواع لا تحتاجها"
+    ],
+    [
+     "Leave them. They do no harm.",
+     "اتركها فهي لا تضر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "work-places",
+  "menu": "hr.menu_hr_work_location_tree",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "employees"
+  ],
+  "purpose": [
+   "The places where people usually work.",
+   "الأماكن التي يعمل فيها الناس عادة."
+  ],
+  "when": [
+   "When you open another office.",
+   "عندما تفتح مكتبًا آخر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the places",
+     "شاهد الأماكن"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the place.",
+      "{} هو المكان."
+     ],
+     [
+      "column:address_id",
+      "{} is its address.",
+      "{} هو عنوانه."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has a head office. Sites are not entered here; they are projects.",
+   "لدى شركة العينة مكتب رئيسي. ولا تُدخل المواقع هنا فهي مشاريع."
+  ],
+  "mistakes": [
+   [
+    [
+     "A site is missing here",
+     "موقع غير موجود هنا"
+    ],
+    [
+     "People are put on sites through timesheets and the site diary.",
+     "يُربط الأشخاص بالمواقع عبر سجلات الوقت ويومية الموقع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "leaving-reasons",
+  "menu": "hr.menu_hr_departure_reason_tree",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "employees",
+   "final-settlements"
+  ],
+  "purpose": [
+   "The reasons you choose when somebody leaves.",
+   "الأسباب التي تختارها عندما يغادر شخص."
+  ],
+  "when": [
+   "Once, at the start.",
+   "مرة واحدة عند البداية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Add a reason",
+     "أضف سببًا"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "Each line is one reason.",
+      "كل سطر سبب واحد."
+     ],
+     [
+      "new",
+      "Press {} and type it.",
+      "اضغط {} واكتبه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses the supplied reasons, such as resigned and retired.",
+   "تستخدم شركة العينة الأسباب الجاهزة، مثل الاستقالة والتقاعد."
+  ],
+  "mistakes": [
+   [
+    [
+     "The reason does not change the final pay",
+     "السبب لا يغير المستحقات النهائية"
+    ],
+    [
+     "Right. Choose how the service ended in {menu:jakh_resources.menu_final_settlement}.",
+     "صحيح. اختر كيف انتهت الخدمة في {menu:jakh_resources.menu_final_settlement}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "skill-types",
+  "menu": "hr_skills.hr_skill_type_menu",
+  "article": "training",
+  "person": "hr_manager",
+  "also": [
+   "hr_recruitment_skills.hr_recruitment_skill_type_menu"
+  ],
+  "related": [
+   "certificates",
+   "skills-report"
+  ],
+  "purpose": [
+   "Groups of skills with their levels, such as languages or machine licences.",
+   "مجموعات المهارات مع مستوياتها، مثل اللغات أو رخص المعدات."
+  ],
+  "when": [
+   "Before you enter the first skill of a new kind.",
+   "قبل إدخال أول مهارة من نوع جديد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the groups",
+     "شاهد المجموعات"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:display_name",
+      "{} is one group.",
+      "{} هو مجموعة واحدة."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look into a group",
+     "انظر داخل مجموعة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Project coordination"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter the name of the group.",
+      "أدخل اسم المجموعة."
+     ],
+     [
+      "field:is_certification",
+      "Tick it for certificates with a last day.",
+      "ضع علامة للشهادات التي لها آخر يوم."
+     ],
+     [
+      "field:skill_ids",
+      "Add the skills.",
+      "أضف المهارات."
+     ],
+     [
+      "field:skill_level_ids",
+      "Add the levels, from low to high.",
+      "أضف المستويات من الأدنى إلى الأعلى."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Project coordination holds one skill, site progress reporting.",
+   "تضم تنسيق المشاريع مهارة واحدة هي إعداد تقارير تقدم الموقع."
+  ],
+  "mistakes": [
+   [
+    [
+     "A skill cannot be entered for a person",
+     "لا يمكن إدخال مهارة لشخص"
+    ],
+    [
+     "The group has no levels.",
+     "المجموعة بلا مستويات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "working-hours",
+  "menu": "hr.menu_resource_calendar_view",
+  "article": "labour",
+  "person": "hr_manager",
+  "related": [
+   "employees",
+   "company-holidays",
+   "time-rules"
+  ],
+  "purpose": [
+   "The normal working hours, day by day.",
+   "ساعات العمل العادية يومًا بيوم."
+  ],
+  "when": [
+   "When you start, and when hours change, for example in Ramadan.",
+   "عند البداية وعندما تتغير الساعات، مثلًا في رمضان."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the schedules",
+     "شاهد الجداول"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:name",
+      "{} is one schedule.",
+      "{} هو جدول واحد."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look into a schedule",
+     "انظر داخل جدول"
+    ],
+    "domain": [
+     [
+      "company_id.name",
+      "like",
+      "Sandstone"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter a name that people understand.",
+      "أدخل اسمًا يفهمه الناس."
+     ],
+     [
+      "field:attendance_ids",
+      "Enter the hours of each day.",
+      "أدخل ساعات كل يوم."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company works 40 hours a week. Leave and extra hours are counted from this schedule.",
+   "تعمل شركة العينة 40 ساعة في الأسبوع. وتُحسب الإجازات والساعات الإضافية من هذا الجدول."
+  ],
+  "mistakes": [
+   [
+    [
+     "Leave takes too many days",
+     "الإجازة تأخذ أيامًا أكثر من اللازم"
+    ],
+    [
+     "The person has the wrong schedule. Change it on the page of the person.",
+     "للشخص جدول خاطئ. غيّره في صفحته."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "time-kinds",
+  "menu": "hr_work_entry.menu_hr_work_entry_type_view_employee",
+  "article": "labour",
+  "person": "hr_manager",
+  "also": [
+   "hr_attendance.menu_hr_attendance_work_entry_type"
+  ],
+  "related": [
+   "leave-kinds",
+   "working-hours",
+   "time-rules"
+  ],
+  "purpose": [
+   "All kinds of time: normal work, extra hours, annual leave, sick leave and others.",
+   "كل أنواع الوقت: العمل العادي والساعات الإضافية والإجازة السنوية والمرضية وغيرها."
+  ],
+  "when": [
+   "Rarely. The kinds for your country are supplied.",
+   "نادرًا. فأنواع بلدك جاهزة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a kind",
+     "اعثر على نوع"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name here. Many kinds of other countries are in the list.",
+      "اكتب هنا اسمًا. ففي القائمة أنواع كثيرة لبلدان أخرى."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط السطر لفتحه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses the kinds for the United Arab Emirates, among them annual leave and sick leave.",
+   "تستخدم شركة العينة أنواع الإمارات العربية المتحدة، ومنها الإجازة السنوية والمرضية."
+  ],
+  "mistakes": [
+   [
+    [
+     "Two kinds have the same name",
+     "نوعان بالاسم نفسه"
+    ],
+    [
+     "Look at the country. Use the one of your country.",
+     "انظر إلى البلد. واستخدم نوع بلدك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "job-positions",
+  "menu": "hr.menu_view_hr_job",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "hiring-board",
+   "employees",
+   "departments"
+  ],
+  "purpose": [
+   "The positions in the company, with the people wanted for each.",
+   "الوظائف في الشركة مع العدد المطلوب لكل منها."
+  ],
+  "when": [
+   "When you plan to hire, or a new position is made.",
+   "عندما تخطط للتوظيف أو تُنشأ وظيفة جديدة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the positions",
+     "شاهد الوظائف"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:name",
+      "{} is the position.",
+      "{} هي الوظيفة."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Describe a position",
+     "صِف وظيفة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Crane Operator"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter the name.",
+      "أدخل الاسم."
+     ],
+     [
+      "field:department_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "css:.o_notebook .nav-item:first-child button, .o_notebook .nav-item:first-child a",
+      "Describe the work and what you ask for.",
+      "صِف العمل وما تطلبه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has 45 positions, from accountant to welder.",
+   "لدى شركة العينة 45 وظيفة من المحاسب إلى اللحام."
+  ],
+  "mistakes": [
+   [
+    [
+     "The position is not offered to applicants",
+     "الوظيفة غير معروضة على المتقدمين"
+    ],
+    [
+     "Enter how many people you want.",
+     "أدخل كم شخصًا تريد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "contract-templates",
+  "menu": "hr.menu_hr_employee_contract_templates",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "employees",
+   "job-positions"
+  ],
+  "purpose": [
+   "Ready contract facts for people with the same conditions.",
+   "بيانات عقد جاهزة لأشخاص بالشروط نفسها."
+  ],
+  "when": [
+   "When you hire several workers on the same terms.",
+   "عندما توظف عدة عمال بالشروط نفسها."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the templates",
+     "شاهد القوالب"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "css:.o_data_row:first-child .o_data_cell:nth-child(2), .o_data_row:first-child .o_data_cell",
+      "Press a row to open a template.",
+      "اضغط سطرًا لفتح قالب."
+     ],
+     [
+      "new",
+      "Press {} to write one.",
+      "اضغط {} لكتابة واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one template for site engineers, marked as an example.",
+   "لدى شركة العينة قالب واحد لمهندسي المواقع مكتوب عليه أنه مثال."
+  ],
+  "after": [
+   "Choose it on the page of a new person. The facts are copied and can still be changed there.",
+   "اختره في صفحة الموظف الجديد. فتُنسخ البيانات ويمكن تغييرها هناك."
+  ],
+  "mistakes": [
+   [
+    [
+     "A change does not reach people who have it",
+     "التغيير لا يصل إلى من لديهم القالب"
+    ],
+    [
+     "The facts were copied. Change each contract, with the day it counts from.",
+     "نُسخت البيانات. غيّر كل عقد مع اليوم الذي يسري منه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "badges",
+  "menu": "hr_gamification.gamification_badge_menu_hr",
+  "article": "people-care",
+  "person": "hr_manager",
+  "related": [
+   "challenges",
+   "goals"
+  ],
+  "purpose": [
+   "Small awards that colleagues can give each other.",
+   "أوسمة صغيرة يمنحها الزملاء بعضهم لبعض."
+  ],
+  "when": [
+   "When you want to say thank you so that others see it.",
+   "عندما تريد أن تشكر شخصًا أمام الآخرين."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the badges",
+     "شاهد الأوسمة"
+    ],
+    "width": 1400,
+    "height": 800,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Each card is one badge.",
+      "كل بطاقة وسام واحد."
+     ],
+     [
+      "new",
+      "Press {} to make one.",
+      "اضغط {} لإنشاء واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has Good Job, Problem Solver and Brilliant.",
+   "لدى شركة العينة عمل جيد وحلّال المشكلات ورائع."
+  ],
+  "mistakes": [
+   [
+    [
+     "A badge cannot be given",
+     "لا يمكن منح وسام"
+    ],
+    [
+     "It is allowed only to some people, or only a few times each month.",
+     "يُسمح به لبعض الأشخاص فقط أو عدد محدود من المرات في الشهر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "challenges",
+  "menu": "hr_gamification.gamification_challenge_menu_hr",
+  "article": "people-care",
+  "person": "hr_manager",
+  "related": [
+   "badges",
+   "goals"
+  ],
+  "purpose": [
+   "A goal for a group with a badge at the end, such as finishing a course.",
+   "هدف لمجموعة مع وسام في النهاية، مثل إنهاء دورة."
+  ],
+  "when": [
+   "When you want everybody to do something by a date.",
+   "عندما تريد أن يفعل الجميع شيئًا قبل تاريخ."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the challenges",
+     "شاهد التحديات"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Press a card to see who takes part.",
+      "اضغط بطاقة لترى من يشارك."
+     ],
+     [
+      "new",
+      "Press {} to make one.",
+      "اضغط {} لإنشاء واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "One challenge of the sample company asks people to complete one reviewed training.",
+   "يطلب أحد تحديات شركة العينة إكمال تدريب واحد مراجَع."
+  ],
+  "mistakes": [
+   [
+    [
+     "Nobody is counted",
+     "لا يُحسب أحد"
+    ],
+    [
+     "It was not started. Open it and press Start Challenge.",
+     "لم يبدأ. افتحه واضغط بدء التحدي."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "goals",
+  "menu": "hr_gamification.gamification_goal_menu_hr",
+  "article": "people-care",
+  "person": "hr_manager",
+  "related": [
+   "challenges"
+  ],
+  "purpose": [
+   "How far each person has come in the challenges.",
+   "إلى أين وصل كل شخص في التحديات."
+  ],
+  "when": [
+   "When you want to see who still needs help.",
+   "عندما تريد أن ترى من ما زال يحتاج إلى مساعدة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the goals",
+     "شاهد الأهداف"
+    ],
+    "width": 1600,
+    "height": 800,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a person or a goal here.",
+      "اكتب هنا شخصًا أو هدفًا."
+     ],
+     [
+      "css:.o_group_header .o_group_name, .o_data_row:first-child",
+      "Press a line to open it.",
+      "اضغط سطرًا لفتحه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Omar Farouk has one goal: one reviewed training. So far 0 of 1 is counted.",
+   "لعمر فاروق هدف واحد: تدريب واحد مراجَع. والمحسوب حتى الآن 0 من 1."
+  ],
+  "mistakes": [
+   [
+    [
+     "The number does not change",
+     "الرقم لا يتغير"
+    ],
+    [
+     "It is counted once a day. Press refresh on the goal to count it now.",
+     "يُحسب مرة في اليوم. اضغط تحديث في الهدف ليُحسب الآن."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "hiring-board",
+  "menu": "hr_recruitment.menu_hr_job_position",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "applicants",
+   "job-positions",
+   "hiring-report"
+  ],
+  "purpose": [
+   "The open positions with the number of applications for each.",
+   "الوظائف المفتوحة مع عدد الطلبات لكل منها."
+  ],
+  "when": [
+   "Every day while you hire.",
+   "كل يوم أثناء التوظيف."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what is open",
+     "شاهد المفتوح"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a position here.",
+      "اكتب هنا وظيفة."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Press a card to see its applications.",
+      "اضغط بطاقة لرؤية طلباتها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company looks for a site engineer, a crane operator, an accountant and a document controller.",
+   "تبحث شركة العينة عن مهندس موقع ومشغل رافعة ومحاسب ومراقب مستندات."
+  ],
+  "mistakes": [
+   [
+    [
+     "A position is missing",
+     "وظيفة غير موجودة"
+    ],
+    [
+     "Add it in {menu:hr.menu_view_hr_job}.",
+     "أضفها في {menu:hr.menu_view_hr_job}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "talent-pools",
+  "menu": "hr_recruitment.menu_hr_talent_pools",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "applicants",
+   "hiring-board"
+  ],
+  "purpose": [
+   "Good applicants that you keep for later.",
+   "متقدمون جيدون تحتفظ بهم لوقت لاحق."
+  ],
+  "when": [
+   "When somebody was good but the place was taken.",
+   "عندما يكون شخص جيدًا لكن المكان شُغل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the pools",
+     "شاهد المجموعات"
+    ],
+    "width": 1400,
+    "height": 800,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Press a card to see the people.",
+      "اضغط بطاقة لرؤية الأشخاص."
+     ],
+     [
+      "new",
+      "Press {} to make one.",
+      "اضغط {} لإنشاء واحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one: Good candidates for the next project.",
+   "لدى شركة العينة مجموعة واحدة: مرشحون جيدون للمشروع القادم."
+  ],
+  "mistakes": [
+   [
+    [
+     "A person is not in the pool",
+     "شخص غير موجود في المجموعة"
+    ],
+    [
+     "Open the application and press Add to Pool.",
+     "افتح الطلب واضغط إضافة إلى المجموعة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "applicants",
+  "menu": "hr_recruitment.menu_crm_case_categ_all_app",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "hiring-board",
+   "employees",
+   "refuse-reasons"
+  ],
+  "purpose": [
+   "All applications with their stage.",
+   "كل طلبات التوظيف مع مراحلها."
+  ],
+  "when": [
+   "From the first letter to the contract.",
+   "من أول رسالة إلى العقد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the applications",
+     "شاهد الطلبات"
+    ],
+    "width": 1800,
+    "height": 900,
+    "click": [
+     "view:kanban"
+    ],
+    "steps": [
+     [
+      "css:.o_kanban_group:nth-child(1) .o_kanban_header",
+      "Each column is one stage.",
+      "كل عمود مرحلة واحدة."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Each card is one applicant. Press it to open it.",
+      "كل بطاقة متقدم واحد. اضغطها لفتحها."
+     ],
+     [
+      "new",
+      "Press {} to enter one.",
+      "اضغط {} لإدخال واحد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Work on one",
+     "اعمل على طلب"
+    ],
+    "domain": [
+     [
+      "partner_name",
+      "=",
+      "Farah Yousif"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:stage_id",
+      "Press the next stage after each talk.",
+      "اضغط المرحلة التالية بعد كل مقابلة."
+     ],
+     [
+      "field:partner_name",
+      "{} is who applies.",
+      "{} هو من يتقدم."
+     ],
+     [
+      "field:recruiter_id",
+      "Choose who follows it.",
+      "اختر من يتابعه."
+     ],
+     [
+      "button:archive_applicant",
+      "If you do not hire the person, press {} and choose the reason.",
+      "إن لم توظف الشخص فاضغط {} واختر السبب."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Farah Yousif applied as document controller and has reached the contract proposal.",
+   "تقدمت فرح يوسف لوظيفة مراقب مستندات ووصلت إلى مرحلة عرض العقد."
+  ],
+  "after": [
+   "When the contract is signed, press Create Employee. The facts of the application are copied to the new page in {menu:hr.menu_hr_employee_payroll}.",
+   "عند توقيع العقد اضغط زر إنشاء موظف. تُنسخ بيانات الطلب إلى الصفحة الجديدة في {menu:hr.menu_hr_employee_payroll}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The same person applied twice",
+     "تقدم الشخص نفسه مرتين"
+    ],
+    [
+     "The ERP shows other applications at the top. Keep the newer one and refuse the other as a duplicate.",
+     "يعرض النظام الطلبات الأخرى في الأعلى. احتفظ بالأحدث وارفض الآخر كمكرر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "hiring-report",
+  "menu": "hr_recruitment.hr_applicant_report_menu",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "applicants",
+   "hiring-board"
+  ],
+  "purpose": [
+   "Counts applications by month, position and stage.",
+   "يعدّ الطلبات حسب الشهر والوظيفة والمرحلة."
+  ],
+  "when": [
+   "When hiring takes too long.",
+   "عندما يطول التوظيف."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the picture",
+     "اقرأ الرسم"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas",
+      "The picture shows how many applications there are.",
+      "يعرض الرسم عدد الطلبات."
+     ],
+     [
+      "view:pivot",
+      "Press {} for the numbers.",
+      "اضغط {} للأرقام."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has five applications, one in each stage.",
+   "لدى شركة العينة خمسة طلبات، واحد في كل مرحلة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The picture is empty",
+     "الرسم فارغ"
+    ],
+    [
+     "Remove the filters at the top.",
+     "أزل المرشحات في الأعلى."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "hiring-settings",
+  "menu": "hr_recruitment.menu_hr_recruitment_global_settings",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "applicants",
+   "hiring-board"
+  ],
+  "purpose": [
+   "Turns optional parts of hiring on or off.",
+   "يفعّل أجزاء اختيارية من التوظيف أو يوقفها."
+  ],
+  "when": [
+   "Once, at the start.",
+   "مرة واحدة عند البداية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose what you use",
+     "اختر ما تستخدمه"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_setting_box",
+      "Each box is one option. Its text says what changes.",
+      "كل مربع خيار، ويشرح نصه ما يتغير."
+     ],
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Press {}. The page reloads.",
+      "اضغط {}، فتُحمّل الصفحة من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company enters applications by hand and has no jobs on a website.",
+   "تدخل شركة العينة الطلبات يدويًا وليس لها وظائف على موقع."
+  ],
+  "mistakes": [
+   [
+    [
+     "You do not see this screen",
+     "لا ترى هذه الشاشة"
+    ],
+    [
+     "Only an administrator may change settings.",
+     "لا يغير الإعدادات إلا مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "job-tags",
+  "menu": "hr_recruitment.menu_hr_job_tag_menu",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "job-positions"
+  ],
+  "purpose": [
+   "Short words on positions, to group them.",
+   "كلمات قصيرة على الوظائف لتجميعها."
+  ],
+  "when": [
+   "When you have many positions.",
+   "عندما تكون لديك وظائف كثيرة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Add a tag",
+     "أضف وسمًا"
+    ],
+    "steps": [
+     [
+      "css:.o_list_table thead",
+      "Each line is one tag.",
+      "كل سطر وسم واحد."
+     ],
+     [
+      "new",
+      "Press {} and type it.",
+      "اضغط {} واكتبه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses none; it sorts positions by department.",
+   "لا تستخدم شركة العينة أيًا منها، فهي ترتب الوظائف حسب القسم."
+  ],
+  "mistakes": [
+   [
+    [
+     "There are two tags for the same thing",
+     "هناك وسمان للشيء نفسه"
+    ],
+    [
+     "Keep one and delete the other.",
+     "احتفظ بواحد واحذف الآخر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "school-levels",
+  "menu": "hr_recruitment.menu_hr_recruitment_degree",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "applicants",
+   "job-positions"
+  ],
+  "purpose": [
+   "The school levels you choose on applications.",
+   "المستويات الدراسية التي تختارها في الطلبات."
+  ],
+  "when": [
+   "Only when a level is missing.",
+   "فقط عندما ينقص مستوى."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the levels",
+     "شاهد المستويات"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the level. Keep them from low to high.",
+      "{} هو المستوى. رتّبها من الأدنى إلى الأعلى."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has five, from secondary education to doctoral degree.",
+   "لدى شركة العينة خمسة، من الثانوية إلى الدكتوراه."
+  ],
+  "mistakes": [
+   [
+    [
+     "An applicant is judged too low",
+     "يُقيَّم متقدم أقل مما يستحق"
+    ],
+    [
+     "The order of the levels is wrong.",
+     "ترتيب المستويات خاطئ."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "refuse-reasons",
+  "menu": "hr_recruitment.menu_hr_applicant_refuse_reason",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "applicants"
+  ],
+  "purpose": [
+   "The reasons you choose when you refuse an application.",
+   "الأسباب التي تختارها عند رفض طلب."
+  ],
+  "when": [
+   "Once, at the start.",
+   "مرة واحدة عند البداية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the reasons",
+     "شاهد الأسباب"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:name",
+      "{} is the reason.",
+      "{} هو السبب."
+     ],
+     [
+      "column:template_id",
+      "This email is offered to the applicant.",
+      "هذه الرسالة تُعرض لإرسالها إلى المتقدم."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has six, among them that the job is already taken.",
+   "لدى شركة العينة ستة، منها أن الوظيفة شُغلت."
+  ],
+  "mistakes": [
+   [
+    [
+     "The applicant got no answer",
+     "لم يصل رد إلى المتقدم"
+    ],
+    [
+     "The reason has no email, or its box was not ticked.",
+     "السبب بلا رسالة أو لم توضع علامة على المربع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "applicant-tags",
+  "menu": "hr_recruitment.hr_applicant_category_menu",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "applicants",
+   "talent-pools"
+  ],
+  "purpose": [
+   "Short words on applications to find them again.",
+   "كلمات قصيرة على الطلبات للعثور عليها."
+  ],
+  "when": [
+   "When you hire for many positions at once.",
+   "عندما توظف لوظائف كثيرة معًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Add a tag",
+     "أضف وسمًا"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the word.",
+      "{} هي الكلمة."
+     ],
+     [
+      "new",
+      "Press {} and type it.",
+      "اضغط {} واكتبها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has Reserve, Manager, IT and Sales.",
+   "لدى شركة العينة احتياطي ومدير وتقنية المعلومات والمبيعات."
+  ],
+  "mistakes": [
+   [
+    [
+     "There are two tags for the same thing",
+     "هناك وسمان للشيء نفسه"
+    ],
+    [
+     "Keep one and delete the other.",
+     "احتفظ بواحد واحذف الآخر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "hiring-departments",
+  "menu": "hr_recruitment.menu_hr_department",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "departments",
+   "job-positions"
+  ],
+  "purpose": [
+   "The same departments as in the employee menu, as a list.",
+   "الأقسام نفسها كما في قائمة الموظفين، كقائمة."
+  ],
+  "when": [
+   "When a department is missing while you hire.",
+   "عندما ينقص قسم أثناء التوظيف."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the departments",
+     "شاهد الأقسام"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "css:.o_data_row:first-child .o_data_cell:nth-child(2)",
+      "Press a row to open a department.",
+      "اضغط سطرًا لفتح قسم."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A change here shows at once in {menu:hr.menu_hr_department_kanban}, because it is the same list.",
+   "يظهر أي تغيير هنا فورًا في {menu:hr.menu_hr_department_kanban} لأنها القائمة نفسها."
+  ],
+  "mistakes": [
+   [
+    [
+     "A department was deleted here",
+     "حُذف قسم هنا"
+    ],
+    [
+     "It is gone everywhere. Archive it instead.",
+     "اختفى من كل مكان. أرشفه بدلًا من ذلك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "applicant-activity-types",
+  "menu": "hr_recruitment.hr_recruitment_menu_config_activity_type",
+  "article": "communication",
+  "person": "hr_manager",
+  "related": [
+   "applicant-activity-plans",
+   "applicants"
+  ],
+  "purpose": [
+   "The kinds of reminder for hiring, such as a call or an interview.",
+   "أنواع التذكير للتوظيف، مثل مكالمة أو مقابلة."
+  ],
+  "when": [
+   "When you want another kind, or another number of days.",
+   "عندما تريد نوعًا آخر أو عدد أيام آخر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the kinds",
+     "اعرف الأنواع"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:name",
+      "{} is what people choose.",
+      "{} هو ما يختاره الأشخاص."
+     ],
+     [
+      "column:delay_label",
+      "{} says after how many days it falls due.",
+      "يبيّن {} بعد كم يوم يستحق."
+     ],
+     [
+      "new",
+      "Press {} to add a kind.",
+      "اضغط {} لإضافة نوع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A meeting falls due on the day you choose, a to-do after 5 days.",
+   "يستحق الاجتماع في اليوم الذي تختاره والمهمة العامة بعد 5 أيام."
+  ],
+  "mistakes": [
+   [
+    [
+     "The kind shows on other screens too",
+     "يظهر النوع في شاشات أخرى أيضًا"
+    ],
+    [
+     "Kinds without a chosen document are shared by the whole ERP.",
+     "الأنواع بلا مستند محدد مشتركة في النظام كله."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "applicant-activity-plans",
+  "menu": "hr_recruitment.hr_recruitment_menu_config_activity_plan",
+  "article": "communication",
+  "person": "admin",
+  "related": [
+   "joining-plans",
+   "applicants"
+  ],
+  "purpose": [
+   "Ready lists of steps for an application.",
+   "قوائم خطوات جاهزة لطلب توظيف."
+  ],
+  "when": [
+   "When every application goes the same way.",
+   "عندما يسير كل طلب بالطريقة نفسها."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Write a plan",
+     "اكتب خطة"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "css:.o_list_table thead",
+      "Each line is one plan.",
+      "كل سطر خطة واحدة."
+     ],
+     [
+      "new",
+      "Press {} to write one.",
+      "اضغط {} لكتابة واحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has no plan for applications. Its plans are for people who join.",
+   "ليس لدى شركة العينة خطة للطلبات. وخططها لمن ينضم إليها."
+  ],
+  "mistakes": [
+   [
+    [
+     "You do not see this screen",
+     "لا ترى هذه الشاشة"
+    ],
+    [
+     "Only an administrator sees it.",
+     "لا يراها إلا مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "job-boards",
+  "menu": "hr_recruitment.menu_hr_recruitment_emails",
+  "article": "people",
+  "person": "admin",
+  "related": [
+   "applicants"
+  ],
+  "purpose": [
+   "The email addresses of job websites, so that their mails become applications with the right name.",
+   "عناوين بريد مواقع التوظيف حتى تصبح رسائلها طلبات بالاسم الصحيح."
+  ],
+  "when": [
+   "When you advertise on a website that sends you emails.",
+   "عندما تعلن على موقع يرسل إليك رسائل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the websites",
+     "شاهد المواقع"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:name",
+      "{} is the website.",
+      "{} هو الموقع."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "LinkedIn, Jobsdb and Indeed are supplied.",
+   "لينكدإن وجوبس دي بي وإنديد جاهزة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The applicant has the name of the website",
+     "يحمل المتقدم اسم الموقع"
+    ],
+    [
+     "The address of the website is not in this list.",
+     "عنوان الموقع ليس في هذه القائمة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "employee-reviews",
+  "menu": "jakh_resources.menu_employee_review",
+  "article": "people-care",
+  "person": "hr_manager",
+  "related": [
+   "trial-reviews",
+   "employees"
+  ],
+  "purpose": [
+   "Talks with your people about their work, with the result and the next goals.",
+   "مقابلات مع موظفيك عن عملهم مع النتيجة والأهداف التالية."
+  ],
+  "when": [
+   "At the end of the trial period and once a year.",
+   "في نهاية فترة التجربة ومرة في السنة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the reviews",
+     "شاهد التقييمات"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:employee_id",
+      "One line is one talk with one person.",
+      "السطر الواحد مقابلة مع شخص واحد."
+     ],
+     [
+      "new",
+      "Press {} to start one.",
+      "اضغط {} لبدء واحدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Write the result",
+     "اكتب النتيجة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:kind",
+      "Choose what kind of review it is.",
+      "اختر نوع التقييم."
+     ],
+     [
+      "field:rating",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:strengths",
+      "Write what went well, and what should get better under it.",
+      "اكتب ما سار جيدًا وما يجب أن يتحسن تحته."
+     ],
+     [
+      "field:objectives",
+      "Write what you agreed for the next time.",
+      "اكتب ما اتفقتما عليه للمرة القادمة."
+     ],
+     [
+      "button:action_complete",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The review of Sneha Kulkarni at the end of her trial period is still open. Hamza Tariq passed his.",
+   "ما زال تقييم سنيها كولكارني في نهاية فترة التجربة مفتوحًا. أما حمزة طارق فاجتاز تقييمه."
+  ],
+  "mistakes": [
+   [
+    [
+     "The review cannot be completed",
+     "لا يمكن إكمال التقييم"
+    ],
+    [
+     "The overall result is missing.",
+     "تنقص النتيجة العامة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "trial-reviews",
+  "menu": "jakh_resources.menu_probation_due",
+  "article": "people-care",
+  "person": "hr_manager",
+  "related": [
+   "employee-reviews",
+   "employees"
+  ],
+  "purpose": [
+   "People whose trial period ends soon and who have no review yet.",
+   "أشخاص تنتهي فترة تجربتهم قريبًا ولا تقييم لهم بعد."
+  ],
+  "when": [
+   "Every week. After the last day it is too late to decide.",
+   "كل أسبوع. فبعد آخر يوم يفوت وقت القرار."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See who is due",
+     "شاهد من حان وقته"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "css:.o_list_table thead",
+      "Each line is one person. Press it to open the page and start the review.",
+      "كل سطر شخص واحد. اضغطه لفتح الصفحة وبدء التقييم."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "When nobody is due, the list is empty. That is good.",
+   "عندما لا يحين وقت أحد تكون القائمة فارغة. وهذا جيد."
+  ],
+  "mistakes": [
+   [
+    [
+     "A new person is not listed",
+     "موظف جديد غير مدرج"
+    ],
+    [
+     "The end of the trial period is not entered in the contract.",
+     "نهاية فترة التجربة غير مدخلة في العقد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "health-insurance",
+  "menu": "jakh_resources.menu_health_insurance",
+  "article": "people-care",
+  "person": "hr_manager",
+  "related": [
+   "employees",
+   "document-renewals"
+  ],
+  "purpose": [
+   "The health cover of each person, with its last day.",
+   "التغطية الصحية لكل شخص مع آخر يوم لها."
+  ],
+  "when": [
+   "When a cover starts, and each month to see what ends.",
+   "عندما تبدأ تغطية، وكل شهر لترى ما ينتهي."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the covers",
+     "شاهد التغطيات"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:date_end",
+      "{} is the last day. Renew before it.",
+      "{} هو آخر يوم. جدّد قبله."
+     ],
+     [
+      "column:state",
+      "{} shows whether it is valid.",
+      "{} تبيّن هل هي سارية."
+     ],
+     [
+      "new",
+      "Press {} to enter one.",
+      "اضغط {} لإدخال واحدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Enter a cover",
+     "أدخل تغطية"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:employee_id",
+      "Choose the person.",
+      "اختر الشخص."
+     ],
+     [
+      "field:insurer_id",
+      "Choose the insurance company.",
+      "اختر شركة التأمين."
+     ],
+     [
+      "field:policy_number",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:date_start",
+      "Enter the first and the last day.",
+      "أدخل أول يوم وآخر يوم."
+     ],
+     [
+      "button:action_confirm",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The cover of Jomon Varghese ends on 2 February 2027, the first of five.",
+   "تنتهي تغطية جومون فارغيز في 2 فبراير 2027، وهي الأولى بين خمس."
+  ],
+  "mistakes": [
+   [
+    [
+     "An active cover has a mistake",
+     "تغطية سارية فيها خطأ"
+    ],
+    [
+     "It cannot be changed. End it with the reason and enter a new one.",
+     "لا يمكن تغييرها. أنهها مع السبب وأدخل واحدة جديدة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "my-days-off",
+  "menu": "hr_holidays.hr_leave_menu_new_request",
+  "article": "people",
+  "person": "site_engineer",
+  "related": [
+   "my-leave-days",
+   "leave-overview",
+   "company-holidays"
+  ],
+  "purpose": [
+   "Your own leave: how many days you have, and your requests.",
+   "إجازاتك: كم يومًا لديك وطلباتك."
+  ],
+  "when": [
+   "When you want leave, or were ill.",
+   "عندما تريد إجازة أو كنت مريضًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See your year",
+     "شاهد سنتك"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_timeoff_card, .o_timeoff_container, .o_timeoff_dashboard",
+      "Here stand the days you have left.",
+      "هنا الأيام المتبقية لك."
+     ],
+     [
+      "css:.o_calendar_button_new, .o_timeoff_button button, button.btn-time-off, .o_control_panel .btn-primary",
+      "Press {} to ask for leave. You can also press a day in the calendar.",
+      "اضغط {} لطلب إجازة. ويمكنك أيضًا الضغط على يوم في التقويم."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Ahmed Raza has 30 days for 2027. In the window he chooses the kind, the first and the last day.",
+   "لأحمد رضا 30 يومًا لسنة 2027. يختار في النافذة النوع وأول يوم وآخر يوم."
+  ],
+  "after": [
+   "Your manager gets a reminder to approve. The day shows striped until then.",
+   "يصل تذكير إلى مديرك للموافقة. ويظهر اليوم مخططًا حتى ذلك الحين."
+  ],
+  "mistakes": [
+   [
+    [
+     "The ERP says there are not enough days",
+     "يقول النظام إن الأيام لا تكفي"
+    ],
+    [
+     "Ask HR to look at your leave days.",
+     "اطلب من الموارد البشرية مراجعة أيام إجازتك."
+    ]
+   ],
+   [
+    [
+     "You want to change approved leave",
+     "تريد تغيير إجازة موافق عليها"
+    ],
+    [
+     "Ask your manager to refuse it and send a new request.",
+     "اطلب من مديرك رفضها وأرسل طلبًا جديدًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "my-leave-days",
+  "menu": "hr_holidays.menu_open_allocation",
+  "article": "people",
+  "person": "site_engineer",
+  "related": [
+   "my-days-off",
+   "leave-days-given"
+  ],
+  "purpose": [
+   "The leave days you were given, and your requests for more.",
+   "أيام الإجازة التي مُنحت لك وطلباتك للمزيد."
+  ],
+  "when": [
+   "When you want to know where your number of days comes from.",
+   "عندما تريد أن تعرف من أين يأتي عدد أيامك."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See your days",
+     "شاهد أيامك"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:work_entry_type_id",
+      "{} is the kind of leave.",
+      "{} هو نوع الإجازة."
+     ],
+     [
+      "column:duration_display",
+      "This is how many days you got.",
+      "هذا عدد الأيام التي حصلت عليها."
+     ],
+     [
+      "new",
+      "Press {} to ask for more days.",
+      "اضغط {} لطلب أيام أخرى."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Ahmed Raza was given 30 days of leave for the year 2027.",
+   "مُنح أحمد رضا 30 يوم إجازة لسنة 2027."
+  ],
+  "mistakes": [
+   [
+    [
+     "The list is empty",
+     "القائمة فارغة"
+    ],
+    [
+     "HR has not given the days for this year yet.",
+     "لم تمنح الموارد البشرية أيام هذه السنة بعد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "leave-overview",
+  "menu": "hr_holidays.menu_hr_holidays_dashboard",
+  "article": "people",
+  "person": "site_engineer",
+  "related": [
+   "my-days-off",
+   "leave-requests"
+  ],
+  "purpose": [
+   "A calendar with the leave of your colleagues.",
+   "تقويم فيه إجازات زملائك."
+  ],
+  "when": [
+   "When you plan a shift, or want leave at the same time.",
+   "عندما تخطط لمناوبة أو تريد إجازة في الوقت نفسه."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See who is away",
+     "شاهد من هو غائب"
+    ],
+    "width": 1700,
+    "height": 1000,
+    "steps": [
+     [
+      "css:.o_calendar_renderer .fc-event, .o_event",
+      "Each bar is the leave of one person. Striped bars wait for approval.",
+      "كل شريط إجازة لشخص. والأشرطة المخططة تنتظر الموافقة."
+     ],
+     [
+      "css:.o_calendar_filter, .o_calendar_sidebar .o_calendar_filters",
+      "Take a tick away to hide a person.",
+      "أزل العلامة لإخفاء شخص."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In January 2027 five people of the sample company have asked for leave.",
+   "طلب خمسة أشخاص في شركة العينة إجازة في يناير 2027."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot see why somebody is away",
+     "لا ترى سبب غياب شخص"
+    ],
+    [
+     "That is private. Only the manager and HR see it.",
+     "هذا خاص. لا يراه إلا المدير والموارد البشرية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "leave-requests",
+  "menu": "hr_holidays.menu_open_department_leave_approve",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "my-days-off",
+   "leave-days-given",
+   "leave-overview"
+  ],
+  "purpose": [
+   "The leave requests that wait for you.",
+   "طلبات الإجازة التي تنتظرك."
+  ],
+  "when": [
+   "Every day. People wait for the answer.",
+   "كل يوم. فالناس ينتظرون الرد."
+  ],
+  "setup": [
+   [
+    "Each person needs a manager on the employee page.",
+    "يحتاج كل شخص إلى مدير في صفحة الموظف."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what waits",
+     "شاهد ما ينتظر"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:date_from",
+      "{} and the next column show when.",
+      "{} والعمود التالي يبيّنان الوقت."
+     ],
+     [
+      "column:state",
+      "{} tells whose turn it is.",
+      "{} تبيّن دور من الآن."
+     ],
+     [
+      "button:action_approve",
+      "Press {} to say yes.",
+      "اضغط {} للموافقة."
+     ],
+     [
+      "button:action_refuse",
+      "Press {} to say no.",
+      "اضغط {} للرفض."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look before you decide",
+     "انظر قبل أن تقرر"
+    ],
+    "domain": [
+     [
+      "employee_id.name",
+      "=",
+      "Anil Varghese"
+     ],
+     [
+      "state",
+      "=",
+      "confirm"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:work_entry_type_id",
+      "Check the {}.",
+      "تحقق من {}."
+     ],
+     [
+      "css:.o_field_widget[name=request_date_from], div[name=request_date_from], .o_field_daterange",
+      "Check the days.",
+      "تحقق من الأيام."
+     ],
+     [
+      "css:.o-form-buttonbox button, .oe_stat_button",
+      "Press here to see who else is away then.",
+      "اضغط هنا لترى من يغيب أيضًا في ذلك الوقت."
+     ],
+     [
+      "button:action_approve",
+      "Press {} or Refuse.",
+      "اضغط {} أو رفض."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Anil Varghese asks for 10 days from 4 to 15 January 2027. His manager David Morgan has to answer.",
+   "يطلب أنيل فارغيز 10 أيام من 4 إلى 15 يناير 2027. وعلى مديره ديفيد مورغان أن يرد."
+  ],
+  "after": [
+   "For some kinds HR approves a second time. After that the days are taken off.",
+   "لبعض الأنواع توافق الموارد البشرية مرة ثانية. ثم تُخصم الأيام."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot approve",
+     "لا يمكنك الموافقة"
+    ],
+    [
+     "You are not the manager of the person, or it waits for the second approval.",
+     "لست مدير الشخص أو أن الطلب ينتظر الموافقة الثانية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "leave-days-given",
+  "menu": "hr_holidays.hr_holidays_menu_manager_approve_allocations",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "leave-growth",
+   "my-leave-days",
+   "leave-kinds"
+  ],
+  "purpose": [
+   "Gives people their leave days.",
+   "تمنح الأشخاص أيام إجازاتهم."
+  ],
+  "when": [
+   "At the start of each year, and for a new person.",
+   "في بداية كل سنة ولكل موظف جديد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the days given",
+     "شاهد الأيام الممنوحة"
+    ],
+    "width": 1700,
+    "height": 900,
+    "click": [
+     "view:list",
+     "css:.o_facet_remove"
+    ],
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name here.",
+      "اكتب هنا اسمًا."
+     ],
+     [
+      "css:.o_list_table thead",
+      "Each line gives one person days of one kind.",
+      "كل سطر يمنح شخصًا أيامًا من نوع واحد."
+     ],
+     [
+      "css:.o_control_panel .o_control_panel_main_buttons button:nth-of-type(2), button.o_button_generate_allocations, .o_cp_buttons button:nth-of-type(2), .o_control_panel button.btn-secondary",
+      "Press {} to give days to many people at once.",
+      "اضغط {} لمنح أيام لعدة أشخاص معًا."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Give days",
+     "امنح أيامًا"
+    ],
+    "domain": [
+     [
+      "employee_id.name",
+      "=",
+      "Ahmed Raza"
+     ],
+     [
+      "state",
+      "=",
+      "validate"
+     ]
+    ],
+    "order": "id desc",
+    "full": true,
+    "steps": [
+     [
+      "field:work_entry_type_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:number_of_days_display",
+      "Enter how many days.",
+      "أدخل عدد الأيام."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Ahmed Raza was given 30 days for 2027.",
+   "مُنح أحمد رضا 30 يومًا لسنة 2027."
+  ],
+  "mistakes": [
+   [
+    [
+     "The list is empty at first",
+     "القائمة فارغة في البداية"
+    ],
+    [
+     "A filter shows only your own team and what waits. Remove the filters.",
+     "يعرض مرشح فريقك وما ينتظر فقط. أزل المرشحات."
+    ]
+   ],
+   [
+    [
+     "Days should grow each month",
+     "يجب أن تزيد الأيام كل شهر"
+    ],
+    [
+     "Choose a plan from {menu:hr_holidays.hr_holidays_accrual_menu_configuration}.",
+     "اختر خطة من {menu:hr_holidays.hr_holidays_accrual_menu_configuration}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "leave-by-person",
+  "menu": "hr_holidays.menu_hr_available_holidays_report_tree",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "leave-by-kind",
+   "leave-balance"
+  ],
+  "purpose": [
+   "Compares how much leave each person took.",
+   "يقارن كم إجازة أخذ كل شخص."
+  ],
+  "when": [
+   "When you check whether leave is spread well.",
+   "عندما تتحقق من حسن توزيع الإجازات."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the table",
+     "اقرأ الجدول"
+    ],
+    "width": 1600,
+    "height": 900,
+    "click": [
+     "css:.o_facet_remove"
+    ],
+    "steps": [
+     [
+      "css:.o_pivot thead tr:nth-child(2) th",
+      "The columns show the time.",
+      "تعرض الأعمدة الوقت."
+     ],
+     [
+      "css:.o_pivot tbody tr:nth-child(2) th",
+      "Each person has one line, with the kinds under it.",
+      "لكل شخص سطر تحته الأنواع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Babu Thomas took 5 days in July 2026 and 11 days in August.",
+   "أخذ بابو توماس 5 أيام في يوليو 2026 و11 يومًا في أغسطس."
+  ],
+  "mistakes": [
+   [
+    [
+     "The table is empty",
+     "الجدول فارغ"
+    ],
+    [
+     "A filter shows only leave that starts this year. Remove it.",
+     "يعرض مرشح الإجازات التي تبدأ هذه السنة فقط. أزله."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "leave-by-kind",
+  "menu": "hr_holidays.menu_hr_holidays_summary_all",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "leave-by-person",
+   "leave-balance"
+  ],
+  "purpose": [
+   "Shows for each kind of leave the days given, taken and left.",
+   "يبيّن لكل نوع إجازة الأيام الممنوحة والمأخوذة والمتبقية."
+  ],
+  "when": [
+   "When you plan for the end of the year.",
+   "عندما تخطط لنهاية السنة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the picture",
+     "اقرأ الرسم"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas",
+      "Each group of columns is one kind of leave.",
+      "كل مجموعة أعمدة نوع إجازة واحد."
+     ],
+     [
+      "view:list",
+      "Press {} to see the single requests.",
+      "اضغط {} لرؤية كل طلب."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company nearly all days are still left, because the year has just begun.",
+   "في شركة العينة ما زالت كل الأيام تقريبًا باقية لأن السنة بدأت للتو."
+  ],
+  "mistakes": [
+   [
+    [
+     "A kind is missing",
+     "نوع غير موجود"
+    ],
+    [
+     "Nobody was given days of that kind, or asked for them.",
+     "لم تُمنح أيام من هذا النوع لأحد ولم يطلبها أحد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "leave-balance",
+  "menu": "hr_holidays.menu_hr_holidays_balance",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "leave-by-person",
+   "leave-days-given"
+  ],
+  "purpose": [
+   "Shows for each person the days taken, left and planned.",
+   "يبيّن لكل شخص الأيام المأخوذة والمتبقية والمخططة."
+  ],
+  "when": [
+   "When somebody asks how many days are left, or leaves.",
+   "عندما يسأل شخص عن أيامه المتبقية أو يغادر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the table",
+     "اقرأ الجدول"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_pivot tbody tr:nth-child(2) th",
+      "Find the person here.",
+      "اعثر على الشخص هنا."
+     ],
+     [
+      "css:.o_pivot tbody tr:nth-child(1)",
+      "The first line adds everybody up.",
+      "يجمع السطر الأول الجميع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Anil Varghese has 30 days left and has planned 10 of them.",
+   "لدى أنيل فارغيز 30 يومًا متبقية وقد خطط لعشرة منها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The number of days is strange",
+     "عدد الأيام غريب"
+    ],
+    [
+     "Look at the kind of leave. Days of several kinds are added up.",
+     "انظر إلى نوع الإجازة. فأيام الأنواع المختلفة تُجمع معًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "leave-kinds",
+  "menu": "hr_holidays.hr_holidays_status_menu_configuration",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "time-kinds",
+   "leave-days-given",
+   "leave-growth"
+  ],
+  "purpose": [
+   "The kinds of leave people can choose, with the rules for each.",
+   "أنواع الإجازة التي يمكن اختيارها مع قواعد كل منها."
+  ],
+  "when": [
+   "Once, at the start, and when the law or a policy changes.",
+   "مرة واحدة عند البداية، وعندما يتغير القانون أو السياسة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the kinds",
+     "شاهد الأنواع"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name here.",
+      "اكتب هنا اسمًا."
+     ],
+     [
+      "row:0",
+      "Press a row to open the rules.",
+      "اضغط سطرًا لفتح القواعد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Set the rules",
+     "حدّد القواعد"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "AE-ANNUAL"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter the name people see.",
+      "أدخل الاسم الذي يراه الناس."
+     ],
+     [
+      "field:leave_validation_type",
+      "Choose who has to approve.",
+      "اختر من يجب أن يوافق."
+     ],
+     [
+      "field:requires_allocation",
+      "Choose whether days must be given first.",
+      "اختر هل يجب منح الأيام أولًا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The supplied annual leave of the Emirates quotes the article of the law in its text.",
+   "تذكر الإجازة السنوية الجاهزة للإمارات مادة القانون في نصها."
+  ],
+  "mistakes": [
+   [
+    [
+     "People cannot choose a kind",
+     "لا يستطيع الناس اختيار نوع"
+    ],
+    [
+     "It needs days first, and nobody gave any.",
+     "يحتاج النوع إلى أيام أولًا ولم يمنحها أحد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "leave-growth",
+  "menu": "hr_holidays.hr_holidays_accrual_menu_configuration",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "leave-days-given",
+   "leave-kinds"
+  ],
+  "purpose": [
+   "Plans by which leave days grow with time.",
+   "خطط تزيد بها أيام الإجازة مع الوقت."
+  ],
+  "when": [
+   "When people earn their days month by month.",
+   "عندما يكسب الناس أيامهم شهرًا بشهر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the plans",
+     "شاهد الخطط"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:name",
+      "{} is the plan.",
+      "{} هو الخطة."
+     ],
+     [
+      "new",
+      "Press {} to write one.",
+      "اضغط {} لكتابة واحدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look into a plan",
+     "انظر داخل خطة"
+    ],
+    "domain": [
+     [
+      "name",
+      "like",
+      "30 days a year"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter a clear name.",
+      "أدخل اسمًا واضحًا."
+     ],
+     [
+      "field:level_ids",
+      "Each step says how many days are added, and how often.",
+      "تقول كل خطوة كم يومًا يُضاف وكم مرة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has plans for the first year of service and for the years after it.",
+   "لدى شركة العينة خطط للسنة الأولى من الخدمة وللسنوات التي بعدها."
+  ],
+  "after": [
+   "Choose the plan when you give the days. They are then added by themselves.",
+   "اختر الخطة عندما تمنح الأيام. فتُضاف بعدها من نفسها."
+  ],
+  "mistakes": [
+   [
+    [
+     "No days are added",
+     "لا تُضاف أيام"
+    ],
+    [
+     "Nobody has the plan yet. Look at the number of employees in the list.",
+     "لا أحد لديه الخطة بعد. انظر إلى عدد الموظفين في القائمة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "company-holidays",
+  "menu": "hr_holidays.hr_holidays_public_time_off_menu_configuration",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "working-hours",
+   "must-work-days"
+  ],
+  "purpose": [
+   "The days on which the company is closed.",
+   "الأيام التي تُغلق فيها الشركة."
+  ],
+  "when": [
+   "Each year, when the public holidays are announced.",
+   "كل سنة عندما تُعلن العطلات الرسمية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the holidays",
+     "شاهد العطلات"
+    ],
+    "width": 1600,
+    "click": [
+     "css:.o_facet_remove"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the holiday.",
+      "{} هو العطلة."
+     ],
+     [
+      "column:date_from",
+      "{} shows the days.",
+      "{} تبيّن الأيام."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ],
+     [
+      "css:.o_control_panel .btn-secondary, .o_control_panel_main_buttons button:nth-of-type(2)",
+      "Or press {} to fetch the holidays of a country.",
+      "أو اضغط {} لجلب عطلات بلد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has entered New Year's Day, 1 January 2027.",
+   "أدخلت شركة العينة رأس السنة في 1 يناير 2027."
+  ],
+  "after": [
+   "Leave over a holiday takes one day less.",
+   "الإجازة التي تشمل عطلة تأخذ يومًا أقل."
+  ],
+  "mistakes": [
+   [
+    [
+     "The list is empty",
+     "القائمة فارغة"
+    ],
+    [
+     "It opens with this year only. Remove the filter to see all.",
+     "تفتح على هذه السنة فقط. أزل المرشح لرؤية الكل."
+    ]
+   ],
+   [
+    [
+     "A holiday moved",
+     "تغيّر موعد عطلة"
+    ],
+    [
+     "Change the days here. Leave already approved is counted again.",
+     "غيّر الأيام هنا. فتُحسب الإجازات الموافق عليها من جديد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "must-work-days",
+  "menu": "hr_holidays.hr_holidays_mandatory_day_menu_configuration",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "company-holidays",
+   "leave-requests"
+  ],
+  "purpose": [
+   "Days on which everybody is needed and nobody should take leave.",
+   "أيام يُحتاج فيها إلى الجميع ولا ينبغي أن يأخذ أحد إجازة."
+  ],
+  "when": [
+   "Before a big concrete pour or a handover.",
+   "قبل صبّ خرسانة كبير أو تسليم."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the days",
+     "شاهد الأيام"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:name",
+      "{} says why.",
+      "{} يقول السبب."
+     ],
+     [
+      "column:start_date",
+      "{} and the next column show the days.",
+      "{} والعمود التالي يبيّنان الأيام."
+     ],
+     [
+      "new",
+      "Press {} to add one. Choose departments if it is not for all.",
+      "اضغط {} لإضافة واحد. اختر أقسامًا إن لم يكن للجميع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company needs one team for a glazing handover on 13 February 2027.",
+   "تحتاج شركة العينة إلى فريق واحد لتسليم الزجاج في 13 فبراير 2027."
+  ],
+  "mistakes": [
+   [
+    [
+     "Somebody could still ask for leave",
+     "ما زال شخص يستطيع طلب إجازة"
+    ],
+    [
+     "HR can. Others are stopped.",
+     "تستطيع الموارد البشرية ذلك. ويُمنع الآخرون."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "time-rules",
+  "menu": "hr_holidays.menu_hr_holidays_time_rules",
+  "article": "labour",
+  "person": "hr_manager",
+  "also": [
+   "hr_attendance.menu_hr_attendance_time_rules"
+  ],
+  "related": [
+   "time-kinds",
+   "working-hours",
+   "attendance-overview"
+  ],
+  "purpose": [
+   "Rules that turn hours into extra hours, night hours or work on a day off.",
+   "قواعد تحوّل الساعات إلى ساعات إضافية أو ليلية أو عمل في يوم راحة."
+  ],
+  "when": [
+   "Rarely. The rules of your country are supplied.",
+   "نادرًا. فقواعد بلدك جاهزة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the rules",
+     "شاهد القواعد"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:name",
+      "{} is the rule.",
+      "{} هو القاعدة."
+     ],
+     [
+      "column:condition_label",
+      "{} says when it counts.",
+      "{} يقول متى تسري."
+     ],
+     [
+      "column:employee_domain",
+      "{} shows for how many people.",
+      "{} يبيّن لكم شخصًا تسري."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses five, among them day, night and days off.",
+   "تستخدم شركة العينة خمس قواعد، منها النهار والليل وأيام الراحة."
+  ],
+  "after": [
+   "Payroll takes the extra hours from the attendance that these rules mark.",
+   "تأخذ الرواتب الساعات الإضافية من الحضور الذي تحدده هذه القواعد."
+  ],
+  "mistakes": [
+   [
+    [
+     "Extra hours are paid wrongly",
+     "الساعات الإضافية مدفوعة بشكل خاطئ"
+    ],
+    [
+     "Check the times and the rate of the rule before the next payroll.",
+     "تحقق من أوقات القاعدة ونسبتها قبل مسيرة الرواتب التالية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "my-attendance",
+  "menu": "hr_attendance.menu_hr_attendance_my_attendances",
+  "article": "labour",
+  "person": "site_engineer",
+  "related": [
+   "attendance-overview",
+   "attendance-kiosk",
+   "my-days-off"
+  ],
+  "purpose": [
+   "Your own hours, day by day.",
+   "ساعاتك يومًا بيوم."
+  ],
+  "when": [
+   "When you want to check your hours before payday.",
+   "عندما تريد مراجعة ساعاتك قبل يوم الراتب."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Check your week",
+     "راجع أسبوعك"
+    ],
+    "width": 1700,
+    "height": 1000,
+    "click": [
+     "css:.o_calendar_button_prev, .o_calendar_navigation_buttons button, .o_calendar_header button:first-child"
+    ],
+    "steps": [
+     [
+      "css:.o_calendar_renderer",
+      "Each block is a time at work.",
+      "كل مربع فترة عمل."
+     ],
+     [
+      "view:list",
+      "Press {} to see the hours as a list.",
+      "اضغط {} لرؤية الساعات كقائمة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Ahmed Raza worked from morning to afternoon with a break of one hour.",
+   "عمل أحمد رضا من الصباح إلى بعد الظهر مع استراحة ساعة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A day is missing or wrong",
+     "يوم ناقص أو خاطئ"
+    ],
+    [
+     "Tell the timekeeper. Only they can correct it.",
+     "أخبر مراقب الوقت. فهو من يصححه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "attendance-overview",
+  "menu": "hr_attendance.menu_hr_attendance_view_dashboard",
+  "article": "labour",
+  "person": "timekeeper",
+  "related": [
+   "attendance-to-check",
+   "attendance-to-timesheets",
+   "attendance-report"
+  ],
+  "purpose": [
+   "All times at work, by month and person.",
+   "كل أوقات العمل حسب الشهر والشخص."
+  ],
+  "when": [
+   "Every day, to see who is missing and to correct mistakes.",
+   "كل يوم لترى من ينقص ولتصحح الأخطاء."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Open a day",
+     "افتح يومًا"
+    ],
+    "width": 1800,
+    "click": [
+     "css:.o_facet_remove"
+    ],
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name here.",
+      "اكتب هنا اسمًا."
+     ],
+     [
+      "column:check_in",
+      "{} is when the work began.",
+      "{} هو وقت بدء العمل."
+     ],
+     [
+      "column:worked_hours",
+      "This is the time without the break.",
+      "هذا الوقت بلا الاستراحة."
+     ],
+     [
+      "new",
+      "Press {} to enter a time by hand.",
+      "اضغط {} لإدخال وقت يدويًا."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Correct a time",
+     "صحّح وقتًا"
+    ],
+    "domain": [
+     [
+      "employee_id.name",
+      "=",
+      "Vikram Shah"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:employee_id",
+      "Check the person.",
+      "تحقق من الشخص."
+     ],
+     [
+      "css:.o_field_widget[name=check_in], .o_field_daterange",
+      "Change the times here.",
+      "غيّر الأوقات هنا."
+     ],
+     [
+      "field:jakh_wbs_id",
+      "Choose the {} so that the hours reach the project.",
+      "اختر {} حتى تصل الساعات إلى المشروع."
+     ],
+     [
+      "field:break_duration",
+      "Enter the {}.",
+      "أدخل {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Vikram Shah worked 8 hours on 16 December 2026 with a break of one hour.",
+   "عمل فيكرام شاه 8 ساعات في 16 ديسمبر 2026 مع استراحة ساعة."
+  ],
+  "mistakes": [
+   [
+    [
+     "Somebody is at work since yesterday",
+     "شخص في العمل منذ أمس"
+    ],
+    [
+     "They forgot to check out. Enter the time and ask them.",
+     "نسي تسجيل الخروج. أدخل الوقت بعد سؤاله."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "attendance-people",
+  "menu": "hr_attendance.menu_hr_attendance_employee",
+  "article": "labour",
+  "person": "timekeeper",
+  "related": [
+   "attendance-overview",
+   "attendance-kiosk"
+  ],
+  "purpose": [
+   "All people with a dot that shows who is at work now.",
+   "كل الأشخاص مع نقطة تبيّن من في العمل الآن."
+  ],
+  "when": [
+   "When you look for somebody, or check in for a person without a phone.",
+   "عندما تبحث عن شخص أو تسجل دخول من ليس لديه هاتف."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a person",
+     "اعثر على شخص"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name here.",
+      "اكتب هنا اسمًا."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Green means at work. Press the card to check the person in or out.",
+      "الأخضر يعني في العمل. اضغط البطاقة لتسجيل دخول الشخص أو خروجه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has 61 people on this screen.",
+   "لدى شركة العينة 61 شخصًا في هذه الشاشة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The dot is not green though the person is here",
+     "النقطة ليست خضراء مع أن الشخص موجود"
+    ],
+    [
+     "The person did not check in.",
+     "لم يسجل الشخص دخوله."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "attendance-to-check",
+  "menu": "hr_attendance.menu_hr_attendance_management_list",
+  "article": "labour",
+  "person": "timekeeper",
+  "related": [
+   "attendance-overview",
+   "time-rules"
+  ],
+  "purpose": [
+   "Times that still have to be approved.",
+   "أوقات ما زالت تحتاج إلى موافقة."
+  ],
+  "when": [
+   "Every day, before the payroll is prepared.",
+   "كل يوم قبل إعداد الرواتب."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what waits",
+     "شاهد ما ينتظر"
+    ],
+    "width": 1600,
+    "height": 800,
+    "steps": [
+     [
+      "css:.o_facet_remove",
+      "The screen shows only what waits. Press here to see all.",
+      "تعرض الشاشة ما ينتظر فقط. اضغط هنا لرؤية الكل."
+     ],
+     [
+      "css:.o_list_table thead",
+      "Each line is one time at work. Press it, check it and approve it.",
+      "كل سطر فترة عمل. اضغطه وراجعه ووافق عليه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company all times are approved, so the list is empty.",
+   "في شركة العينة وُوفق على كل الأوقات، فالقائمة فارغة."
+  ],
+  "mistakes": [
+   [
+    [
+     "Extra hours are not paid",
+     "الساعات الإضافية غير مدفوعة"
+    ],
+    [
+     "The time was not approved here.",
+     "لم تُعتمد الفترة هنا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "attendance-kiosk",
+  "menu": "hr_attendance.menu_action_open_form",
+  "article": "labour",
+  "person": "timekeeper",
+  "related": [
+   "attendance-people",
+   "attendance-settings"
+  ],
+  "purpose": [
+   "A full screen for a tablet at the gate, where people check in and out.",
+   "شاشة كاملة لجهاز لوحي عند البوابة يسجل فيها الناس الدخول والخروج."
+  ],
+  "when": [
+   "Every day at the gate.",
+   "كل يوم عند البوابة."
+  ],
+  "setup": [
+   [
+    "Open it once on the tablet and leave it open. Opening it signs you out of the ERP on that device.",
+    "افتحها مرة على الجهاز اللوحي واتركها مفتوحة. ويخرجك فتحها من النظام على ذلك الجهاز."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Check in at the gate",
+     "سجّل الدخول عند البوابة"
+    ],
+    "height": 900,
+    "full": true,
+    "steps": [
+     [
+      "css:.o_hr_attendance_kiosk",
+      "Show your badge to the reader.",
+      "أظهر بطاقتك للقارئ."
+     ],
+     [
+      "css:.o_hr_kiosk_mode_bottom button",
+      "Without a badge, press here and choose your name.",
+      "بلا بطاقة اضغط هنا واختر اسمك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A worker shows the badge in the morning and again in the evening. That is all.",
+   "يُظهر العامل بطاقته صباحًا ومرة أخرى مساءً. هذا كل شيء."
+  ],
+  "mistakes": [
+   [
+    [
+     "The badge is not known",
+     "البطاقة غير معروفة"
+    ],
+    [
+     "Enter its number on the page of the person.",
+     "أدخل رقمها في صفحة الشخص."
+    ]
+   ],
+   [
+    [
+     "Somebody else uses the address",
+     "شخص آخر يستخدم العنوان"
+    ],
+    [
+     "Keep the address of this screen to yourself. An administrator can make a new one.",
+     "احتفظ بعنوان هذه الشاشة لنفسك. ويستطيع مدير النظام إنشاء عنوان جديد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "attendance-report",
+  "menu": "hr_attendance.menu_hr_attendance_attendance_reporting",
+  "article": "labour",
+  "person": "timekeeper",
+  "related": [
+   "attendance-overview",
+   "hours-against-leave"
+  ],
+  "purpose": [
+   "Adds up the hours by person and month.",
+   "يجمع الساعات حسب الشخص والشهر."
+  ],
+  "when": [
+   "At the end of each month.",
+   "في نهاية كل شهر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the table",
+     "اقرأ الجدول"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_pivot tbody tr:nth-child(2) th",
+      "Each line is a person.",
+      "كل سطر شخص."
+     ],
+     [
+      "css:.o_pivot tbody tr:nth-child(1)",
+      "The first line adds everybody up.",
+      "يجمع السطر الأول الجميع."
+     ],
+     [
+      "view:graph",
+      "Press {} to see the months as a picture.",
+      "اضغط {} لرؤية الأشهر كرسم."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In December 2026 the people of the sample company worked about 5,591 hours.",
+   "عمل موظفو شركة العينة في ديسمبر 2026 نحو 5,591 ساعة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The hours are too low",
+     "الساعات قليلة جدًا"
+    ],
+    [
+     "Somebody did not check out. Times without an end count nothing.",
+     "لم يسجل شخص خروجه. والأوقات بلا نهاية لا تُحسب."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "hours-against-leave",
+  "menu": "hr_holidays_attendance.hr_leave_attendance_report",
+  "article": "labour",
+  "person": "hr_manager",
+  "related": [
+   "attendance-report",
+   "leave-requests"
+  ],
+  "purpose": [
+   "Compares for each day the hours planned with the hours worked and the leave.",
+   "يقارن لكل يوم الساعات المخططة بساعات العمل والإجازة."
+  ],
+  "when": [
+   "Before the payroll, to find days without work and without leave.",
+   "قبل الرواتب للعثور على أيام بلا عمل ولا إجازة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find missing days",
+     "اعثر على الأيام الناقصة"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "css:.o_group_header .o_group_name",
+      "Press a month to see its people.",
+      "اضغط شهرًا لرؤية أشخاصه."
+     ],
+     [
+      "css:.o_group_header td:last-of-type, .o_group_header .o_list_number:last-child",
+      "A number below zero is missing time.",
+      "الرقم الأقل من الصفر وقت ناقص."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "For November 2026 no times were entered in the sample company, so all planned hours show as missing.",
+   "لم تُدخل أوقات لنوفمبر 2026 في شركة العينة، فتظهر كل الساعات المخططة ناقصة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A person was ill but shows as missing",
+     "كان شخص مريضًا لكنه يظهر غائبًا"
+    ],
+    [
+     "Enter the sick leave and approve it.",
+     "أدخل الإجازة المرضية ووافق عليها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "attendance-settings",
+  "menu": "hr_attendance.menu_hr_attendance_settings",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "attendance-kiosk",
+   "attendance-try-out"
+  ],
+  "purpose": [
+   "Rules for checking in: by phone, by badge, from where.",
+   "قواعد تسجيل الدخول: بالهاتف أو بالبطاقة ومن أين."
+  ],
+  "when": [
+   "Once, at the start.",
+   "مرة واحدة عند البداية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose the rules",
+     "اختر القواعد"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_setting_box",
+      "Each box is one rule. Its text says what changes.",
+      "كل مربع قاعدة، ويشرح نصه ما يتغير."
+     ],
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Press {}. The page reloads.",
+      "اضغط {}، فتُحمّل الصفحة من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company the timekeeper enters and checks the times.",
+   "في شركة العينة يدخل مراقب الوقت الأوقات ويراجعها."
+  ],
+  "mistakes": [
+   [
+    [
+     "You do not see this screen",
+     "لا ترى هذه الشاشة"
+    ],
+    [
+     "Only an administrator may change settings.",
+     "لا يغير الإعدادات إلا مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "attendance-try-out",
+  "menu": "hr_attendance.menu_hr_attendance_onboarding",
+  "article": "labour",
+  "person": "hr_manager",
+  "related": [
+   "attendance-kiosk",
+   "attendance-settings"
+  ],
+  "purpose": [
+   "Lets you choose how people check in at the gate, and try it.",
+   "يتيح لك اختيار كيف يسجل الناس الدخول عند البوابة وتجربته."
+  ],
+  "when": [
+   "Before you put up the tablet.",
+   "قبل تركيب الجهاز اللوحي."
+  ],
+  "setup": [
+   [
+    "Opening it signs you out of the ERP on that device.",
+    "يخرجك فتحها من النظام على ذلك الجهاز."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose the way",
+     "اختر الطريقة"
+    ],
+    "height": 900,
+    "full": true,
+    "steps": [
+     [
+      "css:.o_hr_kiosk_mode_main > div:nth-child(1)",
+      "People choose their name on the tablet, with or without a secret number.",
+      "يختار الناس أسماءهم على الجهاز مع رقم سري أو بدونه."
+     ],
+     [
+      "css:.o_hr_kiosk_mode_main > div:nth-child(2)",
+      "People show a badge with lines to the camera of the tablet.",
+      "يُظهر الناس بطاقة عليها خطوط أمام كاميرا الجهاز."
+     ],
+     [
+      "css:.o_hr_kiosk_mode_main > div:nth-child(3)",
+      "People hold a token to a reader that you connect.",
+      "يقرّب الناس شريحة من قارئ توصله."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A small site begins with names on the tablet. It needs no badges and no reader.",
+   "يبدأ موقع صغير بالأسماء على الجهاز. فلا يحتاج إلى بطاقات ولا قارئ."
+  ],
+  "after": [
+   "The next time {menu:hr_attendance.menu_action_open_form} opens in the way you chose.",
+   "في المرة القادمة تفتح {menu:hr_attendance.menu_action_open_form} بالطريقة التي اخترتها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The trial shows in your hours",
+     "تظهر التجربة في ساعاتك"
+    ],
+    [
+     "It is a real time. Delete it afterwards.",
+     "هي فترة حقيقية. احذفها بعد ذلك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "document-renewals",
+  "menu": "jakh_resources.menu_document_renewal",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "document-alert-days",
+   "document-steps",
+   "employees"
+  ],
+  "purpose": [
+   "Visas, work permits, identity cards, passports and insurance that end soon.",
+   "التأشيرات وتصاريح العمل وبطاقات الهوية والجوازات والتأمين التي تنتهي قريبًا."
+  ],
+  "when": [
+   "Every week. A paper that has ended can cost a fine.",
+   "كل أسبوع. فالوثيقة المنتهية قد تكلف غرامة."
+  ],
+  "setup": [
+   [
+    "The last day must stand on the page of the person. The ERP then makes these lines by itself.",
+    "يجب أن يكون آخر يوم في صفحة الشخص. ثم ينشئ النظام هذه الأسطر من نفسه."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what ends",
+     "شاهد ما ينتهي"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:expiry_date",
+      "{} is the last day.",
+      "{} هو آخر يوم."
+     ],
+     [
+      "column:days_left",
+      "{} shows how much time is left.",
+      "{} يبيّن كم بقي من الوقت."
+     ],
+     [
+      "column:owner_id",
+      "{} takes care of it.",
+      "{} يعتني بالأمر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Renew a paper",
+     "جدّد وثيقة"
+    ],
+    "domain": [
+     [
+      "employee_id.name",
+      "=",
+      "Manoj Pandey"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:step_ids",
+      "Tick each step when it is done.",
+      "ضع علامة على كل خطوة عند إنجازها."
+     ],
+     [
+      "field:new_expiry_date",
+      "Enter the {} from the new paper.",
+      "أدخل {} من الوثيقة الجديدة."
+     ],
+     [
+      "button:action_done",
+      "Press {}. The new day goes to the page of the person.",
+      "اضغط {}. فينتقل اليوم الجديد إلى صفحة الشخص."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The Emirates ID of Manoj Pandey ends on 20 January 2027, in 19 days. Two of three steps are done.",
+   "تنتهي هوية مانوج باندي الإماراتية في 20 يناير 2027 أي بعد 19 يومًا. وأُنجزت خطوتان من ثلاث."
+  ],
+  "mistakes": [
+   [
+    [
+     "Renewed does not work",
+     "زر التجديد لا يعمل"
+    ],
+    [
+     "A step is not ticked, or the new last day is not later than the old one.",
+     "خطوة بلا علامة أو آخر يوم جديد ليس بعد القديم."
+    ]
+   ],
+   [
+    [
+     "You want to add a line",
+     "تريد إضافة سطر"
+    ],
+    [
+     "Enter the last day on the page of the person. The line follows at night.",
+     "أدخل آخر يوم في صفحة الشخص. ويظهر السطر ليلًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "document-alert-days",
+  "menu": "jakh_resources.menu_document_alert_day",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "document-renewals",
+   "document-steps"
+  ],
+  "purpose": [
+   "Says how many days before the end the ERP warns you.",
+   "يحدد قبل كم يوم من الانتهاء ينبهك النظام."
+  ],
+  "when": [
+   "Once, at the start.",
+   "مرة واحدة عند البداية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose the days",
+     "اختر الأيام"
+    ],
+    "steps": [
+     [
+      "column:days",
+      "{} is the time before the last day.",
+      "{} هي المدة قبل آخر يوم."
+     ],
+     [
+      "column:active",
+      "Turn a line off when you do not need it.",
+      "أوقف سطرًا لا تحتاجه."
+     ],
+     [
+      "new",
+      "Press {} to add another.",
+      "اضغط {} لإضافة آخر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company is warned 90, 60 and 30 days before.",
+   "تُنبَّه شركة العينة قبل 90 و60 و30 يومًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "The warning comes too late",
+     "يصل التنبيه متأخرًا"
+    ],
+    [
+     "Add a larger number, such as 120.",
+     "أضف رقمًا أكبر مثل 120."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "document-steps",
+  "menu": "jakh_resources.menu_document_checklist_item",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "document-renewals",
+   "document-alert-days"
+  ],
+  "purpose": [
+   "The steps for renewing each kind of paper.",
+   "خطوات تجديد كل نوع من الوثائق."
+  ],
+  "when": [
+   "When the authority asks for something new.",
+   "عندما تطلب الجهة شيئًا جديدًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the steps",
+     "شاهد الخطوات"
+    ],
+    "width": 1500,
+    "click": [
+     "css:.o_group_header .o_group_name"
+    ],
+    "steps": [
+     [
+      "css:.o_group_header .o_group_name",
+      "Press a paper to see its steps.",
+      "اضغط وثيقة لرؤية خطواتها."
+     ],
+     [
+      "css:.o_data_row:nth-child(2)",
+      "Press a step to change it.",
+      "اضغط خطوة لتغييرها."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has 14 steps, four of them for the visa.",
+   "لدى شركة العينة 14 خطوة، أربع منها للتأشيرة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A renewal shows the old steps",
+     "تجديد يعرض الخطوات القديمة"
+    ],
+    [
+     "The steps were copied when it began. Add the new one there by hand.",
+     "نُسخت الخطوات عند بدايته. أضف الجديدة هناك يدويًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "midday-break",
+  "menu": "jakh_resources.menu_midday_flag",
+  "article": "labour",
+  "person": "hr_manager",
+  "related": [
+   "attendance-overview",
+   "payroll"
+  ],
+  "purpose": [
+   "Work outside that fell into the summer midday break.",
+   "عمل في الخارج وقع خلال استراحة الظهيرة الصيفية."
+  ],
+  "when": [
+   "Every day from June to September.",
+   "كل يوم من يونيو إلى سبتمبر."
+  ],
+  "setup": [
+   [
+    "Enter the days and hours of the break in the payroll settings.",
+    "أدخل أيام الاستراحة وساعاتها في إعدادات الرواتب."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what was found",
+     "شاهد ما وُجد"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:minutes",
+      "{} is how long the person worked in the break.",
+      "{} هي مدة العمل خلال الاستراحة."
+     ],
+     [
+      "column:state",
+      "{} shows what still needs an answer.",
+      "{} تبيّن ما يحتاج إلى رد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Give an answer",
+     "أعطِ ردًا"
+    ],
+    "domain": [
+     [
+      "employee_id.name",
+      "=",
+      "Sunil Perera"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:reason",
+      "Write why it happened and what you did.",
+      "اكتب السبب وما فعلته."
+     ],
+     [
+      "button:action_exception",
+      "Press {} when the work could not stop.",
+      "اضغط {} عندما لا يمكن إيقاف العمل."
+     ],
+     [
+      "button:action_not_allowed",
+      "Press {} when it should not have happened.",
+      "اضغط {} عندما كان يجب ألا يحدث."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Sunil Perera worked 150 minutes in the break on 15 July 2026. It still waits for an answer.",
+   "عمل سونيل بيريرا 150 دقيقة خلال الاستراحة في 15 يوليو 2026. وما زال ينتظر ردًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "The buttons do nothing",
+     "الأزرار لا تفعل شيئًا"
+    ],
+    [
+     "Write the reason first.",
+     "اكتب السبب أولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "attendance-to-timesheets",
+  "menu": "jakh_resources.menu_attendance_booking",
+  "article": "labour",
+  "person": "timekeeper",
+  "related": [
+   "attendance-overview",
+   "labour-cost-check"
+  ],
+  "purpose": [
+   "Turns approved times with a work package into timesheets of the project.",
+   "يحوّل الأوقات المعتمدة التي لها حزمة عمل إلى سجلات وقت للمشروع."
+  ],
+  "when": [
+   "Every week, before the labour is charged.",
+   "كل أسبوع قبل تحميل العمالة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Book the hours",
+     "سجّل الساعات"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:date_to",
+      "Choose the last day.",
+      "اختر آخر يوم."
+     ],
+     [
+      "css:.modal-body, .o_dialog .o_form_view",
+      "Read how many hours are ready, and how many have no work package.",
+      "اقرأ كم ساعة جاهزة وكم ساعة بلا حزمة عمل."
+     ],
+     [
+      "css:.modal-footer button, .o_dialog footer button",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company 5,610.4 hours have no work package yet, so nothing is ready.",
+   "في شركة العينة 5,610.4 ساعة بلا حزمة عمل بعد، فلا شيء جاهز."
+  ],
+  "after": [
+   "Each time becomes one line on the project, once. If you correct the time later, the line follows until it is charged.",
+   "يصبح كل وقت سطرًا واحدًا في المشروع مرة واحدة. وإن صححت الوقت لاحقًا تبعه السطر إلى أن يُحمّل."
+  ],
+  "mistakes": [
+   [
+    [
+     "Nothing is ready",
+     "لا شيء جاهز"
+    ],
+    [
+     "Choose a work package on the times, or on the page of the person.",
+     "اختر حزمة عمل في الأوقات أو في صفحة الشخص."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "my-expenses",
+  "menu": "hr_expense.menu_hr_expense_my_expenses_all",
+  "article": "expenses",
+  "person": "site_engineer",
+  "related": [
+   "expenses-to-do",
+   "expense-analysis"
+  ],
+  "purpose": [
+   "Money you paid for the company and want back.",
+   "مال دفعته عن الشركة وتريد استرداده."
+  ],
+  "when": [
+   "On the same day, while you still have the receipt.",
+   "في اليوم نفسه والإيصال ما زال معك."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See your expenses",
+     "شاهد مصروفاتك"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_button_upload_expense, .o_control_panel button.btn-primary:first-of-type",
+      "Press {} and choose the photo of the receipt.",
+      "اضغط {} واختر صورة الإيصال."
+     ],
+     [
+      "css:.o_list_button_add, .o_control_panel button.btn-primary:nth-of-type(2), .o-kanban-button-new",
+      "Or press {} and type it yourself.",
+      "أو اضغط {} واكتبه بنفسك."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Enter an expense",
+     "أدخل مصروفًا"
+    ],
+    "new": true,
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Say what you bought.",
+      "اذكر ما اشتريته."
+     ],
+     [
+      "field:product_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:total_amount_currency",
+      "Enter the whole amount on the receipt.",
+      "أدخل المبلغ الكامل في الإيصال."
+     ],
+     [
+      "field:date",
+      "Enter the day on the receipt.",
+      "أدخل يوم الإيصال."
+     ],
+     [
+      "css:.o_statusbar_buttons button:nth-of-type(1)",
+      "Then press {}.",
+      "ثم اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one test expense of AED 75 for a taxi, so a new person sees an empty list.",
+   "لدى شركة العينة مصروف تجريبي واحد قدره 75 درهمًا، لذلك يرى الموظف الجديد قائمة فارغة."
+  ],
+  "after": [
+   "Your manager approves, Finance posts and pays it back.",
+   "يوافق مديرك ثم ترحّله المالية وتعيد المبلغ."
+  ],
+  "mistakes": [
+   [
+    [
+     "The money did not come",
+     "لم يصل المال"
+    ],
+    [
+     "Look at the status. Until it is approved, nobody can pay.",
+     "انظر إلى الحالة. فلا يمكن لأحد الدفع قبل الموافقة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "expenses-to-do",
+  "menu": "hr_expense.menu_hr_expense_expenses_to_process",
+  "article": "expenses",
+  "person": "director",
+  "related": [
+   "my-expenses",
+   "expense-analysis"
+  ],
+  "purpose": [
+   "Expenses that wait for you to approve.",
+   "مصروفات تنتظر موافقتك."
+  ],
+  "when": [
+   "Every week. Somebody waits for the money.",
+   "كل أسبوع. فهناك من ينتظر ماله."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what waits",
+     "شاهد ما ينتظر"
+    ],
+    "width": 1700,
+    "height": 800,
+    "steps": [
+     [
+      "css:.o_search_panel .o_search_panel_filter_value:nth-child(2), .o_search_panel",
+      "The tick at submitted shows only what waits.",
+      "تعرض العلامة عند المقدَّمة ما ينتظر فقط."
+     ],
+     [
+      "css:.o_list_table thead, .o_list_renderer",
+      "Press a line, look at the receipt and approve or refuse.",
+      "اضغط سطرًا وانظر إلى الإيصال ثم وافق أو ارفض."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Nothing waits in the sample company.",
+   "لا شيء ينتظر في شركة العينة."
+  ],
+  "mistakes": [
+   [
+    [
+     "An expense has no receipt",
+     "مصروف بلا إيصال"
+    ],
+    [
+     "Refuse it with the reason, or ask for the photo.",
+     "ارفضه مع السبب أو اطلب الصورة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "expense-analysis",
+  "menu": "hr_expense.menu_hr_expense_all_expenses",
+  "article": "expenses",
+  "person": "admin",
+  "related": [
+   "my-expenses",
+   "expenses-to-do"
+  ],
+  "purpose": [
+   "Adds up expenses by person, kind or month.",
+   "يجمع المصروفات حسب الشخص أو النوع أو الشهر."
+  ],
+  "when": [
+   "When you want to know where small money goes.",
+   "عندما تريد أن تعرف أين تذهب المبالغ الصغيرة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the picture",
+     "اقرأ الرسم"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas, .o_graph_renderer, .o_view_nocontent",
+      "The picture adds up the amounts.",
+      "يجمع الرسم المبالغ."
+     ],
+     [
+      "view:pivot",
+      "Press {} for the numbers.",
+      "اضغط {} للأرقام."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one test expense of AED 75.",
+   "لدى شركة العينة مصروف تجريبي واحد قدره 75 درهمًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "You see only your own expenses",
+     "ترى مصروفاتك فقط"
+    ],
+    [
+     "That is right. Managers and Finance see more.",
+     "هذا صحيح. ويرى المديرون والمالية أكثر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "expense-settings",
+  "menu": "hr_expense.menu_hr_expense_global_settings",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "my-expenses",
+   "expense-products"
+  ],
+  "purpose": [
+   "Turns optional parts of expenses on or off.",
+   "يفعّل أجزاء اختيارية من المصروفات أو يوقفها."
+  ],
+  "when": [
+   "Once, at the start.",
+   "مرة واحدة عند البداية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose what you use",
+     "اختر ما تستخدمه"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_setting_box",
+      "Each box is one option. Its text says what changes.",
+      "كل مربع خيار، ويشرح نصه ما يتغير."
+     ],
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Press {}. The page reloads.",
+      "اضغط {}، فتُحمّل الصفحة من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company people enter their receipts in the ERP.",
+   "في شركة العينة يدخل الناس إيصالاتهم في النظام."
+  ],
+  "mistakes": [
+   [
+    [
+     "You do not see this screen",
+     "لا ترى هذه الشاشة"
+    ],
+    [
+     "Only an administrator may change settings.",
+     "لا يغير الإعدادات إلا مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "expense-products",
+  "menu": "hr_expense.menu_hr_product",
+  "article": "expenses",
+  "person": "admin",
+  "related": [
+   "my-expenses",
+   "expense-settings"
+  ],
+  "purpose": [
+   "The kinds of expense people choose from, such as meals or fuel.",
+   "أنواع المصروفات التي يختار منها الناس، مثل الوجبات أو الوقود."
+  ],
+  "when": [
+   "When a kind is missing.",
+   "عندما ينقص نوع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the kinds",
+     "شاهد الأنواع"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:name",
+      "{} is what people choose.",
+      "{} هو ما يختاره الناس."
+     ],
+     [
+      "column:standard_price",
+      "Enter a price only for a fixed rate, such as a kilometre.",
+      "أدخل سعرًا فقط للمعدل الثابت مثل الكيلومتر."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The list holds the supplied kinds, among them meals and travel.",
+   "تضم القائمة الأنواع الجاهزة، منها الوجبات والسفر."
+  ],
+  "mistakes": [
+   [
+    [
+     "The amount cannot be changed",
+     "لا يمكن تغيير المبلغ"
+    ],
+    [
+     "The kind has a fixed price. People enter a quantity instead.",
+     "للنوع سعر ثابت. فيدخل الناس كمية بدلًا من ذلك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "payroll",
+  "menu": "jakh_resources.menu_payroll",
+  "article": "payroll",
+  "person": "hr_manager",
+  "related": [
+   "my-payslips",
+   "wps-companies",
+   "final-settlements",
+   "labour-cost-spread"
+  ],
+  "purpose": [
+   "The pay of everybody for one month, from the draft to the payment.",
+   "رواتب الجميع لشهر واحد من المسودة إلى الدفع."
+  ],
+  "when": [
+   "Each month, after the attendance and the leave are approved.",
+   "كل شهر بعد اعتماد الحضور والإجازات."
+  ],
+  "setup": [
+   [
+    "Each person needs a contract with a wage. Accounts and rules stand under the button for the payroll settings.",
+    "يحتاج كل شخص إلى عقد فيه أجر. والحسابات والقواعد تحت زر إعدادات الرواتب."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the months",
+     "شاهد الأشهر"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:month",
+      "{} is the month that is paid.",
+      "{} هو الشهر المدفوع."
+     ],
+     [
+      "column:state",
+      "{} shows how far it has come.",
+      "{} تبيّن إلى أين وصلت."
+     ],
+     [
+      "column:wage_due_date",
+      "The wages must be paid by this day.",
+      "يجب دفع الأجور قبل هذا اليوم."
+     ],
+     [
+      "new",
+      "Press {} to start a month.",
+      "اضغط {} لبدء شهر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Check a month",
+     "راجع شهرًا"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "review"
+     ]
+    ],
+    "full": true,
+    "height": 2000,
+    "steps": [
+     [
+      "css:.o_form_sheet .alert, .alert",
+      "Read the notes at the top first.",
+      "اقرأ الملاحظات في الأعلى أولًا."
+     ],
+     [
+      "field:wage_due_state",
+      "This shows whether the wages are late.",
+      "هذا يبيّن هل الأجور متأخرة."
+     ],
+     [
+      "css:.o_field_widget[name=line_ids] thead th:nth-child(1)",
+      "Each line is the pay of one person. Press it to see how it was worked out.",
+      "كل سطر راتب شخص واحد. اضغطه لترى كيف حُسب."
+     ],
+     [
+      "button:action_approve",
+      "Another HR manager presses {}.",
+      "يضغط مدير موارد بشرية آخر {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "December 2026 of the sample company waits for approval. November is posted.",
+   "ينتظر ديسمبر 2026 في شركة العينة الموافقة. ونوفمبر مرحّل."
+  ],
+  "after": [
+   "Finance posts the month and makes the file for the bank or the wage agent. The ERP sends no money itself.",
+   "ترحّل المالية الشهر وتنشئ الملف للبنك أو وكيل الأجور. ولا يرسل النظام المال بنفسه."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot approve",
+     "لا يمكنك الموافقة"
+    ],
+    [
+     "You prepared the month. Somebody else has to approve.",
+     "أنت من أعد الشهر. يجب أن يوافق شخص آخر."
+    ]
+   ],
+   [
+    [
+     "A worker left out of WPS is still counted",
+     "عامل مستثنى من نظام حماية الأجور ما زال محسوبًا"
+    ],
+    [
+     "The worker is taken out when the month is approved.",
+     "يُستثنى العامل عند اعتماد الشهر."
+    ]
+   ],
+   [
+    [
+     "A person is missing",
+     "شخص غير موجود"
+    ],
+    [
+     "The contract begins later, or has no wage.",
+     "يبدأ العقد لاحقًا أو ليس فيه أجر."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "WPS",
+     "نظام حماية الأجور"
+    ],
+    [
+     "The system through which wages in the Emirates are paid and checked.",
+     "النظام الذي تُدفع عبره الأجور في الإمارات وتُراقب."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "my-payslips",
+  "menu": "jakh_resources.menu_my_payslips",
+  "article": "payroll",
+  "person": "site_engineer",
+  "related": [
+   "payroll",
+   "my-attendance"
+  ],
+  "purpose": [
+   "What you are paid each month, line by line.",
+   "ما تتقاضاه كل شهر سطرًا بسطر."
+  ],
+  "when": [
+   "On payday, or when a bank asks for a payslip.",
+   "في يوم الراتب أو عندما يطلب بنك قسيمة راتب."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See your payslips",
+     "شاهد قسائمك"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:month",
+      "{} is the month.",
+      "{} هو الشهر."
+     ],
+     [
+      "row:0",
+      "Press a row to open the payslip.",
+      "اضغط سطرًا لفتح القسيمة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read a payslip",
+     "اقرأ قسيمة"
+    ],
+    "domain": [
+     [
+      "employee_id.name",
+      "=",
+      "Ahmed Raza"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:item_ids",
+      "Each line adds or takes away something.",
+      "كل سطر يضيف شيئًا أو يخصمه."
+     ],
+     [
+      "css:.o_statusbar_buttons button:nth-of-type(1)",
+      "Press {} for a page you can print or send.",
+      "اضغط {} لصفحة يمكنك طباعتها أو إرسالها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Ahmed Raza earns AED 9,500 basic, 3,325 for housing and 1,000 for transport.",
+   "يتقاضى أحمد رضا 9,500 درهم أساسيًا و3,325 للسكن و1,000 للنقل."
+  ],
+  "mistakes": [
+   [
+    [
+     "The payslip of this month is missing",
+     "قسيمة هذا الشهر غير موجودة"
+    ],
+    [
+     "It appears when Finance has posted the month.",
+     "تظهر عندما ترحّل المالية الشهر."
+    ]
+   ],
+   [
+    [
+     "A line looks wrong",
+     "سطر يبدو خاطئًا"
+    ],
+    [
+     "Ask HR before payday. Nobody else can see your payslip except HR, Finance and directors.",
+     "اسأل الموارد البشرية قبل يوم الراتب. ولا يرى قسيمتك إلا الموارد البشرية والمالية والمديرون."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "housing-places",
+  "menu": "jakh_resources.menu_housing_assignment",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "camps",
+   "worker-buses",
+   "housing-recharge"
+  ],
+  "purpose": [
+   "Who sleeps in which bed and rides on which bus.",
+   "من ينام في أي سرير ويركب أي حافلة."
+  ],
+  "when": [
+   "When a worker moves in, changes the room or leaves.",
+   "عندما يسكن عامل أو يغير غرفته أو يغادر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the places",
+     "شاهد الأماكن"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:employee_id",
+      "One line is one bed or one seat of a person.",
+      "السطر الواحد سرير أو مقعد لشخص."
+     ],
+     [
+      "column:date_to",
+      "Enter {} when the person moves out.",
+      "أدخل {} عندما يغادر الشخص."
+     ],
+     [
+      "new",
+      "Press {} to give a place.",
+      "اضغط {} لمنح مكان."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Six workers live in Workers camp A since 1 November 2026 and take the bus to the site.",
+   "يسكن ستة عمال في السكن العمالي أ منذ 1 نوفمبر 2026 ويركبون الحافلة إلى الموقع."
+  ],
+  "after": [
+   "The cost of the bed and the seat can go to the projects where the person works.",
+   "يمكن أن تذهب تكلفة السرير والمقعد إلى المشاريع التي يعمل فيها الشخص."
+  ],
+  "mistakes": [
+   [
+    [
+     "The bed is refused",
+     "السرير مرفوض"
+    ],
+    [
+     "Somebody has it already on these days.",
+     "لدى شخص آخر هذا السرير في هذه الأيام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "camps",
+  "menu": "jakh_resources.menu_camp",
+  "article": "people",
+  "person": "project_accountant",
+  "related": [
+   "housing-places",
+   "worker-buses",
+   "housing-recharge"
+  ],
+  "purpose": [
+   "The camps with their rooms, beds and monthly cost.",
+   "المساكن العمالية مع غرفها وأسرّتها وتكلفتها الشهرية."
+  ],
+  "when": [
+   "When you rent a camp, or the rent changes.",
+   "عندما تستأجر سكنًا أو يتغير الإيجار."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the camps",
+     "شاهد المساكن"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:bed_count",
+      "{} is how many people fit in.",
+      "{} هو عدد من يتسع لهم السكن."
+     ],
+     [
+      "column:occupied_count",
+      "{} is how many are there now.",
+      "{} هو عدد الموجودين الآن."
+     ],
+     [
+      "column:monthly_cost",
+      "{} is the whole cost for a month.",
+      "{} هي التكلفة الكاملة للشهر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look into a camp",
+     "انظر داخل سكن"
+    ],
+    "domain": [
+     [
+      "name",
+      "like",
+      "camp"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "This is the camp.",
+      "هذا هو السكن."
+     ],
+     [
+      "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a",
+      "The first tab lists the beds.",
+      "يعرض التبويب الأول الأسرّة."
+     ],
+     [
+      "css:.o_notebook .nav-item:nth-child(2) button, .o_notebook .nav-item:nth-child(2) a",
+      "{} holds the cost, with the month from which it counts.",
+      "يضم {} التكلفة مع الشهر الذي تسري منه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Workers camp A has 12 beds, 6 of them used, and costs AED 6,000 a month.",
+   "في السكن العمالي أ 12 سريرًا، 6 منها مشغولة، وتكلفته 6,000 درهم في الشهر."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot change a camp",
+     "لا يمكنك تغيير سكن"
+    ],
+    [
+     "HR enters the camps. Finance reads them.",
+     "تدخل الموارد البشرية المساكن. وتقرؤها المالية."
+    ]
+   ],
+   [
+    [
+     "The rent went up",
+     "ارتفع الإيجار"
+    ],
+    [
+     "Add a new line with the first month. Do not change the old one.",
+     "أضف سطرًا جديدًا مع أول شهر. ولا تغيّر القديم."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "worker-buses",
+  "menu": "jakh_resources.menu_route",
+  "article": "people",
+  "person": "project_accountant",
+  "related": [
+   "housing-places",
+   "camps",
+   "housing-recharge"
+  ],
+  "purpose": [
+   "The buses that bring workers to the site, with seats and cost.",
+   "الحافلات التي تنقل العمال إلى الموقع مع المقاعد والتكلفة."
+  ],
+  "when": [
+   "When you hire a bus, or its cost changes.",
+   "عندما تستأجر حافلة أو تتغير تكلفتها."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the buses",
+     "شاهد الحافلات"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:seats",
+      "{} is how many people fit in.",
+      "{} هو عدد من تتسع لهم."
+     ],
+     [
+      "column:occupied_count",
+      "{} is how many have a seat now.",
+      "{} هو عدد من لهم مقعد الآن."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look at one bus",
+     "انظر إلى حافلة"
+    ],
+    "domain": [
+     [
+      "name",
+      "like",
+      "Camp A"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:seats",
+      "The cost of a month is shared out over the {}.",
+      "تُوزع تكلفة الشهر على {}."
+     ],
+     [
+      "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a",
+      "This tab holds the cost: driver, fuel and upkeep, or the hire.",
+      "يضم هذا التبويب التكلفة: السائق والوقود والصيانة أو الإيجار."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The bus from Camp A to the site has 30 seats, 6 of them taken, and costs AED 4,500 a month.",
+   "للحافلة من السكن أ إلى الموقع 30 مقعدًا، 6 منها مشغولة، وتكلفتها 4,500 درهم في الشهر."
+  ],
+  "mistakes": [
+   [
+    [
+     "The projects carry only a small part",
+     "تتحمل المشاريع جزءًا صغيرًا فقط"
+    ],
+    [
+     "Empty seats stay with the company. Use a smaller bus.",
+     "المقاعد الفارغة تبقى على الشركة. استخدم حافلة أصغر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "housing-recharge",
+  "menu": "jakh_resources.menu_housing_recharge",
+  "article": "people",
+  "person": "project_accountant",
+  "related": [
+   "housing-recharged",
+   "housing-places",
+   "camps"
+  ],
+  "purpose": [
+   "Puts the cost of beds and bus seats on the projects where the people worked.",
+   "يحمّل تكلفة الأسرّة ومقاعد الحافلات على المشاريع التي عمل فيها الأشخاص."
+  ],
+  "when": [
+   "Each month, after the timesheets are complete.",
+   "كل شهر بعد اكتمال سجلات الوقت."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Charge a month",
+     "حمّل شهرًا"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:month",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:cost_type",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "css:.modal-body, .o_dialog .o_form_view",
+      "At the bottom you read how much is ready and how much stays with the company.",
+      "في الأسفل تقرأ كم جاهز وكم يبقى على الشركة."
+     ],
+     [
+      "css:.modal-footer button, .o_dialog footer button",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "For December 2026 AED 3,328.47 is ready for six people. AED 6,600 for empty beds and seats stays with the company.",
+   "لديسمبر 2026 مبلغ 3,328.47 درهم جاهز لستة أشخاص. ويبقى 6,600 درهم للأسرّة والمقاعد الفارغة على الشركة."
+  ],
+  "after": [
+   "Each work package gets a cost in {menu:jakh_resources.menu_housing_recharge_line}. It counts when Finance or a director accepts it.",
+   "تحصل كل حزمة عمل على تكلفة في {menu:jakh_resources.menu_housing_recharge_line}. وتُحتسب عندما تقبلها المالية أو مدير."
+  ],
+  "mistakes": [
+   [
+    [
+     "A person is left out",
+     "شخص غير محسوب"
+    ],
+    [
+     "The person has no hours on a project in that month.",
+     "ليس للشخص ساعات على مشروع في ذلك الشهر."
+    ]
+   ],
+   [
+    [
+     "You pressed it twice",
+     "ضغطته مرتين"
+    ],
+    [
+     "No harm. Only what is still missing is added.",
+     "لا ضرر. يُضاف ما ينقص فقط."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "housing-recharged",
+  "menu": "jakh_resources.menu_housing_recharge_line",
+  "article": "people",
+  "person": "project_accountant",
+  "related": [
+   "housing-recharge",
+   "labour-cost-spread"
+  ],
+  "purpose": [
+   "What was charged to the projects for beds and buses, line by line.",
+   "ما حُمّل على المشاريع للأسرّة والحافلات سطرًا بسطر."
+  ],
+  "when": [
+   "When a project manager asks where the cost comes from.",
+   "عندما يسأل مدير مشروع من أين تأتي التكلفة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the lines",
+     "شاهد الأسطر"
+    ],
+    "width": 1700,
+    "click": [
+     "css:.o_group_header .o_group_name"
+    ],
+    "steps": [
+     [
+      "column:month",
+      "Press a month to see its lines.",
+      "اضغط شهرًا لرؤية أسطره."
+     ],
+     [
+      "column:hours",
+      "The cost was shared out by these hours.",
+      "وُزعت التكلفة حسب هذه الساعات."
+     ],
+     [
+      "column:amount",
+      "{} is what the work package carries.",
+      "{} هو ما تتحمله حزمة العمل."
+     ],
+     [
+      "column:feed_state",
+      "{} shows whether it was accepted.",
+      "{} تبيّن هل قُبلت."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "For November 2026 AED 4,387.50 was charged on 2,676 hours.",
+   "لنوفمبر 2026 حُمّل 4,387.50 درهم على 2,676 ساعة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A line is wrong",
+     "سطر خاطئ"
+    ],
+    [
+     "Correct the hours or the bed first and ask Finance. Lines cannot be changed here.",
+     "صحّح الساعات أو السرير أولًا واسأل المالية. لا يمكن تغيير الأسطر هنا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "wps-companies",
+  "menu": "jakh_resources.menu_wps_company",
+  "article": "payroll",
+  "person": "project_accountant",
+  "related": [
+   "payroll",
+   "wps-left-out"
+  ],
+  "purpose": [
+   "Who pays out the wages for your company, with the numbers the file needs.",
+   "من يدفع الأجور عن شركتك، مع الأرقام التي يحتاجها الملف."
+  ],
+  "when": [
+   "Once, before the first payment, and when you change the agent.",
+   "مرة واحدة قبل أول دفعة وعندما تغير الوكيل."
+  ],
+  "setup": [
+   [
+    "Ask your exchange house or bank for the numbers and the description of the file.",
+    "اطلب من شركة الصرافة أو البنك الأرقام ووصف الملف."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the agents",
+     "شاهد الوكلاء"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:provider",
+      "{} is who pays out.",
+      "{} هو من يدفع."
+     ],
+     [
+      "column:status",
+      "{} tells whether the file was accepted.",
+      "{} تبيّن هل قُبل الملف."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Enter the facts",
+     "أدخل البيانات"
+    ],
+    "domain": [
+     [
+      "provider",
+      "!=",
+      false
+     ]
+    ],
+    "full": true,
+    "height": 1400,
+    "steps": [
+     [
+      "field:provider",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:profile",
+      "Choose the kind of file your agent wants.",
+      "اختر نوع الملف الذي يريده وكيلك."
+     ],
+     [
+      "field:employer_id",
+      "Enter the numbers the agent gave you.",
+      "أدخل الأرقام التي أعطاك إياها الوكيل."
+     ],
+     [
+      "css:.o_statusbar_buttons button:nth-of-type(1)",
+      "When the agent has accepted a test file, press {}.",
+      "عندما يقبل الوكيل ملفًا تجريبيًا اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company chose Al Ansari Exchange. No test was accepted yet, so files for real payments stay blocked.",
+   "اختارت شركة العينة الأنصاري للصرافة. ولم يُقبل أي اختبار بعد، فتبقى ملفات الدفع الفعلي موقوفة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The ERP sent no money",
+     "لم يرسل النظام المال"
+    ],
+    [
+     "It only makes the file. You send the file and the money to the agent.",
+     "هو ينشئ الملف فقط. أنت ترسل الملف والمال إلى الوكيل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "emiratisation-check",
+  "menu": "jakh_resources.menu_emiratisation_check",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "emiratisation-figures",
+   "workforce-localisation"
+  ],
+  "purpose": [
+   "Counts how many UAE nationals work in skilled jobs, and how many are needed.",
+   "يعدّ كم مواطنًا إماراتيًا يعمل في وظائف ماهرة وكم هو مطلوب."
+  ],
+  "when": [
+   "Each half year, before the ministry looks.",
+   "كل نصف سنة قبل أن تنظر الوزارة."
+  ],
+  "setup": [
+   [
+    "Enter the nationality and the skill level on the pages of the people, and the figures of the year.",
+    "أدخل الجنسية ومستوى المهارة في صفحات الأشخاص وأرقام السنة."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Count on a day",
+     "احسب في يوم"
+    ],
+    "full": true,
+    "fill": [
+     [
+      "field:date",
+      "31/12/2026"
+     ],
+     [
+      "key",
+      "Tab"
+     ]
+    ],
+    "steps": [
+     [
+      "field:date",
+      "Choose the day.",
+      "اختر اليوم."
+     ],
+     [
+      "field:skilled",
+      "{} is the base of the count.",
+      "{} أساس الحساب."
+     ],
+     [
+      "field:required",
+      "{} follows from the figures you entered.",
+      "{} ينتج من الأرقام التي أدخلتها."
+     ],
+     [
+      "field:gap",
+      "{} is how many people are missing.",
+      "{} هو عدد الناقصين."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "At the end of 2026 the sample company had 61 people, 38 of them in skilled jobs. Three UAE nationals are needed and one is there, so two are missing. The figures used are examples.",
+   "في نهاية 2026 كان لدى شركة العينة 61 شخصًا، 38 منهم في وظائف ماهرة. والمطلوب ثلاثة مواطنين إماراتيين وهناك واحد، فينقص اثنان. والأرقام المستخدمة أمثلة."
+  ],
+  "mistakes": [
+   [
+    [
+     "Required shows 0",
+     "المطلوب يظهر 0"
+    ],
+    [
+     "No figures are entered for that year. Do it in {menu:jakh_resources.menu_emiratisation_year}.",
+     "لا أرقام مدخلة لتلك السنة. أدخلها في {menu:jakh_resources.menu_emiratisation_year}."
+    ]
+   ],
+   [
+    [
+     "Does this prove that we comply?",
+     "هل يثبت هذا أننا ملتزمون؟"
+    ],
+    [
+     "No. It is a count of your own. The ministry decides.",
+     "لا. هو حساب خاص بك. والوزارة هي من يقرر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "workforce-localisation",
+  "menu": "jakh_resources.menu_workforce_localization",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "emiratisation-check",
+   "emiratisation-figures"
+  ],
+  "purpose": [
+   "Keeps what the authority told you about your share of nationals.",
+   "يحفظ ما أبلغتك به الجهة عن نسبة المواطنين لديك."
+  ],
+  "when": [
+   "When a new result appears on the page of the authority.",
+   "عندما تظهر نتيجة جديدة في صفحة الجهة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the results",
+     "شاهد النتائج"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:review_date",
+      "{} is the day you looked.",
+      "{} هو اليوم الذي نظرت فيه."
+     ],
+     [
+      "column:reported_band",
+      "{} is what the authority says.",
+      "{} هو ما تقوله الجهة."
+     ],
+     [
+      "new",
+      "Press {} to write down a new result.",
+      "اضغط {} لكتابة نتيجة جديدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Write down a result",
+     "اكتب نتيجة"
+    ],
+    "domain": [
+     [
+      "establishment_reference",
+      "=",
+      "EXAMPLE-001"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:programme",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:establishment_reference",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:authority_reference",
+      "Say where you read it.",
+      "اذكر أين قرأته."
+     ],
+     [
+      "field:reported_band",
+      "Enter the result as it stands there.",
+      "أدخل النتيجة كما هي هناك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company noted below the target, with 3 positions wanted. It is marked as an example.",
+   "سجلت شركة العينة أنها دون الهدف مع 3 وظائف مطلوبة. ومكتوب عليها أنها مثال."
+  ],
+  "mistakes": [
+   [
+    [
+     "The number differs from your own count",
+     "الرقم يختلف عن حسابك"
+    ],
+    [
+     "The authority counts other days and jobs. Ask them if it matters.",
+     "تحسب الجهة أيامًا ووظائف أخرى. اسألها إن كان الأمر مهمًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "wps-left-out",
+  "menu": "jakh_resources.menu_wps_exclusion",
+  "article": "payroll",
+  "person": "project_accountant",
+  "related": [
+   "wps-companies",
+   "payroll"
+  ],
+  "purpose": [
+   "Workers who are not paid through the wage system for a good reason.",
+   "عمال لا تُدفع أجورهم عبر نظام الأجور لسبب مقبول."
+  ],
+  "when": [
+   "When a case is open at court, or the law allows it.",
+   "عندما تكون هناك قضية في المحكمة أو يسمح القانون."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See who is left out",
+     "شاهد المستثنين"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:reason",
+      "{} says why.",
+      "{} يقول لماذا."
+     ],
+     [
+      "column:date_from",
+      "It counts from this month.",
+      "يسري من هذا الشهر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look at one case",
+     "انظر إلى حالة"
+    ],
+    "domain": [
+     [
+      "employee_id.name",
+      "=",
+      "Nabil Aoun"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:reason",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:date_from",
+      "Enter the first month, and the last one when it ends.",
+      "أدخل أول شهر، وآخر شهر عند الانتهاء."
+     ],
+     [
+      "field:document_ids",
+      "Attach the paper that proves it.",
+      "أرفق الوثيقة التي تثبته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Nabil Aoun is left out since November 2026. The record is an example, not a real case.",
+   "نبيل عون مستثنى منذ نوفمبر 2026. والسجل مثال وليس حالة حقيقية."
+  ],
+  "after": [
+   "The payroll no longer counts the worker in the share that has to be paid.",
+   "لا تحسب الرواتب العامل بعد ذلك في النسبة الواجب دفعها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The worker gets no wage",
+     "لا يحصل العامل على أجر"
+    ],
+    [
+     "This only takes them out of the file. Pay them in another way.",
+     "هذا يخرجه من الملف فقط. ادفع له بطريقة أخرى."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "final-settlements",
+  "menu": "jakh_resources.menu_final_settlement",
+  "article": "payroll",
+  "person": "hr_manager",
+  "related": [
+   "payroll",
+   "monthly-provisions",
+   "employees"
+  ],
+  "purpose": [
+   "What a person gets when the contract ends: gratuity, leave, notice and deductions.",
+   "ما يحصل عليه الشخص عند انتهاء العقد: المكافأة والإجازات والإنذار والخصومات."
+  ],
+  "when": [
+   "As soon as the last day is known. It must be paid soon after.",
+   "فور معرفة آخر يوم. ويجب دفعه بعد ذلك بقليل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the settlements",
+     "شاهد التسويات"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:total",
+      "{} is what is owed.",
+      "{} هو المستحق."
+     ],
+     [
+      "column:due_date",
+      "Pay before this day.",
+      "ادفع قبل هذا اليوم."
+     ],
+     [
+      "column:state",
+      "{} shows how far it has come.",
+      "{} تبيّن إلى أين وصلت."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Check one",
+     "راجع واحدة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "review"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:start_date",
+      "Check the days of service first.",
+      "تحقق من أيام الخدمة أولًا."
+     ],
+     [
+      "field:gratuity",
+      "{} follows from the service and the last basic wage.",
+      "{} تنتج من الخدمة وآخر أجر أساسي."
+     ],
+     [
+      "field:deductions",
+      "{} is what the person still owes you.",
+      "{} هي ما يدين به الشخص لك."
+     ],
+     [
+      "button:action_approve",
+      "Another HR manager presses {}.",
+      "يضغط مدير موارد بشرية آخر {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Wasim Qadir is owed AED 13,213.40: 11,125.07 gratuity, 920.00 for 12 days of leave and 1,168.33 for 10 days of notice.",
+   "لوسيم قادر 13,213.40 درهمًا: 11,125.07 مكافأة و920.00 عن 12 يوم إجازة و1,168.33 عن 10 أيام إنذار."
+  ],
+  "after": [
+   "Finance posts it and pays. Keep the signed page with the person.",
+   "ترحّله المالية وتدفعه. واحفظ الورقة الموقعة مع ملف الشخص."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot approve",
+     "لا يمكنك الموافقة"
+    ],
+    [
+     "You prepared it. Somebody else has to approve.",
+     "أنت من أعدها. يجب أن يوافق شخص آخر."
+    ]
+   ],
+   [
+    [
+     "The gratuity looks low",
+     "تبدو المكافأة قليلة"
+    ],
+    [
+     "Unpaid days do not count, and only the basic wage is used.",
+     "الأيام غير المدفوعة لا تُحسب، ويُستخدم الأجر الأساسي فقط."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "gratuity",
+     "مكافأة نهاية الخدمة"
+    ],
+    [
+     "Money for the years of service, paid when somebody leaves.",
+     "مال عن سنوات الخدمة يُدفع عند المغادرة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "emiratisation-figures",
+  "menu": "jakh_resources.menu_emiratisation_year",
+  "article": "people",
+  "person": "hr_manager",
+  "related": [
+   "emiratisation-check",
+   "workforce-localisation"
+  ],
+  "purpose": [
+   "The numbers of the ministry for each year.",
+   "أرقام الوزارة لكل سنة."
+  ],
+  "when": [
+   "At the start of each year, when the ministry announces them.",
+   "في بداية كل سنة عندما تعلنها الوزارة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the years",
+     "شاهد السنوات"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:year",
+      "{} is the year the numbers count for.",
+      "{} هي السنة التي تسري عليها الأرقام."
+     ],
+     [
+      "new",
+      "Press {} for a new year.",
+      "اضغط {} لسنة جديدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Enter a year",
+     "أدخل سنة"
+    ],
+    "domain": [
+     [
+      "year",
+      "=",
+      2026
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:source",
+      "Say where the numbers come from.",
+      "اذكر مصدر الأرقام."
+     ],
+     [
+      "field:target_percent",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:monthly_contribution",
+      "Enter the {}.",
+      "أدخل {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The numbers in the sample company are examples. Enter those of the ministry's own notice.",
+   "الأرقام في شركة العينة أمثلة. أدخل أرقام إعلان الوزارة نفسه."
+  ],
+  "mistakes": [
+   [
+    [
+     "The check still uses nothing",
+     "الفحص ما زال لا يستخدم شيئًا"
+    ],
+    [
+     "The year of the day you count is missing. Enter one for each year.",
+     "تنقص سنة اليوم الذي تحسب فيه. أدخل سطرًا لكل سنة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "my-training",
+  "menu": "jakh_resources.menu_my_training",
+  "article": "training",
+  "person": "site_engineer",
+  "related": [
+   "training-assignments",
+   "courses"
+  ],
+  "purpose": [
+   "The courses you have to do, and their last day.",
+   "الدورات التي عليك إكمالها مع آخر يوم لها."
+  ],
+  "when": [
+   "When you get a reminder, and before you enter a new site.",
+   "عندما يصلك تذكير وقبل دخول موقع جديد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See your courses",
+     "شاهد دوراتك"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:course_id",
+      "{} is what you have to learn.",
+      "{} هو ما عليك تعلمه."
+     ],
+     [
+      "column:due_date",
+      "Finish it before this day.",
+      "أنهها قبل هذا اليوم."
+     ],
+     [
+      "row:0",
+      "Press the row to open it.",
+      "اضغط السطر لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Do the course",
+     "أنجز الدورة"
+    ],
+    "domain": [
+     [
+      "employee_id.name",
+      "=",
+      "Ahmed Raza"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a",
+      "Read everything here.",
+      "اقرأ كل شيء هنا."
+     ],
+     [
+      "field:state",
+      "When you have done it, the training manager changes the {}.",
+      "عندما تنهيها يغيّر مسؤول التدريب {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Ahmed Raza has to do the site induction for Palm Crest Villas by 13 January 2027.",
+   "على أحمد رضا إكمال تعريف الموقع لفلل بالم كريست قبل 13 يناير 2027."
+  ],
+  "mistakes": [
+   [
+    [
+     "You finished but it still waits",
+     "أنهيتها لكنها ما زالت تنتظر"
+    ],
+    [
+     "Tell the training manager. Somebody else has to confirm it.",
+     "أخبر مسؤول التدريب. يجب أن يؤكدها شخص آخر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "monthly-provisions",
+  "menu": "jakh_resources.menu_payroll_provision",
+  "article": "payroll",
+  "person": "project_accountant",
+  "related": [
+   "final-settlements",
+   "payroll"
+  ],
+  "purpose": [
+   "Money the company sets aside each month for gratuity and leave not yet taken.",
+   "مال تخصصه الشركة كل شهر للمكافآت والإجازات غير المأخوذة."
+  ],
+  "when": [
+   "Each month, after the payroll is posted.",
+   "كل شهر بعد ترحيل الرواتب."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the months",
+     "شاهد الأشهر"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:kind",
+      "{} is gratuity or leave.",
+      "{} هو مكافأة أو إجازة."
+     ],
+     [
+      "column:owed_total",
+      "This is what the company would owe if everybody left that day.",
+      "هذا ما ستدين به الشركة لو غادر الجميع في ذلك اليوم."
+     ],
+     [
+      "column:movement_total",
+      "This is what is booked for the month.",
+      "هذا ما يُقيّد للشهر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look at one month",
+     "انظر إلى شهر"
+    ],
+    "domain": [
+     [
+      "kind",
+      "=",
+      "gratuity"
+     ]
+    ],
+    "full": true,
+    "height": 2000,
+    "steps": [
+     [
+      "field:owed_total",
+      "Check the total.",
+      "تحقق من المجموع."
+     ],
+     [
+      "field:move_id",
+      "Press here to see the entry in the books.",
+      "اضغط هنا لرؤية القيد في الدفاتر."
+     ],
+     [
+      "css:.o_field_widget[name=line_ids] thead th:nth-child(1)",
+      "Each line is one person.",
+      "كل سطر شخص واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "For November 2026 the sample company set aside AED 1,393,410.62 for gratuity. It was the first month, so the whole sum was booked.",
+   "لنوفمبر 2026 خصصت شركة العينة 1,393,410.62 درهمًا للمكافآت. وكان أول شهر، فقُيّد المبلغ كله."
+  ],
+  "after": [
+   "The next month books only the difference.",
+   "يقيّد الشهر التالي الفرق فقط."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot post it",
+     "لا يمكنك ترحيله"
+    ],
+    [
+     "HR prepares it and another person in Finance posts it.",
+     "تعدّه الموارد البشرية ويرحّله شخص آخر في المالية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "labour-cost-check",
+  "menu": "jakh_resources.menu_payroll_labour_report",
+  "article": "payroll",
+  "person": "project_accountant",
+  "related": [
+   "labour-cost-spread-now",
+   "labour-cost-spread",
+   "payroll"
+  ],
+  "purpose": [
+   "Compares the pay of a month with the labour cost the projects carry.",
+   "يقارن رواتب شهر بتكلفة العمالة التي تتحملها المشاريع."
+  ],
+  "when": [
+   "Each month, before you close it.",
+   "كل شهر قبل إقفاله."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare a month",
+     "قارن شهرًا"
+    ],
+    "fill": [
+     [
+      "field:month",
+      "01/11/2026"
+     ],
+     [
+      "key",
+      "Tab"
+     ]
+    ],
+    "click": [
+     "css:button[name=action_refresh], .o_form_sheet button.btn-primary, .o_form_view button.btn-primary"
+    ],
+    "fillFirst": true,
+    "full": true,
+    "steps": [
+     [
+      "field:month",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "css:.o_form_sheet button.btn-primary, .o_form_view button.btn-primary",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In November 2026 the payroll of the sample company cost AED 2,127,615.62. The projects do not yet carry AED 1,154,575.18 of it.",
+   "كلفت رواتب نوفمبر 2026 في شركة العينة 2,127,615.62 درهمًا. ولا تتحمل المشاريع بعد 1,154,575.18 منها."
+  ],
+  "after": [
+   "Spread the difference with {menu:jakh_resources.menu_labour_trueup}.",
+   "وزّع الفرق عبر {menu:jakh_resources.menu_labour_trueup}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The difference is large",
+     "الفرق كبير"
+    ],
+    [
+     "Hours are missing, or the hourly cost of a person is wrong.",
+     "تنقص ساعات أو تكلفة ساعة شخص خاطئة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "labour-cost-spread-now",
+  "menu": "jakh_resources.menu_labour_trueup",
+  "article": "payroll",
+  "person": "project_accountant",
+  "related": [
+   "labour-cost-check",
+   "labour-cost-spread"
+  ],
+  "purpose": [
+   "Puts the part of the pay that is still missing on the projects, by hours.",
+   "يحمّل الجزء الناقص من الرواتب على المشاريع حسب الساعات."
+  ],
+  "when": [
+   "Each month, after the payroll is posted.",
+   "كل شهر بعد ترحيل الرواتب."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Spread a month",
+     "وزّع شهرًا"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:month",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "css:.modal-body, .o_dialog .o_form_view",
+      "At the bottom you read whether the month is ready.",
+      "في الأسفل تقرأ هل الشهر جاهز."
+     ],
+     [
+      "css:.modal-footer button, .o_dialog footer button",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "December 2026 cannot be spread yet in the sample company, because its payroll is not posted.",
+   "لا يمكن توزيع ديسمبر 2026 بعد في شركة العينة لأن رواتبه غير مرحّلة."
+  ],
+  "after": [
+   "Each work package gets a cost that Finance or a director accepts.",
+   "تحصل كل حزمة عمل على تكلفة تقبلها المالية أو مدير."
+  ],
+  "mistakes": [
+   [
+    [
+     "Nothing happens",
+     "لا يحدث شيء"
+    ],
+    [
+     "The payroll is not posted, or nobody has hours on a project.",
+     "الرواتب غير مرحّلة أو لا أحد لديه ساعات على مشروع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "labour-cost-spread",
+  "menu": "jakh_resources.menu_labour_trueup_line",
+  "article": "payroll",
+  "person": "project_accountant",
+  "related": [
+   "labour-cost-spread-now",
+   "labour-cost-check"
+  ],
+  "purpose": [
+   "What was added to the projects to reach the real pay, line by line.",
+   "ما أُضيف إلى المشاريع لبلوغ الرواتب الفعلية سطرًا بسطر."
+  ],
+  "when": [
+   "When somebody asks why the labour cost rose.",
+   "عندما يسأل شخص لماذا ارتفعت تكلفة العمالة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the lines",
+     "شاهد الأسطر"
+    ],
+    "width": 1700,
+    "click": [
+     "css:.o_group_header .o_group_name"
+    ],
+    "steps": [
+     [
+      "css:.o_group_header .o_group_name",
+      "Press a month to see its lines.",
+      "اضغط شهرًا لرؤية أسطره."
+     ],
+     [
+      "column:hours",
+      "The cost was shared out by these hours.",
+      "وُزعت التكلفة حسب هذه الساعات."
+     ],
+     [
+      "column:amount",
+      "{} is what was added.",
+      "{} هو ما أُضيف."
+     ],
+     [
+      "column:feed_state",
+      "{} shows whether it was accepted.",
+      "{} تبيّن هل قُبلت."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "For November 2026 AED 833,504.44 was spread over 5,784 hours. It holds the first gratuity booking, so it is unusually large.",
+   "لنوفمبر 2026 وُزع 833,504.44 درهمًا على 5,784 ساعة. ويضم أول قيد للمكافآت، فهو كبير على غير العادة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A line is wrong",
+     "سطر خاطئ"
+    ],
+    [
+     "Correct the hours and ask Finance. Lines cannot be changed here.",
+     "صحّح الساعات واسأل المالية. لا يمكن تغيير الأسطر هنا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "training-assignments",
+  "menu": "jakh_resources.menu_training_assignments",
+  "article": "training",
+  "person": "quality_hse",
+  "related": [
+   "courses",
+   "my-training",
+   "assessments"
+  ],
+  "purpose": [
+   "Who has to do which course, until when, and how long it is valid.",
+   "من عليه أي دورة وحتى متى ومدة صلاحيتها."
+  ],
+  "when": [
+   "When people come to a new site, and each month for renewals.",
+   "عندما يأتي أشخاص إلى موقع جديد، وكل شهر للتجديد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See who has to do what",
+     "شاهد من عليه ماذا"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:employee_id",
+      "{} is who has to do it.",
+      "{} هو من عليه إكمالها."
+     ],
+     [
+      "column:due_date",
+      "{} is the last day.",
+      "{} هو آخر يوم."
+     ],
+     [
+      "column:valid_until",
+      "After this day the course has to be done again.",
+      "بعد هذا اليوم يجب إعادة الدورة."
+     ],
+     [
+      "new",
+      "Press {} to give somebody a course.",
+      "اضغط {} لإسناد دورة إلى شخص."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Confirm a course",
+     "أكّد دورة"
+    ],
+    "domain": [
+     [
+      "employee_id.name",
+      "=",
+      "Ravi Kumar"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "css:.o_notebook .nav-item:nth-child(2) button, .o_notebook .nav-item:nth-child(2) a",
+      "Put the attendance list or the test here.",
+      "ضع هنا قائمة الحضور أو الاختبار."
+     ],
+     [
+      "css:.o_statusbar_buttons button:nth-of-type(1)",
+      "Then press {}.",
+      "ثم اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Ravi Kumar has to do the site induction for Palm Crest Villas by 13 January 2027. 25 others too.",
+   "على رافي كومار إكمال تعريف الموقع لفلل بالم كريست قبل 13 يناير 2027. ومعه 25 آخرون."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot confirm",
+     "لا يمكنك التأكيد"
+    ],
+    [
+     "You cannot confirm your own course, and proof is needed.",
+     "لا يمكنك تأكيد دورتك بنفسك، ويلزم إثبات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "courses",
+  "menu": "jakh_resources.menu_training_courses",
+  "article": "training",
+  "person": "quality_hse",
+  "related": [
+   "training-assignments",
+   "assessments"
+  ],
+  "purpose": [
+   "The courses with their text, and how long they are valid.",
+   "الدورات مع نصها ومدة صلاحيتها."
+  ],
+  "when": [
+   "When a rule on site changes, or a new danger appears.",
+   "عندما تتغير قاعدة في الموقع أو يظهر خطر جديد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the courses",
+     "شاهد الدورات"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:name",
+      "{} is the course.",
+      "{} هي الدورة."
+     ],
+     [
+      "column:validity_days",
+      "After so many days it has to be done again.",
+      "بعد هذا العدد من الأيام يجب إعادتها."
+     ],
+     [
+      "new",
+      "Press {} to write one.",
+      "اضغط {} لكتابة واحدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Write a course",
+     "اكتب دورة"
+    ],
+    "domain": [
+     [
+      "name",
+      "like",
+      "Site induction"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:published",
+      "Turn it on when people may get it.",
+      "فعّله عندما يجوز إسنادها."
+     ],
+     [
+      "field:assessment_id",
+      "Choose a test if people must pass one.",
+      "اختر اختبارًا إن كان على الناس اجتيازه."
+     ],
+     [
+      "field:content",
+      "Write what people must know. Short sentences help.",
+      "اكتب ما يجب أن يعرفه الناس. والجمل القصيرة تساعد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The site induction of the sample company is valid for 365 days.",
+   "تعريف الموقع في شركة العينة صالح 365 يومًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "The text cannot be changed",
+     "لا يمكن تغيير النص"
+    ],
+    [
+     "People have the course already. Make a copy for the new text.",
+     "لدى أشخاص هذه الدورة بالفعل. أنشئ نسخة للنص الجديد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "assessments",
+  "menu": "jakh_resources.menu_training_assessments",
+  "article": "training",
+  "person": "quality_hse",
+  "also": [
+   "survey.menu_survey_form"
+  ],
+  "related": [
+   "test-people",
+   "test-questions",
+   "courses"
+  ],
+  "purpose": [
+   "Tests and surveys with their questions.",
+   "الاختبارات والاستبيانات مع أسئلتها."
+  ],
+  "when": [
+   "When people must show that they understood.",
+   "عندما يجب أن يثبت الناس أنهم فهموا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the tests",
+     "شاهد الاختبارات"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Each card is one test, with how many people took it.",
+      "كل بطاقة اختبار واحد مع عدد من أجراه."
+     ],
+     [
+      "new",
+      "Press {} to write one.",
+      "اضغط {} لكتابة واحد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Write a test",
+     "اكتب اختبارًا"
+    ],
+    "domain": [
+     [
+      "title",
+      "like",
+      "Glazing"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:title",
+      "Enter the name.",
+      "أدخل الاسم."
+     ],
+     [
+      "field:question_and_page_ids",
+      "Add the questions. Press one to enter its answers.",
+      "أضف الأسئلة. اضغط سؤالًا لإدخال إجاباته."
+     ],
+     [
+      "css:.o_statusbar_buttons button:nth-of-type(1)",
+      "Press {} to send it to people.",
+      "اضغط {} لإرساله إلى الناس."
+     ],
+     [
+      "css:.o_statusbar_buttons button:nth-of-type(4)",
+      "Press {} to try it yourself.",
+      "اضغط {} لتجربته بنفسك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one test on glazing with one question.",
+   "لدى شركة العينة اختبار واحد عن الزجاج فيه سؤال واحد."
+  ],
+  "after": [
+   "Choose the test in {menu:jakh_resources.menu_training_courses}. Then people must pass it.",
+   "اختر الاختبار في {menu:jakh_resources.menu_training_courses}. فيصبح على الناس اجتيازه."
+  ],
+  "mistakes": [
+   [
+    [
+     "People see no questions",
+     "لا يرى الناس أسئلة"
+    ],
+    [
+     "The test is closed, or has no question yet.",
+     "الاختبار مغلق أو بلا أسئلة بعد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "test-people",
+  "menu": "survey.menu_survey_type_form1",
+  "article": "training",
+  "person": "quality_hse",
+  "related": [
+   "assessments",
+   "test-answers"
+  ],
+  "purpose": [
+   "Who took which test, with the result.",
+   "من أجرى أي اختبار مع النتيجة."
+  ],
+  "when": [
+   "When you check whether everybody has passed.",
+   "عندما تتحقق من اجتياز الجميع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the results",
+     "شاهد النتائج"
+    ],
+    "width": 1700,
+    "click": [
+     "css:.o_group_header .o_group_name"
+    ],
+    "steps": [
+     [
+      "css:.o_group_header .o_group_name",
+      "Press a test to see who took it.",
+      "اضغط اختبارًا لرؤية من أجراه."
+     ],
+     [
+      "column:scoring_percentage",
+      "{} is the result.",
+      "{} هي النتيجة."
+     ],
+     [
+      "column:scoring_success",
+      "The tick means passed.",
+      "العلامة تعني ناجح."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "One person took the glazing test and has 100 percent.",
+   "أجرى شخص واحد اختبار الزجاج وحصل على 100 بالمئة."
+  ],
+  "mistakes": [
+   [
+    [
+     "Somebody started and did not finish",
+     "بدأ شخص ولم يُنهِ"
+    ],
+    [
+     "Look at the status and send the test again.",
+     "انظر إلى الحالة وأرسل الاختبار مرة أخرى."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "test-questions",
+  "menu": "survey.menu_survey_question_form1",
+  "article": "training",
+  "person": "quality_hse",
+  "related": [
+   "assessments",
+   "test-choices"
+  ],
+  "purpose": [
+   "All questions of all tests in one list.",
+   "كل أسئلة كل الاختبارات في قائمة واحدة."
+  ],
+  "when": [
+   "When you look for a question you used before.",
+   "عندما تبحث عن سؤال استخدمته من قبل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a question",
+     "اعثر على سؤال"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a word of the question.",
+      "اكتب كلمة من السؤال."
+     ],
+     [
+      "column:survey_id",
+      "{} shows where it is used.",
+      "{} يبيّن أين يُستخدم."
+     ],
+     [
+      "row:0",
+      "Press the row to see its answers and points.",
+      "اضغط السطر لرؤية إجاباته ونقاطه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company asks what happens before a rejected window is replaced.",
+   "تسأل شركة العينة ماذا يحدث قبل استبدال نافذة مرفوضة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A changed question does not fit old answers",
+     "سؤال معدّل لا يناسب الإجابات القديمة"
+    ],
+    [
+     "Write a new question when people have answered already.",
+     "اكتب سؤالًا جديدًا إذا أجاب الناس بالفعل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "test-choices",
+  "menu": "survey.menu_survey_label_form1",
+  "article": "training",
+  "person": "quality_hse",
+  "related": [
+   "test-questions",
+   "assessments"
+  ],
+  "purpose": [
+   "The answers people can choose from, for all questions.",
+   "الإجابات التي يمكن للناس الاختيار منها لكل الأسئلة."
+  ],
+  "when": [
+   "When you correct the wording of an answer.",
+   "عندما تصحح صياغة إجابة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the answers",
+     "شاهد الإجابات"
+    ],
+    "width": 1500,
+    "click": [
+     "css:.o_group_header .o_group_name"
+    ],
+    "steps": [
+     [
+      "css:.o_group_header .o_group_name",
+      "Press a question to see its answers.",
+      "اضغط سؤالًا لرؤية إجاباته."
+     ],
+     [
+      "column:value",
+      "{} is what people read.",
+      "{} هي ما يقرؤه الناس."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The question of the sample company has two answers.",
+   "لسؤال شركة العينة إجابتان."
+  ],
+  "mistakes": [
+   [
+    [
+     "The right answer is not clear",
+     "الإجابة الصحيحة غير واضحة"
+    ],
+    [
+     "Open the question and tick which answer is right.",
+     "افتح السؤال وضع علامة على الإجابة الصحيحة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "test-answers",
+  "menu": "survey.menu_survey_response_line_form",
+  "article": "training",
+  "person": "quality_hse",
+  "related": [
+   "test-people",
+   "assessments"
+  ],
+  "purpose": [
+   "Each single answer that people gave.",
+   "كل إجابة أعطاها الناس."
+  ],
+  "when": [
+   "When many people get the same question wrong.",
+   "عندما يخطئ كثيرون في السؤال نفسه."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the answers",
+     "شاهد الإجابات"
+    ],
+    "width": 1600,
+    "click": [
+     "css:.o_group_header .o_group_name"
+    ],
+    "steps": [
+     [
+      "css:.o_group_header .o_group_name",
+      "Press a test to see the answers.",
+      "اضغط اختبارًا لرؤية الإجابات."
+     ],
+     [
+      "column:question_id",
+      "{} is what was asked.",
+      "{} هو ما سُئل."
+     ],
+     [
+      "column:skipped",
+      "The tick means that no answer was given.",
+      "العلامة تعني أنه لم تُعطَ إجابة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "One answer stands here so far, from the glazing test.",
+   "توجد هنا إجابة واحدة حتى الآن من اختبار الزجاج."
+  ],
+  "mistakes": [
+   [
+    [
+     "You want to change an answer",
+     "تريد تغيير إجابة"
+    ],
+    [
+     "Do not. Ask the person to take the test again.",
+     "لا تفعل. اطلب من الشخص إعادة الاختبار."
+    ]
+   ]
+  ]
+ }
+]

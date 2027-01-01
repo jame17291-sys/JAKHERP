@@ -50,7 +50,7 @@ const pick = (value, language) => Array.isArray(value) ? value[language === 'ar'
 const find = ({mark, reveal, manual}) => {
     const visible = node => node && node.getClientRects().length && getComputedStyle(node).visibility !== 'hidden';
     const dialogs = [...document.querySelectorAll('.modal .modal-content')].filter(visible);
-    const root = dialogs.at(-1) || document.querySelector('.o_action_manager');
+    const root = dialogs.at(-1) || document.querySelector('.o_action_manager') || document.body;
     const all = selector => [...root.querySelectorAll(selector)].filter(visible);
     const text = node => (node?.innerText || node?.title || node?.getAttribute?.('aria-label') || node?.dataset?.tooltip || node?.placeholder || '')
         .replace(/\s+/g, ' ').replace(/[\s?]*$/, '').trim();
@@ -115,6 +115,14 @@ async function signIn(browser, base, person, language) {
     await page.fill('input[name=password]', password);
     await page.click('form.oe_login_form button[type=submit]');
     await page.waitForSelector('.o_main_navbar, .o_web_client', {timeout: 60000});
+    // The screen for the gate signs the person out; keep the way back in for the next picture.
+    page.again = async () => {
+        await page.goto(base + '/web/login');
+        await page.fill('input[name=login]', person === 'admin' ? person : 'view-as.' + person);
+        await page.fill('input[name=password]', password);
+        await page.click('form.oe_login_form button[type=submit]');
+        await page.waitForSelector('.o_main_navbar, .o_web_client', {timeout: 60000});
+    };
     const menus = await page.evaluate(async () => (await fetch('/web/webclient/load_menus')).json());
     const paths = {};
     const walk = (id, names) => { const row = menus[id]; if (!row) return;
@@ -148,6 +156,7 @@ async function press(page, mark) {
 
 /* Opens what a picture or a clip starts from: a list, a new record or the first record of a search. */
 async function open(page, base, task, shot) {
+    if (page.signedOut) { await page.again(); page.signedOut = false; }
     let record = '';
     if (shot.domain) {
         const ids = await page.evaluate(async ([model, domain, order]) => {
@@ -161,7 +170,8 @@ async function open(page, base, task, shot) {
     // A list has many columns: a wider window shows them without scrolling sideways.
     if (manual) await page.setViewportSize({width: shot.width || (shot.domain || shot.new || shot.captions ? view.width : 1500), height: shot.height || view.height});
     await page.goto(`${base}/odoo/action-${shot.action || task.action}${shot.new ? '/new' : record}`);
-    await page.waitForSelector('.o_action_manager .o_view_controller, .o_action_manager > .o_action > *, .modal .o_form_view', {timeout: 30000});
+    await page.waitForSelector('.o_action_manager .o_view_controller, .o_action_manager > .o_action > *, .modal .o_form_view, .o_hr_attendance_kiosk_mode, .o_hr_attendance_kiosk_mode_container', {timeout: 30000});
+    page.signedOut = await page.locator('.o_hr_attendance_kiosk_mode, .o_hr_attendance_kiosk_mode_container').count() > 0;
     await settle(page);
 }
 
@@ -216,7 +226,7 @@ async function shoot(page, base, task, number, shot, language, first, results) {
         layer.id = 'jakh-marks';
         layer.style.cssText = 'position:fixed;inset:0;z-index:99999;pointer-events:none;direction:ltr';
         const dialog = [...document.querySelectorAll('.modal .modal-content')].filter(node => node.getClientRects().length).at(-1);
-        const area = (dialog || document.querySelector(full ? 'body' : '.o_action_manager')).getBoundingClientRect();
+        const area = (dialog || document.querySelector(full ? 'body' : '.o_action_manager') || document.body).getBoundingClientRect();
         const used = [];
         for (const spot of spots) {
             const frame = document.createElement('div');

@@ -10519,6 +10519,3152 @@
   }
  },
  {
+  "key": "people-home",
+  "file": "people",
+  "menus": [
+   "jakh_core.menu_area_people"
+  ],
+  "article": "people",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "People & HR",
+   "path": [
+    "People & HR"
+   ],
+   "purpose": "The front page for people, leave, attendance and pay. It shows cards for the screens you may open."
+  },
+  "ar": {
+   "title": "الأفراد والموارد البشرية",
+   "path": [
+    "الأفراد والموارد البشرية"
+   ],
+   "purpose": "الصفحة الأولى للموظفين والإجازات والحضور والرواتب. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  }
+ },
+ {
+  "key": "employees",
+  "file": "people",
+  "menus": [
+   "hr.menu_hr_employee_payroll"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Management",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Management"
+   ],
+   "purpose": "The page of every person: work, contract, papers, pay facts and skills."
+  },
+  "ar": {
+   "title": "الإدارة",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "الإدارة"
+   ],
+   "purpose": "صفحة كل شخص: العمل والعقد والأوراق وبيانات الأجر والمهارات."
+  }
+ },
+ {
+  "key": "staff-directory",
+  "file": "people",
+  "menus": [
+   "hr.menu_hr_employee"
+  ],
+  "article": "people",
+  "who": [
+   "production_manager",
+   "director",
+   "hr_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Directory",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Directory"
+   ],
+   "purpose": "A short page for each colleague with phone, email and position."
+  },
+  "ar": {
+   "title": "الدليل",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "الدليل"
+   ],
+   "purpose": "صفحة قصيرة لكل زميل فيها الهاتف والبريد والوظيفة."
+  }
+ },
+ {
+  "key": "departments",
+  "file": "people",
+  "menus": [
+   "hr.menu_hr_department_kanban"
+  ],
+  "article": "people",
+  "who": [
+   "director",
+   "hr_manager",
+   "cfo"
+  ],
+  "en": {
+   "title": "Departments",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Departments"
+   ],
+   "purpose": "The departments with their head."
+  },
+  "ar": {
+   "title": "الأقسام",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "الأقسام"
+   ],
+   "purpose": "الأقسام مع رئيس كل منها."
+  }
+ },
+ {
+  "key": "certificates",
+  "file": "people",
+  "menus": [
+   "hr_skills.hr_certification_menu"
+  ],
+  "article": "training",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Certifications",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Learning",
+    "Certifications"
+   ],
+   "purpose": "Certificates of your people with their last day, such as a crane licence."
+  },
+  "ar": {
+   "title": "الشهادات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "التعلم",
+    "الشهادات"
+   ],
+   "purpose": "شهادات موظفيك مع آخر يوم لها، مثل رخصة رافعة."
+  }
+ },
+ {
+  "key": "training-records",
+  "file": "people",
+  "menus": [
+   "hr_skills.menu_learnings_training_attendances"
+  ],
+  "article": "training",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Training attendances",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Learning",
+    "Training attendances"
+   ],
+   "purpose": "Courses that your people took, with day and hours."
+  },
+  "ar": {
+   "title": "حضور التدريب",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "التعلم",
+    "حضور التدريب"
+   ],
+   "purpose": "الدورات التي حضرها موظفوك مع اليوم والساعات."
+  }
+ },
+ {
+  "key": "skills-report",
+  "file": "people",
+  "menus": [
+   "hr_skills.hr_employee_skill_inventory_report_menu"
+  ],
+  "article": "training",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Skills inventory",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Reporting",
+    "Skills inventory"
+   ],
+   "purpose": "Shows who can do what, and how well."
+  },
+  "ar": {
+   "title": "قائمة المهارات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "إعداد التقارير",
+    "قائمة المهارات"
+   ],
+   "purpose": "يبيّن من يستطيع فعل ماذا وبأي مستوى."
+  }
+ },
+ {
+  "key": "employee-settings",
+  "file": "people",
+  "menus": [
+   "hr.hr_menu_configuration"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Settings",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Configuration",
+    "Settings"
+   ],
+   "purpose": "Turns optional parts of the employee pages on or off for the whole company."
+  },
+  "ar": {
+   "title": "الإعدادات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "التهيئة",
+    "الإعدادات"
+   ],
+   "purpose": "يفعّل أجزاء اختيارية من صفحات الموظفين أو يوقفها للشركة كلها."
+  }
+ },
+ {
+  "key": "joining-plans",
+  "file": "people",
+  "menus": [
+   "hr.menu_config_plan_plan"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Onboarding / offboarding",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Configuration",
+    "Employee",
+    "Onboarding / offboarding"
+   ],
+   "purpose": "Ready lists of steps for a new person, or for one who leaves."
+  },
+  "ar": {
+   "title": "استقبال الموظفين / إنهاء خدماتهم",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "التهيئة",
+    "الموظف",
+    "استقبال الموظفين / إنهاء خدماتهم"
+   ],
+   "purpose": "قوائم خطوات جاهزة لموظف جديد أو لمن يغادر."
+  }
+ },
+ {
+  "key": "employee-kinds",
+  "file": "people",
+  "menus": [
+   "hr.menu_view_hr_contract_type",
+   "hr_recruitment.menu_hr_recruitment_contract_type"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Employee types",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Configuration",
+    "Employee",
+    "Employee types"
+   ],
+   "purpose": "The kinds of employment, such as employee or trainee."
+  },
+  "ar": {
+   "title": "أنواع الموظفين",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "التهيئة",
+    "الموظف",
+    "أنواع الموظفين"
+   ],
+   "purpose": "أنواع التوظيف، مثل موظف أو متدرب."
+  }
+ },
+ {
+  "key": "work-places",
+  "file": "people",
+  "menus": [
+   "hr.menu_hr_work_location_tree"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Work locations",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Configuration",
+    "Employee",
+    "Work locations"
+   ],
+   "purpose": "The places where people usually work."
+  },
+  "ar": {
+   "title": "مواقع العمل",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "التهيئة",
+    "الموظف",
+    "مواقع العمل"
+   ],
+   "purpose": "الأماكن التي يعمل فيها الناس عادة."
+  }
+ },
+ {
+  "key": "leaving-reasons",
+  "file": "people",
+  "menus": [
+   "hr.menu_hr_departure_reason_tree"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Departure reasons",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Configuration",
+    "Employee",
+    "Departure reasons"
+   ],
+   "purpose": "The reasons you choose when somebody leaves."
+  },
+  "ar": {
+   "title": "أسباب المغادرة",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "التهيئة",
+    "الموظف",
+    "أسباب المغادرة"
+   ],
+   "purpose": "الأسباب التي تختارها عندما يغادر شخص."
+  }
+ },
+ {
+  "key": "skill-types",
+  "file": "people",
+  "menus": [
+   "hr_skills.hr_skill_type_menu",
+   "hr_recruitment_skills.hr_recruitment_skill_type_menu"
+  ],
+  "article": "training",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Skill types",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Configuration",
+    "Employee",
+    "Skill types"
+   ],
+   "purpose": "Groups of skills with their levels, such as languages or machine licences."
+  },
+  "ar": {
+   "title": "أنواع المهارات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "التهيئة",
+    "الموظف",
+    "أنواع المهارات"
+   ],
+   "purpose": "مجموعات المهارات مع مستوياتها، مثل اللغات أو رخص المعدات."
+  }
+ },
+ {
+  "key": "working-hours",
+  "file": "people",
+  "menus": [
+   "hr.menu_resource_calendar_view"
+  ],
+  "article": "labour",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Working schedules",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Configuration",
+    "Time management",
+    "Working schedules"
+   ],
+   "purpose": "The normal working hours, day by day."
+  },
+  "ar": {
+   "title": "جداول العمل",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "التهيئة",
+    "إدارة الوقت",
+    "جداول العمل"
+   ],
+   "purpose": "ساعات العمل العادية يومًا بيوم."
+  }
+ },
+ {
+  "key": "time-kinds",
+  "file": "people",
+  "menus": [
+   "hr_work_entry.menu_hr_work_entry_type_view_employee",
+   "hr_attendance.menu_hr_attendance_work_entry_type"
+  ],
+  "article": "labour",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Time types",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Configuration",
+    "Time management",
+    "Time types"
+   ],
+   "purpose": "All kinds of time: normal work, extra hours, annual leave, sick leave and others."
+  },
+  "ar": {
+   "title": "أنواع الوقت",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "التهيئة",
+    "إدارة الوقت",
+    "أنواع الوقت"
+   ],
+   "purpose": "كل أنواع الوقت: العمل العادي والساعات الإضافية والإجازة السنوية والمرضية وغيرها."
+  }
+ },
+ {
+  "key": "job-positions",
+  "file": "people",
+  "menus": [
+   "hr.menu_view_hr_job"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Job positions",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Configuration",
+    "Recruitment",
+    "Job positions"
+   ],
+   "purpose": "The positions in the company, with the people wanted for each."
+  },
+  "ar": {
+   "title": "المناصب الوظيفية",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "التهيئة",
+    "التوظيف",
+    "المناصب الوظيفية"
+   ],
+   "purpose": "الوظائف في الشركة مع العدد المطلوب لكل منها."
+  }
+ },
+ {
+  "key": "contract-templates",
+  "file": "people",
+  "menus": [
+   "hr.menu_hr_employee_contract_templates"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Contract templates",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Configuration",
+    "Recruitment",
+    "Contract templates"
+   ],
+   "purpose": "Ready contract facts for people with the same conditions."
+  },
+  "ar": {
+   "title": "قوالب العقود",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "التهيئة",
+    "التوظيف",
+    "قوالب العقود"
+   ],
+   "purpose": "بيانات عقد جاهزة لأشخاص بالشروط نفسها."
+  }
+ },
+ {
+  "key": "badges",
+  "file": "people",
+  "menus": [
+   "hr_gamification.gamification_badge_menu_hr"
+  ],
+  "article": "people-care",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Badges",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Configuration",
+    "Challenges",
+    "Badges"
+   ],
+   "purpose": "Small awards that colleagues can give each other."
+  },
+  "ar": {
+   "title": "الشارات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "التهيئة",
+    "التحديات",
+    "الشارات"
+   ],
+   "purpose": "أوسمة صغيرة يمنحها الزملاء بعضهم لبعض."
+  }
+ },
+ {
+  "key": "challenges",
+  "file": "people",
+  "menus": [
+   "hr_gamification.gamification_challenge_menu_hr"
+  ],
+  "article": "people-care",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Challenges",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Configuration",
+    "Challenges",
+    "Challenges"
+   ],
+   "purpose": "A goal for a group with a badge at the end, such as finishing a course."
+  },
+  "ar": {
+   "title": "التحديات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "التهيئة",
+    "التحديات",
+    "التحديات"
+   ],
+   "purpose": "هدف لمجموعة مع وسام في النهاية، مثل إنهاء دورة."
+  }
+ },
+ {
+  "key": "goals",
+  "file": "people",
+  "menus": [
+   "hr_gamification.gamification_goal_menu_hr"
+  ],
+  "article": "people-care",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Goals history",
+   "path": [
+    "People & HR",
+    "Employees",
+    "Configuration",
+    "Challenges",
+    "Goals history"
+   ],
+   "purpose": "How far each person has come in the challenges."
+  },
+  "ar": {
+   "title": "سجل الأهداف",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الموظفون",
+    "التهيئة",
+    "التحديات",
+    "سجل الأهداف"
+   ],
+   "purpose": "إلى أين وصل كل شخص في التحديات."
+  }
+ },
+ {
+  "key": "hiring-board",
+  "file": "people",
+  "menus": [
+   "hr_recruitment.menu_hr_job_position"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "By job positions",
+   "path": [
+    "People & HR",
+    "Recruitment",
+    "Applications",
+    "By job positions"
+   ],
+   "purpose": "The open positions with the number of applications for each."
+  },
+  "ar": {
+   "title": "حسب مناصب العمل",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التوظيف",
+    "التطبيقات",
+    "حسب مناصب العمل"
+   ],
+   "purpose": "الوظائف المفتوحة مع عدد الطلبات لكل منها."
+  }
+ },
+ {
+  "key": "talent-pools",
+  "file": "people",
+  "menus": [
+   "hr_recruitment.menu_hr_talent_pools"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "By talent pools",
+   "path": [
+    "People & HR",
+    "Recruitment",
+    "Applications",
+    "By talent pools"
+   ],
+   "purpose": "Good applicants that you keep for later."
+  },
+  "ar": {
+   "title": "حسب مجموعات المواهب",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التوظيف",
+    "التطبيقات",
+    "حسب مجموعات المواهب"
+   ],
+   "purpose": "متقدمون جيدون تحتفظ بهم لوقت لاحق."
+  }
+ },
+ {
+  "key": "applicants",
+  "file": "people",
+  "menus": [
+   "hr_recruitment.menu_crm_case_categ_all_app"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "All applications",
+   "path": [
+    "People & HR",
+    "Recruitment",
+    "Applications",
+    "All applications"
+   ],
+   "purpose": "All applications with their stage."
+  },
+  "ar": {
+   "title": "كافة طلبات التقديم",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التوظيف",
+    "التطبيقات",
+    "كافة طلبات التقديم"
+   ],
+   "purpose": "كل طلبات التوظيف مع مراحلها."
+  }
+ },
+ {
+  "key": "hiring-report",
+  "file": "people",
+  "menus": [
+   "hr_recruitment.hr_applicant_report_menu"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Recruitment analysis",
+   "path": [
+    "People & HR",
+    "Recruitment",
+    "Reporting",
+    "Recruitment analysis"
+   ],
+   "purpose": "Counts applications by month, position and stage."
+  },
+  "ar": {
+   "title": "تحليل التوظيف",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التوظيف",
+    "إعداد التقارير",
+    "تحليل التوظيف"
+   ],
+   "purpose": "يعدّ الطلبات حسب الشهر والوظيفة والمرحلة."
+  }
+ },
+ {
+  "key": "hiring-settings",
+  "file": "people",
+  "menus": [
+   "hr_recruitment.menu_hr_recruitment_global_settings"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Settings",
+   "path": [
+    "People & HR",
+    "Recruitment",
+    "Configuration",
+    "Settings"
+   ],
+   "purpose": "Turns optional parts of hiring on or off."
+  },
+  "ar": {
+   "title": "الإعدادات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التوظيف",
+    "التهيئة",
+    "الإعدادات"
+   ],
+   "purpose": "يفعّل أجزاء اختيارية من التوظيف أو يوقفها."
+  }
+ },
+ {
+  "key": "job-tags",
+  "file": "people",
+  "menus": [
+   "hr_recruitment.menu_hr_job_tag_menu"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Job tags",
+   "path": [
+    "People & HR",
+    "Recruitment",
+    "Configuration",
+    "Job positions",
+    "Job tags"
+   ],
+   "purpose": "Short words on positions, to group them."
+  },
+  "ar": {
+   "title": "وسوم الوظائف",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التوظيف",
+    "التهيئة",
+    "المناصب الوظيفية",
+    "وسوم الوظائف"
+   ],
+   "purpose": "كلمات قصيرة على الوظائف لتجميعها."
+  }
+ },
+ {
+  "key": "school-levels",
+  "file": "people",
+  "menus": [
+   "hr_recruitment.menu_hr_recruitment_degree"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Degrees",
+   "path": [
+    "People & HR",
+    "Recruitment",
+    "Configuration",
+    "Applications",
+    "Degrees"
+   ],
+   "purpose": "The school levels you choose on applications."
+  },
+  "ar": {
+   "title": "الشهادات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التوظيف",
+    "التهيئة",
+    "التطبيقات",
+    "الشهادات"
+   ],
+   "purpose": "المستويات الدراسية التي تختارها في الطلبات."
+  }
+ },
+ {
+  "key": "refuse-reasons",
+  "file": "people",
+  "menus": [
+   "hr_recruitment.menu_hr_applicant_refuse_reason"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Refuse reasons",
+   "path": [
+    "People & HR",
+    "Recruitment",
+    "Configuration",
+    "Applications",
+    "Refuse reasons"
+   ],
+   "purpose": "The reasons you choose when you refuse an application."
+  },
+  "ar": {
+   "title": "أسباب الرفض",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التوظيف",
+    "التهيئة",
+    "التطبيقات",
+    "أسباب الرفض"
+   ],
+   "purpose": "الأسباب التي تختارها عند رفض طلب."
+  }
+ },
+ {
+  "key": "applicant-tags",
+  "file": "people",
+  "menus": [
+   "hr_recruitment.hr_applicant_category_menu"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Tags",
+   "path": [
+    "People & HR",
+    "Recruitment",
+    "Configuration",
+    "Applications",
+    "Tags"
+   ],
+   "purpose": "Short words on applications to find them again."
+  },
+  "ar": {
+   "title": "علامات التصنيف",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التوظيف",
+    "التهيئة",
+    "التطبيقات",
+    "علامات التصنيف"
+   ],
+   "purpose": "كلمات قصيرة على الطلبات للعثور عليها."
+  }
+ },
+ {
+  "key": "hiring-departments",
+  "file": "people",
+  "menus": [
+   "hr_recruitment.menu_hr_department"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Departments",
+   "path": [
+    "People & HR",
+    "Recruitment",
+    "Configuration",
+    "Employees",
+    "Departments"
+   ],
+   "purpose": "The same departments as in the employee menu, as a list."
+  },
+  "ar": {
+   "title": "الأقسام",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التوظيف",
+    "التهيئة",
+    "الموظفون",
+    "الأقسام"
+   ],
+   "purpose": "الأقسام نفسها كما في قائمة الموظفين، كقائمة."
+  }
+ },
+ {
+  "key": "applicant-activity-types",
+  "file": "people",
+  "menus": [
+   "hr_recruitment.hr_recruitment_menu_config_activity_type"
+  ],
+  "article": "communication",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Activity types",
+   "path": [
+    "People & HR",
+    "Recruitment",
+    "Configuration",
+    "Activities",
+    "Activity types"
+   ],
+   "purpose": "The kinds of reminder for hiring, such as a call or an interview."
+  },
+  "ar": {
+   "title": "أنواع الأنشطة",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التوظيف",
+    "التهيئة",
+    "الأنشطة",
+    "أنواع الأنشطة"
+   ],
+   "purpose": "أنواع التذكير للتوظيف، مثل مكالمة أو مقابلة."
+  }
+ },
+ {
+  "key": "applicant-activity-plans",
+  "file": "people",
+  "menus": [
+   "hr_recruitment.hr_recruitment_menu_config_activity_plan"
+  ],
+  "article": "communication",
+  "who": [],
+  "en": {
+   "title": "Activity plans",
+   "path": [
+    "People & HR",
+    "Recruitment",
+    "Configuration",
+    "Activities",
+    "Activity plans"
+   ],
+   "purpose": "Ready lists of steps for an application."
+  },
+  "ar": {
+   "title": "خطط النشاط",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التوظيف",
+    "التهيئة",
+    "الأنشطة",
+    "خطط النشاط"
+   ],
+   "purpose": "قوائم خطوات جاهزة لطلب توظيف."
+  }
+ },
+ {
+  "key": "job-boards",
+  "file": "people",
+  "menus": [
+   "hr_recruitment.menu_hr_recruitment_emails"
+  ],
+  "article": "people",
+  "who": [],
+  "en": {
+   "title": "Emails",
+   "path": [
+    "People & HR",
+    "Recruitment",
+    "Configuration",
+    "Job boards",
+    "Emails"
+   ],
+   "purpose": "The email addresses of job websites, so that their mails become applications with the right name."
+  },
+  "ar": {
+   "title": "عناوين البريد الإلكتروني",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التوظيف",
+    "التهيئة",
+    "مواقع التوظيف",
+    "عناوين البريد الإلكتروني"
+   ],
+   "purpose": "عناوين بريد مواقع التوظيف حتى تصبح رسائلها طلبات بالاسم الصحيح."
+  }
+ },
+ {
+  "key": "employee-reviews",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_employee_review"
+  ],
+  "article": "people-care",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Employee reviews",
+   "path": [
+    "People & HR",
+    "Employee reviews"
+   ],
+   "purpose": "Talks with your people about their work, with the result and the next goals."
+  },
+  "ar": {
+   "title": "تقييمات الموظفين",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "تقييمات الموظفين"
+   ],
+   "purpose": "مقابلات مع موظفيك عن عملهم مع النتيجة والأهداف التالية."
+  }
+ },
+ {
+  "key": "trial-reviews",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_probation_due"
+  ],
+  "article": "people-care",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Probation reviews due",
+   "path": [
+    "People & HR",
+    "Probation reviews due"
+   ],
+   "purpose": "People whose trial period ends soon and who have no review yet."
+  },
+  "ar": {
+   "title": "تقييمات فترة التجربة المستحقة",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "تقييمات فترة التجربة المستحقة"
+   ],
+   "purpose": "أشخاص تنتهي فترة تجربتهم قريبًا ولا تقييم لهم بعد."
+  }
+ },
+ {
+  "key": "health-insurance",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_health_insurance"
+  ],
+  "article": "people-care",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Health insurance",
+   "path": [
+    "People & HR",
+    "Health insurance"
+   ],
+   "purpose": "The health cover of each person, with its last day."
+  },
+  "ar": {
+   "title": "التأمين الصحي",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التأمين الصحي"
+   ],
+   "purpose": "التغطية الصحية لكل شخص مع آخر يوم لها."
+  }
+ },
+ {
+  "key": "my-days-off",
+  "file": "people",
+  "menus": [
+   "hr_holidays.hr_leave_menu_new_request"
+  ],
+  "article": "people",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Days off",
+   "path": [
+    "People & HR",
+    "Time Off",
+    "My time",
+    "Days off"
+   ],
+   "purpose": "Your own leave: how many days you have, and your requests."
+  },
+  "ar": {
+   "title": "أيام الإجازة",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "وقتي",
+    "أيام الإجازة"
+   ],
+   "purpose": "إجازاتك: كم يومًا لديك وطلباتك."
+  }
+ },
+ {
+  "key": "my-leave-days",
+  "file": "people",
+  "menus": [
+   "hr_holidays.menu_open_allocation"
+  ],
+  "article": "people",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Requests",
+   "path": [
+    "People & HR",
+    "Time Off",
+    "My time",
+    "Requests"
+   ],
+   "purpose": "The leave days you were given, and your requests for more."
+  },
+  "ar": {
+   "title": "الطلبات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "وقتي",
+    "الطلبات"
+   ],
+   "purpose": "أيام الإجازة التي مُنحت لك وطلباتك للمزيد."
+  }
+ },
+ {
+  "key": "leave-overview",
+  "file": "people",
+  "menus": [
+   "hr_holidays.menu_hr_holidays_dashboard"
+  ],
+  "article": "people",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Overview",
+   "path": [
+    "People & HR",
+    "Time Off",
+    "Overview"
+   ],
+   "purpose": "A calendar with the leave of your colleagues."
+  },
+  "ar": {
+   "title": "نظرة عامة",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "نظرة عامة"
+   ],
+   "purpose": "تقويم فيه إجازات زملائك."
+  }
+ },
+ {
+  "key": "leave-requests",
+  "file": "people",
+  "menus": [
+   "hr_holidays.menu_open_department_leave_approve"
+  ],
+  "article": "people",
+  "who": [
+   "commercial_manager",
+   "quality_hse",
+   "director",
+   "hr_manager",
+   "purchase_manager",
+   "plant_manager",
+   "cfo"
+  ],
+  "en": {
+   "title": "Time off",
+   "path": [
+    "People & HR",
+    "Time Off",
+    "Management",
+    "Time off"
+   ],
+   "purpose": "The leave requests that wait for you."
+  },
+  "ar": {
+   "title": "الإجازات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "الإدارة",
+    "الإجازات"
+   ],
+   "purpose": "طلبات الإجازة التي تنتظرك."
+  }
+ },
+ {
+  "key": "leave-days-given",
+  "file": "people",
+  "menus": [
+   "hr_holidays.hr_holidays_menu_manager_approve_allocations"
+  ],
+  "article": "people",
+  "who": [
+   "commercial_manager",
+   "quality_hse",
+   "director",
+   "hr_manager",
+   "purchase_manager",
+   "plant_manager",
+   "cfo"
+  ],
+  "en": {
+   "title": "Allocations",
+   "path": [
+    "People & HR",
+    "Time Off",
+    "Management",
+    "Allocations"
+   ],
+   "purpose": "Gives people their leave days."
+  },
+  "ar": {
+   "title": "المخصصات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "الإدارة",
+    "المخصصات"
+   ],
+   "purpose": "تمنح الأشخاص أيام إجازاتهم."
+  }
+ },
+ {
+  "key": "leave-by-person",
+  "file": "people",
+  "menus": [
+   "hr_holidays.menu_hr_available_holidays_report_tree"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "by employee",
+   "path": [
+    "People & HR",
+    "Time Off",
+    "Reporting",
+    "by employee"
+   ],
+   "purpose": "Compares how much leave each person took."
+  },
+  "ar": {
+   "title": "حسب الموظف",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "إعداد التقارير",
+    "حسب الموظف"
+   ],
+   "purpose": "يقارن كم إجازة أخذ كل شخص."
+  }
+ },
+ {
+  "key": "leave-by-kind",
+  "file": "people",
+  "menus": [
+   "hr_holidays.menu_hr_holidays_summary_all"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "by type",
+   "path": [
+    "People & HR",
+    "Time Off",
+    "Reporting",
+    "by type"
+   ],
+   "purpose": "Shows for each kind of leave the days given, taken and left."
+  },
+  "ar": {
+   "title": "حسب النوع",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "إعداد التقارير",
+    "حسب النوع"
+   ],
+   "purpose": "يبيّن لكل نوع إجازة الأيام الممنوحة والمأخوذة والمتبقية."
+  }
+ },
+ {
+  "key": "leave-balance",
+  "file": "people",
+  "menus": [
+   "hr_holidays.menu_hr_holidays_balance"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Balance",
+   "path": [
+    "People & HR",
+    "Time Off",
+    "Reporting",
+    "Balance"
+   ],
+   "purpose": "Shows for each person the days taken, left and planned."
+  },
+  "ar": {
+   "title": "الرصيد",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "إعداد التقارير",
+    "الرصيد"
+   ],
+   "purpose": "يبيّن لكل شخص الأيام المأخوذة والمتبقية والمخططة."
+  }
+ },
+ {
+  "key": "leave-kinds",
+  "file": "people",
+  "menus": [
+   "hr_holidays.hr_holidays_status_menu_configuration"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Time types",
+   "path": [
+    "People & HR",
+    "Time Off",
+    "Configuration",
+    "Time types"
+   ],
+   "purpose": "The kinds of leave people can choose, with the rules for each."
+  },
+  "ar": {
+   "title": "أنواع الوقت",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "التهيئة",
+    "أنواع الوقت"
+   ],
+   "purpose": "أنواع الإجازة التي يمكن اختيارها مع قواعد كل منها."
+  }
+ },
+ {
+  "key": "leave-growth",
+  "file": "people",
+  "menus": [
+   "hr_holidays.hr_holidays_accrual_menu_configuration"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Accrual plans",
+   "path": [
+    "People & HR",
+    "Time Off",
+    "Configuration",
+    "Accrual plans"
+   ],
+   "purpose": "Plans by which leave days grow with time."
+  },
+  "ar": {
+   "title": "خطط الاستحقاق",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "التهيئة",
+    "خطط الاستحقاق"
+   ],
+   "purpose": "خطط تزيد بها أيام الإجازة مع الوقت."
+  }
+ },
+ {
+  "key": "company-holidays",
+  "file": "people",
+  "menus": [
+   "hr_holidays.hr_holidays_public_time_off_menu_configuration"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Company holidays",
+   "path": [
+    "People & HR",
+    "Time Off",
+    "Configuration",
+    "Company holidays"
+   ],
+   "purpose": "The days on which the company is closed."
+  },
+  "ar": {
+   "title": "عطلات الشركة",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "التهيئة",
+    "عطلات الشركة"
+   ],
+   "purpose": "الأيام التي تُغلق فيها الشركة."
+  }
+ },
+ {
+  "key": "must-work-days",
+  "file": "people",
+  "menus": [
+   "hr_holidays.hr_holidays_mandatory_day_menu_configuration"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Mandatory days",
+   "path": [
+    "People & HR",
+    "Time Off",
+    "Configuration",
+    "Mandatory days"
+   ],
+   "purpose": "Days on which everybody is needed and nobody should take leave."
+  },
+  "ar": {
+   "title": "أيام إلزامية",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "التهيئة",
+    "أيام إلزامية"
+   ],
+   "purpose": "أيام يُحتاج فيها إلى الجميع ولا ينبغي أن يأخذ أحد إجازة."
+  }
+ },
+ {
+  "key": "time-rules",
+  "file": "people",
+  "menus": [
+   "hr_holidays.menu_hr_holidays_time_rules",
+   "hr_attendance.menu_hr_attendance_time_rules"
+  ],
+  "article": "labour",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Automatic rules",
+   "path": [
+    "People & HR",
+    "Time Off",
+    "Configuration",
+    "Automatic rules"
+   ],
+   "purpose": "Rules that turn hours into extra hours, night hours or work on a day off."
+  },
+  "ar": {
+   "title": "القواعد التلقائية",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الإجازات",
+    "التهيئة",
+    "القواعد التلقائية"
+   ],
+   "purpose": "قواعد تحوّل الساعات إلى ساعات إضافية أو ليلية أو عمل في يوم راحة."
+  }
+ },
+ {
+  "key": "my-attendance",
+  "file": "people",
+  "menus": [
+   "hr_attendance.menu_hr_attendance_my_attendances"
+  ],
+  "article": "labour",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "My attendances",
+   "path": [
+    "People & HR",
+    "Attendance",
+    "My attendances"
+   ],
+   "purpose": "Your own hours, day by day."
+  },
+  "ar": {
+   "title": "حضوري",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الحضور",
+    "حضوري"
+   ],
+   "purpose": "ساعاتك يومًا بيوم."
+  }
+ },
+ {
+  "key": "attendance-overview",
+  "file": "people",
+  "menus": [
+   "hr_attendance.menu_hr_attendance_view_dashboard"
+  ],
+  "article": "labour",
+  "who": [
+   "timekeeper",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Dashboard",
+   "path": [
+    "People & HR",
+    "Attendance",
+    "Management",
+    "Dashboard"
+   ],
+   "purpose": "All times at work, by month and person."
+  },
+  "ar": {
+   "title": "لوحة البيانات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الحضور",
+    "الإدارة",
+    "لوحة البيانات"
+   ],
+   "purpose": "كل أوقات العمل حسب الشهر والشخص."
+  }
+ },
+ {
+  "key": "attendance-people",
+  "file": "people",
+  "menus": [
+   "hr_attendance.menu_hr_attendance_employee"
+  ],
+  "article": "labour",
+  "who": [
+   "timekeeper",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Employees",
+   "path": [
+    "People & HR",
+    "Attendance",
+    "Management",
+    "Employees"
+   ],
+   "purpose": "All people with a dot that shows who is at work now."
+  },
+  "ar": {
+   "title": "الموظفون",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الحضور",
+    "الإدارة",
+    "الموظفون"
+   ],
+   "purpose": "كل الأشخاص مع نقطة تبيّن من في العمل الآن."
+  }
+ },
+ {
+  "key": "attendance-to-check",
+  "file": "people",
+  "menus": [
+   "hr_attendance.menu_hr_attendance_management_list"
+  ],
+  "article": "labour",
+  "who": [
+   "timekeeper",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Attendances",
+   "path": [
+    "People & HR",
+    "Attendance",
+    "Management",
+    "Attendances"
+   ],
+   "purpose": "Times that still have to be approved."
+  },
+  "ar": {
+   "title": "الحضور",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الحضور",
+    "الإدارة",
+    "الحضور"
+   ],
+   "purpose": "أوقات ما زالت تحتاج إلى موافقة."
+  }
+ },
+ {
+  "key": "attendance-kiosk",
+  "file": "people",
+  "menus": [
+   "hr_attendance.menu_action_open_form"
+  ],
+  "article": "labour",
+  "who": [
+   "timekeeper",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Kiosk mode",
+   "path": [
+    "People & HR",
+    "Attendance",
+    "Kiosk mode"
+   ],
+   "purpose": "A full screen for a tablet at the gate, where people check in and out."
+  },
+  "ar": {
+   "title": "وضع الكشك",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الحضور",
+    "وضع الكشك"
+   ],
+   "purpose": "شاشة كاملة لجهاز لوحي عند البوابة يسجل فيها الناس الدخول والخروج."
+  }
+ },
+ {
+  "key": "attendance-report",
+  "file": "people",
+  "menus": [
+   "hr_attendance.menu_hr_attendance_attendance_reporting"
+  ],
+  "article": "labour",
+  "who": [
+   "timekeeper",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Attendances",
+   "path": [
+    "People & HR",
+    "Attendance",
+    "Reporting",
+    "Attendances"
+   ],
+   "purpose": "Adds up the hours by person and month."
+  },
+  "ar": {
+   "title": "الحضور",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الحضور",
+    "إعداد التقارير",
+    "الحضور"
+   ],
+   "purpose": "يجمع الساعات حسب الشخص والشهر."
+  }
+ },
+ {
+  "key": "hours-against-leave",
+  "file": "people",
+  "menus": [
+   "hr_holidays_attendance.hr_leave_attendance_report"
+  ],
+  "article": "labour",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Time off ledger",
+   "path": [
+    "People & HR",
+    "Attendance",
+    "Reporting",
+    "Time off ledger"
+   ],
+   "purpose": "Compares for each day the hours planned with the hours worked and the leave."
+  },
+  "ar": {
+   "title": "سجل الإجازات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الحضور",
+    "إعداد التقارير",
+    "سجل الإجازات"
+   ],
+   "purpose": "يقارن لكل يوم الساعات المخططة بساعات العمل والإجازة."
+  }
+ },
+ {
+  "key": "attendance-settings",
+  "file": "people",
+  "menus": [
+   "hr_attendance.menu_hr_attendance_settings"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Settings",
+   "path": [
+    "People & HR",
+    "Attendance",
+    "Configuration",
+    "Settings"
+   ],
+   "purpose": "Rules for checking in: by phone, by badge, from where."
+  },
+  "ar": {
+   "title": "الإعدادات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الحضور",
+    "التهيئة",
+    "الإعدادات"
+   ],
+   "purpose": "قواعد تسجيل الدخول: بالهاتف أو بالبطاقة ومن أين."
+  }
+ },
+ {
+  "key": "attendance-try-out",
+  "file": "people",
+  "menus": [
+   "hr_attendance.menu_hr_attendance_onboarding"
+  ],
+  "article": "labour",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Onboarding",
+   "path": [
+    "People & HR",
+    "Attendance",
+    "Configuration",
+    "Onboarding"
+   ],
+   "purpose": "Lets you choose how people check in at the gate, and try it."
+  },
+  "ar": {
+   "title": "تهيئة المتقدمين",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الحضور",
+    "التهيئة",
+    "تهيئة المتقدمين"
+   ],
+   "purpose": "يتيح لك اختيار كيف يسجل الناس الدخول عند البوابة وتجربته."
+  }
+ },
+ {
+  "key": "document-renewals",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_document_renewal"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Renewals",
+   "path": [
+    "People & HR",
+    "Document renewals",
+    "Renewals"
+   ],
+   "purpose": "Visas, work permits, identity cards, passports and insurance that end soon."
+  },
+  "ar": {
+   "title": "التجديدات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "تجديد المستندات",
+    "التجديدات"
+   ],
+   "purpose": "التأشيرات وتصاريح العمل وبطاقات الهوية والجوازات والتأمين التي تنتهي قريبًا."
+  }
+ },
+ {
+  "key": "document-alert-days",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_document_alert_day"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Alert days",
+   "path": [
+    "People & HR",
+    "Document renewals",
+    "Alert days"
+   ],
+   "purpose": "Says how many days before the end the ERP warns you."
+  },
+  "ar": {
+   "title": "أيام التنبيه",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "تجديد المستندات",
+    "أيام التنبيه"
+   ],
+   "purpose": "يحدد قبل كم يوم من الانتهاء ينبهك النظام."
+  }
+ },
+ {
+  "key": "document-steps",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_document_checklist_item"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Checklists",
+   "path": [
+    "People & HR",
+    "Document renewals",
+    "Checklists"
+   ],
+   "purpose": "The steps for renewing each kind of paper."
+  },
+  "ar": {
+   "title": "قوائم التحقق",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "تجديد المستندات",
+    "قوائم التحقق"
+   ],
+   "purpose": "خطوات تجديد كل نوع من الوثائق."
+  }
+ },
+ {
+  "key": "midday-break",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_midday_flag"
+  ],
+  "article": "labour",
+  "who": [
+   "timekeeper",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Midday break",
+   "path": [
+    "People & HR",
+    "Midday break"
+   ],
+   "purpose": "Work outside that fell into the summer midday break."
+  },
+  "ar": {
+   "title": "استراحة منتصف النهار",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "استراحة منتصف النهار"
+   ],
+   "purpose": "عمل في الخارج وقع خلال استراحة الظهيرة الصيفية."
+  }
+ },
+ {
+  "key": "attendance-to-timesheets",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_attendance_booking"
+  ],
+  "article": "labour",
+  "who": [
+   "timekeeper",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Book attendance to timesheets",
+   "path": [
+    "People & HR",
+    "Book attendance to timesheets"
+   ],
+   "purpose": "Turns approved times with a work package into timesheets of the project."
+  },
+  "ar": {
+   "title": "ترحيل الحضور إلى الجداول الزمنية",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "ترحيل الحضور إلى الجداول الزمنية"
+   ],
+   "purpose": "يحوّل الأوقات المعتمدة التي لها حزمة عمل إلى سجلات وقت للمشروع."
+  }
+ },
+ {
+  "key": "my-expenses",
+  "file": "people",
+  "menus": [
+   "hr_expense.menu_hr_expense_my_expenses_all"
+  ],
+  "article": "expenses",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "My expenses",
+   "path": [
+    "People & HR",
+    "Expenses & reimbursements",
+    "My expenses",
+    "My expenses"
+   ],
+   "purpose": "Money you paid for the company and want back."
+  },
+  "ar": {
+   "title": "نفقاتي",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "المصروفات والتعويضات",
+    "نفقاتي",
+    "نفقاتي"
+   ],
+   "purpose": "مال دفعته عن الشركة وتريد استرداده."
+  }
+ },
+ {
+  "key": "expenses-to-do",
+  "file": "people",
+  "menus": [
+   "hr_expense.menu_hr_expense_expenses_to_process"
+  ],
+  "article": "expenses",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Expenses to process",
+   "path": [
+    "People & HR",
+    "Expenses & reimbursements",
+    "My expenses",
+    "Expenses to process"
+   ],
+   "purpose": "Expenses that wait for you to approve."
+  },
+  "ar": {
+   "title": "النفقات المطلوب معالجتها",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "المصروفات والتعويضات",
+    "نفقاتي",
+    "النفقات المطلوب معالجتها"
+   ],
+   "purpose": "مصروفات تنتظر موافقتك."
+  }
+ },
+ {
+  "key": "expense-analysis",
+  "file": "people",
+  "menus": [
+   "hr_expense.menu_hr_expense_all_expenses"
+  ],
+  "article": "expenses",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Expenses analysis",
+   "path": [
+    "People & HR",
+    "Expenses & reimbursements",
+    "Reporting",
+    "Expenses analysis"
+   ],
+   "purpose": "Adds up expenses by person, kind or month."
+  },
+  "ar": {
+   "title": "تحليل النفقات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "المصروفات والتعويضات",
+    "إعداد التقارير",
+    "تحليل النفقات"
+   ],
+   "purpose": "يجمع المصروفات حسب الشخص أو النوع أو الشهر."
+  }
+ },
+ {
+  "key": "expense-settings",
+  "file": "people",
+  "menus": [
+   "hr_expense.menu_hr_expense_global_settings"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Settings",
+   "path": [
+    "People & HR",
+    "Expenses & reimbursements",
+    "Configuration",
+    "Settings"
+   ],
+   "purpose": "Turns optional parts of expenses on or off."
+  },
+  "ar": {
+   "title": "الإعدادات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "المصروفات والتعويضات",
+    "التهيئة",
+    "الإعدادات"
+   ],
+   "purpose": "يفعّل أجزاء اختيارية من المصروفات أو يوقفها."
+  }
+ },
+ {
+  "key": "expense-products",
+  "file": "people",
+  "menus": [
+   "hr_expense.menu_hr_product"
+  ],
+  "article": "expenses",
+  "who": [],
+  "en": {
+   "title": "Expense products",
+   "path": [
+    "People & HR",
+    "Expenses & reimbursements",
+    "Configuration",
+    "Expense products"
+   ],
+   "purpose": "The kinds of expense people choose from, such as meals or fuel."
+  },
+  "ar": {
+   "title": "منتجات المصروفات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "المصروفات والتعويضات",
+    "التهيئة",
+    "منتجات المصروفات"
+   ],
+   "purpose": "أنواع المصروفات التي يختار منها الناس، مثل الوجبات أو الوقود."
+  }
+ },
+ {
+  "key": "payroll",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_payroll"
+  ],
+  "article": "payroll",
+  "who": [
+   "project_accountant",
+   "director",
+   "hr_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Payroll",
+   "path": [
+    "People & HR",
+    "Payroll"
+   ],
+   "purpose": "The pay of everybody for one month, from the draft to the payment."
+  },
+  "ar": {
+   "title": "الرواتب",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الرواتب"
+   ],
+   "purpose": "رواتب الجميع لشهر واحد من المسودة إلى الدفع."
+  }
+ },
+ {
+  "key": "my-payslips",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_my_payslips"
+  ],
+  "article": "payroll",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "My payslips",
+   "path": [
+    "People & HR",
+    "My payslips"
+   ],
+   "purpose": "What you are paid each month, line by line."
+  },
+  "ar": {
+   "title": "كشوف راتبي",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "كشوف راتبي"
+   ],
+   "purpose": "ما تتقاضاه كل شهر سطرًا بسطر."
+  }
+ },
+ {
+  "key": "housing-places",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_housing_assignment"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Beds and bus seats",
+   "path": [
+    "People & HR",
+    "Housing and transport",
+    "Beds and bus seats"
+   ],
+   "purpose": "Who sleeps in which bed and rides on which bus."
+  },
+  "ar": {
+   "title": "الأسرّة ومقاعد الحافلات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "السكن والنقل",
+    "الأسرّة ومقاعد الحافلات"
+   ],
+   "purpose": "من ينام في أي سرير ويركب أي حافلة."
+  }
+ },
+ {
+  "key": "camps",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_camp"
+  ],
+  "article": "people",
+  "who": [
+   "project_accountant",
+   "director",
+   "hr_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Camps",
+   "path": [
+    "People & HR",
+    "Housing and transport",
+    "Camps"
+   ],
+   "purpose": "The camps with their rooms, beds and monthly cost."
+  },
+  "ar": {
+   "title": "مساكن العمال",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "السكن والنقل",
+    "مساكن العمال"
+   ],
+   "purpose": "المساكن العمالية مع غرفها وأسرّتها وتكلفتها الشهرية."
+  }
+ },
+ {
+  "key": "worker-buses",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_route"
+  ],
+  "article": "people",
+  "who": [
+   "project_accountant",
+   "director",
+   "hr_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Worker buses",
+   "path": [
+    "People & HR",
+    "Housing and transport",
+    "Worker buses"
+   ],
+   "purpose": "The buses that bring workers to the site, with seats and cost."
+  },
+  "ar": {
+   "title": "حافلات العمال",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "السكن والنقل",
+    "حافلات العمال"
+   ],
+   "purpose": "الحافلات التي تنقل العمال إلى الموقع مع المقاعد والتكلفة."
+  }
+ },
+ {
+  "key": "housing-recharge",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_housing_recharge"
+  ],
+  "article": "people",
+  "who": [
+   "project_accountant",
+   "director",
+   "hr_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Recharge to projects",
+   "path": [
+    "People & HR",
+    "Housing and transport",
+    "Recharge to projects"
+   ],
+   "purpose": "Puts the cost of beds and bus seats on the projects where the people worked."
+  },
+  "ar": {
+   "title": "التحميل على المشاريع",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "السكن والنقل",
+    "التحميل على المشاريع"
+   ],
+   "purpose": "يحمّل تكلفة الأسرّة ومقاعد الحافلات على المشاريع التي عمل فيها الأشخاص."
+  }
+ },
+ {
+  "key": "housing-recharged",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_housing_recharge_line"
+  ],
+  "article": "people",
+  "who": [
+   "project_accountant",
+   "director",
+   "hr_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Recharged to projects",
+   "path": [
+    "People & HR",
+    "Housing and transport",
+    "Recharged to projects"
+   ],
+   "purpose": "What was charged to the projects for beds and buses, line by line."
+  },
+  "ar": {
+   "title": "المحمّل على المشاريع",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "السكن والنقل",
+    "المحمّل على المشاريع"
+   ],
+   "purpose": "ما حُمّل على المشاريع للأسرّة والحافلات سطرًا بسطر."
+  }
+ },
+ {
+  "key": "wps-companies",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_wps_company"
+  ],
+  "article": "payroll",
+  "who": [
+   "project_accountant",
+   "director",
+   "hr_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Company WPS providers",
+   "path": [
+    "People & HR",
+    "Company WPS providers"
+   ],
+   "purpose": "Who pays out the wages for your company, with the numbers the file needs."
+  },
+  "ar": {
+   "title": "مزودو حماية الأجور للشركات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "مزودو حماية الأجور للشركات"
+   ],
+   "purpose": "من يدفع الأجور عن شركتك، مع الأرقام التي يحتاجها الملف."
+  }
+ },
+ {
+  "key": "emiratisation-check",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_emiratisation_check"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Emiratisation check",
+   "path": [
+    "People & HR",
+    "Emiratisation check"
+   ],
+   "purpose": "Counts how many UAE nationals work in skilled jobs, and how many are needed."
+  },
+  "ar": {
+   "title": "فحص التوطين",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "فحص التوطين"
+   ],
+   "purpose": "يعدّ كم مواطنًا إماراتيًا يعمل في وظائف ماهرة وكم هو مطلوب."
+  }
+ },
+ {
+  "key": "workforce-localisation",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_workforce_localization"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Workforce localization",
+   "path": [
+    "People & HR",
+    "Workforce localization"
+   ],
+   "purpose": "Keeps what the authority told you about your share of nationals."
+  },
+  "ar": {
+   "title": "توطين الوظائف",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "توطين الوظائف"
+   ],
+   "purpose": "يحفظ ما أبلغتك به الجهة عن نسبة المواطنين لديك."
+  }
+ },
+ {
+  "key": "wps-left-out",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_wps_exclusion"
+  ],
+  "article": "payroll",
+  "who": [
+   "project_accountant",
+   "director",
+   "hr_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Workers left out of WPS",
+   "path": [
+    "People & HR",
+    "Workers left out of WPS"
+   ],
+   "purpose": "Workers who are not paid through the wage system for a good reason."
+  },
+  "ar": {
+   "title": "العمال المستثنون من نظام حماية الأجور",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "العمال المستثنون من نظام حماية الأجور"
+   ],
+   "purpose": "عمال لا تُدفع أجورهم عبر نظام الأجور لسبب مقبول."
+  }
+ },
+ {
+  "key": "final-settlements",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_final_settlement"
+  ],
+  "article": "payroll",
+  "who": [
+   "project_accountant",
+   "director",
+   "hr_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Final settlements",
+   "path": [
+    "People & HR",
+    "Final settlements"
+   ],
+   "purpose": "What a person gets when the contract ends: gratuity, leave, notice and deductions."
+  },
+  "ar": {
+   "title": "التسويات النهائية",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التسويات النهائية"
+   ],
+   "purpose": "ما يحصل عليه الشخص عند انتهاء العقد: المكافأة والإجازات والإنذار والخصومات."
+  }
+ },
+ {
+  "key": "emiratisation-figures",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_emiratisation_year"
+  ],
+  "article": "people",
+  "who": [
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Emiratisation figures",
+   "path": [
+    "People & HR",
+    "Emiratisation figures"
+   ],
+   "purpose": "The numbers of the ministry for each year."
+  },
+  "ar": {
+   "title": "أرقام التوطين",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "أرقام التوطين"
+   ],
+   "purpose": "أرقام الوزارة لكل سنة."
+  }
+ },
+ {
+  "key": "my-training",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_my_training"
+  ],
+  "article": "training",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "My training",
+   "path": [
+    "People & HR",
+    "My training"
+   ],
+   "purpose": "The courses you have to do, and their last day."
+  },
+  "ar": {
+   "title": "تدريبي",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "تدريبي"
+   ],
+   "purpose": "الدورات التي عليك إكمالها مع آخر يوم لها."
+  }
+ },
+ {
+  "key": "monthly-provisions",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_payroll_provision"
+  ],
+  "article": "payroll",
+  "who": [
+   "project_accountant",
+   "director",
+   "hr_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Monthly provisions",
+   "path": [
+    "People & HR",
+    "Monthly provisions"
+   ],
+   "purpose": "Money the company sets aside each month for gratuity and leave not yet taken."
+  },
+  "ar": {
+   "title": "المخصصات الشهرية",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "المخصصات الشهرية"
+   ],
+   "purpose": "مال تخصصه الشركة كل شهر للمكافآت والإجازات غير المأخوذة."
+  }
+ },
+ {
+  "key": "labour-cost-check",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_payroll_labour_report"
+  ],
+  "article": "payroll",
+  "who": [
+   "project_accountant",
+   "director",
+   "hr_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Payroll against project labour",
+   "path": [
+    "People & HR",
+    "Payroll against project labour"
+   ],
+   "purpose": "Compares the pay of a month with the labour cost the projects carry."
+  },
+  "ar": {
+   "title": "الرواتب مقابل عمالة المشاريع",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "الرواتب مقابل عمالة المشاريع"
+   ],
+   "purpose": "يقارن رواتب شهر بتكلفة العمالة التي تتحملها المشاريع."
+  }
+ },
+ {
+  "key": "labour-cost-spread-now",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_labour_trueup"
+  ],
+  "article": "payroll",
+  "who": [
+   "project_accountant",
+   "director",
+   "hr_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Spread payroll cost to projects",
+   "path": [
+    "People & HR",
+    "Spread payroll cost to projects"
+   ],
+   "purpose": "Puts the part of the pay that is still missing on the projects, by hours."
+  },
+  "ar": {
+   "title": "توزيع تكلفة الرواتب على المشاريع",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "توزيع تكلفة الرواتب على المشاريع"
+   ],
+   "purpose": "يحمّل الجزء الناقص من الرواتب على المشاريع حسب الساعات."
+  }
+ },
+ {
+  "key": "labour-cost-spread",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_labour_trueup_line"
+  ],
+  "article": "payroll",
+  "who": [
+   "project_accountant",
+   "director",
+   "hr_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Payroll cost spread",
+   "path": [
+    "People & HR",
+    "Payroll cost spread"
+   ],
+   "purpose": "What was added to the projects to reach the real pay, line by line."
+  },
+  "ar": {
+   "title": "تكلفة الرواتب الموزعة",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "تكلفة الرواتب الموزعة"
+   ],
+   "purpose": "ما أُضيف إلى المشاريع لبلوغ الرواتب الفعلية سطرًا بسطر."
+  }
+ },
+ {
+  "key": "training-assignments",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_training_assignments"
+  ],
+  "article": "training",
+  "who": [
+   "quality_hse",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Training & renewals",
+   "path": [
+    "People & HR",
+    "Training & induction",
+    "Training & renewals"
+   ],
+   "purpose": "Who has to do which course, until when, and how long it is valid."
+  },
+  "ar": {
+   "title": "التدريب والتجديدات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التدريب والتعريف",
+    "التدريب والتجديدات"
+   ],
+   "purpose": "من عليه أي دورة وحتى متى ومدة صلاحيتها."
+  }
+ },
+ {
+  "key": "courses",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_training_courses"
+  ],
+  "article": "training",
+  "who": [
+   "quality_hse",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Courses & learning material",
+   "path": [
+    "People & HR",
+    "Training & induction",
+    "Courses & learning material"
+   ],
+   "purpose": "The courses with their text, and how long they are valid."
+  },
+  "ar": {
+   "title": "الدورات ومواد التعلم",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التدريب والتعريف",
+    "الدورات ومواد التعلم"
+   ],
+   "purpose": "الدورات مع نصها ومدة صلاحيتها."
+  }
+ },
+ {
+  "key": "assessments",
+  "file": "people",
+  "menus": [
+   "jakh_resources.menu_training_assessments",
+   "survey.menu_survey_form"
+  ],
+  "article": "training",
+  "who": [
+   "quality_hse",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Assessments",
+   "path": [
+    "People & HR",
+    "Training & induction",
+    "Assessments"
+   ],
+   "purpose": "Tests and surveys with their questions."
+  },
+  "ar": {
+   "title": "التقييمات",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التدريب والتعريف",
+    "التقييمات"
+   ],
+   "purpose": "الاختبارات والاستبيانات مع أسئلتها."
+  }
+ },
+ {
+  "key": "test-people",
+  "file": "people",
+  "menus": [
+   "survey.menu_survey_type_form1"
+  ],
+  "article": "training",
+  "who": [
+   "quality_hse",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Participants",
+   "path": [
+    "People & HR",
+    "Training & induction",
+    "Assessment administration",
+    "Participants"
+   ],
+   "purpose": "Who took which test, with the result."
+  },
+  "ar": {
+   "title": "المشاركين",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التدريب والتعريف",
+    "إدارة التقييمات",
+    "المشاركين"
+   ],
+   "purpose": "من أجرى أي اختبار مع النتيجة."
+  }
+ },
+ {
+  "key": "test-questions",
+  "file": "people",
+  "menus": [
+   "survey.menu_survey_question_form1"
+  ],
+  "article": "training",
+  "who": [
+   "quality_hse",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Questions",
+   "path": [
+    "People & HR",
+    "Training & induction",
+    "Assessment administration",
+    "Questions & answers",
+    "Questions"
+   ],
+   "purpose": "All questions of all tests in one list."
+  },
+  "ar": {
+   "title": "الأسئلة",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التدريب والتعريف",
+    "إدارة التقييمات",
+    "الأسئلة والأجوبة",
+    "الأسئلة"
+   ],
+   "purpose": "كل أسئلة كل الاختبارات في قائمة واحدة."
+  }
+ },
+ {
+  "key": "test-choices",
+  "file": "people",
+  "menus": [
+   "survey.menu_survey_label_form1"
+  ],
+  "article": "training",
+  "who": [
+   "quality_hse",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Suggested values",
+   "path": [
+    "People & HR",
+    "Training & induction",
+    "Assessment administration",
+    "Questions & answers",
+    "Suggested values"
+   ],
+   "purpose": "The answers people can choose from, for all questions."
+  },
+  "ar": {
+   "title": "القيم المقترحة",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التدريب والتعريف",
+    "إدارة التقييمات",
+    "الأسئلة والأجوبة",
+    "القيم المقترحة"
+   ],
+   "purpose": "الإجابات التي يمكن للناس الاختيار منها لكل الأسئلة."
+  }
+ },
+ {
+  "key": "test-answers",
+  "file": "people",
+  "menus": [
+   "survey.menu_survey_response_line_form"
+  ],
+  "article": "training",
+  "who": [
+   "quality_hse",
+   "hr_manager"
+  ],
+  "en": {
+   "title": "Detailed answers",
+   "path": [
+    "People & HR",
+    "Training & induction",
+    "Assessment administration",
+    "Questions & answers",
+    "Detailed answers"
+   ],
+   "purpose": "Each single answer that people gave."
+  },
+  "ar": {
+   "title": "الأجوبة المفصلة",
+   "path": [
+    "الأفراد والموارد البشرية",
+    "التدريب والتعريف",
+    "إدارة التقييمات",
+    "الأسئلة والأجوبة",
+    "الأجوبة المفصلة"
+   ],
+   "purpose": "كل إجابة أعطاها الناس."
+  }
+ },
+ {
   "key": "mrp-orders",
   "file": "manufacturing",
   "menus": [

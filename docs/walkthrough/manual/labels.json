@@ -88,10 +88,91 @@
    "css:.o_list_view, .o_list_renderer": "New Finance & accounting Analytic distribution models Accounts Prefixes Partner Product Analytic Distribution ​ ​ ​ ​",
    "new": "New"
   },
+  "applicant-activity-plans-1": {
+   "css:.o_list_table thead": "Name Steps Count",
+   "new": "New"
+  },
+  "applicant-activity-types-1": {
+   "column:name": "Name",
+   "column:delay_label": "Planned in",
+   "new": "New"
+  },
+  "applicant-tags-1": {
+   "column:name": "Tag Name",
+   "new": "New"
+  },
+  "applicants-1": {
+   "css:.o_kanban_group:nth-child(1) .o_kanban_header": "New 1",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Amal Naji Accountant 0",
+   "new": "New"
+  },
+  "applicants-2": {
+   "field:stage_id": "-",
+   "field:partner_name": "Applicant",
+   "field:recruiter_id": "Recruiter",
+   "button:archive_applicant": "Refuse"
+  },
+  "assessments-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Glazing traceability — fictional induction assessment Fictional glazing training reviewer - Dec 2026 1 Questions 0h Average Duration 1 Registered 1 Completed 100 % Passed Test Results Start Live Session",
+   "new": "New"
+  },
+  "assessments-2": {
+   "field:title": "-",
+   "field:question_and_page_ids": "-",
+   "css:.o_statusbar_buttons button:nth-of-type(1)": "Share",
+   "css:.o_statusbar_buttons button:nth-of-type(4)": "Test"
+  },
+  "attendance-kiosk-1": {
+   "css:.o_hr_attendance_kiosk": "Scan your badge Install",
+   "css:.o_hr_kiosk_mode_bottom button": "Identify Manually"
+  },
+  "attendance-overview-1": {
+   "css:.o_searchview_input": "Search...",
+   "column:check_in": "Check In",
+   "column:worked_hours": "Hours",
+   "new": "New"
+  },
+  "attendance-overview-2": {
+   "field:employee_id": "Employee",
+   "css:.o_field_widget[name=check_in], .o_field_daterange": "16 Dec 2026, 8:00 AM 5:00 PM",
+   "field:jakh_wbs_id": "Work package",
+   "field:break_duration": "Break Duration"
+  },
+  "attendance-people-1": {
+   "css:.o_searchview_input": "Search...",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Abdul Basit Heavy Vehicle Driver"
+  },
+  "attendance-report-1": {
+   "css:.o_pivot tbody tr:nth-child(2) th": "Abdul Basit",
+   "css:.o_pivot tbody tr:nth-child(1)": "Total 5,591h 24m",
+   "view:graph": "Graph"
+  },
+  "attendance-settings-1": {
+   "css:.o_setting_box": "Attendance Validation When enabled, attendance records must be validated by an officer before they count toward work entries and time rules. Worked days are automatically approved Worked days require manual approval Worked days require approval if outside tolerance",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
+  },
+  "attendance-to-check-1": {
+   "css:.o_facet_remove": "Remove",
+   "css:.o_list_table thead": "Employee Check In Check Out Break Duration Worked Time Status"
+  },
+  "attendance-to-timesheets-1": {
+   "field:date_to": "Attendance up to",
+   "css:.modal-body, .o_dialog .o_form_view": "Each validated attendance with a work package becomes one timesheet line on that project, with its hours, once. Charge timesheet labour then puts the hours into project cost at each employee's hourly cost. An attendance corrected later corrects its line until the line is charged. Attendance up to 0.0 hours of 0 attendances are ready to book. 5,610.4 hours have no work package: set it on the attendance or the employee.",
+   "css:.modal-footer button, .o_dialog footer button": "Book to timesheets"
+  },
+  "attendance-try-out-1": {
+   "css:.o_hr_kiosk_mode_main > div:nth-child(1)": "Select on Tablet with optional PIN code",
+   "css:.o_hr_kiosk_mode_main > div:nth-child(2)": "Badge with Barcode on Tablet",
+   "css:.o_hr_kiosk_mode_main > div:nth-child(3)": "RFID Token with reader on tablet"
+  },
   "audit-trail-1": {
    "column:date": "Date",
    "column:author_id": "Author",
    "column:body": "Description"
+  },
+  "badges-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Good Job0/∞ 0 granted, 0 this month You did great at your job. Grant",
+   "new": "New"
   },
   "ball-in-court-1": {
    "css:.o_group_header:nth-child(1) .o_group_name": "Contractor 1 record",
@@ -163,6 +244,16 @@
    "button:action_approve": "Approve budget revision",
    "button:action_reject": "Reject"
   },
+  "camps-1": {
+   "column:bed_count": "Beds",
+   "column:occupied_count": "Occupied today",
+   "column:monthly_cost": "Monthly cost now"
+  },
+  "camps-2": {
+   "field:name": "-",
+   "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a": "Beds",
+   "css:.o_notebook .nav-item:nth-child(2) button, .o_notebook .nav-item:nth-child(2) a": "Monthly cost"
+  },
   "cash-rules-1": {
    "field:cash_account_ids": "Cash and cash-equivalent accounts",
    "field:basis": "Accounting policy and evidence reference",
@@ -177,6 +268,14 @@
    "css:.o_pivot table tbody tr:nth-child(2) th": "Palm Crest Villas — 24 villas",
    "css:.o_pivot table tbody tr:nth-child(2) td": "",
    "view:graph": "Graph"
+  },
+  "certificates-1": {
+   "css:.o_list_table thead": "Employee Certification From To",
+   "css:.o_view_nocontent button, .o_view_nocontent a": "Show Skill Types"
+  },
+  "challenges-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Fictional learning challenge - complete one reviewed induction 1 Goals 1 Participants",
+   "new": "New"
   },
   "change-events-1": {
    "column:title": "Title",
@@ -276,6 +375,12 @@
    "css:.jakh-area-card .jakh-area-title": "Contracts & measured BOQ",
    "css:.jakh-area-card li button": "BOQ revisions"
   },
+  "company-holidays-1": {
+   "column:name": "Name",
+   "column:date_from": "Period",
+   "new": "New",
+   "css:.o_control_panel .btn-secondary, .o_control_panel_main_buttons button:nth-of-type(2)": "Load Public Holidays"
+  },
   "concessions-1": {
    "column:deviation": "What is different from the drawing",
    "column:state": "Stage",
@@ -290,6 +395,10 @@
   "contract-admin-home-1": {
    "css:.jakh-area-card .jakh-area-title": "Requests for information (RFI)",
    "css:.jakh-area-card li button": "Material approval requests (MAR)"
+  },
+  "contract-templates-1": {
+   "css:.o_data_row:first-child .o_data_cell:nth-child(2), .o_data_row:first-child .o_data_cell": "Fictional site engineer employment template - review before use",
+   "new": "New"
   },
   "control-points-1": {
    "column:stage": "When",
@@ -339,6 +448,17 @@
   "cost-forecasts-2": {
    "field:as_of_date": "As Of Date",
    "field:forecast_final_cost": "Forecast Final Cost"
+  },
+  "courses-1": {
+   "column:name": "Name",
+   "column:validity_days": "Valid for (days)",
+   "new": "New"
+  },
+  "courses-2": {
+   "field:name": "-",
+   "field:published": "Available for assignment",
+   "field:assessment_id": "Knowledge assessment",
+   "field:content": "-"
   },
   "curing-1": {
    "column:strip_from": "May leave the mould from",
@@ -415,6 +535,15 @@
    "column:destination_project_id": "Sent to",
    "column:status": "Status"
   },
+  "departments-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Commercial David Morgan 5 Employees 1 Time Off Requests",
+   "new": "New"
+  },
+  "departments-2": {
+   "field:name": "-",
+   "field:manager_id": "Manager",
+   "field:parent_id": "Parent Department"
+  },
   "diary-analysis-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
    "css:.o_pivot table tbody tr:nth-child(2) td": "360",
@@ -424,6 +553,11 @@
    "column:idle_hours": "Idle hours",
    "column:idle_cause": "Why idle",
    "row:0": "-"
+  },
+  "document-alert-days-1": {
+   "column:days": "Days before expiry",
+   "column:active": "Active",
+   "new": "New"
   },
   "document-control-1": {
    "css:.o_searchview_input": "Search...",
@@ -441,6 +575,16 @@
    "field:name": "Name",
    "add:revision_ids": "Add a line"
   },
+  "document-renewals-1": {
+   "column:expiry_date": "Expires on",
+   "column:days_left": "Days left",
+   "column:owner_id": "Owner"
+  },
+  "document-renewals-2": {
+   "field:step_ids": "-",
+   "field:new_expiry_date": "New expiry date",
+   "button:action_done": "Renewed"
+  },
   "document-revisions-1": {
    "column:reviewer_id": "Reviewer",
    "column:register_status": "Register status",
@@ -453,6 +597,11 @@
    "button:action_approve": "Approve",
    "button:action_reject": "Reject"
   },
+  "document-steps-1": {
+   "css:.o_group_header .o_group_name": "Visa 4 records",
+   "css:.o_data_row:nth-child(2)": "Visa Tell the employee and collect what the renewal needs",
+   "new": "New"
+  },
   "drawings-1": {
    "field:code": "Code",
    "field:revision_ids": "-",
@@ -461,6 +610,57 @@
   "dropships-1": {
    "css:.o_searchview": "Dropships",
    "new": "New"
+  },
+  "emiratisation-check-1": {
+   "field:date": "On",
+   "field:skilled": "In skilled jobs",
+   "field:required": "Required",
+   "field:gap": "Gap"
+  },
+  "emiratisation-figures-1": {
+   "column:year": "Year",
+   "new": "New"
+  },
+  "emiratisation-figures-2": {
+   "field:source": "Source",
+   "field:target_percent": "Target (% of skilled workers)",
+   "field:monthly_contribution": "Contribution per missing position a month"
+  },
+  "employee-kinds-1": {
+   "column:name": "Name",
+   "new": "New"
+  },
+  "employee-reviews-1": {
+   "column:employee_id": "Employee",
+   "new": "New"
+  },
+  "employee-reviews-2": {
+   "field:kind": "Review",
+   "field:rating": "Overall",
+   "field:strengths": "-",
+   "field:objectives": "-",
+   "button:action_complete": "Complete"
+  },
+  "employee-settings-1": {
+   "css:.o_setting_box": "Company Working Hours Set default company schedule to manage your employees working time",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
+  },
+  "employees-1": {
+   "css:.o_searchview_input": "Search...",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "AB Abdul Basit Heavy Vehicle Driver 1 Nov 2022",
+   "new": "New"
+  },
+  "employees-2": {
+   "field:name": "-",
+   "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a": "Overview",
+   "css:.o_notebook .nav-item:nth-child(3) button, .o_notebook .nav-item:nth-child(3) a": "Work"
+  },
+  "employees-3": {
+   "field:department_id": "Department",
+   "field:job_id": "Job Position",
+   "field:parent_id": "Manager",
+   "css:.o_notebook .nav-item:nth-child(2) button, .o_notebook .nav-item:nth-child(2) a": "Payroll",
+   "css:.o_notebook .nav-item:nth-child(5) button, .o_notebook .nav-item:nth-child(5) a": "Personal"
   },
   "equipment-groups-1": {
    "column:name": "Name",
@@ -504,6 +704,23 @@
   "estimating-home-1": {
    "css:.jakh-area-card .jakh-area-title": "Tender register"
   },
+  "expense-analysis-1": {
+   "css:.o_graph_renderer canvas, .o_graph_renderer, .o_view_nocontent": "Total Stacked",
+   "view:pivot": "Pivot"
+  },
+  "expense-products-1": {
+   "column:name": "Name",
+   "column:standard_price": "Cost",
+   "new": "New"
+  },
+  "expense-settings-1": {
+   "css:.o_setting_box": "Incoming Emails Create expenses from incoming emails Setup your alias domain",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
+  },
+  "expenses-to-do-1": {
+   "css:.o_search_panel .o_search_panel_filter_value:nth-child(2), .o_search_panel": "STATUS Draft 1 Submitted Approved Posted In Payment Paid Refused EMPLOYEE All Administrator",
+   "css:.o_list_table thead, .o_list_renderer": "Upload or drop an expense receipt Employee Description Date Product Reimbursement Activities Analytic Distribution Total Status"
+  },
   "fabrication-requests-1": {
    "column:remaining": "Not planned yet",
    "column:planned": "Planned in batches",
@@ -519,6 +736,17 @@
    "field:recovered_advance": "Recovered Advance",
    "field:released_retention": "Released Retention",
    "button:action_close": "Close contract and project"
+  },
+  "final-settlements-1": {
+   "column:total": "Total payable",
+   "column:due_date": "Due by",
+   "column:state": "Status"
+  },
+  "final-settlements-2": {
+   "field:start_date": "Service started",
+   "field:gratuity": "Gratuity",
+   "field:deductions": "Recoveries",
+   "button:action_approve": "Approve"
   },
   "finance-dashboard-1": {
    "css:.o_kanban_record:not(.o_kanban_ghost):nth-of-type(1)": "Sales New 9 Unpaid 17,869,453.90 AED 3 Late 5,961,071.46 AED",
@@ -585,6 +813,10 @@
    "field:quantity": "Quantity",
    "button:action_jakh_issue": "Issue fuel"
   },
+  "goals-1": {
+   "css:.o_searchview_input": "Search...",
+   "css:.o_group_header .o_group_name, .o_data_row:first-child": "Omar Farouk ✈ Back on Jan 4, 2027 1 record"
+  },
   "goods-checks-1": {
    "column:product_id": "Product",
    "column:due_at": "Check before",
@@ -595,6 +827,18 @@
    "field:rejected_quantity": "Rejected",
    "button:action_complete": "Complete the check",
    "button:action_reject_all": "Reject everything"
+  },
+  "health-insurance-1": {
+   "column:date_end": "Cover until",
+   "column:state": "Status",
+   "new": "New"
+  },
+  "health-insurance-2": {
+   "field:employee_id": "Employee",
+   "field:insurer_id": "Insurer",
+   "field:policy_number": "Policy number",
+   "field:date_start": "Cover from",
+   "button:action_confirm": "Activate"
   },
   "hire-charges-1": {
    "column:assignment_id": "Booking",
@@ -608,6 +852,43 @@
    "button:action_on_hire": "Put on hire",
    "button:action_jakh_extend": "Raise extension requisition",
    "field:on_hire_at": "On hire from"
+  },
+  "hiring-board-1": {
+   "css:.o_searchview_input": "Search...",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Accountant 1 new applications 1 in progress 1 to recruit Configure"
+  },
+  "hiring-departments-1": {
+   "css:.o_data_row:first-child .o_data_cell:nth-child(2)": "Commercial",
+   "new": "New"
+  },
+  "hiring-report-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "Pivot"
+  },
+  "hiring-settings-1": {
+   "css:.o_setting_box": "Online Posting Publish job opportunities on your website",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
+  },
+  "hours-against-leave-1": {
+   "css:.o_group_header .o_group_name": "December 2026 683 records",
+   "css:.o_group_header td:last-of-type, .o_group_header .o_list_number:last-child": "-5,464h"
+  },
+  "housing-places-1": {
+   "column:employee_id": "Employee",
+   "column:date_to": "Until",
+   "new": "New"
+  },
+  "housing-recharge-1": {
+   "field:month": "Month",
+   "field:cost_type": "Cost type",
+   "css:.modal-body, .o_dialog .o_form_view": "Each worker carries the cost of their bed and bus seat for the days they held it in the month, spread over their work packages by timesheet hours. Each work package gets one labour cost, validated now; it posts when Finance or a Director accepts it, against the recovered account, so the cost leaves camp and bus overhead. Empty beds and seats, and workers without project time, stay in overhead. Running this again adds only what is still missing. Month? Cost type? Journal Housing and transport cost account? Housing and transport recovered account? 3,328.47 of housing and transport is ready to recharge for 6 employees. 6,600.00 of camp and bus cost is for empty beds and seats and stays in overhead.",
+   "css:.modal-footer button, .o_dialog footer button": "Recharge to projects"
+  },
+  "housing-recharged-1": {
+   "column:month": "Month",
+   "column:hours": "Hours",
+   "column:amount": "Amount",
+   "column:feed_state": "Status"
   },
   "incidents-1": {
    "field:name": "Name",
@@ -667,6 +948,28 @@
    "button:action_post": "Post",
    "button:action_prepare_again": "Prepare again"
   },
+  "job-boards-1": {
+   "column:name": "Name",
+   "new": "New"
+  },
+  "job-positions-1": {
+   "column:name": "Job Position",
+   "new": "New"
+  },
+  "job-positions-2": {
+   "field:name": "Job Position",
+   "field:department_id": "Department",
+   "css:.o_notebook .nav-item:first-child button, .o_notebook .nav-item:first-child a": "Details"
+  },
+  "job-tags-1": {
+   "css:.o_list_table thead": "Tag Name Color Index",
+   "new": "New"
+  },
+  "joining-plans-1": {
+   "column:name": "Name",
+   "column:steps_count": "Steps Count",
+   "new": "New"
+  },
   "journal-entries-1": {
    "column:journal_id": "Journal",
    "column:ref": "Reference",
@@ -701,6 +1004,21 @@
    "column:state": "Status",
    "row:0": "-"
   },
+  "labour-cost-check-1": {
+   "field:month": "Month",
+   "css:.o_form_sheet button.btn-primary, .o_form_view button.btn-primary": "Show the month"
+  },
+  "labour-cost-spread-1": {
+   "css:.o_group_header .o_group_name": "November 2026 124 records 1-80 / 124",
+   "column:hours": "Hours",
+   "column:amount": "Amount",
+   "column:feed_state": "Status"
+  },
+  "labour-cost-spread-now-1": {
+   "field:month": "Month",
+   "css:.modal-body, .o_dialog .o_form_view": "Once the month's payroll is posted, what its cost (gross pay with overtime, and the posted end-of-service and leave salary provisions) and the charged timesheet labour do not yet share is spread over each employee's work packages by hours. Each work package gets one labour cost, validated now; it posts when Finance or a Director accepts it. Running this again adds only what is still missing. Month? Journal Labour cost account Payroll clearing account The payroll of 12/2026 is not posted yet.",
+   "css:.modal-footer button, .o_dialog footer button": "Spread payroll cost"
+  },
   "labour-plant-analysis-1": {
    "css:.o_graph_renderer": "Amount Stacked",
    "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle": "Amount",
@@ -723,6 +1041,64 @@
   "leads-report-1": {
    "css:.o_graph_renderer canvas": "",
    "view:pivot": "Pivot"
+  },
+  "leave-balance-1": {
+   "css:.o_pivot tbody tr:nth-child(2) th": "Abdul Basit",
+   "css:.o_pivot tbody tr:nth-child(1)": "Total 8.00 64.00 1,762.00 14,096.00 15.00 120.00 1,785.00 14,280.00"
+  },
+  "leave-by-kind-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:list": "List"
+  },
+  "leave-by-person-1": {
+   "css:.o_pivot thead tr:nth-child(2) th": "January 2026",
+   "css:.o_pivot tbody tr:nth-child(2) th": "Administrator"
+  },
+  "leave-days-given-1": {
+   "css:.o_searchview_input": "Search...",
+   "css:.o_list_table thead": "Employee Time Type Amount Accrual Plan Status",
+   "css:.o_control_panel .o_control_panel_main_buttons button:nth-of-type(2), button.o_button_generate_allocations, .o_cp_buttons button:nth-of-type(2), .o_control_panel button.btn-secondary": "New Group Allocation"
+  },
+  "leave-days-given-2": {
+   "field:work_entry_type_id": "Time Type",
+   "field:number_of_days_display": "Allocation"
+  },
+  "leave-growth-1": {
+   "column:name": "Name",
+   "new": "New"
+  },
+  "leave-growth-2": {
+   "field:name": "Title",
+   "field:level_ids": "-"
+  },
+  "leave-kinds-1": {
+   "css:.o_searchview_input": "Search...",
+   "row:0": "-"
+  },
+  "leave-kinds-2": {
+   "field:name": "-",
+   "field:leave_validation_type": "-",
+   "field:requires_allocation": "Requires Allocation"
+  },
+  "leave-overview-1": {
+   "css:.o_calendar_renderer .fc-event, .o_event": "Administrator *****: 1 day",
+   "css:.o_calendar_filter, .o_calendar_sidebar .o_calendar_filters": "Employee Administrator Anil Varghese Lina Kassem Ravi Kumar Senthil Kumar"
+  },
+  "leave-requests-1": {
+   "column:date_from": "Start Date",
+   "column:state": "Status",
+   "button:action_approve": "Approve",
+   "button:action_refuse": "Refuse"
+  },
+  "leave-requests-2": {
+   "field:work_entry_type_id": "Time Type",
+   "css:.o_field_widget[name=request_date_from], div[name=request_date_from], .o_field_daterange": "4 Jan 15 Jan",
+   "css:.o-form-buttonbox button, .oe_stat_button": "Calendar",
+   "button:action_approve": "Approve"
+  },
+  "leaving-reasons-1": {
+   "column:name": "Reason",
+   "new": "New"
   },
   "letter-approval-steps-1": {
    "column:project_id": "Project",
@@ -937,6 +1313,15 @@
    "field:description": "-",
    "save": "Save manually"
   },
+  "midday-break-1": {
+   "column:minutes": "Minutes in the break",
+   "column:state": "Status"
+  },
+  "midday-break-2": {
+   "field:reason": "Reason or action",
+   "button:action_exception": "Allowed exception",
+   "button:action_not_allowed": "Not allowed"
+  },
   "mileage-report-1": {
    "css:.o_graph_renderer canvas": "",
    "view:list": "List"
@@ -1002,6 +1387,16 @@
    "column:item_ids.equipment_category_id": "Equipment category or type",
    "column:item_ids.charge_type": "Charge",
    "column:item_ids.preferred_source": "Preferred source"
+  },
+  "monthly-provisions-1": {
+   "column:kind": "Provision",
+   "column:owed_total": "Provision at month end",
+   "column:movement_total": "To book this month"
+  },
+  "monthly-provisions-2": {
+   "field:owed_total": "Provision at month end",
+   "field:move_id": "Journal entry",
+   "css:.o_field_widget[name=line_ids] thead th:nth-child(1)": "Employee"
   },
   "mrp-boms-1": {
    "new": "New",
@@ -1117,6 +1512,43 @@
    "field:time_efficiency": "Time Efficiency",
    "field:costs_hour": "Cost per hour"
   },
+  "must-work-days-1": {
+   "column:name": "Name",
+   "column:start_date": "Start Date",
+   "new": "New"
+  },
+  "my-attendance-1": {
+   "css:.o_calendar_renderer": "Week 52 SUN 20 MON 21 TUE 22 WED 23 THU 24 FRI 25 SAT 26 12am 1am 2am 3am 4am 5am 6am 7am 8am 9am 10am 11am 12pm 1pm 2pm 3pm 4pm 5pm 6pm 7pm 8pm 9pm 10pm 11pm 07:05 AM A - 8h 04:05 PM Overtime Weekdays Daytime - 1h 3m 07:08 AM A - 8h 04:08 PM Overtime Weekdays Daytime - 1h 4m 07:11 AM A - 8h 04:11 PM Overtime Weekdays Daytime - 1h 5m 07:14 AM A - 8h 04:14 PM Overtime Weekdays Daytime - 1h 6m 07:17 AM A - 8h 04:17 PM Overtime Off-days - 1h 7m 07:00 AM A - 0h 08:00 AM Overtime Off-days - 9h 8m",
+   "view:list": "List"
+  },
+  "my-days-off-1": {
+   "css:.o_timeoff_card, .o_timeoff_container, .o_timeoff_dashboard": "30 Legal leave employee Validity 31/12/2027 New Request",
+   "css:.o_calendar_button_new, .o_timeoff_button button, button.btn-time-off, .o_control_panel .btn-primary": "New"
+  },
+  "my-expenses-1": {
+   "css:.o_button_upload_expense, .o_control_panel button.btn-primary:first-of-type": "Upload",
+   "css:.o_list_button_add, .o_control_panel button.btn-primary:nth-of-type(2), .o-kanban-button-new": "New"
+  },
+  "my-expenses-2": {
+   "field:name": "Description",
+   "field:product_id": "Product",
+   "field:total_amount_currency": "Total",
+   "field:date": "Date",
+   "css:.o_statusbar_buttons button:nth-of-type(1)": "Attach Receipt"
+  },
+  "my-leave-days-1": {
+   "column:work_entry_type_id": "Time Type",
+   "column:duration_display": "Amount",
+   "new": "New"
+  },
+  "my-payslips-1": {
+   "column:month": "Month",
+   "row:0": "-"
+  },
+  "my-payslips-2": {
+   "field:item_ids": "-",
+   "css:.o_statusbar_buttons button:nth-of-type(1)": "Print payslip"
+  },
   "my-pipeline-1": {
    "css:.o_kanban_group:nth-child(1) .o_kanban_header": "New 31,740k AED",
    "css:.o_kanban_record:not(.o_kanban_ghost)": "Boundary wall, second section 890,000.00 AED Silver Palm Investments",
@@ -1154,6 +1586,15 @@
    "column:jakh_wbs_id": "WBS",
    "column:name": "Description",
    "column:unit_amount": "Time Spent"
+  },
+  "my-training-1": {
+   "column:course_id": "Course",
+   "column:due_date": "Due Date",
+   "row:0": "-"
+  },
+  "my-training-2": {
+   "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a": "Learning material",
+   "field:state": "-"
   },
   "non-conformance-1": {
    "field:name": "Name",
@@ -1254,6 +1695,22 @@
    "field:name": "Payment Terms",
    "field:line_ids": "-",
    "field:example_preview": "-"
+  },
+  "payroll-1": {
+   "column:month": "Month",
+   "column:state": "Status",
+   "column:wage_due_date": "Wages due on",
+   "new": "New"
+  },
+  "payroll-2": {
+   "css:.o_form_sheet .alert, .alert": "This month's wages are coming due. The salary file and the funds must reach the WPS agent by its cut-off, shown under Wage protection.",
+   "field:wage_due_state": "Wage payment",
+   "css:.o_field_widget[name=line_ids] thead th:nth-child(1)": "Employee Name",
+   "button:action_approve": "Approve payroll"
+  },
+  "people-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "Employees",
+   "css:.jakh-area-card li button": "Management"
   },
   "permits-1": {
    "field:name": "Name",
@@ -1689,6 +2146,11 @@
    "column:number_of_months": "# Months",
    "new": "New"
   },
+  "refuse-reasons-1": {
+   "column:name": "Description",
+   "column:template_id": "Email Template",
+   "new": "New"
+  },
   "rejected-goods-1": {
    "column:decision": "Decision",
    "column:due_date": "Decide before",
@@ -1975,6 +2437,10 @@
    "button:action_accept": "Accept progress",
    "button:action_reject": "Reject"
   },
+  "school-levels-1": {
+   "column:name": "Degree Name",
+   "new": "New"
+  },
   "scrap-records-1": {
    "column:kind": "What is scrapped",
    "column:state": "Stage",
@@ -2039,6 +2505,20 @@
    "button:action_validate": "Receive into stock",
    "button:action_return_to_site": "Return to site"
   },
+  "skill-types-1": {
+   "column:display_name": "Skill Types",
+   "new": "New"
+  },
+  "skill-types-2": {
+   "field:name": "Skill Type",
+   "field:is_certification": "Certification",
+   "field:skill_ids": "-",
+   "field:skill_level_ids": "-"
+  },
+  "skills-report-1": {
+   "css:.o_searchview_input": "Search...",
+   "view:pivot": "Pivot"
+  },
   "snags-1": {
    "column:responsible_partner_id": "Responsible party",
    "column:due_date": "Due Date",
@@ -2063,6 +2543,10 @@
    "field:code": "Code",
    "field:standard_edition": "Standard Edition",
    "field:revision_ids": "-"
+  },
+  "staff-directory-1": {
+   "css:.o_searchview_input": "Search...",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "AB Abdul Basit Heavy Vehicle Driver"
   },
   "standard-designs-1": {
    "column:jakh_method": "How it is made",
@@ -2317,6 +2801,10 @@
    "field:line_ids": "-",
    "button:action_apply_quote": "Apply to RFQ"
   },
+  "talent-pools-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Good candidates for the next project Layla Hassan Sandstone Contracting LLC New Talent 0 Talents",
+   "new": "New"
+  },
   "task-activity-plans-1": {
    "field:name": "Plan Name",
    "column:template_ids.summary": "Summary",
@@ -2366,6 +2854,34 @@
    "button:action_jakh_new_estimate": "Prepare BOQ estimate",
    "button:action_jakh_tender_submitted": "Tender submitted"
   },
+  "test-answers-1": {
+   "css:.o_group_header .o_group_name": "Glazing traceability — fictional induction assessment 1 record",
+   "column:question_id": "Question",
+   "column:skipped": "Skipped"
+  },
+  "test-choices-1": {
+   "css:.o_group_header .o_group_name": "What happens before a rejected window is replaced? 2 records",
+   "column:value": "Answer"
+  },
+  "test-people-1": {
+   "css:.o_group_header .o_group_name": "Glazing traceability — fictional induction assessment 1 record",
+   "column:scoring_percentage": "Score (%)",
+   "column:scoring_success": "Quiz Passed"
+  },
+  "test-questions-1": {
+   "css:.o_searchview_input": "Search...",
+   "column:survey_id": "Survey",
+   "row:0": "-"
+  },
+  "time-kinds-1": {
+   "css:.o_searchview_input": "Search...",
+   "row:0": "-"
+  },
+  "time-rules-1": {
+   "column:name": "Name",
+   "column:condition_label": "Condition",
+   "column:employee_domain": "Employees"
+  },
   "timesheet-settings-1": {
    "css:.o_setting_box": "Encoding Method Time unit used to record your timesheets Hours / Minutes Days / Half-Days",
    "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
@@ -2404,6 +2920,20 @@
    "field:uses_left": "Uses until the next service",
    "tab:uses": "Uses"
   },
+  "training-assignments-1": {
+   "column:employee_id": "Employee",
+   "column:due_date": "Due Date",
+   "column:valid_until": "Valid Until",
+   "new": "New"
+  },
+  "training-assignments-2": {
+   "css:.o_notebook .nav-item:nth-child(2) button, .o_notebook .nav-item:nth-child(2) a": "Attendance and review",
+   "css:.o_statusbar_buttons button:nth-of-type(1)": "Review completion"
+  },
+  "training-records-1": {
+   "css:.o_searchview_input": "Search...",
+   "new": "New"
+  },
   "transmittals-1": {
    "field:subject": "Subject",
    "field:source_reference": "Original reference",
@@ -2417,6 +2947,9 @@
    "button:action_open_approval_decision": "Review",
    "field:revision_ids": "Exact revisions issued",
    "field:approval_step_ids": "-"
+  },
+  "trial-reviews-1": {
+   "css:.o_list_table thead": "Name Work Phone Department Job Manager"
   },
   "units-1": {
    "column:relative_factor": "Contains",
@@ -2625,6 +3158,38 @@
    "field:portal_inspection_party_id": "Inspecting consultant",
    "button:action_print_wir": "Print WIR PDF"
   },
+  "work-places-1": {
+   "column:name": "Work Location",
+   "column:address_id": "Work Address",
+   "new": "New"
+  },
+  "worker-buses-1": {
+   "column:seats": "Seats",
+   "column:occupied_count": "Seats taken today"
+  },
+  "worker-buses-2": {
+   "field:seats": "Seats",
+   "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a": "Monthly cost"
+  },
+  "workforce-localisation-1": {
+   "column:review_date": "Review Date",
+   "column:reported_band": "Reported band or status",
+   "new": "New"
+  },
+  "workforce-localisation-2": {
+   "field:programme": "Workforce programme",
+   "field:establishment_reference": "Establishment Reference",
+   "field:authority_reference": "Authority Reference",
+   "field:reported_band": "Reported band or status"
+  },
+  "working-hours-1": {
+   "column:name": "Working Time",
+   "new": "New"
+  },
+  "working-hours-2": {
+   "field:name": "-",
+   "field:attendance_ids": "-"
+  },
   "workshop-capacity-1": {
    "css:.o_group_header .o_group_name": "Casting bed 8 records",
    "column:available": "Open hours",
@@ -2654,6 +3219,25 @@
    "css:.jakh-workshop-buttons .btn-success, .jakh-workshop-buttons .btn-warning": "Start",
    "css:.jakh-workshop-buttons .btn-primary": "Finish",
    "css:.jakh-workshop-material": "[WS-MIX] Precast concrete C40 (bag mix, unit) 4 Units In stock [WS-MESH] Reinforcement mesh A252 sheet 2 Units In stock [WS-INS] Lifting insert 2.5 t 4 Units In stock"
+  },
+  "wps-companies-1": {
+   "column:provider": "Provider",
+   "column:status": "Status"
+  },
+  "wps-companies-2": {
+   "field:provider": "Provider",
+   "field:profile": "-",
+   "field:employer_id": "Employer WPS ID",
+   "css:.o_statusbar_buttons button:nth-of-type(1)": "Record provider test acceptance"
+  },
+  "wps-left-out-1": {
+   "column:reason": "Reason",
+   "column:date_from": "From"
+  },
+  "wps-left-out-2": {
+   "field:reason": "Reason",
+   "field:date_from": "From",
+   "field:document_ids": "Evidence"
   }
  },
  "ar": {
@@ -2745,10 +3329,91 @@
    "css:.o_list_view, .o_list_renderer": "جديد المالية والمحاسبة نماذج التوزيع التحليلي بادئات الحسابات الشريك المنتج التوزيع التحليلي ​ ​ ​ ​",
    "new": "جديد"
   },
+  "applicant-activity-plans-1": {
+   "css:.o_list_table thead": "الاسم عدد الخطوات",
+   "new": "جديد"
+  },
+  "applicant-activity-types-1": {
+   "column:name": "الاسم",
+   "column:delay_label": "مخطط في",
+   "new": "جديد"
+  },
+  "applicant-tags-1": {
+   "column:name": "اسم علامة التصنيف",
+   "new": "جديد"
+  },
+  "applicants-1": {
+   "css:.o_kanban_group:nth-child(1) .o_kanban_header": "جديد 1",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Amal Naji Accountant 0",
+   "new": "جديد"
+  },
+  "applicants-2": {
+   "field:stage_id": "-",
+   "field:partner_name": "المتقدم للوظيفة",
+   "field:recruiter_id": "موظِّف",
+   "button:archive_applicant": "رفض"
+  },
+  "assessments-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Glazing traceability — fictional induction assessment Fictional glazing training reviewer - ديسمبر ٢٠٢٦ 1 الأسئلة 0س متوسط المدة 1 Registered 1 Completed 100 % نجح اختبار Results بدء الجلسة المباشرة",
+   "new": "جديد"
+  },
+  "assessments-2": {
+   "field:title": "-",
+   "field:question_and_page_ids": "-",
+   "css:.o_statusbar_buttons button:nth-of-type(1)": "مشاركة",
+   "css:.o_statusbar_buttons button:nth-of-type(4)": "اختبار"
+  },
+  "attendance-kiosk-1": {
+   "css:.o_hr_attendance_kiosk": "قم بمسح شارتك تثبيت",
+   "css:.o_hr_kiosk_mode_bottom button": "التعريف يدوياً"
+  },
+  "attendance-overview-1": {
+   "css:.o_searchview_input": "بحث...",
+   "column:check_in": "تسجيل الحضور",
+   "column:worked_hours": "ساعات",
+   "new": "جديد"
+  },
+  "attendance-overview-2": {
+   "field:employee_id": "الموظف",
+   "css:.o_field_widget[name=check_in], .o_field_daterange": "١٦ ديسمبر ٢٠٢٦، ٨:٠٠ ص ٥:٠٠ م",
+   "field:jakh_wbs_id": "حزمة العمل",
+   "field:break_duration": "مدة الاستراحة"
+  },
+  "attendance-people-1": {
+   "css:.o_searchview_input": "بحث...",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Abdul Basit Heavy Vehicle Driver"
+  },
+  "attendance-report-1": {
+   "css:.o_pivot tbody tr:nth-child(2) th": "Abdul Basit",
+   "css:.o_pivot tbody tr:nth-child(1)": "الإجمالي 5,591س 24د",
+   "view:graph": "الرسم البياني"
+  },
+  "attendance-settings-1": {
+   "css:.o_setting_box": "Attendance Validation When enabled, attendance records must be validated by an officer before they count toward work entries and time rules. أيام العمل تُعتمد تلقائيًا أيام العمل تتطلب اعتمادًا يدويًا أيام العمل تتطلب اعتمادًا إذا تجاوزت هامش التسامح",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
+  },
+  "attendance-to-check-1": {
+   "css:.o_facet_remove": "إزالة",
+   "css:.o_list_table thead": "الموظف تسجيل الحضور تسجيل الخروج مدة الاستراحة الوقت المقضي في العمل الحالة"
+  },
+  "attendance-to-timesheets-1": {
+   "field:date_to": "الحضور حتى",
+   "css:.modal-body, .o_dialog .o_form_view": "يصبح كل حضور معتمد له حزمة عمل بنداً واحداً في الجدول الزمني لذلك المشروع بساعاته، مرة واحدة. ثم يضيف تحميل عمالة الجداول الزمنية الساعات إلى تكلفة المشروع بتكلفة الساعة لكل موظف. وتصحيح الحضور لاحقاً يصحح بنده ما لم يُحمَّل البند. الحضور حتى 0.0 ساعة من 0 سجل حضور جاهزة للترحيل. 5,610.4 ساعة بلا حزمة عمل: حدّدها في الحضور أو في الموظف.",
+   "css:.modal-footer button, .o_dialog footer button": "ترحيل إلى الجداول الزمنية"
+  },
+  "attendance-try-out-1": {
+   "css:.o_hr_kiosk_mode_main > div:nth-child(1)": "التحديد في الجهاز اللوحي مع PIN كود اختياري",
+   "css:.o_hr_kiosk_mode_main > div:nth-child(2)": "شارة مع باركود على جهاز لوحي",
+   "css:.o_hr_kiosk_mode_main > div:nth-child(3)": "رمز RFID مع القارئ على الجهاز اللوحي"
+  },
   "audit-trail-1": {
    "column:date": "التاريخ",
    "column:author_id": "الكاتب",
    "column:body": "الوصف"
+  },
+  "badges-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "عمل رائع0/∞ 0 منح، 0 هذا الشهر قمت بعمل مذهل. منح",
+   "new": "جديد"
   },
   "ball-in-court-1": {
    "css:.o_group_header:nth-child(1) .o_group_name": "المقاول 1 record",
@@ -2820,6 +3485,16 @@
    "button:action_approve": "اعتماد تعديل الميزانية",
    "button:action_reject": "رفض"
   },
+  "camps-1": {
+   "column:bed_count": "الأسرّة",
+   "column:occupied_count": "المشغولة اليوم",
+   "column:monthly_cost": "التكلفة الشهرية الحالية"
+  },
+  "camps-2": {
+   "field:name": "-",
+   "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a": "الأسرّة",
+   "css:.o_notebook .nav-item:nth-child(2) button, .o_notebook .nav-item:nth-child(2) a": "التكلفة الشهرية"
+  },
   "cash-rules-1": {
    "field:cash_account_ids": "حسابات النقد وما في حكمه",
    "field:basis": "السياسة المحاسبية ومرجع الأدلة",
@@ -2834,6 +3509,14 @@
    "css:.o_pivot table tbody tr:nth-child(2) th": "Palm Crest Villas — 24 villas",
    "css:.o_pivot table tbody tr:nth-child(2) td": "",
    "view:graph": "الرسم البياني"
+  },
+  "certificates-1": {
+   "css:.o_list_table thead": "الموظف شهادة من إلى",
+   "css:.o_view_nocontent button, .o_view_nocontent a": "Show Skill Types"
+  },
+  "challenges-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Fictional learning challenge - complete one reviewed induction 1 الأهداف 1 المشاركين",
+   "new": "جديد"
   },
   "change-events-1": {
    "column:title": "العنوان",
@@ -2933,6 +3616,12 @@
    "css:.jakh-area-card .jakh-area-title": "العقود وجداول الكميات المقاسة",
    "css:.jakh-area-card li button": "إصدارات جدول الكميات"
   },
+  "company-holidays-1": {
+   "column:name": "الاسم",
+   "column:date_from": "الفترة",
+   "new": "جديد",
+   "css:.o_control_panel .btn-secondary, .o_control_panel_main_buttons button:nth-of-type(2)": "Load Public Holidays"
+  },
   "concessions-1": {
    "column:deviation": "الاختلاف عن المخطط",
    "column:state": "المرحلة",
@@ -2947,6 +3636,10 @@
   "contract-admin-home-1": {
    "css:.jakh-area-card .jakh-area-title": "طلبات الاستفسار (RFI)",
    "css:.jakh-area-card li button": "طلبات اعتماد المواد (MAR)"
+  },
+  "contract-templates-1": {
+   "css:.o_data_row:first-child .o_data_cell:nth-child(2), .o_data_row:first-child .o_data_cell": "Fictional site engineer employment template - review before use",
+   "new": "جديد"
   },
   "control-points-1": {
    "column:stage": "متى",
@@ -2996,6 +3689,17 @@
   "cost-forecasts-2": {
    "field:as_of_date": "حتى تاريخ",
    "field:forecast_final_cost": "التكلفة النهائية المتوقعة"
+  },
+  "courses-1": {
+   "column:name": "الاسم",
+   "column:validity_days": "مدة الصلاحية (أيام)",
+   "new": "جديد"
+  },
+  "courses-2": {
+   "field:name": "-",
+   "field:published": "متاحة للإسناد",
+   "field:assessment_id": "تقييم المعرفة",
+   "field:content": "-"
   },
   "curing-1": {
    "column:strip_from": "يمكن خروجها من القالب من",
@@ -3072,6 +3776,15 @@
    "column:destination_project_id": "أُرسلت إلى",
    "column:status": "الحالة"
   },
+  "departments-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Commercial David Morgan 5 الموظفون 1 طلبات الإجازات",
+   "new": "جديد"
+  },
+  "departments-2": {
+   "field:name": "-",
+   "field:manager_id": "المدير",
+   "field:parent_id": "القسم الرئيسي"
+  },
   "diary-analysis-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
    "css:.o_pivot table tbody tr:nth-child(2) td": "360",
@@ -3081,6 +3794,11 @@
    "column:idle_hours": "ساعات التوقف",
    "column:idle_cause": "سبب التوقف",
    "row:0": "-"
+  },
+  "document-alert-days-1": {
+   "column:days": "الأيام قبل الانتهاء",
+   "column:active": "نشطة",
+   "new": "جديد"
   },
   "document-control-1": {
    "css:.o_searchview_input": "بحث...",
@@ -3098,6 +3816,16 @@
    "field:name": "الاسم",
    "add:revision_ids": "إضافة بند"
   },
+  "document-renewals-1": {
+   "column:expiry_date": "ينتهي في",
+   "column:days_left": "الأيام المتبقية",
+   "column:owner_id": "المالك"
+  },
+  "document-renewals-2": {
+   "field:step_ids": "-",
+   "field:new_expiry_date": "تاريخ الانتهاء الجديد",
+   "button:action_done": "تم التجديد"
+  },
   "document-revisions-1": {
    "column:reviewer_id": "المراجع",
    "column:register_status": "حالة السجل",
@@ -3110,6 +3838,11 @@
    "button:action_approve": "اعتماد",
    "button:action_reject": "رفض"
   },
+  "document-steps-1": {
+   "css:.o_group_header .o_group_name": "التأشيرة 4 records",
+   "css:.o_data_row:nth-child(2)": "التأشيرة أبلغ الموظف واجمع ما يحتاجه التجديد",
+   "new": "جديد"
+  },
   "drawings-1": {
    "field:code": "رمز",
    "field:revision_ids": "-",
@@ -3118,6 +3851,57 @@
   "dropships-1": {
    "css:.o_searchview": "إحالة الشحن",
    "new": "جديد"
+  },
+  "emiratisation-check-1": {
+   "field:date": "في تاريخ",
+   "field:skilled": "في وظائف ماهرة",
+   "field:required": "المطلوب",
+   "field:gap": "النقص"
+  },
+  "emiratisation-figures-1": {
+   "column:year": "السنة",
+   "new": "جديد"
+  },
+  "emiratisation-figures-2": {
+   "field:source": "المصدر",
+   "field:target_percent": "المستهدف (% من العمال المهرة)",
+   "field:monthly_contribution": "المساهمة الشهرية عن كل وظيفة ناقصة"
+  },
+  "employee-kinds-1": {
+   "column:name": "الاسم",
+   "new": "جديد"
+  },
+  "employee-reviews-1": {
+   "column:employee_id": "الموظف",
+   "new": "جديد"
+  },
+  "employee-reviews-2": {
+   "field:kind": "التقييم",
+   "field:rating": "التقدير العام",
+   "field:strengths": "-",
+   "field:objectives": "-",
+   "button:action_complete": "إكمال"
+  },
+  "employee-settings-1": {
+   "css:.o_setting_box": "ساعات العمل الشركة قم بتعيين جدول الشركة الافتراضي لإدارة وقت عمل موظفيك",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
+  },
+  "employees-1": {
+   "css:.o_searchview_input": "بحث...",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "AB Abdul Basit Heavy Vehicle Driver ١ نوفمبر ٢٠٢٢",
+   "new": "جديد"
+  },
+  "employees-2": {
+   "field:name": "-",
+   "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a": "نظرة عامة",
+   "css:.o_notebook .nav-item:nth-child(3) button, .o_notebook .nav-item:nth-child(3) a": "العمل"
+  },
+  "employees-3": {
+   "field:department_id": "القسم",
+   "field:job_id": "المنصب الوظيفي",
+   "field:parent_id": "المدير",
+   "css:.o_notebook .nav-item:nth-child(2) button, .o_notebook .nav-item:nth-child(2) a": "كشوف المرتبات",
+   "css:.o_notebook .nav-item:nth-child(5) button, .o_notebook .nav-item:nth-child(5) a": "شخصي"
   },
   "equipment-groups-1": {
    "column:name": "الاسم",
@@ -3161,6 +3945,23 @@
   "estimating-home-1": {
    "css:.jakh-area-card .jakh-area-title": "سجل المناقصات"
   },
+  "expense-analysis-1": {
+   "css:.o_graph_renderer canvas, .o_graph_renderer, .o_view_nocontent": "الإجمالي مكدسة",
+   "view:pivot": "محور"
+  },
+  "expense-products-1": {
+   "column:name": "الاسم",
+   "column:standard_price": "التكلفة",
+   "new": "جديد"
+  },
+  "expense-settings-1": {
+   "css:.o_setting_box": "رسائل البريد الإلكتروني الواردة أنشئ نفقات من رسائل البريد الإلكتروني الواردة إعداد نطاق اللقب الخاص بك",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
+  },
+  "expenses-to-do-1": {
+   "css:.o_search_panel .o_search_panel_filter_value:nth-child(2), .o_search_panel": "الحالة مسودة 1 تم الإرسال تمت الموافقة مُرحّل بانتظار التسوية مدفوع تم الرفض الموظف الكل Administrator",
+   "css:.o_list_table thead, .o_list_renderer": "قم برفع أو وضع إيصال النفقات الموظف الوصف التاريخ المنتج تعويض المصروفات الأنشطة التوزيع التحليلي الإجمالي الحالة"
+  },
   "fabrication-requests-1": {
    "column:remaining": "غير مخطط بعد",
    "column:planned": "مخطط في دفعات",
@@ -3176,6 +3977,17 @@
    "field:recovered_advance": "الدفعة المقدمة المستردة",
    "field:released_retention": "المحتجز المفرج عنه",
    "button:action_close": "إغلاق العقد والمشروع"
+  },
+  "final-settlements-1": {
+   "column:total": "إجمالي المستحق",
+   "column:due_date": "مستحق بحلول",
+   "column:state": "الحالة"
+  },
+  "final-settlements-2": {
+   "field:start_date": "بدأت الخدمة",
+   "field:gratuity": "المكافأة",
+   "field:deductions": "الاستردادات",
+   "button:action_approve": "اعتماد"
   },
   "finance-dashboard-1": {
    "css:.o_kanban_record:not(.o_kanban_ghost):nth-of-type(1)": "المبيعات جديد 9 غير مدفوعة 17,869,453.90 AED 3 متأخر 5,961,071.46 AED",
@@ -3242,6 +4054,10 @@
    "field:quantity": "الكمية",
    "button:action_jakh_issue": "صرف الوقود"
   },
+  "goals-1": {
+   "css:.o_searchview_input": "بحث...",
+   "css:.o_group_header .o_group_name, .o_data_row:first-child": "Omar Farouk ✈ Back on 04‏/01‏/2027 1 record"
+  },
   "goods-checks-1": {
    "column:product_id": "الصنف",
    "column:due_at": "الفحص قبل",
@@ -3252,6 +4068,18 @@
    "field:rejected_quantity": "مرفوض",
    "button:action_complete": "إكمال الفحص",
    "button:action_reject_all": "رفض الكل"
+  },
+  "health-insurance-1": {
+   "column:date_end": "التغطية حتى",
+   "column:state": "الحالة",
+   "new": "جديد"
+  },
+  "health-insurance-2": {
+   "field:employee_id": "الموظف",
+   "field:insurer_id": "شركة التأمين",
+   "field:policy_number": "رقم الوثيقة",
+   "field:date_start": "التغطية من",
+   "button:action_confirm": "تفعيل"
   },
   "hire-charges-1": {
    "column:assignment_id": "الحجز",
@@ -3265,6 +4093,43 @@
    "button:action_on_hire": "بدء الاستئجار",
    "button:action_jakh_extend": "إنشاء طلب شراء للتمديد",
    "field:on_hire_at": "بدء الاستئجار من"
+  },
+  "hiring-board-1": {
+   "css:.o_searchview_input": "بحث...",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Accountant 1 new applications 1 in progress 1 to recruit تهيئة"
+  },
+  "hiring-departments-1": {
+   "css:.o_data_row:first-child .o_data_cell:nth-child(2)": "Commercial",
+   "new": "جديد"
+  },
+  "hiring-report-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "محور"
+  },
+  "hiring-settings-1": {
+   "css:.o_setting_box": "النشر عبر الإنترنت Publish job opportunities on your website",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
+  },
+  "hours-against-leave-1": {
+   "css:.o_group_header .o_group_name": "ديسمبر 2026 693 records",
+   "css:.o_group_header td:last-of-type, .o_group_header .o_list_number:last-child": "-5,544س"
+  },
+  "housing-places-1": {
+   "column:employee_id": "الموظف",
+   "column:date_to": "حتى",
+   "new": "جديد"
+  },
+  "housing-recharge-1": {
+   "field:month": "الشهر",
+   "field:cost_type": "نوع التكلفة",
+   "css:.modal-body, .o_dialog .o_form_view": "يتحمّل كل عامل تكلفة سريره ومقعده في الحافلة عن الأيام التي شغلهما فيها خلال الشهر، موزّعة على حزم عمله حسب ساعات الجداول الزمنية. تحصل كل حزمة عمل على تكلفة عمالة واحدة تُعتمد الآن، وتُرحَّل عند قبول المالية أو المدير لها مقابل حساب المسترد، فتخرج التكلفة من التكاليف العامة للسكن والحافلات. تبقى الأسرّة والمقاعد الشاغرة، والعمال الذين ليس لهم وقت على المشاريع، ضمن التكاليف العامة. إعادة التشغيل تضيف ما تبقّى فقط. الشهر? نوع التكلفة? اليومية حساب تكلفة السكن والنقل? حساب السكن والنقل المسترد? 3,328.47 من السكن والنقل جاهزة للتحميل عن 6 موظف. 6,600.00 من تكلفة السكن والحافلات تخص أسرّة ومقاعد شاغرة وتبقى ضمن التكاليف العامة.",
+   "css:.modal-footer button, .o_dialog footer button": "التحميل على المشاريع"
+  },
+  "housing-recharged-1": {
+   "column:month": "الشهر",
+   "column:hours": "الساعات",
+   "column:amount": "المبلغ",
+   "column:feed_state": "الحالة"
   },
   "incidents-1": {
    "field:name": "الاسم",
@@ -3324,6 +4189,28 @@
    "button:action_post": "ترحيل",
    "button:action_prepare_again": "إعادة الإعداد"
   },
+  "job-boards-1": {
+   "column:name": "الاسم",
+   "new": "جديد"
+  },
+  "job-positions-1": {
+   "column:name": "المنصب الوظيفي",
+   "new": "جديد"
+  },
+  "job-positions-2": {
+   "field:name": "المنصب الوظيفي",
+   "field:department_id": "القسم",
+   "css:.o_notebook .nav-item:first-child button, .o_notebook .nav-item:first-child a": "التفاصيل"
+  },
+  "job-tags-1": {
+   "css:.o_list_table thead": "اسم علامة التصنيف مؤشر اللون",
+   "new": "جديد"
+  },
+  "joining-plans-1": {
+   "column:name": "الاسم",
+   "column:steps_count": "عدد الخطوات",
+   "new": "جديد"
+  },
   "journal-entries-1": {
    "column:journal_id": "دفتر اليومية",
    "column:ref": "الرقم المرجعي",
@@ -3358,6 +4245,21 @@
    "column:state": "الحالة",
    "row:0": "-"
   },
+  "labour-cost-check-1": {
+   "field:month": "الشهر",
+   "css:.o_form_sheet button.btn-primary, .o_form_view button.btn-primary": "عرض الشهر"
+  },
+  "labour-cost-spread-1": {
+   "css:.o_group_header .o_group_name": "نوفمبر 2026 124 records 1-80 / 124",
+   "column:hours": "الساعات",
+   "column:amount": "المبلغ",
+   "column:feed_state": "الحالة"
+  },
+  "labour-cost-spread-now-1": {
+   "field:month": "الشهر",
+   "css:.modal-body, .o_dialog .o_form_view": "بعد ترحيل رواتب الشهر، يُوزَّع ما لم يُغطَّ بعد من تكلفتها (إجمالي الأجر مع العمل الإضافي، ومخصصات نهاية الخدمة وأجر الإجازة المرحّلة) بعمالة الجداول الزمنية المحمّلة، على حزم عمل كل موظف حسب الساعات. تحصل كل حزمة عمل على تكلفة عمالة واحدة معتمدة الآن، وتُرحَّل عندما تقبلها المالية أو المدير. وإعادة التشغيل تضيف ما لا يزال ناقصاً فقط. الشهر? اليومية حساب تكلفة العمالة حساب مقاصة الرواتب رواتب 12/2026 لم تُرحَّل بعد.",
+   "css:.modal-footer button, .o_dialog footer button": "توزيع تكلفة الرواتب"
+  },
   "labour-plant-analysis-1": {
    "css:.o_graph_renderer": "المبلغ مكدسة",
    "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle": "المبلغ",
@@ -3380,6 +4282,64 @@
   "leads-report-1": {
    "css:.o_graph_renderer canvas": "",
    "view:pivot": "محور"
+  },
+  "leave-balance-1": {
+   "css:.o_pivot tbody tr:nth-child(2) th": "Abdul Basit",
+   "css:.o_pivot tbody tr:nth-child(1)": "الإجمالي 8.00 64.00 1,762.00 14,096.00 15.00 120.00 1,785.00 14,280.00"
+  },
+  "leave-by-kind-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:list": "القائمة"
+  },
+  "leave-by-person-1": {
+   "css:.o_pivot thead tr:nth-child(2) th": "يناير 2026",
+   "css:.o_pivot tbody tr:nth-child(2) th": "Administrator"
+  },
+  "leave-days-given-1": {
+   "css:.o_searchview_input": "بحث...",
+   "css:.o_list_table thead": "الموظف نوع الإجازة مبلغ خطة الاستحقاق الحالة",
+   "css:.o_control_panel .o_control_panel_main_buttons button:nth-of-type(2), button.o_button_generate_allocations, .o_cp_buttons button:nth-of-type(2), .o_control_panel button.btn-secondary": "تخصيص مجموعة جديدة"
+  },
+  "leave-days-given-2": {
+   "field:work_entry_type_id": "نوع الإجازة",
+   "field:number_of_days_display": "التخصيص"
+  },
+  "leave-growth-1": {
+   "column:name": "الاسم",
+   "new": "جديد"
+  },
+  "leave-growth-2": {
+   "field:name": "العنوان",
+   "field:level_ids": "-"
+  },
+  "leave-kinds-1": {
+   "css:.o_searchview_input": "بحث...",
+   "row:0": "-"
+  },
+  "leave-kinds-2": {
+   "field:name": "-",
+   "field:leave_validation_type": "-",
+   "field:requires_allocation": "Requires Allocation"
+  },
+  "leave-overview-1": {
+   "css:.o_calendar_renderer .fc-event, .o_event": "Administrator *****: 1 day",
+   "css:.o_calendar_filter, .o_calendar_sidebar .o_calendar_filters": "الموظف Administrator Anil Varghese Lina Kassem Ravi Kumar Senthil Kumar"
+  },
+  "leave-requests-1": {
+   "column:date_from": "تاريخ البدء",
+   "column:state": "الحالة",
+   "button:action_approve": "موافقة",
+   "button:action_refuse": "رفض"
+  },
+  "leave-requests-2": {
+   "field:work_entry_type_id": "نوع الإجازة",
+   "css:.o_field_widget[name=request_date_from], div[name=request_date_from], .o_field_daterange": "٤ يناير ١٥ يناير",
+   "css:.o-form-buttonbox button, .oe_stat_button": "التقويم",
+   "button:action_approve": "موافقة"
+  },
+  "leaving-reasons-1": {
+   "column:name": "السبب",
+   "new": "جديد"
   },
   "letter-approval-steps-1": {
    "column:project_id": "المشروع",
@@ -3594,6 +4554,15 @@
    "field:description": "-",
    "save": "الحفظ يدوياً"
   },
+  "midday-break-1": {
+   "column:minutes": "الدقائق خلال الاستراحة",
+   "column:state": "الحالة"
+  },
+  "midday-break-2": {
+   "field:reason": "السبب أو الإجراء",
+   "button:action_exception": "استثناء مسموح",
+   "button:action_not_allowed": "غير مسموح"
+  },
   "mileage-report-1": {
    "css:.o_graph_renderer canvas": "",
    "view:list": "القائمة"
@@ -3659,6 +4628,16 @@
    "column:item_ids.equipment_category_id": "فئة المعدات أو نوعها",
    "column:item_ids.charge_type": "نوع الرسوم",
    "column:item_ids.preferred_source": "المصدر المفضل"
+  },
+  "monthly-provisions-1": {
+   "column:kind": "المخصص",
+   "column:owed_total": "المخصص في نهاية الشهر",
+   "column:movement_total": "المطلوب تسجيله هذا الشهر"
+  },
+  "monthly-provisions-2": {
+   "field:owed_total": "المخصص في نهاية الشهر",
+   "field:move_id": "القيد اليومي",
+   "css:.o_field_widget[name=line_ids] thead th:nth-child(1)": "الموظف"
   },
   "mrp-boms-1": {
    "new": "جديد",
@@ -3774,6 +4753,43 @@
    "field:time_efficiency": "كفاءة الوقت",
    "field:costs_hour": "التكلفة لكل ساعة"
   },
+  "must-work-days-1": {
+   "column:name": "الاسم",
+   "column:start_date": "تاريخ البدء",
+   "new": "جديد"
+  },
+  "my-attendance-1": {
+   "css:.o_calendar_renderer": "52 Week السبت 19 الأحد 20 الاثنين 21 الثلاثاء 22 الأربعاء 23 الخميس 24 الجمعة 25 12 ص 1 ص 2 ص 3 ص 4 ص 5 ص 6 ص 7 ص 8 ص 9 ص 10 ص 11 ص 12 م 1 م 2 م 3 م 4 م 5 م 6 م 7 م 8 م 9 م 10 م 11 م ٠٧:٠٢ ص A - 0h ٠٨:٠٢ ص Overtime Off-days - 9h 2m ٠٧:٠٥ ص A - 8h ٠٤:٠٥ م Overtime Weekdays Daytime - 1h 3m ٠٧:٠٨ ص A - 8h ٠٤:٠٨ م Overtime Weekdays Daytime - 1h 4m ٠٧:١١ ص A - 8h ٠٤:١١ م Overtime Weekdays Daytime - 1h 5m ٠٧:١٤ ص A - 8h ٠٤:١٤ م Overtime Weekdays Daytime - 1h 6m ٠٧:١٧ ص A - 8h ٠٤:١٧ م Overtime Off-days - 1h 7m",
+   "view:list": "القائمة"
+  },
+  "my-days-off-1": {
+   "css:.o_timeoff_card, .o_timeoff_container, .o_timeoff_dashboard": "30 Legal leave employee Validity 31/12/2027 طلب جديد",
+   "css:.o_calendar_button_new, .o_timeoff_button button, button.btn-time-off, .o_control_panel .btn-primary": "جديد"
+  },
+  "my-expenses-1": {
+   "css:.o_button_upload_expense, .o_control_panel button.btn-primary:first-of-type": "رفع",
+   "css:.o_list_button_add, .o_control_panel button.btn-primary:nth-of-type(2), .o-kanban-button-new": "جديد"
+  },
+  "my-expenses-2": {
+   "field:name": "الوصف",
+   "field:product_id": "المنتج",
+   "field:total_amount_currency": "الإجمالي",
+   "field:date": "التاريخ",
+   "css:.o_statusbar_buttons button:nth-of-type(1)": "إرفاق الإيصال"
+  },
+  "my-leave-days-1": {
+   "column:work_entry_type_id": "نوع الإجازة",
+   "column:duration_display": "مبلغ",
+   "new": "جديد"
+  },
+  "my-payslips-1": {
+   "column:month": "الشهر",
+   "row:0": "-"
+  },
+  "my-payslips-2": {
+   "field:item_ids": "-",
+   "css:.o_statusbar_buttons button:nth-of-type(1)": "طباعة كشف الراتب"
+  },
   "my-pipeline-1": {
    "css:.o_kanban_group:nth-child(1) .o_kanban_header": "جديد 31,740k AED",
    "css:.o_kanban_record:not(.o_kanban_ghost)": "Boundary wall, second section 890,000.00 AED Silver Palm Investments",
@@ -3811,6 +4827,15 @@
    "column:jakh_wbs_id": "هيكل تجزئة العمل",
    "column:name": "الوصف",
    "column:unit_amount": "الوقت المقضي"
+  },
+  "my-training-1": {
+   "column:course_id": "الدورة",
+   "column:due_date": "تاريخ الاستحقاق",
+   "row:0": "-"
+  },
+  "my-training-2": {
+   "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a": "مواد التعلم",
+   "field:state": "-"
   },
   "non-conformance-1": {
    "field:name": "الاسم",
@@ -3911,6 +4936,22 @@
    "field:name": "شروط السداد",
    "field:line_ids": "-",
    "field:example_preview": "-"
+  },
+  "payroll-1": {
+   "column:month": "الشهر",
+   "column:state": "الحالة",
+   "column:wage_due_date": "تاريخ استحقاق الأجور",
+   "new": "جديد"
+  },
+  "payroll-2": {
+   "css:.o_form_sheet .alert, .alert": "تقترب أجور هذا الشهر من الاستحقاق. يجب أن يصل ملف الرواتب والأموال إلى وكيل نظام حماية الأجور قبل موعده النهائي المبيّن تحت حماية الأجور.",
+   "field:wage_due_state": "دفع الأجور",
+   "css:.o_field_widget[name=line_ids] thead th:nth-child(1)": "اسم الموظف",
+   "button:action_approve": "اعتماد الرواتب"
+  },
+  "people-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "الموظفون",
+   "css:.jakh-area-card li button": "الإدارة"
   },
   "permits-1": {
    "field:name": "الاسم",
@@ -4346,6 +5387,11 @@
    "column:number_of_months": "عدد الشهور",
    "new": "جديد"
   },
+  "refuse-reasons-1": {
+   "column:name": "الوصف",
+   "column:template_id": "قالب البريد الإلكتروني",
+   "new": "جديد"
+  },
   "rejected-goods-1": {
    "column:decision": "القرار",
    "column:due_date": "اتخاذ القرار قبل",
@@ -4632,6 +5678,10 @@
    "button:action_accept": "قبول التقدم",
    "button:action_reject": "رفض"
   },
+  "school-levels-1": {
+   "column:name": "اسم الشهادة",
+   "new": "جديد"
+  },
   "scrap-records-1": {
    "column:kind": "المادة المتلفة",
    "column:state": "المرحلة",
@@ -4696,6 +5746,20 @@
    "button:action_validate": "الاستلام في المخزون",
    "button:action_return_to_site": "إعادة إلى الموقع"
   },
+  "skill-types-1": {
+   "column:display_name": "أنواع المهارات",
+   "new": "جديد"
+  },
+  "skill-types-2": {
+   "field:name": "نوع المهارة",
+   "field:is_certification": "شهادة",
+   "field:skill_ids": "-",
+   "field:skill_level_ids": "-"
+  },
+  "skills-report-1": {
+   "css:.o_searchview_input": "بحث...",
+   "view:pivot": "محور"
+  },
   "snags-1": {
    "column:responsible_partner_id": "الجهة المسؤولة",
    "column:due_date": "تاريخ الاستحقاق",
@@ -4720,6 +5784,10 @@
    "field:code": "رمز",
    "field:standard_edition": "إصدار المعيار",
    "field:revision_ids": "-"
+  },
+  "staff-directory-1": {
+   "css:.o_searchview_input": "بحث...",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "AB Abdul Basit Heavy Vehicle Driver"
   },
   "standard-designs-1": {
    "column:jakh_method": "طريقة التصنيع",
@@ -4974,6 +6042,10 @@
    "field:line_ids": "-",
    "button:action_apply_quote": "تطبيق على طلب عرض السعر"
   },
+  "talent-pools-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Good candidates for the next project Layla Hassan Sandstone Contracting LLC New Talent 0 المواهب",
+   "new": "جديد"
+  },
   "task-activity-plans-1": {
    "field:name": "اسم الخطة",
    "column:template_ids.summary": "الملخص",
@@ -5023,6 +6095,34 @@
    "button:action_jakh_new_estimate": "إعداد دراسة جدول الكميات",
    "button:action_jakh_tender_submitted": "تقديم المناقصة"
   },
+  "test-answers-1": {
+   "css:.o_group_header .o_group_name": "Glazing traceability — fictional induction assessment 1 record",
+   "column:question_id": "السؤال",
+   "column:skipped": "تم التخطي"
+  },
+  "test-choices-1": {
+   "css:.o_group_header .o_group_name": "What happens before a rejected window is replaced? 2 records",
+   "column:value": "الإجابة"
+  },
+  "test-people-1": {
+   "css:.o_group_header .o_group_name": "Glazing traceability — fictional induction assessment 1 record",
+   "column:scoring_percentage": "الدرجة (%)",
+   "column:scoring_success": "تم اجتياز الاختبار"
+  },
+  "test-questions-1": {
+   "css:.o_searchview_input": "بحث...",
+   "column:survey_id": "استطلاع",
+   "row:0": "-"
+  },
+  "time-kinds-1": {
+   "css:.o_searchview_input": "بحث...",
+   "row:0": "-"
+  },
+  "time-rules-1": {
+   "column:name": "الاسم",
+   "column:condition_label": "Condition",
+   "column:employee_domain": "Employees"
+  },
   "timesheet-settings-1": {
    "css:.o_setting_box": "طريقة التشفير الوحدة الزمنية المستخدمة لتسجيل جداولك الزمنية الساعات / الدقائق الأيام / أنصاف الأيام",
    "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
@@ -5061,6 +6161,20 @@
    "field:uses_left": "الاستخدامات المتبقية حتى الصيانة التالية",
    "tab:uses": "الاستخدامات"
   },
+  "training-assignments-1": {
+   "column:employee_id": "الموظف",
+   "column:due_date": "تاريخ الاستحقاق",
+   "column:valid_until": "صالح حتى",
+   "new": "جديد"
+  },
+  "training-assignments-2": {
+   "css:.o_notebook .nav-item:nth-child(2) button, .o_notebook .nav-item:nth-child(2) a": "الحضور والمراجعة",
+   "css:.o_statusbar_buttons button:nth-of-type(1)": "مراجعة الإكمال"
+  },
+  "training-records-1": {
+   "css:.o_searchview_input": "بحث...",
+   "new": "جديد"
+  },
   "transmittals-1": {
    "field:subject": "الموضوع",
    "field:source_reference": "المرجع الأصلي",
@@ -5074,6 +6188,9 @@
    "button:action_open_approval_decision": "مراجعة",
    "field:revision_ids": "إصدارات المستندات المرسلة",
    "field:approval_step_ids": "-"
+  },
+  "trial-reviews-1": {
+   "css:.o_list_table thead": "الاسم هاتف العمل القسم الوظيفة المدير"
   },
   "units-1": {
    "column:relative_factor": "يحتوي على",
@@ -5282,6 +6399,38 @@
    "field:portal_inspection_party_id": "الاستشاري المكلف بالفحص",
    "button:action_print_wir": "طباعة طلب فحص الأعمال"
   },
+  "work-places-1": {
+   "column:name": "مكان العمل",
+   "column:address_id": "عنوان العمل",
+   "new": "جديد"
+  },
+  "worker-buses-1": {
+   "column:seats": "عدد المقاعد",
+   "column:occupied_count": "المقاعد المشغولة اليوم"
+  },
+  "worker-buses-2": {
+   "field:seats": "عدد المقاعد",
+   "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a": "التكلفة الشهرية"
+  },
+  "workforce-localisation-1": {
+   "column:review_date": "تاريخ التقييم",
+   "column:reported_band": "النطاق أو الحالة المبلّغ عنها",
+   "new": "جديد"
+  },
+  "workforce-localisation-2": {
+   "field:programme": "البرنامج",
+   "field:establishment_reference": "مرجع المنشأة",
+   "field:authority_reference": "مرجع الجهة المختصة",
+   "field:reported_band": "النطاق أو الحالة المبلّغ عنها"
+  },
+  "working-hours-1": {
+   "column:name": "وقت العمل",
+   "new": "جديد"
+  },
+  "working-hours-2": {
+   "field:name": "-",
+   "field:attendance_ids": "-"
+  },
   "workshop-capacity-1": {
    "css:.o_group_header .o_group_name": "Casting bed 8 records",
    "column:available": "ساعات الدوام المتاحة",
@@ -5311,6 +6460,25 @@
    "css:.jakh-workshop-buttons .btn-success, .jakh-workshop-buttons .btn-warning": "ابدأ",
    "css:.jakh-workshop-buttons .btn-primary": "إنهاء",
    "css:.jakh-workshop-material": "[WS-MIX] Precast concrete C40 (bag mix, unit) 4 الوحدات في المخزون [WS-MESH] Reinforcement mesh A252 sheet 2 الوحدات في المخزون [WS-INS] Lifting insert 2.5 t 4 الوحدات في المخزون"
+  },
+  "wps-companies-1": {
+   "column:provider": "المزود",
+   "column:status": "الحالة"
+  },
+  "wps-companies-2": {
+   "field:provider": "المزود",
+   "field:profile": "-",
+   "field:employer_id": "معرّف صاحب العمل لحماية الأجور",
+   "css:.o_statusbar_buttons button:nth-of-type(1)": "تسجيل قبول اختبار المزود"
+  },
+  "wps-left-out-1": {
+   "column:reason": "السبب",
+   "column:date_from": "من"
+  },
+  "wps-left-out-2": {
+   "field:reason": "السبب",
+   "field:date_from": "من",
+   "field:document_ids": "الإثبات"
   }
  }
 }

@@ -31,6 +31,10 @@
 "Filled in by the ERP: the person who approved.",
 "يملؤه النظام: الشخص الذي اعتمد."
 ],
+"*.approved_by_id": [
+"Who approved it.",
+"من اعتمده."
+],
 "*.barcode": [
 "The number behind the barcode. Scan it instead of typing.",
 "الرقم الذي يمثله الباركود. امسحه بدلًا من كتابته."
@@ -51,6 +55,10 @@
 "A short code for lists and searches.",
 "رمز قصير للقوائم والبحث."
 ],
+"*.color": [
+"The colour on the cards.",
+"اللون على البطاقات."
+],
 "*.company_id": [
 "The company that owns this record. You see it when you work for more than one company.",
 "الشركة المالكة لهذا السجل. تظهر عندما تعمل لأكثر من شركة."
@@ -63,6 +71,10 @@
 "Your company's code for this kind of cost. It is optional.",
 "رمز شركتك لهذا النوع من التكلفة، وهو اختياري."
 ],
+"*.country_id": [
+"The country.",
+"البلد."
+],
 "*.create_uid": [
 "Filled in by the ERP: the person who made this record.",
 "يملؤه النظام: الشخص الذي أنشأ هذا السجل."
@@ -74,6 +86,14 @@
 "*.date": [
 "The date used in the accounts. It must be in an open period.",
 "التاريخ المستخدم في الحسابات. يجب أن يكون في فترة مفتوحة."
+],
+"*.date_from": [
+"The first day.",
+"أول يوم."
+],
+"*.date_to": [
+"The last day.",
+"آخر يوم."
 ],
 "*.decided_at": [
 "Filled in by the ERP: when it was decided.",
@@ -91,6 +111,10 @@
 "Why it was approved or refused. A refusal always needs a reason.",
 "سبب الاعتماد أو الرفض. الرفض يحتاج دائمًا إلى سبب."
 ],
+"*.department_id": [
+"The department.",
+"القسم."
+],
 "*.description": [
 "Free text that explains the record.",
 "نص حر يشرح السجل."
@@ -98,6 +122,10 @@
 "*.discipline_id": [
 "The trade, such as civil works or electrical works.",
 "التخصص، مثل الأعمال المدنية أو الكهربائية."
+],
+"*.employee_id": [
+"The person it is about.",
+"الشخص الذي يخصه."
 ],
 "*.external_id": [
 "The number the source gave to this record. The same number cannot be used twice.",
@@ -111,6 +139,10 @@
 "Moves the list to Excel or brings it back from Excel.",
 "ينقل القائمة إلى إكسل أو يعيدها منه."
 ],
+"*.journal_id": [
+"The book for its entry.",
+"دفتر قيده."
+],
 "*.location_id": [
 "The building, floor or zone.",
 "المبنى أو الطابق أو المنطقة."
@@ -118,6 +150,10 @@
 "*.lot_id": [
 "The lot or serial number of the goods, so that they can be traced.",
 "رقم الدفعة أو الرقم التسلسلي للبضاعة، ليمكن تتبعها."
+],
+"*.month": [
+"The month.",
+"الشهر."
 ],
 "*.move_id": [
 "The entry or stock movement that this record made. Open it to see the detail.",
@@ -139,9 +175,17 @@
 "Filled in by the ERP: the person who posted it.",
 "يملؤه النظام: الشخص الذي رحّله."
 ],
+"*.posted_by_id": [
+"Who posted it.",
+"من رحّله."
+],
 "*.posted_on": [
 "Filled in by the ERP: when it was posted.",
 "يملؤه النظام: تاريخ الترحيل."
+],
+"*.prepared_by_id": [
+"Who prepared it.",
+"من جهزه."
 ],
 "*.product_id": [
 "The product this record is about.",
@@ -214,6 +258,10 @@
 "*.wbs_id": [
 "The part of the project (WBS line) this belongs to. Only released lines can be used.",
 "جزء المشروع (سطر هيكل العمل) الذي يتبعه هذا السجل. ولا تُستخدم إلا الأسطر المعتمدة."
+],
+"*.work_entry_type_id": [
+"The kind of time, such as annual leave or sick leave.",
+"نوع الوقت، مثل إجازة سنوية أو مرضية."
 ],
 "*.workcenter_id": [
 "The machine or work place where the work is done.",
@@ -1735,9 +1783,1237 @@
 "The number on the chassis.",
 "الرقم على الهيكل."
 ],
+"gamification.badge.challenge_ids": [
+"The challenges that give it.",
+"التحديات التي تمنحه."
+],
+"gamification.badge.gamification.action_grant_wizard": [
+"Gives it to a person.",
+"يمنحه لشخص."
+],
+"gamification.badge.image_1920": [
+"The picture of the badge.",
+"صورة الوسام."
+],
+"gamification.badge.level": [
+"Gold, silver or bronze.",
+"ذهبي أو فضي أو برونزي."
+],
+"gamification.challenge.action_check": [
+"Counts the results again.",
+"يحسب النتائج من جديد."
+],
+"gamification.challenge.action_start": [
+"Starts it.",
+"يبدؤه."
+],
+"gamification.challenge.invited_user_ids": [
+"People who may join.",
+"أشخاص يجوز لهم الانضمام."
+],
+"gamification.challenge.manager_id": [
+"Who looks after it.",
+"من يتابعه."
+],
+"gamification.challenge.report_message_frequency": [
+"How often the result is sent.",
+"كم مرة تُرسل النتيجة."
+],
+"gamification.challenge.report_template_id": [
+"The text of that message.",
+"نص تلك الرسالة."
+],
+"gamification.challenge.reward_failure": [
+"Gives badges to the best also when nobody reached the goal.",
+"يمنح الأوسمة للأفضل حتى إذا لم يبلغ أحد الهدف."
+],
+"gamification.challenge.reward_first_id": [
+"The badge for the first.",
+"الوسام للأول."
+],
+"gamification.challenge.reward_id": [
+"The badge for everybody who succeeds.",
+"الوسام لكل من ينجح."
+],
+"gamification.challenge.reward_second_id": [
+"The badge for the second.",
+"الوسام للثاني."
+],
+"gamification.challenge.reward_third_id": [
+"The badge for the third.",
+"الوسام للثالث."
+],
+"gamification.challenge.user_domain": [
+"Who takes part.",
+"من يشارك."
+],
+"gamification.challenge.visibility_mode": [
+"Each person alone, or a ranking.",
+"كل شخص وحده أو ترتيب."
+],
+"gamification.goal.action_fail": [
+"Marks it as not reached.",
+"يضع عليه علامة لم يتحقق."
+],
+"gamification.goal.action_reach": [
+"Marks it as reached.",
+"يضع عليه علامة تحقق."
+],
+"gamification.goal.action_start": [
+"Starts it.",
+"يبدؤه."
+],
+"gamification.goal.current": [
+"The number so far.",
+"العدد حتى الآن."
+],
+"gamification.goal.definition_id": [
+"What is counted.",
+"ما يُحسب."
+],
+"gamification.goal.end_date": [
+"Last day.",
+"آخر يوم."
+],
+"gamification.goal.start_date": [
+"First day.",
+"أول يوم."
+],
+"gamification.goal.target_goal": [
+"The number to reach.",
+"العدد المطلوب بلوغه."
+],
+"gamification.goal.update_goal": [
+"Counts it again.",
+"يحسبه من جديد."
+],
+"hr.applicant.action_job_add_applicants": [
+"Puts the person forward for other jobs.",
+"يرشح الشخص لوظائف أخرى."
+],
+"hr.applicant.action_talent_pool_add_applicants": [
+"Keeps the person for later.",
+"يحفظ الشخص لوقت لاحق."
+],
+"hr.applicant.action_unarchive": [
+"Opens a refused one again.",
+"يعيد فتح طلب مرفوض."
+],
+"hr.applicant.applicant_notes": [
+"Your notes from the talk.",
+"ملاحظاتك من المقابلة."
+],
+"hr.applicant.archive_applicant": [
+"Refuses the application and asks why.",
+"يرفض الطلب ويسأل عن السبب."
+],
+"hr.applicant.categ_ids": [
+"Words to find it by.",
+"كلمات للعثور عليه."
+],
+"hr.applicant.create_employee_from_applicant": [
+"Makes an employee page from the application.",
+"ينشئ صفحة موظف من الطلب."
+],
+"hr.applicant.current_applicant_skill_ids": [
+"What the applicant can do.",
+"ما يستطيع المتقدم فعله."
+],
+"hr.applicant.date_closed": [
+"The day the person was hired.",
+"يوم التوظيف."
+],
+"hr.applicant.email_from": [
+"The email address.",
+"البريد الإلكتروني."
+],
+"hr.applicant.interviewer_ids": [
+"Who talks to the applicant.",
+"من يقابل المتقدم."
+],
+"hr.applicant.job_expected_degree": [
+"The school level the job asks for.",
+"المستوى الدراسي الذي تطلبه الوظيفة."
+],
+"hr.applicant.job_id": [
+"The position.",
+"الوظيفة."
+],
+"hr.applicant.kanban_state": [
+"Ready for the next stage, or blocked.",
+"جاهز للمرحلة التالية أو متوقف."
+],
+"hr.applicant.linkedin_profile": [
+"The address of the LinkedIn page.",
+"عنوان صفحة لينكدإن."
+],
+"hr.applicant.matching_skill_ids": [
+"The wanted skills the applicant has.",
+"المهارات المطلوبة الموجودة لديه."
+],
+"hr.applicant.missing_skill_ids": [
+"The wanted skills that are missing.",
+"المهارات المطلوبة الناقصة."
+],
+"hr.applicant.partner_name": [
+"The name of the applicant.",
+"اسم المتقدم."
+],
+"hr.applicant.partner_phone": [
+"The phone.",
+"الهاتف."
+],
+"hr.applicant.priority": [
+"More stars mean a better applicant.",
+"نجوم أكثر تعني متقدمًا أفضل."
+],
+"hr.applicant.recruiter_id": [
+"Who follows the application.",
+"من يتابع الطلب."
+],
+"hr.applicant.refuse.reason.template_id": [
+"The email that is offered when you refuse.",
+"الرسالة المقترحة عند الرفض."
+],
+"hr.applicant.refuse_reason_id": [
+"Why it was refused.",
+"لماذا رُفض."
+],
+"hr.applicant.schedule_pay": [
+"Salary by hour, day or month.",
+"الراتب بالساعة أو اليوم أو الشهر."
+],
+"hr.applicant.stage_id": [
+"How far the application has come.",
+"إلى أين وصل الطلب."
+],
+"hr.applicant.talent_pool_ids": [
+"The pools in which the person is kept.",
+"المجموعات التي يُحفظ فيها الشخص."
+],
+"hr.applicant.type_id": [
+"The school level.",
+"المستوى الدراسي."
+],
+"hr.applicant.utm_reference": [
+"The record it came from.",
+"السجل الذي جاء منه."
+],
+"hr.attendance.action_in_attendance_maps": [
+"Shows the place on a map.",
+"يعرض المكان على الخريطة."
+],
+"hr.attendance.action_mark_reviewed": [
+"Says that you looked at the change.",
+"يبيّن أنك راجعت التغيير."
+],
+"hr.attendance.action_reset_to_draft": [
+"Opens them for correction.",
+"يفتحها للتصحيح."
+],
+"hr.attendance.action_validate": [
+"Accepts the hours.",
+"يعتمد الساعات."
+],
+"hr.attendance.break_duration": [
+"How long the break was.",
+"كم كانت الاستراحة."
+],
+"hr.attendance.check_in": [
+"When the person came and went.",
+"متى جاء الشخص ومتى ذهب."
+],
+"hr.attendance.in_browser": [
+"The browser at the check-in.",
+"المتصفح عند الدخول."
+],
+"hr.attendance.in_ip_address": [
+"The network address at the check-in.",
+"عنوان الشبكة عند الدخول."
+],
+"hr.attendance.in_latitude": [
+"The place at the check-in.",
+"المكان عند الدخول."
+],
+"hr.attendance.in_longitude": [
+"The place at the check-in.",
+"المكان عند الدخول."
+],
+"hr.attendance.in_mode": [
+"By phone, at the kiosk or by hand.",
+"من الهاتف أو من جهاز الدوام أو يدويًا."
+],
+"hr.attendance.jakh_timesheet_id": [
+"The timesheet line made from it.",
+"سطر سجل الوقت الناتج عنه."
+],
+"hr.attendance.out_browser": [
+"The browser at the check-out.",
+"المتصفح عند الخروج."
+],
+"hr.attendance.out_ip_address": [
+"The network address at the check-out.",
+"عنوان الشبكة عند الخروج."
+],
+"hr.attendance.out_latitude": [
+"The place at the check-out.",
+"المكان عند الخروج."
+],
+"hr.attendance.out_longitude": [
+"The place at the check-out.",
+"المكان عند الخروج."
+],
+"hr.attendance.out_mode": [
+"By phone, at the kiosk or by hand.",
+"من الهاتف أو من جهاز الدوام أو يدويًا."
+],
+"hr.attendance.overtime_attendance_ids": [
+"The extra hours of the day.",
+"الساعات الإضافية في اليوم."
+],
+"hr.attendance.worked_hours": [
+"How many hours.",
+"كم ساعة."
+],
+"hr.department.manager_id": [
+"The head of the department.",
+"رئيس القسم."
+],
+"hr.department.parent_id": [
+"The department above it.",
+"القسم الذي فوقه."
+],
+"hr.employee.action_cancel_departure": [
+"The person stays after all.",
+"يبقى الشخص في العمل."
+],
+"hr.employee.action_jakh_end_phone_access": [
+"Ends the sign-in on the phone.",
+"ينهي الدخول من الهاتف."
+],
+"hr.employee.action_jakh_phone_access": [
+"Gives a code with which the person signs in on their phone.",
+"يعطي رمزًا يدخل به الشخص من هاتفه."
+],
+"hr.employee.action_open_allocation_wizard": [
+"Shares the salary among several bank accounts.",
+"يوزع الراتب على عدة حسابات بنكية."
+],
+"hr.employee.action_send_invitation": [
+"Sends an invitation to sign in.",
+"يرسل دعوة للدخول إلى النظام."
+],
+"hr.employee.action_toggle_primary_bank_account_trust": [
+"Says whether money may be sent to this account.",
+"يحدد هل يجوز إرسال المال إلى هذا الحساب."
+],
+"hr.employee.additional_note": [
+"Anything else worth knowing.",
+"أي شيء آخر يستحق الذكر."
+],
+"hr.employee.attendance_based": [
+"On when pay follows the recorded hours.",
+"مفعّل عندما يتبع الأجر الساعات المسجلة."
+],
+"hr.employee.bank_account_ids": [
+"The accounts the salary goes to.",
+"الحسابات التي يُحوّل إليها الراتب."
+],
+"hr.employee.birthday": [
+"The day of birth.",
+"يوم الميلاد."
+],
+"hr.employee.birthday_public_display": [
+"On when colleagues may see the birthday.",
+"مفعّل عندما يجوز للزملاء رؤية يوم الميلاد."
+],
+"hr.employee.category_ids": [
+"Words to find people by.",
+"كلمات للعثور على الأشخاص."
+],
+"hr.employee.certificate": [
+"The highest school or university level.",
+"أعلى مستوى دراسي."
+],
+"hr.employee.certification_ids": [
+"Certificates with their last day.",
+"الشهادات مع آخر يوم لها."
+],
+"hr.employee.child_ids": [
+"The people who report to this person.",
+"الأشخاص الذين يتبعونه."
+],
+"hr.employee.children": [
+"How many children.",
+"عدد الأطفال."
+],
+"hr.employee.contract_date_start": [
+"The first day of the contract.",
+"أول يوم في العقد."
+],
+"hr.employee.contract_template_id": [
+"A ready set of contract facts to start from.",
+"مجموعة جاهزة من بيانات العقد للبدء منها."
+],
+"hr.employee.country_id": [
+"The nationality as in the passport.",
+"الجنسية كما في جواز السفر."
+],
+"hr.employee.country_of_birth": [
+"The country of birth.",
+"بلد الميلاد."
+],
+"hr.employee.current_employee_skill_ids": [
+"What the person can do, and how well.",
+"ما يستطيع الشخص فعله وبأي مستوى."
+],
+"hr.employee.departure_action_date": [
+"The day the page is hidden.",
+"اليوم الذي تُخفى فيه الصفحة."
+],
+"hr.employee.departure_apply_date": [
+"The last working day.",
+"آخر يوم عمل."
+],
+"hr.employee.departure_description": [
+"The details.",
+"التفاصيل."
+],
+"hr.employee.departure_reason_id": [
+"Why the person leaves.",
+"لماذا يغادر الشخص."
+],
+"hr.employee.dismissal_date": [
+"The day the notice was given.",
+"يوم تسليم الإشعار."
+],
+"hr.employee.distance_home_work": [
+"How far the home is from work.",
+"بُعد المنزل عن العمل."
+],
+"hr.employee.distance_home_work_unit": [
+"Kilometres or miles.",
+"كيلومترات أو أميال."
+],
+"hr.employee.driving_license": [
+"A copy of the driving licence.",
+"نسخة من رخصة القيادة."
+],
+"hr.employee.emergency_contact": [
+"Who to call after an accident.",
+"من يُتصل به بعد حادث."
+],
+"hr.employee.emergency_phone": [
+"The phone of that person.",
+"هاتف ذلك الشخص."
+],
+"hr.employee.employee_type_id": [
+"Employee, worker, trainee or another kind.",
+"موظف أو عامل أو متدرب أو نوع آخر."
+],
+"hr.employee.equipment_count": [
+"Machines and devices the person has.",
+"المعدات والأجهزة لدى الشخص."
+],
+"hr.employee.friday_location_id": [
+"Where the person works on Fridays.",
+"أين يعمل يوم الجمعة."
+],
+"hr.employee.generate_random_barcode": [
+"Makes a number for the badge.",
+"ينشئ رقمًا لبطاقة الدوام."
+],
+"hr.employee.has_work_permit": [
+"The permit as a file.",
+"التصريح كملف."
+],
+"hr.employee.hourly_cost": [
+"What one hour costs the company. Projects pay this.",
+"كم تكلف الساعة الشركة. وهذا ما تدفعه المشاريع."
+],
+"hr.employee.hr.hr_employee_print_badge": [
+"Prints the badge.",
+"يطبع البطاقة."
+],
+"hr.employee.hr.plan_wizard_action": [
+"Starts a list of steps, such as for a new person.",
+"يبدأ قائمة خطوات، مثلًا لموظف جديد."
+],
+"hr.employee.hr_gamification.action_reward_wizard": [
+"Gives the person a badge as thanks.",
+"يمنح الشخص وسامًا شكرًا له."
+],
+"hr.employee.hr_icon_display": [
+"Present, absent or on leave.",
+"حاضر أو غائب أو في إجازة."
+],
+"hr.employee.id_card": [
+"A copy of the identity card.",
+"نسخة من الهوية."
+],
+"hr.employee.identification_id": [
+"The number of the identity card.",
+"رقم الهوية."
+],
+"hr.employee.image_1920": [
+"A photo of the person.",
+"صورة الشخص."
+],
+"hr.employee.jakh_housing_ids": [
+"The bed in the camp and the seat in the bus.",
+"السرير في السكن والمقعد في الحافلة."
+],
+"hr.employee.jakh_wps_account": [
+"The account or card the salary goes to.",
+"الحساب أو البطاقة التي يُحوّل إليها الراتب."
+],
+"hr.employee.jakh_wps_routing": [
+"The routing code of the bank or agent that pays the salary.",
+"رمز التوجيه للبنك أو الوكيل الذي يدفع الراتب."
+],
+"hr.employee.job_id": [
+"The position in the company plan.",
+"الوظيفة في هيكل الشركة."
+],
+"hr.employee.job_title": [
+"The words on the business card.",
+"المسمى على بطاقة العمل."
+],
+"hr.employee.legal_name": [
+"The name as in the passport.",
+"الاسم كما في جواز السفر."
+],
+"hr.employee.marital": [
+"Single, married or another status.",
+"أعزب أو متزوج أو حالة أخرى."
+],
+"hr.employee.mobile_phone": [
+"The mobile phone for work.",
+"جوال العمل."
+],
+"hr.employee.monday_location_id": [
+"Where the person works on Mondays.",
+"أين يعمل يوم الاثنين."
+],
+"hr.employee.open_barcode_scanner": [
+"Reads the number from a badge with the camera.",
+"يقرأ الرقم من البطاقة بالكاميرا."
+],
+"hr.employee.parent_id": [
+"The person they report to. That person approves their leave.",
+"الشخص الذي يتبعه. وهو من يوافق على إجازته."
+],
+"hr.employee.passport_expiration_date": [
+"The last day of the passport. The ERP warns before it.",
+"آخر يوم لجواز السفر. وينبه النظام قبله."
+],
+"hr.employee.passport_id": [
+"The number of the passport.",
+"رقم جواز السفر."
+],
+"hr.employee.permit_no": [
+"The number of the work permit.",
+"رقم تصريح العمل."
+],
+"hr.employee.place_of_birth": [
+"The city of birth.",
+"مدينة الميلاد."
+],
+"hr.employee.private_city": [
+"The city of the home.",
+"مدينة المنزل."
+],
+"hr.employee.private_country_id": [
+"The country of the home.",
+"بلد المنزل."
+],
+"hr.employee.private_email": [
+"The private email address.",
+"البريد الإلكتروني الخاص."
+],
+"hr.employee.private_phone": [
+"The private phone.",
+"الهاتف الخاص."
+],
+"hr.employee.private_state_id": [
+"The emirate or region of the home.",
+"إمارة المنزل أو منطقته."
+],
+"hr.employee.private_street": [
+"The home address.",
+"عنوان المنزل."
+],
+"hr.employee.private_street2": [
+"The second line of the address.",
+"السطر الثاني من العنوان."
+],
+"hr.employee.private_zip": [
+"The postal code of the home.",
+"الرمز البريدي للمنزل."
+],
+"hr.employee.public.action_jakh_show_in_company": [
+"Shows a colleague of another company of the group.",
+"يعرض زميلًا من شركة أخرى في المجموعة."
+],
+"hr.employee.public.address_id": [
+"The address of the office.",
+"عنوان المكتب."
+],
+"hr.employee.public.badge_ids": [
+"The badges the person received.",
+"الأوسمة التي حصل عليها."
+],
+"hr.employee.public.certification_ids": [
+"The certificates.",
+"الشهادات."
+],
+"hr.employee.public.child_ids": [
+"The people who report to this person.",
+"الأشخاص الذين يتبعونه."
+],
+"hr.employee.public.current_employee_skill_ids": [
+"What the person can do.",
+"ما يستطيع الشخص فعله."
+],
+"hr.employee.public.equipment_count": [
+"Machines and devices the person has.",
+"المعدات والأجهزة لدى الشخص."
+],
+"hr.employee.public.hr_gamification.action_reward_wizard": [
+"Gives the person a badge as thanks.",
+"يمنح الشخص وسامًا شكرًا له."
+],
+"hr.employee.public.hr_icon_display": [
+"Present, absent or on leave.",
+"حاضر أو غائب أو في إجازة."
+],
+"hr.employee.public.image_1920": [
+"A photo of the person.",
+"صورة الشخص."
+],
+"hr.employee.public.job_title": [
+"What the person does.",
+"ما يعمله الشخص."
+],
+"hr.employee.public.mobile_phone": [
+"The mobile phone for work.",
+"جوال العمل."
+],
+"hr.employee.public.parent_id": [
+"The person they report to.",
+"الشخص الذي يتبعه."
+],
+"hr.employee.public.resume_line_ids": [
+"Earlier jobs, schools and training.",
+"الوظائف السابقة والدراسة والتدريب."
+],
+"hr.employee.public.work_email": [
+"The email address at work.",
+"البريد الإلكتروني في العمل."
+],
+"hr.employee.public.work_location_id": [
+"Where the person usually works.",
+"أين يعمل الشخص عادة."
+],
+"hr.employee.public.work_phone": [
+"The phone at work.",
+"هاتف العمل."
+],
+"hr.employee.resource_calendar_id": [
+"The normal working hours.",
+"ساعات العمل العادية."
+],
+"hr.employee.resume_line_ids": [
+"Earlier jobs, schools and training.",
+"الوظائف السابقة والدراسة والتدريب."
+],
+"hr.employee.saturday_location_id": [
+"Where the person works on Saturdays.",
+"أين يعمل يوم السبت."
+],
+"hr.employee.sex": [
+"As in the passport.",
+"كما في جواز السفر."
+],
+"hr.employee.skill.certificate_file": [
+"The certificate as a file.",
+"الشهادة كملف."
+],
 "hr.employee.skill.open_hr_employee_skill_modal": [
 "Adds a skill to the person.",
 "يضيف مهارة إلى الشخص."
+],
+"hr.employee.skill.report.has_department_manager_access": [
+"Used by the ERP to decide who may see the line.",
+"يستخدمه النظام ليقرر من يرى السطر."
+],
+"hr.employee.skill.report.job_id": [
+"The position.",
+"الوظيفة."
+],
+"hr.employee.skill.report.level_progress": [
+"The level in percent.",
+"المستوى بالنسبة المئوية."
+],
+"hr.employee.skill.report.skill_id": [
+"The skill.",
+"المهارة."
+],
+"hr.employee.skill.report.skill_level": [
+"How well.",
+"بأي مستوى."
+],
+"hr.employee.skill.report.skill_type_id": [
+"The group of skills.",
+"مجموعة المهارات."
+],
+"hr.employee.skill.skill_id": [
+"The skill or certificate.",
+"المهارة أو الشهادة."
+],
+"hr.employee.skill.skill_level_id": [
+"How well.",
+"بأي مستوى."
+],
+"hr.employee.skill.skill_type_id": [
+"The group of skills.",
+"مجموعة المهارات."
+],
+"hr.employee.skill.valid_from": [
+"First day it is valid.",
+"أول يوم صلاحية."
+],
+"hr.employee.skill.valid_to": [
+"Last day it is valid.",
+"آخر يوم صلاحية."
+],
+"hr.employee.spouse_birthdate": [
+"The birthday of the husband or wife.",
+"يوم ميلاد الزوج أو الزوجة."
+],
+"hr.employee.spouse_complete_name": [
+"The name of the husband or wife.",
+"اسم الزوج أو الزوجة."
+],
+"hr.employee.structure_type_id": [
+"The group for pay.",
+"فئة الراتب."
+],
+"hr.employee.study_field": [
+"What was studied.",
+"مجال الدراسة."
+],
+"hr.employee.sunday_location_id": [
+"Where the person works on Sundays.",
+"أين يعمل يوم الأحد."
+],
+"hr.employee.thursday_location_id": [
+"Where the person works on Thursdays.",
+"أين يعمل يوم الخميس."
+],
+"hr.employee.tuesday_location_id": [
+"Where the person works on Tuesdays.",
+"أين يعمل يوم الثلاثاء."
+],
+"hr.employee.type.action_open_employees": [
+"Shows the people of this kind.",
+"يعرض الأشخاص من هذا النوع."
+],
+"hr.employee.tz": [
+"The time zone of the person.",
+"المنطقة الزمنية للشخص."
+],
+"hr.employee.user_state": [
+"Whether the person can sign in to the ERP.",
+"هل يستطيع الشخص الدخول إلى النظام."
+],
+"hr.employee.version_id": [
+"The contract facts from a certain day. Choose an older one to see what was agreed before.",
+"بيانات العقد منذ يوم معين. اختر أقدم لترى ما اتُفق عليه من قبل."
+],
+"hr.employee.visa_expire": [
+"The last day of the visa.",
+"آخر يوم للتأشيرة."
+],
+"hr.employee.visa_no": [
+"The number of the visa.",
+"رقم التأشيرة."
+],
+"hr.employee.wednesday_location_id": [
+"Where the person works on Wednesdays.",
+"أين يعمل يوم الأربعاء."
+],
+"hr.employee.work_email": [
+"The email address at work.",
+"البريد الإلكتروني في العمل."
+],
+"hr.employee.work_location_id": [
+"Where the person usually works.",
+"أين يعمل الشخص عادة."
+],
+"hr.employee.work_permit_expiration_date": [
+"The last day of the work permit.",
+"آخر يوم لتصريح العمل."
+],
+"hr.employee.work_phone": [
+"The phone at work.",
+"هاتف العمل."
+],
+"hr.expense.account_id": [
+"The cost account.",
+"حساب التكلفة."
+],
+"hr.expense.action_approve": [
+"Accepts it.",
+"يوافق عليه."
+],
+"hr.expense.action_cap_reimbursement_to_policy": [
+"Pays only up to the limit.",
+"يدفع حتى الحد فقط."
+],
+"hr.expense.action_reset": [
+"Opens it for correction.",
+"يفتحه للتصحيح."
+],
+"hr.expense.action_split_wizard": [
+"Divides one receipt among several projects.",
+"يقسم إيصالًا واحدًا على عدة مشاريع."
+],
+"hr.expense.action_submit": [
+"Sends it to your manager.",
+"يرسله إلى مديرك."
+],
+"hr.expense.existing_bill_id": [
+"That bill.",
+"تلك الفاتورة."
+],
+"hr.expense.expense_job_position_limit_amount": [
+"The most this position may spend.",
+"أعلى ما يجوز لهذه الوظيفة إنفاقه."
+],
+"hr.expense.expense_job_position_limit_amount_currency": [
+"The same limit in the currency of the receipt.",
+"الحد نفسه بعملة الإيصال."
+],
+"hr.expense.has_existing_bill": [
+"On when Finance already has the bill.",
+"مفعّل عندما تكون الفاتورة لدى المالية بالفعل."
+],
+"hr.expense.jakh_project_id": [
+"The project that pays.",
+"المشروع الذي يتحمل التكلفة."
+],
+"hr.expense.jakh_wbs_id": [
+"The work package that pays.",
+"حزمة الأعمال التي تتحمل التكلفة."
+],
+"hr.expense.label_currency_rate": [
+"The exchange rate.",
+"سعر الصرف."
+],
+"hr.expense.manager_id": [
+"Who approves it.",
+"من يوافق عليه."
+],
+"hr.expense.payment_mode": [
+"Paid by the employee or by the company.",
+"دفعه الموظف أو الشركة."
+],
+"hr.expense.price_unit": [
+"The price of one, or the amount for one kilometre.",
+"سعر الواحد أو المبلغ لكل كيلومتر."
+],
+"hr.expense.product_description": [
+"What this kind of expense is for.",
+"الغرض من هذا النوع من المصروفات."
+],
+"hr.expense.product_uom_id": [
+"The unit.",
+"الوحدة."
+],
+"hr.expense.total_amount": [
+"The total in the currency of the company.",
+"المجموع بعملة الشركة."
+],
+"hr.expense.total_amount_currency": [
+"The total on the receipt.",
+"المجموع على الإيصال."
+],
+"hr.expense.vendor_id": [
+"Where the money was spent.",
+"أين أُنفق المال."
+],
+"hr.job.action_job_add_applicants": [
+"Shows earlier applicants who fit.",
+"يعرض متقدمين سابقين مناسبين."
+],
+"hr.job.alias_domain_id": [
+"The part of the address after the @ sign.",
+"الجزء من العنوان بعد علامة @."
+],
+"hr.job.alias_email": [
+"Mails to this address become applications.",
+"الرسائل إلى هذا العنوان تصبح طلبات توظيف."
+],
+"hr.job.current_job_skill_ids": [
+"The skills you ask for.",
+"المهارات المطلوبة."
+],
+"hr.job.employee_type_id": [
+"Employee, worker, trainee or another kind.",
+"موظف أو عامل أو متدرب أو نوع آخر."
+],
+"hr.job.expected_degree": [
+"The school level you ask for.",
+"المستوى الدراسي المطلوب."
+],
+"hr.job.is_favorite": [
+"On when it stands at the top of your list.",
+"مفعّل عندما يظهر في أعلى قائمتك."
+],
+"hr.job.job_source_ids": [
+"Where the job is advertised.",
+"أين تُعلن الوظيفة."
+],
+"hr.job.payment_interval": [
+"Salary by hour, day or month.",
+"الراتب بالساعة أو اليوم أو الشهر."
+],
+"hr.job.salary_max": [
+"The highest salary.",
+"أعلى راتب."
+],
+"hr.job.salary_min": [
+"The lowest salary.",
+"أقل راتب."
+],
+"hr.leave.accrual.plan.accrued_gain_time": [
+"Days are given at the start or at the end of each period.",
+"تُمنح الأيام في بداية كل فترة أو نهايتها."
+],
+"hr.leave.accrual.plan.action_create_accrual_plan_level": [
+"Adds a step.",
+"يضيف خطوة."
+],
+"hr.leave.accrual.plan.can_be_carryover": [
+"On when unused days go into the next year.",
+"مفعّل عندما تنتقل الأيام غير المستخدمة إلى السنة التالية."
+],
+"hr.leave.accrual.plan.carryover_date": [
+"When they go over.",
+"متى تنتقل."
+],
+"hr.leave.accrual.plan.carryover_day": [
+"The day of that month.",
+"اليوم في ذلك الشهر."
+],
+"hr.leave.accrual.plan.carryover_month": [
+"The month.",
+"الشهر."
+],
+"hr.leave.accrual.plan.is_based_on_worked_time": [
+"On when days grow only with worked time.",
+"مفعّل عندما تتراكم الأيام مع وقت العمل فقط."
+],
+"hr.leave.accrual.plan.level_ids": [
+"The steps: how many days after how many years.",
+"الخطوات: كم يومًا بعد كم سنة."
+],
+"hr.leave.accrual.plan.transition_mode": [
+"When a person moves to the next step.",
+"متى ينتقل الشخص إلى الخطوة التالية."
+],
+"hr.leave.action_approve": [
+"Accepts the request.",
+"يقبل الطلب."
+],
+"hr.leave.action_back_to_approval": [
+"Opens the decision again.",
+"يعيد فتح القرار."
+],
+"hr.leave.allocation.accrual_plan_id": [
+"The plan by which the days grow.",
+"الخطة التي تتراكم بها الأيام."
+],
+"hr.leave.allocation.action_approve": [
+"Gives the days.",
+"يمنح الأيام."
+],
+"hr.leave.allocation.date_from": [
+"The first day the days may be used.",
+"أول يوم يجوز فيه استخدام الأيام."
+],
+"hr.leave.allocation.date_to": [
+"The last day the days may be used.",
+"آخر يوم يجوز فيه استخدام الأيام."
+],
+"hr.leave.allocation.hr_holidays.action_hr_leave_allocation_generate_multi_wizard": [
+"Gives days to several people at once.",
+"يمنح أيامًا لعدة أشخاص معًا."
+],
+"hr.leave.allocation.name_validity": [
+"What it is for and until when.",
+"الغرض منه وحتى متى."
+],
+"hr.leave.allocation.notes": [
+"Why the days are given.",
+"لماذا تُمنح الأيام."
+],
+"hr.leave.allocation_display_warning": [
+"Shows when your days are not enough.",
+"يظهر عندما لا يكفي رصيدك."
+],
+"hr.leave.attendance.report.attendance_ids": [
+"The days that were worked.",
+"الأيام التي عُملت."
+],
+"hr.leave.attendance.report.difference_hours": [
+"Too many or too few hours.",
+"ساعات زائدة أو ناقصة."
+],
+"hr.leave.attendance.report.expected_hours": [
+"Hours the person should work.",
+"الساعات التي يجب أن يعملها الشخص."
+],
+"hr.leave.attendance.report.leave_hours": [
+"Hours of approved leave.",
+"ساعات الإجازة المعتمدة."
+],
+"hr.leave.attendance.report.leave_ids": [
+"The leave taken.",
+"الإجازات المأخوذة."
+],
+"hr.leave.attendance.report.schedule_id": [
+"The normal working hours.",
+"ساعات العمل العادية."
+],
+"hr.leave.attendance.report.worked_hours": [
+"Hours worked.",
+"ساعات العمل."
+],
+"hr.leave.dashboard_warning_message": [
+"A warning about this request, if any.",
+"تنبيه عن هذا الطلب إن وُجد."
+],
+"hr.leave.hr_holidays.action_hr_leave_generate_multi_wizard": [
+"Enters the same leave for several people.",
+"يدخل الإجازة نفسها لعدة أشخاص."
+],
+"hr.leave.jakh_sick_pay_stages": [
+"How many days are paid in full, in part or not at all.",
+"كم يومًا يُدفع كاملًا أو جزئيًا أو لا يُدفع."
+],
+"hr.leave.mandatory.day.start_date": [
+"The days on which nobody may take leave.",
+"الأيام التي لا يجوز لأحد أخذ إجازة فيها."
+],
+"hr.leave.report.allocation_id": [
+"The days that were given.",
+"الأيام التي مُنحت."
+],
+"hr.leave.report.calendar.duration_display": [
+"How long it is.",
+"مدتها."
+],
+"hr.leave.report.calendar.request_date_from": [
+"The days of the leave.",
+"أيام الإجازة."
+],
+"hr.leave.report.has_department_manager_access": [
+"Used by the ERP to decide who may see the line.",
+"يستخدمه النظام ليقرر من يرى السطر."
+],
+"hr.leave.report.leave_id": [
+"The request.",
+"الطلب."
+],
+"hr.leave.report.leave_type": [
+"Days given or days taken.",
+"أيام ممنوحة أو مأخوذة."
+],
+"hr.leave.report.number_of_days": [
+"How many days.",
+"كم يومًا."
+],
+"hr.leave.report.number_of_hours": [
+"How many hours.",
+"كم ساعة."
+],
+"hr.leave.request_date_from": [
+"The first day.",
+"أول يوم."
+],
+"hr.leave.request_date_from_period": [
+"Morning or afternoon of the first day.",
+"صباح أول يوم أو مساؤه."
+],
+"hr.leave.request_date_hour_from": [
+"The first hour.",
+"أول ساعة."
+],
+"hr.leave.request_date_to": [
+"The last day.",
+"آخر يوم."
+],
+"hr.leave.request_date_to_period": [
+"Morning or afternoon of the last day.",
+"صباح آخر يوم أو مساؤه."
+],
+"hr.leave.request_duration": [
+"How many days or hours.",
+"كم يومًا أو ساعة."
+],
+"hr.leave.time_rule_time_range": [
+"The hours that made this leave.",
+"الساعات التي نتجت عنها هذه الإجازة."
+],
+"hr.leave.work_entry_type_increases_duration": [
+"On when other days between are counted too.",
+"مفعّل عندما تُحسب الأيام الواقعة بينها أيضًا."
+],
+"hr.recruitment.degree.score": [
+"The height of the level. It is used to compare people.",
+"درجة المستوى، وتُستخدم لمقارنة الأشخاص."
+],
+"hr.resume.line.certificate_file": [
+"The certificate as a file.",
+"الشهادة كملف."
+],
+"hr.resume.line.date_end": [
+"Last day.",
+"آخر يوم."
+],
+"hr.resume.line.date_start": [
+"First day.",
+"أول يوم."
+],
+"hr.resume.line.duration": [
+"How many hours.",
+"كم ساعة."
+],
+"hr.resume.line.external_url": [
+"The address of the course.",
+"عنوان الدورة."
+],
+"hr.resume.line.line_type_id": [
+"Job, school, training or another kind.",
+"وظيفة أو دراسة أو تدريب أو نوع آخر."
+],
+"hr.resume.line.survey_id": [
+"The test behind the certificate.",
+"الاختبار وراء الشهادة."
+],
+"hr.skill.type.is_certification": [
+"On for certificates with a last day.",
+"مفعّل للشهادات التي لها آخر يوم."
+],
+"hr.skill.type.skill_ids": [
+"The skills in this group.",
+"المهارات في هذه المجموعة."
+],
+"hr.skill.type.skill_level_ids": [
+"The levels, from beginner to expert.",
+"المستويات من مبتدئ إلى خبير."
+],
+"hr.talent.pool.categ_ids": [
+"Words to find it by.",
+"كلمات للعثور عليها."
+],
+"hr.talent.pool.pool_manager": [
+"Who looks after the pool.",
+"من يتابع المجموعة."
+],
+"hr.time.rule.allocation_type_id": [
+"The kind of leave that is given.",
+"نوع الإجازة الممنوحة."
+],
+"hr.time.rule.apply_friday": [
+"The rule counts on Fridays.",
+"تسري القاعدة يوم الجمعة."
+],
+"hr.time.rule.apply_monday": [
+"The rule counts on Mondays.",
+"تسري القاعدة يوم الاثنين."
+],
+"hr.time.rule.apply_on_public_holidays": [
+"The rule counts on holidays.",
+"تسري القاعدة في العطل."
+],
+"hr.time.rule.apply_saturday": [
+"The rule counts on Saturdays.",
+"تسري القاعدة يوم السبت."
+],
+"hr.time.rule.apply_sunday": [
+"The rule counts on Sundays.",
+"تسري القاعدة يوم الأحد."
+],
+"hr.time.rule.apply_thursday": [
+"The rule counts on Thursdays.",
+"تسري القاعدة يوم الخميس."
+],
+"hr.time.rule.apply_tuesday": [
+"The rule counts on Tuesdays.",
+"تسري القاعدة يوم الثلاثاء."
+],
+"hr.time.rule.apply_wednesday": [
+"The rule counts on Wednesdays.",
+"تسري القاعدة يوم الأربعاء."
+],
+"hr.time.rule.calendar_source": [
+"The schedule of the person, or one for all.",
+"جدول الشخص أو جدول واحد للجميع."
+],
+"hr.time.rule.condition_work_entry_type_ids": [
+"The kinds of time it looks at.",
+"أنواع الوقت التي تنظر إليها."
+],
+"hr.time.rule.employee_domain": [
+"Who the rule is for.",
+"لمن هذه القاعدة."
+],
+"hr.time.rule.employee_tolerance": [
+"Minutes that are not counted against the person.",
+"دقائق لا تُحسب ضد الشخص."
+],
+"hr.time.rule.employer_tolerance": [
+"Minutes that are not counted in favour of the person.",
+"دقائق لا تُحسب لصالح الشخص."
+],
+"hr.time.rule.expected_hours": [
+"The normal hours.",
+"الساعات العادية."
+],
+"hr.time.rule.leave_compensation_rate": [
+"How much leave is given for each extra hour.",
+"كم من الإجازة يُمنح عن كل ساعة زائدة."
+],
+"hr.time.rule.resource_calendar_id": [
+"That one schedule.",
+"ذلك الجدول الواحد."
+],
+"hr.time.rule.threshold_operator": [
+"More than, or less than.",
+"أكثر من أو أقل من."
+],
+"hr.time.rule.timing_start": [
+"From this hour.",
+"من هذه الساعة."
+],
+"hr.time.rule.timing_stop": [
+"Until this hour.",
+"حتى هذه الساعة."
+],
+"hr.time.rule.week_start": [
+"The first day of the week.",
+"أول يوم في الأسبوع."
+],
+"hr.time.rule.work_entry_type_id": [
+"The extra hours become this kind of time.",
+"تصبح الساعات الزائدة من هذا النوع."
+],
+"hr.time.rule.working_hours_mode": [
+"Counted by day or by week.",
+"تُحسب باليوم أو بالأسبوع."
 ],
 "hr.timesheet.attendance.report.attendance_cost": [
 "The cost of the attendance hours.",
@@ -1766,6 +3042,154 @@
 "hr.timesheet.attendance.report.total_timesheet": [
 "The hours on timesheets.",
 "الساعات في سجلات الوقت."
+],
+"hr.version.action_jakh_print_contract_ar": [
+"Prints the contract in Arabic.",
+"يطبع العقد بالعربية."
+],
+"hr.version.action_jakh_print_contract_en": [
+"Prints the contract in English.",
+"يطبع العقد بالإنجليزية."
+],
+"hr.version.attendance_based": [
+"On when pay follows the recorded hours.",
+"مفعّل عندما يتبع الأجر الساعات المسجلة."
+],
+"hr.version.contract_date_start": [
+"The first day of the contract.",
+"أول يوم في العقد."
+],
+"hr.version.date_version": [
+"From this day these facts count.",
+"من هذا اليوم تسري هذه البيانات."
+],
+"hr.version.employee_type_id": [
+"Employee, worker, trainee or another kind.",
+"موظف أو عامل أو متدرب أو نوع آخر."
+],
+"hr.version.jakh_permit_expire": [
+"The last day of the work permit.",
+"آخر يوم لتصريح العمل."
+],
+"hr.version.jakh_permit_no": [
+"The number of the work permit.",
+"رقم تصريح العمل."
+],
+"hr.version.jakh_probation_end": [
+"The last day of the trial period.",
+"آخر يوم في فترة التجربة."
+],
+"hr.version.jakh_qiwa_documented_on": [
+"Only for Saudi Arabia: the day it was recorded in Qiwa.",
+"للسعودية فقط: يوم توثيقه في منصة قوى."
+],
+"hr.version.jakh_qiwa_reference": [
+"Only for Saudi Arabia: the number in Qiwa.",
+"للسعودية فقط: الرقم في منصة قوى."
+],
+"hr.version.jakh_renewal": [
+"What happens at the end of the contract.",
+"ما يحدث عند نهاية العقد."
+],
+"hr.version.jakh_visa_expire": [
+"The last day of the visa.",
+"آخر يوم للتأشيرة."
+],
+"hr.version.jakh_visa_no": [
+"The number of the visa.",
+"رقم التأشيرة."
+],
+"hr.version.jakh_visa_sponsor": [
+"The company on the visa.",
+"الشركة المذكورة في التأشيرة."
+],
+"hr.version.jakh_weekly_hours": [
+"How many hours a week.",
+"كم ساعة في الأسبوع."
+],
+"hr.version.job_id": [
+"The position.",
+"الوظيفة."
+],
+"hr.version.resource_calendar_id": [
+"The normal working hours.",
+"ساعات العمل العادية."
+],
+"hr.version.structure_type_id": [
+"The group for pay.",
+"فئة الراتب."
+],
+"hr.version.work_location_id": [
+"Where the person works.",
+"أين يعمل الشخص."
+],
+"hr.work.entry.type.allow_request_on_top": [
+"On when it may overlap another leave.",
+"مفعّل عندما يجوز أن يتداخل مع إجازة أخرى."
+],
+"hr.work.entry.type.amount_rate": [
+"The share of the wage that is paid.",
+"نسبة الأجر المدفوعة."
+],
+"hr.work.entry.type.count_as": [
+"Counts as work or as absence.",
+"يُحسب عملًا أو غيابًا."
+],
+"hr.work.entry.type.count_days_as": [
+"Working days or calendar days.",
+"أيام عمل أو أيام تقويمية."
+],
+"hr.work.entry.type.create_calendar_meeting": [
+"Shows it in the calendar.",
+"يعرضه في التقويم."
+],
+"hr.work.entry.type.display_code": [
+"The short text in calendars.",
+"النص القصير في التقاويم."
+],
+"hr.work.entry.type.elligible_for_accrual_rate": [
+"On when leave keeps growing during this time.",
+"مفعّل عندما تستمر الإجازة في التراكم خلال هذا الوقت."
+],
+"hr.work.entry.type.leave_validation_type": [
+"Who must approve it.",
+"من يجب أن يوافق عليه."
+],
+"hr.work.entry.type.name": [
+"The name people choose.",
+"الاسم الذي يختاره الناس."
+],
+"hr.work.entry.type.request_unit": [
+"May be taken by day, half day or hour.",
+"يجوز أخذه باليوم أو نصف اليوم أو الساعة."
+],
+"hr.work.entry.type.requires_allocation": [
+"On when people need days on their account first.",
+"مفعّل عندما يحتاج الناس إلى رصيد أيام أولًا."
+],
+"hr.work.entry.type.resource_calendar_selectable": [
+"On when it can stand in a working schedule.",
+"مفعّل عندما يمكن وضعه في جدول عمل."
+],
+"hr.work.entry.type.support_document": [
+"On when a paper is needed, such as a doctor's note.",
+"مفعّل عندما تلزم ورقة، مثل تقرير طبي."
+],
+"hr.work.entry.type.time_off_selectable": [
+"On when people can ask for it as leave.",
+"مفعّل عندما يستطيع الناس طلبه كإجازة."
+],
+"hr.work.entry.type.unit_of_measure": [
+"Days or hours.",
+"أيام أو ساعات."
+],
+"hr.work.location.address_id": [
+"The address.",
+"العنوان."
+],
+"hr.work.location.location_type": [
+"Office, home or another place.",
+"مكتب أو منزل أو مكان آخر."
 ],
 "jakh.advance.recovery.advance": [
 "The advance you received.",
@@ -2067,6 +3491,22 @@
 "On for work without an installed item, such as steel fixing or formwork.",
 "مفعّل للأعمال التي ليس لها قطعة مركبة، مثل حديد التسليح أو الشدة."
 ],
+"jakh.attendance.booking.": [
+"Closes the window. Nothing is changed.",
+"يغلق النافذة ولا يتغير شيء."
+],
+"jakh.attendance.booking.action_book": [
+"Makes the timesheet lines.",
+"ينشئ أسطر سجل الوقت."
+],
+"jakh.attendance.booking.date_to": [
+"Attendance until this day is taken.",
+"يؤخذ الحضور حتى هذا اليوم."
+],
+"jakh.attendance.booking.summary": [
+"What will be booked and what cannot.",
+"ما سيُسجل وما لا يمكن تسجيله."
+],
 "jakh.ball.in.court.action_open": [
 "Opens the question or the submittal.",
 "يفتح السؤال أو طلب الاعتماد."
@@ -2302,6 +3742,26 @@
 "jakh.boq.location.budget.wbs_id": [
 "The WBS line that holds the budget.",
 "سطر هيكل العمل الذي يحمل الميزانية."
+],
+"jakh.camp.bed_count": [
+"How many beds it has.",
+"كم سريرًا فيه."
+],
+"jakh.camp.bed_ids": [
+"The beds with their rooms.",
+"الأسرّة مع غرفها."
+],
+"jakh.camp.location": [
+"Where the camp is.",
+"أين يقع السكن."
+],
+"jakh.camp.occupied_count": [
+"How many are used today.",
+"كم منها مستخدم اليوم."
+],
+"jakh.camp.rate_ids": [
+"What it costs each month.",
+"كم يكلف كل شهر."
 ],
 "jakh.cashflow.policy.action_approve": [
 "Makes the rule valid.",
@@ -2887,6 +4347,10 @@
 "The authority that must see it, if any.",
 "الجهة التي يجب أن تطلع عليه، إن وُجدت."
 ],
+"jakh.document.checklist.item.document": [
+"The paper the step is for.",
+"الورقة التي تخصها الخطوة."
+],
 "jakh.document.code": [
 "The number of the document. It is used once in a project.",
 "رقم المستند. ويُستخدم مرة واحدة في المشروع."
@@ -2918,6 +4382,38 @@
 "jakh.document.name": [
 "The title of the document.",
 "عنوان المستند."
+],
+"jakh.document.renewal.action_done": [
+"Writes the new date on the employee's page.",
+"يكتب التاريخ الجديد في صفحة الموظف."
+],
+"jakh.document.renewal.days_left": [
+"How many days are left.",
+"كم يومًا بقي."
+],
+"jakh.document.renewal.document": [
+"Passport, visa, permit or another paper.",
+"جواز سفر أو تأشيرة أو تصريح أو ورقة أخرى."
+],
+"jakh.document.renewal.expiry_date": [
+"The last day of the paper.",
+"آخر يوم للورقة."
+],
+"jakh.document.renewal.new_expiry_date": [
+"The last day of the new paper.",
+"آخر يوم للورقة الجديدة."
+],
+"jakh.document.renewal.renewed_by_id": [
+"Who finished it.",
+"من أنهاها."
+],
+"jakh.document.renewal.renewed_on": [
+"When it was finished.",
+"متى انتهت."
+],
+"jakh.document.renewal.step_ids": [
+"What must be done, step by step.",
+"ما يجب فعله خطوة بخطوة."
 ],
 "jakh.document.revision.action_approve": [
 "Accepts the revision. It becomes the current one.",
@@ -3010,6 +4506,110 @@
 "jakh.document.wbs_id": [
 "The part of the work it belongs to.",
 "جزء الأعمال الذي يتبعه."
+],
+"jakh.emiratisation.check.": [
+"Closes the window. Nothing is changed.",
+"يغلق النافذة ولا يتغير شيء."
+],
+"jakh.emiratisation.check.action_open_nationals": [
+"Shows the nationals who count.",
+"يعرض المواطنين المحسوبين."
+],
+"jakh.emiratisation.check.action_open_unknown": [
+"Shows people without a skill level.",
+"يعرض الأشخاص بلا مستوى مهارة."
+],
+"jakh.emiratisation.check.gap": [
+"How many are missing.",
+"كم ينقص."
+],
+"jakh.emiratisation.check.headcount": [
+"How many employees you have.",
+"كم موظفًا لديك."
+],
+"jakh.emiratisation.check.monthly": [
+"The contribution for one month.",
+"المساهمة لشهر واحد."
+],
+"jakh.emiratisation.check.nationals": [
+"How many of these are nationals.",
+"كم منهم من المواطنين."
+],
+"jakh.emiratisation.check.required": [
+"How many are needed by the figures you entered.",
+"كم هو المطلوب حسب الأرقام التي أدخلتها."
+],
+"jakh.emiratisation.check.rule": [
+"Which figure counts for a company of this size.",
+"أي رقم يسري على شركة بهذا الحجم."
+],
+"jakh.emiratisation.check.skilled": [
+"How many do skilled jobs.",
+"كم منهم في وظائف ماهرة."
+],
+"jakh.emiratisation.check.summary": [
+"The result in words.",
+"النتيجة بالكلمات."
+],
+"jakh.emiratisation.check.year_id": [
+"The figures of the year that are used.",
+"أرقام السنة المستخدمة."
+],
+"jakh.emiratisation.check.yearly": [
+"The same for a whole year.",
+"المبلغ نفسه لسنة كاملة."
+],
+"jakh.emiratisation.year.monthly_contribution": [
+"The amount for each missing person, as the authority published it.",
+"المبلغ عن كل شخص ناقص كما نشرته الجهة."
+],
+"jakh.emiratisation.year.small_minimum": [
+"The number for smaller companies, as the authority published it.",
+"العدد للشركات الأصغر كما نشرته الجهة."
+],
+"jakh.emiratisation.year.year": [
+"The year.",
+"السنة."
+],
+"jakh.employee.review.action_complete": [
+"Closes the review.",
+"يغلق التقييم."
+],
+"jakh.employee.review.action_reopen": [
+"Opens it again for a correction.",
+"يعيد فتحه للتصحيح."
+],
+"jakh.employee.review.completed_by": [
+"Who finished it.",
+"من أنهاها."
+],
+"jakh.employee.review.completed_on": [
+"When it was finished.",
+"متى انتهت."
+],
+"jakh.employee.review.improve": [
+"What should get better.",
+"ما يجب أن يتحسن."
+],
+"jakh.employee.review.kind": [
+"End of the trial period, yearly or another talk.",
+"نهاية فترة التجربة أو سنوية أو مقابلة أخرى."
+],
+"jakh.employee.review.objectives": [
+"What was agreed for the next time.",
+"ما اتُفق عليه للمرة القادمة."
+],
+"jakh.employee.review.rating": [
+"The overall result.",
+"النتيجة العامة."
+],
+"jakh.employee.review.reviewer_id": [
+"Who talks to the person.",
+"من يقابل الشخص."
+],
+"jakh.employee.review.strengths": [
+"What the person does well.",
+"ما يجيده الشخص."
 ],
 "jakh.equipment.diary.hours.action_change_cause": [
 "Chooses another cause, with a reason.",
@@ -5143,6 +6743,102 @@
 "What kind of waste it is. Hazardous waste needs a permit.",
 "نوع المخلفات. وتحتاج المخلفات الخطرة إلى تصريح."
 ],
+"jakh.final.settlement.action_approve": [
+"Accepts it.",
+"يعتمدها."
+],
+"jakh.final.settlement.action_post": [
+"Writes it in the books.",
+"يرحّلها إلى الدفاتر."
+],
+"jakh.final.settlement.action_prepare": [
+"Works it out and sends it on.",
+"يحسبها ويرسلها للاعتماد."
+],
+"jakh.final.settlement.action_print": [
+"Makes the statement as a PDF.",
+"ينشئ الكشف بصيغة PDF."
+],
+"jakh.final.settlement.action_record_payment": [
+"Records that it was paid.",
+"يسجل أنها دُفعت."
+],
+"jakh.final.settlement.action_reset": [
+"Opens it for correction.",
+"يفتحها للتصحيح."
+],
+"jakh.final.settlement.basis": [
+"How the service ended.",
+"كيف انتهت الخدمة."
+],
+"jakh.final.settlement.deductions": [
+"What the person still owes.",
+"ما زال الشخص مدينًا به."
+],
+"jakh.final.settlement.due_date": [
+"The last day to pay.",
+"آخر يوم للدفع."
+],
+"jakh.final.settlement.due_state": [
+"Paid, due or late.",
+"مدفوع أو مستحق أو متأخر."
+],
+"jakh.final.settlement.eligible_days": [
+"Days that count.",
+"الأيام المحسوبة."
+],
+"jakh.final.settlement.gratuity": [
+"The end-of-service payment.",
+"مكافأة نهاية الخدمة."
+],
+"jakh.final.settlement.last_basic": [
+"The last basic wage.",
+"آخر أجر أساسي."
+],
+"jakh.final.settlement.leave_days": [
+"Annual leave that was not taken.",
+"الإجازة السنوية غير المستخدمة."
+],
+"jakh.final.settlement.leave_pay": [
+"The money for it.",
+"المبلغ مقابلها."
+],
+"jakh.final.settlement.monthly_wage": [
+"The last wage with allowances.",
+"آخر أجر مع البدلات."
+],
+"jakh.final.settlement.notice_pay": [
+"Pay for the notice period.",
+"أجر فترة الإشعار."
+],
+"jakh.final.settlement.paid_date": [
+"The day it was paid.",
+"يوم الدفع."
+],
+"jakh.final.settlement.payment_reference": [
+"The number of the payment.",
+"رقم الدفعة."
+],
+"jakh.final.settlement.service_days": [
+"Days from the first to the last.",
+"الأيام من الأول إلى الأخير."
+],
+"jakh.final.settlement.start_date": [
+"The first day in the company.",
+"أول يوم في الشركة."
+],
+"jakh.final.settlement.total": [
+"What is paid out.",
+"ما يُدفع."
+],
+"jakh.final.settlement.unpaid_days": [
+"Days without pay. They do not count.",
+"أيام بلا أجر. ولا تُحسب."
+],
+"jakh.final.settlement.work_fraction": [
+"The share of full time, for part-time work.",
+"النسبة من الدوام الكامل، للدوام الجزئي."
+],
 "jakh.financial.report.action_export_csv": [
 "Gives you a CSV file.",
 "يعطيك ملف CSV."
@@ -5307,6 +7003,34 @@
 "How many months you will use it.",
 "كم شهرًا ستستخدمه."
 ],
+"jakh.health.insurance.action_confirm": [
+"Makes the cover valid.",
+"يجعل التغطية سارية."
+],
+"jakh.health.insurance.action_end": [
+"Ends the cover. Give the reason first.",
+"ينهي التغطية. اكتب السبب أولًا."
+],
+"jakh.health.insurance.date_end": [
+"The last day of the cover.",
+"آخر يوم في التغطية."
+],
+"jakh.health.insurance.date_start": [
+"The first day of the cover.",
+"أول يوم في التغطية."
+],
+"jakh.health.insurance.end_reason": [
+"Why the cover ended early.",
+"لماذا انتهت التغطية مبكرًا."
+],
+"jakh.health.insurance.insurer_id": [
+"The insurance company.",
+"شركة التأمين."
+],
+"jakh.health.insurance.policy_number": [
+"The number of the policy.",
+"رقم الوثيقة."
+],
 "jakh.hire.order.acquisition": [
 "Hired, leased or borrowed.",
 "مستأجرة أو مؤجرة أو مستعارة."
@@ -5459,6 +7183,62 @@
 "How many machines.",
 "كم معدة."
 ],
+"jakh.housing.assignment.bed_id": [
+"The bed.",
+"السرير."
+],
+"jakh.housing.assignment.camp_id": [
+"The camp.",
+"السكن."
+],
+"jakh.housing.assignment.date_from": [
+"The first day.",
+"أول يوم."
+],
+"jakh.housing.assignment.kind": [
+"A bed or a seat in a bus.",
+"سرير أو مقعد في حافلة."
+],
+"jakh.housing.assignment.route_id": [
+"The bus.",
+"الحافلة."
+],
+"jakh.housing.recharge.": [
+"Closes the window. Nothing is changed.",
+"يغلق النافذة ولا يتغير شيء."
+],
+"jakh.housing.recharge.action_recharge": [
+"Makes the project costs.",
+"ينشئ تكاليف المشاريع."
+],
+"jakh.housing.recharge.line.amount": [
+"How much is charged.",
+"كم حُمّل."
+],
+"jakh.housing.recharge.line.assignment_ids": [
+"The beds and seats behind it.",
+"الأسرّة والمقاعد وراءه."
+],
+"jakh.housing.recharge.line.feed_id": [
+"The cost line of the project.",
+"سطر تكلفة المشروع."
+],
+"jakh.housing.recharge.line.feed_state": [
+"Whether Finance accepted it.",
+"هل قبلته المالية."
+],
+"jakh.housing.recharge.line.hours": [
+"The hours on the project that month.",
+"الساعات على المشروع في ذلك الشهر."
+],
+"jakh.housing.recharge.line.kind": [
+"Bed or bus.",
+"سرير أو حافلة."
+],
+"jakh.housing.recharge.summary": [
+"What will be charged and what cannot.",
+"ما سيُحمَّل وما لا يمكن تحميله."
+],
 "jakh.inspection.checkpoint.criterion": [
 "What is checked and when it is good.",
 "ما يُفحص ومتى يكون جيدًا."
@@ -5506,6 +7286,46 @@
 "jakh.labour.charge.summary": [
 "What is ready, and which hours stay out and why.",
 "ما هو جاهز، والساعات التي تبقى خارجًا وسبب ذلك."
+],
+"jakh.labour.trueup.": [
+"Closes the window. Nothing is changed.",
+"يغلق النافذة ولا يتغير شيء."
+],
+"jakh.labour.trueup.action_spread": [
+"Shares the rest of the wages on the projects.",
+"يوزع باقي الأجور على المشاريع."
+],
+"jakh.labour.trueup.clearing_account_id": [
+"The account on the other side.",
+"الحساب المقابل."
+],
+"jakh.labour.trueup.expense_account_id": [
+"The account for labour on projects.",
+"حساب العمالة على المشاريع."
+],
+"jakh.labour.trueup.line.amount": [
+"How much is charged.",
+"كم حُمّل."
+],
+"jakh.labour.trueup.line.feed_id": [
+"The cost line of the project.",
+"سطر تكلفة المشروع."
+],
+"jakh.labour.trueup.line.feed_state": [
+"Whether Finance accepted it.",
+"هل قبلته المالية."
+],
+"jakh.labour.trueup.line.hours": [
+"The hours on the project.",
+"الساعات على المشروع."
+],
+"jakh.labour.trueup.line.payroll_id": [
+"The payroll behind it.",
+"مسيرة الرواتب وراءه."
+],
+"jakh.labour.trueup.summary": [
+"What will be charged and what cannot.",
+"ما سيُحمَّل وما لا يمكن تحميله."
 ],
 "jakh.landed.cost.action_compute": [
 "Divides the cost over the items.",
@@ -5971,6 +7791,38 @@
 "Whether the lower value of used material is approved.",
 "هل اعتُمدت القيمة الأقل للمادة المستعملة."
 ],
+"jakh.midday.flag.action_exception": [
+"The work was allowed. Write why.",
+"كان العمل مسموحًا. اكتب السبب."
+],
+"jakh.midday.flag.action_not_allowed": [
+"The work was not allowed.",
+"لم يكن العمل مسموحًا."
+],
+"jakh.midday.flag.attendance_id": [
+"The attendance it comes from.",
+"سجل الحضور الذي جاء منه."
+],
+"jakh.midday.flag.check_in": [
+"When the person came.",
+"متى جاء الشخص."
+],
+"jakh.midday.flag.check_out": [
+"When the person left.",
+"متى غادر الشخص."
+],
+"jakh.midday.flag.minutes": [
+"How many minutes the person worked in the forbidden time.",
+"كم دقيقة عمل الشخص في الوقت المحظور."
+],
+"jakh.midday.flag.reviewed_by_id": [
+"Who looked at it.",
+"من راجعه."
+],
+"jakh.midday.flag.reviewed_on": [
+"When it was looked at.",
+"متى رُوجع."
+],
 "jakh.mobilisation.asset.charge_type": [
 "Paid once, paid for the time on site, or paid when it is removed.",
 "يُدفع مرة واحدة، أو عن مدة البقاء، أو عند الإزالة."
@@ -6266,6 +8118,246 @@
 "jakh.payment.certificate.variation_warning": [
 "Items above the contract quantity. They need a variation.",
 "بنود فوق كمية العقد، وتحتاج أمرًا تغييريًا."
+],
+"jakh.payroll.action_approve": [
+"Accepts the payroll.",
+"يعتمد مسيرة الرواتب."
+],
+"jakh.payroll.action_payroll_settings": [
+"Opens the accounts for payroll.",
+"يفتح حسابات الرواتب."
+],
+"jakh.payroll.action_post": [
+"Writes it in the books.",
+"يرحّلها إلى الدفاتر."
+],
+"jakh.payroll.action_precheck": [
+"Looks for missing facts first.",
+"يبحث أولًا عن البيانات الناقصة."
+],
+"jakh.payroll.action_prepare": [
+"Makes the payslips of the month.",
+"ينشئ قسائم الشهر."
+],
+"jakh.payroll.action_record_payment": [
+"Records that the wages were paid.",
+"يسجل أن الأجور دُفعت."
+],
+"jakh.payroll.action_reverse": [
+"Takes the entry back.",
+"يعكس القيد."
+],
+"jakh.payroll.action_wps_exports": [
+"Shows all files that were made.",
+"يعرض كل الملفات المنشأة."
+],
+"jakh.payroll.action_wps_production": [
+"Makes the real file.",
+"ينشئ الملف الفعلي."
+],
+"jakh.payroll.action_wps_settings": [
+"Opens the facts for the salary file.",
+"يفتح بيانات ملف الرواتب."
+],
+"jakh.payroll.action_wps_test": [
+"Makes a file to try with the bank.",
+"ينشئ ملفًا للتجربة مع البنك."
+],
+"jakh.payroll.agent_cutoff_date": [
+"The last day your bank or agent takes the file.",
+"آخر يوم يستلم فيه البنك أو الوكيل الملف."
+],
+"jakh.payroll.days_late": [
+"How many days the wages are late.",
+"كم يومًا تأخرت الأجور."
+],
+"jakh.payroll.deduction_account_id": [
+"The account for deductions.",
+"حساب الاستقطاعات."
+],
+"jakh.payroll.expense_account_id": [
+"The cost account for wages.",
+"حساب تكلفة الأجور."
+],
+"jakh.payroll.labour.report.action_show": [
+"Shows the chosen month.",
+"يعرض الشهر المختار."
+],
+"jakh.payroll.labour.report.covered": [
+"The share that projects pay.",
+"النسبة التي تدفعها المشاريع."
+],
+"jakh.payroll.labour.report.gap": [
+"What no project pays.",
+"ما لا يدفعه أي مشروع."
+],
+"jakh.payroll.labour.report.gratuity_provision_id": [
+"The amount put aside for end of service.",
+"المبلغ المخصص لنهاية الخدمة."
+],
+"jakh.payroll.labour.report.leave_provision_id": [
+"The amount put aside for leave.",
+"المبلغ المخصص للإجازات."
+],
+"jakh.payroll.labour.report.line_ids": [
+"The same for each person.",
+"الشيء نفسه لكل شخص."
+],
+"jakh.payroll.labour.report.payroll_cost": [
+"What the people cost this month.",
+"كم كلف الأشخاص هذا الشهر."
+],
+"jakh.payroll.labour.report.payroll_id": [
+"The payroll of the month.",
+"مسيرة رواتب الشهر."
+],
+"jakh.payroll.labour.report.payroll_state": [
+"How far it has come.",
+"إلى أين وصلت."
+],
+"jakh.payroll.labour.report.project_cost": [
+"What projects were charged.",
+"ما حُمّل على المشاريع."
+],
+"jakh.payroll.late_step_id": [
+"What the rule says for this delay.",
+"ما تنص عليه القاعدة لهذا التأخير."
+],
+"jakh.payroll.line_ids": [
+"One payslip for each person.",
+"قسيمة لكل شخص."
+],
+"jakh.payroll.next_late_step_date": [
+"When it comes.",
+"متى يأتي."
+],
+"jakh.payroll.next_late_step_id": [
+"What comes next.",
+"ما يأتي بعد ذلك."
+],
+"jakh.payroll.payable_account_id": [
+"The account for wages that are still to be paid.",
+"حساب الأجور المستحقة."
+],
+"jakh.payroll.payment_evidence_ids": [
+"The proof as a file.",
+"الدليل كملف."
+],
+"jakh.payroll.payment_reference": [
+"The number from the bank or agent.",
+"الرقم من البنك أو الوكيل."
+],
+"jakh.payroll.provision.action_post": [
+"Writes it in the books.",
+"يرحّلها إلى الدفاتر."
+],
+"jakh.payroll.provision.action_prepare": [
+"Works it out.",
+"يحسبها."
+],
+"jakh.payroll.provision.booked_total": [
+"What stands in the books already.",
+"ما هو مسجل بالفعل في الدفاتر."
+],
+"jakh.payroll.provision.kind": [
+"End of service or annual leave.",
+"نهاية الخدمة أو الإجازة السنوية."
+],
+"jakh.payroll.provision.line_ids": [
+"One line for each person.",
+"سطر لكل شخص."
+],
+"jakh.payroll.provision.movement_total": [
+"The difference for this month.",
+"الفرق لهذا الشهر."
+],
+"jakh.payroll.provision.owed_total": [
+"What you would owe if everybody left at month end.",
+"ما ستدين به لو غادر الجميع في نهاية الشهر."
+],
+"jakh.payroll.reversal_id": [
+"The entry that took it back.",
+"القيد الذي عكسه."
+],
+"jakh.payroll.shortfall_reason": [
+"Why less is transferred.",
+"لماذا يُحوّل أقل."
+],
+"jakh.payroll.slip.action_print": [
+"Makes the PDF.",
+"ينشئ ملف PDF."
+],
+"jakh.payroll.slip.action_project_timesheets": [
+"Shows the hours on projects.",
+"يعرض الساعات على المشاريع."
+],
+"jakh.payroll.slip.allowances": [
+"Housing, transport and other extras.",
+"السكن والنقل وإضافات أخرى."
+],
+"jakh.payroll.slip.basic": [
+"The basic wage.",
+"الأجر الأساسي."
+],
+"jakh.payroll.slip.deductions": [
+"What is taken off.",
+"ما يُخصم."
+],
+"jakh.payroll.slip.employee_name": [
+"The name of the person.",
+"اسم الشخص."
+],
+"jakh.payroll.slip.gross": [
+"All of it before deductions.",
+"المجموع قبل الاستقطاعات."
+],
+"jakh.payroll.slip.item_ids": [
+"How the amounts were worked out.",
+"كيف حُسبت المبالغ."
+],
+"jakh.payroll.slip.net": [
+"What is paid out.",
+"ما يُدفع."
+],
+"jakh.payroll.slip.overtime": [
+"Pay for extra hours.",
+"أجر الساعات الإضافية."
+],
+"jakh.payroll.wage_due_date": [
+"The last day to pay.",
+"آخر يوم للدفع."
+],
+"jakh.payroll.wage_due_state": [
+"Paid, due or late.",
+"مدفوع أو مستحق أو متأخر."
+],
+"jakh.payroll.wps_due_total": [
+"The sum that must go through the wage system.",
+"المجموع الذي يجب أن يمر عبر نظام حماية الأجور."
+],
+"jakh.payroll.wps_excluded_count": [
+"Workers who are not in the file.",
+"عمال ليسوا في الملف."
+],
+"jakh.payroll.wps_minimum_percent": [
+"The smallest share you have set as required.",
+"أقل نسبة حددتها كمطلوبة."
+],
+"jakh.payroll.wps_short_worker_count": [
+"Workers who get less than that share.",
+"عمال يحصلون على أقل من تلك النسبة."
+],
+"jakh.payroll.wps_status": [
+"Whether the salary file was made and accepted.",
+"هل أُنشئ ملف الرواتب وقُبل."
+],
+"jakh.payroll.wps_transfer_percent": [
+"The sum in the file as a share.",
+"نسبة المجموع في الملف."
+],
+"jakh.payroll.wps_transfer_total": [
+"The sum in the file.",
+"المجموع في الملف."
 ],
 "jakh.plant.custody.damaged": [
 "How many were damaged.",
@@ -8995,6 +11087,66 @@
 "The drawing or clause it is about.",
 "المخطط أو البند الذي يخصه."
 ],
+"jakh.training.assignment.action_start_assessment": [
+"Opens the test.",
+"يفتح الاختبار."
+],
+"jakh.training.assignment.assessment_passed": [
+"On when the test was passed.",
+"مفعّل عند اجتياز الاختبار."
+],
+"jakh.training.assignment.attachment_ids": [
+"The signed list or certificate.",
+"القائمة الموقعة أو الشهادة."
+],
+"jakh.training.assignment.completed_at": [
+"When it was finished.",
+"متى انتهت."
+],
+"jakh.training.assignment.completed_by_id": [
+"Who confirmed it.",
+"من أكدها."
+],
+"jakh.training.assignment.content": [
+"What you must read or watch.",
+"ما يجب أن تقرأه أو تشاهده."
+],
+"jakh.training.assignment.course_id": [
+"The course.",
+"الدورة."
+],
+"jakh.training.assignment.due_date": [
+"The day it must be done.",
+"اليوم الذي يجب إنجازها فيه."
+],
+"jakh.training.assignment.valid_until": [
+"The last day it counts. Then it must be repeated.",
+"آخر يوم تُحسب فيه. ثم يجب تكرارها."
+],
+"jakh.training.course.content": [
+"The text, pictures and files to learn from.",
+"النص والصور والملفات للتعلم."
+],
+"jakh.training.course.published": [
+"On when people can get it.",
+"مفعّل عندما يمكن إسنادها للأشخاص."
+],
+"jakh.training.course.validity_days": [
+"After how many days it must be repeated.",
+"بعد كم يوم يجب تكرارها."
+],
+"jakh.transport.route.occupied_count": [
+"How many are used today.",
+"كم منها مستخدم اليوم."
+],
+"jakh.transport.route.rate_ids": [
+"What it costs each month.",
+"كم تكلف كل شهر."
+],
+"jakh.transport.route.seats": [
+"How many seats the bus has.",
+"كم مقعدًا في الحافلة."
+],
 "jakh.wbs.action_release": [
 "A director locks the budget and opens the line for costs.",
 "يقفل المدير العام الميزانية ويفتح السطر للتكاليف."
@@ -9098,6 +11250,70 @@
 "jakh.wip.policy.under_account_id": [
 "The account for work done but not invoiced yet.",
 "حساب العمل المنفذ الذي لم يُفوتر بعد."
+],
+"jakh.workforce.localization.establishment_reference": [
+"Your number with the authority.",
+"رقمك لدى الجهة."
+],
+"jakh.workforce.localization.notes": [
+"Anything else worth knowing.",
+"أي شيء آخر يستحق الذكر."
+],
+"jakh.workforce.localization.programme": [
+"The programme, such as Emiratisation or Saudisation.",
+"البرنامج، مثل التوطين في الإمارات أو السعودية."
+],
+"jakh.workforce.localization.rate_reported": [
+"On when the authority gave a percentage.",
+"مفعّل عندما أعطت الجهة نسبة."
+],
+"jakh.workforce.localization.reported_band": [
+"The status the authority gave you.",
+"الحالة التي أعطتها لك الجهة."
+],
+"jakh.workforce.localization.review_date": [
+"The day of the last look.",
+"يوم آخر مراجعة."
+],
+"jakh.wps.company.acceptance_reference": [
+"The number with which the bank accepted it.",
+"الرقم الذي قبله به البنك."
+],
+"jakh.wps.company.accepted_by_id": [
+"Who recorded that.",
+"من سجّل ذلك."
+],
+"jakh.wps.company.accepted_test_id": [
+"The test that was accepted.",
+"الاختبار المقبول."
+],
+"jakh.wps.company.action_accept_test": [
+"Records that the bank accepted the test.",
+"يسجل أن البنك قبل الاختبار."
+],
+"jakh.wps.company.employer_id": [
+"Your number in the wage system.",
+"رقمك في نظام حماية الأجور."
+],
+"jakh.wps.company.employer_routing": [
+"The routing code of your bank.",
+"رمز التوجيه لمصرفك."
+],
+"jakh.wps.company.other_provider_name": [
+"Its name, when it is not in the list.",
+"اسمه عندما لا يكون في القائمة."
+],
+"jakh.wps.company.provider": [
+"The bank or agent that pays the wages.",
+"البنك أو الوكيل الذي يدفع الأجور."
+],
+"jakh.wps.company.status": [
+"Not ready, in test, or ready.",
+"غير جاهز أو قيد الاختبار أو جاهز."
+],
+"jakh.wps.company.test_export_id": [
+"The file you sent for the test.",
+"الملف الذي أرسلته للاختبار."
 ],
 "mail.activity.plan.department_id": [
 "The department the plan is for. Empty means all.",
@@ -9998,6 +12214,14 @@
 "product.product.description_purchase": [
 "Text that is printed on orders to suppliers.",
 "نص يُطبع على أوامر الشراء."
+],
+"product.product.expense_job_position_limit_ids": [
+"The most each position may spend.",
+"أعلى ما يجوز لكل وظيفة إنفاقه."
+],
+"product.product.expense_policy_tooltip": [
+"How the expense is charged to clients.",
+"كيف يُحمَّل المصروف على العملاء."
 ],
 "product.product.extra_uom_ids": [
 "Other units the product is sold in.",
@@ -10947,9 +13171,37 @@
 "The day of the yearly count.",
 "يوم الجرد السنوي."
 ],
+"res.config.settings.attendance_break_management": [
+"Asks for the break at the check-out.",
+"يسأل عن الاستراحة عند تسجيل الخروج."
+],
+"res.config.settings.attendance_capture_check_in": [
+"Takes a photo at the check-in.",
+"يلتقط صورة عند تسجيل الدخول."
+],
+"res.config.settings.attendance_validation": [
+"Whether extra hours are approved by a manager or by themselves.",
+"هل يعتمد المدير الساعات الإضافية أم تُعتمد تلقائيًا."
+],
+"res.config.settings.attendance_work_entry_type_id": [
+"The kind of time that recorded attendance counts as.",
+"نوع الوقت الذي يُحسب به الحضور المسجل."
+],
+"res.config.settings.auto_check_out": [
+"Checks people out who forgot it.",
+"يسجل خروج من نسي ذلك."
+],
 "res.config.settings.cash_rounding_profit_account_id": [
 "The accounts for rounding differences.",
 "حسابات فروق التقريب."
+],
+"res.config.settings.company_tz": [
+"The time zone of the company.",
+"المنطقة الزمنية للشركة."
+],
+"res.config.settings.contract_expiration_notice_period": [
+"How many days before the end of a contract somebody is warned.",
+"قبل كم يومًا من نهاية العقد يُنبَّه أحد."
 ],
 "res.config.settings.crm_use_auto_assignment": [
 "Shares new leads among the teams by rules.",
@@ -10979,6 +13231,10 @@
 "How many days ahead the refill looks.",
 "عدد الأيام التي ينظر إليها حساب إعادة التعبئة."
 ],
+"res.config.settings.hr_presence_control_attendance": [
+"Shows who is present from the recorded attendance.",
+"يبيّن الحاضرين من سجل الحضور."
+],
 "res.config.settings.module_account_iso20022": [
 "Makes payment files for European banks.",
 "ينشئ ملفات دفع للبنوك الأوروبية."
@@ -10986,6 +13242,10 @@
 "res.config.settings.module_account_peppol": [
 "Sends and receives electronic invoices over the Peppol network.",
 "يرسل الفواتير الإلكترونية ويستقبلها عبر شبكة بيبول."
+],
+"res.config.settings.module_hr_expense_stripe": [
+"Gives staff company cards for expenses.",
+"يعطي الموظفين بطاقات شركة للمصروفات."
 ],
 "res.config.settings.module_purchase_alternative": [
 "Asks several suppliers for the same goods and compares them.",
@@ -11006,6 +13266,10 @@
 "res.config.settings.module_stock_fleet": [
 "Plans which vehicle takes which transfer.",
 "يخطط أي مركبة تحمل أي نقل."
+],
+"res.config.settings.module_website_hr_recruitment": [
+"Shows your jobs on your website.",
+"يعرض وظائفك على موقعك."
 ],
 "res.config.settings.module_website_partnership": [
 "Adds a page with your partners to a website.",
@@ -11042,6 +13306,10 @@
 "res.config.settings.withholding_tax_base_account_id": [
 "The account for tax that is held back.",
 "حساب الضريبة المحجوزة."
+],
+"res.config.settings.work_permit_expiration_notice_period": [
+"How many days before the end of a work permit somebody is warned.",
+"قبل كم يومًا من نهاية تصريح العمل يُنبَّه أحد."
 ],
 "res.currency.currency_subunit_label": [
 "The name of the small unit, such as fils.",
@@ -11258,6 +13526,50 @@
 "res.users.action_jakh_access_setup": [
 "Opens what this person may see and do. Administrators use it.",
 "يفتح ما يحق لهذا الشخص رؤيته وفعله. ويستخدمه مدير النظام."
+],
+"resource.calendar.action_duplicate_and_apply_to_employee": [
+"Makes a copy for one person.",
+"ينشئ نسخة لشخص واحد."
+],
+"resource.calendar.attendance_ids": [
+"The hours of each day.",
+"ساعات كل يوم."
+],
+"resource.calendar.calendar_type": [
+"The same hours each week, or hours that change.",
+"الساعات نفسها كل أسبوع أو ساعات متغيرة."
+],
+"resource.calendar.days_per_week": [
+"How many days a week.",
+"كم يومًا في الأسبوع."
+],
+"resource.calendar.employees_count": [
+"How many people work by it.",
+"كم شخصًا يعمل به."
+],
+"resource.calendar.hours_per_week": [
+"How many hours a week.",
+"كم ساعة في الأسبوع."
+],
+"resource.calendar.leave_accrual_plan_id": [
+"How leave grows for these people.",
+"كيف تتراكم الإجازة لهؤلاء الأشخاص."
+],
+"resource.calendar.leaves.calendar_id": [
+"Only for people with these hours. Empty means everybody.",
+"لأصحاب هذه الساعات فقط. والفارغ يعني الجميع."
+],
+"resource.calendar.leaves.holiday_id": [
+"The request behind it.",
+"الطلب وراءها."
+],
+"resource.calendar.leaves.load_public_holidays": [
+"Offers the public holidays of your country.",
+"يعرض العطل الرسمية في بلدك."
+],
+"resource.calendar.reference_calendar_id": [
+"The calendar that means full time.",
+"الجدول الذي يعني الدوام الكامل."
 ],
 "sale.order.action_confirm": [
 "Press it when the customer said yes. The quotation becomes an order.",
@@ -12186,6 +14498,334 @@
 "stock.warehouse.orderpoint.warehouse_id": [
 "The store that is refilled.",
 "المخزن الذي يُعاد ملؤه."
+],
+"survey.question.": [
+"Shows that the answers become sales contacts.",
+"يبيّن أن الإجابات تصبح جهات اتصال للمبيعات."
+],
+"survey.question.answer.is_correct": [
+"On for a right answer.",
+"مفعّل للإجابة الصحيحة."
+],
+"survey.question.answer.matrix_question_id": [
+"The question, when the value is a row.",
+"السؤال عندما تكون القيمة صفًا."
+],
+"survey.question.answer.question_id": [
+"The question.",
+"السؤال."
+],
+"survey.question.answer.value": [
+"The text of the answer.",
+"نص الإجابة."
+],
+"survey.question.answer.value_image": [
+"A picture for the answer.",
+"صورة للإجابة."
+],
+"survey.question.background_image": [
+"The picture behind the question.",
+"الصورة خلف السؤال."
+],
+"survey.question.comment_count_as_answer": [
+"On when the remark counts as an answer.",
+"مفعّل عندما تُحسب الملاحظة إجابة."
+],
+"survey.question.comments_allowed": [
+"On when people may add a remark.",
+"مفعّل عندما يجوز للأشخاص إضافة ملاحظة."
+],
+"survey.question.comments_message": [
+"The words above that field.",
+"الكلمات فوق ذلك الحقل."
+],
+"survey.question.constr_error_msg": [
+"What the person reads when the answer is missing.",
+"ما يقرؤه الشخص عندما تنقص الإجابة."
+],
+"survey.question.constr_mandatory": [
+"On when it must be answered.",
+"مفعّل عندما تجب الإجابة عليه."
+],
+"survey.question.copy": [
+"Makes a copy of the question.",
+"ينشئ نسخة من السؤال."
+],
+"survey.question.matrix_subtype": [
+"One or several answers in each row.",
+"إجابة واحدة أو عدة إجابات في كل صف."
+],
+"survey.question.question_placeholder": [
+"An example shown in the empty field.",
+"مثال يظهر في الحقل الفارغ."
+],
+"survey.question.question_type": [
+"Choice, number, date or free text.",
+"اختيار أو رقم أو تاريخ أو نص حر."
+],
+"survey.question.scale_max": [
+"The highest number on the scale.",
+"أكبر رقم في المقياس."
+],
+"survey.question.scale_max_label": [
+"The words at the high end.",
+"الكلمات عند الطرف الأعلى."
+],
+"survey.question.scale_min": [
+"The lowest number on the scale.",
+"أصغر رقم في المقياس."
+],
+"survey.question.scale_min_label": [
+"The words at the low end.",
+"الكلمات عند الطرف الأدنى."
+],
+"survey.question.survey_id": [
+"The test it belongs to.",
+"الاختبار الذي يتبعه."
+],
+"survey.question.time_limit": [
+"How many seconds.",
+"كم ثانية."
+],
+"survey.question.title": [
+"The question.",
+"السؤال."
+],
+"survey.question.validation_email": [
+"On when the answer must be an email address.",
+"مفعّل عندما يجب أن تكون الإجابة عنوان بريد."
+],
+"survey.question.validation_error_msg": [
+"What the person reads when the answer does not fit.",
+"ما يقرؤه الشخص عندما لا تصلح الإجابة."
+],
+"survey.question.validation_length_max": [
+"The longest text.",
+"أطول نص."
+],
+"survey.question.validation_length_min": [
+"The shortest text.",
+"أقصر نص."
+],
+"survey.question.validation_max_date": [
+"The latest day.",
+"آخر يوم."
+],
+"survey.question.validation_max_datetime": [
+"The latest time.",
+"آخر وقت."
+],
+"survey.question.validation_max_float_value": [
+"The highest number.",
+"أكبر رقم."
+],
+"survey.question.validation_min_date": [
+"The earliest day.",
+"أبكر يوم."
+],
+"survey.question.validation_min_datetime": [
+"The earliest time.",
+"أبكر وقت."
+],
+"survey.question.validation_min_float_value": [
+"The lowest number.",
+"أصغر رقم."
+],
+"survey.question.validation_required": [
+"On when the answer is checked.",
+"مفعّل عندما تُفحص الإجابة."
+],
+"survey.survey.access_mode": [
+"Anybody with the link, or invited people only.",
+"كل من لديه الرابط أو المدعوون فقط."
+],
+"survey.survey.action_archive": [
+"Nobody can answer any more.",
+"لا يستطيع أحد الإجابة بعد ذلك."
+],
+"survey.survey.action_end_session": [
+"Ends the live session.",
+"ينهي الجلسة المباشرة."
+],
+"survey.survey.action_open_session_manager": [
+"Opens the screen of the leader.",
+"يفتح شاشة المدرب."
+],
+"survey.survey.action_result_survey": [
+"Shows the answers as charts.",
+"يعرض الإجابات كرسوم."
+],
+"survey.survey.action_send_survey": [
+"Sends the link to people.",
+"يرسل الرابط إلى الأشخاص."
+],
+"survey.survey.action_start_session": [
+"Everybody answers at the same time, question by question.",
+"يجيب الجميع في الوقت نفسه سؤالًا بسؤال."
+],
+"survey.survey.action_survey_preview_certification_template": [
+"Shows the certificate.",
+"يعرض الشهادة."
+],
+"survey.survey.action_test_survey": [
+"Tries it yourself. Your answers do not count.",
+"تجربه بنفسك. ولا تُحسب إجاباتك."
+],
+"survey.survey.action_unarchive": [
+"Opens it again.",
+"يعيد فتحه."
+],
+"survey.survey.attempts_limit": [
+"How often a person may try.",
+"كم مرة يجوز للشخص المحاولة."
+],
+"survey.survey.background_image": [
+"The picture behind the questions.",
+"الصورة خلف الأسئلة."
+],
+"survey.survey.certification": [
+"On when those who pass get a certificate.",
+"مفعّل عندما يحصل الناجحون على شهادة."
+],
+"survey.survey.certification_badge_id": [
+"That badge.",
+"ذلك الوسام."
+],
+"survey.survey.certification_badge_id_dummy": [
+"That badge.",
+"ذلك الوسام."
+],
+"survey.survey.certification_give_badge": [
+"On when they get a badge too.",
+"مفعّل عندما يحصلون على وسام أيضًا."
+],
+"survey.survey.certification_report_layout": [
+"The layout of the certificate.",
+"تصميم الشهادة."
+],
+"survey.survey.is_time_limited": [
+"On when there is a time limit.",
+"مفعّل عندما يوجد حد زمني."
+],
+"survey.survey.question_and_page_ids": [
+"The questions and their headings.",
+"الأسئلة وعناوينها."
+],
+"survey.survey.questions_layout": [
+"All on one page, or one by one.",
+"كلها في صفحة واحدة أو واحدًا تلو الآخر."
+],
+"survey.survey.restrict_user_ids": [
+"The people who may change it.",
+"من يجوز لهم تعديله."
+],
+"survey.survey.scoring_success_min": [
+"The score needed to pass.",
+"الدرجة اللازمة للنجاح."
+],
+"survey.survey.scoring_type": [
+"No score, or a score with or without the right answers.",
+"بلا درجة أو درجة مع الإجابات الصحيحة أو بدونها."
+],
+"survey.survey.session_link": [
+"The link for a live session.",
+"رابط الجلسة المباشرة."
+],
+"survey.survey.survey_type": [
+"Survey, test or another kind.",
+"استبيان أو اختبار أو نوع آخر."
+],
+"survey.survey.team_id": [
+"The sales team that gets the contacts.",
+"فريق المبيعات الذي يستلم جهات الاتصال."
+],
+"survey.survey.time_limit": [
+"How many minutes.",
+"كم دقيقة."
+],
+"survey.survey.title": [
+"The title.",
+"العنوان."
+],
+"survey.user_input.action_print_answers": [
+"Prints the answers.",
+"يطبع الإجابات."
+],
+"survey.user_input.action_resend": [
+"Sends the invitation again.",
+"يرسل الدعوة مرة أخرى."
+],
+"survey.user_input.attempts_limit": [
+"How many tries are allowed.",
+"كم محاولة مسموحة."
+],
+"survey.user_input.attempts_number": [
+"Which try it is.",
+"أي محاولة هي."
+],
+"survey.user_input.create_date": [
+"When it was started.",
+"متى بدأ."
+],
+"survey.user_input.email": [
+"The address of the person.",
+"عنوان الشخص."
+],
+"survey.user_input.line.answer_type": [
+"Text, number, date or choice.",
+"نص أو رقم أو تاريخ أو اختيار."
+],
+"survey.user_input.line.create_date": [
+"When it was answered.",
+"متى أُجيب."
+],
+"survey.user_input.line.matrix_row_id": [
+"The row that was answered.",
+"الصف الذي أُجيب."
+],
+"survey.user_input.line.question_id": [
+"The question.",
+"السؤال."
+],
+"survey.user_input.line.skipped": [
+"On when the person gave no answer.",
+"مفعّل عندما لم يجب الشخص."
+],
+"survey.user_input.line.suggested_answer_id": [
+"The answer that was chosen.",
+"الإجابة المختارة."
+],
+"survey.user_input.line.value_char_box": [
+"A short text.",
+"نص قصير."
+],
+"survey.user_input.line.value_date": [
+"A day.",
+"يوم."
+],
+"survey.user_input.line.value_datetime": [
+"A day and time.",
+"يوم ووقت."
+],
+"survey.user_input.line.value_numerical_box": [
+"A number.",
+"رقم."
+],
+"survey.user_input.line.value_text_box": [
+"A long text.",
+"نص طويل."
+],
+"survey.user_input.scoring_percentage": [
+"The result in percent.",
+"النتيجة بالنسبة المئوية."
+],
+"survey.user_input.survey_id": [
+"The test.",
+"الاختبار."
+],
+"survey.user_input.user_input_line_ids": [
+"The answers.",
+"الإجابات."
 ],
 "timesheets.analysis.report.employee_id": [
 "The person who worked.",

@@ -365,8 +365,65 @@ _ARABIC_MENU_DEFAULTS = {
     'stock.menu_stock_jobs': ('Jobs', 'المهام'),
     'sale.menu_service_material': ('Services & material', 'الخدمات والمواد'),
     'account.menu_action_rounding_form_view': ('Rounding methods', 'طرق التقريب'),
+    'base.menu_action_res_groups_privilege': ('Scopes', 'النطاقات'),
+    'base.menu_action_user_session': ('User sessions', 'جلسات المستخدمين'),
+    'base.menu_ir_action_report': ('Report actions', 'إجراءات التقارير'),
+    'base.menu_view_base_module_upgrade': ('Apply schedule upgrades', 'تطبيق الترقيات المجدولة'),
+    'hr_recruitment.menu_hr_recruitment_utm_campaigns': ('Campaigns', 'الحملات'),
+    'iap.iap_account_menu': ('In-app purchase accounts', 'حسابات الشراء داخل التطبيق'),
+    'mail.ir_ui_view_menu_usage_mail_post': ('System notifications', 'إشعارات النظام'),
+    'sale.menu_sale_marketplaces': ('Marketplaces', 'منصات البيع'),
+    'spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration_global_filters': ('User-defined dashboard filters', 'مرشحات لوحات المعلومات المحفوظة'),
+    'stock_account.valuation_adjustments_menu': ('Valuation adjustments', 'تعديلات التقييم'),
     'account.menu_finance': ('الفوترة', 'المالية والمحاسبة'),
 }
+
+# The same for the title of a window, which the address line and the search show.
+_ARABIC_WINDOW_DEFAULTS = {
+    'account.action_account_cashflow_analysis': ('Cashflow analysis', 'تحليل التدفقات النقدية'),
+    'account.rounding_list_action': ('Rounding methods', 'طرق التقريب'),
+    'base.action_res_groups_privilege': ('Scopes', 'النطاقات'),
+    'base.action_user_session': ('User sessions', 'جلسات المستخدمين'),
+    'base.action_view_base_module_upgrade': ('Apply schedule upgrades', 'تطبيق الترقيات المجدولة'),
+    'base.ir_action_report': ('Report actions', 'إجراءات التقارير'),
+    'calendar.action_calendar_calendar': ('Calendars', 'التقويمات'),
+    'fleet.fleet_vehicle_contract_types_action': ('Contract types', 'أنواع العقود'),
+    'hr.hr_contract_type_action': ('Employee types', 'أنواع الموظفين'),
+    'hr_expense.hr_expense_product': ('Expense products', 'منتجات المصروفات'),
+    'hr_holidays.action_hr_leave_employee_report': ('Time off per employee analysis', 'تحليل الإجازات حسب الموظف'),
+    'hr_holidays.open_view_public_holiday': ('Company holidays', 'عطلات الشركة'),
+    'hr_holidays.open_view_work_entry_type': ('Time types', 'أنواع الوقت'),
+    'hr_holidays_attendance.hr_leave_attendance_report_action': ('Time off ledger', 'سجل الإجازات'),
+    'hr_recruitment.hr_job_tag_action': ('Job tags', 'وسوم الوظائف'),
+    'hr_skills.hr_resume_lines_training_action': ('Training attendances', 'حضور التدريب'),
+    'hr_skills.hr_resume_type_action': ('Resume sections', 'أقسام السيرة الذاتية'),
+    'hr_work_entry.hr_time_rule_action': ('Time rules', 'قواعد الوقت'),
+    'hr_work_entry.hr_work_entry_type_action': ('Time types', 'أنواع الوقت'),
+    'iap.iap_account_action': ('In-app purchase accounts', 'حسابات الشراء داخل التطبيق'),
+    'mail.discuss_category_settings_action': ('Categories', 'الفئات'),
+    'mail.ir_ui_view_action_usage_mail_post': ('System notifications', 'إشعارات النظام'),
+    'sale.action_service_material': ('Services & material', 'الخدمات والمواد'),
+    'sale_management.sale_order_template_action': ('Templates', 'القوالب'),
+    'sale_margin.action_order_report_projected_margins': ('Forecast margins', 'هوامش الربح المتوقعة'),
+    'sale_project.action_analytic_reporting_inherit_sale_project': ('Margins', 'هوامش الربح'),
+    'spreadsheet_dashboard.actions_spreadsheet_dashboard_favorite_filters_view': ('User-defined dashboard filters', 'مرشحات لوحات المعلومات المحفوظة'),
+    'spreadsheet_dashboard.spreadsheet_dashboard_group_action_configuration_sections': ('Sections', 'الأقسام'),
+    'spreadsheet_dashboard.spreadsheet_dashboard_share_action_configuration_share_links': ('Share links', 'روابط المشاركة'),
+    'stock.stock_picking_batch_action': ('Batch transfers', 'عمليات النقل المجمّعة'),
+    'stock_account.product_value_list_action': ('Valuation adjustments', 'تعديلات التقييم'),
+}
+
+
+class WindowAction(models.Model):
+    _inherit = 'ir.actions.act_window'
+
+    def _get_action_dict(self):
+        result = super()._get_action_dict()
+        if self.env.lang == 'ar_001':
+            default = _ARABIC_WINDOW_DEFAULTS.get(result.get('xml_id'))
+            if default and result.get('name') == default[0]:
+                result['name'] = result['display_name'] = default[1]
+        return result
 
 
 class Menu(models.Model):
