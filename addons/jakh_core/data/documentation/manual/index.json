@@ -2868,6 +2868,746 @@
   }
  },
  {
+  "key": "contract-admin-home",
+  "file": "contracts",
+  "menus": [
+   "jakh_portal.menu_area_contract_administration"
+  ],
+  "article": "correspondence",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "commercial_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Contract administration",
+   "path": [
+    "Contract administration"
+   ],
+   "purpose": "The front page for everything you exchange with the client and the Engineer. It shows cards for the screens you may open."
+  },
+  "ar": {
+   "title": "إدارة العقود",
+   "path": [
+    "إدارة العقود"
+   ],
+   "purpose": "الصفحة الأولى لكل ما تتبادله مع المالك والمهندس الاستشاري. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  }
+ },
+ {
+  "key": "questions-to-engineer",
+  "file": "contracts",
+  "menus": [
+   "jakh_portal.menu_rfis"
+  ],
+  "article": "correspondence",
+  "who": [
+   "site_engineer",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor"
+  ],
+  "en": {
+   "title": "Requests for information (RFI)",
+   "path": [
+    "Contract administration",
+    "Requests for information (RFI)"
+   ],
+   "purpose": "Questions to the Engineer when a drawing or a specification is not clear. People call it RFI."
+  },
+  "ar": {
+   "title": "طلبات الاستفسار (RFI)",
+   "path": [
+    "إدارة العقود",
+    "طلبات الاستفسار (RFI)"
+   ],
+   "purpose": "أسئلة للمهندس الاستشاري عندما يكون مخطط أو مواصفة غير واضحة. ويسمى اختصارًا RFI."
+  }
+ },
+ {
+  "key": "submittals",
+  "file": "contracts",
+  "menus": [
+   "jakh_portal.menu_submittals"
+  ],
+  "article": "correspondence",
+  "who": [
+   "site_engineer",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor"
+  ],
+  "en": {
+   "title": "Submittals",
+   "path": [
+    "Contract administration",
+    "Submittals"
+   ],
+   "purpose": "Documents that the Engineer must approve before you buy or build: materials, methods and inspection plans."
+  },
+  "ar": {
+   "title": "طلبات الاعتماد",
+   "path": [
+    "إدارة العقود",
+    "طلبات الاعتماد"
+   ],
+   "purpose": "مستندات يجب أن يعتمدها المهندس الاستشاري قبل الشراء أو التنفيذ: المواد وطرق التنفيذ وخطط الفحص."
+  }
+ },
+ {
+  "key": "material-approvals",
+  "file": "contracts",
+  "menus": [
+   "jakh_portal.menu_mar"
+  ],
+  "article": "correspondence",
+  "who": [
+   "site_engineer",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor"
+  ],
+  "en": {
+   "title": "Material approval requests (MAR)",
+   "path": [
+    "Contract administration",
+    "Submittals",
+    "Material approval requests (MAR)"
+   ],
+   "purpose": "Asks the Engineer to approve a material before you order it. People call it MAR."
+  },
+  "ar": {
+   "title": "طلبات اعتماد المواد (MAR)",
+   "path": [
+    "إدارة العقود",
+    "طلبات الاعتماد",
+    "طلبات اعتماد المواد (MAR)"
+   ],
+   "purpose": "يطلب من المهندس الاستشاري اعتماد مادة قبل طلبها. ويسمى اختصارًا MAR."
+  }
+ },
+ {
+  "key": "method-submissions",
+  "file": "contracts",
+  "menus": [
+   "jakh_portal.menu_method_submissions"
+  ],
+  "article": "correspondence",
+  "who": [
+   "site_engineer",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor"
+  ],
+  "en": {
+   "title": "Method statement submissions",
+   "path": [
+    "Contract administration",
+    "Submittals",
+    "Method statement submissions"
+   ],
+   "purpose": "Sends the description of how you will do a work to the Engineer."
+  },
+  "ar": {
+   "title": "طلبات اعتماد منهجيات التنفيذ",
+   "path": [
+    "إدارة العقود",
+    "طلبات الاعتماد",
+    "طلبات اعتماد منهجيات التنفيذ"
+   ],
+   "purpose": "يرسل وصف طريقة تنفيذ عمل إلى المهندس الاستشاري."
+  }
+ },
+ {
+  "key": "plan-submissions",
+  "file": "contracts",
+  "menus": [
+   "jakh_portal.menu_itp_submissions"
+  ],
+  "article": "correspondence",
+  "who": [
+   "site_engineer",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor"
+  ],
+  "en": {
+   "title": "ITP submissions",
+   "path": [
+    "Contract administration",
+    "Submittals",
+    "ITP submissions"
+   ],
+   "purpose": "Sends an inspection and test plan to the Engineer."
+  },
+  "ar": {
+   "title": "طلبات اعتماد خطط الفحص والاختبار",
+   "path": [
+    "إدارة العقود",
+    "طلبات الاعتماد",
+    "طلبات اعتماد خطط الفحص والاختبار"
+   ],
+   "purpose": "يرسل خطة فحص واختبار إلى المهندس الاستشاري."
+  }
+ },
+ {
+  "key": "document-control",
+  "file": "contracts",
+  "menus": [
+   "jakh_assurance.menu_documents"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Document control",
+   "path": [
+    "Contract administration",
+    "Document control"
+   ],
+   "purpose": "The register of all project documents with every revision. It tells which one is valid today."
+  },
+  "ar": {
+   "title": "ضبط المستندات",
+   "path": [
+    "إدارة العقود",
+    "ضبط المستندات"
+   ],
+   "purpose": "سجل كل مستندات المشاريع مع كل مراجعاتها. وهو يبيّن أيها سارية اليوم."
+  }
+ },
+ {
+  "key": "drawings",
+  "file": "contracts",
+  "menus": [
+   "jakh_assurance.menu_drawings"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Drawings",
+   "path": [
+    "Contract administration",
+    "Document control",
+    "Drawings"
+   ],
+   "purpose": "The register of drawings."
+  },
+  "ar": {
+   "title": "المخططات",
+   "path": [
+    "إدارة العقود",
+    "ضبط المستندات",
+    "المخططات"
+   ],
+   "purpose": "سجل المخططات."
+  }
+ },
+ {
+  "key": "specifications",
+  "file": "contracts",
+  "menus": [
+   "jakh_assurance.menu_specifications"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Specifications",
+   "path": [
+    "Contract administration",
+    "Document control",
+    "Specifications"
+   ],
+   "purpose": "The register of specifications: what quality the contract asks for."
+  },
+  "ar": {
+   "title": "المواصفات",
+   "path": [
+    "إدارة العقود",
+    "ضبط المستندات",
+    "المواصفات"
+   ],
+   "purpose": "سجل المواصفات: أي جودة يطلبها العقد."
+  }
+ },
+ {
+  "key": "material-documents",
+  "file": "contracts",
+  "menus": [
+   "jakh_assurance.menu_material_documents"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Material submittal documents",
+   "path": [
+    "Contract administration",
+    "Document control",
+    "Material submittal documents"
+   ],
+   "purpose": "The register of data sheets and certificates that go to the Engineer for approval."
+  },
+  "ar": {
+   "title": "مستندات تقديم المواد",
+   "path": [
+    "إدارة العقود",
+    "ضبط المستندات",
+    "مستندات تقديم المواد"
+   ],
+   "purpose": "سجل أوراق البيانات والشهادات التي تُرسل إلى المهندس الاستشاري للاعتماد."
+  }
+ },
+ {
+  "key": "method-statements",
+  "file": "contracts",
+  "menus": [
+   "jakh_assurance.menu_method_documents"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Method statements",
+   "path": [
+    "Contract administration",
+    "Document control",
+    "Method statements"
+   ],
+   "purpose": "The register of method statements: how each work is done, step by step."
+  },
+  "ar": {
+   "title": "منهجيات تنفيذ الأعمال",
+   "path": [
+    "إدارة العقود",
+    "ضبط المستندات",
+    "منهجيات تنفيذ الأعمال"
+   ],
+   "purpose": "سجل بيانات طرق التنفيذ: كيف يُنفذ كل عمل خطوة بخطوة."
+  }
+ },
+ {
+  "key": "inspection-plans",
+  "file": "contracts",
+  "menus": [
+   "jakh_assurance.menu_itp_documents"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Inspection & test plans (ITP)",
+   "path": [
+    "Contract administration",
+    "Document control",
+    "Inspection & test plans (ITP)"
+   ],
+   "purpose": "The register of inspection and test plans: what is checked, when and by whom."
+  },
+  "ar": {
+   "title": "خطط الفحص والاختبار (ITP)",
+   "path": [
+    "إدارة العقود",
+    "ضبط المستندات",
+    "خطط الفحص والاختبار (ITP)"
+   ],
+   "purpose": "سجل خطط الفحص والاختبار: ما يُفحص ومتى ومن يفحصه."
+  }
+ },
+ {
+  "key": "document-letters",
+  "file": "contracts",
+  "menus": [
+   "jakh_assurance.menu_correspondence"
+  ],
+  "article": "correspondence",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Correspondence",
+   "path": [
+    "Contract administration",
+    "Document control",
+    "Correspondence"
+   ],
+   "purpose": "Letters and meeting notes that are kept as documents with revisions."
+  },
+  "ar": {
+   "title": "المراسلات",
+   "path": [
+    "إدارة العقود",
+    "ضبط المستندات",
+    "المراسلات"
+   ],
+   "purpose": "الخطابات ومحاضر الاجتماعات التي تُحفظ كمستندات لها مراجعات."
+  }
+ },
+ {
+  "key": "document-revisions",
+  "file": "contracts",
+  "menus": [
+   "jakh_assurance.menu_revisions"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Document revisions",
+   "path": [
+    "Contract administration",
+    "Document control",
+    "Document revisions"
+   ],
+   "purpose": "Every revision of every document, with its file, its reviewer and the decision."
+  },
+  "ar": {
+   "title": "إصدارات المستندات",
+   "path": [
+    "إدارة العقود",
+    "ضبط المستندات",
+    "إصدارات المستندات"
+   ],
+   "purpose": "كل مراجعة لكل مستند، مع ملفها ومراجعها والقرار."
+  }
+ },
+ {
+  "key": "ball-in-court",
+  "file": "contracts",
+  "menus": [
+   "jakh_portal.menu_ball_in_court"
+  ],
+  "article": "correspondence",
+  "who": [
+   "site_engineer",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor"
+  ],
+  "en": {
+   "title": "Ball in court",
+   "path": [
+    "Contract administration",
+    "Ball in court"
+   ],
+   "purpose": "All open questions and submittals in one list, grouped by who must act now."
+  },
+  "ar": {
+   "title": "لدى من الإجراء",
+   "path": [
+    "إدارة العقود",
+    "لدى من الإجراء"
+   ],
+   "purpose": "كل الأسئلة وطلبات الاعتماد المفتوحة في قائمة واحدة، مجمعة حسب من عليه أن يتصرف الآن."
+  }
+ },
+ {
+  "key": "client-answers",
+  "file": "contracts",
+  "menus": [
+   "jakh_portal.menu_client_responses"
+  ],
+  "article": "correspondence",
+  "who": [
+   "commercial_manager",
+   "director",
+   "document_controller",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor"
+  ],
+  "en": {
+   "title": "Client and consultant responses",
+   "path": [
+    "Contract administration",
+    "Client and consultant responses"
+   ],
+   "purpose": "Every answer that the client and the Engineer gave, in the order they came."
+  },
+  "ar": {
+   "title": "ردود العملاء والاستشاريين",
+   "path": [
+    "إدارة العقود",
+    "ردود العملاء والاستشاريين"
+   ],
+   "purpose": "كل رد أعطاه المالك والمهندس الاستشاري، بترتيب وصوله."
+  }
+ },
+ {
+  "key": "project-parties",
+  "file": "contracts",
+  "menus": [
+   "jakh_portal.menu_project_parties"
+  ],
+  "article": "portal",
+  "who": [
+   "commercial_manager",
+   "director",
+   "document_controller",
+   "project_manager",
+   "auditor"
+  ],
+  "en": {
+   "title": "Project parties",
+   "path": [
+    "Contract administration",
+    "Project parties"
+   ],
+   "purpose": "Says who the client, the Engineer and the other companies of a project are, and which of their people may use the portal."
+  },
+  "ar": {
+   "title": "أطراف المشروع",
+   "path": [
+    "إدارة العقود",
+    "أطراف المشروع"
+   ],
+   "purpose": "يبيّن من هو المالك والمهندس الاستشاري والشركات الأخرى في المشروع، ومن من أشخاصهم يجوز له استخدام البوابة."
+  }
+ },
+ {
+  "key": "project-letters",
+  "file": "contracts",
+  "menus": [
+   "jakh_portal.menu_project_correspondence"
+  ],
+  "article": "correspondence",
+  "who": [
+   "site_engineer",
+   "commercial_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor"
+  ],
+  "en": {
+   "title": "Project correspondence",
+   "path": [
+    "Contract administration",
+    "Project correspondence"
+   ],
+   "purpose": "The register of all letters and emails of a project, with the day an answer is due."
+  },
+  "ar": {
+   "title": "مراسلات المشروع",
+   "path": [
+    "إدارة العقود",
+    "مراسلات المشروع"
+   ],
+   "purpose": "سجل كل خطابات المشروع ورسائله، مع يوم استحقاق الرد."
+  }
+ },
+ {
+  "key": "transmittals",
+  "file": "contracts",
+  "menus": [
+   "jakh_portal.menu_project_transmittals"
+  ],
+  "article": "correspondence",
+  "who": [
+   "site_engineer",
+   "commercial_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor"
+  ],
+  "en": {
+   "title": "Transmittals",
+   "path": [
+    "Contract administration",
+    "Transmittals"
+   ],
+   "purpose": "Proves which revisions of which documents you sent to whom."
+  },
+  "ar": {
+   "title": "إرساليات المستندات",
+   "path": [
+    "إدارة العقود",
+    "إرساليات المستندات"
+   ],
+   "purpose": "يثبت أي مراجعات من أي مستندات أرسلتها ولمن."
+  }
+ },
+ {
+  "key": "sample-requests",
+  "file": "contracts",
+  "menus": [
+   "jakh_portal.menu_project_samples"
+  ],
+  "article": "correspondence",
+  "who": [
+   "site_engineer",
+   "commercial_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor"
+  ],
+  "en": {
+   "title": "Sample requests",
+   "path": [
+    "Contract administration",
+    "Sample requests"
+   ],
+   "purpose": "Follows real samples, such as a tile or a piece of stone, from us to the Engineer and back."
+  },
+  "ar": {
+   "title": "طلبات اعتماد العينات",
+   "path": [
+    "إدارة العقود",
+    "طلبات اعتماد العينات"
+   ],
+   "purpose": "تتابع العينات الفعلية، مثل بلاطة أو قطعة حجر، منا إلى المهندس الاستشاري وعودتها."
+  }
+ },
+ {
+  "key": "letter-approval-steps",
+  "file": "contracts",
+  "menus": [
+   "jakh_portal.menu_correspondence_policy"
+  ],
+  "article": "correspondence",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Correspondence approval steps",
+   "path": [
+    "Contract administration",
+    "Correspondence approval steps"
+   ],
+   "purpose": "Says who must approve letters, transmittals and samples before they go out, and in which order."
+  },
+  "ar": {
+   "title": "خطوات الموافقة على المراسلات",
+   "path": [
+    "إدارة العقود",
+    "خطوات الموافقة على المراسلات"
+   ],
+   "purpose": "يبيّن من يجب أن يوافق على الخطابات والإرساليات والعينات قبل إرسالها وبأي ترتيب."
+  }
+ },
+ {
   "key": "procurement-home",
   "file": "procurement",
   "menus": [

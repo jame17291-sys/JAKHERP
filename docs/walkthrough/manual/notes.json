@@ -591,6 +591,46 @@
 "On for work without an installed item, such as steel fixing or formwork.",
 "مفعّل للأعمال التي ليس لها قطعة مركبة، مثل حديد التسليح أو الشدة."
 ],
+"jakh.ball.in.court.action_open": [
+"Opens the question or the submittal.",
+"يفتح السؤال أو طلب الاعتماد."
+],
+"jakh.ball.in.court.court": [
+"Who must act now.",
+"من عليه أن يتصرف الآن."
+],
+"jakh.ball.in.court.court_since": [
+"Since when they have it.",
+"منذ متى وهو لديه."
+],
+"jakh.ball.in.court.days_late": [
+"How many days it is late.",
+"كم يومًا تأخر."
+],
+"jakh.ball.in.court.discipline_id": [
+"The trade, such as structure or MEP.",
+"التخصص، مثل الإنشائي أو الكهروميكانيكي."
+],
+"jakh.ball.in.court.due_date": [
+"The day the answer is due.",
+"يوم استحقاق الرد."
+],
+"jakh.ball.in.court.item_type": [
+"Question or submittal.",
+"سؤال أو طلب اعتماد."
+],
+"jakh.ball.in.court.manager_id": [
+"Our person who follows it.",
+"الشخص من طرفنا الذي يتابعه."
+],
+"jakh.ball.in.court.res_id": [
+"Used by the ERP to open the record.",
+"يستخدمه النظام لفتح السجل."
+],
+"jakh.ball.in.court.subject": [
+"What it is about.",
+"موضوعه."
+],
 "jakh.bank.guarantee.action_activate": [
 "Says that the guarantee is in force.",
 "يبيّن أن الضمان ساري المفعول."
@@ -843,6 +883,82 @@
 "What you claim, in a few words.",
 "ما تطالب به بكلمات قليلة."
 ],
+"jakh.client.response.attachment_ids": [
+"The files they sent.",
+"الملفات التي أرسلوها."
+],
+"jakh.client.response.case_id": [
+"The quality record it is about.",
+"سجل الجودة الذي يخصه."
+],
+"jakh.client.response.certificate_id": [
+"The payment certificate it is about.",
+"شهادة الدفع التي يخصها."
+],
+"jakh.client.response.comment": [
+"What they wrote.",
+"ما كتبوه."
+],
+"jakh.client.response.create_date": [
+"When the answer was recorded.",
+"متى سُجّل الرد."
+],
+"jakh.client.response.decision": [
+"What they decided.",
+"ما قرروه."
+],
+"jakh.client.response.kind": [
+"A decision, an answer, a review, a verification or a comment.",
+"قرار أو رد أو مراجعة أو تحقق أو تعليق."
+],
+"jakh.client.response.letter_id": [
+"The letter as a file.",
+"الخطاب كملف."
+],
+"jakh.client.response.member_id": [
+"The person who answered.",
+"الشخص الذي رد."
+],
+"jakh.client.response.partner_id": [
+"The company that answered.",
+"الشركة التي ردت."
+],
+"jakh.client.response.party_id": [
+"The company with its role in the project.",
+"الشركة مع دورها في المشروع."
+],
+"jakh.client.response.received_date": [
+"The day the letter came.",
+"يوم وصول الخطاب."
+],
+"jakh.client.response.recorded_in_view_as": [
+"On when it was entered during a demonstration.",
+"مفعّل عندما أُدخل أثناء عرض تجريبي."
+],
+"jakh.client.response.recorded_on_behalf": [
+"On when our staff entered it from a letter.",
+"مفعّل عندما أدخله موظفونا من خطاب."
+],
+"jakh.client.response.review_code": [
+"The letter from A to D, or R, for a submittal.",
+"الحرف من A إلى D، أو R، لطلب اعتماد."
+],
+"jakh.client.response.rfi_id": [
+"The question it is about.",
+"السؤال الذي يخصه."
+],
+"jakh.client.response.submittal_id": [
+"The submittal it is about.",
+"طلب الاعتماد الذي يخصه."
+],
+"jakh.client.response.user_id": [
+"The account with which the answer was given.",
+"الحساب الذي أُعطي به الرد."
+],
+"jakh.client.response.variation_id": [
+"The variation it is about.",
+"أمر التغيير الذي يخصه."
+],
 "jakh.contract.boq.revision.action_approve": [
 "A director or Finance changes the contract and the budget together.",
 "يغيّر المدير العام أو المالية العقد والميزانية معًا."
@@ -922,6 +1038,26 @@
 "jakh.contract.cash.document.settled": [
 "On when the payment is matched in the accounts.",
 "مفعّل عند مطابقة الدفعة في الحسابات."
+],
+"jakh.correspondence.policy.active": [
+"Switch it off when the step is no longer needed.",
+"أوقفه عندما لا تعود الخطوة مطلوبة."
+],
+"jakh.correspondence.policy.kind": [
+"Which records need this approval.",
+"أي السجلات تحتاج إلى هذه الموافقة."
+],
+"jakh.correspondence.policy.name": [
+"What is checked in this step.",
+"ما يُفحص في هذه الخطوة."
+],
+"jakh.correspondence.policy.sequence": [
+"The order of the steps. The lowest number comes first.",
+"ترتيب الخطوات. والرقم الأصغر أولًا."
+],
+"jakh.correspondence.policy.user_id": [
+"The person who approves it.",
+"الشخص الذي يوافق."
 ],
 "jakh.cost.allocation.action_compute": [
 "Fills in the projects and their shares.",
@@ -1175,6 +1311,42 @@
 "The record that removes a lost or damaged item from the books.",
 "السجل الذي يشطب المفقود أو التالف من الدفاتر."
 ],
+"jakh.document.authority": [
+"The authority that must see it, if any.",
+"الجهة التي يجب أن تطلع عليه، إن وُجدت."
+],
+"jakh.document.code": [
+"The number of the document. It is used once in a project.",
+"رقم المستند. ويُستخدم مرة واحدة في المشروع."
+],
+"jakh.document.current_revision_id": [
+"The latest approved revision. Build only from this one.",
+"آخر مراجعة معتمدة. نفّذ منها فقط."
+],
+"jakh.document.discipline_id": [
+"The trade, such as structure or MEP.",
+"التخصص، مثل الإنشائي أو الكهروميكانيكي."
+],
+"jakh.document.effective_date": [
+"From when it applies.",
+"متى يبدأ العمل به."
+],
+"jakh.document.jurisdiction": [
+"The country whose rules apply.",
+"البلد الذي تنطبق قواعده."
+],
+"jakh.document.kind": [
+"What sort of document it is. The menu fills it in.",
+"نوع المستند. وتملؤه القائمة."
+],
+"jakh.document.location_id": [
+"The building or floor it shows.",
+"المبنى أو الطابق الذي يعرضه."
+],
+"jakh.document.name": [
+"The title of the document.",
+"عنوان المستند."
+],
 "jakh.document.revision.action_approve": [
 "Accepts the revision. It becomes the current one.",
 "يعتمد المراجعة فتصبح هي السارية."
@@ -1198,6 +1370,10 @@
 "jakh.document.revision.completed_at": [
 "When the review ended.",
 "متى انتهت المراجعة."
+],
+"jakh.document.revision.contract_line_ids": [
+"The contract items that this revision concerns.",
+"بنود العقد التي تخصها هذه المراجعة."
 ],
 "jakh.document.revision.cycle_days": [
 "How many days the review took.",
@@ -1231,6 +1407,10 @@
 "How many days it has been waiting.",
 "كم يومًا وهي تنتظر."
 ],
+"jakh.document.revision.project_id": [
+"The project of the document.",
+"مشروع المستند."
+],
 "jakh.document.revision.register_status": [
 "Current is the one to build from. Superseded is old.",
 "السارية هي التي يُبنى منها، والملغاة قديمة."
@@ -1246,6 +1426,18 @@
 "jakh.document.revision.summary": [
 "What changed in this revision.",
 "ما تغير في هذه المراجعة."
+],
+"jakh.document.revision_ids": [
+"Every revision, old and new, with its status.",
+"كل المراجعات القديمة والجديدة مع حالتها."
+],
+"jakh.document.standard_edition": [
+"The edition of the standard.",
+"إصدار المعيار."
+],
+"jakh.document.wbs_id": [
+"The part of the work it belongs to.",
+"جزء الأعمال الذي يتبعه."
 ],
 "jakh.fabrication.adjustment.action_post": [
 "Posts the difference to the accounts and the project. A second finance user does this.",
@@ -2923,6 +3115,38 @@
 "Divide by value, by quantity or equally.",
 "التوزيع حسب القيمة أو الكمية أو بالتساوي."
 ],
+"jakh.mar.item.description": [
+"What the material is.",
+"ما هي المادة."
+],
+"jakh.mar.item.deviation": [
+"Where it differs from what was asked.",
+"أين تختلف عن المطلوب."
+],
+"jakh.mar.item.evidence_reference": [
+"The file, certificate or sample that proves it.",
+"الملف أو الشهادة أو العينة التي تثبت ذلك."
+],
+"jakh.mar.item.manufacturer": [
+"Who makes it.",
+"الشركة المصنّعة."
+],
+"jakh.mar.item.model_reference": [
+"The brand and model.",
+"العلامة التجارية والطراز."
+],
+"jakh.mar.item.origin": [
+"The country where it is made.",
+"بلد الصنع."
+],
+"jakh.mar.item.standard": [
+"The standard or clause it meets.",
+"المعيار أو البند الذي تطابقه."
+],
+"jakh.mar.item.supplier": [
+"Who will deliver it.",
+"من سيورّدها."
+],
 "jakh.material.installation.action_install": [
 "Says that the item is in place. Identity and place are then fixed.",
 "يبيّن أن القطعة في مكانها. وتُثبت هويتها ومكانها بعد ذلك."
@@ -3863,6 +4087,182 @@
 "The tax on the work.",
 "الضريبة على العمل."
 ],
+"jakh.project.correspondence.acknowledgement_ids": [
+"Which companies confirmed it, and when.",
+"أي الشركات أكدت الاستلام ومتى."
+],
+"jakh.project.correspondence.action_new_reply": [
+"Opens a reply that is linked to this record.",
+"يفتح ردًا مرتبطًا بهذا السجل."
+],
+"jakh.project.correspondence.action_open_approval_decision": [
+"Opens your decision: approve or return.",
+"يفتح قرارك: موافقة أو إعادة."
+],
+"jakh.project.correspondence.action_publish_transmittal": [
+"Shows the transmittal to the recipients in the portal.",
+"يعرض الإرسالية على المستلمين في البوابة."
+],
+"jakh.project.correspondence.action_read_email_evidence": [
+"Fills the form from an attached email file.",
+"يملأ النموذج من ملف بريد مرفق."
+],
+"jakh.project.correspondence.action_register": [
+"Gives it a number and locks it. Attach the original first.",
+"يعطيه رقمًا ويقفله. أرفق الأصل أولًا."
+],
+"jakh.project.correspondence.action_request_approval": [
+"Sends the draft to the approvers of this project.",
+"يرسل المسودة إلى من يوافقون في هذا المشروع."
+],
+"jakh.project.correspondence.action_withdraw_approval": [
+"Takes the draft back so that you can change it.",
+"يستعيد المسودة لتتمكن من تعديلها."
+],
+"jakh.project.correspondence.answered": [
+"On when everybody answered.",
+"مفعّل بعد أن رد الجميع."
+],
+"jakh.project.correspondence.approval_round": [
+"How many times approval was asked.",
+"كم مرة طُلبت الموافقة."
+],
+"jakh.project.correspondence.approval_state": [
+"Whether our own approval is waiting, given or refused.",
+"هل موافقتنا الداخلية منتظرة أو معطاة أو مرفوضة."
+],
+"jakh.project.correspondence.approval_step_ids": [
+"Who must approve and what they decided.",
+"من يجب أن يوافق وماذا قرر."
+],
+"jakh.project.correspondence.body": [
+"The text or your notes.",
+"النص أو ملاحظاتك."
+],
+"jakh.project.correspondence.captured_at": [
+"When the ERP took it from the mailbox.",
+"متى أخذها النظام من صندوق البريد."
+],
+"jakh.project.correspondence.captured_from": [
+"The sender written in the email.",
+"المرسل المكتوب في الرسالة."
+],
+"jakh.project.correspondence.cc_party_ids": [
+"The companies that only need to know.",
+"الشركات التي يكفيها العلم."
+],
+"jakh.project.correspondence.change_event_id": [
+"The change it concerns.",
+"التغيير الذي يخصه."
+],
+"jakh.project.correspondence.channel": [
+"Email, letter, portal or by hand.",
+"بريد إلكتروني أو خطاب أو بوابة أو تسليم باليد."
+],
+"jakh.project.correspondence.direction": [
+"Came in or went out.",
+"وارد أو صادر."
+],
+"jakh.project.correspondence.due_date": [
+"The day an answer is due.",
+"اليوم الذي يستحق فيه الرد."
+],
+"jakh.project.correspondence.email_message_id": [
+"The technical number of the email. It stops the same email from being filed twice.",
+"الرقم التقني للرسالة. ويمنع حفظ الرسالة نفسها مرتين."
+],
+"jakh.project.correspondence.kind": [
+"Letter, transmittal, sample request or reply.",
+"خطاب أو إرسالية مستندات أو طلب عينة أو رد."
+],
+"jakh.project.correspondence.number": [
+"Given by the ERP when it is registered.",
+"يعطيه النظام عند التسجيل."
+],
+"jakh.project.correspondence.party_id": [
+"Who sent it.",
+"من أرسله."
+],
+"jakh.project.correspondence.portal_ack_count": [
+"How many companies confirmed that they received it.",
+"كم شركة أكدت استلامه."
+],
+"jakh.project.correspondence.recipient_ids": [
+"The companies that must act.",
+"الشركات التي يجب أن تتصرف."
+],
+"jakh.project.correspondence.registered_at": [
+"When it was registered.",
+"متى سُجّل."
+],
+"jakh.project.correspondence.registered_by_id": [
+"Who registered it.",
+"من سجّله."
+],
+"jakh.project.correspondence.reply_ids": [
+"The answers to this record.",
+"الردود على هذا السجل."
+],
+"jakh.project.correspondence.reply_to_id": [
+"The record that this one answers.",
+"السجل الذي يرد عليه هذا."
+],
+"jakh.project.correspondence.responsible_id": [
+"Our person who must answer or follow it.",
+"الشخص من طرفنا الذي يجب أن يرد أو يتابع."
+],
+"jakh.project.correspondence.revision_ids": [
+"The exact revisions that were sent.",
+"المراجعات المحددة التي أُرسلت."
+],
+"jakh.project.correspondence.revision_register": [
+"A fixed list of what was sent, made when you register.",
+"قائمة ثابتة بما أُرسل، تُنشأ عند التسجيل."
+],
+"jakh.project.correspondence.rfi_id": [
+"The question it concerns.",
+"السؤال الذي يخصه."
+],
+"jakh.project.correspondence.sample_decision": [
+"What the Engineer decided.",
+"ما قرره المهندس الاستشاري."
+],
+"jakh.project.correspondence.sample_delivered_on": [
+"The day the sample was delivered.",
+"يوم تسليم العينة."
+],
+"jakh.project.correspondence.sample_description": [
+"What the sample is.",
+"ما هي العينة."
+],
+"jakh.project.correspondence.sample_reference": [
+"The label on the sample itself.",
+"البطاقة الموجودة على العينة نفسها."
+],
+"jakh.project.correspondence.sent_received_at": [
+"The real day and time it was sent or came.",
+"اليوم والوقت الفعليان للإرسال أو الوصول."
+],
+"jakh.project.correspondence.source_reference": [
+"The number written on the original.",
+"الرقم المكتوب على الأصل."
+],
+"jakh.project.correspondence.subject": [
+"What it is about.",
+"الموضوع."
+],
+"jakh.project.correspondence.submittal_id": [
+"The submittal it concerns.",
+"طلب الاعتماد الذي يخصه."
+],
+"jakh.project.correspondence.supersedes_id": [
+"The earlier request for the same sample.",
+"الطلب السابق للعينة نفسها."
+],
+"jakh.project.correspondence.task_id": [
+"The task it concerns.",
+"المهمة التي يخصها."
+],
 "jakh.project.final.account.action_approve": [
 "A director approves the last settlement.",
 "يعتمد المدير العام التسوية النهائية."
@@ -4054,6 +4454,62 @@
 "jakh.project.onboarding.team_line_ids": [
 "The people of the project, each with a role.",
 "أشخاص المشروع، ولكل منهم دور."
+],
+"jakh.project.party.action_activate": [
+"Makes the appointment valid.",
+"يجعل التعيين ساريًا."
+],
+"jakh.project.party.action_end": [
+"Ends the appointment. Its people lose access at once.",
+"ينهي التعيين، ويفقد أشخاصها الوصول فورًا."
+],
+"jakh.project.party.action_invite": [
+"Adds a person who may sign in to the portal.",
+"يضيف شخصًا يجوز له الدخول إلى البوابة."
+],
+"jakh.project.party.appointment_reference": [
+"The letter or clause that names this company.",
+"الخطاب أو البند الذي يسمي هذه الشركة."
+],
+"jakh.project.party.authority_letter": [
+"The letter that says who may sign.",
+"الخطاب الذي يبيّن من يجوز له التوقيع."
+],
+"jakh.project.party.authority_note": [
+"What this company may decide.",
+"ما يجوز لهذه الشركة أن تقرره."
+],
+"jakh.project.party.contract_id": [
+"The contract, when the project has several.",
+"العقد، عندما يكون للمشروع أكثر من عقد."
+],
+"jakh.project.party.date_from": [
+"First day of the appointment.",
+"أول يوم في التعيين."
+],
+"jakh.project.party.date_to": [
+"Last day. After it the portal is closed for them.",
+"آخر يوم. وبعده تُغلق البوابة أمامهم."
+],
+"jakh.project.party.member_count": [
+"How many people have access.",
+"كم شخصًا له وصول."
+],
+"jakh.project.party.member_ids": [
+"The people with portal access, their level and until when.",
+"الأشخاص الذين لهم وصول إلى البوابة، ومستواهم وحتى متى."
+],
+"jakh.project.party.origin": [
+"How the record came into the ERP.",
+"كيف وصل السجل إلى النظام."
+],
+"jakh.project.party.partner_id": [
+"The company.",
+"الشركة."
+],
+"jakh.project.party.role": [
+"What the company does in the project. It decides what its people see.",
+"ما تفعله الشركة في المشروع. وهو يحدد ما يراه أشخاصها."
 ],
 "jakh.project.schedule.progress.action_accept": [
 "Puts the progress into the reports.",
@@ -4607,6 +5063,122 @@
 "The part that needs another decision.",
 "الجزء الذي يحتاج قرارًا آخر."
 ],
+"jakh.rfi.action_close": [
+"Closes an answered question.",
+"يغلق سؤالًا أُجيب عنه."
+],
+"jakh.rfi.action_open_project_correspondence": [
+"Shows the letters about this record.",
+"يعرض الخطابات الخاصة بهذا السجل."
+],
+"jakh.rfi.action_raise_change_event": [
+"Opens a change with this question and answer in it.",
+"يفتح تغييرًا يحتوي هذا السؤال ورده."
+],
+"jakh.rfi.action_record_response": [
+"Enters an answer that came on paper. Attach the letter.",
+"يسجل ردًا وصل ورقيًا. أرفق الخطاب."
+],
+"jakh.rfi.action_submit": [
+"Sends the question to the Engineer and gives it a number.",
+"يرسل السؤال إلى المهندس الاستشاري ويعطيه رقمًا."
+],
+"jakh.rfi.action_void": [
+"Stops a question that is no longer needed. Write the reason first.",
+"يوقف سؤالًا لم يعد مطلوبًا. اكتب السبب أولًا."
+],
+"jakh.rfi.answer": [
+"The Engineer's official answer.",
+"الرد الرسمي للمهندس الاستشاري."
+],
+"jakh.rfi.answered_at": [
+"When the answer came.",
+"متى وصل الرد."
+],
+"jakh.rfi.attachment_ids": [
+"Pictures and PDF files that the Engineer sees.",
+"الصور وملفات PDF التي يراها المهندس الاستشاري."
+],
+"jakh.rfi.change_event_id": [
+"The change that came out of this answer.",
+"التغيير الذي نتج عن هذا الرد."
+],
+"jakh.rfi.closing_note": [
+"Why it was closed or voided.",
+"سبب الإغلاق أو الإلغاء."
+],
+"jakh.rfi.cost_impact": [
+"Will the answer cost money: none, possible or yes.",
+"هل سيكلف الرد مالًا: لا أو ربما أو نعم."
+],
+"jakh.rfi.court": [
+"Who must act now: we or the Engineer.",
+"من عليه أن يتصرف الآن: نحن أو المهندس الاستشاري."
+],
+"jakh.rfi.days_late": [
+"How many days the answer is late.",
+"كم يومًا تأخر الرد."
+],
+"jakh.rfi.discipline_id": [
+"The trade, such as structure or MEP. Sub-consultants see only their own.",
+"التخصص، مثل الإنشائي أو الكهروميكانيكي. ولا يرى الاستشاري الفرعي إلا تخصصه."
+],
+"jakh.rfi.due_date": [
+"The day by which the answer is due, counted by the ERP from the days set on the project.",
+"اليوم الذي يستحق فيه الرد، ويحسبه النظام من الأيام المحددة في المشروع."
+],
+"jakh.rfi.manager_id": [
+"Our person who follows the question.",
+"الشخص من طرفنا الذي يتابع السؤال."
+],
+"jakh.rfi.name": [
+"The number, given by the ERP when the question is sent.",
+"الرقم، ويعطيه النظام عند إرسال السؤال."
+],
+"jakh.rfi.proposed_solution": [
+"What you suggest. A good proposal gets a faster answer.",
+"ما تقترحه. والاقتراح الجيد يحصل على رد أسرع."
+],
+"jakh.rfi.question": [
+"The full question. It cannot be changed after sending.",
+"السؤال كاملًا. ولا يمكن تغييره بعد الإرسال."
+],
+"jakh.rfi.release_diary_id": [
+"The site diary of the day the work went on.",
+"يومية الموقع لليوم الذي استمر فيه العمل."
+],
+"jakh.rfi.released_drawing_id": [
+"The new drawing that the answer led to.",
+"المخطط الجديد الذي نتج عن الرد."
+],
+"jakh.rfi.required_by": [
+"The day the site needs the answer.",
+"اليوم الذي يحتاج فيه الموقع إلى الرد."
+],
+"jakh.rfi.response_ids": [
+"Every answer and comment, with its date.",
+"كل الردود والتعليقات مع تواريخها."
+],
+"jakh.rfi.spec_section": [
+"The drawing or clause that is not clear.",
+"المخطط أو البند غير الواضح."
+],
+"jakh.rfi.subject": [
+"The question in a few words.",
+"السؤال في كلمات قليلة."
+],
+"jakh.rfi.submitted_at": [
+"When it was sent.",
+"متى أُرسل."
+],
+"jakh.rfi.time_impact": [
+"Will the answer cost time: none, possible or yes.",
+"هل سيكلف الرد وقتًا: لا أو ربما أو نعم."
+],
+"jakh.rfi.transmittal_revision_id": [
+"The paper with which that drawing was sent.",
+"الكتاب الذي أُرسل به ذلك المخطط."
+],
 "jakh.schedule.activity.actual_finish": [
 "The day it really finished.",
 "يوم الانتهاء الفعلي."
@@ -5138,6 +5710,162 @@
 "jakh.subcontract.service.reversal.service_entry_id": [
 "The accepted work that was wrong.",
 "العمل المقبول الذي كان خاطئًا."
+],
+"jakh.submittal.action_acknowledge_conditions": [
+"Confirms that the comments of a B answer were dealt with.",
+"يؤكد معالجة ملاحظات الرد B."
+],
+"jakh.submittal.action_apply_code": [
+"Takes the answer over, so that the revision becomes approved or rejected.",
+"ينقل الرد فتصبح المراجعة معتمدة أو مرفوضة."
+],
+"jakh.submittal.action_close": [
+"Closes an approved submittal.",
+"يغلق طلب اعتماد حصل على الموافقة."
+],
+"jakh.submittal.action_open_project_correspondence": [
+"Shows the letters about this record.",
+"يعرض الخطابات الخاصة بهذا السجل."
+],
+"jakh.submittal.action_print_mar": [
+"Makes the form as a PDF.",
+"ينشئ النموذج بصيغة PDF."
+],
+"jakh.submittal.action_record_response": [
+"Enters an answer that came on paper. Attach the letter.",
+"يسجل ردًا وصل ورقيًا. أرفق الخطاب."
+],
+"jakh.submittal.action_resubmit": [
+"Starts the next submission after a C or D answer.",
+"يبدأ التقديم التالي بعد الرد C أو D."
+],
+"jakh.submittal.action_submit": [
+"Sends the document to the Engineer and gives it a number.",
+"يرسل المستند إلى المهندس الاستشاري ويعطيه رقمًا."
+],
+"jakh.submittal.action_void": [
+"Stops a submittal that is no longer needed. Write the reason first.",
+"يوقف طلب اعتماد لم يعد مطلوبًا. اكتب السبب أولًا."
+],
+"jakh.submittal.closing_note": [
+"Why it was closed or voided.",
+"سبب الإغلاق أو الإلغاء."
+],
+"jakh.submittal.code_applied": [
+"On when the answer was taken over in document control.",
+"مفعّل بعد نقل الرد إلى ضبط المستندات."
+],
+"jakh.submittal.conditions_acknowledged_at": [
+"When that was confirmed.",
+"متى تأكد ذلك."
+],
+"jakh.submittal.conditions_acknowledged_by": [
+"Who confirmed that the comments were dealt with.",
+"من أكد أن الملاحظات عولجت."
+],
+"jakh.submittal.conditions_action": [
+"What you did about the comments of a B answer.",
+"ما فعلته بشأن ملاحظات الرد B."
+],
+"jakh.submittal.court": [
+"Who must act now: we or the Engineer.",
+"من عليه أن يتصرف الآن: نحن أو المهندس الاستشاري."
+],
+"jakh.submittal.days_late": [
+"How many days the answer is late.",
+"كم يومًا تأخر الرد."
+],
+"jakh.submittal.description": [
+"What the Engineer should know.",
+"ما يجب أن يعرفه المهندس الاستشاري."
+],
+"jakh.submittal.discipline_id": [
+"The trade, such as structure or MEP.",
+"التخصص، مثل الإنشائي أو الكهروميكانيكي."
+],
+"jakh.submittal.document_id": [
+"The document that is sent.",
+"المستند المرسل."
+],
+"jakh.submittal.document_kind": [
+"Material, method statement or inspection plan.",
+"مادة أو بيان طريقة تنفيذ أو خطة فحص."
+],
+"jakh.submittal.document_revision_id": [
+"The exact revision with its locked file.",
+"المراجعة المحددة بملفها المقفل."
+],
+"jakh.submittal.due_date": [
+"The day the answer is due, counted from the days set on the project.",
+"يوم استحقاق الرد، محسوبًا من الأيام المحددة في المشروع."
+],
+"jakh.submittal.manager_id": [
+"Our person who follows it.",
+"الشخص من طرفنا الذي يتابعه."
+],
+"jakh.submittal.mar_boq_reference": [
+"The item of the bill of quantities.",
+"بند جدول الكميات."
+],
+"jakh.submittal.mar_compliance": [
+"Your statement that it meets the specification, or where it does not.",
+"إقرارك بأنها تطابق المواصفات، أو أين لا تطابقها."
+],
+"jakh.submittal.mar_contract_reference": [
+"The clause of the contract.",
+"بند العقد."
+],
+"jakh.submittal.mar_drawing_ids": [
+"The drawings that show it.",
+"المخططات التي تبيّنها."
+],
+"jakh.submittal.mar_item_ids": [
+"The proposed materials, one on each line.",
+"المواد المقترحة، واحدة في كل سطر."
+],
+"jakh.submittal.mar_location_id": [
+"Where the material will be used.",
+"أين ستُستخدم المادة."
+],
+"jakh.submittal.mar_required_on_site": [
+"The day the site needs it.",
+"اليوم الذي يحتاجها فيه الموقع."
+],
+"jakh.submittal.mar_specification": [
+"The clause of the specification that asks for the material.",
+"بند المواصفات الذي يطلب المادة."
+],
+"jakh.submittal.name": [
+"The number, given by the ERP when it is sent. R01 is the first resubmission.",
+"الرقم، ويعطيه النظام عند الإرسال. وR01 هي أول إعادة تقديم."
+],
+"jakh.submittal.previous_id": [
+"The submission before this one.",
+"طلب الاعتماد السابق لهذا."
+],
+"jakh.submittal.response_ids": [
+"Every answer and comment, with its date.",
+"كل الردود والتعليقات مع تواريخها."
+],
+"jakh.submittal.review_code": [
+"The Engineer's answer as a letter from A to D, or R.",
+"رد المهندس الاستشاري كحرف من A إلى D، أو R."
+],
+"jakh.submittal.reviewed_at": [
+"When the answer came.",
+"متى وصل الرد."
+],
+"jakh.submittal.revision": [
+"The letter or number of that revision.",
+"حرف تلك المراجعة أو رقمها."
+],
+"jakh.submittal.subject": [
+"What is sent for approval.",
+"ما يُرسل للاعتماد."
+],
+"jakh.submittal.submitted_at": [
+"When it was sent.",
+"متى أُرسل."
 ],
 "jakh.supplier.submission.action_accept": [
 "Accepts what the supplier sent.",

@@ -32,6 +32,7 @@ A line is never removed: its status changes.
 | 24 | Step-by-step guides: permit and non-conformance | The guides said that a permit ends by itself and that the responsible person gets a task. Neither happens. | Comparing the guides with the program. | **Fixed** 1 January 2027: the two texts are corrected. |
 | 25 | Sample data: snags | The Harbour Logistics Warehouse carries snags of villas, such as a socket in the bedroom of villa 12. | The picture of the snag list. | Open |
 | 26 | Inspections answered by the consultant | After an approval with comments the button Apply final consultant decision still shows, and then refuses. Only Resubmit inspection is right. | The picture of a work inspection. | Open, low: the message explains what to do |
+| 27 | Arabic screens: question to the Engineer | The menu says طلب استيضاح, the letter form says طلب المعلومات for the same record. | The Arabic pictures. | Open: an Arabic speaker should choose the word, together with no. 16 |
 
 ## Questions for the owner
 
@@ -41,4 +42,4 @@ A line is never removed: its status changes.
 | B | Work orders, work centres and by-products are hidden until an administrator turns them on in the manufacturing settings, although the workshop uses them. Should they be on from the start? |
 | C | The designation Subcontract Manager saw the screens for measured work, payment terms, certificates and payments, but could enter nothing in them. **Answered** by the owner on 1 January 2027: they may record measured work. Done in `jakh_core` 20.0.2.37.3 and `jakh_operations` 20.0.6.36.2, test `test_subcontract_manager_records_work_and_only_reads_the_rest`. Accepting the work, terms, certificates and payments stay with a director or Finance. |
 | D | The Project Accountant may enter payment terms, certificates and corrections of subcontractors, but these screens are not in their menu. Should they be? |
-| E | The project manager can read inspections, non-conformance reports, permits, incidents and snags, but cannot write one or ask the consultant to inspect, although the program names them for that step. Only engineers, quality staff and directors can. Should the project manager be able to record them? |
+| E | The project manager can read inspections, non-conformance reports, permits, incidents and snags, but cannot write one or ask the consultant to inspect, although the program names them for that step. Only engineers, quality staff and directors can. They cannot register a drawing or another document either; there the document controller can too. Should the project manager be able to record them? |

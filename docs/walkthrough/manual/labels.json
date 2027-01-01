@@ -59,6 +59,11 @@
    "column:unit_amount": "Time Spent",
    "new": "New"
   },
+  "ball-in-court-1": {
+   "css:.o_group_header:nth-child(1) .o_group_name": "Contractor 1 record",
+   "column:due_date": "Due Date",
+   "column:days_late": "Days Late"
+  },
   "bank-guarantees-1": {
    "column:direction": "Direction",
    "column:expiry_date": "Expiry Date",
@@ -148,6 +153,12 @@
    "field:amount": "Amount",
    "button:action_submit": "Submit"
   },
+  "client-answers-1": {
+   "column:partner_id": "Party company",
+   "column:decision": "Decision",
+   "column:recorded_on_behalf": "Recorded by the contractor",
+   "row:0": "-"
+  },
   "client-contracts-1": {
    "field:original_contract_value": "Original contract value",
    "field:current_contract_value": "Revised contract value",
@@ -175,6 +186,10 @@
    "field:reason": "Why it can be used",
    "field:condition": "Conditions",
    "field:evidence_ids": "Calculations and photos"
+  },
+  "contract-admin-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "Requests for information (RFI)",
+   "css:.jakh-area-card li button": "Material approval requests (MAR)"
   },
   "control-points-1": {
    "column:stage": "When",
@@ -284,6 +299,39 @@
    "css:.o_pivot table tbody tr:nth-child(2) td": "360",
    "view:graph": "Graph"
   },
+  "document-control-1": {
+   "css:.o_searchview_input": "Search...",
+   "column:current_revision_id": "Current revision",
+   "new": "New"
+  },
+  "document-control-2": {
+   "field:name": "Name",
+   "field:code": "Code",
+   "field:project_id": "Project",
+   "field:kind": "Kind",
+   "add:revision_ids": "Add a line"
+  },
+  "document-letters-1": {
+   "field:name": "Name",
+   "add:revision_ids": "Add a line"
+  },
+  "document-revisions-1": {
+   "column:reviewer_id": "Reviewer",
+   "column:register_status": "Register status",
+   "row:0": "-"
+  },
+  "document-revisions-2": {
+   "button:action_view_drawing": "View drawing",
+   "field:summary": "-",
+   "field:issued_for_construction": "Issued for construction",
+   "button:action_approve": "Approve",
+   "button:action_reject": "Reject"
+  },
+  "drawings-1": {
+   "field:code": "Code",
+   "field:revision_ids": "-",
+   "css:.o_field_widget[name=revision_ids] .o_data_row:first-child .o_data_cell": "B"
+  },
   "dropships-1": {
    "css:.o_searchview": "Dropships",
    "new": "New"
@@ -352,6 +400,12 @@
    "button:action_start": "Accept / Start",
    "css:.o_notebook .nav-item:nth-child(2) button": "Resolution"
   },
+  "inspection-plans-1": {
+   "field:name": "Name",
+   "field:code": "Code",
+   "field:project_id": "Project",
+   "field:revision_ids": "-"
+  },
   "installation-records-1": {
    "column:opening": "Opening / installation position",
    "column:lot_id": "Lot/Serial Number",
@@ -398,6 +452,13 @@
    "field:cost_lines": "-",
    "button:button_validate": "Validate"
   },
+  "letter-approval-steps-1": {
+   "column:project_id": "Project",
+   "column:kind": "Kind",
+   "column:sequence": "Sequence",
+   "column:user_id": "Approver",
+   "new": "New"
+  },
   "location-budgets-1": {
    "column:contract_line_id": "BOQ item",
    "column:allocated_quantity": "Allocated Quantity",
@@ -420,11 +481,28 @@
    "field:reference": "Label record",
    "field:reason": "Reason"
   },
+  "material-approvals-1": {
+   "field:subject": "-",
+   "field:project_id": "Project",
+   "field:document_revision_id": "Document revision",
+   "field:manager_id": "Responsible"
+  },
+  "material-approvals-2": {
+   "field:mar_specification": "Specification section",
+   "field:mar_required_on_site": "Required on site",
+   "field:mar_compliance": "-",
+   "add:mar_item_ids": "Add a line"
+  },
   "material-budget-use-1": {
    "column:product_id": "Product",
    "column:quantity": "Budgeted",
    "column:issued_quantity": "Issued",
    "column:usage_percent": "% used"
+  },
+  "material-documents-1": {
+   "field:name": "Name",
+   "field:revision_ids": "-",
+   "add:revision_ids": "Add a line"
   },
   "material-inspections-1": {
    "column:state": "Status",
@@ -495,6 +573,21 @@
    "field:valid_until": "Calibration valid until",
    "field:certificate": "Certificate number",
    "field:certificate_ids": "Certificates"
+  },
+  "method-statements-1": {
+   "field:name": "Name",
+   "field:revision_ids": "-"
+  },
+  "method-submissions-1": {
+   "column:document_id": "Document",
+   "column:review_code": "Review Code",
+   "new": "New"
+  },
+  "method-submissions-2": {
+   "field:subject": "-",
+   "field:document_revision_id": "Document revision",
+   "field:description": "-",
+   "save": "Save manually"
   },
   "mobilisation-assets-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
@@ -784,6 +877,12 @@
    "button:action_start": "Accept / Start",
    "button:action_cancel": "Cancel"
   },
+  "plan-submissions-1": {
+   "field:subject": "-",
+   "field:document_revision_id": "Document revision",
+   "field:manager_id": "Responsible",
+   "field:description": "-"
+  },
   "poor-quality-cost-1": {
    "css:.o_graph_renderer canvas": "",
    "view:pivot": "Pivot",
@@ -854,11 +953,41 @@
    "field:charge_line_ids": "-",
    "button:action_compute": "Calculate shares"
   },
+  "project-letters-1": {
+   "column:due_date": "Response due",
+   "column:responsible_id": "Action owner",
+   "column:answered": "Answered"
+  },
+  "project-letters-2": {
+   "field:subject": "Subject",
+   "field:direction": "Direction",
+   "field:source_reference": "Original reference",
+   "field:sent_received_at": "Sent or received at",
+   "field:project_id": "Project",
+   "field:due_date": "Response due",
+   "button:action_register": "Register now"
+  },
+  "project-letters-3": {
+   "field:body": "Message or notes",
+   "button:action_new_reply": "Record Reply"
+  },
   "project-margins-1": {
    "css:.o_pivot thead .o_pivot_header_cell_closed": "Al Qudra School Fit-out - Al Qudra Education Trust",
    "css:.o_pivot table tbody th": "Total",
    "css:.o_pivot table tbody td": "-5,788,341.75 AED",
    "view:list": "List"
+  },
+  "project-parties-1": {
+   "field:project_id": "Project",
+   "field:partner_id": "Company",
+   "field:role": "Role",
+   "field:appointment_reference": "Appointment Reference",
+   "save": "Save manually"
+  },
+  "project-parties-2": {
+   "button:action_invite": "Give portal access",
+   "field:member_ids": "-",
+   "button:action_end": "End appointment"
   },
   "project-ratings-1": {
    "css:.o_kanban_record:not(.o_kanban_ghost)": "Administrator by Crescent Bay Developments for Fictional client feedback - handover coordination on 30 Dec, 3:20 PM Fictional demonstration feedback: clear handover pack; improve the delivery-slot communication. This is not an installation approval.",
@@ -1018,6 +1147,26 @@
    "css:.o_graph_renderer canvas": "",
    "view:pivot": "Pivot",
    "view:list": "List"
+  },
+  "questions-to-engineer-1": {
+   "column:court": "Ball in court",
+   "column:due_date": "Due Date",
+   "column:days_late": "Days Late"
+  },
+  "questions-to-engineer-2": {
+   "field:subject": "-",
+   "field:project_id": "Project",
+   "field:spec_section": "Specification or drawing reference",
+   "field:required_by": "Answer needed by",
+   "field:cost_impact": "Cost Impact",
+   "field:time_impact": "Time Impact",
+   "field:question": "-",
+   "save": "Save manually"
+  },
+  "questions-to-engineer-3": {
+   "field:answer": "-",
+   "field:change_event_id": "Change Event",
+   "button:action_close": "Close"
   },
   "receipts-1": {
    "column:partner_id": "Contact",
@@ -1184,6 +1333,18 @@
    "button:action_start": "Accept / Start",
    "css:.o_notebook .nav-item:nth-child(2) button": "Resolution"
   },
+  "sample-requests-1": {
+   "field:subject": "Subject",
+   "field:recipient_ids": "To",
+   "field:due_date": "Response due",
+   "field:sample_reference": "Physical sample ID",
+   "field:sample_description": "Sample description",
+   "button:action_register": "Register now"
+  },
+  "sample-requests-2": {
+   "field:reply_ids": "-",
+   "button:action_new_reply": "Record Reply"
+  },
   "schedule-activities-1": {
    "column:start": "Start",
    "column:finish": "Finish",
@@ -1294,6 +1455,12 @@
    "field:resolution": "-",
    "field:photo_after_ids": "Photos after the fix",
    "button:action_resolve": "Mark fixed"
+  },
+  "specifications-1": {
+   "field:name": "Name",
+   "field:code": "Code",
+   "field:standard_edition": "Standard Edition",
+   "field:revision_ids": "-"
   },
   "standard-designs-1": {
    "column:jakh_method": "How it is made",
@@ -1476,6 +1643,17 @@
   "subcontracts-home-1": {
    "css:.jakh-area-card .jakh-area-title": "Agreements"
   },
+  "submittals-1": {
+   "column:court": "Ball in court",
+   "column:review_code": "Review Code",
+   "new": "New"
+  },
+  "submittals-2": {
+   "field:document_revision_id": "Document revision",
+   "field:due_date": "Due Date",
+   "button:action_record_response": "Record a response received by letter",
+   "button:action_void": "Void"
+  },
   "supplier-quality-1": {
    "css:.o_graph_renderer canvas": "",
    "view:pivot": "Pivot",
@@ -1564,6 +1742,20 @@
    "field:stop_when_due": "Do not use it when a service is due",
    "field:uses_left": "Uses until the next service",
    "tab:uses": "Uses"
+  },
+  "transmittals-1": {
+   "field:subject": "Subject",
+   "field:source_reference": "Original reference",
+   "field:recipient_ids": "To",
+   "field:cc_party_ids": "Cc",
+   "field:revision_ids": "Exact revisions issued",
+   "button:action_request_approval": "Request Approval",
+   "button:action_register": "Register now"
+  },
+  "transmittals-2": {
+   "button:action_open_approval_decision": "Review",
+   "field:revision_ids": "Exact revisions issued",
+   "field:approval_step_ids": "-"
   },
   "units-1": {
    "column:relative_factor": "Contains",
@@ -1763,6 +1955,11 @@
    "column:unit_amount": "الوقت المقضي",
    "new": "جديد"
   },
+  "ball-in-court-1": {
+   "css:.o_group_header:nth-child(1) .o_group_name": "المقاول 1 record",
+   "column:due_date": "تاريخ الاستحقاق",
+   "column:days_late": "أيام التأخير"
+  },
   "bank-guarantees-1": {
    "column:direction": "الاتجاه",
    "column:expiry_date": "تاريخ الانتهاء",
@@ -1852,6 +2049,12 @@
    "field:amount": "المبلغ",
    "button:action_submit": "تقديم"
   },
+  "client-answers-1": {
+   "column:partner_id": "شركة الطرف",
+   "column:decision": "القرار",
+   "column:recorded_on_behalf": "سجّله المقاول",
+   "row:0": "-"
+  },
   "client-contracts-1": {
    "field:original_contract_value": "قيمة العقد الأصلية",
    "field:current_contract_value": "قيمة العقد المعدّلة",
@@ -1879,6 +2082,10 @@
    "field:reason": "سبب إمكانية استخدامها",
    "field:condition": "الشروط",
    "field:evidence_ids": "الحسابات والصور"
+  },
+  "contract-admin-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "طلبات الاستفسار (RFI)",
+   "css:.jakh-area-card li button": "طلبات اعتماد المواد (MAR)"
   },
   "control-points-1": {
    "column:stage": "متى",
@@ -1988,6 +2195,39 @@
    "css:.o_pivot table tbody tr:nth-child(2) td": "360",
    "view:graph": "الرسم البياني"
   },
+  "document-control-1": {
+   "css:.o_searchview_input": "بحث...",
+   "column:current_revision_id": "المراجعة السارية",
+   "new": "جديد"
+  },
+  "document-control-2": {
+   "field:name": "الاسم",
+   "field:code": "رمز",
+   "field:project_id": "المشروع",
+   "field:kind": "النوع",
+   "add:revision_ids": "إضافة بند"
+  },
+  "document-letters-1": {
+   "field:name": "الاسم",
+   "add:revision_ids": "إضافة بند"
+  },
+  "document-revisions-1": {
+   "column:reviewer_id": "المراجع",
+   "column:register_status": "حالة السجل",
+   "row:0": "-"
+  },
+  "document-revisions-2": {
+   "button:action_view_drawing": "عرض المخطط",
+   "field:summary": "-",
+   "field:issued_for_construction": "صادر للتنفيذ",
+   "button:action_approve": "اعتماد",
+   "button:action_reject": "رفض"
+  },
+  "drawings-1": {
+   "field:code": "رمز",
+   "field:revision_ids": "-",
+   "css:.o_field_widget[name=revision_ids] .o_data_row:first-child .o_data_cell": "B"
+  },
   "dropships-1": {
    "css:.o_searchview": "إحالة الشحن",
    "new": "جديد"
@@ -2056,6 +2296,12 @@
    "button:action_start": "قبول أو بدء",
    "css:.o_notebook .nav-item:nth-child(2) button": "المعالجة"
   },
+  "inspection-plans-1": {
+   "field:name": "الاسم",
+   "field:code": "رمز",
+   "field:project_id": "المشروع",
+   "field:revision_ids": "-"
+  },
   "installation-records-1": {
    "column:opening": "الفتحة أو موضع التركيب",
    "column:lot_id": "رقم الدفعة أو الرقم التسلسلي",
@@ -2102,6 +2348,13 @@
    "field:cost_lines": "-",
    "button:button_validate": "تصديق"
   },
+  "letter-approval-steps-1": {
+   "column:project_id": "المشروع",
+   "column:kind": "النوع",
+   "column:sequence": "الترتيب",
+   "column:user_id": "المعتمد",
+   "new": "جديد"
+  },
   "location-budgets-1": {
    "column:contract_line_id": "بند جدول الكميات",
    "column:allocated_quantity": "الكمية الموزعة",
@@ -2124,11 +2377,28 @@
    "field:reference": "سجل الملصقات",
    "field:reason": "السبب"
   },
+  "material-approvals-1": {
+   "field:subject": "-",
+   "field:project_id": "المشروع",
+   "field:document_revision_id": "مراجعة المستند",
+   "field:manager_id": "المسؤول"
+  },
+  "material-approvals-2": {
+   "field:mar_specification": "بند المواصفات",
+   "field:mar_required_on_site": "مطلوب في الموقع",
+   "field:mar_compliance": "-",
+   "add:mar_item_ids": "إضافة بند"
+  },
   "material-budget-use-1": {
    "column:product_id": "المنتج",
    "column:quantity": "الموازَن",
    "column:issued_quantity": "مصروفة",
    "column:usage_percent": "% مستخدم"
+  },
+  "material-documents-1": {
+   "field:name": "الاسم",
+   "field:revision_ids": "-",
+   "add:revision_ids": "إضافة بند"
   },
   "material-inspections-1": {
    "column:state": "الحالة",
@@ -2199,6 +2469,21 @@
    "field:valid_until": "المعايرة صالحة حتى",
    "field:certificate": "رقم الشهادة",
    "field:certificate_ids": "المستخلصات"
+  },
+  "method-statements-1": {
+   "field:name": "الاسم",
+   "field:revision_ids": "-"
+  },
+  "method-submissions-1": {
+   "column:document_id": "مستند",
+   "column:review_code": "رمز المراجعة",
+   "new": "جديد"
+  },
+  "method-submissions-2": {
+   "field:subject": "-",
+   "field:document_revision_id": "مراجعة المستند",
+   "field:description": "-",
+   "save": "الحفظ يدوياً"
   },
   "mobilisation-assets-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
@@ -2488,6 +2773,12 @@
    "button:action_start": "قبول أو بدء",
    "button:action_cancel": "إلغاء"
   },
+  "plan-submissions-1": {
+   "field:subject": "-",
+   "field:document_revision_id": "مراجعة المستند",
+   "field:manager_id": "المسؤول",
+   "field:description": "-"
+  },
   "poor-quality-cost-1": {
    "css:.o_graph_renderer canvas": "",
    "view:pivot": "محور",
@@ -2558,11 +2849,41 @@
    "field:charge_line_ids": "-",
    "button:action_compute": "احتساب الحصص"
   },
+  "project-letters-1": {
+   "column:due_date": "موعد الرد",
+   "column:responsible_id": "المسؤول عن الإجراء",
+   "column:answered": "تم الرد"
+  },
+  "project-letters-2": {
+   "field:subject": "الموضوع",
+   "field:direction": "الاتجاه",
+   "field:source_reference": "المرجع الأصلي",
+   "field:sent_received_at": "تاريخ ووقت الإرسال أو الاستلام",
+   "field:project_id": "المشروع",
+   "field:due_date": "موعد الرد",
+   "button:action_register": "تسجيل الآن"
+  },
+  "project-letters-3": {
+   "field:body": "الرسالة أو الملاحظات",
+   "button:action_new_reply": "تسجيل رد"
+  },
   "project-margins-1": {
    "css:.o_pivot thead .o_pivot_header_cell_closed": "Al Qudra School Fit-out - Al Qudra Education Trust",
    "css:.o_pivot table tbody th": "الإجمالي",
    "css:.o_pivot table tbody td": "-5,788,341.75 AED",
    "view:list": "القائمة"
+  },
+  "project-parties-1": {
+   "field:project_id": "المشروع",
+   "field:partner_id": "الشركة",
+   "field:role": "الدور",
+   "field:appointment_reference": "مرجع التعيين",
+   "save": "الحفظ يدوياً"
+  },
+  "project-parties-2": {
+   "button:action_invite": "منح الوصول إلى البوابة",
+   "field:member_ids": "-",
+   "button:action_end": "إنهاء التعيين"
   },
   "project-ratings-1": {
    "css:.o_kanban_record:not(.o_kanban_ghost)": "Administrator بواسطة Crescent Bay Developments لـ Fictional client feedback - handover coordination في ٣٠ ديسمبر، ٣:٢٠ م Fictional demonstration feedback: clear handover pack; improve the delivery-slot communication. This is not an installation approval.",
@@ -2722,6 +3043,26 @@
    "css:.o_graph_renderer canvas": "",
    "view:pivot": "محور",
    "view:list": "القائمة"
+  },
+  "questions-to-engineer-1": {
+   "column:court": "لدى من الإجراء",
+   "column:due_date": "تاريخ الاستحقاق",
+   "column:days_late": "أيام التأخير"
+  },
+  "questions-to-engineer-2": {
+   "field:subject": "-",
+   "field:project_id": "المشروع",
+   "field:spec_section": "مرجع المواصفات أو المخطط",
+   "field:required_by": "الرد مطلوب بحلول",
+   "field:cost_impact": "الأثر على التكلفة",
+   "field:time_impact": "الأثر على المدة",
+   "field:question": "-",
+   "save": "الحفظ يدوياً"
+  },
+  "questions-to-engineer-3": {
+   "field:answer": "-",
+   "field:change_event_id": "حدث التغيير",
+   "button:action_close": "إغلاق"
   },
   "receipts-1": {
    "column:partner_id": "جهة الاتصال",
@@ -2888,6 +3229,18 @@
    "button:action_start": "قبول أو بدء",
    "css:.o_notebook .nav-item:nth-child(2) button": "المعالجة"
   },
+  "sample-requests-1": {
+   "field:subject": "الموضوع",
+   "field:recipient_ids": "إلى",
+   "field:due_date": "موعد الرد",
+   "field:sample_reference": "معرّف العينة المادية",
+   "field:sample_description": "وصف العينة",
+   "button:action_register": "تسجيل الآن"
+  },
+  "sample-requests-2": {
+   "field:reply_ids": "-",
+   "button:action_new_reply": "تسجيل رد"
+  },
   "schedule-activities-1": {
    "column:start": "البداية",
    "column:finish": "النهاية",
@@ -2998,6 +3351,12 @@
    "field:resolution": "-",
    "field:photo_after_ids": "الصور بعد الإصلاح",
    "button:action_resolve": "تحديد كمُصلح"
+  },
+  "specifications-1": {
+   "field:name": "الاسم",
+   "field:code": "رمز",
+   "field:standard_edition": "إصدار المعيار",
+   "field:revision_ids": "-"
   },
   "standard-designs-1": {
    "column:jakh_method": "طريقة التصنيع",
@@ -3180,6 +3539,17 @@
   "subcontracts-home-1": {
    "css:.jakh-area-card .jakh-area-title": "الاتفاقيات"
   },
+  "submittals-1": {
+   "column:court": "لدى من الإجراء",
+   "column:review_code": "رمز المراجعة",
+   "new": "جديد"
+  },
+  "submittals-2": {
+   "field:document_revision_id": "مراجعة المستند",
+   "field:due_date": "تاريخ الاستحقاق",
+   "button:action_record_response": "تسجيل رد وارد بخطاب",
+   "button:action_void": "إلغاء"
+  },
   "supplier-quality-1": {
    "css:.o_graph_renderer canvas": "",
    "view:pivot": "محور",
@@ -3268,6 +3638,20 @@
    "field:stop_when_due": "لا تستخدمها عند استحقاق الصيانة",
    "field:uses_left": "الاستخدامات المتبقية حتى الصيانة التالية",
    "tab:uses": "الاستخدامات"
+  },
+  "transmittals-1": {
+   "field:subject": "الموضوع",
+   "field:source_reference": "المرجع الأصلي",
+   "field:recipient_ids": "إلى",
+   "field:cc_party_ids": "نسخة إلى",
+   "field:revision_ids": "إصدارات المستندات المرسلة",
+   "button:action_request_approval": "طلب الموافقة",
+   "button:action_register": "تسجيل الآن"
+  },
+  "transmittals-2": {
+   "button:action_open_approval_decision": "مراجعة",
+   "field:revision_ids": "إصدارات المستندات المرسلة",
+   "field:approval_step_ids": "-"
   },
   "units-1": {
    "column:relative_factor": "يحتوي على",
