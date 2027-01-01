@@ -265,6 +265,9 @@ describe('customers manage their own portal team, see announcements, pay by card
     assert.equal(payments.length, 1, 'recorded once');
     assert.equal((await crm.request('GET', `/api/invoices/${draft}`)).data.invoice.status, 'paid');
     assert.match((await admin.call('GET', `/portal/invoices/${draft}?paid=1`)).text, /being confirmed/);
+    await new Promise(resolve => setTimeout(resolve, 50));
+    assert.equal(mail.filter(item => /Payment receipt/.test(item.subject)).length, 1, 'the customer gets one receipt');
+    assert.equal(mail.filter(item => /Card payment received/.test(item.subject)).length, 1, 'and JAKH one alert');
   });
 
   test('without Stripe keys there is no card option and no webhook', async () => {
