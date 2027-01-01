@@ -97,7 +97,8 @@ class Planning(Workshop):
     def orders_and_times(self):
         """New orders, and the work that already waited in the workshop, booked on the planning board."""
         board = self.by('production_manager')['jakh.workshop.board']
-        day = lambda count: fields.Date.to_string(self.real_today + timedelta(days=count))
+        today = board._today()  # The workshop's own day: until 4 in the morning in Dubai it is still yesterday in world time.
+        day = lambda count: fields.Date.to_string(today + timedelta(days=count))
         for row in board.get_board(False, 7)['waiting'][:3]:
             board.plan_order(row['order_id'], day(0))
         made = self.env['mrp.production']

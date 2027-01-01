@@ -6,7 +6,7 @@ own screen (30 December 2026, faults list no. 10). Such a field offers the recor
 
 The lines of a document that is not saved yet have the same trouble: the page does not tell a new line the facts of its
 document that nobody can change, so the line's company is empty, and a repair found no work centre (2 January 2027,
-faults list no. 49). While the company is not known, every checked field offers the records of the companies the person
+faults list no. 53). While the company is not known, every checked field offers the records of the companies the person
 works in; once it is known, only that company's.
 
 The company check on saving, access rights and record rules are unchanged.
