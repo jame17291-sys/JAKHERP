@@ -10805,6 +10805,7 @@ msgstr "مراكز العمل الآن"
 #. module: jakh_manufacturing
 #. odoo-python
 #: code:addons/jakh_manufacturing/board.py:0
+#: code:addons/jakh_manufacturing/engine_choices.py:0
 msgid "Work on %s has started. Move the operations that are left instead."
 msgstr "بدأ العمل على %s. انقل العمليات المتبقية بدلًا من ذلك."
 

@@ -3,6 +3,7 @@ figures that refused the whole screen to people who may read an order or a desig
 from lxml import etree
 
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 ORDER_WORK = ('button_mark_done', 'action_confirm', 'button_plan', 'button_unplan', 'action_start', 'action_assign', 'do_unreserve', 'action_cancel',
               'action_reset_to_draft', 'action_reset_to_progress', 'action_toggle_is_locked', 'button_unbuild', 'action_generate_bom',
@@ -82,6 +83,12 @@ class Order(models.Model):
         return result
 
     active_workcenter_ids = fields.Many2many(compute_sudo=True)
+
+    def _unplan_workorders(self):
+        begun = self.filtered(lambda order: any(op.state in ('progress', 'done') for op in order.workorder_ids))
+        if begun:
+            raise UserError(self.env._('Work on %s has started. Move the operations that are left instead.', ', '.join(begun.mapped('name'))))
+        return super()._unplan_workorders()
 
 
 class Design(models.Model):

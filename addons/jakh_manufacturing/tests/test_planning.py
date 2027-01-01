@@ -80,6 +80,8 @@ class TestBoard(PlanningCase):
         self.assertEqual((job['running'], job['movable']), (True, False))
         self.refuse(lambda: board.move_operation(self.cast.id, self.cast.workcenter_id.id, self.days(2)))
         self.refuse(lambda: board.take_off(self.order.id))
+        with self.assertRaisesRegex(UserError, 'has started'), self.env.cr.savepoint():
+            self.order.with_user(self.production).button_unplan()
         board.move_operation(self.lift.id, self.lift.workcenter_id.id, self.days(3))
         self.assertEqual(self.cast.state, 'progress')
         overview = self.env['jakh.dashboard'].with_user(self.production).get_manufacturing()
