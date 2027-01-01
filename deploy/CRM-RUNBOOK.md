@@ -173,6 +173,17 @@ from a portal user → a new ticket; from another contact → the company's hist
 anyone else → an enquiry. Automatic replies are ignored. Attachments are fetched from
 Brevo with the same limits as the portal (3 files, 5 MB, checked types).
 
+## 4c-2. Before the first customer signs in
+
+Settings → Customer portal lists what is still missing: bank details, a phone for urgent
+requests, the business address, and which contract an accepted quotation is an order
+under (the published agreement or the signed proposal).
+
+Alerts to the owner come from `alerts@` on the domain of `CRM_MAIL_FROM`, apart from the
+sender customers' email uses; `CRM_ALERT_FROM` chooses another address. If Brevo refuses
+that sender, the alert goes from the usual one. After the release, run Settings →
+Automation → Run the daily round now, and check that its email arrives in the inbox.
+
 ## 4d. Optional: card payments (Stripe)
 
 Off until both values are set; customers then see **Pay by card** on unpaid invoices in

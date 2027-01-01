@@ -19,7 +19,7 @@ p + h3, .card > h3 { margin-top: 14px; } .stack > h3 { margin-top: 0; }
 .brand b { color: var(--teal); font-weight: 650; }
 .mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--teal); color: #fff; font-weight: 750; }
 .company { color: var(--muted); margin-inline-start: auto; }
-.brand:last-of-type + .top-links { margin-inline-start: auto; }
+.brand + .top-links { margin-inline-start: auto; }
 .top-links { display: flex; align-items: center; gap: 16px; white-space: nowrap; } .top-links form { display: flex; }
 .top-links a { text-decoration: none; } .top-links a[aria-current] { font-weight: 650; color: var(--teal-dark); }
 .lang { font-weight: 600; }
