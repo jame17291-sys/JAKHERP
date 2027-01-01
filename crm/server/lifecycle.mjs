@@ -9,6 +9,7 @@ import * as billing from './billing.mjs';
 import { CYCLE_MONTHS, addDays, addMonths, periodEnd } from './domain.mjs';
 import { syncMrr } from './mrr.mjs';
 import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
+import { PACK_MAX_USERS, listRate, packName, packOf, packTerms } from '../public/pricing.js';
 
 // Terms and periods keep the subscription's day of the month (see domain.addMonths).
 const anchorOf = sub => (sub.start_date ? Number(sub.start_date.slice(8, 10)) : undefined);
@@ -232,19 +233,48 @@ export function end(ctx, id, input) {
 }
 
 /** More users now (invoiced pro rata to the end of what is already invoiced), or a new total from a date. */
+/**
+ * What a new number of users costs: a customer on the website's packs moves with them, up and down, because the
+ * website promises the cheaper pack total at every size. So 10 users at $12 who become 25 pay $10 each, $250 a
+ * month, and 22 users are billed as the Team pack of 25. A price agreed with the customer stays unless a new one
+ * is given.
+ */
+export function userTerms(sub, users, given = null) {
+  if (given !== null) return { users, price_cents: given };
+  const published = packOf(sub.users, sub.price_cents, sub.currency) || sub.price_cents === listRate(sub.currency);
+  const terms = packTerms(users, sub.currency);
+  if (!published || !terms) return { users, price_cents: sub.price_cents };
+  if (terms.contact) throw new FieldError('price_cents', `More than ${PACK_MAX_USERS} users is priced on request. Enter the agreed price per user.`);
+  return { users: terms.users, price_cents: terms.price_cents, pack: terms.pack };
+}
+
 export function changeUsers(ctx, id, input) {
   const version = requireVersion(input);
-  const values = validate({ users: ['Users in total', r.integer(1, 100000, { required: true })], effective_date: ['From', r.date({ required: true })] },
+  const values = validate({ users: ['Users in total', r.integer(1, 100000, { required: true })], effective_date: ['From', r.date({ required: true })], price_cents: ['Price per user', r.cents({ max: 1_000_000_00 })] },
     { effective_date: today(ctx), ...input });
   return transaction(ctx.db, () => {
     const sub = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id), 'customer subscription');
-    if (values.users === sub.users) throw new FieldError('users', 'That is the current number of users.');
-    update(ctx.db, 'subscriptions', id, version, { users: values.users }, iso(ctx));
-    log(ctx, 'system', `Users: ${sub.users} → ${values.users} from ${values.effective_date}.`, { company_id: sub.company_id, subscription_id: id });
+    const next = userTerms(sub, values.users, values.price_cents ?? null);
+    const repriced = next.price_cents !== sub.price_cents;
+    if (next.users === sub.users && !repriced) {
+      throw new FieldError('users', values.users === sub.users ? 'That is the current number of users.' : `${values.users} users cost less as the ${packName(next.pack)} of ${next.users}, which they have already.`);
+    }
+    const before = sub.users * sub.price_cents;
+    const after = next.users * next.price_cents;
+    const inPeriod = Boolean(sub.billed_until && values.effective_date <= sub.billed_until);
+    // What the running invoiced period is paid for: after a reduction inside it, still the total before.
+    const paid = inPeriod && sub.period_high_until === sub.billed_until ? Math.max(sub.period_high_cents, before) : before;
+    const links = { company_id: sub.company_id, subscription_id: id };
+    const withdrawn = repriced && sub.next_price_cents !== null;
+    update(ctx.db, 'subscriptions', id, version, { users: next.users, price_cents: next.price_cents, ...(withdrawn ? { next_price_cents: null } : {}),
+      ...(inPeriod && after < paid ? { period_high_cents: paid, period_high_until: sub.billed_until } : {}) }, iso(ctx));
+    const amount = cents => `${(cents / 100).toFixed(2)} ${sub.currency}`;
+    log(ctx, 'system', `Users: ${sub.users} → ${next.users} from ${values.effective_date}${next.users !== values.users ? ` (${values.users} asked for; the ${packName(next.pack)} costs less)` : ''}${repriced
+      ? `. Price per user: ${amount(sub.price_cents)} → ${amount(next.price_cents)}${next.pack ? `, ${packName(next.pack)}` : ''}; ${amount(after)} a month` : ''}.`, links);
+    if (withdrawn) log(ctx, 'system', 'The price announced for the renewal was for the earlier number of users, so it is withdrawn. Announce it again if it still applies.', links);
     syncMrr(ctx, id, values.effective_date);
     let invoiceId = null;
-    const added = values.users - sub.users;
-    if (added > 0 && sub.billed_until && values.effective_date <= sub.billed_until) {
+    if (inPeriod && after > paid) {
       const months = CYCLE_MONTHS[sub.billing_cycle] || 1;
       // The invoiced period that is running: its own invoice says where it started.
       const billed = get(ctx.db, "SELECT period_start FROM invoices WHERE subscription_id = ? AND kind = 'invoice' AND status != 'void' AND period_end = ? AND period_start IS NOT NULL ORDER BY period_start LIMIT 1",
@@ -252,13 +282,17 @@ export function changeUsers(ctx, id, input) {
       const periodStart = billed?.period_start || addMonths(addDays(sub.billed_until, 1), -months, anchorOf(sub));
       const periodDays = daysBetween(periodStart, sub.billed_until) + 1;
       const remaining = daysBetween(values.effective_date, sub.billed_until) + 1;
-      const unit = Math.round((sub.price_cents * months * remaining) / periodDays);
+      const span = `${values.effective_date} to ${sub.billed_until} (pro rata, ${remaining} of ${periodDays} days)`;
+      const part = cents => Math.round((cents * months * remaining) / periodDays);
+      // At the same price: the added users. At another price: the new monthly total less the one already invoiced.
+      const line = !repriced && paid === before ? { description: `Additional users, JAKH ERP subscription: ${span}`, quantity: next.users - sub.users, unit_cents: part(next.price_cents) }
+        : { description: `JAKH ERP subscription, from ${sub.users} to ${next.users} users${next.pack ? ` (${packName(next.pack)})` : ''}, the difference to what is invoiced: ${span}`, quantity: 1, unit_cents: part(after - paid) };
       invoiceId = billing.createInvoice(ctx, { kind: 'invoice', company_id: sub.company_id, subscription_id: id, currency: sub.currency,
-        period_start: values.effective_date, period_end: sub.billed_until,
-        lines: [{ description: `Additional users, JAKH ERP subscription: ${values.effective_date} to ${sub.billed_until} (pro rata, ${remaining} of ${periodDays} days)`,
-          quantity: added, unit_cents: unit, tax_bp: billing.defaultTaxBp(ctx, sub.company_id) }] }).id;
+        period_start: values.effective_date, period_end: sub.billed_until, lines: [{ ...line, tax_bp: billing.defaultTaxBp(ctx, sub.company_id) }] }).id;
     }
-    return { id, invoiceId };
+    // A period invoice drafted before the change still has the earlier number of users.
+    const stale = all(ctx.db, "SELECT id FROM invoices WHERE subscription_id = ? AND kind = 'invoice' AND status = 'draft' AND period_end >= ? AND id != ?", id, values.effective_date, invoiceId ?? 0).map(row => row.id);
+    return { id, invoiceId, users: next.users, price_cents: next.price_cents, stale_drafts: stale, price_withdrawn: withdrawn };
   });
 }
 

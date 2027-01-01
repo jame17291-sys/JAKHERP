@@ -124,4 +124,32 @@ describe('implementation scope and VAT report', () => {
     assert.match(csv.data, /^number,type,issue_date/, 'fetch drops the byte-order mark; the body itself starts with it');
     assert.equal((await crm.request('GET', '/api/reports/vat?from=2026-12-31&to=2026-10-01')).status, 400);
   });
+
+  test('VAT report: an invoice with lines at different rates is split between them', async () => {
+    const { data: { id: companyId } } = await crm.request('POST', '/api/companies', { name: 'Mixed Rates Co', address: 'Dubai' });
+    const issue = async (id, extra = {}) => {
+      const d = (await crm.request('GET', `/api/invoices/${id}`)).data;
+      const saved = Object.keys(extra).length ? (await crm.request('PATCH', `/api/invoices/${id}`, { version: d.invoice.version, ...extra })).data : d;
+      assert.equal((await crm.request('POST', `/api/invoices/${id}/issue`, { version: saved.invoice.version })).status, 200);
+    };
+    const make = async (issue_date, currency, lines) => {
+      const { data: { id } } = await crm.request('POST', '/api/invoices', { company_id: companyId, issue_date, currency, lines: lines.map(([unit_cents, tax_bp, discount_bp = 0]) => ({ description: 'Line', quantity: 1, unit_cents, tax_bp, discount_bp })) });
+      await issue(id);
+      return id;
+    };
+    const report = async () => (await crm.request('GET', '/api/reports/vat?from=2027-01-01&to=2027-03-31')).data;
+    const split = totals => [totals.net_aed_fils, totals.standard_rated_net_aed_fils, totals.zero_rated_net_aed_fils, totals.other_rated_net_aed_fils, totals.vat_aed_fils];
+    const mixed = await make('2027-01-05', 'AED', [[100000, 500], [50000, 0], [20000, 500, 5000]]);
+    assert.deepEqual(split((await report()).totals), [160000, 110000, 50000, 0, 5500]);
+    await issue((await crm.request('POST', `/api/invoices/${mixed}/credit`, {})).data.id, { issue_date: '2027-01-06' });
+    assert.deepEqual(split((await report()).totals), [0, 0, 0, 0, 0], 'its credit note takes back each part');
+    await make('2027-01-07', 'USD', [[333, 500], [333, 0], [333, 1000]]);
+    const last = await report();
+    const { totals } = last;
+    assert.equal(totals.standard_rated_net_aed_fils, 1223);
+    assert.equal(totals.other_rated_net_aed_fils, 1223, 'another rate is shown, not lost');
+    assert.equal(totals.standard_rated_net_aed_fils + totals.zero_rated_net_aed_fils + totals.other_rated_net_aed_fils, totals.net_aed_fils);
+    const csv = (await crm.request('GET', '/api/reports/vat.csv?from=2027-01-01&to=2027-03-31')).data;
+    assert.match(csv, /1600\.00,55\.00,1100\.00,500\.00,0\.00/);
+  });
 });

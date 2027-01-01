@@ -69,12 +69,12 @@ describe('running a customer: activation, renewal, users, checklists', () => {
     const changed = await crm.request('POST', `/api/customers/${subId}/users`, { version: c.subscription.version, users: 25, effective_date: '2026-11-16' });
     assert.equal(changed.status, 200, JSON.stringify(changed.data));
     const prorata = (await crm.request('GET', `/api/invoices/${changed.data.invoiceId}`)).data;
-    assert.equal(prorata.lines[0].quantity, 5);
-    assert.equal(prorata.lines[0].unit_cents, 600, '15 of 30 days of $12 (the Starter pack rate)');
+    assert.equal(changed.data.price_cents, 1000, '25 users are the Team pack: $250 a month, not 25 at $12');
+    assert.equal(prorata.lines[0].quantity * prorata.lines[0].unit_cents, 500, '15 of 30 days of the difference between $240 and $250');
     assert.match(prorata.lines[0].description, /pro rata, 15 of 30 days/);
     c = await sub();
     assert.equal(c.subscription.users, 25);
-    const fewer = await crm.request('POST', `/api/customers/${subId}/users`, { version: c.subscription.version, users: 22, effective_date: '2026-12-01' });
+    const fewer = await crm.request('POST', `/api/customers/${subId}/users`, { version: c.subscription.version, users: 20, effective_date: '2026-12-01' });
     assert.equal(fewer.data.invoiceId, null, 'a reduction makes no invoice');
   });
 

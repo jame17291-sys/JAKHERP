@@ -132,9 +132,10 @@ describe('sign-in limit and exports', () => {
 
   test('the VAT CSV neutralises formulas but keeps negative amounts as numbers', () => {
     const text = vatCsv({ rows: [{ number: 'JAKH-CN-2026-0001', kind: 'credit_note', issue_date: '2026-11-15', company: '=HYPERLINK("http://x.example","y")', customer_trn: '+123',
-      currency: 'USD', net_cents: -1250, vat_cents: -63, total_cents: -1313, net_aed_fils: -4591, vat_aed_fils: -231 }] });
+      currency: 'USD', net_cents: -1250, vat_cents: -63, total_cents: -1313, net_aed_fils: -4591, vat_aed_fils: -231,
+      standard_rated_net_aed_fils: -4591, zero_rated_net_aed_fils: 0, other_rated_net_aed_fils: 0 }] });
     const row = text.trim().split('\r\n')[1];
-    assert.match(row, /,"'=HYPERLINK\(""http:\/\/x\.example"",""y""\)",'\+123,USD,-12\.50,-0\.63,-13\.13,-45\.91,-2\.31$/);
+    assert.match(row, /,"'=HYPERLINK\(""http:\/\/x\.example"",""y""\)",'\+123,USD,-12\.50,-0\.63,-13\.13,-45\.91,-2\.31,-45\.91,0\.00,0\.00$/);
   });
 });
 

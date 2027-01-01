@@ -540,15 +540,21 @@ export function vatReport(ctx, { from, to }) {
     const sign = invoice.kind === 'credit_note' ? -1 : 1;
     const snapshot = invoice.snapshot ? JSON.parse(invoice.snapshot) : {};
     const rate = CURRENCIES[invoice.currency] === 1 ? CURRENCIES.AED : 1;   // USD to AED at 3.6725; AED as is
+    const aed = cents => Math.round(sign * cents * rate);
+    // Each line counts at its own rate: one invoice can hold lines at 5% and lines without VAT.
+    const netAt = test => totals.lines.filter(line => test(line.tax_bp || 0)).reduce((total, line) => total + line.net_cents, 0);
+    const standard = aed(netAt(bp => bp === 500));
+    const other = aed(netAt(bp => bp !== 500 && bp !== 0));
     return { id: invoice.id, number: invoice.number, kind: invoice.kind, issue_date: invoice.issue_date, company: invoice.company_name,
       customer_trn: snapshot.company?.trn || null, currency: invoice.currency, net_cents: sign * totals.net_cents, vat_cents: sign * totals.tax_cents,
-      total_cents: sign * totals.total_cents, net_aed_fils: Math.round(sign * totals.net_cents * rate), vat_aed_fils: Math.round(sign * totals.tax_cents * rate),
+      total_cents: sign * totals.total_cents, net_aed_fils: aed(totals.net_cents), vat_aed_fils: aed(totals.tax_cents),
+      standard_rated_net_aed_fils: standard, other_rated_net_aed_fils: other, zero_rated_net_aed_fils: aed(totals.net_cents) - standard - other,
       rates: totals.rates.map(item => item.tax_bp) };
   });
   const sum = key => rows.reduce((total, row) => total + row[key], 0);
   return { from: start, to: end, rows, totals: { net_aed_fils: sum('net_aed_fils'), vat_aed_fils: sum('vat_aed_fils'),
-    standard_rated_net_aed_fils: rows.filter(row => row.rates.includes(500)).reduce((total, row) => total + row.net_aed_fils, 0),
-    zero_rated_net_aed_fils: rows.filter(row => !row.rates.length).reduce((total, row) => total + row.net_aed_fils, 0) } };
+    standard_rated_net_aed_fils: sum('standard_rated_net_aed_fils'), other_rated_net_aed_fils: sum('other_rated_net_aed_fils'),
+    zero_rated_net_aed_fils: sum('zero_rated_net_aed_fils') } };
 }
 
 export function vatCsv(report) {
@@ -559,9 +565,10 @@ export function vatCsv(report) {
     if (/^[=+\-@\t\r]/.test(text) && !/^-\d+(\.\d+)?$/.test(text)) text = `'${text}`;
     return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
   };
-  const header = ['number', 'type', 'issue_date', 'customer', 'customer_trn', 'currency', 'net', 'vat', 'total', 'net_aed', 'vat_aed'];
+  const header = ['number', 'type', 'issue_date', 'customer', 'customer_trn', 'currency', 'net', 'vat', 'total', 'net_aed', 'vat_aed', 'net_aed_at_5', 'net_aed_zero_or_no_vat', 'net_aed_other_rates'];
   const rows = report.rows.map(row => [row.number, row.kind, row.issue_date, row.company, row.customer_trn, row.currency, (row.net_cents / 100).toFixed(2),
-    (row.vat_cents / 100).toFixed(2), (row.total_cents / 100).toFixed(2), (row.net_aed_fils / 100).toFixed(2), (row.vat_aed_fils / 100).toFixed(2)]);
+    (row.vat_cents / 100).toFixed(2), (row.total_cents / 100).toFixed(2), (row.net_aed_fils / 100).toFixed(2), (row.vat_aed_fils / 100).toFixed(2),
+    ...[row.standard_rated_net_aed_fils, row.zero_rated_net_aed_fils, row.other_rated_net_aed_fils].map(fils => (fils / 100).toFixed(2))]);
   return `\ufeff${[header, ...rows].map(row => row.map(cell).join(',')).join('\r\n')}\r\n`;
 }
 

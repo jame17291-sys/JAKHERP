@@ -603,6 +603,8 @@ const MIGRATIONS = [
   ALTER TABLE subscriptions ADD COLUMN amc_hours INTEGER;
   ALTER TABLE subscriptions ADD COLUMN next_price_cents INTEGER;
   ALTER TABLE subscriptions ADD COLUMN renewal_mailed_for TEXT;
+  ALTER TABLE subscriptions ADD COLUMN period_high_cents INTEGER;
+  ALTER TABLE subscriptions ADD COLUMN period_high_until TEXT;
   CREATE TABLE milestones (
     id INTEGER PRIMARY KEY,
     subscription_id INTEGER NOT NULL REFERENCES subscriptions(id) ON DELETE CASCADE,

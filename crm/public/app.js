@@ -56,13 +56,18 @@ function packPricing(name, data, form, { auto, users = 'users', price = 'price_c
   const help = form.querySelector(`[data-field="${price}"] .help`);
   if (help) help.textContent = packHint(count, code, data[price] ?? null, auto);
 }
-/** Changing users keeps the saved price per user; the hint says what the pack would be. */
+/** Changing users: a customer on the website's packs moves with them (the server does the same); an agreed price stays. */
+const onPacks = sub => Boolean(packOf(sub.users, sub.price_cents, sub.currency)) || sub.price_cents === listRate(sub.currency);
 function usersHint(sub, users) {
-  const keep = `The price stays ${money(sub.price_cents, sub.currency, { exact: true })} per user unless you change it with Edit.`;
+  const exact = cents => money(cents, sub.currency, { exact: true });
   const terms = packTerms(users, sub.currency);
-  if (!terms) return keep;
-  if (terms.contact) return `${keep} More than ${PACK_MAX_USERS} users is priced on request.`;
-  return `${keep} The user pack for ${users}: ${packName(terms.pack)}, ${terms.users} users at ${money(terms.price_cents, sub.currency, { exact: true })} per user (${money(terms.monthly_cents, sub.currency)} a month).`;
+  const now = `Now ${exact(sub.users * sub.price_cents)} a month.`;
+  if (terms?.contact) return `More than ${PACK_MAX_USERS} users is priced on request: enter the agreed price per user. ${now}`;
+  if (!terms) return now;
+  const pack = `${packName(terms.pack)}, ${terms.users} users at ${exact(terms.price_cents)}, ${exact(terms.monthly_cents)} a month`;
+  if (onPacks(sub)) return `As on the website: ${pack}${terms.users > users ? ` (${users} users would cost more)` : ''}. ${now}`;
+  const total = users * sub.price_cents;
+  return `The agreed price stays ${exact(sub.price_cents)} per user, ${exact(total)} a month, unless you enter another. The website's price for ${users}: ${pack}.${total > terms.monthly_cents ? ' The agreed price is higher than that.' : ''} ${now}`;
 }
 const packLabel = (users, priceCents, currency) => {
   const pack = packOf(users, priceCents, currency);
@@ -928,6 +933,11 @@ function aiConnections(sub) {
   return sub.mcp_status === 'active' ? `Closed: the last day, ${fmtDate(sub.mcp_valid_until)}, has passed` : 'Closed (the subscription is not active)';
 }
 
+/** The website promises the cheaper pack total, so a price above it is pointed out. */
+function abovePack(sub) {
+  const terms = packTerms(sub.users, sub.currency);
+  return terms && !terms.contact && sub.users * sub.price_cents > terms.monthly_cents ? html`<p class="notice">${money(sub.users * sub.price_cents, sub.currency, { exact: true })} a month is more than the website's price for ${sub.users} users: ${packName(terms.pack)}, ${money(terms.monthly_cents, sub.currency, { exact: true })}.</p>` : '';
+}
 const hoursOf = minutes => Math.round((minutes / 60) * 100) / 100;
 function lifecycleCards(c) {
   const sub = c.subscription;
@@ -972,7 +982,7 @@ function lifecycleCards(c) {
       ['Contracted', sub.users], ['Last count', life.latest_usage ? `${life.latest_usage.active_users} active on ${fmtDate(life.latest_usage.date)}${life.latest_usage.source === 'automatic' ? ' (automatic)' : ''}` : 'Not recorded yet'],
       ['Automatic count', sub.usage_connected ? (sub.usage_error ? html`<span class="danger-text">${sub.usage_error}</span>` : sub.usage_checked_at ? `Daily; last checked ${ago(sub.usage_checked_at)}` : 'Connected; not checked yet') : 'Not connected'],
       ['AI connections', aiConnections(sub)]])}
-      ${life.over_contract ? html`<p class="notice">${life.latest_usage.active_users - sub.users} more active users than contracted. Change the users to invoice them pro rata, or agree it with the customer.</p>` : ''}
+      ${abovePack(sub)}${life.over_contract ? html`<p class="notice">${life.latest_usage.active_users - sub.users} more active users than contracted. Change the users to invoice them pro rata, or agree it with the customer.</p>` : ''}
       <div class="row-actions"><button class="button" data-action="customer-usage">Record the user count</button><button class="button button-primary" data-action="customer-users">Change users</button></div>
       <div class="row-actions">${sub.usage_connected ? html`<button class="button button-quiet" data-action="usage-check">Check now</button><button class="button button-quiet" data-action="usage-connect">New key</button>
         <button class="button button-quiet" data-action="usage-disconnect">Disconnect</button>` : html`<button class="button button-quiet" data-action="usage-connect">Connect automatic counts</button>`}</div>
@@ -1137,11 +1147,12 @@ async function vatTab(params) {
     <div class="kpis kpis-small">${kpi('#/billing?tab=vat', 'Output VAT', aed(report.totals.vat_aed_fils), 'issued invoices less credit notes')}
       ${kpi('#/billing?tab=vat', 'Standard-rated supplies', aed(report.totals.standard_rated_net_aed_fils), 'net, at 5%')}
       ${kpi('#/billing?tab=vat', 'Zero-rated or no VAT', aed(report.totals.zero_rated_net_aed_fils), 'net')}
+      ${report.totals.other_rated_net_aed_fils ? kpi('#/billing?tab=vat', 'At another rate', aed(report.totals.other_rated_net_aed_fils), 'net, check the rate on these lines') : ''}
       ${kpi('#/billing?tab=vat', 'Documents', report.rows.length, `${fmtDate(from)} – ${fmtDate(to)}`)}</div>
-    ${report.rows.length ? html`<div class="table-wrap"><table class="table"><thead><tr><th>Number</th><th>Date</th><th>Customer</th><th>TRN</th><th class="num">Net</th><th class="num">VAT</th><th class="num">Net (AED)</th><th class="num">VAT (AED)</th></tr></thead>
+    ${report.rows.length ? html`<div class="table-wrap"><table class="table"><thead><tr><th>Number</th><th>Date</th><th>Customer</th><th>TRN</th><th class="num">Net</th><th class="num">VAT</th><th class="num">Net (AED)</th><th class="num">of it at 5% (AED)</th><th class="num">VAT (AED)</th></tr></thead>
       <tbody>${report.rows.map(row => html`<tr data-href="#/invoices/${row.id}"><td class="nowrap"><strong>${row.number}</strong></td><td class="nowrap">${fmtDate(row.issue_date)}</td><td dir="auto">${row.company}</td>
         <td dir="ltr">${row.customer_trn || ''}</td><td class="num">${money(row.net_cents, row.currency, { exact: true })}</td><td class="num">${money(row.vat_cents, row.currency, { exact: true })}</td>
-        <td class="num">${aed(row.net_aed_fils)}</td><td class="num">${aed(row.vat_aed_fils)}</td></tr>`)}</tbody></table></div>` : empty('No issued invoices in this period', 'Choose another period.')}
+        <td class="num">${aed(row.net_aed_fils)}</td><td class="num">${aed(row.standard_rated_net_aed_fils)}</td><td class="num">${aed(row.vat_aed_fils)}</td></tr>`)}</tbody></table></div>` : empty('No issued invoices in this period', 'Choose another period.')}
     <p class="footnote">USD amounts are converted to AED at 3.6725. This summary is for your accountant to check and file; it is not a VAT return.</p>`;
 }
 const INVOICE_FILTERS = [['open', 'Unpaid'], ['overdue', 'Overdue'], ['draft', 'Drafts'], ['paid', 'Paid'], ['all', 'All']];
@@ -2583,15 +2594,17 @@ ${state.settings.legal_name}` });
     rerender();
   },
   'customer-users': () => openForm({
-    title: 'Change users', intro: 'An increase within a period that is already invoiced gets a pro rata invoice draft for the rest of that period. The agreement lets the customer reduce users from the next renewal.',
+    title: 'Change users', intro: 'An increase within a period that is already invoiced gets a pro rata invoice draft for the rest of that period. Customers reduce users from the next renewal, so make that change on its first day.',
     values: { users: current.subscription.users, effective_date: todayUae() },
     fields: [{ name: 'users', label: 'Users in total', type: 'number', required: true, min: 1, max: 100000, help: usersHint(current.subscription, current.subscription.users) },
-      { name: 'effective_date', label: 'From', type: 'date', required: true }],
+      { name: 'effective_date', label: 'From', type: 'date', required: true },
+      { name: 'price_cents', label: `Agreed price per user per month (${current.subscription.currency})`, type: 'money', help: 'Leave empty for the price shown above.' }],
     onChange: (name, data, form) => { if (name === 'users') form.querySelector('[data-field="users"] .help').textContent = usersHint(current.subscription, data.users); },
     submitLabel: 'Change',
     onSubmit: async values => {
       const result = await api('POST', `/api/customers/${current.subscription.id}/users`, { ...values, version: current.subscription.version });
-      if (result.invoiceId) { toast('Users changed; a pro rata invoice is drafted.'); go(`#/invoices/${result.invoiceId}`); } else { toast('Users changed.'); rerender(); }
+      const also = `${result.price_withdrawn ? ' The price announced for the renewal is withdrawn: announce it again if it still applies.' : ''}${result.stale_drafts.length ? ' An invoice draft still has the earlier users: delete it and make it again.' : ''}`;
+      if (result.invoiceId) { toast(`Users changed; a pro rata invoice is drafted.${also}`); go(`#/invoices/${result.invoiceId}`); } else { toast(`Users changed.${also}`); rerender(); }
     },
   }),
   import: () => {
