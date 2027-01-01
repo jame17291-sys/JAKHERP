@@ -26,6 +26,7 @@ HEADINGS = {
 }
 _ORDER = [(heading, key) for key, headings in HEADINGS.items() for heading in headings]
 _NUMBER = re.compile(r'^[+-]?\d+(?:\.\d+)?$')
+_DECIMAL = re.compile(r'^[+-]?(\d+|\d{1,3}(\.\d{3})+),\d+$')
 MOST = 20000
 
 
@@ -62,7 +63,11 @@ def rows_of_csv(raw):
             continue
     sample = '\n'.join(text.splitlines()[:30])
     mark = max(';,\t', key=sample.count)
-    return list(csv.reader(io.StringIO(text), delimiter=mark))
+    rows = list(csv.reader(io.StringIO(text), delimiter=mark))
+    if mark == ';':
+        # Computers that separate columns with a semicolon write 7,123 for seven and a bit, never for seven thousand.
+        rows = [[re.sub(r'[.,]', lambda sign: '.' if sign[0] == ',' else '', cell) if _DECIMAL.match(cell.strip()) else cell for cell in row] for row in rows]
+    return rows
 
 
 def rows_of_xlsx(raw):
@@ -94,7 +99,7 @@ def heading_row(rows):
     return None, {}
 
 
-def read(rows):
+def read(rows, marks=True):
     """{assembly mark: {quantity, name, phase, parts: [{mark, profile, grade, length, width, quantity, weight, row}]}}
 
     Quantities of parts are for one assembly. A list without assemblies gives every part an assembly of its own name."""
@@ -135,7 +140,8 @@ def read(rows):
             continue
         if assembly:
             fresh = assembly not in found
-            current = found.setdefault(assembly, dict(quantity=several, name=text(row, 'name'), phase=text(row, 'phase'), parts=[]))
+            current = found.setdefault(assembly, dict(quantity=several, name=text(row, 'name'), phase=text(row, 'phase'), parts=[],
+                                                      uncounted='part' in columns and 'assembly_quantity' not in columns))
             if fresh and 'part' not in columns:
                 # A list of single members: the quantity counts members, and each is one part.
                 current['quantity'], quantity = quantity, 1
@@ -146,6 +152,8 @@ def read(rows):
             if current['parts']:
                 raise Problem('twice', place, part)
             current['quantity'], quantity = quantity, 1
+        if marks and '(?)' in assembly + part:
+            raise Problem('unsure', place, assembly or part)
         if not profile:
             raise Problem('profile', place, part or assembly)
         line = dict(mark=part or assembly, profile=sections.normalise(profile), grade=text(row, 'grade'), length=number(cell(row, 'length'), place),

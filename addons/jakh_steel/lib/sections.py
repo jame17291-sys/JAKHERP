@@ -50,14 +50,18 @@ CHANNELS = {
     'UPN80': (80, 45, 6, 8, 8.64), 'UPN100': (100, 50, 6, 8.5, 10.6), 'UPN120': (120, 55, 7, 9, 13.4), 'UPN140': (140, 60, 7, 10, 16.0),
     'UPN160': (160, 65, 7.5, 10.5, 18.8), 'UPN180': (180, 70, 8, 11, 22.0), 'UPN200': (200, 75, 8.5, 11.5, 25.3), 'UPN220': (220, 80, 9, 12.5, 29.4),
     'UPN240': (240, 85, 9.5, 13, 33.2), 'UPN260': (260, 90, 10, 14, 37.9), 'UPN280': (280, 95, 10, 15, 41.8), 'UPN300': (300, 100, 10, 16, 46.2),
+    'UPE80': (80, 50, 4, 7, 7.9), 'UPE100': (100, 55, 4.5, 7.5, 9.82), 'UPE120': (120, 60, 5, 8, 12.1), 'UPE140': (140, 65, 5, 9, 14.5),
+    'UPE160': (160, 70, 5.5, 9.5, 17.0), 'UPE180': (180, 75, 5.5, 10.5, 19.7), 'UPE200': (200, 80, 6, 11, 22.8), 'UPE220': (220, 85, 6.5, 12, 26.6),
+    'UPE240': (240, 90, 7, 12.5, 30.2), 'UPE270': (270, 95, 7.5, 13.5, 35.2), 'UPE300': (300, 100, 9.5, 15, 44.4), 'UPE330': (330, 105, 11, 16, 53.2),
+    'UPE360': (360, 110, 12, 17, 61.2), 'UPE400': (400, 115, 13.5, 18, 72.2),
 }
 # Families whose name ends with the weight of one metre, as in UB254*102*28, W310*28.3 and PFC200*90*30.
 WEIGHED = ('UB', 'UC', 'UBP', 'W', 'HP', 'PFC', 'WB', 'WC')
 POUND_FOOT = 1.48816  # kg for one metre, in one pound for one foot
-PLATES = ('PLT', 'PL', 'FLT', 'FPL', 'FL', 'BL', 'FB')
+PLATES = ('PLATE', 'PLT', 'PL', 'FLT', 'FPL', 'FL', 'BL', 'FB', 'STRIP')
 BOXES = ('RHS', 'SHS', 'CFRHS', 'CFSHS', 'HFRHS', 'HFSHS', 'TUBE')
-PIPES = ('CHS', 'CFCHS', 'HFCHS', 'PIPE', 'PIP')
-ROUNDS = ('ROD', 'RND', 'RD', 'RB')
+PIPES = ('CHS', 'CFCHS', 'HFCHS', 'PIPE', 'PIP', 'ROR', 'RO')
+ROUNDS = ('ROD', 'RND', 'RD', 'RB', 'D')
 _SPLIT = re.compile(r'^([A-Z]+)([\d.*]+)([A-Z]*)$')
 
 
@@ -65,7 +69,9 @@ def normalise(name):
     """One spelling: 'HE 200 A' and 'hea200' are HEA200, '406x178x60 UB' is UB406*178*60."""
     text = re.sub(r'\s+', '', str(name or '').upper()).replace('×', '*').replace(',', '.')
     text = re.sub(r'(?<=\d)X(?=\d)', '*', text.rsplit(':', 1)[-1])
+    text = re.sub(r'\d+\.\d+', lambda size: '%g' % float(size[0]), text)  # SHS90*90*5.0 is SHS90*90*5.
     text = re.sub(r'^UNP(?=\d)', 'UPN', text)
+    text = re.sub(r'^Ø(?=[\d.]+\*)', 'CHS', text).replace('Ø', 'D')
     found = re.match(r'^(\d+)(UB|UC|WB|WC|PFC)([\d.]+)$', text)
     if found:
         text = '%s%s*%s' % (found[2], found[1], found[3])
@@ -143,7 +149,8 @@ def metre_weight(name):
     if text in CHANNELS:
         return CHANNELS[text][4]
     letters, size = parts(text)
-    if letters in WEIGHED and len(size) > 1:
+    # PFC250*90 gives a width where PFC200*90*30 gives a weight.
+    if letters in WEIGHED and len(size) > (2 if letters == 'PFC' else 1):
         # American names give the height in inches and pounds for one foot (W21X44); metric ones millimetres and kilograms (W310X28.3).
         return round(size[-1] * (POUND_FOOT if letters in ('W', 'HP') and size[0] <= 44 else 1), 3)
     return round(area_and_surface(text)[0] * DENSITY / 1e6, 3)

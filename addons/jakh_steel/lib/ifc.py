@@ -12,7 +12,7 @@ from . import sections
 MOST_BYTES = 30 * 1024 * 1024
 MOST_PARTS = 20000
 MOST_FACES = 3000  # of one part; a part with more is shown as its box
-OTHER = re.compile(r'concrete|cast.in.place|precast|timber|wood|masonry|brick|glass|خرسان|خشب|زجاج', re.I)  # not made in a steel workshop
+OTHER = re.compile(r'concrete|cast.in.place|precast|timber|wood|masonry|brick|glass?\b|elastomer|neoprene|grout|beton|béton|holz|خرسان|خشب|زجاج', re.I)  # not made in a steel workshop
 PARTS = ('IFCBEAM', 'IFCBEAMSTANDARDCASE', 'IFCCOLUMN', 'IFCCOLUMNSTANDARDCASE', 'IFCMEMBER', 'IFCMEMBERSTANDARDCASE', 'IFCPLATE', 'IFCPLATESTANDARDCASE',
          'IFCBUILDINGELEMENTPROXY', 'IFCDISCRETEACCESSORY', 'IFCRAILING', 'IFCSTAIRFLIGHT')
 MARKS = {
@@ -21,6 +21,7 @@ MARKS = {
     'part': ('partmark', 'partposition', 'partpositioncode', 'partpos', 'positionnumber', 'reference'),
     'phase': ('phase', 'phasenumber', 'phasename'),
 }
+UNSURE = '(?)'  # Tekla writes B12(?) when the model changed after its last numbering.
 _LINE = re.compile(r"#(\d+)\s*=\s*([A-Za-z0-9_]+)\s*\(((?:[^';]|'(?:[^']|'')*')*)\)\s*;")
 _TOKEN = re.compile(r"\s*(?:'((?:[^']|'')*)'|#(\d+)|\.([A-Za-z0-9_]+)\.|([+-]?\d+\.?\d*(?:[eE][+-]?\d+)?)|([A-Za-z_][A-Za-z0-9_]*)\s*\(|(\()|(\))|(,)|(\$|\*))")
 
@@ -518,9 +519,10 @@ def read(raw):
         members = [part for part in members if part in wanted]
         mark = _named(facts.get(whole, {}), 'assembly') or next(filter(None, (_named(facts.get(p, {}), 'assembly') for p in members)), '')
         tag = model.get(whole, 7)
-        if not mark and tag and not re.match(r'^(ID)?[0-9A-Fa-f-]{20,}$', str(tag)):
+        # The tag may hold the mark. It may also hold an id, or the material when somebody set the export up that way.
+        if not mark and re.search(r'\d', str(tag or '')) and not re.match(r'^(ID)?[0-9A-Fa-f-]{20,}$', str(tag)) and tag not in [grades.get(p) for p in members]:
             mark = str(tag).strip()
-        if not mark:
+        if not mark or UNSURE in mark:
             unnamed += 1
         rows = []
         for part in members:
@@ -537,5 +539,10 @@ def read(raw):
                 mark=_named(own, 'part') or mark, profile=profile, grade=grades.get(part, ''), length=round(length, 1), width=wide,
                 weight=next((own[name] for name in ('weight', 'netweight', 'grossweight') if isinstance(own.get(name), float)), 0.0),
                 guid=str(model.get(part, 0) or ''), points=points, faces=faces))
-        pieces.append(dict(guid=str(model.get(whole, 0) or ''), mark=mark, name=str(model.get(whole, 2) or ''), phase=_named(facts.get(whole, {}), 'phase'), parts=rows))
-    return dict(pieces=pieces, unread=unread, unnamed=unnamed)
+        name = str(model.get(whole, 2) or '').strip()
+        if re.match(r'(?i)^(steel )?assembly$', name):
+            # Tekla names every assembly so. The name of its heaviest part says what it is.
+            name = str(model.get(max(zip(members, rows), key=lambda pair: pair[1]['weight'] or pair[1]['length'])[0], 2) or name).strip()
+        pieces.append(dict(guid=str(model.get(whole, 0) or ''), mark=mark, name=name, phase=_named(facts.get(whole, {}), 'phase'), parts=rows))
+    # Loose parts without any assembly come from an export that left the assemblies out.
+    return dict(pieces=pieces, unread=unread, unnamed=unnamed, loose=not any(model.kind(whole) == 'IFCELEMENTASSEMBLY' for whole in groups))

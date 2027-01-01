@@ -40,7 +40,7 @@ class Piece(models.Model):
     release_id = fields.Many2one(related='mark_id.release_id', store=True, string='Fabrication release')
     lot_id = fields.Many2one('stock.lot', string='Finished lot', check_company=True, ondelete='restrict', index='btree_not_null',
                              help='The lot number of the production order that made this piece. Its mill certificates follow from it.')
-    lot_choice_ids = fields.Many2many('stock.lot', compute='_compute_lot_choices', string='Lots to choose from')
+    lot_choice_ids = fields.Many2many('stock.lot', compute='_compute_lot_choices', compute_sudo=True, string='Lots to choose from')
     step_ids = fields.One2many('jakh.steel.step', 'piece_id', string='History', readonly=True)
     load_line_ids = fields.One2many('jakh.steel.load.line', 'piece_id', string='Truck loading lists', readonly=True)
     _once = models.Constraint('UNIQUE(mark_id, number)', 'This piece number is used already.')
@@ -53,8 +53,7 @@ class Piece(models.Model):
     @api.depends('release_id')
     def _compute_lot_choices(self):
         for row in self:
-            release = row.sudo().release_id
-            row.lot_choice_ids = release._batch_lots() if release else False
+            row.lot_choice_ids = row.release_id._batch_lots() if row.release_id else False
 
     @api.model_create_multi
     def create(self, vals_list):

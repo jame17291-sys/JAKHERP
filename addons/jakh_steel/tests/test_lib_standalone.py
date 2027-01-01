@@ -24,19 +24,19 @@ samples = load(ADDON / 'tests' / 'samples.py', 'jakh_steel_samples')
 class TestSections(unittest.TestCase):
     def test_one_spelling(self):
         for text, name in (('HE 200 A', 'HEA200'), ('hea 200', 'HEA200'), ('406x178x60 UKB', 'UB406*178*60'), ('UKC203x203x46', 'UC203*203*46'), ('PL 10 x 200', 'PL10*200'),
-                           ('UNP200', 'UPN200'), ('200UB25.4', 'UB200*25.4'), ('M_Beams:W310X28.3', 'W310*28.3'), ('SHS100×100×6,3', 'SHS100*100*6.3'), (None, '')):
+                           ('UNP200', 'UPN200'), ('200UB25.4', 'UB200*25.4'), ('SHS90*90*5.0', 'SHS90*90*5'), ('Ø320*10', 'CHS320*10'), ('Ø20', 'D20'), ('M_Beams:W310X28.3', 'W310*28.3'), ('SHS100×100×6,3', 'SHS100*100*6.3'), (None, '')):
             self.assertEqual(sections.normalise(text), name)
 
     def test_the_table_agrees_with_its_own_sizes(self):
-        """Every published weight is the area of the section times the density of steel, within one percent."""
+        """Every published weight is the area of the section times the density of steel, within one percent, and five for channels."""
         for name, row in sections.ROLLED.items():
             self.assertAlmostEqual(sections.area_and_surface(name)[0] * sections.DENSITY / 1e6 / row[5], 1, delta=.01, msg=name)
         for name, row in sections.CHANNELS.items():
-            self.assertAlmostEqual(sections.area_and_surface(name)[0] * sections.DENSITY / 1e6 / row[4], 1, delta=.03, msg=name)
+            self.assertAlmostEqual(sections.area_and_surface(name)[0] * sections.DENSITY / 1e6 / row[4], 1, delta=.045, msg=name)  # Their round inside corners are left out.
 
     def test_weights(self):
         for name, weight in (('IPE300', 42.2), ('PL10*200', 15.7), ('PL200*10', 15.7), ('CHS168.3*6.3', 25.17), ('RD20', 2.466), ('L100*100*10', 14.915), ('W21X44', 65.479),
-                             ('W310X28.3', 28.3), ('UB254*102*28', 28), ('UPN200', 25.3), ('ZS175*1.5', 0), ('', 0), ('PL12', 0)):
+                             ('W310X28.3', 28.3), ('UB254*102*28', 28), ('UPN200', 25.3), ('UPE140', 14.5), ('PLATE10*85', 6.673), ('ROR57*5', 6.412), ('PFC200*90*30', 30), ('PFC250*90', 0), ('ZS175*1.5', 0), ('', 0), ('PL12', 0)):
             self.assertAlmostEqual(sections.metre_weight(name), weight, 2, msg=name)
         self.assertAlmostEqual(sections.metre_weight('SHS100*6'), 17.0, 0)
         self.assertAlmostEqual(sections.piece_weight('PL12', 500, 300), 14.13, 2)
@@ -76,6 +76,18 @@ class TestTables(unittest.TestCase):
         for head in ('Mark', 'Part'):
             found = self.read('%s,Qty,Profile,Length\nB1,3,IPE300,5500\nB2,1,IPE300,4000\n' % head)
             self.assertEqual([(mark, row['quantity'], row['parts'][0]['quantity']) for mark, row in found.items()], [('B1', 3, 1), ('B2', 1, 1)])
+
+    def test_a_report_of_the_drawing_program(self):
+        """Lines above the heading, decimal commas, quantities for the whole project and marks that are out of date."""
+        head = 'REPORT\r\nProject:;Made-up;\r\n\r\nPHASE;ASSEMBLY_POS;PART_POS;QTY;NAME;PROFILE;MATERIAL;LENGTH;WEIGHT\r\n'
+        found = self.read(head + '1;B1;1101;18;RAFTER;IPE400;S355;11.905;789,3\r\n1;B1;1102;36;PLATE;PL10*150;S235;200;2,125\r\n\r\nTOTAL;;;54;;;;;\r\n')
+        self.assertEqual([(part['length'], part['weight']) for part in found['B1']['parts']], [(11.905, 789.3), (200, 2.125)])
+        self.assertTrue(found['B1']['uncounted'])
+        stale = head + '1;B1(?);1101;18;RAFTER;IPE400;S355;11905;789,3\r\n'
+        with self.assertRaises(table.Problem) as caught:
+            self.read(stale)
+        self.assertEqual(caught.exception.args, ('unsure', 5, 'B1(?)'))
+        self.assertEqual(len(table.read(table.rows_of_csv(stale.encode()), marks=False)), 1)
 
     def test_arabic_headings_in_an_old_encoding(self):
         text = 'رقم التجميعة;رقم القطعة;الكمية;المقطع;الطول\nB1;p1;1;IPE300;5500\n'
@@ -125,6 +137,9 @@ class TestModels(unittest.TestCase):
     def test_metres_and_missing_marks(self):
         self.assertEqual(ifc.Model(samples.Ifc('$').text()).scale, 1000)
         self.assertEqual(ifc.read(samples.model(marks=False))['unnamed'], 3)
+        stale = samples.model().replace(b"'C1'", b"'C1(?)'")  # Changed after the last numbering.
+        found = ifc.read(stale)
+        self.assertEqual((found['unnamed'], found['loose']), (1, False))
 
     def test_refusals(self):
         for raw, reason in ((b'PK', 'start'), (b'ISO-10303-21;\nDATA;\n', 'empty'), (samples.Ifc().text(), 'nothing')):

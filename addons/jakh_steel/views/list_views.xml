@@ -30,7 +30,7 @@
               <field name="project_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="revision" readonly="state != 'draft'" placeholder="For example: R2"/>
               <field name="replaces_id" readonly="state != 'draft'" options="{'no_create': True}"/>
               <field name="source" filename="source_name" readonly="state != 'draft'" options="{'accepted_file_extensions': '.xlsx,.csv,.txt,.ifc'}"/><field name="source_name" invisible="1"/>
-              <field name="model_file" filename="model_name" invisible="not mark_count or state not in ('draft', 'issued')" options="{'accepted_file_extensions': '.ifc'}"/><field name="model_name" invisible="1"/>
+              <field name="model_file" filename="model_name" invisible="not mark_count or state not in ('draft', 'issued')" options="{'accepted_file_extensions': '.ifc'}" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/><field name="model_name" invisible="1"/>
               <button name="action_read_model" type="object" string="Take the 3D picture from this model" class="btn-secondary" colspan="2" invisible="not model_file or not mark_count" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>
               <field name="company_id" groups="base.group_multi_company" readonly="id"/>
             </group>

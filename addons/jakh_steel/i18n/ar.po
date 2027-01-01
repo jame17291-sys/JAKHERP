@@ -137,8 +137,8 @@ msgstr "اجتازت القطعة %s الجودة مع دفعتها. تبقى ا
 #. module: jakh_steel
 #. odoo-python
 #: code:addons/jakh_steel/models/parts_list.py:0
-msgid "%s pieces in the model have no assembly mark. Number the model in the drawing program, then export it again."
-msgstr "%s من القطع في النموذج بلا علامة تجميعة. رقّم النموذج في برنامج الرسم ثم صدّره مرة أخرى."
+msgid "%s pieces in the model have no assembly mark, or one that is out of date. Number the model in the drawing program, then export it again."
+msgstr "%s من القطع في النموذج بلا علامة تجميعة أو علامتها قديمة. رقّم النموذج في برنامج الرسم ثم صدّره مرة أخرى."
 
 #. module: jakh_steel
 #. odoo-python
@@ -1877,6 +1877,12 @@ msgstr "السطر %(row)s: العلامة %(value)s مكررة في القائ�
 #. module: jakh_steel
 #. odoo-python
 #: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Row %(row)s: mark %(value)s is out of date. Number the model again, then export the list."
+msgstr "السطر %(row)s: العلامة %(value)s قديمة. رقّم النموذج من جديد ثم صدّر القائمة."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
 msgid "Row %(row)s: part %(value)s has no length."
 msgstr "السطر %(row)s: القطعة %(value)s بلا طول."
 
@@ -2455,6 +2461,12 @@ msgstr "لا يستطيع هذا الجهاز عرض الصور ثلاثية ا�
 #. module: jakh_steel
 #. odoo-python
 #: code:addons/jakh_steel/models/parts_list.py:0
+msgid "This file does not say how many pieces each assembly has, so each counts as one. If its quantities are for the whole project, add a column \"Assembly quantity\" with quantities for one assembly, or read an IFC file."
+msgstr "لا يذكر هذا الملف عدد القطع من كل تجميعة، لذلك تُحسب كل تجميعة قطعة واحدة. إذا كانت كمياته للمشروع كله فأضف عموداً باسم «عدد التجميعات» واجعل الكميات لتجميعة واحدة، أو اقرأ ملف IFC."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
 msgid "This file has too many rows. Export the project in parts."
 msgstr "في هذا الملف أسطر كثيرة جداً. صدّر المشروع على أجزاء."
 
@@ -2499,6 +2511,12 @@ msgstr "هذه العلامة ليست في قائمة القطع"
 #: code:addons/jakh_steel/models/parts_list.py:0
 msgid "This model has too many parts. Export it in parts."
 msgstr "في هذا النموذج قطع كثيرة جداً. صدّره على أجزاء."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "This model holds loose parts and no assemblies. Number the model in the drawing program, then export it again with its assemblies."
+msgstr "يحتوي هذا النموذج على قطع منفردة بلا تجميعات. رقّم النموذج في برنامج الرسم ثم صدّره مرة أخرى مع تجميعاته."
 
 #. module: jakh_steel
 #: model:ir.model.constraint,message:jakh_steel.constraint_jakh_steel_machine_file_once

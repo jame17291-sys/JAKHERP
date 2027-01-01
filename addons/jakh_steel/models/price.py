@@ -151,7 +151,7 @@ class Takeoff(models.Model):
         self.estimate_id._ensure_mutable()
         if not self.source:
             raise UserError(_('Choose the file from the drawing office first.'))
-        found = self.env['jakh.steel.list']._read_source(self.source.content)[0]
+        found = self.env['jakh.steel.list']._read_source(self.source.content, marks=False)[0]
         Section = self.env['jakh.steel.section']
         book, groups = Section._book(self.company_id), defaultdict(lambda: [0, 0.0])
         for assembly in found.values():

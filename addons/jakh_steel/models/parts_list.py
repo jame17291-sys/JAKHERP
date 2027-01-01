@@ -156,6 +156,7 @@ class PartsList(models.Model):
             'profile': _('Row %(row)s: part %(value)s has no profile.'),
             'length': _('Row %(row)s: part %(value)s has no length.'),
             'twice': _('Row %(row)s: mark %(value)s is in the list twice.'),
+            'unsure': _('Row %(row)s: mark %(value)s is out of date. Number the model again, then export the list.'),
             'empty': _('Assembly %(value)s has no parts.'),
             'nothing': _('The file holds no steel part.'),
             'big': _('This file is too large. Export the project in parts.'),
@@ -176,24 +177,24 @@ class PartsList(models.Model):
         return True
 
     @api.model
-    def _read_source(self, raw):
-        """({mark: assembly}, packed shapes or None, [notes]) of an Excel, CSV or IFC file."""
+    def _read_source(self, raw, marks=True):
+        """({mark: assembly}, packed shapes or None, [notes]) of an Excel, CSV or IFC file. Before a tender is won, its model has no marks yet."""
         if len(raw) > ifc.MOST_BYTES:
             raise UserError(self._reasons()['big'])
         notes, shapes = [], None
         try:
             if raw[:200].lstrip(b'\xef\xbb\xbf \r\n').startswith(b'ISO-10303-21'):
-                found, shapes = self._from_model(ifc.read(raw), notes)
+                found, shapes = self._from_model(ifc.read(raw), notes, marks)
             elif raw[:4] == b'PK\x03\x04':
                 try:
                     rows = table.rows_of_xlsx(raw)
                 except (KeyError, OSError, ValueError, zipfile.BadZipFile) as error:
                     raise ifc.NotReadable('start') from error
-                found = table.read(rows)
+                found = table.read(rows, marks)
             elif b'\0' in raw[:4000]:
                 raise ifc.NotReadable('start')
             else:
-                found = table.read(table.rows_of_csv(raw))
+                found = table.read(table.rows_of_csv(raw), marks)
         except table.Problem as problem:
             reason, row, value = problem.args
             raise UserError(self._reasons()[reason] % {'row': row, 'value': value}) from None
@@ -201,10 +202,14 @@ class PartsList(models.Model):
             raise UserError(self._reasons().get(problem.args[0], self._reasons()['text'])) from None
         return found, shapes, notes
 
-    def _from_model(self, model, notes):
+    def _from_model(self, model, notes, marks=True):
         """({mark: assembly} like a table gives, the packed shapes)"""
+        if not marks:
+            return {piece['guid']: dict(quantity=1, parts=[dict(part, quantity=1) for part in piece['parts']]) for piece in model['pieces']}, None
+        if model['unnamed'] and model['loose']:
+            raise UserError(_('This model holds loose parts and no assemblies. Number the model in the drawing program, then export it again with its assemblies.'))
         if model['unnamed']:
-            raise UserError(_('%s pieces in the model have no assembly mark. Number the model in the drawing program, then export it again.', model['unnamed']))
+            raise UserError(_('%s pieces in the model have no assembly mark, or one that is out of date. Number the model in the drawing program, then export it again.', model['unnamed']))
         found, pieces = {}, defaultdict(list)
         for piece in model['pieces']:
             pieces[piece['mark']].append(piece)
@@ -215,8 +220,7 @@ class PartsList(models.Model):
                 key = (part['mark'], part['profile'], part['grade'], part['length'], part['width'])
                 line = parts.setdefault(key, dict(part, quantity=0, row=0))
                 line['quantity'] += 1
-            counts = {len(piece['parts']) for piece in group}
-            if len(counts) > 1:
+            if len({tuple(sorted((part['profile'], part['grade']) for part in piece['parts'])) for piece in group}) > 1:
                 notes.append(_('Mark %s: the pieces with this mark do not all have the same parts. Number the model again.', mark))
             found[mark] = dict(quantity=len(group), name=first['name'], phase=first['phase'], parts=list(parts.values()))
         if model['unread']:
@@ -259,6 +263,8 @@ class PartsList(models.Model):
         work.env['jakh.steel.mark'].create(values)
         if differs:
             notes.append(_('The weight in the file differs from the section table for these parts: %s', ', '.join(differs[:20])))
+        if any(row.get('uncounted') for row in found.values()):
+            notes.append(_('This file does not say how many pieces each assembly has, so each counts as one. If its quantities are for the whole project, add a column "Assembly quantity" with quantities for one assembly, or read an IFC file.'))
         unknown = sorted({part.profile for part in work.part_ids if not part.weight})
         if unknown:
             notes.append(_('No weight is known for these sections. Enter it under Steel sections, then read the file again: %s', ', '.join(unknown)))

@@ -57,6 +57,15 @@ class TestPartsList(SteelCase):
             with self.assertRaisesRegex(UserError, words), self.cr.savepoint():
                 self.read_list(self.project, raw)
 
+    def test_what_drawing_programs_really_send(self):
+        found = self.read_list(self.project, b'Assembly,Part,Qty,Profile,Length\nB1,p1,18,IPE300,5500\n')
+        self.assertIn('each counts as one', found.notes)
+        loose = samples.model(marks=False).replace(b'IFCELEMENTASSEMBLY', b'IFCGROUPOFTHINGS')
+        for raw, word in ((loose, 'loose parts'), (samples.model().replace(b"'C1'", b"'C1(?)'"), 'out of date'),
+                          (b'Mark,Qty,Profile,Length\nB1(?),1,IPE300,5500\n', 'out of date')):
+            with self.assertRaisesRegex(UserError, word):
+                self.read_list(self.project, raw)
+
     def test_a_section_without_a_weight_waits(self):
         raw = b'Mark,Qty,Profile,Length\nZ1,1,ZS175*1.5,1000\n'
         found = self.read_list(self.project, raw)

@@ -68,6 +68,8 @@ class TestBatchPieces(SteelBatchCase):
         self.refuse(pieces.with_user(self.quality).action_pass, UserError)  # No lot yet.
         self.refuse(lambda: pieces.with_user(self.head).write({'lot_id': self.steel_heat.id}), UserError)
         pieces.with_user(self.head).write({'lot_id': self.beams.id})
+        pieces.invalidate_recordset()  # The drawing office opens the piece too, and reads no lots.
+        self.assertEqual(pieces[0].with_user(self.office).web_read({'lot_choice_ids': {}, 'lot_id': {'fields': {'display_name': {}}}})[0]['lot_id']['display_name'], 'BEAMS-1')
         self.refuse(pieces.with_user(self.quality).action_pass, UserError)  # Its inspection is open.
         self.accepted()
         self.decide(self.beams, 'pass', 'QC-1')

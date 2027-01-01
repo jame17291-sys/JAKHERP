@@ -6,7 +6,7 @@
   "purpose": {"en": "Bring every steel piece of a project in from the file of the drawing office, so that nobody types marks, sections and lengths. The same list then drives cutting, machine files, labels, trucks and the 3D picture.",
               "ar": "أدخل كل قطع الفولاذ في المشروع من ملف مكتب الرسم، فلا يكتب أحد العلامات والمقاطع والأطوال يدوياً. ثم تعتمد على القائمة نفسها أعمال القص وملفات الآلات والملصقات والشاحنات والصورة ثلاثية الأبعاد."},
   "steps": {"en": [
-    "In Tekla or your drawing program, number the model. Export the assembly and part list as Excel or CSV, or export the model as IFC. An IFC file gives the list and the 3D picture together.",
+    "In Tekla or your drawing program, number the model. Then export it as IFC with its assemblies: this gives the list and the 3D picture together. An Excel or CSV list works too, when it gives the number of assemblies and the parts of one assembly.",
     "Open Manufacturing, Steelwork, Parts lists and press New. Choose the project, choose the file and press Read the file.",
     "Read the yellow notes. They name sections without a weight and weights that differ from the section table. Enter a missing weight under Steel sections, then read the file again.",
     "Ask somebody else from the office to check the list and press Send to the workshop. Each piece now has its own record and label.",
@@ -15,7 +15,7 @@
     "On each assembly, choose the fabrication release that makes it. The operator then sees the drawing and the machine files of that work on the workshop screen.",
     "When the drawings change, press New revision, read the new file and have it sent to the workshop. Pieces that did not change keep their progress. Pieces that changed after work began wait for a decision. When the new list comes from Excel or CSV, add the new 3D model beside it."],
    "ar": [
-    "رقّم النموذج في Tekla أو في برنامج الرسم لديك. صدّر قائمة التجميعات والقطع بصيغة Excel أو CSV، أو صدّر النموذج بصيغة IFC. يعطيك ملف IFC القائمة والصورة ثلاثية الأبعاد معاً.",
+    "رقّم النموذج في Tekla أو في برنامج الرسم لديك. ثم صدّره بصيغة IFC مع تجميعاته: يعطيك ذلك القائمة والصورة ثلاثية الأبعاد معاً. تصلح أيضاً قائمة Excel أو CSV إذا ذكرت عدد التجميعات وقطع التجميعة الواحدة.",
     "افتح التصنيع ثم أعمال الفولاذ ثم قوائم القطع واضغط جديد. اختر المشروع والملف ثم اضغط قراءة الملف.",
     "اقرأ الملاحظات الصفراء. تذكر المقاطع التي لا وزن لها والأوزان التي تختلف عن جدول المقاطع. أدخل الوزن الناقص في مقاطع الفولاذ ثم اقرأ الملف مرة أخرى.",
     "اطلب من شخص آخر في المكتب أن يراجع القائمة ويضغط إرسال إلى الورشة. يصبح لكل قطعة سجلها وملصقها.",

@@ -42,6 +42,11 @@ class TestTakeoff(SteelCase):
         self.takeoff.action_price()
         self.assertEqual(len(self.line.resource_ids), count)
 
+    def test_a_tender_model_needs_no_marks(self):
+        self.takeoff.source = BinaryBytes(samples.model(marks=False))
+        self.takeoff.action_read_file()
+        self.assertEqual({row.profile: row.quantity for row in self.takeoff.row_ids}, {'HEA200': 2, 'HEB200': 1, 'PL10*200': 9})
+
     def test_the_closest_price_wins(self):
         special = self.prices[0].copy({'name': 'Heavy S460', 'grade': 's460', 'weight_from': 100})
         prices = self.prices | special

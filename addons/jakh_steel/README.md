@@ -23,8 +23,9 @@ Structural steel from the drawing office to the site, on top of the fabrication 
 - `sections.py`: IPE, HEA, HEB, UB, UC and UPN from a table, checked in the tests against their own sizes; plates, hollow sections, angles and bars from their
   name; American and other families from the weight in their name. Anything else has no weight until the company enters one.
 
-Not read: KISS files, zipped IFC and Tekla's own model folder. The readers were tried on public sample models and DSTV files that did not come from Tekla, and on
-made-up files. Try them on a real Tekla export of the company before relying on them.
+Not read: KISS files, zipped IFC and Tekla's own model folder. The IFC reader was tried on public exports of Tekla Structures 19, 20, 2016, 2017, 2024 and 2026 and of
+other programs. Marks with (?) are refused: Tekla writes them when the model changed after its last numbering. The Excel, CSV and DSTV readers were tried on
+public samples and made-up files, none of them known to come from Tekla. Try each on a real export of the company before relying on it.
 
 ## Who does what
 
