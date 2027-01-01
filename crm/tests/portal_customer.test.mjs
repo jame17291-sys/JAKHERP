@@ -3,7 +3,9 @@
 // (times, languages, phones) that make the portal usable. All data is synthetic; every email is caught.
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
-import { setSetting } from '../server/db.mjs';
+import { join } from 'node:path';
+import { exportAll, restoreAll } from '../server/backup.mjs';
+import { openDatabase, setSetting } from '../server/db.mjs';
 import { sha256 } from '../server/auth.mjs';
 import { WORDS } from '../server/portal.mjs';
 import { codeAt } from '../server/totp.mjs';
@@ -219,6 +221,17 @@ describe('who may do what', () => {
     assert.doesNotMatch(backup, new RegExp(secret));
   });
 
+  test('the backup restores, also when someone was invited again by a newer colleague', async () => {
+    t.crm.db.prepare("UPDATE portal_users SET invited_by = (SELECT max(id) FROM portal_users) WHERE email = 'carl@example.com'").run();
+    const backup = JSON.parse(JSON.stringify(exportAll(t.crm.db, t.clock.now)));
+    const empty = openDatabase(join(t.crm.folder, 'restored.sqlite'));
+    const counts = restoreAll(empty, backup);
+    assert.ok(counts.portal_events > 5 && counts.portal_users >= 5);
+    assert.deepEqual(exportAll(empty, t.clock.now).tables.portal_users, backup.tables.portal_users);
+    assert.equal(empty.prepare('PRAGMA foreign_key_check').all().length, 0);
+    empty.close();
+  });
+
   test('2: JAKH chooses another main contact; removing the last one is pointed out', async () => {
     await t.api('POST', `/api/contacts/${ids.clerk}/portal`, { action: 'main' });
     assert.deepEqual([t.user('carl@example.com').main_contact, t.user('carl@example.com').role, t.user('olga@example.com').main_contact], [1, 'admin', 0]);
@@ -278,6 +291,9 @@ describe('money', () => {
     const draft = (await t.api('POST', '/api/invoices', { company_id: c.company, description: 'Training', amount_cents: 1000 })).id;
     assert.equal((await t.api('GET', `/api/invoices/${draft}`)).invoice.currency, 'AED');
     await t.api('DELETE', `/api/invoices/${draft}`);
+    const prospect = (await t.api('POST', '/api/deals', { company: { name: 'Prospect LLC' }, title: 'P', stage: 'proposal', source: 'referral', users: 5, currency: 'AED' })).id;
+    const early = (await t.api('POST', '/api/quotes', { company_id: (await t.api('GET', `/api/deals/${prospect}`)).company.id })).id;
+    assert.equal((await t.api('GET', `/api/quotes/${early}`)).quote.currency, 'AED', 'before they are a customer, the currency of their deal');
     const deal = (await t.api('POST', '/api/deals', { company_id: c.company, title: 'More users', stage: 'proposal', source: 'referral', users: 20 })).id;
     assert.equal((await t.api('GET', `/api/deals/${deal}`)).deal.currency, 'AED');
   });

@@ -28,6 +28,8 @@ export function restoreAll(db, backup) {
   if (!backup || backup.format !== FORMAT || !backup.tables || typeof backup.tables !== 'object') throw new HttpError(400, 'This is not a JAKH CRM backup.');
   if (backup.schema !== SCHEMA_VERSION) throw new HttpError(400, `This backup is schema ${backup.schema}; this JAKH CRM restores schema ${SCHEMA_VERSION}.`);
   return transaction(db, () => {
+    // A row may refer to a later one of its own table (a colleague invited again by someone newer): checked at the end.
+    db.exec('PRAGMA defer_foreign_keys = ON');
     for (const table of TABLES) {
       if (get(db, `SELECT count(*) AS n FROM ${table}`).n) throw new HttpError(400, 'Restore only into a new, empty JAKH CRM.');
     }

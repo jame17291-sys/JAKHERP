@@ -49,9 +49,10 @@ export function businessSettings(db) {
   return { ...DEFAULT_SETTINGS, ...settings(db) };
 }
 
-/** What a new record starts with: a customer's own currency, or the default one for everybody else. */
+/** What a new record starts with: the currency of the customer's subscription or deal, or the default one for everybody else. */
 export function defaults(ctx, companyId = null) {
-  const own = companyId ? get(ctx.db, "SELECT currency FROM subscriptions WHERE company_id = ? AND status != 'cancelled' ORDER BY id DESC LIMIT 1", companyId) : null;
+  const own = companyId ? get(ctx.db, "SELECT currency FROM subscriptions WHERE company_id = ? AND status != 'cancelled' ORDER BY id DESC LIMIT 1", companyId)
+    || get(ctx.db, "SELECT currency FROM deals WHERE company_id = ? AND stage != 'lost' ORDER BY id DESC LIMIT 1", companyId) : null;
   return { currency: own?.currency || businessSettings(ctx.db).default_currency };
 }
 
