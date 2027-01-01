@@ -18,6 +18,7 @@ MODULE_ICONS = {
     'jakh_branding': 'palette',
     'jakh_core': 'home',                # My Work
     'jakh_designer': 'design_services',  # Studio
+    'jakh_einvoice': 'receipt_long',    # E-invoicing
     'jakh_estimate': 'calculate',       # Tender & Estimating
     'jakh_health': 'stethoscope',       # Health Check
     'jakh_mcp': 'link',                 # AI connections
