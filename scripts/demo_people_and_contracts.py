@@ -322,7 +322,11 @@ class Examples(Workshop):
             third = Review.create({'employee_id': self.staff('Sneha Kulkarni').id, 'kind': 'probation'})
             self.keep('reviews', first | second | third)
         if self.short('hr.applicant'):
-            Applicant = self.by('hr_manager')['hr.applicant']
+            # On an older demonstration the HR manager may have no recruitment rights yet; the second one always has the present ones.
+            recruiter = next((code for code in ('hr_manager', 'hr_second') if self.by(code)['hr.applicant'].has_access('create')), None)
+            if not recruiter:
+                fail('nobody in HR may enter applicants.')
+            Applicant = self.by(recruiter)['hr.applicant']
             jobs = self.env['hr.job'].search([('company_id', 'in', (False, self.company.id))])
             stages = self.env['hr.recruitment.stage'].search([], order='sequence')
             # The interviewer already works in recruitment: Odoo gives anybody else an access group, and no earlier account may change.
@@ -332,7 +336,7 @@ class Examples(Workshop):
                 job = jobs.filtered(lambda row, title=title: row.with_context(lang='en_US').name == title)[:1] or jobs[:1]
                 rows |= Applicant.create({'partner_name': name, 'job_id': job.id, 'company_id': self.company.id,
                                           'email_from': '%s@example.com' % name.split()[0].lower(), 'salary_expected': 4000 + 1500 * index,
-                                          'interviewer_ids': [Command.set(self.people['hr_manager'].ids)] if 'interviewer_ids' in Applicant._fields else False,
+                                          'interviewer_ids': [Command.set(self.people[recruiter].ids)] if 'interviewer_ids' in Applicant._fields else False,
                                           'stage_id': stages[min(index, len(stages) - 2)].id})
             self.keep('applicants', rows)
             self.keep('talent_pool', self.env['hr.talent.pool'].create({

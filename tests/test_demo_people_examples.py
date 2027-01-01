@@ -23,6 +23,11 @@ class TestPeopleExamples(unittest.TestCase):
         others = [path.name for path in SCRIPTS.glob('*.py') if leaver in path.read_text(encoding='utf-8')]
         self.assertEqual(others, ['demo_people_and_contracts.py'])
 
+    def test_applicants_are_entered_by_somebody_with_recruitment_rights(self):
+        """On 30 December 2026 the live demonstration's HR manager had no recruitment rights and these samples were left out."""
+        self.assertIn("self.by(code)['hr.applicant'].has_access('create')", SOURCE)
+        self.assertNotIn("self.by('hr_manager')['hr.applicant']", SOURCE)
+
 
 if __name__ == '__main__':
     unittest.main()
