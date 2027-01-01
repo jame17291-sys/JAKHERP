@@ -1,5 +1,5 @@
 // Helpers every business module shares: UAE time, lookups, history lines, settings.
-import { all, insert, settings } from './db.mjs';
+import { all, insert, run, settings } from './db.mjs';
 import { DEFAULT_SETTINGS, dubaiDate } from './domain.mjs';
 import { FieldError, HttpError } from './validate.mjs';
 import { PACK_MAX_USERS, PACK_RATES, listRate, packTerms } from '../public/pricing.js';
@@ -77,4 +77,11 @@ export function nextNumber(ctx, table, series, year = today(ctx).slice(0, 4)) {
   const rows = all(ctx.db, `SELECT number FROM ${table} WHERE number LIKE ? ESCAPE '\\'`, like(prefix).slice(1));
   const highest = rows.reduce((max, row) => Math.max(max, Number(row.number.slice(prefix.length)) || 0), 0);
   return `${prefix}${String(highest + 1).padStart(4, '0')}`;
+}
+
+/** Ends a person's access at once: signed out, links dead, and no longer a contact for support. */
+export function endAccess(db, id) {
+  run(db, 'UPDATE portal_users SET active = 0, main_contact = 0, named_contact = 0, all_tickets = 0, totp_enabled = 0, totp_secret = NULL, totp_last_step = NULL, recovery_hashes = NULL WHERE id = ?', id);
+  run(db, 'DELETE FROM portal_sessions WHERE portal_user_id = ?', id);
+  run(db, 'DELETE FROM portal_tokens WHERE portal_user_id = ?', id);
 }

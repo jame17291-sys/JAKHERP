@@ -839,17 +839,27 @@ async function viewCompany({ id }) {
           ${c.contacts.length ? c.contacts.map(person => html`<div class="person">
             <div class="person-head"><strong dir="auto">${person.name}</strong>
               <span class="person-actions"><button class="link-button" data-action="contact-edit" data-id="${person.id}">Edit</button><button class="link-button danger" data-action="contact-delete" data-id="${person.id}">Remove</button></span></div>
-            ${person.email ? html`<p class="small">${person.portal_active ? html`${badge('Portal', 'teal')} <span class="muted">${person.portal_last_login ? `signed in ${ago(person.portal_last_login)}` : 'invited, not signed in yet'}</span>
-              <button class="link-button" data-action="portal-invite" data-id="${person.id}">Send a new link</button><button class="link-button danger" data-action="portal-revoke" data-id="${person.id}">Remove access</button>`
+            ${person.email ? html`<p class="small">${person.portal_active ? html`${badge(person.portal_main ? 'Portal: main contact' : person.portal_role === 'admin' ? 'Portal: admin' : 'Portal: member', 'teal')} <span class="muted">${person.portal_last_login ? `signed in ${ago(person.portal_last_login)}` : 'invited, not signed in yet'}${person.portal_named ? ' · support contact' : ''}</span>
+              <button class="link-button" data-action="portal-invite" data-id="${person.id}">Send a new link</button>
+              ${person.portal_main ? '' : html`<button class="link-button" data-action="portal-role" data-role="${person.portal_role === 'admin' ? 'member' : 'admin'}" data-id="${person.id}">${person.portal_role === 'admin' ? 'Make a member' : 'Make an admin'}</button>
+                <button class="link-button" data-action="portal-role" data-role="main" data-id="${person.id}">Make the main contact</button>`}
+              ${person.portal_two_step ? html`<button class="link-button" data-action="portal-role" data-role="reset_two_step" data-id="${person.id}">Reset two-step sign-in</button>` : ''}
+              <button class="link-button danger" data-action="portal-revoke" data-id="${person.id}">Remove access</button>`
               : html`<button class="link-button" data-action="portal-invite" data-id="${person.id}">Invite to the customer portal</button>`}</p>` : ''}
             ${person.title || person.role ? html`<p class="muted small" dir="auto">${[person.title, person.role && label('roles', person.role)].filter(Boolean).join(' · ')}</p>` : ''}
             ${contactLinks(person)}</div>`) : html`<p class="muted small">No contacts yet.</p>`}
+          ${c.contacts.some(person => person.portal_active) && !c.contacts.some(person => person.portal_active && person.portal_main) ? html`<p class="notice">Nobody is the main contact in the portal. Make one person the main contact, so that someone there can accept quotations and manage access.</p>` : ''}
         </section>
+        <section class="card"><header class="card-head"><h3>Shared in the portal</h3>${isAdmin() ? html`<button class="link-button" data-action="shared-new">Add</button>` : ''}</header>
+          ${c.shared.length ? html`<div class="items">${c.shared.map(item => html`<div class="item"><span class="item-main"><a href="/api/customer-documents/${item.id}" download dir="auto"><strong>${item.title}</strong></a>
+            <span class="muted">${state.meta.customerDocumentKinds[item.kind]} · ${fmtDate(item.created_at.slice(0, 10))} · ${fileSize(item.size)}</span></span>${isAdmin() ? html`<button class="link-button danger" data-action="shared-delete" data-id="${item.id}">Remove</button>` : ''}</div>`)}</div>`
+            : html`<p class="muted small">The signed proposal or contract belongs here: the customer then finds it under Documents.</p>`}</section>
         <section class="card"><header class="card-head"><h3>Details</h3></header>${details([
           ['Website', company.website ? html`<a href="https://${company.website}" target="_blank" rel="noopener noreferrer">${company.website}</a>` : null],
           ['Phone', company.phone ? html`<a href="tel:${company.phone.replace(/\s/g, '')}" dir="ltr">${company.phone}</a>` : null],
           ['Billing address', company.address ? html`<span class="pre" dir="auto">${company.address}</span>` : null],
           ['TRN', company.trn || null], ['VAT', label('vatTreatments', company.vat_treatment)],
+          ...c.balances.filter(row => row.balance_cents || row.held_cents).map(row => [`Balance (${row.currency})`, html`${money(row.balance_cents, row.currency, { exact: true })}${row.held_cents ? html` <span class="muted">(${money(row.held_cents, row.currency, { exact: true })} held as credit)</span>` : ''}`]),
           ['Added', fmtDate(company.created_at.slice(0, 10))],
         ])}${company.notes ? html`<p class="pre" dir="auto">${company.notes}</p>` : ''}</section>
       </aside>
@@ -918,6 +928,7 @@ function aiConnections(sub) {
   return sub.mcp_status === 'active' ? `Closed: the last day, ${fmtDate(sub.mcp_valid_until)}, has passed` : 'Closed (the subscription is not active)';
 }
 
+const hoursOf = minutes => Math.round((minutes / 60) * 100) / 100;
 function lifecycleCards(c) {
   const sub = c.subscription;
   const life = c.lifecycle;
@@ -946,9 +957,12 @@ function lifecycleCards(c) {
       ['Term', sub.term_end ? `${sub.term_months} months` : 'Starts at activation'], ['Started', sub.start_date ? fmtDate(sub.start_date) : null],
       ['Current term ends', sub.term_end ? fmtDate(sub.term_end) : null], ['Notice deadline', life.notice_deadline ? fmtDate(life.notice_deadline) : null],
       ['Renews automatically', sub.non_renewal_at ? 'No: notice of non-renewal given' : sub.auto_renew ? 'Yes' : 'No'],
-      ['Notice given', sub.non_renewal_at ? fmtDateTime(sub.non_renewal_at) : null]])}
+      ['Notice given', sub.non_renewal_at ? `${fmtDateTime(sub.non_renewal_at)}${sub.notice_by ? ` by ${sub.notice_by}, in the portal` : ''}` : null],
+      ['Price from the renewal', sub.next_price_cents !== null ? html`${money(sub.next_price_cents, sub.currency, { exact: true })} per user` : null],
+      ['Renewal email', sub.renewal_mailed_for && sub.renewal_mailed_for === sub.term_end ? 'Sent to the customer' : null]])}
       <div class="row-actions">
         ${sub.term_end && !sub.non_renewal_at ? html`<button class="button" data-action="customer-renew">Renew for another ${sub.term_months} months</button>` : ''}
+        ${sub.status === 'active' && sub.term_end && sub.auto_renew && !sub.non_renewal_at ? html`<button class="button button-quiet" data-action="customer-price">${sub.next_price_cents !== null ? 'Change or withdraw the new price' : 'New price from the renewal'}</button>` : ''}
         ${!sub.non_renewal_at ? html`<button class="button button-quiet" data-action="customer-autorenew">${sub.auto_renew ? 'Turn auto-renewal off' : 'Turn auto-renewal on'}</button>
           <button class="button button-quiet" data-action="customer-notice">Record notice of non-renewal</button>`
           : html`<button class="button button-quiet" data-action="customer-withdraw">Withdraw the notice</button>`}
@@ -964,6 +978,19 @@ function lifecycleCards(c) {
         <button class="button button-quiet" data-action="usage-disconnect">Disconnect</button>` : html`<button class="button button-quiet" data-action="usage-connect">Connect automatic counts</button>`}</div>
       <p class="muted small">Automatic counts ask the customer's JAKH ERP once a day how many people can sign in (no names). Or count them yourself in their system (Settings → Users).
         With the same key, their system's AI connections are told the subscription state: open while it is Active and paid, closed when it is paused or ended (within ten minutes of a change, and daily).</p></section>
+    <section class="card"><header class="card-head"><h3>Milestones</h3><span class="row-buttons">${c.milestones.length ? '' : html`<button class="link-button" data-action="milestones-standard">Add the standard six</button>`}<button class="link-button" data-action="milestone-new">Add one</button></span></header>
+      ${c.milestones.length ? html`<div class="items">${c.milestones.map(item => html`<div class="item"><span class="item-main"><strong dir="auto">${item.title_en}</strong>
+        <span class="muted">${[item.due_date && `planned ${fmtDate(item.due_date)}`, item.status === 'accepted' && `accepted ${fmtDate(item.accepted_at.slice(0, 10))} by ${item.accepted_by}${item.accepted_ip ? ' in the portal' : ''}`, item.answer_by && `the customer answers by ${fmtDate(item.answer_by)}`].filter(Boolean).join(' · ')}</span></span>
+        <span class="row-tags">${badge(state.meta.milestoneStatuses[item.status], { planned: 'grey', in_progress: 'blue', ready: 'amber', accepted: 'green' }[item.status])}</span>
+        ${item.accepted_ip ? '' : html`<span class="row-buttons"><button class="link-button" data-action="milestone-edit" data-id="${item.id}">Change</button>${item.status === 'accepted' ? '' : html`<button class="link-button danger" data-action="milestone-delete" data-id="${item.id}">Remove</button>`}</span>`}</div>`)}</div>`
+        : html`<p class="muted small">The customer sees these under Project, with their dates, and accepts each one there when you mark it ready.</p>`}</section>
+    <section class="card"><header class="card-head"><h3>Yearly maintenance</h3>${c.maintenance ? html`<button class="link-button" data-action="hours-new">Record hours</button>` : ''}</header>
+      ${c.maintenance ? html`<p>${hoursOf(c.maintenance.used)} of ${hoursOf(c.maintenance.total)} hours used, ${hoursOf(c.maintenance.left)} left <span class="muted">(${fmtDate(c.maintenance.from)} to ${fmtDate(c.maintenance.to)})</span></p>
+        ${c.maintenance.entries.length ? html`<div class="items">${c.maintenance.entries.map(row => html`<div class="item"><span class="item-main"><strong dir="auto">${row.description}</strong><span class="muted">${fmtDate(row.date)} · ${plural(hoursOf(row.minutes), 'hour')}</span></span>
+          <button class="link-button danger" data-action="hours-delete" data-id="${row.id}">Remove</button></div>`)}</div>` : ''}` : html`<p class="muted small">No maintenance hours on this subscription. Set the hours a year with Edit; the customer then sees what is used and left.</p>`}</section>
+    <section class="card"><header class="card-head"><h3>Monthly service notes</h3><button class="link-button" data-action="note-new">Write a note</button></header>
+      ${c.notes.length ? html`<div class="items">${c.notes.map(item => html`<div class="item"><span class="item-main"><strong>${monthLabel(item.month, true)}</strong><span class="muted" dir="auto">${[item.availability, item.hosting_cost].filter(Boolean).join(' · ')}</span></span>
+        <button class="link-button" data-action="note-edit" data-id="${item.id}">Change</button></div>`)}</div>` : html`<p class="muted small">Due within the first 5 working days of each month: availability, backups, storage and hosting cost. Hours and support requests are added by themselves.</p>`}</section>
     ${checklist('onboarding', life.tasks.onboarding)}
     ${sub.non_renewal_at || sub.status === 'cancelled' ? checklist('offboarding', life.tasks.offboarding) : ''}`;
 }
@@ -1024,6 +1051,7 @@ const subscriptionFields = ({ withStatus = true, values = {}, auto = false } = {
   { name: 'billing_cycle', label: 'Billing', type: 'select', required: true, options: state.meta.billingCycles },
   { name: 'start_date', label: 'Subscription start', type: 'date' },
   { name: 'go_live_target', label: 'Go-live target', type: 'date' },
+  { name: 'amc_hours', label: 'Maintenance hours a year', type: 'number', min: 0, max: 2000, help: 'Empty: none. The customer sees the hours used and left.' },
   { name: 'system_address', label: 'System address', placeholder: 'customer.jakh.net', wide: true },
   { name: 'notes', label: 'Notes', type: 'textarea', rows: 3, max: 20000 },
 ];
@@ -1073,14 +1101,14 @@ function composeEmail({ type, id, language = 'en', contacts = [], contact = null
     values: { to, subject, message: `${words.hello(name)}\n\n${body}\n\n${words.regards}\n${state.user.name}\n${state.settings.legal_name}` },
     fields: [
       { name: 'to', label: 'To', type: 'email', required: true, help: others.length ? `Other contacts: ${others.join(', ')}` : '' },
-      { name: 'cc', label: 'Copy to', placeholder: 'Optional; separate addresses with commas' },
+      { name: 'cc', label: 'Copy to', placeholder: 'Optional; separate addresses with commas', help: 'They get the document without the link that signs in to the portal.' },
       { name: 'subject', label: 'Subject', required: true, max: 200, wide: true },
       { name: 'message', label: 'Message', type: 'textarea', rows: 9, required: true, max: 10000 },
     ],
     submitLabel: 'Send',
     onSubmit: async values => {
       const result = await api('POST', '/api/emails', { type, id, ...values });
-      toast(`Sent to ${result.to}${result.attachment ? ` with ${result.attachment}` : ''}.`);
+      toast(`Sent to ${result.to}${result.attachment ? ` with ${result.attachment}` : ''}.${result.copies_failed ? ' The copies were not accepted by the mail service.' : ''}`);
       rerender();
     },
   });
@@ -1215,6 +1243,7 @@ async function viewPayment({ id }) {
   const d = await api('GET', `/api/payments/${id}`);
   current = d;
   const { payment } = d;
+  const held = payment.amount_cents - d.allocations.reduce((total, item) => total + item.amount_cents, 0);
   const body = html`<div class="quote-page"><div class="record">
       <a class="back" href="#/billing?tab=payments">${raw(icon('back'))} Payments</a>
       <header class="record-head"><div><h2>Receipt ${payment.number}</h2><p><a href="#/companies/${d.company.id}" dir="auto">${d.company.name}</a> · ${fmtDate(payment.date)} · ${label('paymentMethods', payment.method)}${payment.reference ? ` · ${payment.reference}` : ''}</p></div>
@@ -1223,7 +1252,9 @@ async function viewPayment({ id }) {
         ${documentButtons('receipt', payment.id)}<button class="button button-quiet" data-action="payment-delete">Remove payment</button></div>
       ${d.allocations.length ? html`<section class="card"><header class="card-head"><h3>Applied to</h3></header><div class="items">${d.allocations.map(item => html`<a class="item" href="#/invoices/${item.invoice_id}">
         <span class="item-main"><strong>${item.number}</strong><span class="muted">Balance now ${money(item.balance_cents, payment.currency, { exact: true })}</span></span>${money(item.amount_cents, payment.currency, { exact: true })}</a>`)}</div></section>`
-        : html`<p class="notice">Not applied to an invoice: it is held as credit for this customer.</p>`}
+        : ''}
+      ${held > 0 ? html`<p class="notice">${money(held, payment.currency, { exact: true })} of it is not applied to an invoice: it is held as credit, and the customer sees it as such.
+        <button class="link-button" data-action="payment-apply">Apply it to the oldest open invoices</button></p>` : ''}
       ${emailList(d.emails)}
     </div>${documentFrame('receipt', payment.id)}</div>`;
   return { title: `Receipt ${payment.number}`, body, after: fitFrames };
@@ -1290,7 +1321,7 @@ async function paymentForm({ invoiceId = null, companyId = null } = {}) {
     title: 'Record a payment',
     intro: invoice ? `Applied to ${invoice.invoice.number}; anything above its balance is held as credit.` : 'Applied to the customer’s oldest unpaid invoices in the same currency.',
     values: { company_id: invoice?.company.id ?? companyId, amount_cents: invoice?.balance_cents ?? null, currency: invoice?.invoice.currency ?? state.settings.default_currency,
-      date: todayUae(), method: 'bank_transfer', language: invoice?.invoice.language ?? 'en' },
+      date: todayUae(), method: 'bank_transfer', language: invoice?.invoice.language ?? 'en', email_receipt: Boolean(state.services.email) },
     fields: [
       ...(invoice ? [] : [{ name: 'company_id', label: 'Customer', type: 'select', numeric: true, required: true, blank: 'Choose…', options: companies.map(item => [item.id, item.name]), wide: true }]),
       { name: 'amount_cents', label: 'Amount received', type: 'money', required: true },
@@ -1300,13 +1331,14 @@ async function paymentForm({ invoiceId = null, companyId = null } = {}) {
       { name: 'reference', label: 'Bank reference', max: 80 },
       { name: 'language', label: 'Receipt language', type: 'select', required: true, options: state.meta.languages },
       { name: 'notes', label: 'Internal notes', type: 'textarea', rows: 2, max: 2000 },
+      ...(state.services.email ? [{ name: 'email_receipt', label: 'Email the receipt to the customer now', type: 'checkbox', wide: true }] : []),
     ],
     submitLabel: 'Record payment',
     onSubmit: async values => {
       const body = { ...values, company_id: values.company_id ?? invoice.company.id };
       if (invoice) body.allocations = [{ invoice_id: invoice.invoice.id, amount_cents: Math.min(values.amount_cents, invoice.balance_cents) }];
       const result = await api('POST', '/api/payments', body);
-      toast('Payment recorded. The receipt is ready.');
+      toast(!result.receipt ? 'Payment recorded. The receipt is ready.' : result.receipt.sent ? `Payment recorded. The receipt went to ${result.receipt.to}.` : `Payment recorded. The receipt was not emailed: ${result.receipt.reason}`);
       go(`#/payments/${result.id}`);
     },
   });
@@ -1349,7 +1381,7 @@ async function viewQuote({ id }) {
   const { quote, deal } = d;
   const draft = quote.status === 'draft';
   const dealOpen = deal && openStages().some(stage => stage.id === deal.stage);
-  const unpublished = d.agreement && d.agreement.status !== 'published';
+  const noAgreement = state.settings.contract_basis === 'agreement' && !d.order_agreement;
   const body = html`<div class="quote-page">
     <div class="record">
       <a class="back" href="#/quotes">${raw(icon('back'))} Quotations</a>
@@ -1371,7 +1403,7 @@ async function viewQuote({ id }) {
         ${quote.status === 'declined' || (quote.status === 'accepted' && !quote.accepted_sha256) ? html`<button class="button button-quiet" data-action="quote-status" data-status="sent">Undo: back to sent</button>` : ''}
         ${draft ? html`<button class="button button-quiet" data-action="quote-delete">Delete draft</button>` : ''}
       </div>
-      ${unpublished && draft ? html`<p class="notice">The subscription agreement these terms refer to is still a draft. Have it reviewed, then publish it in Settings → Agreement before sending quotations.</p>` : ''}
+      ${noAgreement && draft ? html`<p class="notice">No subscription agreement is published, so this quotation will not refer to one. Publish it in Settings → Agreement, or choose there that orders belong to the signed proposal, before you send this.</p>` : ''}
       ${quote.expired ? html`<p class="notice">This quotation expired on ${fmtDate(quote.valid_until)}. Duplicate it to send a new one.</p>` : ''}
       ${draft ? html`<section class="card"><header class="card-head"><h3>Lines</h3></header><div class="table-wrap"><table class="table">
         <thead><tr><th>Description</th><th>Charged</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Discount</th><th class="num">Amount</th><th></th></tr></thead>
@@ -1506,8 +1538,8 @@ const announcementFields = [
 const withOptions = fields => fields.map(field => (typeof field.options === 'function' ? { ...field, options: field.options() } : field));
 
 async function viewAnnouncements() {
-  const { announcements } = await api('GET', '/api/announcements');
-  current = { announcements };
+  const [{ announcements }, { guides }] = await Promise.all([api('GET', '/api/announcements'), api('GET', '/api/announcements/guides')]);
+  current = { announcements, guides };
   const now = new Date().toISOString();
   const stateOf = item => (item.current ? badge('Showing now', 'green') : item.starts_at > now ? badge('Scheduled', 'blue') : badge('Ended', 'grey'));
   const body = html`<a class="back" href="#/support">${raw(icon('back'))} Support</a>
@@ -1519,7 +1551,11 @@ async function viewAnnouncements() {
       <span class="row-tags">${stateOf(item)}</span>
       <span class="row-buttons">${!item.emailed_at && state.services.email && (item.current || item.starts_at > now) ? html`<button class="link-button" data-action="announcement-email" data-id="${item.id}">Email all customers</button>` : ''}
         <button class="link-button" data-action="announcement-edit" data-id="${item.id}">Change</button><button class="link-button" data-action="announcement-delete" data-id="${item.id}">Remove</button></span></div>`)}</div>`
-      : empty('No announcements', 'Nothing is shown to customers at the moment.')}`;
+      : empty('No announcements', 'Nothing is shown to customers at the moment.')}
+    <section class="card"><header class="card-head"><h3>Guides and videos</h3><button class="link-button" data-action="guide-new">Add</button></header>
+      ${guides.length ? html`<div class="items">${guides.map(item => html`<div class="item"><span class="item-main"><strong dir="auto">${item.title_en}</strong><span class="muted" dir="ltr">${item.url}</span></span>
+        <span class="row-buttons"><button class="link-button" data-action="guide-edit" data-id="${item.id}">Change</button><button class="link-button danger" data-action="guide-delete" data-id="${item.id}">Remove</button></span></div>`)}</div>`
+        : html`<p class="muted small">Links to guides or training videos. Every customer finds them in the portal under Support and Documents.</p>`}</section>`;
   return { title: 'Announcements', body };
 }
 
@@ -1548,15 +1584,15 @@ async function viewTicket({ id }) {
     ${ticket.status !== 'closed' ? html`<form class="card composer" data-form="ticket-reply">
       <label class="sr-only" for="reply-body">Reply</label><textarea id="reply-body" name="body" rows="4" required maxlength="10000" dir="auto" placeholder="Reply to the customer (they get an email with a link back to this ticket)…"></textarea>
       <div class="composer-foot"><label class="inline-field"><input type="checkbox" name="internal"> <span>Internal note: the customer does not see it</span></label>
-        <label class="inline-field"><span>Attach</span> <input type="file" name="files" multiple accept=".png,.jpg,.jpeg,.pdf,.txt,.csv,.xlsx,.docx"></label>
+        <label class="inline-field"><span>Attach</span> <input type="file" name="files" multiple accept="${FILE_ACCEPT}"></label>
         <button class="button button-primary" type="submit">Send</button></div></form>` : ''}
   </article>`;
   return { title: ticket.number, body };
 }
 
 // ---- Documents --------------------------------------------------------------------------------
-const FILE_ACCEPT = '.png,.jpg,.jpeg,.pdf,.txt,.csv,.xlsx,.docx';
-const FILE_TYPES = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', pdf: 'application/pdf', txt: 'text/plain', csv: 'text/csv',
+const FILE_ACCEPT = '.png,.jpg,.jpeg,.heic,.heif,.pdf,.txt,.csv,.xlsx,.docx';
+const FILE_TYPES = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', heic: 'image/heic', heif: 'image/heif', pdf: 'application/pdf', txt: 'text/plain', csv: 'text/csv',
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
 const fileSize = bytes => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);
 const asBase64 = (blob, name) => new Promise((resolve, reject) => {
@@ -1790,6 +1826,12 @@ async function viewSettings() {
     admin ? api('GET', '/api/users') : { users: [] }]);
   const privacyLog = admin ? await api('GET', '/api/privacy') : { log: [] };
   state.settings = settings;
+  const missing = [
+    !settings.bank_iban && 'Bank details (VAT and invoicing): customers cannot pay by transfer without them.',
+    !settings.support_phone && 'A phone for urgent requests (below).',
+    !settings.business_address && 'Your business address (Letterhead).',
+    settings.contract_basis === 'agreement' && !settings.agreement_published && 'The contract of an order (Agreement): publish the subscription agreement, or choose the signed proposal.',
+  ].filter(Boolean);
   const body = html`<div class="settings">
     ${admin ? html`${teamCard(users)}
     <section class="card"><header class="card-head"><h3>Website enquiries</h3></header>
@@ -1839,9 +1881,21 @@ async function viewSettings() {
       <p class="help wide">Tax invoices show both parties' details and TRNs, VAT per line and, for USD invoices, the totals in AED at 3.6725. Have your accountant check one before you rely on it. The UAE has announced mandatory e-invoicing through accredited providers, phased in from 2026 to 2027 by company size; these PDFs are not e-invoices.</p>
       <div class="wide"><button class="button button-primary" type="submit">Save VAT and invoicing</button></div>
     </form>
+    <form class="card form-grid" data-form="portal-settings">
+      <header class="card-head wide"><h3>Customer portal</h3>${missing.length ? badge(`${missing.length} missing`, 'amber') : badge('Ready', 'green')}</header>
+      ${missing.length ? html`<div class="notice wide"><p>Before the first customer signs in:</p><ul class="plain">${missing.map(text => html`<li>${text}</li>`)}</ul></div>` : ''}
+      <p class="help wide">Customers read this on their Support page. Empty fields are left off.</p>
+      <div class="field"><label for="ps-phone">Phone for urgent requests</label><input id="ps-phone" type="tel" name="support_phone" value="${settings.support_phone}" maxlength="40" dir="ltr"></div>
+      <div class="field"><label for="ps-named">Support contacts per customer</label><input id="ps-named" type="number" name="named_contacts" min="1" max="50" value="${settings.named_contacts}" required><p class="help">Who may send support requests. The customer's admins choose them.</p></div>
+      <div class="field wide"><label for="ps-hours-en">Support hours (English)</label><textarea id="ps-hours-en" name="support_hours_en" rows="2" maxlength="500">${settings.support_hours_en}</textarea></div>
+      <div class="field wide"><label for="ps-hours-ar">Support hours (Arabic)</label><textarea id="ps-hours-ar" name="support_hours_ar" rows="2" maxlength="500" dir="rtl" lang="ar">${settings.support_hours_ar}</textarea></div>
+      <div class="field wide"><label for="ps-times-en">How soon we answer (English)</label><textarea id="ps-times-en" name="support_times_en" rows="5" maxlength="1000">${settings.support_times_en}</textarea></div>
+      <div class="field wide"><label for="ps-times-ar">How soon we answer (Arabic)</label><textarea id="ps-times-ar" name="support_times_ar" rows="5" maxlength="1000" dir="rtl" lang="ar">${settings.support_times_ar}</textarea></div>
+      <div class="wide"><button class="button button-primary" type="submit">Save the portal settings</button></div>
+    </form>
     <form class="card form-grid" data-form="automation-settings">
       <header class="card-head wide"><h3>Automation</h3><button type="button" class="link-button" data-action="automation-run">Run the daily round now</button></header>
-      <p class="help wide">Every morning after 07:00 UAE time: auto-renewing terms that ended are renewed, next-period invoices for active subscriptions (not after the term of one that does not renew), and payment reminders 3 days before the due date, on it, 7 and 14 days late, then the notice before suspension the agreement requires. You get an email with what happened and what needs you.</p>
+      <p class="help wide">Every morning after 07:00 UAE time: auto-renewing terms that ended are renewed, next-period invoices for active subscriptions (not after the term of one that does not renew), and payment reminders 3 days before the due date, on it, 7 and 14 days late, then the notice before suspension. Customers hear of a renewal 30 days before their last day to say no, and that it happened. You get an email with what happened and what needs you.</p>
       <div class="field wide"><label for="au-mode">Subscription invoices</label><select id="au-mode" name="auto_invoice">${Object.entries(state.meta.autoInvoice).map(([key, text]) => html`<option value="${key}" ${settings.auto_invoice === key ? raw('selected') : ''}>${text}</option>`)}</select></div>
       <div class="field"><label for="au-days">Days before the period starts</label><input id="au-days" type="number" name="auto_invoice_days" min="0" max="31" value="${settings.auto_invoice_days}" required></div>
       <div class="field"><label for="au-rem">Payment reminders</label><select id="au-rem" name="reminders_enabled"><option value="1" ${settings.reminders_enabled ? raw('selected') : ''}>On</option><option value="0" ${settings.reminders_enabled ? '' : raw('selected')}>Off</option></select></div>
@@ -1877,7 +1931,9 @@ async function viewSettings() {
         <span class="row-buttons"><button type="button" class="link-button" data-action="legal-view" data-id="${doc.id}">Read</button>
           ${doc.status === 'draft' ? html`<button type="button" class="link-button" data-action="legal-edit" data-id="${doc.id}">Edit</button><button type="button" class="link-button" data-action="legal-publish" data-id="${doc.id}">Publish</button>`
             : html`<button type="button" class="link-button" data-action="legal-version" data-id="${doc.id}">New version</button>`}</span></div>`)}</div>
-      <p class="help wide">The standard agreement every quotation refers to. It is a starting draft written for JAKH; a UAE lawyer should review it before you publish it.</p>
+      <p class="help wide">The standard agreement quotations refer to once it is published. It is a starting draft written for JAKH; a UAE lawyer should review it before you publish it.</p>
+      <div class="field wide"><label for="a-basis">An accepted quotation is an order under</label><select id="a-basis" name="contract_basis">${Object.entries(state.meta.contractBases).map(([key, text]) => html`<option value="${key}" ${settings.contract_basis === key ? raw('selected') : ''}>${text}</option>`)}</select>
+        <p class="help">One contract per customer. Ask the lawyer which of the two it is. An agreement counts only once it is published; quotations already sent keep their terms.</p></div>
       <div class="field"><label for="a-notice">Notice before renewal (days)</label><input id="a-notice" type="number" name="notice_days" min="1" max="180" value="${settings.notice_days}" required></div>
       <div class="field"><label for="a-suspend">Overdue days before suspension</label><input id="a-suspend" type="number" name="suspension_days" min="1" max="180" value="${settings.suspension_days}" required></div>
       <div class="field"><label for="a-export">Days to collect the final backup</label><input id="a-export" type="number" name="export_days" min="7" max="180" value="${settings.export_days}" required></div>
@@ -2029,6 +2085,38 @@ function stepForm({ title, done, record, path, method }) {
   });
 }
 
+const milestoneFields = () => [
+  { name: 'title_en', label: 'Title (English)', required: true, max: 120, wide: true },
+  { name: 'title_ar', label: 'Title (Arabic)', max: 120, wide: true },
+  { name: 'due_date', label: 'Planned for', type: 'date' },
+  { name: 'status', label: 'Status', type: 'select', required: true, options: state.meta.milestoneStatuses },
+  { name: 'accepted_by', label: 'Accepted by', max: 120, wide: true, help: 'Only when the customer accepted it in writing outside the portal.' },
+];
+const guideFields = [
+  { name: 'title_en', label: 'Title (English)', required: true, max: 160, wide: true },
+  { name: 'title_ar', label: 'Title (Arabic)', max: 160, wide: true },
+  { name: 'url', label: 'Address', required: true, max: 500, wide: true, placeholder: 'https://…', help: 'A page or video customers may open.' },
+];
+const lastMonth = () => new Date(Date.parse(`${todayUae().slice(0, 7)}-01T00:00:00Z`) - 86400000).toISOString().slice(0, 7);
+function noteForm({ values, replace = false }) {
+  const months = Array.from({ length: 12 }, (_, index) => { const [year, month] = todayUae().split('-').map(Number); return new Date(Date.UTC(year, month - 1 - index, 1)).toISOString().slice(0, 7); });
+  openForm({
+    title: replace ? 'Change the service note' : 'Monthly service note', values, submitLabel: 'Share with the customer',
+    intro: 'Lines left empty are left out. The maintenance hours and the support requests of the month are added by themselves.',
+    fields: [
+      { name: 'month', label: 'Month', type: 'select', required: true, options: (replace ? [values.month] : months).map(month => [month, monthLabel(month, true)]) },
+      { name: 'availability', label: 'Availability', max: 200, placeholder: '99.9%' },
+      { name: 'backups', label: 'Backups', max: 200, placeholder: '30 of 30 daily backups done' },
+      { name: 'restore_test', label: 'Restore test', max: 200 },
+      { name: 'storage', label: 'Storage used', max: 200 },
+      { name: 'hosting_cost', label: 'Hosting cost', max: 200 },
+      { name: 'note', label: 'Notes', type: 'textarea', rows: 4, max: 4000 },
+      ...(state.services.email ? [{ name: 'email', label: 'Tell their admins by email', type: 'checkbox', wide: true }] : []),
+    ],
+    onSubmit: async data => { await api('POST', `/api/customers/${current.subscription.id}/notes`, { ...data, replace }); toast('Shared in the portal.'); rerender(); },
+  });
+}
+
 // ---- Actions (clicks) ----------------------------------------------------------------------------
 const actions = {
   reload: () => location.reload(),
@@ -2043,6 +2131,11 @@ const actions = {
   'new-company': newCompany,
   'new-invoice': button => newInvoice({ companyId: button.dataset.company ? Number(button.dataset.company) : null }),
   'payment-new': button => paymentForm({ invoiceId: button.dataset.invoice ? Number(button.dataset.invoice) : null, companyId: button.dataset.company ? Number(button.dataset.company) : null }),
+  'payment-apply': async () => {
+    const result = await api('POST', `/api/payments/${current.payment.id}/apply`, {});
+    toast(`Applied to ${result.applied.join(', ')}.`);
+    rerender();
+  },
   'invoice-edit': () => openForm({
     title: 'Invoice details', fields: invoiceHeaderFields(current), values: current.invoice,
     onSubmit: async values => { await api('PATCH', `/api/invoices/${current.invoice.id}`, { ...values, version: current.invoice.version }); rerender(); },
@@ -2096,9 +2189,10 @@ const actions = {
   'statement-open': () => window.open(`/api/documents/statement/${current.company.id}`, '_blank', 'noopener'),
   'statement-email': async () => {
     const d = await api('GET', `/api/companies/${current.company.id}/statement`);
-    const balance = d.rows.length ? d.rows[d.rows.length - 1].balance_cents : 0;
+    // One balance per currency: amounts in two currencies are never added up.
+    const balances = d.sections.map(part => money(part.rows.at(-1)?.balance_cents || 0, part.currency, { exact: true, code: true }));
     composeEmail({ type: 'statement', id: current.company.id, language: d.language, contacts: d.contacts,
-      facts: { date: langDate(d.today, d.language), amount: money(balance, d.currency, { exact: true, code: true }) } });
+      facts: { date: langDate(d.today, d.language), amount: balances.join(d.language === 'ar' ? ' و' : ' and ') || money(0, d.currency, { exact: true, code: true }) } });
   },
   'doc-email': button => {
     const type = button.dataset.type;
@@ -2400,9 +2494,71 @@ ${state.settings.legal_name}` });
     onSubmit: async values => { await api('POST', `/api/customers/${current.subscription.id}/activate`, { ...values, override: true, version: current.subscription.version }); toast('Exception recorded; subscription active.'); rerender(); },
   }),
   'customer-renew': async () => {
-    if (!(await confirmDialog({ title: 'Renew the subscription?', message: `The term is extended by ${current.subscription.term_months} months. Invoice the new periods as usual.`, confirmLabel: 'Renew' }))) return;
+    if (!(await confirmDialog({ title: 'Renew the subscription?', message: `The term is extended by ${current.subscription.term_months} months${current.subscription.next_price_cents !== null ? `, at the new price of ${money(current.subscription.next_price_cents, current.subscription.currency, { exact: true })} per user` : ''}. Invoice the new periods as usual.`, confirmLabel: 'Renew' }))) return;
     const result = await api('POST', `/api/customers/${current.subscription.id}/renew`, { version: current.subscription.version });
     toast(`Renewed to ${fmtDate(result.term_end)}.`);
+    rerender();
+  },
+  'customer-price': () => openForm({
+    title: 'New price from the renewal',
+    intro: `The price stays as it is until the term ends on ${fmtDate(current.subscription.term_end)}. The customer's admins get an email now, and can still give notice until ${fmtDate(current.lifecycle.notice_deadline)}. Leave the field empty to withdraw a price already announced.`,
+    values: { price_cents: current.subscription.next_price_cents }, submitLabel: 'Save and tell the customer',
+    fields: [{ name: 'price_cents', label: `Price per user per month (${current.subscription.currency})`, type: 'money', help: `Now ${money(current.subscription.price_cents, current.subscription.currency, { exact: true })}.` }],
+    onSubmit: async values => { await api('POST', `/api/customers/${current.subscription.id}/price`, { ...values, version: current.subscription.version }); toast(values.price_cents === null ? 'The new price is withdrawn. Tell the customer if they had the email.' : 'Saved. The customer is told by email.'); rerender(); },
+  }),
+  'milestones-standard': () => openForm({
+    title: 'Add the standard milestones', intro: 'Kick-off and design, set-up, trial load, training and testing, go-live, and the end of close support, dated from the kick-off as in the proposal (weeks 2, 3, 4, 7, 8 and 12). You can change each one.',
+    values: { kickoff: todayUae() }, fields: [{ name: 'kickoff', label: 'Kick-off date', type: 'date', required: true }], submitLabel: 'Add them',
+    onSubmit: async values => { await api('POST', `/api/customers/${current.subscription.id}/milestones/standard`, values); toast('Milestones added.'); rerender(); },
+  }),
+  'milestone-new': () => openForm({
+    title: 'Add a milestone', fields: milestoneFields().filter(field => !['status', 'accepted_by'].includes(field.name)), submitLabel: 'Add',
+    onSubmit: async values => { await api('POST', `/api/customers/${current.subscription.id}/milestones`, values); rerender(); },
+  }),
+  'milestone-edit': button => {
+    const item = current.milestones.find(row => row.id === Number(button.dataset.id));
+    openForm({ title: 'Change the milestone', intro: 'When you choose “Ready for the customer to accept”, their admins get an email and accept it in the portal, or send open points.', fields: milestoneFields(), values: item,
+      onSubmit: async values => { await api('PATCH', `/api/customers/milestones/${item.id}`, { ...values, version: item.version }); toast(values.status === 'ready' && item.status !== 'ready' ? 'Saved. The customer is told by email.' : 'Saved.'); rerender(); } });
+  },
+  'milestone-delete': async button => {
+    if (!(await confirmDialog({ title: 'Remove this milestone?', message: 'The customer no longer sees it.', confirmLabel: 'Remove', danger: true }))) return;
+    await api('DELETE', `/api/customers/milestones/${button.dataset.id}`);
+    rerender();
+  },
+  'hours-new': () => openForm({
+    title: 'Record maintenance hours', intro: 'The customer sees the date, the work and the hours.', values: { date: todayUae() },
+    fields: [{ name: 'date', label: 'Date', type: 'date', required: true }, { name: 'minutes', label: 'Hours', type: 'select', numeric: true, required: true, options: Array.from({ length: 32 }, (_, index) => [(index + 1) * 30, String((index + 1) / 2)]) },
+      { name: 'description', label: 'Work done', required: true, max: 200, wide: true }],
+    onSubmit: async values => { await api('POST', `/api/customers/${current.subscription.id}/hours`, values); rerender(); },
+  }),
+  'hours-delete': async button => {
+    if (!(await confirmDialog({ title: 'Remove this entry?', message: 'Its hours are free again and the customer no longer sees it.', confirmLabel: 'Remove', danger: true }))) return;
+    await api('DELETE', `/api/customers/hours/${button.dataset.id}`);
+    rerender();
+  },
+  'note-new': () => noteForm({ values: { month: lastMonth(), email: Boolean(state.services.email) } }),
+  'note-edit': button => noteForm({ values: { ...current.notes.find(row => row.id === Number(button.dataset.id)), email: false }, replace: true }),
+  'shared-new': () => openForm({
+    title: 'Share a document with this customer', intro: 'Everyone of this customer who can sign in to the portal can open it. Customers never see your own Documents page.', values: { kind: 'contract', email: Boolean(state.services.email) },
+    fields: [libraryFileField, { name: 'title', label: 'Title', required: true, max: 160, wide: true, placeholder: 'Signed proposal' }, { name: 'kind', label: 'Kind', type: 'select', required: true, options: state.meta.customerDocumentKinds },
+      ...(state.services.email ? [{ name: 'email', label: 'Tell their admins by email', type: 'checkbox', wide: true }] : [])],
+    submitLabel: 'Share',
+    onSubmit: async ({ file, ...data }) => { await api('POST', '/api/customer-documents', { ...data, company_id: current.company.id, upload: await uploadFile(file) }); toast('Shared in the portal.'); rerender(); },
+  }),
+  'shared-delete': async button => {
+    if (!(await confirmDialog({ title: 'Stop sharing this document?', message: 'Its file is deleted here and the customer can no longer open it.', confirmLabel: 'Remove', danger: true }))) return;
+    await api('DELETE', `/api/customer-documents/${button.dataset.id}`);
+    rerender();
+  },
+  'guide-new': () => openForm({ title: 'Add a guide or video', fields: guideFields, submitLabel: 'Add',
+    onSubmit: async data => { await api('POST', '/api/announcements/guides', data); rerender(); } }),
+  'guide-edit': button => {
+    const item = current.guides.find(row => row.id === Number(button.dataset.id));
+    openForm({ title: 'Change the guide', fields: guideFields, values: item, onSubmit: async data => { await api('PATCH', `/api/announcements/guides/${item.id}`, { ...data, version: item.version }); rerender(); } });
+  },
+  'guide-delete': async button => {
+    if (!(await confirmDialog({ title: 'Remove this guide?', message: 'Customers no longer see it.', confirmLabel: 'Remove', danger: true }))) return;
+    await api('DELETE', `/api/announcements/guides/${button.dataset.id}`);
     rerender();
   },
   'customer-autorenew': async () => {
@@ -2542,7 +2698,18 @@ ${state.settings.legal_name}` });
   'portal-revoke': async button => {
     const person = current.contacts.find(item => item.id === Number(button.dataset.id));
     if (!(await confirmDialog({ title: `Remove ${person.name}'s portal access?`, message: 'They are signed out everywhere and their links stop working. You can invite them again later.', confirmLabel: 'Remove access', danger: true }))) return;
-    await api('POST', `/api/contacts/${person.id}/portal`, { action: 'revoke' });
+    const result = await api('POST', `/api/contacts/${person.id}/portal`, { action: 'revoke' });
+    toast(result.needs_main ? 'Access removed. Choose a new main contact for this customer.' : 'Access removed.');
+    rerender();
+  },
+  'portal-role': async button => {
+    const person = current.contacts.find(item => item.id === Number(button.dataset.id));
+    const ask = { admin: [`Make ${person.name} an admin?`, 'Admins accept quotations, give notice, change the company details and manage who has access. They get an email about it.', 'Make an admin'],
+      member: [`Make ${person.name} a member?`, 'Members see everything and send support requests, and cannot sign for the company. They get an email about it.', 'Make a member'],
+      main: [`Make ${person.name} the main contact?`, 'The main contact is always an admin, and nobody on the customer’s side can remove them.', 'Make the main contact'],
+      reset_two_step: [`Reset two-step sign-in for ${person.name}?`, 'Do this only after you have checked that it is really them, for example by calling the number you have. They are signed out, and their next sign-in needs only the emailed link.', 'Reset'] }[button.dataset.role];
+    if (!(await confirmDialog({ title: ask[0], message: ask[1], confirmLabel: ask[2] }))) return;
+    await api('POST', `/api/contacts/${person.id}/portal`, { action: button.dataset.role });
     rerender();
   },
   'announcement-new': () => openForm({
@@ -2727,6 +2894,13 @@ const forms = {
       booking_url: form.elements.booking_url.value.trim() || null, demo_access_days: Number(form.elements.demo_access_days.value) });
     toast('Saved.');
   },
+  'portal-settings': async form => {
+    const text = name => form.elements[name].value.trim() || null;
+    state.settings = await api('PATCH', '/api/settings', { support_phone: text('support_phone'), named_contacts: Number(form.elements.named_contacts.value), support_hours_en: text('support_hours_en'), support_hours_ar: text('support_hours_ar'),
+      support_times_en: text('support_times_en'), support_times_ar: text('support_times_ar') });
+    toast('Portal settings saved.');
+    rerender();
+  },
   'automation-settings': async form => {
     state.settings = await api('PATCH', '/api/settings', { auto_invoice: form.elements.auto_invoice.value, auto_invoice_days: Number(form.elements.auto_invoice_days.value),
       reminders_enabled: form.elements.reminders_enabled.value });
@@ -2743,8 +2917,9 @@ const forms = {
   },
   'agreement-settings': async form => {
     state.settings = await api('PATCH', '/api/settings', { notice_days: Number(form.elements.notice_days.value), suspension_days: Number(form.elements.suspension_days.value),
-      export_days: Number(form.elements.export_days.value), jurisdiction: form.elements.jurisdiction.value, courts: form.elements.courts.value });
+      export_days: Number(form.elements.export_days.value), jurisdiction: form.elements.jurisdiction.value, courts: form.elements.courts.value, contract_basis: form.elements.contract_basis.value });
     toast('Agreement settings saved.');
+    rerender();
   },
   password: async form => {
     await api('POST', '/api/password', { current: form.elements.current.value, password: form.elements.password.value });
@@ -2774,7 +2949,7 @@ document.addEventListener('change', event => {
 // ---- Sign-in -------------------------------------------------------------------------------------
 const PRIVACY_LABELS = { enquiries: ['enquiry', 'enquiries'], contacts: ['contact', 'contacts'], portal_accounts: ['portal account', 'portal accounts'],
   support_messages: ['support message', 'support messages'], emails_sent_to_them: ['email sent to them', 'emails sent to them'], emails_from_them: ['email from them', 'emails from them'],
-  demo_accounts: ['demo account', 'demo accounts'] };
+  demo_accounts: ['demo account', 'demo accounts'], portal_history: ['line of portal history', 'lines of portal history'] };
 
 function privacyResult(found) {
   const held = Object.entries(found.counts).filter(([, n]) => n);

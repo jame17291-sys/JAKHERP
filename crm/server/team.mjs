@@ -19,7 +19,7 @@ const INVITE_DAYS = 3;
 const WRITES = {
   sales: [/^\/api\/(enquiries|companies|contacts|deals|quotes|customers|activities|import|demo)(\/|$)/],
   finance: [/^\/api\/(invoices|payments|customers|companies|activities)(\/|$)/, /^\/api\/quotes\/\d+\/invoice$/],
-  support: [/^\/api\/(tickets|announcements|activities)(\/|$)/, /^\/api\/contacts\/\d+\/portal$/],
+  support: [/^\/api\/(tickets|announcements|activities)(\/|$)/, /^\/api\/contacts\/\d+\/portal$/, /^\/api\/customers\/(\d+\/)?(milestones|hours|notes)(\/|$)/],
 };
 const OWN_ACCOUNT = /^\/api\/(logout|logout-all|password|2fa\/[a-z]+)$/;
 const ADMIN_READS = [/^\/api\/export\//, /^\/api\/users(\/|$)/, /^\/api\/automation(\/|$)/, /^\/api\/privacy(\/|$)/];

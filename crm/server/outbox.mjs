@@ -103,7 +103,7 @@ export async function sendDocument(ctx, input, { mailer, renderPdf, portal = nul
   const contact = portal && document.companyId ? get(ctx.db, 'SELECT id FROM contacts WHERE company_id = ? AND email = ?', document.companyId, to) : null;
   if (contact) {
     const user = ensurePortalUser(ctx.db, contact.id, iso(ctx), { reactivate: false });
-    const target = { quote: `/portal/quotes/${id}`, invoice: `/portal/invoices/${id}`, receipt: `/portal/payments/${id}`, statement: '/portal/invoices' }[type];
+    const target = { quote: `/portal/quotes/${id}`, invoice: `/portal/invoices/${id}`, receipt: `/portal/payments/${id}`, statement: '/portal/statement' }[type];
     if (user && target) {
       const arabic = document.language === 'ar';
       const lead = type === 'quote' ? (arabic ? 'للاطلاع على العرض وقبوله إلكترونياً' : 'View and accept it online') : (arabic ? 'للاطلاع عليه في بوابة العملاء' : 'View it in your customer portal');

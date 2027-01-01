@@ -9,7 +9,7 @@ import {
   toUsdCents,
 } from './domain.mjs';
 import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
-import { activities, businessSettings, defaults, iso, like, log, need, nextNumber, query, today, withPackPrice } from './common.mjs';
+import { activities, businessSettings, defaults, endAccess, iso, like, log, need, nextNumber, query, today, withPackPrice } from './common.mjs';
 import { USER_PACKS, packName, packOf, packTerms } from '../public/pricing.js';
 import { accountBalances, defaultTaxBp, letterhead, receivables } from './billing.mjs';
 import { customerDocuments, maintenance, milestones, serviceNotes } from './service.mjs';
@@ -345,9 +345,8 @@ export function updateContact(ctx, id, input) {
     const readdressed = values.email !== undefined && String(values.email || '').toLowerCase() !== String(before.email || '').toLowerCase();
     const account = (moved || readdressed) && get(ctx.db, 'SELECT id, active FROM portal_users WHERE contact_id = ?', id);
     if (account) {
-      run(ctx.db, 'UPDATE portal_users SET active = 0, company_id = COALESCE(?, company_id) WHERE id = ?', moved ? values.company_id ?? null : null, account.id);
-      run(ctx.db, 'DELETE FROM portal_sessions WHERE portal_user_id = ?', account.id);
-      run(ctx.db, 'DELETE FROM portal_tokens WHERE portal_user_id = ?', account.id);
+      endAccess(ctx.db, account.id);
+      if (moved && values.company_id) run(ctx.db, 'UPDATE portal_users SET company_id = ? WHERE id = ?', values.company_id, account.id);
       if (account.active) log(ctx, 'system', `Portal access for ${before.name} ended: ${moved ? 'moved to another company' : 'email address changed'}. Invite them again if they still need it.`, { company_id: before.company_id, contact_id: id });
     }
     return { id };

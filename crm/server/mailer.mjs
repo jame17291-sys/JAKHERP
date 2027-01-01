@@ -26,15 +26,24 @@ export function createMailer(env, { fetchImpl = fetch, url = 'https://api.brevo.
 }
 
 /**
- * Tells JAKH that something happened. CRM_ALERT_FROM (an address on the same verified domain) keeps these
- * alerts apart from other mail of the usual sender, which a mailbox may have learnt to treat as spam.
- * If the mail service refuses that sender, the alert goes from the usual one: an alert is never lost to it.
+ * The sender of alerts to JAKH: CRM_ALERT_FROM, or alerts@ on the domain customers' email comes from. Its own
+ * address keeps alerts apart from the usual sender, which the owner's mailbox may have learnt to treat as spam.
+ */
+export function alertSender(env) {
+  const usual = env.CRM_MAIL_FROM || env.CRM_NOTIFY_FROM || '';
+  const own = env.CRM_ALERT_FROM || (isEmail(usual) ? `alerts@${usual.split('@')[1]}` : '');
+  return isEmail(own) && own !== usual ? own : null;
+}
+
+/**
+ * Tells JAKH that something happened. If the mail service refuses the alerts' own sender, the alert goes from
+ * the usual one: an alert is never lost to it.
  */
 export async function alertOwner(mailer, env, { subject, text, fromName = 'JAKH CRM' }) {
   const to = env.CRM_NOTIFY_TO || '';
   if (!mailer || !isEmail(to)) return false;
   const message = { to, subject, text, fromName };
-  const own = isEmail(env.CRM_ALERT_FROM || '') ? env.CRM_ALERT_FROM : null;
+  const own = alertSender(env);
   try {
     if (own) {
       try {

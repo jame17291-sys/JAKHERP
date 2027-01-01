@@ -5,7 +5,7 @@
 // admin of the customer (or the person a quotation is addressed to) commits the company.
 import { createHash, randomBytes } from 'node:crypto';
 import { all, get, insert, run, touch, transaction } from './db.mjs';
-import { businessSettings, iso, log, today } from './common.mjs';
+import { businessSettings, endAccess, iso, log, today } from './common.mjs';
 import * as billing from './billing.mjs';
 import * as docs from './documents.mjs';
 import { addDays, dubaiDate, monthlyCents, quoteTotals } from './domain.mjs';
@@ -22,7 +22,7 @@ import { packName, packOf } from '../public/pricing.js';
 import * as announcements from './announcements.mjs';
 import { AR_CATEGORIES, AR_PRIORITIES, WORDS } from './portal_words.mjs';
 
-export { WORDS };
+export { WORDS, endAccess };
 
 const LINK_MINUTES = 20;
 const SESSION_IDLE_MS = 7 * 24 * 3600 * 1000;
@@ -77,13 +77,6 @@ export function ensurePortalUser(db, contactId, at, { reactivate = true } = {}) 
   const id = insert(db, 'portal_users', { company_id: contact.company_id, contact_id: contact.id, email: contact.email, name: contact.name,
     language: contact.language || 'en', active: 1, invited_at: at, created_at: at, ...standing(0) });
   return get(db, 'SELECT * FROM portal_users WHERE id = ?', id);
-}
-
-/** Ends a person's access at once: signed out, links dead, and no longer a contact for support. */
-export function endAccess(db, id) {
-  run(db, 'UPDATE portal_users SET active = 0, main_contact = 0, named_contact = 0, all_tickets = 0, totp_enabled = 0, totp_secret = NULL, totp_last_step = NULL, recovery_hashes = NULL WHERE id = ?', id);
-  run(db, 'DELETE FROM portal_sessions WHERE portal_user_id = ?', id);
-  run(db, 'DELETE FROM portal_tokens WHERE portal_user_id = ?', id);
 }
 
 export const INVITE_TEXT = {
