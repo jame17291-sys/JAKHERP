@@ -278,8 +278,9 @@ reserved in `deploy/release/tenant_records.py`, so no customer system can take
   only in a reviewed recovery window after preserving any later writes.
 
   The 5 November OPS update applied the previously pending migration 11 → 12
-  (nullable subscription AI-state columns). CRM 3.1.0/schema 12 is running with
-  checked SQL/JSON backup and restore evidence. The retained CRM 3.0.0 image
+  (nullable subscription AI-state columns). CRM 3.1.0/schema 12 then ran with
+  checked SQL/JSON backup and restore evidence (schema 13 since 30 December 2026,
+  below). The retained CRM 3.0.0 image
   supports schema 11 and cannot directly use the schema 12 database. Archived
   older release helpers do not contain the new pre-removal guard; do not use
   their image-only rollback for this upgrade.
@@ -301,8 +302,15 @@ into a new `~/.jakh-releases/ops-update-<commit>` folder on the VM, then runs `p
 `update`, `status`, `backup` and `restore-test`. The exact command for a reviewed
 update is given in its handover (first use: `handover/ops-review-2026-11-15/README.md`).
 
-The update that brings the Documents page raises the schema from 12 to 13, so `update-rollback`
-refuses after it: see `handover/ops-documents-2026-12-30/README.md`.
+The helper first copies the whole source (about 150 MB) and prints nothing meanwhile; on 30 December
+2026 that took about 15 minutes. Keep the window open. If it is lost, look before running anything:
+the copy may still be going on (`pgrep -x tar` on the VM), and a second run stops at
+`mkdir: ... File exists` without changing anything. Once no copy or update is running and the copied
+files are checked against the commit, run the five stages from that folder.
+
+The Documents page, live since 30 December 2026, raised the schema from 12 to 13. The image before it
+(`jakh-crm:dde58d4b71ba`, kept stopped as `jakh-crm-previous`) supports schema 12 only, so
+`update-rollback` refuses: see `handover/ops-documents-2026-12-30/README.md`.
 
 ## Restoring a backup
 

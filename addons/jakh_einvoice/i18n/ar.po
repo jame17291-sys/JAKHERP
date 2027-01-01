@@ -11,8 +11,20 @@ msgstr ""
 #. module: jakh_einvoice
 #. odoo-python
 #: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "\"%(line)s\" has VAT. A deduction that changes the price needs a credit note; other deductions have no VAT."
+msgstr "\"%(line)s\" عليه ضريبة قيمة مضافة. الخصم الذي يغيّر السعر يحتاج إلى إشعار دائن، أما الخصومات الأخرى فبلا ضريبة."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
 msgid "\"%(line)s\" has a discount that cannot be sent."
 msgstr "\"%(line)s\" عليه خصم لا يمكن إرساله."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "\"%(line)s\" has another VAT rate than the work. Give retention and advance recovery the same VAT as the work on the contract."
+msgstr "\"%(line)s\" له نسبة ضريبة تختلف عن الأعمال. اجعل ضريبة المحتجزات واسترداد الدفعة المقدمة مثل ضريبة الأعمال في العقد."
 
 #. module: jakh_einvoice
 #. odoo-python
@@ -235,12 +247,6 @@ msgid "Invoice"
 msgstr "الفاتورة"
 
 #. module: jakh_einvoice
-#. odoo-python
-#: code:addons/jakh_einvoice/models/account_move.py:0
-msgid "Invoices made from payment certificates, advances and retention releases wait until the accountant confirms how retention is shown."
-msgstr "الفواتير الصادرة من شهادات الدفع والدفعات المقدمة والإفراج عن المحتجزات تنتظر حتى يؤكد المحاسب طريقة إظهار المحتجزات."
-
-#. module: jakh_einvoice
 #: model_terms:ir.ui.view,arch_db:jakh_einvoice.connection_form
 msgid "Invoices stop being sent until a new key is saved. Remove the key?"
 msgstr "سيتوقف إرسال الفواتير حتى يُحفظ مفتاح جديد. هل تريد إزالة المفتاح؟"
@@ -338,6 +344,12 @@ msgstr "لم يُبلَّغ عنها"
 #: model:ir.model.fields.selection,name:jakh_einvoice.selection__account_move__jakh_einvoice_state__none
 msgid "Not sent"
 msgstr "لم تُرسل"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "Nothing is payable on this certificate after retention and the advance, so there is no e-invoice to send."
+msgstr "لا يوجد مبلغ مستحق على هذه الشهادة بعد المحتجزات والدفعة المقدمة، لذلك لا توجد فاتورة إلكترونية لإرسالها."
 
 #. module: jakh_einvoice
 #: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__number
@@ -645,6 +657,12 @@ msgid "The key file on the server cannot be read."
 msgstr "تعذرت قراءة ملف المفتاح على الخادم."
 
 #. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The lines do not match the payment certificate."
+msgstr "البنود لا تطابق شهادة الدفع."
+
+#. module: jakh_einvoice
 #: model:ir.model.fields.selection,name:jakh_einvoice.selection__account_move__jakh_einvoice_reason__dl8_61_1_b
 msgid "The nature of the supply changed its tax treatment"
 msgstr "تغيّرت طبيعة التوريد فتغيّرت معاملته الضريبية"
@@ -729,6 +747,12 @@ msgstr "الإجماليات المحسوبة بندًا بندًا تختلف �
 #. module: jakh_einvoice
 #. odoo-python
 #: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "This certificate recovers an advance, but the contract has no posted advance invoice."
+msgstr "تسترد هذه الشهادة دفعة مقدمة، لكن العقد بلا فاتورة دفعة مقدمة مرحّلة."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
 msgid "This company is not connected to an e-invoicing provider."
 msgstr "هذه الشركة غير متصلة بمزوّد فوترة إلكترونية."
 
@@ -786,6 +810,12 @@ msgstr "الفواتير الإلكترونية في الإمارات عبر م�
 #: model:ir.model.fields,field_description:jakh_einvoice.field_res_partner__jakh_einvoice_tin
 msgid "UAE tax identification number (TIN)"
 msgstr "رقم التعريف الضريبي في الإمارات (TIN)"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "VAT on this retention was charged with the work, so its release needs no e-invoice."
+msgstr "احتُسبت ضريبة هذه المحتجزات مع الأعمال، لذلك لا يحتاج الإفراج عنها إلى فاتورة إلكترونية."
 
 #. module: jakh_einvoice
 #: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_secret__value
