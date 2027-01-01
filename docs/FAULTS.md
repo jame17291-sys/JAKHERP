@@ -29,5 +29,5 @@ A line is never removed: its status changes.
 
 | No. | Question |
 |---|---|
-| A | No designation can add a product, a product group or a unit: not the inventory manager, the buyers, the production manager or the director. Only an administrator can (checked for all 33 sample designations on 30 December 2026). Who should be able to? The guide says to ask an administrator. |
+| A | No designation could add a product; only an administrator could. **Answered** by the owner on 1 January 2027: the inventory manager can. Done in `jakh_core` 20.0.2.37.2, test `test_product_editor.py`. Product groups, units and deleting products stay with the administrator. |
 | B | Work orders, work centres and by-products are hidden until an administrator turns them on in the manufacturing settings, although the workshop uses them. Should they be on from the start? |

@@ -225,7 +225,7 @@
       <field name="description">Broader native inventory configuration and valuation visibility than Storekeeper. Manages stock operations and approved material issue and return preparation. Does not grant purchasing, direct accounting posting or Settings administration.</field>
       <field name="scope_default">company</field>
       <field name="finance_scope">all</field>
-      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_storekeeper'), ref('stock.group_stock_manager')])]"/>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_storekeeper'), ref('stock.group_stock_manager'), ref('jakh_core.group_product_editor')])]"/>
       <field name="readonly_business" eval="False"/>
     </record>
   </data>

@@ -16,3 +16,4 @@ from . import test_delete_guard
 from . import test_engine_messages
 from . import test_manual
 from . import test_company_choice
+from . import test_product_editor

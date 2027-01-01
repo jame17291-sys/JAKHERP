@@ -520,8 +520,8 @@
      ]
     ],
     "tip": [
-     "Today only an administrator can add products. Ask them for a new one.",
-     "حاليًا لا يضيف المنتجات إلا مدير النظام. اطلب منه المنتج الجديد."
+     "The inventory manager or an administrator adds products. Ask them for a new one.",
+     "يضيف المنتجات مدير المخزون أو مدير النظام. اطلب منهما المنتج الجديد."
     ]
    },
    {

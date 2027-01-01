@@ -2204,7 +2204,7 @@
   "key": "store-products",
   "menu": "stock.menu_product_variant_config_stock",
   "article": "products",
-  "person": "admin",
+  "person": "inventory_manager",
   "related": [
    "stock-now",
    "product-categories",
@@ -2320,8 +2320,8 @@
   ],
   "setup": [
    [
-    "Today only an administrator can add a product. Tell them the name, the unit and the group.",
-    "حاليًا لا يضيف المنتجات إلا مدير النظام. أخبره بالاسم والوحدة والمجموعة."
+    "The inventory manager or an administrator adds products. Others tell them the name, the unit and the group.",
+    "يضيف المنتجات مدير المخزون أو مدير النظام. ويخبرهما الآخرون بالاسم والوحدة والمجموعة."
    ]
   ]
  },
