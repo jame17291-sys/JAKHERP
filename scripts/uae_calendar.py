@@ -32,16 +32,24 @@ PUBLIC_HOLIDAYS = [
     (date(2027, 1, 1), date(2027, 1, 1), "New Year's Day"),
 ]
 # The list is complete for these days. The next holiday after 1 January 2027 is
-# Eid Al Fitr 1448, in March 2027; add the announced dates before seeding later.
+# Eid Al Fitr 1448, in March 2027; add the announced dates once that day has come.
 COVERED_FROM, COVERED_UNTIL = date(2025, 1, 1), date(2027, 2, 28)
 
 HOLIDAY_DATES = frozenset(first + timedelta(days=offset) for first, last, _occasion in PUBLIC_HOLIDAYS
                           for offset in range((last - first).days + 1))
 
 
+def today():
+    return date.today()
+
+
 def require_covered(first, last):
-    """Refuse days the reviewed holiday list does not cover, instead of guessing them."""
-    if first < COVERED_FROM or last > COVERED_UNTIL:
+    """Refuse days that have passed and that the reviewed holiday list does not cover, instead of guessing them.
+
+    Days still to come may lie after the last announcement: MoHRE announces a holiday shortly before it. The samples then
+    plan like everybody else, by the weekend alone. Without this the sample company could not be built in the two months
+    before the end of the list (found on 1 January 2027)."""
+    if first < COVERED_FROM or min(last, today()) > COVERED_UNTIL:
         raise ValueError('The UAE public holidays are reviewed from %s to %s only; add the official MoHRE dates '
                          'for %s to %s first' % (COVERED_FROM, COVERED_UNTIL, first, last))
 
