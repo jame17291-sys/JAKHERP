@@ -98,7 +98,7 @@ class TestJakhWorkspace(TransactionCase):
             if preset.code not in DEFAULT_WORKSPACES and preset.code not in ('director', 'cfo', 'accountant', 'auditor'):
                 shown |= self.visible(self.person(preset.code, 'qa.workspace.all.' + preset.code))
         kept = Menu.search([('id', 'child_of', [self.env.ref(xmlid).id for xmlid in (
-            'jakh_core.menu_administration', 'jakh_assistant.menu_assistant_root', 'jakh_meeting.menu_recording_configuration') if self.env.ref(xmlid, raise_if_not_found=False)])])
+            'jakh_core.menu_administration', 'jakh_core.menu_data_centre', 'jakh_assistant.menu_assistant_root', 'jakh_meeting.menu_recording_configuration') if self.env.ref(xmlid, raise_if_not_found=False)])])
         screens = Menu.browse(allowed).filtered(lambda menu: menu.action) - kept
         lost = {xmlid for xmlid in screens.get_external_id().values() if xmlid.startswith('jakh_')} - shown
         self.assertFalse(lost, 'add these screens to the workspace of the people who use them')

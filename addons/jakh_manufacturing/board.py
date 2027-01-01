@@ -11,7 +11,7 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.date_utils import localized
 from odoo.tools.misc import format_date, format_datetime
-from odoo.addons.jakh_operations.models.procurement import lock_records, refuse_read_only
+from odoo.addons.jakh_operations.models.procurement import refuse_read_only
 from .access import PRODUCTION, authorise, require_fabrication
 from .workboard import DESK_OF_GROUP, DESKS
 
