@@ -44,6 +44,14 @@ class CostAllocation(models.Model):
     move_id = fields.Many2one('account.move', string='Journal entry', readonly=True, copy=False, check_company=True, groups=FINANCIAL)
     reversal_move_id = fields.Many2one('account.move', string='Reversal entry', readonly=True, copy=False, check_company=True, groups=FINANCIAL)
 
+    unbudgeted_projects = fields.Char(string='Projects without a line for overhead', compute='_compute_unbudgeted_projects')
+
+    @api.depends('line_ids.wbs_unbudgeted', 'line_ids.project_id')
+    def _compute_unbudgeted_projects(self):
+        for row in self:
+            row.unbudgeted_projects = ', '.join('%s: %s' % (line.project_id.display_name, line.wbs_id.display_name)
+                                                for line in row.line_ids if line.wbs_unbudgeted) or False
+
     _server_fields = {'state', 'move_id', 'reversal_move_id'}
 
     @api.depends('line_ids.amount')
@@ -232,6 +240,15 @@ class CostAllocationLine(models.Model):
 
     _one_project = models.UniqueIndex('(allocation_id, project_id)', 'A project appears once in an allocation.')
     _share_positive = models.Constraint('CHECK(percent >= 0)', 'A project share cannot be negative.')
+
+    wbs_unbudgeted = fields.Boolean(string='No budget for overhead', compute='_compute_wbs_unbudgeted',
+                                    help='The WBS line has no budget for overhead or preliminaries: the cost lands on a line of work.')
+
+    @api.depends('wbs_id')
+    def _compute_wbs_unbudgeted(self):
+        for line in self:
+            kinds = set(line.sudo().wbs_id.budget_line_ids.mapped('cost_type'))
+            line.wbs_unbudgeted = bool(line.wbs_id) and not kinds & {'overhead', 'preliminaries'}
 
     @api.model_create_multi
     def create(self, values_list):

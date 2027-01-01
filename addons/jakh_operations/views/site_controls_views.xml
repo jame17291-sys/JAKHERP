@@ -51,6 +51,7 @@
     <field name="arch" type="xml">
       <search>
         <field name="name"/><field name="partner_id"/><field name="bank_id"/><field name="project_id"/>
+        <filter name="current_guarantees" string="Draft or active" domain="[('state', 'in', ('draft', 'active'))]"/>
         <filter name="active_guarantees" string="Active" domain="[('state', '=', 'active')]"/>
         <filter name="expiring" string="Expiring within 30 days" domain="[('state', '=', 'active'), ('expiry_date', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
         <separator/>
@@ -63,7 +64,7 @@
   </record>
   <record id="action_bank_guarantees" model="ir.actions.act_window">
     <field name="name">Guarantees and bonds</field><field name="res_model">jakh.bank.guarantee</field><field name="view_mode">list,form</field>
-    <field name="context">{'search_default_active_guarantees': 1}</field>
+    <field name="context">{'search_default_current_guarantees': 1}</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Register a bank guarantee or bond</p>
       <p>Track bid bonds, performance bonds, advance payment and retention guarantees issued for you or received from subcontractors, with expiry reminders.</p></field>
   </record>

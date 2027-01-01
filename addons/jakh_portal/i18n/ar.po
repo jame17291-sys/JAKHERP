@@ -6831,3 +6831,16 @@ msgstr "طلب فحص أعمال (WIR)"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__task_id
 msgid "Task"
 msgstr "المهمة"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/portal.py:0
+msgid "Application accepted"
+msgstr "قُبل الطلب"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/portal.py:0
+#, python-format
+msgid "Draft service entries made: %s. The project manager checks and submits them."
+msgstr "أُنشئت إدخالات خدمة كمسودات: %s. يراجعها مدير المشروع ويقدّمها."

@@ -126,7 +126,10 @@ class PurchaseRequest(models.Model):
             self._jakh_refuse_need_change()
         if self.filtered(lambda rec: rec.state not in ('draft', 'submitted')):
             raise UserError(_('Approved requisitions are immutable. Cancel and create a revised request.'))
-        if self.env.user.has_group('jakh_core.group_technical') and not self.env.user.has_group(FINANCIAL) and set(vals) - {'name', 'required_date', 'material_plan_reference', 'line_ids', 'attachment_ids'}:
+        # Boxes that an administrator added in the form designer control nothing and carry their own access.
+        other = {name for name in vals if not name.startswith('x_jakh_d')} - {
+            'name', 'required_date', 'material_plan_reference', 'line_ids', 'attachment_ids'}
+        if other and self.env.user.has_group('jakh_core.group_technical') and not self.env.user.has_group(FINANCIAL):
             raise AccessError(_('Technical users can edit project quantities and supporting documents only.'))
         return super().write(vals)
 
@@ -210,13 +213,16 @@ class PurchaseRequest(models.Model):
                     committed=rec.currency_id.format(float(committed)), amount=rec.currency_id.format(float(amount)))))
             rec._transition(state='approved', approved_by=self.env.user.id, approved_at=fields.Datetime.now(), reserved_amount=float(amount))
             Entry = self.env['jakh.project.control.entry']
+            # The money is promised from today, also for goods needed next month: until January 2027 the cost report left
+            # an approved requisition out of Commitments until the day its goods were needed.
+            promised = min(rec.required_date, fields.Date.context_today(rec))
             for cost in rec.cost_ids:
                 line_amount = commitment([{'quantity': cost.line_id.quantity, 'unit_price': cost.unit_price}], rec.currency_id.decimal_places, translate=self.env._)
                 Entry._record(
                     name=rec.name, company=rec.company_id, project=rec.project_id, wbs=rec.wbs_id,
                     entry_type='commitment', amount=line_amount, source_model=cost._name, source_id=cost.id,
                     source_key='%s:%s:approved_commitment' % (cost._name, cost.id),
-                    entry_date=rec.required_date, quantity=cost.line_id.quantity, partner=rec.supplier_id,
+                    entry_date=promised, quantity=cost.line_id.quantity, partner=rec.supplier_id,
                     notes=cost.line_id.name,
                 )
         return True

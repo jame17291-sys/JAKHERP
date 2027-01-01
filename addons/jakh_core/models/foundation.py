@@ -251,6 +251,17 @@ class AuditEvent(models.Model):
     event_label = fields.Char(string='Event', compute='_compute_labels')
     record_type = fields.Char(string='Record type', compute='_compute_labels')
 
+    # The page of an entry (January 2027): the reason and what changed in words; the stored entry stays on its own tab.
+    record_name = fields.Char(string='Record', compute='_compute_story')
+    reason = fields.Char(compute='_compute_story')
+    story = fields.Text(string='What was recorded', compute='_compute_story')
+
+    # What the numbers of an entry stand for, when the record itself has no such field.
+    _LINKED = {'companies': 'res.company', 'groups': 'res.groups', 'individual_additions': 'res.groups', 'projects': 'project.project',
+               'project_id': 'project.project', 'user_id': 'res.users', 'owner': 'res.users', 'partner_id': 'res.partner'}
+    # Follows from another line of the same entry, and is too long to read.
+    _DERIVED = {'effective_groups'}
+
     _LABEL_WORDS = {'rfi': 'RFI', 'ai': 'AI', 'mcp': 'MCP', 'wps': 'WPS', 'boq': 'BOQ', 'wbs': 'WBS',
                     'wip': 'WIP', 'ses': 'SES', 'hse': 'HSE', 'vat': 'VAT', 'po': 'PO', 'ncr': 'NCR'}
 
@@ -268,6 +279,76 @@ class AuditEvent(models.Model):
             if model not in names:
                 names[model] = Model._get(model).name or model
             event.record_type = names[model]
+
+    @api.depends('details', 'resource_model', 'resource_id')
+    @api.depends_context('lang', 'uid')
+    def _compute_story(self):
+        for event in self:
+            try:
+                details = json.loads(event.details or '{}')
+            except ValueError:
+                details = {}
+            details = details if isinstance(details, dict) else {}
+            event.record_name = event._jakh_names(event.resource_model, [event.resource_id])[0]
+            reason = details.pop('reason', False)
+            event.reason = reason if isinstance(reason, str) else False
+            before, after = details.pop('before', None), details.pop('after', None)
+            lines = []
+            if isinstance(before, dict) or isinstance(after, dict):
+                before, after = before or {}, after or {}
+                lines += [event._jakh_change(key, before.get(key), after.get(key)) for key in sorted({*before, *after})
+                          if key not in self._DERIVED and (before.get(key) or False) != (after.get(key) or False)]
+            elif before is not None or after is not None:
+                lines.append(event._jakh_change(False, before, after))
+            for key, value in details.items():
+                if key == 'changes' and isinstance(value, dict):
+                    lines += [event._jakh_change(name, *(change.get(side) for side in ('before', 'after'))) if isinstance(change, dict)
+                              else event._jakh_line(name, change) for name, change in value.items()]
+                elif key not in self._DERIVED:
+                    lines.append(event._jakh_line(key, value))
+            event.story = '\n'.join(lines)
+
+    def _jakh_names(self, model, ids):
+        """Names instead of numbers, for the records this person may open; the number stays for any other."""
+        if model not in self.env or not all(type(number) is int for number in ids):
+            return [str(number) for number in ids]
+        records = self.env[model].browse([number for number in ids if number > 0]).exists()
+        # Names of rights and companies say what was given; every other record keeps its own access.
+        allowed = records.sudo() if model in ('res.groups', 'res.company') else records.filtered(lambda row: row.has_access('read'))
+        names = {row.id: row.display_name for row in allowed}
+        return [names.get(number) or str(number) for number in ids]
+
+    def _jakh_words(self, key, value):
+        self.ensure_one()
+        if value is None or value is False or value == [] or value == '':
+            return self.env._('No') if value is False else self.env._('nothing')
+        if value is True:
+            return self.env._('Yes')
+        field = self.env[self.resource_model]._fields.get(key) if self.resource_model in self.env else None
+        model = self._LINKED.get(key) or (field.comodel_name if field is not None and field.relational else False)
+        if model and (type(value) is int or isinstance(value, list)):
+            return ', '.join(self._jakh_names(model, value if isinstance(value, list) else [value]))
+        if field is not None and field.type == 'selection':
+            return dict(field._description_selection(self.env)).get(value, str(value))
+        if isinstance(value, dict):
+            return '; '.join(self._jakh_line(name, item) for name, item in value.items())
+        if isinstance(value, list):
+            return ', '.join(self._jakh_words(False, item) for item in value)
+        return f'{value:,.2f}'.removesuffix('.00') if isinstance(value, float) else str(value)
+
+    def _jakh_key(self, key):
+        field = self.env[self.resource_model]._fields.get(key) if self.resource_model in self.env else None
+        if field is not None:
+            return field._description_string(self.env)
+        words = [self._LABEL_WORDS.get(word, word) for word in str(key).removesuffix('_id').replace('.', ' ').replace('_', ' ').split()]
+        return ' '.join([words[0][:1].upper() + words[0][1:], *words[1:]]) if words else str(key)
+
+    def _jakh_line(self, key, value):
+        return '%s: %s' % (self._jakh_key(key), self._jakh_words(key, value))
+
+    def _jakh_change(self, key, before, after):
+        text = '%s → %s' % (self._jakh_words(key, before or None), self._jakh_words(key, after if after is not None else None))
+        return '%s: %s' % (self._jakh_key(key), text) if key else text
 
     @api.model
     def _append(self, company, operation, resource, details=None):

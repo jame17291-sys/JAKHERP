@@ -23,6 +23,7 @@ from odoo.tools.image import image_data_uri, image_process
 from odoo.addons.jakh_assurance.models.documents import claim_photos
 from odoo.addons.jakh_core.workflow import has_server_defaults
 from .procurement import form_action, lock_records, refuse_read_only, require_role
+from .material_workflow import _MATERIAL_FINISH
 from .quality_check import CAUSES
 
 REPORTERS = ['group_quality', 'group_storekeeper', 'group_procurement', 'group_project_manager', 'group_manager']
@@ -527,7 +528,12 @@ class QualityRejection(models.Model):
             row.quantity, row.location_id, receipt.location_id, unit=order_line.uom_id or row.uom_id, picking_id=picking.id,
             picking_type_id=kind.id, partner_id=picking.partner_id.id, origin_returned_move_id=receipt.id, to_refund=True,
             purchase_line_id=order_line.id, jakh_quality_rejection_id=row.id)
-        picking.date_done = picking.date_done or fields.Datetime.now()
+        # The moves above are already posted. Goods bought through a requisition are controlled: their moves take a new date
+        # only as the first completion stamp of their own delivery, as when a delivery is validated. Until January 2027 this
+        # line was refused for them, so rejected material of a project could not be sent back.
+        if not picking.date_done:
+            stamp = fields.Datetime.now().replace(microsecond=0)
+            picking.with_context(_jakh_material_finish_date=(_MATERIAL_FINISH, tuple(picking.ids), stamp)).date_done = stamp
         self._set(state='settling', return_picking_id=picking.id)
         self._log('returned', picking=picking.id, reference=row.delivery_reference)
         row.activity_ids.unlink()

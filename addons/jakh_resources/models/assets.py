@@ -308,6 +308,17 @@ class FixedAssetDisposal(models.TransientModel):
     loss_account_id = fields.Many2one('account.account', string='Loss account', check_company=True)
     reason = fields.Text(string='Reason', required=True)
 
+    @api.onchange('asset_id')
+    def _onchange_asset_accounts(self):
+        """Start from the accounts of the company's last disposal. The first one is chosen by Finance."""
+        for disposal in self:
+            past = self.env['jakh.fixed.asset'].search([
+                ('company_id', '=', disposal.asset_id.company_id.id), ('state', '=', 'disposed'), ('disposal_move_id.state', '=', 'posted')],
+                order='id desc', limit=50).disposal_move_id.sorted('id', reverse=True).line_ids.account_id
+            for name, kinds in (('gain_account_id', ('income', 'income_other')),
+                                ('loss_account_id', ('expense', 'expense_depreciation', 'expense_other'))):
+                disposal[name] = disposal[name] or past.filtered(lambda account: account.account_type in kinds)[:1]
+
     def action_prepare(self):
         self.ensure_one()
         move = self.asset_id._jakh_prepare_disposal(self)

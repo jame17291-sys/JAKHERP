@@ -161,6 +161,7 @@
               <field name="transfer_ids" invisible="not transfer_ids"/>
               <field name="purchase_request_ids" invisible="not purchase_request_ids"/>
               <field name="purchase_order_ids" invisible="not purchase_order_ids"/>
+              <field name="purchase_progress" invisible="not purchase_progress"/>
             </group>
           </page>
         </notebook>

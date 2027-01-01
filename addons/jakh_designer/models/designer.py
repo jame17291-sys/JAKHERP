@@ -33,6 +33,9 @@ CONTROL_FIELDS = frozenset({'state', 'company_id', 'currency_id', 'x_company_id'
 EXPRESSION_ATTRIBUTES = ('invisible', 'readonly', 'required', 'column_invisible', 'domain', 'context', 'options')
 WORD = re.compile(r'[a-z_][a-z0-9_]*')
 FALSE_VALUES = ('', '0', 'False', 'false')
+# After every extension of the product itself. Some arrange the boxes of a page in columns as late as 190; a custom box added
+# before that stayed behind, without its name, while the preview showed it in the right place.
+FORM_PRIORITY = 250
 
 
 class JakhDesign(models.Model):
@@ -600,7 +603,7 @@ class JakhDesign(models.Model):
         # transaction. A failure rolls back fields, old activation and history.
         view = self.env['ir.ui.view'].sudo().with_context(lang='en_US').create({'name': f'jakh.designer.{design.id}.v{design.version + 1}',
             'model': design.target_model, 'inherit_id': design.base_view_id.id,
-            'mode': 'extension', 'priority': 99, 'arch_db': inherited_arch(design.id, layout, company_field, company_links)})
+            'mode': 'extension', 'priority': FORM_PRIORITY, 'arch_db': inherited_arch(design.id, layout, company_field, company_links)})
         languages = self._arabic_languages()
         terms = arch_terms(layout)
         if languages and terms:

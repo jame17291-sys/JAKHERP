@@ -1,4 +1,6 @@
 """Native claims and internal learning retain construction and permission boundaries."""
+from urllib.parse import urlsplit
+
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
@@ -215,3 +217,20 @@ class TestTrainingAssessmentAccess(HttpCase):
         self.assertEqual(response.status_code, 200)
         self.assertNotIn('Survey Access Error', response.text)
         self.assertIn('QA private induction quiz', response.text)
+
+    def test_the_assessment_opens_in_the_learners_language(self):
+        """Whatever language the browser kept from an earlier page (fault found while filming, January 2027)."""
+        self.env['res.lang']._activate_lang('ar_001')
+        self.env['res.lang']._activate_lang('en_US')
+        # A test offers the language of whoever wrote it, unless it names none: then all.
+        self.assignment.course_id.sudo().assessment_id.lang_ids = False
+        for lang, kept, expected in (('en_US', 'ar_001', 'en-US'), ('ar_001', 'en_US', 'ar-001')):
+            with self.subTest(lang=lang):
+                self.learner.lang = lang
+                action = self.assignment.with_user(self.learner).action_start_assessment()
+                self.opener.cookies.clear()
+                self.authenticate(self.learner.login, 'qa')
+                self.opener.cookies.set('frontend_lang', kept, domain=urlsplit(self.base_url()).hostname)
+                response = self.url_open(action['url'])
+                self.assertEqual(response.status_code, 200)
+                self.assertIn('lang="%s"' % expected, response.text[:3000])

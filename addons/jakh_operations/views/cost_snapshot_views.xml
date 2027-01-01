@@ -48,7 +48,7 @@
             <field name="history_detail" invisible="1"/>
             <p class="text-muted" invisible="not trend_start">The month before was approved before costs were recorded by cost type: the trend by cost type starts this month, with no movement of its own.</p>
             <field name="trend_start" invisible="1"/>
-            <field name="type_line_ids"><list><field name="cost_type"/><field name="revised" sum="Revised budget"/><field name="revised_movement" sum="Budget change" optional="show"/><field name="committed" sum="Committed"/>
+            <field name="type_line_ids"><list><field name="cost_type"/><field name="revised"/><field name="revised_movement" sum="Budget change" optional="show"/><field name="committed" sum="Committed"/>
               <field name="committed_movement" sum="Committed this period" optional="show"/><field name="received" sum="Received" optional="hide"/><field name="actual" sum="Actual cost"/><field name="actual_movement" sum="Cost this period"/>
               <field name="certified" sum="Certified revenue" optional="show"/><field name="billed" sum="Billed revenue" optional="hide"/><field name="currency_id" column_invisible="1"/></list></field>
           </page>
@@ -75,10 +75,12 @@
   <record id="action_cost_snapshots" model="ir.actions.act_window"><field name="name">Month-end cost history</field><field name="res_model">jakh.cost.snapshot</field><field name="view_mode">list,pivot,graph,form</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No month-end snapshots yet</p><p>Each month JAKH drafts a snapshot of every project's cost report. Finance approves it to lock the month; the next month shows its movement against it.</p></field></record>
 
+  <!-- Amounts to date repeat in every month, so only what moved in a month adds up below the list. Grouped by period, each
+       month still shows its own totals. -->
   <record id="cost_snapshot_line_list" model="ir.ui.view"><field name="name">jakh.cost.snapshot.line.list</field><field name="model">jakh.cost.snapshot.line</field><field name="arch" type="xml">
-    <list create="0" edit="0"><field name="period"/><field name="project_id"/><field name="wbs_id"/><field name="revised" sum="Revised budget"/><field name="committed_movement" sum="Committed this period" optional="show"/>
-      <field name="actual" sum="Actual cost"/><field name="actual_movement" sum="Cost this period"/><field name="previous_forecast" optional="show" sum="Previous forecast"/><field name="forecast" sum="Forecast"/><field name="forecast_movement" sum="Forecast change"/>
-      <field name="certified_movement" sum="Certified this period" optional="show"/><field name="variance" sum="Variance" decoration-danger="variance &lt; 0"/><field name="state" optional="hide"/><field name="currency_id" column_invisible="1"/></list></field></record>
+    <list create="0" edit="0"><field name="period"/><field name="project_id"/><field name="wbs_id"/><field name="revised"/><field name="committed_movement" sum="Committed this period" optional="show"/>
+      <field name="actual"/><field name="actual_movement" sum="Cost this period"/><field name="previous_forecast" optional="show"/><field name="forecast"/><field name="forecast_movement" sum="Forecast change"/>
+      <field name="certified_movement" sum="Certified this period" optional="show"/><field name="variance" decoration-danger="variance &lt; 0"/><field name="state" optional="hide"/><field name="currency_id" column_invisible="1"/></list></field></record>
   <record id="cost_snapshot_line_pivot" model="ir.ui.view"><field name="name">jakh.cost.snapshot.line.pivot</field><field name="model">jakh.cost.snapshot.line</field><field name="arch" type="xml">
     <pivot string="Monthly cost movement"><field name="project_id" type="row"/><field name="period" interval="month" type="col"/><field name="actual_movement" type="measure"/><field name="forecast_movement" type="measure"/></pivot></field></record>
   <record id="cost_snapshot_line_search" model="ir.ui.view"><field name="name">jakh.cost.snapshot.line.search</field><field name="model">jakh.cost.snapshot.line</field><field name="arch" type="xml">
@@ -94,8 +96,8 @@
 
   <record id="cost_snapshot_type_list" model="ir.ui.view"><field name="name">jakh.cost.snapshot.type.list</field><field name="model">jakh.cost.snapshot.type</field><field name="arch" type="xml">
     <list create="0" edit="0" delete="0" class="jakh-report-table"><field name="period"/><field name="project_id"/><field name="cost_type"/><field name="revised" sum="Revised budget"/><field name="revised_movement" sum="Budget change" optional="show"/>
-      <field name="committed" sum="Committed"/><field name="committed_movement" sum="Committed this period" optional="show"/><field name="actual" sum="Actual cost"/><field name="actual_movement" sum="Cost this period"/>
-      <field name="certified" sum="Certified revenue" optional="hide"/><field name="trend_start" optional="hide"/><field name="state" optional="hide"/><field name="currency_id" column_invisible="1"/></list></field></record>
+      <field name="committed"/><field name="committed_movement" sum="Committed this period" optional="show"/><field name="actual"/><field name="actual_movement" sum="Cost this period"/>
+      <field name="certified" optional="hide"/><field name="trend_start" optional="hide"/><field name="state" optional="hide"/><field name="currency_id" column_invisible="1"/></list></field></record>
   <record id="cost_snapshot_type_pivot" model="ir.ui.view"><field name="name">jakh.cost.snapshot.type.pivot</field><field name="model">jakh.cost.snapshot.type</field><field name="arch" type="xml">
     <pivot string="Movement by cost type"><field name="cost_type" type="row"/><field name="period" interval="month" type="col"/><field name="actual_movement" type="measure"/></pivot></field></record>
   <record id="cost_snapshot_type_graph" model="ir.ui.view"><field name="name">jakh.cost.snapshot.type.graph</field><field name="model">jakh.cost.snapshot.type</field><field name="arch" type="xml">

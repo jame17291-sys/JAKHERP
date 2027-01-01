@@ -19,6 +19,7 @@ never rendered as HTML.
 from odoo import _, api, Command, fields, models, tools
 from odoo.exceptions import AccessError, UserError, ValidationError
 
+from odoo.addons.jakh_operations.models.procurement import refuse_read_only
 from .parties import RESPONDING_OWNER_ROLES
 
 REVIEWERS = ('jakh_core.group_manager', 'jakh_core.group_commercial', 'jakh_core.group_project_manager')
@@ -217,13 +218,20 @@ class SubcontractApplication(models.Model):
             raise AccessError(_('A QS, commercial manager or project manager reviews payment applications.'))
 
     def action_accept(self):
-        """Turn the claimed quantities into draft service entries, created as the reviewer."""
+        """Turn the claimed quantities into draft service entries, in the reviewer's name.
+
+        The reviewer's own rights to orders and service entries do not matter here: a quantity surveyor and a project
+        manager are asked to review the application, and until January 2027 accepting it stopped with an access error for
+        both. What is written comes only from the application, and the entries stay drafts that others submit and approve.
+        """
         self.ensure_one()
         self._require_reviewer()
+        refuse_read_only(self.env)
+        self.check_access('write')
         if self.state != 'submitted':
             raise UserError(_('Only a submitted application can be accepted.'))
-        entries = self.env['jakh.subcontract.service.entry']
-        for line in self.line_ids.filtered(lambda row: row.claimed_quantity > 0):
+        entries = self.env['jakh.subcontract.service.entry'].sudo()
+        for line in self.sudo().line_ids.filtered(lambda row: row.claimed_quantity > 0):
             entries |= entries.create({
                 'name': _('%(application)s — %(item)s', application=self.name, item=line.purchase_line_id.name),
                 'purchase_line_id': line.purchase_line_id.id, 'quantity': line.claimed_quantity,
@@ -231,7 +239,13 @@ class SubcontractApplication(models.Model):
                 'notes': _('From the subcontractor payment application for %(start)s to %(end)s.',
                            start=self.period_start, end=self.period_end)})
         self.sudo().write({'state': 'accepted', 'service_entry_ids': [Command.set(entries.ids)]})
-        self.env['jakh.audit.event']._append(self.company_id, 'portal.application_accepted', self, {'entries': entries.ids})
+        self.env['jakh.audit.event'].sudo()._append(self.company_id, 'portal.application_accepted', self, {'entries': entries.ids})
+        if not entries.sudo(False).has_access('read'):
+            # A quantity surveyor reviews the claim and does not open service entries: say what happened and stay here.
+            return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
+                'type': 'success', 'title': _('Application accepted'),
+                'message': _('Draft service entries made: %s. The project manager checks and submits them.', len(entries)),
+                'next': {'type': 'ir.actions.act_window_close'}}}
         return {'type': 'ir.actions.act_window', 'res_model': entries._name, 'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')],
                 'domain': [('id', 'in', entries.ids)], 'name': _('Service entries')}
 

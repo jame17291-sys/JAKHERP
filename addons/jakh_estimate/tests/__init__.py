@@ -6,3 +6,4 @@ from . import test_prelims
 from . import test_source_documents
 from . import test_walkthrough_r43
 from . import test_sales_team
+from . import test_filming_faults

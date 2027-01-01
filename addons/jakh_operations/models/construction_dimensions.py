@@ -83,8 +83,11 @@ class PurchaseOrderLine(models.Model):
 
     def _prepare_account_move_line(self, move=False):
         values = super()._prepare_account_move_line(move=move)
-        if self.jakh_request_line_id:
-            account = self.jakh_request_line_id.request_id.project_id.account_id
+        # Read for the payables clerk as well, who bills orders and has no right to requisitions or projects: until January
+        # 2027 only an accountant could turn the order of a project into a bill.
+        requested = self.sudo().jakh_request_line_id
+        if requested:
+            account = requested.request_id.project_id.account_id
             if account:
                 values['analytic_distribution'] = {str(account.id): 100}
             # Perpetual stocked material is an inventory asset at supplier

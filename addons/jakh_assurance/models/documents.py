@@ -55,6 +55,7 @@ class Document(models.Model):
 
 class DocumentRevision(models.Model):
     _name = 'jakh.document.revision'
+    _rec_names_search = ['document_id.code', 'document_id.name', 'name']  # a drawing is asked for by its number, never by "A"
     _description = 'Controlled Document Revision'
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _check_company_auto = True
@@ -72,6 +73,8 @@ class DocumentRevision(models.Model):
     approved_by_id = fields.Many2one('res.users', readonly=True, copy=False)
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Awaiting Review'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True, copy=False, string='Status')
     attachment_ids = fields.One2many('ir.attachment', 'res_id', domain=[('res_model', '=', 'jakh.document.revision')], string='Files')
+    upload_ids = fields.Many2many('ir.attachment', string='Revision file', compute='_compute_upload_ids', inverse='_inverse_upload_ids',
+                                  help='The drawing or document itself. It locks with the revision when it is submitted.')
     cycle_days = fields.Float(compute='_compute_cycle', store=True, aggregator='avg')
     pending_days = fields.Float(compute='_compute_pending_days', string='Pending review age (days)')
     issued_for_construction = fields.Boolean(string='Issued for construction', tracking=True,
@@ -80,6 +83,25 @@ class DocumentRevision(models.Model):
                                         ('superseded', 'Superseded'), ('rejected', 'Rejected')],
                                        string='Register status', compute='_compute_register_status', store=True,
                                        help='Current: the latest approved revision of the document. Earlier approved revisions are superseded.')
+
+    @api.depends('document_id.code', 'name')
+    def _compute_display_name(self):
+        for row in self:
+            row.display_name = self.env._('%(code)s rev %(revision)s', code=row.document_id.code, revision=row.name) if row.document_id.code else row.name
+
+    @api.depends('attachment_ids')
+    def _compute_upload_ids(self):
+        for row in self:
+            row.upload_ids = row.attachment_ids
+
+    def _inverse_upload_ids(self):
+        """Files added on the form belong to the revision from its first save. One taken off the form is deleted, as the
+        paperclip does it: a file left behind would still go out with the revision."""
+        for row in self:
+            files = row.upload_ids
+            (row.attachment_ids - files).unlink()
+            claim_photos(row, 'upload_ids')
+            row.invalidate_recordset(['attachment_ids', 'upload_ids'])
 
     _revision_unique = models.Constraint('UNIQUE(document_id, name)', 'Revision must be unique within a document.')
 

@@ -47,5 +47,9 @@
       <t t-if="sale_order.amount_tax"><t t-set="subtitle">Tax Included</t></t>
       <t t-else=""><t t-set="subtitle">No tax charged</t></t>
     </xpath>
+    <!-- "Down payment: 0.00" stood on every quotation, also when none is asked (January 2027). -->
+    <xpath expr="//div[@t-if=&quot;sale_order.state in ('draft', 'sent') and sale_order.prepayment_percent != 1.0&quot;]" position="attributes">
+      <attribute name="t-if">sale_order.state in ('draft', 'sent') and 0 &lt; sale_order.prepayment_percent &lt; 1.0</attribute>
+    </xpath>
   </template>
 </odoo>

@@ -194,13 +194,13 @@ DEFAULT_WORKSPACES = {
                         'jakh_operations.menu_project_contracts',
                         'jakh_operations.menu_variations', 'jakh_operations.menu_change_events', 'jakh_operations.menu_claims',
                         'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_purchase_requests',
-                        'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_use',
-                        'jakh_operations.menu_material_plans',
+                        'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns',
+                        'jakh_operations.menu_material_use', 'jakh_operations.menu_material_plans',
                         'jakh_operations.menu_project_stock', 'jakh_operations.menu_project_stock_releases',
                         'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', 'jakh_operations.menu_actual_feeds',
                         'jakh_resources.menu_labour_charge', WHERE_IS, 'jakh_operations.menu_site_resources', RATE_CARDS,
                         HIRE_CHARGES, DIARY_PLANT_HOURS, TRANSFERS, RETURNABLES_ON_SITE, WRITE_OFFS, EQUIPMENT_REQUESTS, REPAIR_REQUESTS, HIRE_INS,
-                        'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_core.menu_assurance',
+                        'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_portal.menu_applications', 'jakh_core.menu_assurance',
                         PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS, PROCUREMENT_ANALYSIS, STORES_ANALYSIS, PLANT_ANALYSIS,
                         SUBCONTRACTS_ANALYSIS, 'jakh_portal.menu_client_responses', 'jakh_portal.menu_project_parties',
                         NOTICE_CLAUSES) + _CONTRACT_ADMIN + (REPORTS,),
@@ -455,6 +455,13 @@ class Menu(models.Model):
             keep = workspace | _menus(self.env, ESSENTIAL_MENUS)
             keep_ids = set(Menu.search([('id', 'child_of', keep.ids)]).ids) | set(Menu.search([('id', 'parent_of', keep.ids)]).ids)
             hidden.update(set(Menu.search([]).ids) - keep_ids)
+        visible = self._visible_menu_ids()
+        for menu in self._jakh_refused_menus():
+            # With it goes each folder that shows nothing else.
+            while menu and menu.id not in hidden:
+                hidden.add(menu.id)
+                folder = menu.parent_id
+                menu = folder if folder and not folder.action and not (set(folder.child_id.ids) & visible) - hidden else folder.browse()
         # An area's landing action is always allowed, so its root would show with no
         # section the user can open. Hide such an area.
         allowed = set(self._visible_menu_ids())
@@ -470,6 +477,18 @@ class Menu(models.Model):
             if self.env['jakh.report.catalogue']._jakh_has_entries(allowed - hidden):
                 hidden.discard(reports.id)
         return sorted(hidden)
+
+    @api.model
+    def _jakh_refused_menus(self):
+        """Menus that open through a server action which refuses this person. The engine shows them to whoever may read the
+        records and refuses on the click: an accountant met "You don't have enough access rights" on Physical inventory and
+        Stock by location (January 2027). The same test as ir.actions.server._can_execute_action_on_records."""
+        menus = self.sudo().with_context({}).browse(self._visible_menu_ids()).filtered(
+            lambda menu: menu.action and menu.action._name == 'ir.actions.server')
+        groups = self.env.user.all_group_ids
+        return menus.filtered(lambda menu: not (
+            menu.action.group_ids & groups if menu.action.group_ids
+            else menu.action.model_name in self.env and self.env[menu.action.model_name].has_access('write')))
 
 
 class EmbeddedActions(models.Model):
