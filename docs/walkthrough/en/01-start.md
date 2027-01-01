@@ -72,7 +72,7 @@
 <a id="approvals"></a>
 ## Approvals, delegation and locked records
 
-**What it is for.** Approval rules select a route by document, company, project and amount. Each step has eligible approvers, optional conditions and due dates. Submission and approval identities are preserved. A delegation lets a named stand-in decide, in My Approvals and between two dates, the steps waiting for someone who is away; it covers only documents routed through approval rules and grants no other permission.
+**What it is for.** Approval rules select a route by document, company, project and amount. When the price of a waiting requisition changes, the route is chosen again for the new amount; if that is another rule, approvals given before no longer count. Each step has eligible approvers, optional conditions and due dates. Submission and approval identities are preserved. A delegation lets a named stand-in decide, in My Approvals and between two dates, the steps waiting for someone who is away; it covers only documents routed through approval rules and grants no other permission.
 
 ### Steps
 

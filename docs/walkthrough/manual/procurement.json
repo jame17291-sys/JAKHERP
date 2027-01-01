@@ -1037,8 +1037,8 @@
    }
   ],
   "example": [
-   "The sample company stops orders that are above the budget of their WBS line. Another choice only warns.",
-   "توقف شركة العينة الأوامر التي تتجاوز ميزانية سطر هيكل العمل. ويوجد خيار آخر يكتفي بالتحذير."
+   "The sample company stops orders that are above the budget of their WBS line. Another choice only warns. Everything promised on that line counts: requisitions, subcontracts, direct orders and plant bookings.",
+   "توقف شركة العينة الأوامر التي تتجاوز ميزانية سطر هيكل العمل. ويوجد خيار آخر يكتفي بالتحذير. ويُحسب كل ما التُزم به على هذا السطر: طلبات الشراء وعقود الباطن والأوامر المباشرة وحجوزات المعدات."
   ],
   "mistakes": [
    [
