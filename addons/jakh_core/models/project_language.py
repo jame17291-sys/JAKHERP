@@ -24,8 +24,9 @@ _lt = LazyTranslate(__name__)
 # ("3 مهام"), not the heading form ("المهام") the engine catalogue has.
 TASK_LABEL = _lt('Tasks')
 # The engine's default stages (project.project._default_type_ids), then the sample stages that
-# scripts/refine_sales_demo.py adds to demonstration projects without stages.
-TASK_STAGES = (_lt('New'), _lt('In Progress'), _lt('Done'), _lt('Cancelled'), _lt('To plan'), _lt('In progress'))
+# scripts/refine_sales_demo.py adds to demonstration projects without stages, then each person's own columns.
+TASK_STAGES = (_lt('New'), _lt('In Progress'), _lt('Done'), _lt('Cancelled'), _lt('To plan'), _lt('In progress'),
+               _lt('Inbox'), _lt('Today'), _lt('This Week'), _lt('This Month'), _lt('Later'))
 # The open task count on project cards with its singular, dual and plural (demo walkthrough, 17 November 2026:
 # "1 Tasks", "1 مهام"), while the label is still the default wording. A typed label keeps "<count> <label>".
 TASK_COUNT = {'en': {'one': '{count} Task', 'other': '{count} Tasks'},

@@ -23,12 +23,12 @@ class WorkshopScreen(models.AbstractModel):
 
     @api.model
     def _operations(self, centre):
-        """What this work centre has open now: running first, then the planned order."""
+        """What this work centre has open now: running first, then the planned work in its order, then work without a time."""
         found = self.env['mrp.workorder'].search([
             ('workcenter_id', '=', centre.id), ('state', 'in', OPEN), ('production_id.state', 'in', ('confirmed', 'progress', 'to_close')),
             ('company_id', '=', self.env.company.id)], order='date_start, id', limit=60)
         rank = {'progress': 0, 'ready': 1, 'blocked': 2}
-        return found.sorted(lambda work: (rank[work.state], work.date_start or fields.Datetime.now(), work.id))
+        return found.sorted(lambda work: (rank[work.state], not work.leave_id, work.date_start or fields.Datetime.now(), work.id))
 
     @api.model
     def get_work(self, centre_id=False):

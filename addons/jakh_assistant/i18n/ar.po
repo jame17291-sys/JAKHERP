@@ -1717,7 +1717,7 @@ msgstr "متوقف"
 #. module: jakh_assistant
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_notice_clause__trigger_event__rfi_answer
 msgid "RFI answer with a cost or time impact"
-msgstr "إجابة على طلب معلومات لها أثر على التكلفة أو المدة"
+msgstr "إجابة على طلب استيضاح لها أثر على التكلفة أو المدة"
 
 #. module: jakh_assistant
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_policy__action__read

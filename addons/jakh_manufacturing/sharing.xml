@@ -72,7 +72,7 @@
     <field name="search_view_id" ref="transfer_search"/>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No stock is shared between batches</p><p>Open the batch that needs units or components and choose Use stock of another batch.</p></field>
   </record>
-  <menuitem id="menu_transfers" name="Shared stock" parent="menu_workshop" action="action_transfers" sequence="27" groups="group_viewer"/>
+  <menuitem id="menu_transfers" name="Shared stock" parent="menu_orders" action="action_transfers" sequence="50" groups="group_viewer"/>
 
   <record id="release_form_sharing" model="ir.ui.view">
     <field name="name">jakh.fabrication.release.form.sharing</field>

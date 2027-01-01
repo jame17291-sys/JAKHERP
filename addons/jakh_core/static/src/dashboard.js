@@ -19,6 +19,26 @@ const ROLE_VIEW_KEY = "jakh.dashboard.roleView.v1";
 const BASE_SECTIONS = ["kpis", "gauges", "chart", "reminders", "reports"];
 const PROJECT_SECTIONS = ["attention", "reminders", "kpis", "health", "pipeline", "outlook", "bids", "gauges", "chart", "reports"];
 
+/** The page behind a counted figure, showing exactly the records it counted. */
+export async function recordsAction(card) {
+    // Resolve the existing native action rather than recreating a second router.
+    const result = await rpc("/web/action/load", { action_id: card.action });
+    result.domain = card.domain;
+    result.name = card.label;
+    // Native sample rows are illustrative, not contributors to this KPI.
+    result.useSampleModel = false;
+    result.help = _t("No records match this indicator for your selected companies.");
+    result.context = makeContext([result.context || {}], user.context);
+    // A saved default filter must not silently narrow a KPI's contributing records.
+    for (const key of Object.keys(result.context)) {
+        if (key.startsWith("search_default_")) {
+            delete result.context[key];
+        }
+    }
+    result.context.search_disable_custom_filters = true;
+    return result;
+}
+
 export class JakhDashboard extends Component {
     static template = "jakh_core.Dashboard";
     static components = { JakhProblemNumber, JakhChart };
@@ -119,24 +139,7 @@ export class JakhDashboard extends Component {
         }
     }
 
-    async openCard(card) {
-        // Resolve the existing native action rather than recreating a second router.
-        const result = await rpc("/web/action/load", { action_id: card.action });
-        result.domain = card.domain;
-        result.name = card.label;
-        // Native sample rows are illustrative, not contributors to this KPI.
-        result.useSampleModel = false;
-        result.help = _t("No records match this indicator for your selected companies.");
-        result.context = makeContext([result.context || {}], user.context);
-        // A saved default filter must not silently narrow a KPI's contributing records.
-        for (const key of Object.keys(result.context)) {
-            if (key.startsWith("search_default_")) {
-                delete result.context[key];
-            }
-        }
-        result.context.search_disable_custom_filters = true;
-        return this.action.doAction(result);
-    }
+    async openCard(card) { return this.action.doAction(await recordsAction(card)); }
 
     openReport(report) { return this.action.doAction(report.action); }
 

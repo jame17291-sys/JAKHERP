@@ -97,6 +97,7 @@ inspection_checkpoint_read,Inspection checklist read,jakh.inspection.checkpoint,
 inspection_checkpoint_manager,Inspection checklist manager,jakh.inspection.checkpoint,jakh_core.group_manager,crud,
 inspection_checkpoint_quality,Inspection checklist quality,jakh.inspection.checkpoint,jakh_core.group_quality,crud,
 inspection_checkpoint_technical,Inspection checklist technical,jakh.inspection.checkpoint,jakh_core.group_technical,crud,
+inspection_checkpoint_project_manager,Inspection checklist project manager,jakh.inspection.checkpoint,jakh_core.group_project_manager,crud,
 inspection_checkpoint_scope,Inspection checklist scope,jakh.inspection.checkpoint,,crud,"[('case_id', 'access', 'read')]"
 correspondence_manager,Manage project correspondence,jakh.project.correspondence,jakh_core.group_manager,crud,
 correspondence_controller,Control project correspondence,jakh.project.correspondence,jakh_core.group_document_controller,crud,

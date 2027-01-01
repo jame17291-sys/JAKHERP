@@ -82,7 +82,7 @@ receipt distinguishes those screens from the operational examples.
 
 ## Workshop, quality, people and contract examples (29 December 2026)
 
-Two more steps fill the screens that were added since the last release. Both default to rollback, compare the earlier
+These steps fill the screens that were added since the last release. They default to rollback, compare the earlier
 accounting rows before and after, and change nothing when they run again:
 
 - `scripts/demo_workshop.py`: receiving checks, rejected goods and their return, recovered material, stock kept for
@@ -93,6 +93,12 @@ accounting rows before and after, and change nothing when they run again:
 - `scripts/demo_order_closing.py` (30 December 2026): two orders that did not arrive in full. The rest of one is
   closed; the other waits for purchasing, for the presenter and for the guide. A script of its own, because the two above
   run only once on a demonstration.
+- `scripts/demo_planning.py` (1 January 2027): orders on the planning board, some booked and some waiting, and a material
+  plan with a part that is short, one that comes too late and one that is already asked for.
+- `scripts/demo_corrections.py` (1 January 2027): puts right sample data that did not fit its project or left a screen
+  empty: employee records of every sample person, hours with a work package and a cost, machines of the plant register with
+  their bookings, guarantees with their advance, and wrong places, snags and texts. It looks for what is wrong, so data that
+  is already right stays as it is.
 
 A coverage check lists every menu without an example, so a new screen cannot be forgotten. Every engineering limit,
 rate and permit number is marked as an example. A customer's database receives none of these records, which

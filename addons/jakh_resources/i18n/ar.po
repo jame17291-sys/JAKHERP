@@ -96,8 +96,8 @@ msgid "Equipment register"
 msgstr "سجل المعدات"
 
 #. module: jakh_resources
-#: model:ir.ui.menu,name:fleet.menu_root
 #: model:jakh.report.catalogue,audience:jakh_resources.report_q14
+#: model:ir.ui.menu,name:fleet.menu_root
 msgid "Fleet"
 msgstr "الأسطول"
 
@@ -20147,7 +20147,7 @@ msgstr "يُقيَّد دائناً: يُخرج التكلفة من التكال
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_housing_recharge__cost_type
 msgid "Where the recharge is reported in project budgets."
-msgstr "موضع ظهور التحميل في موازنات المشاريع."
+msgstr "موضع ظهور التحميل في ميزانيات المشاريع."
 
 #. module: jakh_resources
 #: model:ir.model.constraint,message:jakh_resources.constraint_jakh_camp_bed_name_in_camp

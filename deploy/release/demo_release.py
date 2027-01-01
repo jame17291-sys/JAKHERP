@@ -128,9 +128,10 @@ company = json.loads(env['ir.config_parameter'].sudo().get_str('jakh.sales_demo.
 owners = env.ref('jakh_core.group_platform_owner').sudo().user_ids.filtered(
     lambda user: user.active and company in user.company_ids.ids).sorted('id')
 owner = env(user=owners[0].id, su=False, context=dict(env.context, allowed_company_ids=[company]))
-import demo_workshop, demo_people_and_contracts, demo_order_closing
+import demo_workshop, demo_people_and_contracts, demo_order_closing, demo_planning, demo_corrections
 '''
-SAMPLES = {'workshop': 'demo_workshop', 'people': 'demo_people_and_contracts', 'orders': 'demo_order_closing'}
+SAMPLES = {'workshop': 'demo_workshop', 'people': 'demo_people_and_contracts', 'orders': 'demo_order_closing',
+           'planning': 'demo_planning', 'corrections': 'demo_corrections'}
 # Adding and reading back are processes of their own: a script refuses a database with any other connection,
 # and the one before leaves a spare connection open.
 EXAMPLES = {name + step: EXAMPLES_START + '%s.%s\nprint(\'JAKH EXAMPLES\' + \' %s DONE\')\n' % (script, call, name + step)

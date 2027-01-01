@@ -1,0 +1,71 @@
+"""Small corrections of the engine's own screens: choices that its Arabic catalogue leaves in English (docs/FAULTS.md, no. 31), and two
+figures that refused the whole screen to people who may read an order or a design but not the work on it."""
+from odoo import api, fields, models
+
+
+class AnalyticLine(models.Model):
+    _inherit = 'account.analytic.line'
+
+    @api.model
+    def _selection_billable_type(self):
+        _ = self.env._
+        named = {
+            'Service Revenue (Fixed Price)': _('Service Revenue (Fixed Price)'),
+            'Service Revenue (Time & Materials)': _('Service Revenue (Time & Materials)'),
+            'Service Revenue (Milestones)': _('Service Revenue (Milestones)'),
+            'Service Revenue (Manual)': _('Service Revenue (Manual)'),
+            'Timesheets (Fixed Price)': _('Timesheets (Fixed Price)'),
+            'Timesheets (Time & Materials)': _('Timesheets (Time & Materials)'),
+            'Timesheets (Milestones)': _('Timesheets (Milestones)'),
+            'Timesheets (Manual)': _('Timesheets (Manual)'),
+            'Timesheets (Non-Billable)': _('Timesheets (Non-Billable)'),
+            'Expenses (Costs)': _('Expenses (Costs)'),
+            'Expenses (Revenue)': _('Expenses (Revenue)'),
+            'Inventory Transfers (Costs)': _('Inventory Transfers (Costs)'),
+            'Inventory Transfers (Revenue)': _('Inventory Transfers (Revenue)'),
+            'Manufacturing Orders': _('Manufacturing Orders'),
+            'Purchase Orders': _('Purchase Orders'),
+            'Materials': _('Materials'),
+            'Other Costs': _('Other Costs'),
+            'Other Revenue': _('Other Revenue'),
+        }
+        return [(value, named.get(label, label)) for value, label in super()._selection_billable_type()]
+
+
+class OperationType(models.Model):
+    _inherit = 'stock.picking.type'
+
+    def _jakh_label_choices(self, choices):
+        _ = self.env._
+        words = {
+            'One per lot/SN': _('One per lot/SN'), 'One per unit': _('One per unit'),
+            'with price': _('with price'), 'with packaging': _('with packaging'),
+            'ZPL Labels': _('ZPL Labels'), 'Alternative': _('Alternative'), 'Jewelry': _('Jewelry'), 'Normal': _('Normal'), 'Small': _('Small'),
+            'Barcode': _('Barcode'), 'Dymo': _('Dymo'),
+        }
+        named = []
+        for value, label in choices:
+            for english, local in words.items():
+                label = label.replace(english, local)
+            named.append((value, label))
+        return named
+
+    @api.model
+    def _get_product_label_format_selection(self):
+        return self._jakh_label_choices(super()._get_product_label_format_selection())
+
+    @api.model
+    def _get_lot_label_format_selection(self):
+        return self._jakh_label_choices(super()._get_lot_label_format_selection())
+
+
+class Order(models.Model):
+    _inherit = 'mrp.production'
+
+    active_workcenter_ids = fields.Many2many(compute_sudo=True)
+
+
+class Design(models.Model):
+    _inherit = 'mrp.bom'
+
+    show_copy_operations_button = fields.Boolean(compute_sudo=True)

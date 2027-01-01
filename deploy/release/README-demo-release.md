@@ -88,8 +88,10 @@ groups; every stored attachment unchanged. The live result must equal the rehear
 ## Sample records of the new screens
 
 After the upgrade checks, the tool adds the sample records of screens that are new since the last
-release to the upgraded copy (`scripts/demo_workshop.py` for quality and the workshop, then
-`scripts/demo_people_and_contracts.py` for people, payroll, letters and control). Each runs in a container
+release to the upgraded copy: `scripts/demo_workshop.py` for quality and the workshop,
+`scripts/demo_people_and_contracts.py` for people, payroll, letters and control, `scripts/demo_order_closing.py`,
+`scripts/demo_planning.py` for the planning board and the material plan, and `scripts/demo_corrections.py`, which puts
+wrong sample data right. Each runs in a container
 without a network, as the platform owner, and a second container then reads its examples back.
 
 Samples never hold up a release. When a script fails, when an earlier invoice, account, sign-in, company

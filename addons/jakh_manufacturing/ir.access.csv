@@ -97,6 +97,18 @@ load_manager,Workshop capacity,jakh.fabrication.load,jakh_core.group_manager,r,
 load_planner,Workshop capacity for planning,jakh.fabrication.load,jakh_core.group_planner,r,
 load_production,Workshop capacity in production,jakh.fabrication.load,group_production,r,
 load_scope,Own capacity report,jakh.fabrication.load,,crud,"[('create_uid', '=', user.id), ('company_id', 'in', company_ids)]"
+need_manager,Material plan for manager,jakh.material.need,jakh_core.group_manager,r,
+need_planner,Material plan for planner,jakh.material.need,jakh_core.group_planner,r,
+need_production,Material plan for production,jakh.material.need,group_production,r,
+need_procurement,Material plan for procurement,jakh.material.need,jakh_core.group_procurement,r,
+need_storekeeper,Material plan for storekeeper,jakh.material.need,jakh_core.group_storekeeper,r,
+need_scope,Own material plan,jakh.material.need,,crud,"[('create_uid', '=', user.id), ('company_id', 'in', company_ids)]"
+need_line_manager,Material plan lines for manager,jakh.material.need.line,jakh_core.group_manager,r,
+need_line_planner,Material plan lines for planner,jakh.material.need.line,jakh_core.group_planner,r,
+need_line_production,Material plan lines for production,jakh.material.need.line,group_production,r,
+need_line_procurement,Material plan lines for procurement,jakh.material.need.line,jakh_core.group_procurement,r,
+need_line_storekeeper,Material plan lines for storekeeper,jakh.material.need.line,jakh_core.group_storekeeper,r,
+need_line_scope,Own material plan lines,jakh.material.need.line,,crud,"[('create_uid', '=', user.id)]"
 rework_viewer,Rework status,jakh.fabrication.rework,group_viewer,r,
 rework_quality,Request and inspect rework,jakh.fabrication.rework,jakh_core.group_quality,cru,
 rework_manager,Request and approve rework,jakh.fabrication.rework,jakh_core.group_manager,cru,

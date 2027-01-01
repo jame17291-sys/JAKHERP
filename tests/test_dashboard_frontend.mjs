@@ -21,7 +21,7 @@ const context = vm.createContext({
         context: { search_default_draft: 1, default_move_type: 'out_invoice' } }),
 });
 withReorder(context);
-vm.runInContext(source.replace(/^import .*;\n/gm, '').replace('export class', 'class') + '\nglobalThis.Dashboard = JakhDashboard;', context);
+vm.runInContext(source.replace(/^import .*;\n/gm, '').replace(/^export /gm, '') + '\nglobalThis.Dashboard = JakhDashboard;', context);
 const dashboard = new context.Dashboard();
 dashboard.action = { doAction: async (action) => { opened = action; } };
 const domain = [['state', '=', 'posted'], ['company_id', 'in', [1]], ['move_type', '=', 'out_invoice']];

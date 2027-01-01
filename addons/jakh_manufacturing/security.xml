@@ -18,6 +18,12 @@
   <record id="jakh_core.group_planner" model="res.groups"><field name="implied_ids" eval="[(4, ref('group_viewer'))]"/></record>
   <record id="jakh_core.group_technical" model="res.groups"><field name="implied_ids" eval="[(4, ref('group_viewer'))]"/></record>
   <record id="jakh_core.group_auditor" model="res.groups"><field name="implied_ids" eval="[(4, ref('group_viewer'))]"/></record>
+  <!-- A fabrication batch always has operations at work centres, and its offcuts are by-products. Both screens are therefore on from
+       the start. These two standard groups show screens only; they give no right to any record. -->
+  <function model="res.groups" name="write">
+    <value eval="[ref('base.group_user')]"/>
+    <value eval="{'implied_ids': [(4, ref('mrp.group_mrp_routings')), (4, ref('mrp.group_mrp_byproducts'))]}"/>
+  </function>
   <data noupdate="1">
     <record id="access_preset_production_manager" model="jakh.access.preset">
       <field name="name">Production Manager</field>

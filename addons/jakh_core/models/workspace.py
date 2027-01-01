@@ -26,7 +26,7 @@ AREA_ROOTS = (
     'jakh_core.menu_area_sales', 'jakh_core.menu_area_people', 'jakh_core.menu_area_productivity',
     'jakh_core.menu_area_projects', 'jakh_core.menu_area_procurement', 'jakh_core.menu_area_stores', 'jakh_core.menu_reports', 'jakh_core.menu_administration', 'jakh_core.menu_assurance', 'jakh_estimate.menu_estimates',
     'jakh_operations.menu_area_commercial', 'jakh_operations.menu_area_subcontracts', 'jakh_operations.menu_area_plant',
-    'jakh_designer.menu_area_studio', 'jakh_portal.menu_area_contract_administration',
+    'jakh_designer.menu_area_studio', 'jakh_portal.menu_area_contract_administration', 'mrp.menu_mrp_root',
 )
 REPORTS = 'jakh_core.menu_reports'
 # Each area's Analysis sub-menu (31 October 2026): pivots and graphs over that area's documents.
@@ -121,7 +121,7 @@ _STORES = ('stock.menu_stock_root', 'jakh_operations.menu_site_receipts', 'jakh_
            'jakh_operations.menu_project_stock', 'jakh_operations.menu_project_stock_releases',
            'jakh_operations.menu_quality_checks_stores', 'jakh_operations.menu_quality_rejections_stores', 'jakh_operations.menu_quality_recoveries', STORES_ANALYSIS)
 
-# Projects > Workshop (jakh_manufacturing, 29 December 2026): the production manager keeps the whole menu. Inspectors reach what
+# Manufacturing (jakh_manufacturing, 29 December 2026): the production manager keeps the whole area. Inspectors reach what
 # they check and decide, the technical office the designs and the limits, stores what moves, and planners the load.
 _WORKSHOP = 'jakh_manufacturing.menu_'
 WORKSHOP_MENUS = {code: tuple(_WORKSHOP + name for name in names.split()) for code, names in {
@@ -129,12 +129,15 @@ WORKSHOP_MENUS = {code: tuple(_WORKSHOP + name for name in names.split()) for co
     'technical_engineer': 'designs releases revisions concessions curing_plans curing_tests',
     'project_manager': 'releases revisions concessions reworks transfers notices curing custodies',
     'site_engineer': 'releases revisions curing_tests',
-    'planner': 'releases capacity curing stoppages',
-    'storekeeper': 'offcuts custodies transfers relabels parts tools cuttings waste',
-    'inventory_manager': 'offcuts custodies transfers relabels parts tools cuttings waste scraps notices',
-    'procurement': 'custodies notices', 'purchase_manager': 'custodies notices',
+    'planner': 'releases board material_plan capacity curing stoppages',
+    'storekeeper': 'material_plan offcuts custodies transfers relabels parts tools cuttings waste',
+    'inventory_manager': 'material_plan offcuts custodies transfers relabels parts tools cuttings waste scraps notices',
+    'procurement': 'material_plan custodies notices', 'purchase_manager': 'material_plan custodies notices',
     'project_accountant': 'costs losses adjustments reversals transfers scraps',
 }.items()}
+
+WORKSHOP_SECTIONS = tuple(_WORKSHOP + name for name in (
+    'orders workshop quality curing_tools scrap cost_section board material_plan capacity designs cuttings relabels').split())
 
 # A relocated register keeps the visible scope of an existing workspace. Resolve
 # successors at menu-load time so customer selections are neither rewritten nor
@@ -147,6 +150,9 @@ WORKFLOW_MENU_SUCCESSORS = {
         'jakh_portal.supplier_submission_menu', 'jakh_portal.supplier_remittance_menu'),
     # A user selecting All submittals also needs the controlled files it sends.
     'jakh_portal.menu_submittals': ('jakh_assurance.menu_documents',),
+    # Fabrication left Projects for its own area (1 January 2027): its sections, without the standard production screens.
+    'jakh_core.menu_area_projects': WORKSHOP_SECTIONS,
+    'jakh_manufacturing.menu_workshop': WORKSHOP_SECTIONS,
 }
 
 
@@ -217,6 +223,8 @@ DEFAULT_WORKSPACES = {
                            'jakh_operations.menu_cost_allocations',
                            'jakh_operations.menu_landed_costs', 'jakh_operations.menu_variations', PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS,
                            'jakh_operations.menu_contract_cash_documents', 'jakh_operations.menu_subcontract_agreements',
+                           # Payment terms, certificates, advances and retention, and corrections (owner, 1 January 2027).
+                           'jakh_operations.menu_subcontract_finance', 'jakh_operations.menu_service_reversals',
                            SITE_ANALYSIS, REPORTS) + _PAY,
     'ap_clerk': ('account.menu_finance',),
     'ar_clerk': ('account.menu_finance',),

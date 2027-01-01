@@ -35,6 +35,15 @@ class WorkCentre(models.Model):
         return tuple(calendar._work_intervals_batch(start, end, resources_per_tz=zones, compute_leaves=leaves)[resource.id]
                      for leaves in (False, True))
 
+    def _open_and_planned(self, booked, start, end):
+        """(open hours, planned hours) of these booked operations between two aware datetimes."""
+        free, planned = self._working_intervals(start, end)[1], 0
+        for op in booked:
+            slot = Intervals([(max(start, localized(op.date_start)), min(end, localized(op.date_finished)), op)])
+            # Overtime, or work still booked inside a stoppage, counts at its full length.
+            planned += sum_intervals(slot & free) or sum_intervals(slot)
+        return sum_intervals(free), planned
+
 
 class Operation(models.Model):
     _inherit = 'mrp.workorder'
@@ -74,13 +83,24 @@ class Operation(models.Model):
                 lost |= op
         return lost
 
-    def _book(self, earliest):
+    def _may_run_at(self):
+        """The work centre of the approved operation, and the alternatives kept on it."""
+        self.ensure_one()
+        planned = self.operation_id.workcenter_id | self.workcenter_id
+        return planned | planned.alternative_workcenter_ids
+
+    def _earlier_finish(self):
+        """When the operations that come before this one are planned to be finished."""
+        return max(self.blocked_by_workorder_ids.filtered(
+            lambda row: row.state not in ('done', 'cancel') and row.date_finished).mapped('date_finished'), default=None)
+
+    def _book(self, earliest, centres=None):
         """Move one operation to the first clear slot after the given time. Recorded hours stay as they are."""
         self.ensure_one()
         started, best = self.state == 'progress', None
         own = self.workcenter_id
         self.leave_id.unlink()
-        for centre in own if started else own | own.alternative_workcenter_ids:
+        for centre in centres or (own if started else own | own.alternative_workcenter_ids):
             expected = self.duration_expected if centre == own else self._get_duration_expected(alternative_workcenter=centre)
             begin, end = centre._get_first_available_slot(earliest, self._minutes_left() if started else expected)
             if begin and (not best or end < best[1]):
@@ -92,6 +112,27 @@ class Operation(models.Model):
                         leave_id=[fields.Command.create(dict(
                             name=self.display_name, calendar_id=centre.resource_calendar_id.id, date_from=begin, date_to=end,
                             resource_id=centre.resource_id.id, count_as='working_time'))]))
+
+
+class PlannedOrder(models.Model):
+    _inherit = 'mrp.production'
+
+    def _follow(self, ready, moving):
+        """Operations in their order: the moving ones, and every later one that would start before the one before it ends."""
+        self.ensure_one()
+        earliest = max(fields.Datetime.now(), ready)
+        ops = self.workorder_ids.filtered(lambda row: row.state in ('ready', 'blocked', 'progress'))
+        for op in ops.sorted(lambda row: (row.sequence, row.id)):
+            start = max(earliest, op._earlier_finish() or earliest)
+            # A running operation keeps its place. An unplanned one waits until its order is planned.
+            if op in moving or op.leave_id and op.state != 'progress' and op.date_start < start:
+                op._book(start)
+
+    def _plan_from(self, moment):
+        """Give every operation of this confirmed order a slot, not earlier than the given time."""
+        self.ensure_one()
+        self.date_start = max(fields.Datetime.now(), moment)
+        self.with_context(workcenter_to_plan_on=False).button_plan(as_soon_as_possible=False)
 
 
 class PlannedRelease(models.Model):
@@ -124,9 +165,14 @@ class PlannedRelease(models.Model):
         if orders:
             self._lock_capacity(orders)
         for order in self._by_level(orders):
-            order.date_start = max(fields.Datetime.now(), self._parts_ready(order))
-            order.with_context(workcenter_to_plan_on=False).button_plan(as_soon_as_possible=False)
+            order._plan_from(self._parts_ready(order))
         return dict(_RELOAD)
+
+    def _reflow(self, moving):
+        """Book these operations again, sub-assemblies first, and whatever can then no longer keep its slot."""
+        ops = self._open_operations()
+        for order in self._by_level(self._open_orders()):
+            order._follow(self._parts_ready(order), moving & ops)
 
     def action_reschedule(self):
         """Move the operations that lost their slot, and whatever follows them. Finished work and hours stay."""
@@ -137,15 +183,7 @@ class PlannedRelease(models.Model):
         moving = self._downtime_operations() | ops._slot_lost() | ops.filtered('has_conflicts')
         if moving:
             with self.env.cr.savepoint():
-                for order in self._by_level(self._open_orders()):
-                    earliest = max(fields.Datetime.now(), self._parts_ready(order))
-                    for op in order.workorder_ids.filtered(lambda row: row in ops).sorted(lambda row: (row.sequence, row.id)):
-                        before = op.blocked_by_workorder_ids.filtered(
-                            lambda row: row.state not in ('done', 'cancel') and row.date_finished).mapped('date_finished')
-                        start = max([earliest, *before])
-                        # A running operation keeps its place. An unplanned one waits for "Plan operations".
-                        if op in moving or op.leave_id and op.state != 'progress' and op.date_start < start:
-                            op._book(start)
+                self._reflow(moving)
                 self.invalidate_recordset()
                 if self._downtime_operations() | self._open_operations().filtered('has_conflicts'):
                     raise UserError(_('No clear slot was found. The previous booking was kept.'))
@@ -304,15 +342,20 @@ class Load(models.TransientModel):
         booked, waiting = ops.filtered('leave_id'), sum(op._minutes_left() for op in ops if not op.leave_id) / 60
         for index in range(weeks):
             week = monday + timedelta(days=7 * index)
-            start, end = max(now, week), week + timedelta(days=7)
-            free = centre._working_intervals(start, end)[1]
-            available, planned = sum_intervals(free), 0
-            for op in booked:
-                slot = Intervals([(max(start, localized(op.date_start)), min(end, localized(op.date_finished)), op)])
-                # Overtime, or work still booked inside a stoppage, counts at its full length.
-                planned += sum_intervals(slot & free) or sum_intervals(slot)
+            available, planned = centre._open_and_planned(booked, max(now, week), week + timedelta(days=7))
             yield dict(
                 workcenter_id=centre.id, company_id=self.env.company.id, week=week.date(), available=available, planned=planned,
                 free=max(0, available - planned), waiting=0 if index else waiting,
                 load=100 * planned / available if available else 100 if planned else 0,
                 overbooked=planned > available + 1 / 60, stopped=not index and bool(centre._open_stoppage()))
+
+
+class DemoCalendar(models.AbstractModel):
+    _inherit = 'jakh.demo.calendar'
+
+    @api.model
+    def _open_items(self):
+        """A planned operation keeps its booking: the calendar entry moves with the operation."""
+        items = super()._open_items()
+        booked = self.env['mrp.workorder'].sudo().search([('state', 'not in', ('done', 'cancel')), ('leave_id', '!=', False)]).leave_id
+        return {**items, **{(booked._name, name): booked for name in ('date_from', 'date_to')}}

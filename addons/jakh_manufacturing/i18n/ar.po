@@ -76,6 +76,7 @@ msgstr "طلب التصنيع"
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_revision__bom_id
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.part_search
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.revision_search
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__bom_id
 msgid "Bill of materials"
 msgstr "قائمة المواد"
 
@@ -732,6 +733,9 @@ msgstr "أدخل سجل الورشة قبل الإفراج."
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_reversal__usual__project
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_scrap__usual__project
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.loss_search
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -755,6 +759,7 @@ msgstr "بند جدول الكميات"
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_notice_line__uom_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_relabel__uom_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_transfer__uom_id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__uom_id
 msgid "Unit"
 msgstr "الوحدة"
 
@@ -813,6 +818,7 @@ msgstr "الوحدة"
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_reversal__charge__company
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_reversal__usual__company
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_scrap__usual__company
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -1557,6 +1563,13 @@ msgstr "قيود المشتريات"
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_res_company__id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_res_config_settings__id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_stock_location__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_demo_calendar__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_workshop_board__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_account_analytic_line__id
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_stock_picking_type__id
 msgid "ID"
 msgstr "المعرف"
 
@@ -1615,6 +1628,8 @@ msgstr "البنود المفحوصة"
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_relabel_line__create_date
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_reversal__create_date
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_transfer__create_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__create_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -1816,6 +1831,13 @@ msgstr "إذا كان محدداً، فهناك رسائل جديدة تحتاج
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_res_company__display_name
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_stock_location__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_demo_calendar__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_workshop_board__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_account_analytic_line__display_name
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_stock_picking_type__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -1870,6 +1892,8 @@ msgstr "الوحدات المطلوب استبدالها"
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_relabel_line__write_date
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_reversal__write_date
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_transfer__write_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__write_date
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -1942,6 +1966,8 @@ msgstr "المتابعون (الشركاء)"
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_relabel_line__write_uid
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_reversal__write_uid
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_transfer__write_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__write_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -2037,6 +2063,8 @@ msgstr "عدد الرسائل التي تعذر تسليمها"
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_relabel_line__create_uid
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_reversal__create_uid
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_transfer__create_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__create_uid
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -2385,6 +2413,7 @@ msgstr "المناولة أو التخزين"
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_rework_material__product_id
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_reversal__cause__material
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_rework__cause__material
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__need_id
 msgid "Material"
 msgstr "المواد"
 
@@ -2499,7 +2528,7 @@ msgstr "إجراء التقرير"
 #. module: jakh_manufacturing
 #: model:ir.model,name:jakh_manufacturing.model_jakh_boq_location_budget
 msgid "Reviewed BOQ building budget allocation"
-msgstr "توزيع موازنة بنود الكميات المراجعة على المباني"
+msgstr "توزيع ميزانية بنود الكميات المراجعة على المباني"
 
 #. module: jakh_manufacturing
 #: model:ir.model,name:jakh_manufacturing.model_stock_move
@@ -2692,6 +2721,7 @@ msgid "Collected on"
 msgstr "تاريخ الاستلام"
 
 #. module: jakh_manufacturing
+#. odoo-javascript
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing__product_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_curing_test__product_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_use__product_id
@@ -2704,6 +2734,8 @@ msgstr "تاريخ الاستلام"
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_reversal__product_id
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_transfer__product_id
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.notice_line_search
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__product_id
 msgid "Product"
 msgstr "المنتج"
 
@@ -2858,6 +2890,7 @@ msgstr "التكلفة المرحّلة"
 #: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_notice_line__uom_id
 #: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_relabel__uom_id
 #: model:ir.model.fields,help:jakh_manufacturing.field_jakh_fabrication_transfer__uom_id
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_material_need__uom_id
 msgid "Default unit of measure used for all stock operations."
 msgstr "وحدة القياس الافتراضية المستخدمة لجميع عمليات المخزون."
 
@@ -2895,8 +2928,10 @@ msgid "Preparing"
 msgstr "قيد الإعداد"
 
 #. module: jakh_manufacturing
+#. odoo-javascript
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_waste__state__closed
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_notice__state__closed
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
 msgid "Closed"
 msgstr "مغلق"
 
@@ -4013,6 +4048,7 @@ msgstr "الوحدات المخططة"
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_stoppage__workcenter_id
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.load_search
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.stoppage_search
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
 msgid "Work centre"
 msgstr "مركز العمل"
 
@@ -8385,6 +8421,7 @@ msgstr "تصنيع للمخزون: منتج قياسي متوفر دائماً"
 #. odoo-javascript
 #: code:addons/jakh_manufacturing/static/src/screen.xml:0
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting_piece__name
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
 msgid "Mark"
 msgstr "علامة"
 
@@ -8431,6 +8468,8 @@ msgstr "الدقائق"
 #. module: jakh_manufacturing
 #. odoo-javascript
 #: code:addons/jakh_manufacturing/static/src/screen.xml:0
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__short
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need__state__short
 msgid "Missing"
 msgstr "ناقص"
 
@@ -8736,6 +8775,7 @@ msgstr "اسم العملية يحتوي على"
 #. module: jakh_manufacturing
 #. odoo-javascript
 #: code:addons/jakh_manufacturing/static/src/screen.xml:0
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
 msgid "Order"
 msgstr "الأمر"
 
@@ -8819,7 +8859,9 @@ msgid "Plan"
 msgstr "الخطة"
 
 #. module: jakh_manufacturing
+#. odoo-javascript
 #: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_fabrication_cutting__state__planned
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
 msgid "Planned"
 msgstr "مخططة"
 
@@ -8861,6 +8903,7 @@ msgstr "QR"
 
 #. module: jakh_manufacturing
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_workorder__quality_state
+#: model:ir.ui.menu,name:jakh_manufacturing.menu_quality
 msgid "Quality"
 msgstr "الجودة"
 
@@ -8982,6 +9025,7 @@ msgstr "النتيجة"
 #. module: jakh_manufacturing
 #. odoo-javascript
 #: code:addons/jakh_manufacturing/static/src/screen.js:0
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
 msgid "Running"
 msgstr "قيد التشغيل"
 
@@ -9183,6 +9227,8 @@ msgstr "بدأه"
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_cutting__state
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool__state
 #: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_fabrication_tool_service__state
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__state
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -9995,3 +10041,1002 @@ msgstr "الصفر: حسب الحاجة."
 #: model_terms:ir.ui.view,arch_db:jakh_manufacturing.lot_label
 msgid "kg"
 msgstr "كغ"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/board.py:0
+msgid ""
+"%(operation)s can run at %(centres)s. To allow another work centre, add it "
+"as an alternative on the work centre."
+msgstr ""
+"يمكن تنفيذ %(operation)s في %(centres)s. للسماح بمركز عمل آخر، أضفه مركزًا "
+"بديلًا في بطاقة مركز العمل."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/board.py:0
+msgid "%(operation)s starts on %(time)s at %(centre)s."
+msgstr "تبدأ %(operation)s في %(time)s في %(centre)s."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/board.py:0
+msgid ""
+"%(operation)s waits for earlier work, which is planned until %(time)s. "
+"Choose that day or a later one, or move the earlier work first."
+msgstr ""
+"تنتظر %(operation)s عملًا سابقًا مخططًا حتى %(time)s. اختر ذلك اليوم أو "
+"يومًا بعده، أو انقل العمل السابق أولًا."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/board.py:0
+msgid "%(order)s is planned from %(start)s to %(end)s."
+msgstr "خُطط %(order)s من %(start)s إلى %(end)s."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.js:0
+msgid "%(planned)s of %(open)s h"
+msgstr "%(planned)s من %(open)s ساعة"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.js:0
+msgid "%(planned)s of %(open)s hours today"
+msgstr "%(planned)s من %(open)s ساعة اليوم"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/board.py:0
+msgid "%s is off the plan and waits for a new day."
+msgstr "أُزيل %s من الخطة وينتظر يومًا جديدًا."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/board.py:0
+msgid "%s is running. It keeps its place."
+msgstr "العمل جارٍ على %s، فيبقى في مكانه."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "1 week"
+msgstr "أسبوع"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "2 weeks"
+msgstr "أسبوعان"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_form
+msgid ""
+"A project needs this first. Ask for it on the document of that project, so "
+"its budget is checked."
+msgstr ""
+"يحتاج مشروع إلى هذا الصنف أولًا. اطلبه من مستند ذلك المشروع ليُراجَع على "
+"ميزانيته."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/supply.py:0
+msgid ""
+"Add a supplier to %s first: open the product and fill in the Purchase page."
+msgstr "أضف موردًا إلى %s أولًا: افتح المنتج واملأ صفحة الشراء."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__advice
+msgid "Advice"
+msgstr "النصيحة"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "All screens"
+msgstr "جميع الشاشات"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/supply.py:0
+msgid "Another project"
+msgstr "مشروع آخر"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_form
+msgid "Ask a supplier for a price"
+msgstr "طلب سعر من مورد"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_form
+msgid "Ask for it on the project document"
+msgstr "اطلبه من مستند المشروع"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need__advice__project
+msgid "Ask on the project document"
+msgstr "الطلب من مستند المشروع"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__asked
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need__state__asked
+msgid "Asked for"
+msgstr "مطلوب سابقًا"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need_line__kind__request
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_search
+msgid "Asked for, not ordered yet"
+msgstr "طُلب ولم يصدر أمره بعد"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need__advice__buy
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need__source__buy
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_search
+msgid "Buy"
+msgstr "شراء"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__category_id
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_search
+msgid "Category"
+msgstr "الفئة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/board.py:0
+msgid "Choose today or a later day."
+msgstr "اختر اليوم أو يومًا بعده."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need__state__late
+msgid "Comes too late"
+msgstr "يصل متأخرًا"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__incoming
+msgid "Coming in"
+msgstr "قيد الوصول"
+
+#. module: jakh_manufacturing
+#: model:ir.ui.menu,name:jakh_manufacturing.menu_cost_section
+msgid "Costs"
+msgstr "التكاليف"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need__state__ok
+msgid "Covered"
+msgstr "متوفر"
+
+#. module: jakh_manufacturing
+#: model:ir.ui.menu,name:jakh_manufacturing.menu_curing_tools
+msgid "Curing and tools"
+msgstr "المعالجة والأدوات"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Days shown"
+msgstr "الأيام المعروضة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__lead_days
+msgid "Days to get it"
+msgstr "أيام التوفير"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need_line__kind__receipt
+msgid "Delivery from a supplier"
+msgstr "توريد من مورد"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__document
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_search
+msgid "Document"
+msgstr "المستند"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__res_id
+msgid "Document number"
+msgstr "رقم المستند"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid ""
+"Drag an operation to another day or work centre. What follows it moves "
+"along. You can also press it and choose the day."
+msgstr ""
+"اسحب العملية إلى يوم آخر أو مركز عمل آخر، فيتحرك معها ما بعدها. ويمكنك أيضًا"
+" الضغط عليها واختيار اليوم."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Earlier"
+msgstr "السابق"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_form
+msgid ""
+"Enough is coming, but after the day it is needed. Ask for an earlier "
+"delivery or move the work."
+msgstr ""
+"الكمية الكافية في الطريق، لكنها تصل بعد يوم الحاجة إليها. اطلب توريدًا أبكر "
+"أو انقل العمل."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Every open order has a time."
+msgstr "لكل أمر مفتوح موعد."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/workboard.py:0
+msgid "Fabrication requests without a release"
+msgstr "طلبات تصنيع بلا إذن تصنيع"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Find a new time for them"
+msgstr "إيجاد موعد جديد لها"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Find an order, product or project"
+msgstr "ابحث عن أمر أو منتج أو مشروع"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__firm
+msgid "Firm"
+msgstr "مؤكد"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need_line__kind__sale
+msgid "For a customer"
+msgstr "لعميل"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need_line__kind__production
+msgid "For a manufacturing order"
+msgstr "لأمر تصنيع"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need_line__kind__site
+msgid "For a site"
+msgstr "لموقع"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_material_need__unapproved
+msgid ""
+"For batches, orders and site demands that still wait for their approval. Not"
+" part of what is missing."
+msgstr "لدفعات وأوامر وطلبات مواقع لا تزال تنتظر اعتمادها. لا تدخل ضمن النقص."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Give them all the first free time"
+msgstr "منحها جميعًا أول وقت متاح"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_form
+msgid ""
+"Grey lines wait for an approval or an order. They do not change what is "
+"left."
+msgstr "الأسطر الرمادية تنتظر اعتمادًا أو أمرًا، ولا تغيّر الكمية المتبقية."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Hours left"
+msgstr "الساعات المتبقية"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_form
+msgid "How it was worked out"
+msgstr "كيف حُسبت الكمية"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__line_ids
+msgid "In date order"
+msgstr "حسب التاريخ"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__quantity
+msgid "In or out"
+msgstr "وارد أو صادر"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__on_hand
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need_line__kind__stock
+msgid "In the store"
+msgstr "في المخزن"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_form
+msgid ""
+"It should have been ordered before today. Ask for a faster delivery or move "
+"the work."
+msgstr "كان يجب طلبه قبل اليوم. اطلب توريدًا أسرع أو انقل العمل."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__res_model
+msgid "Kind of document"
+msgstr "نوع المستند"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Late: needed"
+msgstr "متأخر: مطلوب في"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Later"
+msgstr "التالي"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__balance
+msgid "Left after it"
+msgstr "المتبقي بعدها"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Loading the plan…"
+msgstr "جارٍ تحميل الخطة…"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__minimum
+msgid "Lowest level to keep"
+msgstr "أدنى مستوى يجب حفظه"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need_line__kind__minimum
+msgid "Lowest stock level"
+msgstr "أدنى مستوى للمخزون"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need_line__kind__made
+msgid "Made in the workshop"
+msgstr "يُصنع في الورشة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need__advice__make
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need__source__make
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_search
+msgid "Make"
+msgstr "تصنيع"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__source
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_search
+msgid "Make or buy"
+msgstr "تصنيع أو شراء"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_form
+msgid "Make what is missing"
+msgstr "تصنيع الكمية الناقصة"
+
+#. module: jakh_manufacturing
+#: model:ir.actions.client,name:jakh_manufacturing.action_area_manufacturing
+msgid "Manufacturing"
+msgstr "التصنيع"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/supply.py:0
+#: code:addons/jakh_manufacturing/workboard.py:0
+#: model:ir.actions.server,name:jakh_manufacturing.action_material_plan
+#: model:ir.model,name:jakh_manufacturing.model_jakh_material_need
+#: model:ir.ui.menu,name:jakh_manufacturing.menu_material_plan
+msgid "Material plan"
+msgstr "خطة المواد"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_material_need_line
+msgid "Material plan line"
+msgstr "بند خطة المواد"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_ir_ui_menu
+msgid "Menu"
+msgstr "القائمة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__short_on
+msgid "Missing from"
+msgstr "ناقص ابتداءً من"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_material_need__to_order
+msgid "Missing, and nobody has asked for it yet."
+msgstr "كمية ناقصة لم يطلبها أحد بعد."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Move"
+msgstr "نقل"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Move through the days"
+msgstr "التنقل بين الأيام"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Move to"
+msgstr "النقل إلى"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__needed
+msgid "Needed"
+msgstr "مطلوب"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__unapproved
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_search
+msgid "Needed after approval"
+msgstr "مطلوب بعد الاعتماد"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_material_need__short
+msgid "Needed, and neither in the store nor coming in."
+msgstr "كمية مطلوبة ليست في المخزن ولا في الطريق."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Needs a new time"
+msgstr "يحتاج إلى موعد جديد"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_search
+msgid "Needs a step"
+msgstr "يحتاج إلى إجراء"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Next:"
+msgstr "التالي:"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "No hours left today"
+msgstr "لم تبق ساعات اليوم"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid ""
+"No work centre is set up yet. Add one under Configuration, Work centers."
+msgstr "لم يُعدّ أي مركز عمل بعد. أضف مركزًا من الإعدادات ثم مراكز العمل."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid ""
+"No work centre is set up yet. Add one under Manufacturing, Configuration, "
+"Work centers."
+msgstr ""
+"لم يُعدّ أي مركز عمل بعد. أضف مركزًا من التصنيع ثم الإعدادات ثم مراكز العمل."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/supply.py:0
+msgid "Nothing is missing"
+msgstr "لا يوجد نقص"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/supply.py:0
+msgid "Nothing is missing here any more. Open the material plan again."
+msgstr "لم يعد هنا نقص. افتح خطة المواد من جديد."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Nothing ready to start"
+msgstr "لا يوجد عمل جاهز للبدء"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_form
+msgid "Open"
+msgstr "فتح"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_jakh_demo_calendar
+msgid "Open demonstration dates kept current"
+msgstr "تحديث تواريخ العرض التجريبي المفتوحة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/supply.py:0
+msgid "Open the material plan from its menu."
+msgstr "افتح خطة المواد من قائمتها."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Open the order"
+msgstr "فتح الأمر"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Operations:"
+msgstr "العمليات:"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__order_by
+msgid "Order by"
+msgstr "الطلب قبل"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/board.py:0
+msgid "Orders that have a time now: %s"
+msgstr "الأوامر التي أصبح لها موعد: %s"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/board.py:0
+msgid "Orders with a new time: %s"
+msgstr "الأوامر التي حصلت على موعد جديد: %s"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Orders without a time"
+msgstr "أوامر بلا موعد"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need_line__kind__in
+msgid "Other goods coming in"
+msgstr "بضائع أخرى واردة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need_line__kind__out
+msgid "Other goods going out"
+msgstr "بضائع أخرى صادرة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/board.py:0
+msgid "Other work"
+msgstr "عمل آخر"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Plan from"
+msgstr "التخطيط من"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Plan the order"
+msgstr "تخطيط الأمر"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Planned operations that lost their time to a stoppage or an overlap:"
+msgstr "عمليات مخططة فقدت موعدها بسبب توقف أو تداخل:"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#. odoo-python
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+#: code:addons/jakh_manufacturing/workboard.py:0
+#: model:ir.actions.client,name:jakh_manufacturing.action_board
+#: model:ir.model,name:jakh_manufacturing.model_jakh_workshop_board
+#: model:ir.ui.menu,name:jakh_manufacturing.menu_board
+msgid "Planning board"
+msgstr "لوحة التخطيط"
+
+#. module: jakh_manufacturing
+#: model:ir.ui.menu,name:jakh_manufacturing.menu_orders
+msgid "Requests and releases"
+msgstr "الطلبات وأذونات التصنيع"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Running:"
+msgstr "الجاري الآن:"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__short
+msgid "Short"
+msgstr "ناقص"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__to_order
+msgid "Still to order"
+msgstr "المتبقي للطلب"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/board.py:0
+msgid "Stopped until %s"
+msgstr "متوقف حتى %s"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Take the order off the plan"
+msgstr "إزالة الأمر من الخطة"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.js:0
+msgid "The board could not be changed."
+msgstr "تعذر تغيير اللوحة."
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_jakh_material_need__order_by
+msgid ""
+"The day it is missing, less the time that the supplier or the workshop "
+"needs."
+msgstr "يوم النقص مطروحًا منه الوقت الذي يحتاجه المورد أو الورشة."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid ""
+"The first free time from that day is used. Later operations of the order "
+"move along when they have to."
+msgstr ""
+"يُستخدم أول وقت متاح ابتداءً من ذلك اليوم، وتتحرك العمليات اللاحقة في الأمر "
+"عند الحاجة."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.js:0
+msgid ""
+"The workshop figures could not be loaded. The screens below still work."
+msgstr "تعذر تحميل أرقام الورشة. الشاشات أدناه ما زالت تعمل."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "The workshop now"
+msgstr "الورشة الآن"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/supply.py:0
+msgid "There is no bill of materials for this product."
+msgstr "لا توجد قائمة مواد لهذا المنتج."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/board.py:0
+msgid "This operation is no longer on the board. Refresh the board."
+msgstr "لم تعد هذه العملية على اللوحة. حدّث اللوحة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/board.py:0
+msgid "This order is not in production any more. Refresh the board."
+msgstr "لم يعد هذا الأمر قيد الإنتاج. حدّث اللوحة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/board.py:0
+msgid "This order is not open to you. Refresh the board."
+msgstr "هذا الأمر غير متاح لك. حدّث اللوحة."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/board.py:0
+msgid "This order is planned already. Refresh the board."
+msgstr "سبق تخطيط هذا الأمر. حدّث اللوحة."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Today"
+msgstr "اليوم"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__overdue
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_search
+msgid "Too late to order in time"
+msgstr "فات موعد الطلب المناسب"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need__urgency
+msgid "Urgency"
+msgstr "الأولوية"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Waiting for a decision or a step"
+msgstr "بانتظار قرار أو إجراء"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need_line__kind__check
+msgid "Waiting for its quality check"
+msgstr "بانتظار فحص الجودة"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields.selection,name:jakh_manufacturing.selection__jakh_material_need_line__kind__plan
+msgid "Waits for approval"
+msgstr "بانتظار الاعتماد"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_jakh_material_need_line__kind
+msgid "What"
+msgstr "النوع"
+
+#. module: jakh_manufacturing
+#: model_terms:ir.ui.view,arch_db:jakh_manufacturing.need_form
+msgid "What is missing"
+msgstr "النقص"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "Work centres now"
+msgstr "مراكز العمل الآن"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/board.py:0
+msgid "Work on %s has started. Move the operations that are left instead."
+msgstr "بدأ العمل على %s. انقل العمليات المتبقية بدلًا من ذلك."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "You can read the plan. Production managers and directors change it."
+msgstr "يمكنك الاطلاع على الخطة. ويغيّرها مديرو الإنتاج والمديرون."
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/supply.py:0
+msgid "You cannot open this document. Ask the project manager or the store."
+msgstr "لا يمكنك فتح هذا المستند. اسأل مدير المشروع أو المخزن."
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "continues until"
+msgstr "يستمر حتى"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.xml:0
+msgid "· Hours:"
+msgstr "· الساعات:"
+
+#. module: jakh_manufacturing
+#: model:ir.ui.menu,name:mrp.menu_mrp_bom
+msgid "Designs and materials"
+msgstr "التصاميم والمواد"
+
+#. module: jakh_manufacturing
+#: model:ir.ui.menu,name:mrp.menu_mrp_scrap
+msgid "Other scrap"
+msgstr "إتلاف آخر"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Service Revenue (Fixed Price)"
+msgstr "إيراد الخدمات (سعر ثابت)"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Service Revenue (Time & Materials)"
+msgstr "إيراد الخدمات (الوقت والمواد)"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Service Revenue (Milestones)"
+msgstr "إيراد الخدمات (المراحل)"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Service Revenue (Manual)"
+msgstr "إيراد الخدمات (يدوي)"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Timesheets (Fixed Price)"
+msgstr "سجلات الدوام (سعر ثابت)"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Timesheets (Time & Materials)"
+msgstr "سجلات الدوام (الوقت والمواد)"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Timesheets (Milestones)"
+msgstr "سجلات الدوام (المراحل)"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Timesheets (Manual)"
+msgstr "سجلات الدوام (يدوي)"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Timesheets (Non-Billable)"
+msgstr "سجلات الدوام (غير قابلة للفوترة)"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Expenses (Costs)"
+msgstr "المصروفات (تكاليف)"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Expenses (Revenue)"
+msgstr "المصروفات (إيرادات)"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Inventory Transfers (Costs)"
+msgstr "حركات المخزون (تكاليف)"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Inventory Transfers (Revenue)"
+msgstr "حركات المخزون (إيرادات)"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Manufacturing Orders"
+msgstr "أوامر التصنيع"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Purchase Orders"
+msgstr "أوامر الشراء"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Materials"
+msgstr "المواد"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Other Costs"
+msgstr "تكاليف أخرى"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Other Revenue"
+msgstr "إيرادات أخرى"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "One per lot/SN"
+msgstr "ملصق لكل دفعة أو رقم تسلسلي"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "One per unit"
+msgstr "ملصق لكل وحدة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "with price"
+msgstr "مع السعر"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "with packaging"
+msgstr "مع التعبئة"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "ZPL Labels"
+msgstr "ملصقات ZPL"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Alternative"
+msgstr "بديل"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Jewelry"
+msgstr "مجوهرات"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Normal"
+msgstr "عادي"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Small"
+msgstr "صغير"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Barcode"
+msgstr "باركود"
+
+#. module: jakh_manufacturing
+#. odoo-python
+#: code:addons/jakh_manufacturing/engine_choices.py:0
+msgid "Dymo"
+msgstr "دايمو"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_production__active_workcenter_ids
+msgid "Active Workcenter"
+msgstr "مراكز العمل العاملة الآن"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_account_analytic_line
+msgid "Analytic Line"
+msgstr "بند تحليلي"
+
+#. module: jakh_manufacturing
+#: model:ir.model,name:jakh_manufacturing.model_stock_picking_type
+msgid "Picking Type"
+msgstr "نوع العملية"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,field_description:jakh_manufacturing.field_mrp_bom__show_copy_operations_button
+msgid "Show Copy Operations Button"
+msgstr "إظهار زر نسخ العمليات"
+
+#. module: jakh_manufacturing
+#: model:ir.model.fields,help:jakh_manufacturing.field_mrp_bom__show_copy_operations_button
+msgid "Technical field used to control the visibility of the 'Copy Existing Operations' button."
+msgstr "حقل تقني يتحكم في إظهار زر «نسخ العمليات الموجودة»."

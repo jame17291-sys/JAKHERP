@@ -96,7 +96,8 @@ class TestProjectLanguage(TransactionCase):
         module.migrate(self.env.cr, '20.0.2.32.0')
         self.env.invalidate_all()
         self.assertEqual(self.wording(named['Done'], 'name'), {'en_US': 'Done', 'ar_001': 'منجز'})
-        self.assertEqual(self.wording(named['Inbox'], 'name'), {'en_US': 'Inbox', 'ar_001': 'Inbox'}, 'not a default stage word')
+        self.assertEqual(self.wording(named['Inbox'], 'name'), {'en_US': 'Inbox', 'ar_001': 'صندوق الوارد'})
+        self.assertEqual(self.wording(named['This Week'], 'name'), {'en_US': 'This Week', 'ar_001': 'هذا الأسبوع'})
         self.assertEqual(self.wording(project, 'label_tasks'), {'en_US': 'Tasks', 'ar_001': 'Tasks'}, 'project labels are not written')
 
     def test_personal_stages_for_arabic_user(self):

@@ -75,7 +75,7 @@
     <field name="view_mode">list,form,pivot,graph</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No cutting plan yet</p><p>List the pieces of one unit and the bars or sheets you have. The system divides them and uses offcuts first.</p></field>
   </record>
-  <menuitem id="menu_cuttings" name="Cutting plans" parent="menu_workshop" action="action_cuttings" sequence="4" groups="group_viewer,mrp.group_mrp_user"/>
+  <menuitem id="menu_cuttings" name="Cutting plans" parent="mrp.menu_mrp_bom" action="action_cuttings" sequence="20" groups="group_viewer,mrp.group_mrp_user"/>
   <record id="release_form_workshop_tools" model="ir.ui.view">
     <field name="name">jakh.fabrication.release.form.workshop.tools</field>
     <field name="model">jakh.fabrication.release</field>

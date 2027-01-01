@@ -1,5 +1,57 @@
 [
  {
+  "key": "manufacturing",
+  "title": {
+   "en": "Manufacturing: the first page and its sections",
+   "ar": "التصنيع: الصفحة الأولى وأقسامها"
+  },
+  "models": [
+   "mrp.unbuild",
+   "mrp.routing.workcenter"
+  ],
+  "menus": [
+   "mrp.menu_mrp_root"
+  ],
+  "purpose": {
+   "en": "See in one place what the workshop makes now, what waits for somebody, and where each screen is.",
+   "ar": "اعرف في مكان واحد ما تصنعه الورشة الآن، وما ينتظر إجراءً من أحد، ومكان كل شاشة."
+  },
+  "steps": {
+   "en": [
+    "Open Manufacturing. The first page shows batches in production, operations ready to start, operations running, late batches and stopped work centres.",
+    "Press a figure to open the records behind it.",
+    "Read \"Waiting for a decision or a step\". Each line is work that stops until somebody acts, such as a batch to approve or a part that is missing.",
+    "Look at \"Work centres now\" to see what runs at each work centre, what comes next and how full today is. Press Planning board to change the plan.",
+    "Use the sections on the left in the order of the work: Requests and releases, Workshop, Planning, Designs and materials, Quality, Curing and tools, Scrap and waste, Costs, Reporting."
+   ],
+   "ar": [
+    "افتح التصنيع. تعرض الصفحة الأولى الدفعات قيد الإنتاج، والعمليات الجاهزة للبدء، والعمليات الجارية، والدفعات المتأخرة، ومراكز العمل المتوقفة.",
+    "اضغط على أي رقم لفتح السجلات التي يمثلها.",
+    "اقرأ \"بانتظار قرار أو إجراء\". كل سطر عمل متوقف حتى يتصرف أحد، مثل دفعة تنتظر الاعتماد أو مادة ناقصة.",
+    "انظر إلى \"مراكز العمل الآن\" لترى ما يجري في كل مركز عمل، وما يليه، ومدى امتلاء اليوم. اضغط لوحة التخطيط لتغيير الخطة.",
+    "استخدم الأقسام في القائمة بترتيب العمل: الطلبات وأذونات التصنيع، الورشة، التخطيط، التصاميم والمواد، الجودة، المعالجة والأدوات، الإتلاف والمخلفات، التكاليف، التقارير."
+   ]
+  },
+  "checks": {
+   "en": [
+    "You see only the sections, figures and projects that your role may open. Costs stay with Finance and audit."
+   ],
+   "ar": [
+    "ترى فقط الأقسام والأرقام والمشاريع التي تسمح بها وظيفتك. وتبقى التكاليف لدى المالية والتدقيق."
+   ]
+  },
+  "terms": {
+   "en": [
+    "Work centre = a place or machine where operations are done, such as the casting bed or the saw.",
+    "Operation = one step of an order at one work centre."
+   ],
+   "ar": [
+    "مركز العمل = مكان أو آلة تُنفذ فيها العمليات، مثل منصة الصب أو المنشار.",
+    "العملية = خطوة واحدة من الأمر في مركز عمل واحد."
+   ]
+  }
+ },
+ {
   "key": "fabrication",
   "title": {
    "en": "Fabrication, from request to site",
@@ -271,7 +323,10 @@
    "ar": [
     "التحميل = الساعات المخططة مقسومة على الساعات المتاحة."
    ]
-  }
+  },
+  "menus": [
+   "jakh_manufacturing.menu_capacity"
+  ]
  },
  {
   "key": "workshop-methods",
@@ -540,7 +595,10 @@
    "ar": [
     "مركز العمل: آلة أو مكان عمل له ساعاته."
    ]
-  }
+  },
+  "menus": [
+   "jakh_manufacturing.menu_screen"
+  ]
  },
  {
   "key": "workshop-cutting",
@@ -592,6 +650,117 @@
    "ar": [
     "العائد: نسبة المادة التي تصبح قطعاً.",
     "بقايا القص: قطعة متبقية طولها يكفي للاستخدام."
+   ]
+  }
+ },
+ {
+  "key": "planning-board",
+  "title": {
+   "en": "Planning board",
+   "ar": "لوحة التخطيط"
+  },
+  "models": [],
+  "menus": [
+   "jakh_manufacturing.menu_board"
+  ],
+  "purpose": {
+   "en": "Give every order a day and a work centre, and move work when something changes.",
+   "ar": "امنح كل أمر يومًا ومركز عمل، وانقل العمل عندما يتغير شيء."
+  },
+  "steps": {
+   "en": [
+    "Open Manufacturing > Planning > Planning board. Work centres are on the left and days across the top.",
+    "Orders without a time stand above the board. Drag one to a day, or press it, choose the day and press Plan the order. Every operation gets the first free time from that day.",
+    "To plan them all at once, press Give them all the first free time. The order that is needed first goes first.",
+    "To move one operation, drag it to another day or work centre, or press it and choose. Later operations of the same order move along when they have to.",
+    "When a machine stopped, planned work can lose its time. Press Find a new time for them in the yellow line.",
+    "To take an order off the plan, press one of its operations and then Take the order off the plan. It goes back to the orders without a time."
+   ],
+   "ar": [
+    "افتح التصنيع > التخطيط > لوحة التخطيط. مراكز العمل في الجانب والأيام في الأعلى.",
+    "تظهر الأوامر التي بلا موعد فوق اللوحة. اسحب أمرًا إلى يوم، أو اضغط عليه واختر اليوم ثم اضغط تخطيط الأمر. تحصل كل عملية على أول وقت متاح ابتداءً من ذلك اليوم.",
+    "لتخطيطها جميعًا مرة واحدة، اضغط منحها جميعًا أول وقت متاح. ويأتي أولًا الأمر المطلوب قبل غيره.",
+    "لنقل عملية واحدة، اسحبها إلى يوم آخر أو مركز عمل آخر، أو اضغط عليها واختر. وتتحرك معها العمليات اللاحقة في الأمر نفسه عند الحاجة.",
+    "عندما تتوقف آلة قد يفقد العمل المخطط موعده. اضغط إيجاد موعد جديد لها في السطر الأصفر.",
+    "لإزالة أمر من الخطة، اضغط إحدى عملياته ثم إزالة الأمر من الخطة. فيعود إلى الأوامر التي بلا موعد."
+   ]
+  },
+  "checks": {
+   "en": [
+    "The bar in each cell shows planned hours against open hours. A red bar is too full.",
+    "Red text \"Late: needed\" means that the operation ends after the day the order is needed.",
+    "Running operations keep their place. Finished hours stay recorded."
+   ],
+   "ar": [
+    "يبيّن الشريط في كل خانة الساعات المخططة مقابل الساعات المتاحة. والشريط الأحمر يعني امتلاءً زائدًا.",
+    "النص الأحمر \"متأخر: مطلوب في\" يعني أن العملية تنتهي بعد يوم الحاجة إلى الأمر.",
+    "تبقى العمليات الجارية في مكانها، وتبقى الساعات المنجزة مسجلة."
+   ]
+  },
+  "terms": {
+   "en": [
+    "Open hours = the working hours of the work centre, less its stoppages.",
+    "Production managers and directors change the plan. Planners read it."
+   ],
+   "ar": [
+    "الساعات المتاحة = ساعات دوام مركز العمل مطروحًا منها توقفاته.",
+    "يغيّر الخطة مديرو الإنتاج والمديرون. ويطّلع عليها المخططون."
+   ]
+  }
+ },
+ {
+  "key": "material-plan",
+  "title": {
+   "en": "Material plan: what is missing and when to order it",
+   "ar": "خطة المواد: ما الناقص ومتى يُطلب"
+  },
+  "models": [
+   "jakh.material.need",
+   "jakh.material.need.line"
+  ],
+  "menus": [
+   "jakh_manufacturing.menu_material_plan"
+  ],
+  "purpose": {
+   "en": "Compare what every order, site and customer needs with what is in the store and on its way, and order in time.",
+   "ar": "قارن ما تحتاجه الأوامر والمواقع والعملاء بما في المخزن وما هو في الطريق، واطلب في الوقت المناسب."
+  },
+  "steps": {
+   "en": [
+    "Open Manufacturing > Planning > Material plan. It is worked out again each time you open it, and it changes nothing by itself.",
+    "Read the status. Missing: nobody has asked for it. Comes too late: enough is coming, but after the day it is needed. Asked for: a request waits to be ordered.",
+    "Look at Order by. It is the day it runs out, less the days the supplier or the workshop needs.",
+    "Open a line to see how it was worked out: each need and each delivery by date, and what is left after it. Press a line there to open its document.",
+    "Press the blue button. Make what is missing starts an order for the workshop, Ask a supplier for a price starts a request for quotation, and Ask for it on the project document opens the project document that needs it.",
+    "When a part comes too late, agree an earlier day with the supplier or move the work on the planning board."
+   ],
+   "ar": [
+    "افتح التصنيع > التخطيط > خطة المواد. تُحسب من جديد في كل مرة تفتحها، ولا تغيّر شيئًا بنفسها.",
+    "اقرأ الحالة. ناقص: لم يطلبه أحد. يصل متأخرًا: الكمية الكافية في الطريق لكنها تصل بعد يوم الحاجة. مطلوب سابقًا: هناك طلب ينتظر إصدار أمره.",
+    "انظر إلى الطلب قبل. وهو يوم نفاد المادة مطروحًا منه الأيام التي يحتاجها المورد أو الورشة.",
+    "افتح سطرًا لترى كيف حُسبت الكمية: كل احتياج وكل توريد حسب التاريخ، والمتبقي بعده. واضغط على سطر هناك لفتح مستنده.",
+    "اضغط الزر الأزرق. تصنيع الكمية الناقصة يبدأ أمرًا للورشة، وطلب سعر من مورد يبدأ طلب عرض سعر، واطلبه من مستند المشروع يفتح مستند المشروع الذي يحتاجه.",
+    "عندما تصل مادة متأخرة، اتفق مع المورد على موعد أبكر أو انقل العمل على لوحة التخطيط."
+   ]
+  },
+  "checks": {
+   "en": [
+    "Goods that wait for their quality check count as coming in, not as stock.",
+    "Material kept for a project is asked for on that project's document, so its budget is checked.",
+    "Needs that still wait for approval are shown apart, in the column Needed after approval. They are not part of what is missing."
+   ],
+   "ar": [
+    "تُحسب البضائع التي تنتظر فحص الجودة قيد الوصول، لا ضمن المخزون.",
+    "تُطلب مواد المشروع من مستند ذلك المشروع لتُراجع على ميزانيته.",
+    "تظهر الاحتياجات التي لا تزال تنتظر الاعتماد وحدها في عمود مطلوب بعد الاعتماد، ولا تدخل ضمن النقص."
+   ]
+  },
+  "terms": {
+   "en": [
+    "Lowest level to keep = the stock you never want to go below. It is set on the product."
+   ],
+   "ar": [
+    "أدنى مستوى يجب حفظه = المخزون الذي لا تريد أن تنزل عنه. ويُضبط في بطاقة المنتج."
    ]
   }
  }

@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Construction Estimates',
-    'version': '20.0.2.9.6',
+    'version': '20.0.2.9.9',
     'author': 'JAKH',
     'summary': 'Controlled BOQ studies, repeated buildings and native sales/project handover',
     'description': 'Construction estimating with controlled BOQ intake, resource build-ups, repeated-building quantities, reviewed revisions and approved contract/project handover.',

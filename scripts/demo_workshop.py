@@ -187,7 +187,7 @@ class Workshop:
             place.valuation_account_id = self.progress
         self.warehouse.int_type_id.active = True
         self.site = env['stock.location'].search([('usage', '=', 'inventory'), ('company_id', '=', company.id), ('valuation_account_id', '!=', False),
-                                                  ('id', '!=', scrap.id), ('id', '!=', place.id)], limit=1)
+                                                  ('name', '=', 'Project consumption')], limit=1)
         if not self.site:
             self.site = env['stock.location'].create({'name': 'Project consumption', 'usage': 'inventory', 'company_id': company.id,
                                                       'valuation_account_id': self.expense.id})

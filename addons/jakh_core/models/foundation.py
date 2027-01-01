@@ -141,6 +141,16 @@ class Wbs(models.Model):
     _code_unique = models.Constraint('UNIQUE(project_id, code)', 'WBS code must be unique within its project.')
     _budget_nonnegative = models.Constraint('CHECK(budget_amount >= 0 AND forecast_amount >= 0)', 'Budget and forecast cannot be negative.')
 
+    @api.depends('name', 'code', 'project_id')
+    @api.depends_context('formatted_display_name', 'lang')
+    def _compute_display_name(self):
+        """In a list of choices each line also shows its code and its project: two projects can have a line of one name.
+        Documents, lists and reports keep the name alone."""
+        super()._compute_display_name()
+        if self.env.context.get('formatted_display_name'):
+            for row in self:
+                row.display_name = '%s %s\t--%s--' % (row.code or '', row.name or '', row.project_id.sudo().name or '')
+
     @api.depends('jakh_is_prelims')
     def _compute_prelims_charge_type(self):
         # Clearing the flag clears its charge.

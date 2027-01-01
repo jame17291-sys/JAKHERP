@@ -36,6 +36,14 @@ class TestJakhCore(TransactionCase):
         with self.assertRaises(ValidationError):
             self.wbs.write({'budget_amount': 20000})
 
+    def test_choices_tell_lines_of_one_name_apart(self):
+        other = self.env['project.project'].create({'name': 'QA Second Project', 'company_id': self.env.company.id})
+        twin = self.wbs.create({'name': 'Concrete foundations', 'code': 'WBS-QA-02', 'project_id': other.id, 'cost_code_id': self.cost_code.id})
+        lines = (self.wbs | twin).sudo()
+        self.assertEqual(set(lines.mapped('display_name')), {'Concrete foundations'}, 'documents and lists keep the name alone')
+        self.assertEqual(lines.with_context(formatted_display_name=True).mapped('display_name'), [
+            'WBS-QA-01 Concrete foundations\t--QA Construction Project--', 'WBS-QA-02 Concrete foundations\t--QA Second Project--'])
+
     def test_technical_cannot_read_money(self):
         record = self.wbs.with_user(self.technical)
         self.assertEqual(record.read(['name'])[0]['name'], 'Concrete foundations')

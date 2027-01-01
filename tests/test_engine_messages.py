@@ -91,10 +91,10 @@ class TestEngineMessages(unittest.TestCase):
         self.assertNotIn('Sorry', arabic)
         self.assertIn('ir.attachment(7,)', arabic)
 
-    def test_english_keeps_the_engine_text_without_the_vendor(self):
+    def test_english_is_plain_and_without_the_vendor(self):
         message = "Blah.\n\nNote: this might be a multi-company issue. Switching company may help - in Odoo, not in real life!"
         english = MODULE.reword_engine_message(env('en_US'), message)
-        self.assertEqual(english, "Blah.\n\nNote: this might be a multi-company issue. Switching company may help.")
+        self.assertEqual(english, "Blah.\n\nIt may belong to another of your companies. Try again after you choose that company at the top of the screen.")
         self.assertEqual(MODULE.reword_engine_message(env('en_US'), 'Something else'), 'Something else')
 
     @unittest.skipUnless(NATIVE, 'Set JAKH_NATIVE_SOURCE to read the engine purchase dashboard')

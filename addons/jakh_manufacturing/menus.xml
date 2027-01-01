@@ -1,0 +1,14 @@
+<odoo>
+  <!-- One Manufacturing area. Its first page shows the workshop now and every screen below; the standard production menus
+       join these sections in menus.py. -->
+  <record id="action_area_manufacturing" model="ir.actions.client">
+    <field name="name">Manufacturing</field><field name="tag">jakh_area</field>
+    <field name="params" eval="{'menu_xmlid': 'mrp.menu_mrp_root'}"/>
+  </record>
+  <menuitem id="menu_orders" name="Requests and releases" parent="mrp.menu_mrp_root" sequence="10" groups="group_viewer,jakh_core.group_manager"/>
+  <menuitem id="menu_workshop" name="Workshop" parent="mrp.menu_mrp_root" sequence="20" groups="group_viewer,mrp.group_mrp_user"/>
+  <menuitem id="menu_quality" name="Quality" parent="mrp.menu_mrp_root" sequence="50" groups="group_viewer,mrp.group_mrp_user"/>
+  <menuitem id="menu_curing_tools" name="Curing and tools" parent="mrp.menu_mrp_root" sequence="60" groups="group_viewer,mrp.group_mrp_user"/>
+  <menuitem id="menu_scrap" name="Scrap and waste" parent="mrp.menu_mrp_root" sequence="70" groups="group_viewer,mrp.group_mrp_user"/>
+  <menuitem id="menu_cost_section" name="Costs" parent="mrp.menu_mrp_root" sequence="80" groups="jakh_core.group_finance,jakh_core.group_auditor"/>
+</odoo>

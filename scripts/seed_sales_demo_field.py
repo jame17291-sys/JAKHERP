@@ -16,7 +16,7 @@ except ImportError:  # Odoo's requirements provide Pillow
     Image = None
 
 SKY, SAND, CONCRETE, STEEL, INK = (138, 180, 214), (222, 196, 150), (176, 176, 170), (84, 92, 104), (33, 37, 41)
-# Snags found on each job, in the trade of that job's subcontractor (who fixes them).
+# Snags found on each job, in the trade of that job's subcontractor (who fixes them). The warehouse has no villas.
 SNAGS = {
     'Skyline MEP Contracting': ['Leaking pipe joint under kitchen sink, villa 7', 'Socket outlet not working, villa 12 bedroom',
                                        'Ceiling access panel missing, villa 3'],
@@ -24,9 +24,14 @@ SNAGS = {
                                         'Water ponding on balcony, flat 302'],
     'Apex Facade Systems': ['Cladding panel dented at gridline C', 'Sealant gap at cladding joint, north elevation',
                                    'Flashing loose above roller shutter 2'],
+    'warehouse': ['Leaking pipe joint in the sprinkler room', 'Socket outlet not working, loading dock 2',
+                  'Ceiling access panel missing, site office'],
     'Greenline Landscaping': ['Paving slab rocking at main entrance', 'Planter drain blocked, courtyard',
                                      'Kerb edge chipped at bus drop-off'],
 }
+# The application of the tower's piling subcontractor.
+APPLICATION = 'Bored piles and cap works for the raft, as measured with your site engineer.'
+APPLICATION_PHOTO = ('Measurement photo — piling for the raft', 'Submitted with the payment application · Demo photo', 5, 0.1, 1)
 
 
 def _font(size):
@@ -206,8 +211,8 @@ class FieldDemo:
         engineer, quality = demo.actor_env('technical'), demo.actor_env('quality')
         subcontractor = job['subcontract_order'].partner_id
         lines = job['contract'].line_ids
-        titles = SNAGS.get(subcontractor.name, ['Cracked plaster at stair core', 'Door frame out of plumb, level 2',
-                                                'Chipped floor tile at lobby'])
+        titles = SNAGS.get('warehouse' if 'Warehouse' in job['project'].name else subcontractor.name, [
+            'Cracked plaster at stair core', 'Door frame out of plumb, level 2', 'Chipped floor tile at lobby'])
         items = list(zip(titles, (32, 12, 3), ('closed', 'started', 'submitted')))
         for index, (title, days_ago, outcome) in enumerate(items):
             line = lines[index % len(lines)]
@@ -304,11 +309,11 @@ class FieldDemo:
             start = demo.today.replace(day=1)
             application = demo.env['jakh.subcontract.application'].with_user(sub_user).sudo().create({
                 'agreement_id': tower['agreement'].id, 'period_start': start, 'period_end': max(start, demo.today),
-                'submitted_by': sub_user.id, 'comment': 'Second-fix MEP on levels 3 and 4, as measured with your site engineer.',
+                'submitted_by': sub_user.id, 'comment': APPLICATION,
                 'line_ids': [Command.create({'purchase_line_id': line.id, 'claimed_quantity': 3.5})]})
-            sheet = site_photo('Measurement sheet photo — levels 3 and 4', 'Submitted with the payment application · Demo photo', 5, 0.8, 1)
+            sheet = site_photo(*APPLICATION_PHOTO)
             attachment = demo.env['ir.attachment'].with_user(sub_user).sudo().create({
-                'name': 'measurement-levels-3-4.jpg', 'raw': sheet, 'public': False,
+                'name': 'measurement-piling.jpg', 'raw': sheet, 'public': False,
                 'res_model': application._name, 'res_id': application.id})
             application.sudo().write({'attachment_ids': [Command.set(attachment.ids)]})
         demo.save('portal_subcontract_application', application.with_env(demo.env))

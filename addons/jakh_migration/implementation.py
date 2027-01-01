@@ -51,10 +51,10 @@ SHEETS = [
         ('manager', 'Manager login', 'دخول مدير المشروع', False), ('start', 'Start date', 'تاريخ البدء', False),
         ('end', 'End date', 'تاريخ الانتهاء', False),
     ], 'project.project'),
-    ('wbs', 'WBS & budgets', 'هيكل تجزئة العمل والموازنات', [
+    ('wbs', 'WBS & budgets', 'هيكل تجزئة العمل والميزانيات', [
         ('project', 'Project', 'المشروع', True), ('code', 'Code', 'الرمز', True), ('name', 'Name', 'الاسم', True),
         ('parent', 'Parent code', 'رمز الأب', False), ('cost_code', 'Cost code', 'رمز التكلفة', False),
-        ('budget', 'Budget', 'الموازنة', False), ('release', 'Release (yes/no)', 'اعتماد (نعم/لا)', False),
+        ('budget', 'Budget', 'الميزانية', False), ('release', 'Release (yes/no)', 'اعتماد (نعم/لا)', False),
     ], 'jakh.wbs'),
     ('contract_boq', 'Contract BOQ', 'جدول كميات العقد', [
         ('project', 'Project', 'المشروع', True), ('code', 'BOQ code', 'رمز البند', True),
@@ -388,7 +388,7 @@ class ImplementationImport(models.Model):
                 labels = {}
                 for column, header, header_ar, _required in columns:
                     labels[header.lower()] = column
-                    labels[header_ar] = column
+                    labels[header_ar] = labels[header_ar.replace('ميزاني', 'موازن')] = column  # the word until January 2027
                 iterator = sheet.iter_rows()
                 header_cells = next(iterator, ())
                 positions = {}
@@ -405,7 +405,7 @@ class ImplementationImport(models.Model):
                     values = {column: cells[index].value if index < len(cells) else None for column, index in positions.items()}
                     if not any(_text(value) for value in values.values()):
                         continue
-                    if number == 2 and all(_text(values.get(column)) in ('', header_ar) for column, _h, header_ar, _r in columns):
+                    if number == 2 and all(_text(values.get(column)).replace('موازن', 'ميزاني') in ('', header_ar) for column, _h, header_ar, _r in columns):
                         continue  # the Arabic label row
                     if any(cells[index].data_type == 'f' for index in positions.values() if index < len(cells)):
                         raise UserError(_('Sheet %(sheet)s row %(row)s contains a formula. Paste values only.', sheet=sheet.title, row=number))
