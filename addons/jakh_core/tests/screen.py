@@ -10,10 +10,12 @@ SCRIPT = """(async () => {
             await new Promise((resolve) => setTimeout(resolve, 100));
         }
         const said = [...document.querySelectorAll('.modal, .o_notification')].map((node) => node.textContent).join(' ');
-        throw new Error(what + (said ? ' | the page says: ' + said : ''));
+        const page = location.pathname + ' ' + document.body.innerText.slice(0, 400);
+        throw new Error(`${what} | the page says: ${said || page}`);
     };
     const box = (name) => document.querySelector(`.o_form_view .o_field_widget[name="${name}"] input`);
     try {
+        await until(() => document.querySelector('.o_form_view .o_form_button_save'), 'the form did not open');
         for (const [name, text] of choices) {
             const input = await until(() => box(name), `no box ${name}`);
             input.focus();
@@ -36,11 +38,13 @@ SCRIPT = """(async () => {
 
 def start_on_screen(case, user, action, choices, **defaults):
     """Open the action's new record as this person, with the plain facts filled in, and choose the linked records by
-    typing. Needs a test class with Odoo's browser (HttpCase); without a browser on the machine the test is skipped."""
+    typing. Needs a test class with Odoo's browser (HttpCase); without a browser on the machine the test is skipped.
+
+    The ready check must give exactly true: the framework reads an element as not ready and waits in vain."""
     window = case.env.ref(action).sudo().copy({'context': repr({'default_' + name: value for name, value in defaults.items()})})
     model = case.env[window.res_model].sudo()
     before = model.search([])
     case.browser_js('/jakh/action-%s/new' % window.id, SCRIPT % json.dumps(choices),
-                    ready="document.querySelector('.o_form_view')", login=user.login, timeout=120,
+                    ready="document.readyState === 'complete' && location.pathname.endsWith('/new')", login=user.login, timeout=120,
                     error_checker=lambda message: 'SCREEN: ' in message)
     return model.search([]) - before
