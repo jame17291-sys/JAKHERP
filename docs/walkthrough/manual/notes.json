@@ -259,6 +259,454 @@
 "The department, if you use departments in the accounts.",
 "القسم، إن كنت تستخدم الأقسام في الحسابات."
 ],
+"fleet.vehicle.acquisition_date": [
+"The day it was registered.",
+"يوم تسجيلها."
+],
+"fleet.vehicle.action_accept_driver_change": [
+"Makes the next driver the driver.",
+"يجعل السائق التالي هو السائق."
+],
+"fleet.vehicle.action_open_odometer_report": [
+"Opens the distances by month.",
+"يفتح المسافات حسب الشهر."
+],
+"fleet.vehicle.car_value": [
+"The list price with tax.",
+"سعر القائمة مع الضريبة."
+],
+"fleet.vehicle.category_id": [
+"The group of vehicles.",
+"فئة المركبات."
+],
+"fleet.vehicle.co2": [
+"The exhaust gas for each kilometre.",
+"غاز العادم لكل كيلومتر."
+],
+"fleet.vehicle.co2_emission_unit": [
+"The unit of the exhaust gas.",
+"وحدة غاز العادم."
+],
+"fleet.vehicle.contract_date_start": [
+"The first day of its first contract.",
+"أول يوم في عقدها الأول."
+],
+"fleet.vehicle.contract_state": [
+"Whether its contract is running.",
+"هل عقدها سارٍ."
+],
+"fleet.vehicle.cost.report.cost": [
+"The amount.",
+"المبلغ."
+],
+"fleet.vehicle.cost.report.cost_type": [
+"Contract or service.",
+"عقد أو خدمة."
+],
+"fleet.vehicle.cost.report.date_start": [
+"The month of the cost.",
+"شهر التكلفة."
+],
+"fleet.vehicle.cost.report.driver_id": [
+"Who drives it.",
+"من يقودها."
+],
+"fleet.vehicle.cost.report.fuel_type": [
+"What it runs on.",
+"ما تعمل به."
+],
+"fleet.vehicle.cost.report.vehicle_id": [
+"The vehicle.",
+"المركبة."
+],
+"fleet.vehicle.driver_employee_id": [
+"The driver as an employee.",
+"السائق كموظف."
+],
+"fleet.vehicle.driver_id": [
+"Who drives it now.",
+"من يقودها الآن."
+],
+"fleet.vehicle.electric_assistance": [
+"Only for bicycles.",
+"للدراجات فقط."
+],
+"fleet.vehicle.frame_size": [
+"Only for bicycles.",
+"للدراجات فقط."
+],
+"fleet.vehicle.frame_type": [
+"Only for bicycles.",
+"للدراجات فقط."
+],
+"fleet.vehicle.fuel_type": [
+"What it runs on.",
+"ما تعمل به."
+],
+"fleet.vehicle.future_driver_employee_id": [
+"The next driver as an employee.",
+"السائق التالي كموظف."
+],
+"fleet.vehicle.future_driver_id": [
+"Who gets it next.",
+"من يستلمها بعد ذلك."
+],
+"fleet.vehicle.horsepower": [
+"The power of the engine.",
+"قدرة المحرك."
+],
+"fleet.vehicle.jakh_cost_accidents": [
+"Accidents, less what the insurance paid.",
+"الحوادث ناقصًا ما دفعه التأمين."
+],
+"fleet.vehicle.jakh_cost_acquisition": [
+"What it cost to buy.",
+"كم كلف شراؤها."
+],
+"fleet.vehicle.jakh_cost_contracts": [
+"Lease and insurance until now.",
+"الإيجار والتأمين حتى الآن."
+],
+"fleet.vehicle.jakh_cost_fines": [
+"Fines and tolls until now.",
+"المخالفات ورسوم الطرق حتى الآن."
+],
+"fleet.vehicle.jakh_cost_fuel": [
+"Fuel until now.",
+"الوقود حتى الآن."
+],
+"fleet.vehicle.jakh_cost_recovered": [
+"What drivers paid back.",
+"ما سدده السائقون."
+],
+"fleet.vehicle.jakh_cost_services": [
+"Services and repairs until now.",
+"الخدمات والإصلاحات حتى الآن."
+],
+"fleet.vehicle.jakh_cost_total": [
+"All of it together.",
+"المجموع كله."
+],
+"fleet.vehicle.license_plate": [
+"The number plate.",
+"رقم اللوحة."
+],
+"fleet.vehicle.log.contract.action_close": [
+"Ends the contract.",
+"ينهي العقد."
+],
+"fleet.vehicle.log.contract.action_done": [
+"Marks it as finished.",
+"يضع عليه علامة منتهٍ."
+],
+"fleet.vehicle.log.contract.action_reactivate": [
+"Starts it again.",
+"يعيد تفعيله."
+],
+"fleet.vehicle.log.contract.amount": [
+"The price paid once, at the start.",
+"المبلغ المدفوع مرة واحدة عند البداية."
+],
+"fleet.vehicle.log.contract.cost_frequency": [
+"How often it is paid.",
+"كم مرة يُدفع."
+],
+"fleet.vehicle.log.contract.cost_generated": [
+"The price that comes back every period.",
+"المبلغ الذي يتكرر كل فترة."
+],
+"fleet.vehicle.log.contract.cost_subtype_id": [
+"Lease, insurance or another type.",
+"إيجار أو تأمين أو نوع آخر."
+],
+"fleet.vehicle.log.contract.expiration_date": [
+"Last day.",
+"آخر يوم."
+],
+"fleet.vehicle.log.contract.ins_ref": [
+"The number of the contract or policy.",
+"رقم العقد أو الوثيقة."
+],
+"fleet.vehicle.log.contract.insurer_id": [
+"The leasing or insurance company.",
+"شركة التأجير أو التأمين."
+],
+"fleet.vehicle.log.contract.name": [
+"A name for the contract.",
+"اسم للعقد."
+],
+"fleet.vehicle.log.contract.notes": [
+"What the contract says.",
+"ما ينص عليه العقد."
+],
+"fleet.vehicle.log.contract.purchaser_employee_id": [
+"The driver as an employee.",
+"السائق كموظف."
+],
+"fleet.vehicle.log.contract.purchaser_id": [
+"The driver of the vehicle.",
+"سائق المركبة."
+],
+"fleet.vehicle.log.contract.service_ids": [
+"What the price includes.",
+"ما يشمله السعر."
+],
+"fleet.vehicle.log.contract.start_date": [
+"First day.",
+"أول يوم."
+],
+"fleet.vehicle.log.contract.state": [
+"New, running, expired or cancelled.",
+"جديد أو سارٍ أو منتهٍ أو ملغى."
+],
+"fleet.vehicle.log.contract.vehicle_id": [
+"The vehicle.",
+"المركبة."
+],
+"fleet.vehicle.log.services.amount": [
+"What it cost.",
+"كم كلف."
+],
+"fleet.vehicle.log.services.date_from": [
+"First day.",
+"أول يوم."
+],
+"fleet.vehicle.log.services.date_to": [
+"Last day.",
+"آخر يوم."
+],
+"fleet.vehicle.log.services.description": [
+"What was done.",
+"ما نُفذ."
+],
+"fleet.vehicle.log.services.notes": [
+"Anything else worth knowing.",
+"أي شيء آخر يستحق الذكر."
+],
+"fleet.vehicle.log.services.odometer_unit": [
+"Kilometres or miles.",
+"كيلومترات أو أميال."
+],
+"fleet.vehicle.log.services.purchaser_employee_id": [
+"The driver as an employee.",
+"السائق كموظف."
+],
+"fleet.vehicle.log.services.purchaser_id": [
+"Who drove it then.",
+"من كان يقودها حينها."
+],
+"fleet.vehicle.log.services.service_type_id": [
+"The sort of work, such as tyres.",
+"نوع العمل، مثل الإطارات."
+],
+"fleet.vehicle.log.services.state": [
+"New, running, done or cancelled.",
+"جديد أو جارٍ أو منتهٍ أو ملغى."
+],
+"fleet.vehicle.log.services.vehicle_id": [
+"The vehicle.",
+"المركبة."
+],
+"fleet.vehicle.log.services.vendor_id": [
+"The workshop.",
+"الورشة."
+],
+"fleet.vehicle.manager_id": [
+"The person who looks after it.",
+"الشخص المسؤول عنها."
+],
+"fleet.vehicle.model.brand_id": [
+"The maker.",
+"الصانع."
+],
+"fleet.vehicle.model.category_id": [
+"The group of vehicles.",
+"فئة المركبات."
+],
+"fleet.vehicle.model.co2_emission_unit": [
+"The unit of the exhaust gas.",
+"وحدة غاز العادم."
+],
+"fleet.vehicle.model.default_co2": [
+"The exhaust gas for each kilometre.",
+"غاز العادم لكل كيلومتر."
+],
+"fleet.vehicle.model.default_fuel_type": [
+"What it runs on.",
+"ما تعمل به."
+],
+"fleet.vehicle.model.drive_type": [
+"Which wheels are driven.",
+"أي العجلات هي الدافعة."
+],
+"fleet.vehicle.model.electric_assistance": [
+"Only for bicycles.",
+"للدراجات فقط."
+],
+"fleet.vehicle.model.horsepower": [
+"The power in horsepower.",
+"القدرة بالحصان."
+],
+"fleet.vehicle.model.model_year": [
+"The year of the model.",
+"سنة الطراز."
+],
+"fleet.vehicle.model.name": [
+"The name of the model.",
+"اسم الطراز."
+],
+"fleet.vehicle.model.power": [
+"The power of the engine.",
+"قدرة المحرك."
+],
+"fleet.vehicle.model.power_unit": [
+"The unit of the power.",
+"وحدة القدرة."
+],
+"fleet.vehicle.model.range_unit": [
+"The unit of the range.",
+"وحدة المسافة."
+],
+"fleet.vehicle.model.seats": [
+"How many seats it has.",
+"عدد مقاعدها."
+],
+"fleet.vehicle.model.transmission": [
+"Manual or automatic.",
+"يدوي أو آلي."
+],
+"fleet.vehicle.model.vehicle_range": [
+"How far it goes on one filling.",
+"كم تسير بتعبئة واحدة."
+],
+"fleet.vehicle.model.vehicle_type": [
+"Car or bicycle.",
+"سيارة أو دراجة."
+],
+"fleet.vehicle.model.vendors": [
+"The companies that sell it.",
+"الشركات التي تبيعه."
+],
+"fleet.vehicle.model_id": [
+"The make and model.",
+"الصانع والطراز."
+],
+"fleet.vehicle.net_car_value": [
+"What you paid.",
+"ما دفعته."
+],
+"fleet.vehicle.next_assignation_date": [
+"When the next driver gets it.",
+"متى يستلمها السائق التالي."
+],
+"fleet.vehicle.odometer.date": [
+"The day of the reading.",
+"يوم القراءة."
+],
+"fleet.vehicle.odometer.driver_employee_id": [
+"The driver as an employee.",
+"السائق كموظف."
+],
+"fleet.vehicle.odometer.driver_id": [
+"Who drove it.",
+"من كان يقودها."
+],
+"fleet.vehicle.odometer.report.category_id": [
+"The group of vehicles.",
+"فئة المركبات."
+],
+"fleet.vehicle.odometer.report.fuel_type": [
+"What it runs on.",
+"ما تعمل به."
+],
+"fleet.vehicle.odometer.report.mileage_delta": [
+"The distance driven in the month.",
+"المسافة المقطوعة في الشهر."
+],
+"fleet.vehicle.odometer.report.model_id": [
+"The make and model.",
+"الصانع والطراز."
+],
+"fleet.vehicle.odometer.report.odometer_value": [
+"What the odometer showed.",
+"ما ظهر على عدّاد المسافة."
+],
+"fleet.vehicle.odometer.report.recorded_date": [
+"The month.",
+"الشهر."
+],
+"fleet.vehicle.odometer.report.vehicle_id": [
+"The vehicle.",
+"المركبة."
+],
+"fleet.vehicle.odometer.unit": [
+"Kilometres or miles.",
+"كيلومترات أو أميال."
+],
+"fleet.vehicle.odometer.value": [
+"What the odometer shows.",
+"ما يظهر على عدّاد المسافة."
+],
+"fleet.vehicle.odometer.vehicle_id": [
+"The vehicle.",
+"المركبة."
+],
+"fleet.vehicle.odometer_unit": [
+"Kilometres or miles.",
+"كيلومترات أو أميال."
+],
+"fleet.vehicle.order_date": [
+"The day it was ordered.",
+"يوم طلبها."
+],
+"fleet.vehicle.plan_to_change_vehicle": [
+"Tick it when the driver will give it back soon.",
+"ضع علامة عندما سيعيدها السائق قريبًا."
+],
+"fleet.vehicle.power_unit": [
+"The unit of the power.",
+"وحدة القدرة."
+],
+"fleet.vehicle.range_unit": [
+"The unit of the range.",
+"وحدة المسافة."
+],
+"fleet.vehicle.residual_value": [
+"What it is worth at the end.",
+"قيمتها في النهاية."
+],
+"fleet.vehicle.state.fold": [
+"On when its column is closed on the board.",
+"مفعّل عندما يكون عمودها مطويًا في اللوحة."
+],
+"fleet.vehicle.state.name": [
+"The name of the status.",
+"اسم الحالة."
+],
+"fleet.vehicle.state_id": [
+"Ordered, registered or taken out of use.",
+"مطلوبة أو مسجلة أو خارج الاستخدام."
+],
+"fleet.vehicle.tag_ids": [
+"Words to find it by.",
+"كلمات للعثور عليها."
+],
+"fleet.vehicle.transmission": [
+"Manual or automatic.",
+"يدوي أو آلي."
+],
+"fleet.vehicle.vehicle_properties": [
+"Extra fields that your company added.",
+"حقول إضافية أضافتها شركتك."
+],
+"fleet.vehicle.vehicle_range": [
+"How far it goes on one filling.",
+"كم تسير بتعبئة واحدة."
+],
+"fleet.vehicle.vin_sn": [
+"The number on the chassis.",
+"الرقم على الهيكل."
+],
 "hr.employee.skill.open_hr_employee_skill_modal": [
 "Adds a skill to the person.",
 "يضيف مهارة إلى الشخص."
@@ -1438,6 +1886,386 @@
 "jakh.document.wbs_id": [
 "The part of the work it belongs to.",
 "جزء الأعمال الذي يتبعه."
+],
+"jakh.equipment.diary.hours.action_change_cause": [
+"Chooses another cause, with a reason.",
+"يختار سببًا آخر مع ذكر السبب."
+],
+"jakh.equipment.diary.hours.action_confirm_cause": [
+"Agrees with the cause written on site.",
+"يوافق على السبب المكتوب في الموقع."
+],
+"jakh.equipment.diary.hours.assignment_id": [
+"The booking it belongs to.",
+"الحجز الذي تتبعه."
+],
+"jakh.equipment.diary.hours.cause_confirmed_at": [
+"When it was confirmed.",
+"متى تأكد."
+],
+"jakh.equipment.diary.hours.cause_confirmed_by": [
+"Who confirmed it.",
+"من أكده."
+],
+"jakh.equipment.diary.hours.cause_note": [
+"Why another cause was chosen.",
+"لماذا اختير سبب آخر."
+],
+"jakh.equipment.diary.hours.cause_status": [
+"Whether the cause was confirmed.",
+"هل تأكد السبب."
+],
+"jakh.equipment.diary.hours.charged": [
+"On when the project was charged.",
+"مفعّل بعد تحميل المشروع."
+],
+"jakh.equipment.diary.hours.claim_id": [
+"The claim it supports.",
+"المطالبة التي يدعمها."
+],
+"jakh.equipment.diary.hours.date": [
+"The day of the diary.",
+"يوم اليومية."
+],
+"jakh.equipment.diary.hours.diary_state": [
+"Whether the diary is approved.",
+"هل اعتُمدت اليومية."
+],
+"jakh.equipment.diary.hours.equipment_id": [
+"The machine.",
+"المعدة."
+],
+"jakh.equipment.diary.hours.idle_cause": [
+"Why it stood still.",
+"لماذا توقفت."
+],
+"jakh.equipment.diary.hours.idle_hours": [
+"Hours it stood still.",
+"ساعات توقفها."
+],
+"jakh.equipment.diary.hours.operator_employee_id": [
+"Who drove it.",
+"من شغّلها."
+],
+"jakh.equipment.diary.hours.standby_hours": [
+"Idle hours that the project pays at the lower price.",
+"ساعات التوقف التي يدفعها المشروع بالسعر الأقل."
+],
+"jakh.equipment.diary.hours.worked_hours": [
+"Hours it worked.",
+"ساعات عملها."
+],
+"jakh.equipment.meter.reading.booking_id": [
+"The booking in which the hours were made.",
+"الحجز الذي سُجلت فيه الساعات."
+],
+"jakh.equipment.meter.reading.create_uid": [
+"Who recorded it.",
+"من سجّلها."
+],
+"jakh.equipment.meter.reading.date": [
+"The day of the reading.",
+"يوم القراءة."
+],
+"jakh.equipment.meter.reading.equipment_id": [
+"The machine.",
+"المعدة."
+],
+"jakh.equipment.meter.reading.hours": [
+"What the meter shows.",
+"ما يظهر على العدّاد."
+],
+"jakh.equipment.meter.reading.note": [
+"The reason for a correction.",
+"سبب التصحيح."
+],
+"jakh.equipment.meter.reading.source": [
+"Typed in, or taken from a site diary or a booking.",
+"كُتبت يدويًا أو أُخذت من يومية موقع أو حجز."
+],
+"jakh.equipment.rate.action_approve": [
+"Makes the price valid.",
+"يجعل السعر ساريًا."
+],
+"jakh.equipment.rate.action_reject": [
+"Refuses it.",
+"يرفضه."
+],
+"jakh.equipment.rate.action_retire": [
+"Ends a price that is no longer used.",
+"ينهي سعرًا لم يعد مستخدمًا."
+],
+"jakh.equipment.rate.action_return_to_draft": [
+"Gives it back for changes.",
+"يعيده للتعديل."
+],
+"jakh.equipment.rate.action_submit": [
+"Sends it to another person in Finance.",
+"يرسله إلى شخص آخر في المالية."
+],
+"jakh.equipment.rate.basis": [
+"By hour, day, week or month.",
+"بالساعة أو اليوم أو الأسبوع أو الشهر."
+],
+"jakh.equipment.rate.category_id": [
+"The card is for all machines of this sort.",
+"البطاقة لكل المعدات من هذا النوع."
+],
+"jakh.equipment.rate.client_rate": [
+"The price for a client.",
+"السعر للعميل."
+],
+"jakh.equipment.rate.date_from": [
+"The first day of this price.",
+"أول يوم لهذا السعر."
+],
+"jakh.equipment.rate.date_to": [
+"The last day of this price.",
+"آخر يوم لهذا السعر."
+],
+"jakh.equipment.rate.minimum_quantity": [
+"The least a project pays for.",
+"أقل ما يدفع عنه المشروع."
+],
+"jakh.equipment.rate.product_category_id": [
+"The card is for these tools or items.",
+"البطاقة لهذه العدد أو المواد."
+],
+"jakh.equipment.rate.resource_id": [
+"The card is for this one machine.",
+"البطاقة لهذه المعدة وحدها."
+],
+"jakh.equipment.rate.standby_rate": [
+"The lower price while it waits.",
+"السعر الأقل أثناء الانتظار."
+],
+"jakh.equipment.rate.unit_rate": [
+"What a project pays.",
+"ما يدفعه المشروع."
+],
+"jakh.equipment.request.action_approve": [
+"Accepts the request.",
+"يقبل الطلب."
+],
+"jakh.equipment.request.action_fulfil": [
+"Makes the bookings, transfers and requisitions for the chosen sources.",
+"ينشئ الحجوزات والتحويلات وطلبات الشراء للمصادر المختارة."
+],
+"jakh.equipment.request.action_jakh_return": [
+"Gives it back for changes.",
+"يعيده للتعديل."
+],
+"jakh.equipment.request.action_reject": [
+"Refuses it.",
+"يرفضه."
+],
+"jakh.equipment.request.action_submit": [
+"Sends it for approval.",
+"يرسله للموافقة."
+],
+"jakh.equipment.request.estimated_external_cost": [
+"What hiring or buying will cost.",
+"كم سيكلف الاستئجار أو الشراء."
+],
+"jakh.equipment.request.estimated_internal_cost": [
+"What our own machines will cost the project.",
+"كم ستكلف معداتنا المشروع."
+],
+"jakh.equipment.request.fulfilled_at": [
+"When everything was arranged.",
+"متى رُتب كل شيء."
+],
+"jakh.equipment.request.line.action_jakh_cancel": [
+"Cancels only this line.",
+"يلغي هذا السطر فقط."
+],
+"jakh.equipment.request.line.action_jakh_open": [
+"Choose where the machine comes from, and who drives it.",
+"اختر من أين تأتي المعدة ومن يشغّلها."
+],
+"jakh.equipment.request.line_ids": [
+"The machines, tools and items, with dates.",
+"المعدات والعدد والمواد مع التواريخ."
+],
+"jakh.equipment.request.mobilisation_plan_id": [
+"The plan that it came from.",
+"الخطة التي جاء منها."
+],
+"jakh.equipment.request.name": [
+"The number, given by the ERP.",
+"الرقم، ويعطيه النظام."
+],
+"jakh.equipment.request.origin": [
+"Whether it was typed in or came from a plan or a site diary.",
+"هل كُتب يدويًا أم جاء من خطة أو يومية موقع."
+],
+"jakh.equipment.request.purchase_order_ids": [
+"The orders for machines that the company buys.",
+"أوامر المعدات التي تشتريها الشركة."
+],
+"jakh.equipment.request.purchase_request_ids": [
+"The requisitions for hiring.",
+"طلبات الشراء للاستئجار."
+],
+"jakh.equipment.request.requested_by": [
+"Who asked.",
+"من طلب."
+],
+"jakh.equipment.request.required_date": [
+"The day it must stand on site.",
+"اليوم الذي يجب أن تكون فيه في الموقع."
+],
+"jakh.equipment.request.transfer_ids": [
+"The transfers that bring them.",
+"التحويلات التي تجلبها."
+],
+"jakh.equipment.request.urgency": [
+"How urgent it is.",
+"مدى الاستعجال."
+],
+"jakh.equipment.request.wbs_id": [
+"The part of the work that pays.",
+"جزء الأعمال الذي يتحمل التكلفة."
+],
+"jakh.equipment.transfer.action_accept": [
+"The receiving project takes it.",
+"يقبل المشروع المستلم أخذها."
+],
+"jakh.equipment.transfer.action_dispatch": [
+"Records that it left.",
+"يسجل المغادرة."
+],
+"jakh.equipment.transfer.action_plant_approve": [
+"The plant team agrees.",
+"يوافق فريق المعدات."
+],
+"jakh.equipment.transfer.action_receive": [
+"Records that it arrived. The booking and the charge begin.",
+"يسجل الوصول، فيبدأ الحجز والتحميل."
+],
+"jakh.equipment.transfer.action_release": [
+"The sending project lets it go.",
+"يوافق المشروع المرسل على مغادرتها."
+],
+"jakh.equipment.transfer.action_return_to_draft": [
+"Gives it back for changes.",
+"يعيده للتعديل."
+],
+"jakh.equipment.transfer.action_submit": [
+"Asks the others to agree.",
+"يطلب موافقة الآخرين."
+],
+"jakh.equipment.transfer.condition_in": [
+"How it looked when it arrived.",
+"حالتها عند الوصول."
+],
+"jakh.equipment.transfer.condition_out": [
+"How it looked when it left.",
+"حالتها عند المغادرة."
+],
+"jakh.equipment.transfer.dispatched_at": [
+"When it really left.",
+"متى غادرت فعلًا."
+],
+"jakh.equipment.transfer.dispatched_by": [
+"Who recorded the departure.",
+"من سجّل المغادرة."
+],
+"jakh.equipment.transfer.from_project_id": [
+"Where it leaves. Empty means the yard.",
+"من أين تغادر. والفارغ يعني الساحة."
+],
+"jakh.equipment.transfer.line_ids": [
+"What is moved.",
+"ما يُنقل."
+],
+"jakh.equipment.transfer.name": [
+"The number, given by the ERP.",
+"الرقم، ويعطيه النظام."
+],
+"jakh.equipment.transfer.planned_at": [
+"When it should arrive.",
+"متى يجب أن تصل."
+],
+"jakh.equipment.transfer.plant_approved_at": [
+"When the plant team agreed.",
+"متى وافق فريق المعدات."
+],
+"jakh.equipment.transfer.received_at": [
+"When it really arrived.",
+"متى وصلت فعلًا."
+],
+"jakh.equipment.transfer.received_by": [
+"Who recorded the arrival.",
+"من سجّل الوصول."
+],
+"jakh.equipment.transfer.released_at": [
+"When the sending project agreed.",
+"متى وافق المشروع المرسل."
+],
+"jakh.equipment.transfer.to_project_id": [
+"Where it goes. Empty means the yard.",
+"إلى أين تذهب. والفارغ يعني الساحة."
+],
+"jakh.equipment.transfer.transport_mode": [
+"Who drives it: we, a haulier or the supplier.",
+"من ينقلها: نحن أو ناقل أو المورد."
+],
+"jakh.equipment.transfer.transport_project_id": [
+"The project that pays for the transport.",
+"المشروع الذي يدفع أجرة النقل."
+],
+"jakh.equipment.whereabouts.action_open_equipment": [
+"Opens the page of the machine.",
+"يفتح صفحة المعدة."
+],
+"jakh.equipment.whereabouts.capabilities": [
+"What it can do, such as lifting 50 tonnes.",
+"ما تستطيع فعله، مثل رفع 50 طنًا."
+],
+"jakh.equipment.whereabouts.category_id": [
+"The group of machines it belongs to.",
+"مجموعة المعدات التي تتبعها."
+],
+"jakh.equipment.whereabouts.equipment_id": [
+"The machine with its number.",
+"المعدة مع رقمها."
+],
+"jakh.equipment.whereabouts.expected_return": [
+"Until when it is booked.",
+"حتى متى هي محجوزة."
+],
+"jakh.equipment.whereabouts.owner_partner_id": [
+"The owner, when it is not ours.",
+"المالك عندما لا تكون ملكنا."
+],
+"jakh.equipment.whereabouts.ownership": [
+"Ours, hired, leased or borrowed.",
+"ملكنا أو مستأجرة أو مؤجرة أو مستعارة."
+],
+"jakh.equipment.whereabouts.project_withheld": [
+"On when it stands on a project that you may not see.",
+"مفعّل عندما تكون في مشروع لا يجوز لك رؤيته."
+],
+"jakh.equipment.whereabouts.registered": [
+"On when projects can book it.",
+"مفعّل عندما تستطيع المشاريع حجزها."
+],
+"jakh.equipment.whereabouts.share": [
+"How much of the machine is booked. 100 means all of it.",
+"كم من المعدة محجوز. و100 يعني كلها."
+],
+"jakh.equipment.whereabouts.status": [
+"Free, on a project, under repair or off hire.",
+"متاحة أو في مشروع أو تحت الإصلاح أو منتهية الاستئجار."
+],
+"jakh.equipment.whereabouts.tracking_class": [
+"Heavy plant, light plant, tool or returnable item.",
+"معدة ثقيلة أو خفيفة أو عدة أو مادة قابلة للإرجاع."
+],
+"jakh.equipment.whereabouts.type_id": [
+"The exact sort of machine.",
+"النوع المحدد للمعدة."
 ],
 "jakh.fabrication.adjustment.action_post": [
 "Posts the difference to the accounts and the project. A second finance user does this.",
@@ -3039,6 +3867,158 @@
 "What kind of waste it is. Hazardous waste needs a permit.",
 "نوع المخلفات. وتحتاج المخلفات الخطرة إلى تصريح."
 ],
+"jakh.hire.order.acquisition": [
+"Hired, leased or borrowed.",
+"مستأجرة أو مؤجرة أو مستعارة."
+],
+"jakh.hire.order.action_close": [
+"Closes it when all bills are in.",
+"يغلقه بعد وصول كل الفواتير."
+],
+"jakh.hire.order.action_collect": [
+"Records that the supplier took it away.",
+"يسجل أن المورد أخذها."
+],
+"jakh.hire.order.action_jakh_extend": [
+"Asks purchasing for more days.",
+"يطلب من المشتريات أيامًا إضافية."
+],
+"jakh.hire.order.action_jakh_record_exposure": [
+"Books the value of the days until today.",
+"يسجل قيمة الأيام حتى اليوم."
+],
+"jakh.hire.order.action_on_hire": [
+"Press it on the day the machine arrives.",
+"اضغطه يوم وصول المعدة."
+],
+"jakh.hire.order.action_request_off_hire": [
+"Records that you told the supplier to stop.",
+"يسجل أنك أبلغت المورد بالتوقف."
+],
+"jakh.hire.order.bill_check": [
+"Whether the bills match the days on hire.",
+"هل تطابق الفواتير أيام الاستئجار."
+],
+"jakh.hire.order.bill_note": [
+"What the comparison with the bills found.",
+"نتيجة المقارنة مع الفواتير."
+],
+"jakh.hire.order.billed_amount": [
+"What the supplier has billed.",
+"ما أصدر المورد به فواتير."
+],
+"jakh.hire.order.billed_quantity": [
+"How many days were billed.",
+"كم يومًا صدرت بها فواتير."
+],
+"jakh.hire.order.closed_at": [
+"When it was closed.",
+"متى أُغلق."
+],
+"jakh.hire.order.closed_by": [
+"Who closed it.",
+"من أغلقه."
+],
+"jakh.hire.order.collected_at": [
+"When the supplier took it away.",
+"متى أخذها المورد."
+],
+"jakh.hire.order.collected_by": [
+"Who recorded the collection.",
+"من سجّل الاستعادة."
+],
+"jakh.hire.order.equipment_category_id": [
+"The sort of machine.",
+"نوع المعدة."
+],
+"jakh.hire.order.equipment_request_id": [
+"The request of the site.",
+"طلب الموقع."
+],
+"jakh.hire.order.extension_ids": [
+"Requisitions that make the hire longer.",
+"طلبات الشراء التي تمدد الاستئجار."
+],
+"jakh.hire.order.fuel_by": [
+"Who pays for the fuel.",
+"من يدفع ثمن الوقود."
+],
+"jakh.hire.order.hire_from": [
+"First day of the order.",
+"أول يوم في الأمر."
+],
+"jakh.hire.order.hire_to": [
+"Last day of the order.",
+"آخر يوم في الأمر."
+],
+"jakh.hire.order.is_lease": [
+"On for a lease up to 12 months.",
+"مفعّل للإيجار حتى 12 شهرًا."
+],
+"jakh.hire.order.minimum_quantity": [
+"The least you pay, even when you send it back earlier.",
+"أقل ما تدفعه حتى لو أعدتها قبل ذلك."
+],
+"jakh.hire.order.name": [
+"The number, given by the ERP.",
+"الرقم، ويعطيه النظام."
+],
+"jakh.hire.order.off_hire_at": [
+"The day the hire stopped. You pay until here.",
+"اليوم الذي توقف فيه الاستئجار، وإليه تدفع."
+],
+"jakh.hire.order.off_hire_requested_at": [
+"When you told the supplier to stop.",
+"متى أبلغت المورد بالتوقف."
+],
+"jakh.hire.order.off_hire_requested_by": [
+"Who told the supplier.",
+"من أبلغ المورد."
+],
+"jakh.hire.order.on_hire_at": [
+"The day it really arrived. You pay from here.",
+"اليوم الذي وصلت فيه فعلًا، ومنه تدفع."
+],
+"jakh.hire.order.on_hire_by": [
+"Who recorded the arrival.",
+"من سجّل الوصول."
+],
+"jakh.hire.order.operator_included": [
+"On when the supplier sends the driver too.",
+"مفعّل عندما يرسل المورد المشغّل أيضًا."
+],
+"jakh.hire.order.partner_id": [
+"The supplier who owns it.",
+"المورد الذي يملكها."
+],
+"jakh.hire.order.product_id": [
+"The service on the order.",
+"الخدمة المذكورة في الأمر."
+],
+"jakh.hire.order.purchase_order_id": [
+"The order it belongs to.",
+"الأمر الذي يتبعه."
+],
+"jakh.hire.order.rate_basis": [
+"Paid by hour, day, week or month.",
+"الدفع بالساعة أو اليوم أو الأسبوع أو الشهر."
+],
+"jakh.hire.order.received_amount": [
+"The value of the days until now.",
+"قيمة الأيام حتى الآن."
+],
+"jakh.hire.order.request_id": [
+"The requisition behind the order.",
+"طلب الشراء وراء الأمر."
+],
+"jakh.hire.order.resource_ids": [
+"The machines as they stand in the plant register.",
+"المعدات كما تظهر في سجل المعدات."
+],
+"jakh.hire.order.units": [
+"How many machines.",
+"كم معدة."
+],
 "jakh.inspection.checkpoint.criterion": [
 "What is checked and when it is good.",
 "ما يُفحص ومتى يكون جيدًا."
@@ -3815,6 +4795,42 @@
 "Items above the contract quantity. They need a variation.",
 "بنود فوق كمية العقد، وتحتاج أمرًا تغييريًا."
 ],
+"jakh.plant.custody.damaged": [
+"How many were damaged.",
+"كم تلف."
+],
+"jakh.plant.custody.due_back": [
+"When they should come back.",
+"متى يجب أن تعود."
+],
+"jakh.plant.custody.lost": [
+"How many were lost.",
+"كم فُقد."
+],
+"jakh.plant.custody.on_site": [
+"How many stand on the project now.",
+"كم منها في المشروع الآن."
+],
+"jakh.plant.custody.overdue": [
+"On when they should be back already.",
+"مفعّل عندما كان يجب أن تكون قد عادت."
+],
+"jakh.plant.custody.product_id": [
+"The tool or item.",
+"العدة أو المادة."
+],
+"jakh.plant.custody.received": [
+"How many came.",
+"كم وصل."
+],
+"jakh.plant.custody.returned": [
+"How many went back.",
+"كم عاد."
+],
+"jakh.plant.custody.tracking_class": [
+"Tool or returnable item.",
+"عدة أو مادة قابلة للإرجاع."
+],
 "jakh.plant.fuel.issue.action_jakh_issue": [
 "Takes the fuel out of the store and charges it.",
 "يخرج الوقود من المخزن ويحمّله."
@@ -3830,6 +4846,154 @@
 "jakh.plant.fuel.issue.issued_by": [
 "Who gave it.",
 "من صرفه."
+],
+"jakh.plant.recharge.log.amount": [
+"What the project pays.",
+"ما يدفعه المشروع."
+],
+"jakh.plant.recharge.log.basis": [
+"By hour, day, week or month.",
+"بالساعة أو اليوم أو الأسبوع أو الشهر."
+],
+"jakh.plant.recharge.log.charge_id": [
+"The charge behind it.",
+"التحميل وراءه."
+],
+"jakh.plant.recharge.log.charge_state": [
+"Whether Finance accepted the charge.",
+"هل قبلت المالية التحميل."
+],
+"jakh.plant.recharge.log.date": [
+"The day.",
+"اليوم."
+],
+"jakh.plant.recharge.log.equipment_id": [
+"The machine.",
+"المعدة."
+],
+"jakh.plant.recharge.log.kind": [
+"A charge, or a transfer in or out.",
+"تحميل، أو تحويل داخل أو خارج."
+],
+"jakh.plant.recharge.log.other_project_id": [
+"The project on the other side.",
+"المشروع في الطرف الآخر."
+],
+"jakh.plant.recharge.log.product_id": [
+"The returnable item.",
+"المادة القابلة للإرجاع."
+],
+"jakh.plant.recharge.log.quantity": [
+"How many.",
+"كم العدد."
+],
+"jakh.plant.recharge.log.transfer_id": [
+"The transfer behind it.",
+"التحويل وراءه."
+],
+"jakh.plant.recharge.log.wbs_id": [
+"The part of the work that pays.",
+"جزء الأعمال الذي يتحمل التكلفة."
+],
+"jakh.plant.recovery.category_id": [
+"The group of machines.",
+"مجموعة المعدات."
+],
+"jakh.plant.recovery.cost_complete": [
+"On when all its costs are known.",
+"مفعّل عندما تكون كل تكاليفها معروفة."
+],
+"jakh.plant.recovery.date": [
+"The month.",
+"الشهر."
+],
+"jakh.plant.recovery.depreciation_amount": [
+"The value it lost by age.",
+"القيمة التي فقدتها بالعمر."
+],
+"jakh.plant.recovery.equipment_id": [
+"The machine.",
+"المعدة."
+],
+"jakh.plant.recovery.fuel_amount": [
+"Fuel.",
+"الوقود."
+],
+"jakh.plant.recovery.net_recovery": [
+"What projects paid less what it cost. Below zero is a loss.",
+"ما دفعته المشاريع ناقصًا ما كلفت. وتحت الصفر خسارة."
+],
+"jakh.plant.recovery.ownership": [
+"Ours, hired, leased or borrowed.",
+"ملكنا أو مستأجرة أو مؤجرة أو مستعارة."
+],
+"jakh.plant.recovery.ownership_cost": [
+"All its costs together.",
+"كل تكاليفها معًا."
+],
+"jakh.plant.recovery.recovered_amount": [
+"What projects paid for it.",
+"ما دفعته المشاريع عنها."
+],
+"jakh.plant.recovery.repairs_amount": [
+"Repairs.",
+"الإصلاحات."
+],
+"jakh.plant.recovery.type_id": [
+"The sort of machine.",
+"نوع المعدة."
+],
+"jakh.plant.utilisation.category_id": [
+"The group of machines.",
+"مجموعة المعدات."
+],
+"jakh.plant.utilisation.date": [
+"The day.",
+"اليوم."
+],
+"jakh.plant.utilisation.diary_id": [
+"The site diary behind it.",
+"يومية الموقع وراءها."
+],
+"jakh.plant.utilisation.equipment_id": [
+"The machine.",
+"المعدة."
+],
+"jakh.plant.utilisation.idle_cause": [
+"Why it stood still.",
+"لماذا توقفت."
+],
+"jakh.plant.utilisation.idle_hours": [
+"Hours it stood still.",
+"ساعات توقفها."
+],
+"jakh.plant.utilisation.ownership": [
+"Ours, hired, leased or borrowed.",
+"ملكنا أو مستأجرة أو مؤجرة أو مستعارة."
+],
+"jakh.plant.utilisation.recorded_hours": [
+"Worked and idle hours together.",
+"ساعات العمل والتوقف معًا."
+],
+"jakh.plant.utilisation.standby_hours": [
+"Idle hours that the project pays for.",
+"ساعات التوقف التي يدفعها المشروع."
+],
+"jakh.plant.utilisation.tracking_class": [
+"Heavy plant, light plant, tool or returnable item.",
+"معدة ثقيلة أو خفيفة أو عدة أو مادة قابلة للإرجاع."
+],
+"jakh.plant.utilisation.type_id": [
+"The sort of machine.",
+"نوع المعدة."
+],
+"jakh.plant.utilisation.utilisation": [
+"Worked hours as a share of all recorded hours.",
+"ساعات العمل كنسبة من كل الساعات المسجلة."
+],
+"jakh.plant.utilisation.worked_hours": [
+"Hours it worked.",
+"ساعات عملها."
 ],
 "jakh.project.actual.feed.account_move_id": [
 "The entry in the accounts.",
@@ -4086,6 +5250,42 @@
 "jakh.project.contract.tax_ids": [
 "The tax on the work.",
 "الضريبة على العمل."
+],
+"jakh.project.control.entry.account_move_line_id": [
+"The line in the books.",
+"السطر في الدفاتر."
+],
+"jakh.project.control.entry.action_open_source": [
+"Opens the record behind the line.",
+"يفتح السجل وراء السطر."
+],
+"jakh.project.control.entry.contract_id": [
+"The contract.",
+"العقد."
+],
+"jakh.project.control.entry.entry_type": [
+"Order, received value, actual cost or another kind.",
+"أمر أو قيمة مستلمة أو تكلفة فعلية أو نوع آخر."
+],
+"jakh.project.control.entry.notes": [
+"Anything else worth knowing.",
+"أي شيء آخر يستحق الذكر."
+],
+"jakh.project.control.entry.provenance": [
+"Where the line came from.",
+"من أين جاء السطر."
+],
+"jakh.project.control.entry.source_id": [
+"The record behind it.",
+"السجل وراءه."
+],
+"jakh.project.control.entry.source_key": [
+"Used by the ERP so that nothing is counted twice.",
+"يستخدمه النظام حتى لا يُحسب شيء مرتين."
+],
+"jakh.project.control.entry.source_model": [
+"The kind of record behind it.",
+"نوع السجل وراءه."
 ],
 "jakh.project.correspondence.acknowledgement_ids": [
 "Which companies confirmed it, and when.",
@@ -5063,6 +6263,302 @@
 "The part that needs another decision.",
 "الجزء الذي يحتاج قرارًا آخر."
 ],
+"jakh.resource.assignment.action_approve": [
+"Books it. Nobody else can take it at that time.",
+"يحجزها، ولا يستطيع أحد غيرك أخذها في ذلك الوقت."
+],
+"jakh.resource.assignment.action_jakh_change_actual_cost": [
+"Corrects the cost, with a reason.",
+"يصحح التكلفة مع ذكر السبب."
+],
+"jakh.resource.assignment.action_jakh_return_early": [
+"Records that it came back before the end.",
+"يسجل أنها عادت قبل النهاية."
+],
+"jakh.resource.assignment.action_prepare_actual": [
+"Ends the booking and prepares its cost.",
+"ينهي الحجز ويجهز تكلفته."
+],
+"jakh.resource.assignment.actual_cost_reason": [
+"Why the cost differs from the plan.",
+"لماذا تختلف التكلفة عن الخطة."
+],
+"jakh.resource.assignment.actual_feed_id": [
+"The cost line that was made from it.",
+"سطر التكلفة الذي نتج عنه."
+],
+"jakh.resource.assignment.actual_hours": [
+"How many hours it really worked.",
+"كم ساعة عملت فعلًا."
+],
+"jakh.resource.assignment.capacity_percent": [
+"How much of it you need. Two sites can share a crew at 50 each.",
+"كم تحتاج منها. ويمكن لموقعين تقاسم فريق بنسبة 50 لكل منهما."
+],
+"jakh.resource.assignment.charge_ids": [
+"What was charged for each month.",
+"ما حُمّل عن كل شهر."
+],
+"jakh.resource.assignment.completion_reference": [
+"The paper that proves the work.",
+"الورقة التي تثبت العمل."
+],
+"jakh.resource.assignment.end_at": [
+"When the booking ends.",
+"متى ينتهي الحجز."
+],
+"jakh.resource.assignment.name": [
+"A short name for the booking.",
+"اسم قصير للحجز."
+],
+"jakh.resource.assignment.operator_employee_id": [
+"Our driver.",
+"المشغّل من طرفنا."
+],
+"jakh.resource.assignment.operator_mode": [
+"Who drives it: our person, the supplier's or nobody.",
+"من يشغّلها: شخص منا أو من المورد أو لا أحد."
+],
+"jakh.resource.assignment.planned_quantity": [
+"How many of these hours or days are planned.",
+"كم من هذه الساعات أو الأيام مخطط."
+],
+"jakh.resource.assignment.rate_basis": [
+"Charged by hour, day, week or month.",
+"التحميل بالساعة أو اليوم أو الأسبوع أو الشهر."
+],
+"jakh.resource.assignment.resource_id": [
+"The machine or the crew.",
+"المعدة أو الفريق."
+],
+"jakh.resource.assignment.site_reference": [
+"Where exactly on the site.",
+"أين بالضبط في الموقع."
+],
+"jakh.resource.assignment.start_at": [
+"When the booking begins.",
+"متى يبدأ الحجز."
+],
+"jakh.resource.assignment.unit_rate": [
+"The price, fixed when the booking was made.",
+"السعر، ويثبت عند إنشاء الحجز."
+],
+"jakh.resource.assignment.wbs_id": [
+"The part of the work that pays.",
+"جزء الأعمال الذي يتحمل التكلفة."
+],
+"jakh.resource.charge.action_jakh_prepare_again": [
+"Makes a rejected charge anew.",
+"يجهز من جديد تحميلًا مرفوضًا."
+],
+"jakh.resource.charge.action_jakh_prepare_charges": [
+"Makes the charges of the finished months now. Otherwise the ERP does it by itself.",
+"يجهز تحميلات الأشهر المنتهية الآن. وإلا فيفعل النظام ذلك بنفسه."
+],
+"jakh.resource.charge.amount": [
+"What the project pays.",
+"ما يدفعه المشروع."
+],
+"jakh.resource.charge.assignment_id": [
+"The booking that is charged.",
+"الحجز الذي يُحمَّل."
+],
+"jakh.resource.charge.basis": [
+"By hour, day, week or month.",
+"بالساعة أو اليوم أو الأسبوع أو الشهر."
+],
+"jakh.resource.charge.correction_ids": [
+"Later corrections.",
+"التصحيحات اللاحقة."
+],
+"jakh.resource.charge.correction_of_id": [
+"The charge that this one corrects.",
+"التحميل الذي يصححه هذا."
+],
+"jakh.resource.charge.cost_source": [
+"Internal hire, hired from outside or labour.",
+"تأجير داخلي أو استئجار خارجي أو عمالة."
+],
+"jakh.resource.charge.cost_type": [
+"The kind of cost on the project.",
+"نوع التكلفة في المشروع."
+],
+"jakh.resource.charge.diary_hour_ids": [
+"The lines of the site diaries behind it.",
+"أسطر يوميات الموقع وراءه."
+],
+"jakh.resource.charge.equipment_id": [
+"The machine.",
+"المعدة."
+],
+"jakh.resource.charge.feed_id": [
+"The cost line that was made from it.",
+"سطر التكلفة الذي نتج عنه."
+],
+"jakh.resource.charge.idle_hours": [
+"Hours it stood still.",
+"ساعات توقفها."
+],
+"jakh.resource.charge.kind": [
+"A booking, returnable items or tools.",
+"حجز أو مواد قابلة للإرجاع أو عدد."
+],
+"jakh.resource.charge.period_end": [
+"Last day that is charged.",
+"آخر يوم محمَّل."
+],
+"jakh.resource.charge.period_start": [
+"First day that is charged.",
+"أول يوم محمَّل."
+],
+"jakh.resource.charge.prepared_at": [
+"When it was prepared.",
+"متى جُهز."
+],
+"jakh.resource.charge.prepared_by": [
+"Who prepared it.",
+"من جهزه."
+],
+"jakh.resource.charge.product_id": [
+"The returnable item.",
+"المادة القابلة للإرجاع."
+],
+"jakh.resource.charge.quantity": [
+"How many hours or days are charged.",
+"كم ساعة أو يومًا حُمّل."
+],
+"jakh.resource.charge.quantity_source": [
+"Where the hours or days come from.",
+"من أين جاءت الساعات أو الأيام."
+],
+"jakh.resource.charge.standby_quantity": [
+"Waiting time that is charged at the lower price.",
+"وقت الانتظار المحمَّل بالسعر الأقل."
+],
+"jakh.resource.charge.standby_rate": [
+"The lower price for waiting.",
+"السعر الأقل للانتظار."
+],
+"jakh.resource.charge.stock_location_id": [
+"Where the items are kept.",
+"أين توجد المواد."
+],
+"jakh.resource.charge.unit_rate": [
+"The price.",
+"السعر."
+],
+"jakh.resource.charge.wbs_id": [
+"The part of the work that pays.",
+"جزء الأعمال الذي يتحمل التكلفة."
+],
+"jakh.resource.charge.worked_hours": [
+"Hours it worked.",
+"ساعات عملها."
+],
+"jakh.returnable.writedown.account_move_id": [
+"The entry in the books.",
+"القيد في الدفاتر."
+],
+"jakh.returnable.writedown.action_jakh_prepare": [
+"Makes the write-down of the last month.",
+"يجهز تخفيض قيمة الشهر الماضي."
+],
+"jakh.returnable.writedown.action_post": [
+"Writes it in the books.",
+"يرحّله إلى الدفاتر."
+],
+"jakh.returnable.writedown.action_prepare_again": [
+"Works it out again.",
+"يحسبه من جديد."
+],
+"jakh.returnable.writedown.amount": [
+"How much value the items lost.",
+"كم فقدت المواد من قيمتها."
+],
+"jakh.returnable.writedown.line_ids": [
+"The items, with their age and value.",
+"المواد مع عمرها وقيمتها."
+],
+"jakh.returnable.writedown.name": [
+"The month it covers.",
+"الشهر الذي يغطيه."
+],
+"jakh.returnable.writedown.period_end": [
+"Last day of the month.",
+"آخر يوم في الشهر."
+],
+"jakh.returnable.writedown.period_start": [
+"First day of the month.",
+"أول يوم في الشهر."
+],
+"jakh.returnable.writedown.posted_at": [
+"When it was posted.",
+"متى رُحّل."
+],
+"jakh.returnable.writedown.posted_by": [
+"Who posted it.",
+"من رحّله."
+],
+"jakh.returnable.writedown.prepared_by": [
+"Who prepared it.",
+"من جهزه."
+],
+"jakh.returnable.writeoff.action_approve": [
+"Finance accepts it and charges the project.",
+"تقبله المالية وتحمّل المشروع التكلفة."
+],
+"jakh.returnable.writeoff.action_confirm": [
+"The plant team says that it is true.",
+"يؤكد فريق المعدات أنه صحيح."
+],
+"jakh.returnable.writeoff.action_reject": [
+"Refuses it. Nothing is charged.",
+"يرفضه، ولا يُحمَّل شيء."
+],
+"jakh.returnable.writeoff.action_submit": [
+"Sends it to the plant team.",
+"يرسله إلى فريق المعدات."
+],
+"jakh.returnable.writeoff.amount": [
+"What the project pays. The ERP works it out when Finance approves.",
+"ما يدفعه المشروع. ويحسبه النظام عند موافقة المالية."
+],
+"jakh.returnable.writeoff.confirmed_at": [
+"When it was confirmed.",
+"متى تأكد."
+],
+"jakh.returnable.writeoff.confirmed_by": [
+"Who in the plant team confirmed it.",
+"من أكده من فريق المعدات."
+],
+"jakh.returnable.writeoff.feed_id": [
+"The cost line that was made from it.",
+"سطر التكلفة الذي نتج عنه."
+],
+"jakh.returnable.writeoff.kind": [
+"Lost, or damaged beyond normal wear.",
+"مفقودة، أو تالفة أكثر من الاستعمال العادي."
+],
+"jakh.returnable.writeoff.name": [
+"The number, given by the ERP.",
+"الرقم، ويعطيه النظام."
+],
+"jakh.returnable.writeoff.product_id": [
+"The item that was lost or damaged.",
+"المادة التي فُقدت أو تلفت."
+],
+"jakh.returnable.writeoff.quantity": [
+"How many.",
+"كم عددها."
+],
+"jakh.returnable.writeoff.reason": [
+"What happened, with the proof.",
+"ما حدث مع الدليل."
+],
+"jakh.returnable.writeoff.wbs_id": [
+"The part of the work that pays for it.",
+"جزء الأعمال الذي يتحمل التكلفة."
+],
 "jakh.rfi.action_close": [
 "Closes an answered question.",
 "يغلق سؤالًا أُجيب عنه."
@@ -5402,6 +6898,38 @@
 "jakh.site.receipt.validated_by": [
 "The storekeeper who took it into stock.",
 "أمين المخزن الذي أدخله إلى المخزون."
+],
+"jakh.site.resource.clearing_account_id": [
+"The account on the other side.",
+"الحساب المقابل."
+],
+"jakh.site.resource.cost_journal_id": [
+"The journal for its cost. Finance fills it in.",
+"دفتر اليومية لتكلفتها. وتملؤه المالية."
+],
+"jakh.site.resource.equipment_id": [
+"The machine in the maintenance list that this entry stands for.",
+"المعدة في قائمة الصيانة التي يمثلها هذا السجل."
+],
+"jakh.site.resource.expense_account_id": [
+"The account that the project cost goes to.",
+"الحساب الذي تذهب إليه تكلفة المشروع."
+],
+"jakh.site.resource.kind": [
+"A machine or a crew.",
+"معدة أو فريق عمال."
+],
+"jakh.site.resource.owner_partner_id": [
+"The owner, when it is not ours.",
+"المالك عندما لا تكون ملكنا."
+],
+"jakh.site.resource.ownership": [
+"Ours, hired, leased or borrowed.",
+"ملكنا أو مستأجرة أو مؤجرة أو مستعارة."
+],
+"jakh.site.resource.source_reference": [
+"Your own number for it.",
+"رقمك الخاص لها."
 ],
 "jakh.subcontract.amendment.action_approve": [
 "A director or Finance changes the order.",
@@ -6043,6 +7571,146 @@
 "The title a new activity starts with.",
 "العنوان الذي يبدأ به النشاط الجديد."
 ],
+"maintenance.equipment.action_jakh_record_reading": [
+"Enters a new reading.",
+"يسجل قراءة جديدة."
+],
+"maintenance.equipment.category.jakh_cost_type": [
+"The kind of cost on the project.",
+"نوع التكلفة في المشروع."
+],
+"maintenance.equipment.category.jakh_lifting": [
+"On for cranes and other lifting machines.",
+"مفعّل للرافعات ومعدات الرفع."
+],
+"maintenance.equipment.category.jakh_parent_id": [
+"The group above this type.",
+"المجموعة التي يتبعها هذا النوع."
+],
+"maintenance.equipment.category.jakh_tracking_class": [
+"How it is followed: heavy, light, tool or returnable.",
+"كيف تُتابع: ثقيلة أو خفيفة أو عدة أو قابلة للإرجاع."
+],
+"maintenance.equipment.category.jakh_type_ids": [
+"The types in this group.",
+"الأنواع في هذه المجموعة."
+],
+"maintenance.equipment.category.name": [
+"The name of the group or type.",
+"اسم المجموعة أو النوع."
+],
+"maintenance.equipment.category.technician_user_id": [
+"The person who looks after these machines.",
+"الشخص الذي يعتني بهذه المعدات."
+],
+"maintenance.equipment.category_id": [
+"The sort of machine. It brings its service hours and capabilities.",
+"نوع المعدة. ويحدد ساعات خدمتها وقدراتها."
+],
+"maintenance.equipment.cost": [
+"What it cost.",
+"كم كلفت."
+],
+"maintenance.equipment.department_id": [
+"The department that has it.",
+"القسم الذي لديه المعدة."
+],
+"maintenance.equipment.employee_id": [
+"The person who has it.",
+"الشخص الذي لديه المعدة."
+],
+"maintenance.equipment.equipment_assign_to": [
+"Who or what uses it.",
+"من أو ما يستخدمها."
+],
+"maintenance.equipment.jakh_capability_value_ids": [
+"What it can do, with numbers.",
+"ما تستطيع فعله بالأرقام."
+],
+"maintenance.equipment.jakh_fuel_issue_ids": [
+"The fuel it received.",
+"الوقود الذي استلمته."
+],
+"maintenance.equipment.jakh_hours_to_service": [
+"How many hours are left.",
+"كم ساعة بقيت."
+],
+"maintenance.equipment.jakh_meter_date": [
+"When the meter was last read.",
+"متى قُرئ العدّاد آخر مرة."
+],
+"maintenance.equipment.jakh_meter_hours": [
+"Working hours on its meter.",
+"ساعات العمل على عدّادها."
+],
+"maintenance.equipment.jakh_next_service_hours": [
+"At how many hours the next service is due.",
+"عند كم ساعة تستحق الخدمة التالية."
+],
+"maintenance.equipment.jakh_ownership": [
+"Ours, hired, leased or borrowed.",
+"ملكنا أو مستأجرة أو مؤجرة أو مستعارة."
+],
+"maintenance.equipment.jakh_reading_ids": [
+"All readings of the meter.",
+"كل قراءات العدّاد."
+],
+"maintenance.equipment.jakh_resource_id": [
+"The entry that lets projects book it.",
+"السجل الذي يتيح للمشاريع حجزها."
+],
+"maintenance.equipment.jakh_service_due": [
+"On when the service is due.",
+"مفعّل عندما تستحق الخدمة."
+],
+"maintenance.equipment.jakh_service_notice_hours": [
+"How many hours before the service the request opens.",
+"قبل كم ساعة من الخدمة يُفتح الطلب."
+],
+"maintenance.equipment.jakh_status": [
+"Free, on a project, under repair or off hire.",
+"متاحة أو في مشروع أو تحت الإصلاح أو منتهية الاستئجار."
+],
+"maintenance.equipment.jakh_tracking_class": [
+"Heavy plant, light plant, tool or returnable item.",
+"معدة ثقيلة أو خفيفة أو عدة أو مادة قابلة للإرجاع."
+],
+"maintenance.equipment.latest_failure_date": [
+"When it last broke down.",
+"متى تعطلت آخر مرة."
+],
+"maintenance.equipment.maintenance_team_id": [
+"The team that repairs it.",
+"الفريق الذي يصلحها."
+],
+"maintenance.equipment.model": [
+"The model.",
+"الطراز."
+],
+"maintenance.equipment.name": [
+"The name people use for the machine.",
+"الاسم الذي يستخدمه الناس للمعدة."
+],
+"maintenance.equipment.partner_ref": [
+"The supplier's number for it.",
+"رقمها لدى المورد."
+],
+"maintenance.equipment.serial_no": [
+"The number on its plate.",
+"الرقم على لوحتها."
+],
+"maintenance.equipment.technician_user_id": [
+"The person who looks after it.",
+"الشخص الذي يعتني بها."
+],
+"maintenance.equipment.vehicle_id": [
+"The vehicle it is fitted to.",
+"المركبة المركبة عليها."
+],
+"maintenance.equipment.warranty_date": [
+"Until when the maker repairs it for free.",
+"حتى متى يصلحها الصانع مجانًا."
+],
 "maintenance.request.action_jakh_issue_parts": [
 "Gives the parts out of the store.",
 "يصرف القطع من المخزن."
@@ -6126,6 +7794,22 @@
 "maintenance.request.user_ids": [
 "The people who repair it.",
 "الأشخاص الذين يصلحونه."
+],
+"maintenance.team.alias_domain_id": [
+"The part of the address after the @ sign.",
+"الجزء من العنوان بعد علامة @."
+],
+"maintenance.team.alias_email": [
+"Mails to this address open a request.",
+"الرسائل إلى هذا العنوان تفتح طلبًا."
+],
+"maintenance.team.member_ids": [
+"The people in the team.",
+"أعضاء الفريق."
+],
+"maintenance.team.name": [
+"The name of the team.",
+"اسم الفريق."
 ],
 "mrp.bom.action_approve_design": [
 "Approves the design. New orders can then use it.",
@@ -7546,6 +9230,10 @@
 "res.config.settings.annual_inventory_day": [
 "The day of the yearly count.",
 "يوم الجرد السنوي."
+],
+"res.config.settings.delay_alert_contract": [
+"How many days before the end of a vehicle contract somebody is warned.",
+"قبل كم يومًا من نهاية عقد المركبة يُنبَّه أحد."
 ],
 "res.config.settings.horizon_days": [
 "How many days ahead the refill looks.",

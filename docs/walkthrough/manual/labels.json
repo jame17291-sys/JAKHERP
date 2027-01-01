@@ -59,6 +59,11 @@
    "column:unit_amount": "Time Spent",
    "new": "New"
   },
+  "allocation-analysis-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Tower crane VIL",
+   "css:.o_pivot table tbody tr:nth-child(1) td": "140.00",
+   "view:graph": "Graph"
+  },
   "ball-in-court-1": {
    "css:.o_group_header:nth-child(1) .o_group_name": "Contractor 1 record",
    "column:due_date": "Due Date",
@@ -211,6 +216,11 @@
    "css:.o_notebook .nav-item:nth-child(2) button": "Resolution",
    "button:action_resolve": "Resolve"
   },
+  "cost-by-machine-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Generator 100 kVA/GN-024",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "3,150.00 AED",
+   "view:list": "List"
+  },
   "cost-corrections-1": {
    "new": "New",
    "column:state": "Stage",
@@ -261,6 +271,12 @@
    "field:strip_hours": "Hours in the mould",
    "tab:tests": "Strength tests"
   },
+  "custody-report-1": {
+   "column:on_site": "On site",
+   "column:returned": "Returned",
+   "column:lost": "Lost",
+   "column:overdue": "Overdue"
+  },
   "cutting-plans-1": {
    "new": "New",
    "column:yield_pct": "Material used well (%)",
@@ -299,6 +315,11 @@
    "css:.o_pivot table tbody tr:nth-child(2) td": "360",
    "view:graph": "Graph"
   },
+  "diary-plant-hours-1": {
+   "column:idle_hours": "Idle hours",
+   "column:idle_cause": "Why idle",
+   "row:0": "-"
+  },
   "document-control-1": {
    "css:.o_searchview_input": "Search...",
    "column:current_revision_id": "Current revision",
@@ -336,6 +357,40 @@
    "css:.o_searchview": "Dropships",
    "new": "New"
   },
+  "equipment-groups-1": {
+   "column:name": "Name",
+   "column:jakh_parent_id": "Belongs to",
+   "column:jakh_tracking_class": "Site tracking",
+   "new": "New"
+  },
+  "equipment-groups-2": {
+   "field:name": "Category Name",
+   "css:.o_field_widget[name=jakh_service_hours], .o_field_widget[name=jakh_service_interval_hours], .o_field_widget[name=jakh_service_every_hours], .o_group .o_field_float": "",
+   "field:jakh_tracking_class": "Site tracking",
+   "field:jakh_type_ids": "-"
+  },
+  "equipment-requests-1": {
+   "field:project_id": "Project",
+   "field:wbs_id": "WBS line",
+   "field:required_date": "Needed on site",
+   "field:urgency": "Urgency",
+   "add:line_ids": "Add a line",
+   "save": "Save manually"
+  },
+  "equipment-requests-2": {
+   "css:.o_field_widget[name=line_ids] .o_data_row:first-child button[name=action_jakh_open]": "Source or name the operator",
+   "button:action_approve": "Approve",
+   "button:action_jakh_return": "Return for changes"
+  },
+  "equipment-transfers-1": {
+   "field:from_project_id": "From project",
+   "field:to_project_id": "To project",
+   "field:to_wbs_id": "WBS line charged",
+   "field:planned_at": "Planned arrival",
+   "field:line_ids": "-",
+   "field:transport_mode": "Transport",
+   "button:action_submit": "Submit for consent"
+  },
   "fabrication-requests-1": {
    "column:remaining": "Not planned yet",
    "column:planned": "Planned in batches",
@@ -356,6 +411,15 @@
    "css:.o_graph_renderer": "Accepted (%) Stacked",
    "view:pivot": "Pivot",
    "view:list": "List"
+  },
+  "fleet-activity-types-1": {
+   "column:name": "Name",
+   "column:delay_label": "Planned in",
+   "new": "New"
+  },
+  "fleet-settings-1": {
+   "css:.o_field_widget[name=delay_alert_contract]": "",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
   },
   "forecast-analysis-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
@@ -388,6 +452,19 @@
    "field:rejected_quantity": "Rejected",
    "button:action_complete": "Complete the check",
    "button:action_reject_all": "Reject everything"
+  },
+  "hire-charges-1": {
+   "column:assignment_id": "Booking",
+   "column:quantity": "Quantity charged",
+   "column:amount": "Amount",
+   "view:pivot": "Pivot"
+  },
+  "hire-ins-1": {
+   "field:hire_from": "Hired from",
+   "field:hire_to": "Hired until",
+   "button:action_on_hire": "Put on hire",
+   "button:action_jakh_extend": "Raise extension requisition",
+   "field:on_hire_at": "On hire from"
   },
   "incidents-1": {
    "field:name": "Name",
@@ -436,6 +513,12 @@
    "column:move_ids.quantity": "Quantity",
    "button:button_validate": "Validate"
   },
+  "item-write-down-1": {
+   "field:line_ids": "-",
+   "field:amount": "Write-down",
+   "button:action_post": "Post",
+   "button:action_prepare_again": "Prepare again"
+  },
   "labour-charged-1": {
    "column:quantity": "Quantity",
    "column:amount": "Amount",
@@ -471,6 +554,19 @@
    "field:reason": "-",
    "button:action_fabrication_demand": "Request or open fabrication"
   },
+  "lost-items-1": {
+   "field:project_id": "Project",
+   "field:product_id": "Item",
+   "field:quantity": "Quantity",
+   "field:kind": "What happened",
+   "field:reason": "What happened, and the evidence",
+   "save": "Save manually"
+  },
+  "lost-items-2": {
+   "field:reason": "What happened, and the evidence",
+   "button:action_confirm": "Confirm (plant team)",
+   "button:action_reject": "Reject"
+  },
   "lot-numbers-1": {
    "column:reason": "Reason",
    "row:0": "-"
@@ -480,6 +576,52 @@
    "field:line_ids": "-",
    "field:reference": "Label record",
    "field:reason": "Reason"
+  },
+  "maintenance-board-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost) button, .o_kanban_record:not(.o_kanban_ghost) a.btn": "24 To Do",
+   "css:.o_kanban_record:not(.o_kanban_ghost) .o_kanban_primary_right, .o_kanban_record:not(.o_kanban_ghost) .row .col:last-child, .o_kanban_record:not(.o_kanban_ghost) .row > div:last-child": "24 Scheduled 2 Top Priorities"
+  },
+  "maintenance-equipment-1": {
+   "field:name": "Name",
+   "field:category_id": "Equipment Category",
+   "field:jakh_resource_id": "Plant register entry",
+   "field:jakh_status": "Where-is status"
+  },
+  "maintenance-equipment-2": {
+   "field:jakh_meter_hours": "Hours on the meter",
+   "button:action_jakh_record_reading": "Record a reading",
+   "field:jakh_reading_ids": "-"
+  },
+  "maintenance-report-1": {
+   "css:.o_searchview_facet": "Open",
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "Pivot"
+  },
+  "maintenance-requests-1": {
+   "css:.o_kanban_group:nth-child(1) .o_kanban_header": "New Request 21",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Replace hydraulic filter before next lifting shift Administrator Glazing lifting unit - service walkthrough 30 Dec 2026, 3:19 PM",
+   "new": "New"
+  },
+  "maintenance-requests-2": {
+   "field:name": "-",
+   "field:equipment_id": "Equipment",
+   "field:maintenance_type": "-",
+   "field:schedule_date": "Planned Date",
+   "field:user_ids": "Assignees",
+   "css:.o_notebook .nav-item:nth-child(3) button, .o_notebook .nav-item:nth-child(3) a": "Spare parts",
+   "field:stage_id": "-"
+  },
+  "maintenance-settings-1": {
+   "css:.o_setting_box": "Maintenance teams Who handles maintenance requests: each team, its members and the equipment it looks after. Open teams",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
+  },
+  "maintenance-teams-1": {
+   "column:name": "Team Name",
+   "new": "New"
+  },
+  "maintenance-teams-2": {
+   "field:name": "Team Name",
+   "field:member_ids": "Team Members"
   },
   "material-approvals-1": {
    "field:subject": "-",
@@ -574,6 +716,12 @@
    "field:certificate": "Certificate number",
    "field:certificate_ids": "Certificates"
   },
+  "meter-readings-1": {
+   "column:equipment_id": "Equipment",
+   "column:hours": "Hours on the meter",
+   "column:source": "Source",
+   "new": "New"
+  },
   "method-statements-1": {
    "field:name": "Name",
    "field:revision_ids": "-"
@@ -588,6 +736,10 @@
    "field:document_revision_id": "Document revision",
    "field:description": "-",
    "save": "Save manually"
+  },
+  "mileage-report-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:list": "List"
   },
   "mobilisation-assets-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
@@ -883,6 +1035,36 @@
    "field:manager_id": "Responsible",
    "field:description": "-"
   },
+  "plant-bookings-1": {
+   "column:resource_id": "Resource",
+   "column:start_at": "Start At",
+   "column:end_at": "End At",
+   "view:calendar": "Calendar",
+   "new": "New"
+  },
+  "plant-bookings-2": {
+   "field:resource_id": "Resource",
+   "field:capacity_percent": "Capacity Percent",
+   "field:operator_mode": "Operator",
+   "field:rate_basis": "Rate basis",
+   "field:charge_ids": "-",
+   "button:action_prepare_actual": "Prepare actual cost"
+  },
+  "plant-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "Register",
+   "css:.jakh-area-card li button": "Equipment register and where-is"
+  },
+  "plant-register-1": {
+   "column:kind": "Kind",
+   "column:ownership": "Ownership",
+   "new": "New"
+  },
+  "plant-register-2": {
+   "field:name": "Name",
+   "field:kind": "Kind",
+   "field:equipment_id": "Equipment",
+   "field:ownership": "Ownership"
+  },
   "poor-quality-cost-1": {
    "css:.o_graph_renderer canvas": "",
    "view:pivot": "Pivot",
@@ -1168,6 +1350,20 @@
    "field:change_event_id": "Change Event",
    "button:action_close": "Close"
   },
+  "rate-cards-1": {
+   "column:resource_id": "Machine",
+   "column:category_id": "Equipment type or category",
+   "column:unit_rate": "Rate",
+   "column:date_from": "In force from"
+  },
+  "rate-cards-2": {
+   "field:resource_id": "Machine",
+   "field:basis": "Rate basis",
+   "field:unit_rate": "Rate",
+   "field:standby_rate": "Standby rate",
+   "field:date_from": "In force from",
+   "save": "Save manually"
+  },
   "receipts-1": {
    "column:partner_id": "Contact",
    "column:origin": "Source Document",
@@ -1181,6 +1377,11 @@
   "receipts-3": {
    "button:action_return": "Return"
   },
+  "recharge-log-1": {
+   "css:.o_searchview_input": "Search...",
+   "column:kind": "What",
+   "column:charge_state": "Charge status"
+  },
   "recovered-material-1": {
    "column:kind": "What happens",
    "column:quantity": "Scrapped quantity",
@@ -1189,6 +1390,11 @@
   "recovered-material-2": {
    "field:line_ids": "-",
    "field:value": "Value recovered"
+  },
+  "recovery-report-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Generator 100 kVA/GN-024",
+   "css:.o_pivot table tbody tr:nth-child(2) td:nth-of-type(3)": "3,150.00 AED",
+   "view:list": "List"
   },
   "rejected-goods-1": {
    "column:decision": "Decision",
@@ -1282,6 +1488,11 @@
   "requisitions-4": {
    "field:reserved_amount": "Reserved Amount",
    "button:action_jakh_process_orders": "1 Purchase orders"
+  },
+  "returnables-on-site-1": {
+   "css:.o_group_header .o_group_name": "Palm Crest Villas — 24 villas 1 record",
+   "column:product_id": "Product",
+   "column:quantity": "Quantity"
   },
   "returns-report-1": {
    "css:.o_searchview": "",
@@ -1762,6 +1973,11 @@
    "column:relative_uom_id": "Reference Unit",
    "new": "New"
   },
+  "utilisation-report-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Power, air and lighting",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "90.6",
+   "view:list": "List"
+  },
   "variations-1": {
    "column:variation_type": "Variation Type",
    "column:amount": "Amount",
@@ -1778,6 +1994,89 @@
   "variations-3": {
    "field:amount": "Amount",
    "button:action_approve": "Approve commercial impact"
+  },
+  "vehicle-contract-types-1": {
+   "column:name": "Name",
+   "new": "New"
+  },
+  "vehicle-contracts-1": {
+   "column:expiration_date": "Contract Expiration Date",
+   "column:vehicle_id": "Vehicle",
+   "new": "New"
+  },
+  "vehicle-contracts-2": {
+   "field:cost_subtype_id": "Contract Type",
+   "field:insurer_id": "Vendor",
+   "field:expiration_date": "Contract Expiration Date",
+   "field:cost_generated": "Recurring Cost"
+  },
+  "vehicle-costs-1": {
+   "css:.o_searchview_facet": "Date: 2027",
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "Pivot"
+  },
+  "vehicle-groups-1": {
+   "column:name": "Name",
+   "new": "New"
+  },
+  "vehicle-makers-1": {
+   "css:.o_searchview_input": "Search...",
+   "new": "New"
+  },
+  "vehicle-models-1": {
+   "column:name": "Model name",
+   "column:brand_id": "Manufacturer",
+   "column:vehicle_count": "Vehicles",
+   "new": "New"
+  },
+  "vehicle-models-2": {
+   "field:name": "Model name",
+   "field:brand_id": "Manufacturer",
+   "field:seats": "Seating Capacity",
+   "field:default_fuel_type": "Fuel Type"
+  },
+  "vehicle-odometers-1": {
+   "column:vehicle_id": "Vehicle",
+   "column:value": "Odometer Value",
+   "new": "New"
+  },
+  "vehicle-service-types-1": {
+   "column:name": "Name",
+   "new": "New"
+  },
+  "vehicle-services-1": {
+   "column:vehicle_id": "Vehicle",
+   "column:amount": "Cost",
+   "new": "New"
+  },
+  "vehicle-services-2": {
+   "field:description": "Description",
+   "field:service_type_id": "Service Type",
+   "field:vehicle_id": "Vehicle",
+   "field:amount": "Cost",
+   "field:vendor_id": "Vendor"
+  },
+  "vehicle-statuses-1": {
+   "column:name": "Name",
+   "css:.o_data_row:first-child .o_row_handle": "",
+   "new": "New"
+  },
+  "vehicle-tags-1": {
+   "column:name": "Tag Name",
+   "new": "New"
+  },
+  "vehicles-1": {
+   "css:.o_kanban_group:nth-child(3) .o_kanban_header, .o_kanban_group:first-child .o_kanban_header": "New Request 0",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "DXB F 21566: Gulf Coachworks/Staff bus 66 seats Wasim Qadir 1 Contract(s)",
+   "new": "New"
+  },
+  "vehicles-2": {
+   "field:license_plate": "License Plate",
+   "field:model_id": "Model",
+   "field:driver_id": "Driver",
+   "field:acquisition_date": "Registration Date",
+   "field:odometer": "Last Odometer",
+   "css:.o_notebook .nav-item:last-child button, .o_notebook .nav-item:last-child a": "Cost of ownership"
   },
   "vendor-prices-1": {
    "column:partner_id": "Vendor",
@@ -1836,6 +2135,12 @@
    "field:control_remaining": "Remaining to commit",
    "field:control_forecast": "Forecast at completion",
    "field:cost_breakdown_html": "-"
+  },
+  "where-is-1": {
+   "column:status": "Status",
+   "column:project_id": "Project",
+   "column:expected_return": "Booked until",
+   "view:kanban": "Kanban"
   },
   "work-corrections-1": {
    "field:service_entry_id": "Service Entry",
@@ -1954,6 +2259,11 @@
    "column:jakh_wbs_id": "هيكل تجزئة العمل",
    "column:unit_amount": "الوقت المقضي",
    "new": "جديد"
+  },
+  "allocation-analysis-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Tower crane VIL",
+   "css:.o_pivot table tbody tr:nth-child(1) td": "140.00",
+   "view:graph": "الرسم البياني"
   },
   "ball-in-court-1": {
    "css:.o_group_header:nth-child(1) .o_group_name": "المقاول 1 record",
@@ -2107,6 +2417,11 @@
    "css:.o_notebook .nav-item:nth-child(2) button": "المعالجة",
    "button:action_resolve": "إتمام المعالجة"
   },
+  "cost-by-machine-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Generator 100 kVA/GN-024",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "3,150.00 AED",
+   "view:list": "القائمة"
+  },
   "cost-corrections-1": {
    "new": "جديد",
    "column:state": "المرحلة",
@@ -2157,6 +2472,12 @@
    "field:strip_hours": "ساعات البقاء في القالب",
    "tab:tests": "اختبارات المقاومة"
   },
+  "custody-report-1": {
+   "column:on_site": "في الموقع",
+   "column:returned": "المُرجَع",
+   "column:lost": "مفقود",
+   "column:overdue": "متأخرة"
+  },
   "cutting-plans-1": {
    "new": "جديد",
    "column:yield_pct": "المواد المستغلة (%)",
@@ -2195,6 +2516,11 @@
    "css:.o_pivot table tbody tr:nth-child(2) td": "360",
    "view:graph": "الرسم البياني"
   },
+  "diary-plant-hours-1": {
+   "column:idle_hours": "ساعات التوقف",
+   "column:idle_cause": "سبب التوقف",
+   "row:0": "-"
+  },
   "document-control-1": {
    "css:.o_searchview_input": "بحث...",
    "column:current_revision_id": "المراجعة السارية",
@@ -2232,6 +2558,40 @@
    "css:.o_searchview": "إحالة الشحن",
    "new": "جديد"
   },
+  "equipment-groups-1": {
+   "column:name": "الاسم",
+   "column:jakh_parent_id": "ضمن الفئة",
+   "column:jakh_tracking_class": "التتبع في الموقع",
+   "new": "جديد"
+  },
+  "equipment-groups-2": {
+   "field:name": "اسم الفئة",
+   "css:.o_field_widget[name=jakh_service_hours], .o_field_widget[name=jakh_service_interval_hours], .o_field_widget[name=jakh_service_every_hours], .o_group .o_field_float": "",
+   "field:jakh_tracking_class": "التتبع في الموقع",
+   "field:jakh_type_ids": "-"
+  },
+  "equipment-requests-1": {
+   "field:project_id": "المشروع",
+   "field:wbs_id": "بند هيكل تجزئة العمل",
+   "field:required_date": "مطلوب في الموقع",
+   "field:urgency": "الأولوية",
+   "add:line_ids": "إضافة بند",
+   "save": "الحفظ يدوياً"
+  },
+  "equipment-requests-2": {
+   "css:.o_field_widget[name=line_ids] .o_data_row:first-child button[name=action_jakh_open]": "حدّد المصدر أو سمِّ المشغّل",
+   "button:action_approve": "اعتماد",
+   "button:action_jakh_return": "إعادة لإجراء تغييرات"
+  },
+  "equipment-transfers-1": {
+   "field:from_project_id": "من المشروع",
+   "field:to_project_id": "إلى المشروع",
+   "field:to_wbs_id": "بند هيكل تجزئة العمل المحمَّل",
+   "field:planned_at": "الوصول المخطط",
+   "field:line_ids": "-",
+   "field:transport_mode": "نقل",
+   "button:action_submit": "تقديم للموافقة"
+  },
   "fabrication-requests-1": {
    "column:remaining": "غير مخطط بعد",
    "column:planned": "مخطط في دفعات",
@@ -2252,6 +2612,15 @@
    "css:.o_graph_renderer": "المقبول (%) مكدسة",
    "view:pivot": "محور",
    "view:list": "القائمة"
+  },
+  "fleet-activity-types-1": {
+   "column:name": "الاسم",
+   "column:delay_label": "مخطط في",
+   "new": "جديد"
+  },
+  "fleet-settings-1": {
+   "css:.o_field_widget[name=delay_alert_contract]": "",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
   },
   "forecast-analysis-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
@@ -2284,6 +2653,19 @@
    "field:rejected_quantity": "مرفوض",
    "button:action_complete": "إكمال الفحص",
    "button:action_reject_all": "رفض الكل"
+  },
+  "hire-charges-1": {
+   "column:assignment_id": "الحجز",
+   "column:quantity": "الكمية المحمّلة",
+   "column:amount": "المبلغ",
+   "view:pivot": "محور"
+  },
+  "hire-ins-1": {
+   "field:hire_from": "مستأجر من",
+   "field:hire_to": "مستأجر حتى",
+   "button:action_on_hire": "بدء الاستئجار",
+   "button:action_jakh_extend": "إنشاء طلب شراء للتمديد",
+   "field:on_hire_at": "بدء الاستئجار من"
   },
   "incidents-1": {
    "field:name": "الاسم",
@@ -2332,6 +2714,12 @@
    "column:move_ids.quantity": "الكمية",
    "button:button_validate": "تصديق"
   },
+  "item-write-down-1": {
+   "field:line_ids": "-",
+   "field:amount": "تخفيض القيمة",
+   "button:action_post": "ترحيل",
+   "button:action_prepare_again": "إعادة الإعداد"
+  },
   "labour-charged-1": {
    "column:quantity": "الكمية",
    "column:amount": "المبلغ",
@@ -2367,6 +2755,19 @@
    "field:reason": "-",
    "button:action_fabrication_demand": "طلب التصنيع أو فتح الطلب"
   },
+  "lost-items-1": {
+   "field:project_id": "المشروع",
+   "field:product_id": "المادة",
+   "field:quantity": "الكمية",
+   "field:kind": "ما حدث",
+   "field:reason": "ما حدث، والمستندات",
+   "save": "الحفظ يدوياً"
+  },
+  "lost-items-2": {
+   "field:reason": "ما حدث، والمستندات",
+   "button:action_confirm": "تأكيد (فريق الآليات والمعدات)",
+   "button:action_reject": "رفض"
+  },
   "lot-numbers-1": {
    "column:reason": "السبب",
    "row:0": "-"
@@ -2376,6 +2777,52 @@
    "field:line_ids": "-",
    "field:reference": "سجل الملصقات",
    "field:reason": "السبب"
+  },
+  "maintenance-board-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost) button, .o_kanban_record:not(.o_kanban_ghost) a.btn": "24 المهام المراد تنفيذها",
+   "css:.o_kanban_record:not(.o_kanban_ghost) .o_kanban_primary_right, .o_kanban_record:not(.o_kanban_ghost) .row .col:last-child, .o_kanban_record:not(.o_kanban_ghost) .row > div:last-child": "24 تمت الجدولة 2 الأولويات القصوى"
+  },
+  "maintenance-equipment-1": {
+   "field:name": "الاسم",
+   "field:category_id": "فئة المعدات",
+   "field:jakh_resource_id": "قيد سجل الآليات",
+   "field:jakh_status": "حالة مكان الآلية"
+  },
+  "maintenance-equipment-2": {
+   "field:jakh_meter_hours": "الساعات على العداد",
+   "button:action_jakh_record_reading": "تسجيل قراءة",
+   "field:jakh_reading_ids": "-"
+  },
+  "maintenance-report-1": {
+   "css:.o_searchview_facet": "مفتوح",
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "محور"
+  },
+  "maintenance-requests-1": {
+   "css:.o_kanban_group:nth-child(1) .o_kanban_header": "طلب جديد 21",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Replace hydraulic filter before next lifting shift Administrator Glazing lifting unit - service walkthrough ٣٠ ديسمبر ٢٠٢٦، ٣:١٩ م",
+   "new": "جديد"
+  },
+  "maintenance-requests-2": {
+   "field:name": "-",
+   "field:equipment_id": "المعدات",
+   "field:maintenance_type": "-",
+   "field:schedule_date": "التاريخ المخطط",
+   "field:user_ids": "المكلفون",
+   "css:.o_notebook .nav-item:nth-child(3) button, .o_notebook .nav-item:nth-child(3) a": "قطع الغيار",
+   "field:stage_id": "-"
+  },
+  "maintenance-settings-1": {
+   "css:.o_setting_box": "فرق الصيانة من يتولى طلبات الصيانة: كل فريق وأعضاؤه والمعدات التي يتولى رعايتها. فتح الفرق",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
+  },
+  "maintenance-teams-1": {
+   "column:name": "اسم الفريق",
+   "new": "جديد"
+  },
+  "maintenance-teams-2": {
+   "field:name": "اسم الفريق",
+   "field:member_ids": "أعضاء الفريق"
   },
   "material-approvals-1": {
    "field:subject": "-",
@@ -2470,6 +2917,12 @@
    "field:certificate": "رقم الشهادة",
    "field:certificate_ids": "المستخلصات"
   },
+  "meter-readings-1": {
+   "column:equipment_id": "المعدة",
+   "column:hours": "الساعات على العداد",
+   "column:source": "المصدر",
+   "new": "جديد"
+  },
   "method-statements-1": {
    "field:name": "الاسم",
    "field:revision_ids": "-"
@@ -2484,6 +2937,10 @@
    "field:document_revision_id": "مراجعة المستند",
    "field:description": "-",
    "save": "الحفظ يدوياً"
+  },
+  "mileage-report-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:list": "القائمة"
   },
   "mobilisation-assets-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
@@ -2779,6 +3236,36 @@
    "field:manager_id": "المسؤول",
    "field:description": "-"
   },
+  "plant-bookings-1": {
+   "column:resource_id": "المورد",
+   "column:start_at": "تاريخ ووقت البدء",
+   "column:end_at": "تاريخ ووقت الانتهاء",
+   "view:calendar": "التقويم",
+   "new": "جديد"
+  },
+  "plant-bookings-2": {
+   "field:resource_id": "المورد",
+   "field:capacity_percent": "نسبة الطاقة المخصصة",
+   "field:operator_mode": "المشغّل",
+   "field:rate_basis": "وحدة السعر",
+   "field:charge_ids": "-",
+   "button:action_prepare_actual": "إعداد التكلفة الفعلية"
+  },
+  "plant-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "السجلات",
+   "css:.jakh-area-card li button": "سجل المعدات وأماكنها"
+  },
+  "plant-register-1": {
+   "column:kind": "نوع المصدر",
+   "column:ownership": "الملكية",
+   "new": "جديد"
+  },
+  "plant-register-2": {
+   "field:name": "الاسم",
+   "field:kind": "نوع المصدر",
+   "field:equipment_id": "المعدة",
+   "field:ownership": "الملكية"
+  },
   "poor-quality-cost-1": {
    "css:.o_graph_renderer canvas": "",
    "view:pivot": "محور",
@@ -3064,6 +3551,20 @@
    "field:change_event_id": "حدث التغيير",
    "button:action_close": "إغلاق"
   },
+  "rate-cards-1": {
+   "column:resource_id": "الآلة",
+   "column:category_id": "نوع المعدات أو فئتها",
+   "column:unit_rate": "السعر",
+   "column:date_from": "ساري من"
+  },
+  "rate-cards-2": {
+   "field:resource_id": "الآلة",
+   "field:basis": "وحدة السعر",
+   "field:unit_rate": "السعر",
+   "field:standby_rate": "سعر الانتظار",
+   "field:date_from": "ساري من",
+   "save": "الحفظ يدوياً"
+  },
   "receipts-1": {
    "column:partner_id": "جهة الاتصال",
    "column:origin": "المستند المصدر",
@@ -3077,6 +3578,11 @@
   "receipts-3": {
    "button:action_return": "إرجاع"
   },
+  "recharge-log-1": {
+   "css:.o_searchview_input": "بحث...",
+   "column:kind": "البيان",
+   "column:charge_state": "حالة الرسم"
+  },
   "recovered-material-1": {
    "column:kind": "ما يحدث",
    "column:quantity": "الكمية المتلفة",
@@ -3085,6 +3591,11 @@
   "recovered-material-2": {
    "field:line_ids": "-",
    "field:value": "القيمة المستردة"
+  },
+  "recovery-report-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Generator 100 kVA/GN-024",
+   "css:.o_pivot table tbody tr:nth-child(2) td:nth-of-type(3)": "3,150.00 AED",
+   "view:list": "القائمة"
   },
   "rejected-goods-1": {
    "column:decision": "القرار",
@@ -3178,6 +3689,11 @@
   "requisitions-4": {
    "field:reserved_amount": "المبلغ المحجوز",
    "button:action_jakh_process_orders": "1 أوامر الشراء"
+  },
+  "returnables-on-site-1": {
+   "css:.o_group_header .o_group_name": "Palm Crest Villas — 24 villas 1 record",
+   "column:product_id": "المنتج",
+   "column:quantity": "الكمية"
   },
   "returns-report-1": {
    "css:.o_searchview": "",
@@ -3658,6 +4174,11 @@
    "column:relative_uom_id": "الوحدة المرجعية",
    "new": "جديد"
   },
+  "utilisation-report-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "الطاقة والهواء المضغوط والإنارة",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "90.6",
+   "view:list": "القائمة"
+  },
   "variations-1": {
    "column:variation_type": "نوع أمر التغيير",
    "column:amount": "المبلغ",
@@ -3674,6 +4195,89 @@
   "variations-3": {
    "field:amount": "المبلغ",
    "button:action_approve": "اعتماد الأثر التجاري"
+  },
+  "vehicle-contract-types-1": {
+   "column:name": "الاسم",
+   "new": "جديد"
+  },
+  "vehicle-contracts-1": {
+   "column:expiration_date": "تاريخ انتهاء العقد",
+   "column:vehicle_id": "المركبة",
+   "new": "جديد"
+  },
+  "vehicle-contracts-2": {
+   "field:cost_subtype_id": "نوع العقد",
+   "field:insurer_id": "المورد",
+   "field:expiration_date": "تاريخ انتهاء العقد",
+   "field:cost_generated": "التكلفة المتكررة"
+  },
+  "vehicle-costs-1": {
+   "css:.o_searchview_facet": "التاريخ: ٢٠٢٧",
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "محور"
+  },
+  "vehicle-groups-1": {
+   "column:name": "الاسم",
+   "new": "جديد"
+  },
+  "vehicle-makers-1": {
+   "css:.o_searchview_input": "بحث...",
+   "new": "جديد"
+  },
+  "vehicle-models-1": {
+   "column:name": "اسم الموديل",
+   "column:brand_id": "مصنِّع",
+   "column:vehicle_count": "المركبات",
+   "new": "جديد"
+  },
+  "vehicle-models-2": {
+   "field:name": "اسم الموديل",
+   "field:brand_id": "مصنِّع",
+   "field:seats": "سعة المقاعد",
+   "field:default_fuel_type": "نوع الوقود"
+  },
+  "vehicle-odometers-1": {
+   "column:vehicle_id": "المركبة",
+   "column:value": "قيمة عداد المسافات",
+   "new": "جديد"
+  },
+  "vehicle-service-types-1": {
+   "column:name": "الاسم",
+   "new": "جديد"
+  },
+  "vehicle-services-1": {
+   "column:vehicle_id": "المركبة",
+   "column:amount": "التكلفة",
+   "new": "جديد"
+  },
+  "vehicle-services-2": {
+   "field:description": "الوصف",
+   "field:service_type_id": "نوع الخدمة",
+   "field:vehicle_id": "المركبة",
+   "field:amount": "التكلفة",
+   "field:vendor_id": "المورد"
+  },
+  "vehicle-statuses-1": {
+   "column:name": "الاسم",
+   "css:.o_data_row:first-child .o_row_handle": "",
+   "new": "جديد"
+  },
+  "vehicle-tags-1": {
+   "column:name": "اسم علامة التصنيف",
+   "new": "جديد"
+  },
+  "vehicles-1": {
+   "css:.o_kanban_group:nth-child(3) .o_kanban_header, .o_kanban_group:first-child .o_kanban_header": "طلب جديد 0",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "DXB F 21566: Gulf Coachworks/Staff bus 66 seats Wasim Qadir 1 العقد (العقود)",
+   "new": "جديد"
+  },
+  "vehicles-2": {
+   "field:license_plate": "لوحة السيارة",
+   "field:model_id": "النموذج",
+   "field:driver_id": "السائق",
+   "field:acquisition_date": "تاريخ التسجيل",
+   "field:odometer": "آخر قيمة لعداد المسافات",
+   "css:.o_notebook .nav-item:last-child button, .o_notebook .nav-item:last-child a": "تكلفة الملكية"
   },
   "vendor-prices-1": {
    "column:partner_id": "المورد",
@@ -3732,6 +4336,12 @@
    "field:control_remaining": "المتبقي للالتزام",
    "field:control_forecast": "التكلفة المتوقعة عند الإنجاز",
    "field:cost_breakdown_html": "-"
+  },
+  "where-is-1": {
+   "column:status": "الحالة",
+   "column:project_id": "المشروع",
+   "column:expected_return": "محجوزة حتى",
+   "view:kanban": "كانبان"
   },
   "work-corrections-1": {
    "field:service_entry_id": "محضر قبول الأعمال",

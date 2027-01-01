@@ -5871,6 +5871,1408 @@
   }
  },
  {
+  "key": "plant-home",
+  "file": "plant",
+  "menus": [
+   "jakh_operations.menu_area_plant"
+  ],
+  "article": "plant",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "procurement",
+   "inventory_manager",
+   "project_accountant",
+   "storekeeper",
+   "director",
+   "planner",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Plant & equipment",
+   "path": [
+    "Plant & equipment"
+   ],
+   "purpose": "The front page of the plant and equipment area. It shows cards for the screens you may open."
+  },
+  "ar": {
+   "title": "الآليات والمعدات",
+   "path": [
+    "الآليات والمعدات"
+   ],
+   "purpose": "الصفحة الأولى لقسم المعدات والآليات. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  }
+ },
+ {
+  "key": "where-is",
+  "file": "plant",
+  "menus": [
+   "jakh_resources.menu_equipment_whereabouts"
+  ],
+  "article": "plant",
+  "who": [
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Equipment register and where-is",
+   "path": [
+    "Plant & equipment",
+    "Register",
+    "Equipment register and where-is"
+   ],
+   "purpose": "Shows where every machine is now, whether it is free and until when it is booked."
+  },
+  "ar": {
+   "title": "سجل المعدات وأماكنها",
+   "path": [
+    "الآليات والمعدات",
+    "السجلات",
+    "سجل المعدات وأماكنها"
+   ],
+   "purpose": "يبيّن أين كل معدة الآن، وهل هي متاحة، وحتى متى هي محجوزة."
+  }
+ },
+ {
+  "key": "plant-register",
+  "file": "plant",
+  "menus": [
+   "jakh_operations.menu_plant_register",
+   "jakh_operations.menu_site_resources"
+  ],
+  "article": "plant",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Plant register",
+   "path": [
+    "Plant & equipment",
+    "Register",
+    "Plant register"
+   ],
+   "purpose": "The list of machines and crews that projects can book."
+  },
+  "ar": {
+   "title": "سجل الآليات",
+   "path": [
+    "الآليات والمعدات",
+    "السجلات",
+    "سجل الآليات"
+   ],
+   "purpose": "قائمة المعدات وفرق العمال التي تستطيع المشاريع حجزها."
+  }
+ },
+ {
+  "key": "returnables-on-site",
+  "file": "plant",
+  "menus": [
+   "jakh_resources.menu_returnables_on_site"
+  ],
+  "article": "plant",
+  "who": [
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "project_manager",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Returnable items on site",
+   "path": [
+    "Plant & equipment",
+    "Register",
+    "Returnable items on site"
+   ],
+   "purpose": "Shows barriers, scaffold, props and tools that are lent to projects and must come back."
+  },
+  "ar": {
+   "title": "المواد القابلة للإرجاع في الموقع",
+   "path": [
+    "الآليات والمعدات",
+    "السجلات",
+    "المواد القابلة للإرجاع في الموقع"
+   ],
+   "purpose": "يعرض الحواجز والسقالات والدعامات والعدد المعارة للمشاريع والتي يجب أن تعود."
+  }
+ },
+ {
+  "key": "lost-items",
+  "file": "plant",
+  "menus": [
+   "jakh_resources.menu_returnable_writeoffs"
+  ],
+  "article": "plant",
+  "who": [
+   "project_accountant",
+   "director",
+   "project_manager",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Lost or damaged items",
+   "path": [
+    "Plant & equipment",
+    "Register",
+    "Lost or damaged items"
+   ],
+   "purpose": "Records items that a project lost or broke, and charges the project."
+  },
+  "ar": {
+   "title": "المواد المفقودة أو التالفة",
+   "path": [
+    "الآليات والمعدات",
+    "السجلات",
+    "المواد المفقودة أو التالفة"
+   ],
+   "purpose": "يسجل المواد التي فقدها مشروع أو كسرها ويحمّل المشروع ثمنها."
+  }
+ },
+ {
+  "key": "equipment-requests",
+  "file": "plant",
+  "menus": [
+   "jakh_resources.menu_equipment_requests"
+  ],
+  "article": "plant",
+  "who": [
+   "site_engineer",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "planner",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Equipment and tool requests",
+   "path": [
+    "Plant & equipment",
+    "Requests",
+    "Equipment and tool requests"
+   ],
+   "purpose": "A site asks for machines, tools or lent items. The plant team decides where they come from."
+  },
+  "ar": {
+   "title": "طلبات المعدات والأدوات",
+   "path": [
+    "الآليات والمعدات",
+    "الطلبات",
+    "طلبات المعدات والأدوات"
+   ],
+   "purpose": "يطلب الموقع معدات أو عددًا أو مواد معارة. ويقرر فريق المعدات من أين تأتي."
+  }
+ },
+ {
+  "key": "equipment-transfers",
+  "file": "plant",
+  "menus": [
+   "jakh_resources.menu_equipment_transfers"
+  ],
+  "article": "plant",
+  "who": [
+   "director",
+   "project_manager",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Transfers between sites",
+   "path": [
+    "Plant & equipment",
+    "Requests",
+    "Transfers between sites"
+   ],
+   "purpose": "Moves machines and lent items from one site to another, or between a site and the yard."
+  },
+  "ar": {
+   "title": "النقل بين المواقع",
+   "path": [
+    "الآليات والمعدات",
+    "الطلبات",
+    "النقل بين المواقع"
+   ],
+   "purpose": "ينقل المعدات والمواد المعارة من موقع إلى آخر أو بين موقع والساحة."
+  }
+ },
+ {
+  "key": "hire-ins",
+  "file": "plant",
+  "menus": [
+   "jakh_resources.menu_hire_orders"
+  ],
+  "article": "hire",
+  "who": [
+   "procurement",
+   "project_accountant",
+   "director",
+   "planner",
+   "purchase_manager",
+   "project_manager",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Hire-ins",
+   "path": [
+    "Plant & equipment",
+    "Requests",
+    "Hire-ins"
+   ],
+   "purpose": "Follows a machine that you hire from a supplier, from the day it comes to the last bill."
+  },
+  "ar": {
+   "title": "الاستئجار الخارجي",
+   "path": [
+    "الآليات والمعدات",
+    "الطلبات",
+    "الاستئجار الخارجي"
+   ],
+   "purpose": "يتابع معدة تستأجرها من مورد من يوم وصولها إلى آخر فاتورة."
+  }
+ },
+ {
+  "key": "plant-bookings",
+  "file": "plant",
+  "menus": [
+   "jakh_operations.menu_resource_assignments"
+  ],
+  "article": "plant",
+  "who": [
+   "director",
+   "planner",
+   "project_manager",
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Labour & plant allocation",
+   "path": [
+    "Plant & equipment",
+    "Labour & plant allocation"
+   ],
+   "purpose": "Books a machine or a crew for a project, for certain days."
+  },
+  "ar": {
+   "title": "تخصيص العمالة والمعدات",
+   "path": [
+    "الآليات والمعدات",
+    "تخصيص العمالة والمعدات"
+   ],
+   "purpose": "يحجز معدة أو فريقًا لمشروع لأيام محددة."
+  }
+ },
+ {
+  "key": "maintenance-board",
+  "file": "plant",
+  "menus": [
+   "maintenance.menu_m_dashboard"
+  ],
+  "article": "maintenance",
+  "who": [
+   "production_manager",
+   "director",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Dashboard",
+   "path": [
+    "Plant & equipment",
+    "Maintenance",
+    "Dashboard"
+   ],
+   "purpose": "Shows for each repair team how much work waits."
+  },
+  "ar": {
+   "title": "لوحة البيانات",
+   "path": [
+    "الآليات والمعدات",
+    "الصيانة",
+    "لوحة البيانات"
+   ],
+   "purpose": "يبيّن لكل فريق إصلاح كم من العمل ينتظر."
+  }
+ },
+ {
+  "key": "maintenance-requests",
+  "file": "plant",
+  "menus": [
+   "maintenance.menu_m_request_form"
+  ],
+  "article": "maintenance",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "director",
+   "project_manager",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Maintenance requests",
+   "path": [
+    "Plant & equipment",
+    "Maintenance",
+    "Maintenance",
+    "Maintenance requests"
+   ],
+   "purpose": "Reports a broken machine, or plans a service, and follows the repair."
+  },
+  "ar": {
+   "title": "طلبات الصيانة",
+   "path": [
+    "الآليات والمعدات",
+    "الصيانة",
+    "الصيانة",
+    "طلبات الصيانة"
+   ],
+   "purpose": "يبلّغ عن معدة معطلة أو يخطط لخدمة ويتابع الإصلاح."
+  }
+ },
+ {
+  "key": "maintenance-equipment",
+  "file": "plant",
+  "menus": [
+   "maintenance.menu_equipment_form"
+  ],
+  "article": "maintenance",
+  "who": [
+   "production_manager",
+   "director",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Equipment",
+   "path": [
+    "Plant & equipment",
+    "Maintenance",
+    "Equipment"
+   ],
+   "purpose": "The page of every machine: its number, its category, its hour meter, its repairs and its fuel."
+  },
+  "ar": {
+   "title": "المعدات",
+   "path": [
+    "الآليات والمعدات",
+    "الصيانة",
+    "المعدات"
+   ],
+   "purpose": "صفحة كل معدة: رقمها وفئتها وعدّاد ساعاتها وإصلاحاتها ووقودها."
+  }
+ },
+ {
+  "key": "meter-readings",
+  "file": "plant",
+  "menus": [
+   "jakh_resources.menu_meter_readings"
+  ],
+  "article": "maintenance",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Meter readings",
+   "path": [
+    "Plant & equipment",
+    "Maintenance",
+    "Meter readings"
+   ],
+   "purpose": "All readings of hour meters, with the person or the diary they came from."
+  },
+  "ar": {
+   "title": "قراءات العداد",
+   "path": [
+    "الآليات والمعدات",
+    "الصيانة",
+    "قراءات العداد"
+   ],
+   "purpose": "كل قراءات عدّادات الساعات مع الشخص أو اليومية التي جاءت منها."
+  }
+ },
+ {
+  "key": "maintenance-report",
+  "file": "plant",
+  "menus": [
+   "maintenance.maintenance_request_reporting"
+  ],
+  "article": "maintenance",
+  "who": [
+   "production_manager",
+   "director",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Maintenance requests analysis",
+   "path": [
+    "Plant & equipment",
+    "Maintenance",
+    "Reporting",
+    "Maintenance requests analysis"
+   ],
+   "purpose": "Shows who has how many repairs, and how long they take."
+  },
+  "ar": {
+   "title": "تحليل طلبات الصيانة",
+   "path": [
+    "الآليات والمعدات",
+    "الصيانة",
+    "إعداد التقارير",
+    "تحليل طلبات الصيانة"
+   ],
+   "purpose": "يبيّن من لديه كم إصلاحًا وكم تستغرق."
+  }
+ },
+ {
+  "key": "maintenance-settings",
+  "file": "plant",
+  "menus": [
+   "maintenance.menu_maintenance_config"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Settings",
+   "path": [
+    "Plant & equipment",
+    "Maintenance",
+    "Configuration",
+    "Settings"
+   ],
+   "purpose": "Turns optional parts of maintenance on or off for the whole company."
+  },
+  "ar": {
+   "title": "الإعدادات",
+   "path": [
+    "الآليات والمعدات",
+    "الصيانة",
+    "التهيئة",
+    "الإعدادات"
+   ],
+   "purpose": "يفعّل أجزاء اختيارية من الصيانة أو يوقفها للشركة كلها."
+  }
+ },
+ {
+  "key": "maintenance-teams",
+  "file": "plant",
+  "menus": [
+   "maintenance.menu_maintenance_teams"
+  ],
+  "article": "maintenance",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Maintenance teams",
+   "path": [
+    "Plant & equipment",
+    "Maintenance",
+    "Configuration",
+    "Maintenance teams"
+   ],
+   "purpose": "The teams that repair machines."
+  },
+  "ar": {
+   "title": "فرق الصيانة",
+   "path": [
+    "الآليات والمعدات",
+    "الصيانة",
+    "التهيئة",
+    "فرق الصيانة"
+   ],
+   "purpose": "الفرق التي تصلح المعدات."
+  }
+ },
+ {
+  "key": "equipment-groups",
+  "file": "plant",
+  "menus": [
+   "maintenance.menu_maintenance_cat"
+  ],
+  "article": "maintenance",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Equipment categories",
+   "path": [
+    "Plant & equipment",
+    "Maintenance",
+    "Configuration",
+    "Equipment categories"
+   ],
+   "purpose": "The groups and types of machines, with their service hours and what they can do."
+  },
+  "ar": {
+   "title": "فئات المعدات",
+   "path": [
+    "الآليات والمعدات",
+    "الصيانة",
+    "التهيئة",
+    "فئات المعدات"
+   ],
+   "purpose": "مجموعات المعدات وأنواعها مع ساعات خدمتها وقدراتها."
+  }
+ },
+ {
+  "key": "vehicles",
+  "file": "plant",
+  "menus": [
+   "fleet.fleet_vehicle_menu"
+  ],
+  "article": "maintenance",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Fleet",
+   "path": [
+    "Plant & equipment",
+    "Fleet & Vehicles",
+    "Fleet",
+    "Fleet"
+   ],
+   "purpose": "The register of cars, buses and trucks with a number plate: driver, contract, services and cost."
+  },
+  "ar": {
+   "title": "الأسطول",
+   "path": [
+    "الآليات والمعدات",
+    "الأسطول والمركبات",
+    "الأسطول",
+    "الأسطول"
+   ],
+   "purpose": "سجل السيارات والحافلات والشاحنات ذات اللوحات: السائق والعقد والخدمات والتكلفة."
+  }
+ },
+ {
+  "key": "vehicle-contracts",
+  "file": "plant",
+  "menus": [
+   "fleet.fleet_vehicle_log_contract_menu"
+  ],
+  "article": "maintenance",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Contracts",
+   "path": [
+    "Plant & equipment",
+    "Fleet & Vehicles",
+    "Fleet",
+    "Contracts"
+   ],
+   "purpose": "The leases and insurance policies of the vehicles, with their last day."
+  },
+  "ar": {
+   "title": "العقود",
+   "path": [
+    "الآليات والمعدات",
+    "الأسطول والمركبات",
+    "الأسطول",
+    "العقود"
+   ],
+   "purpose": "عقود إيجار المركبات ووثائق تأمينها مع آخر يوم لها."
+  }
+ },
+ {
+  "key": "vehicle-services",
+  "file": "plant",
+  "menus": [
+   "fleet.fleet_vehicle_log_services_menu"
+  ],
+  "article": "maintenance",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Services",
+   "path": [
+    "Plant & equipment",
+    "Fleet & Vehicles",
+    "Fleet",
+    "Services"
+   ],
+   "purpose": "What was done to each vehicle, where, and for how much."
+  },
+  "ar": {
+   "title": "الخدمات",
+   "path": [
+    "الآليات والمعدات",
+    "الأسطول والمركبات",
+    "الأسطول",
+    "الخدمات"
+   ],
+   "purpose": "ما نُفذ لكل مركبة وأين وبكم."
+  }
+ },
+ {
+  "key": "vehicle-odometers",
+  "file": "plant",
+  "menus": [
+   "fleet.fleet_vehicle_odometer_menu"
+  ],
+  "article": "maintenance",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Odometers",
+   "path": [
+    "Plant & equipment",
+    "Fleet & Vehicles",
+    "Fleet",
+    "Odometers"
+   ],
+   "purpose": "The readings of the odometers of all vehicles."
+  },
+  "ar": {
+   "title": "عدادات السرعة",
+   "path": [
+    "الآليات والمعدات",
+    "الأسطول والمركبات",
+    "الأسطول",
+    "عدادات السرعة"
+   ],
+   "purpose": "قراءات عدّادات المسافة لكل المركبات."
+  }
+ },
+ {
+  "key": "vehicle-costs",
+  "file": "plant",
+  "menus": [
+   "fleet.menu_fleet_reporting_costs"
+  ],
+  "article": "maintenance",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Costs",
+   "path": [
+    "Plant & equipment",
+    "Fleet & Vehicles",
+    "Reporting",
+    "Costs"
+   ],
+   "purpose": "Adds up the contracts and services of the vehicles by month."
+  },
+  "ar": {
+   "title": "التكاليف",
+   "path": [
+    "الآليات والمعدات",
+    "الأسطول والمركبات",
+    "إعداد التقارير",
+    "التكاليف"
+   ],
+   "purpose": "يجمع عقود المركبات وخدماتها حسب الشهر."
+  }
+ },
+ {
+  "key": "mileage-report",
+  "file": "plant",
+  "menus": [
+   "fleet.menu_fleet_odometer_reporting_odometer"
+  ],
+  "article": "maintenance",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Odometers",
+   "path": [
+    "Plant & equipment",
+    "Fleet & Vehicles",
+    "Reporting",
+    "Odometers"
+   ],
+   "purpose": "Shows how far the vehicles drove each month."
+  },
+  "ar": {
+   "title": "عدادات السرعة",
+   "path": [
+    "الآليات والمعدات",
+    "الأسطول والمركبات",
+    "إعداد التقارير",
+    "عدادات السرعة"
+   ],
+   "purpose": "يبيّن كم سارت المركبات كل شهر."
+  }
+ },
+ {
+  "key": "fleet-settings",
+  "file": "plant",
+  "menus": [
+   "fleet.fleet_config_settings_menu"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Settings",
+   "path": [
+    "Plant & equipment",
+    "Fleet & Vehicles",
+    "Configuration",
+    "Settings"
+   ],
+   "purpose": "Sets how early the ERP warns about a vehicle contract that ends."
+  },
+  "ar": {
+   "title": "الإعدادات",
+   "path": [
+    "الآليات والمعدات",
+    "الأسطول والمركبات",
+    "التهيئة",
+    "الإعدادات"
+   ],
+   "purpose": "يحدد كم يومًا قبل الانتهاء ينبه النظام إلى عقد مركبة."
+  }
+ },
+ {
+  "key": "vehicle-makers",
+  "file": "plant",
+  "menus": [
+   "fleet.fleet_vehicle_model_brand_menu"
+  ],
+  "article": "maintenance",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Manufacturers",
+   "path": [
+    "Plant & equipment",
+    "Fleet & Vehicles",
+    "Configuration",
+    "Models",
+    "Manufacturers"
+   ],
+   "purpose": "The makers of vehicles."
+  },
+  "ar": {
+   "title": "المصنّعين",
+   "path": [
+    "الآليات والمعدات",
+    "الأسطول والمركبات",
+    "التهيئة",
+    "النماذج",
+    "المصنّعين"
+   ],
+   "purpose": "صانعو المركبات."
+  }
+ },
+ {
+  "key": "vehicle-models",
+  "file": "plant",
+  "menus": [
+   "fleet.fleet_vehicle_model_menu"
+  ],
+  "article": "maintenance",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Models",
+   "path": [
+    "Plant & equipment",
+    "Fleet & Vehicles",
+    "Configuration",
+    "Models",
+    "Models"
+   ],
+   "purpose": "The models of vehicles, with fuel, seats and engine. New vehicles copy these facts."
+  },
+  "ar": {
+   "title": "النماذج",
+   "path": [
+    "الآليات والمعدات",
+    "الأسطول والمركبات",
+    "التهيئة",
+    "النماذج",
+    "النماذج"
+   ],
+   "purpose": "طرازات المركبات مع الوقود والمقاعد والمحرك. وتنسخ المركبات الجديدة هذه البيانات."
+  }
+ },
+ {
+  "key": "vehicle-groups",
+  "file": "plant",
+  "menus": [
+   "fleet.fleet_vehicle_model_category_menu"
+  ],
+  "article": "maintenance",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Categories",
+   "path": [
+    "Plant & equipment",
+    "Fleet & Vehicles",
+    "Configuration",
+    "Models",
+    "Categories"
+   ],
+   "purpose": "Groups of vehicles for lists and reports."
+  },
+  "ar": {
+   "title": "الفئات",
+   "path": [
+    "الآليات والمعدات",
+    "الأسطول والمركبات",
+    "التهيئة",
+    "النماذج",
+    "الفئات"
+   ],
+   "purpose": "فئات المركبات للقوائم والتقارير."
+  }
+ },
+ {
+  "key": "vehicle-contract-types",
+  "file": "plant",
+  "menus": [
+   "fleet.fleet_vehicle_contract_types_menu"
+  ],
+  "article": "maintenance",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Contract types",
+   "path": [
+    "Plant & equipment",
+    "Fleet & Vehicles",
+    "Configuration",
+    "Contracts",
+    "Contract types"
+   ],
+   "purpose": "The kinds of vehicle contract, such as lease or insurance."
+  },
+  "ar": {
+   "title": "أنواع العقود",
+   "path": [
+    "الآليات والمعدات",
+    "الأسطول والمركبات",
+    "التهيئة",
+    "العقود",
+    "أنواع العقود"
+   ],
+   "purpose": "أنواع عقود المركبات، مثل الإيجار أو التأمين."
+  }
+ },
+ {
+  "key": "vehicle-service-types",
+  "file": "plant",
+  "menus": [
+   "fleet.fleet_vehicle_service_types_menu"
+  ],
+  "article": "maintenance",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Service types",
+   "path": [
+    "Plant & equipment",
+    "Fleet & Vehicles",
+    "Configuration",
+    "Services",
+    "Service types"
+   ],
+   "purpose": "The kinds of work on vehicles, such as tyres or a regular service."
+  },
+  "ar": {
+   "title": "أنواع الخدمات",
+   "path": [
+    "الآليات والمعدات",
+    "الأسطول والمركبات",
+    "التهيئة",
+    "الخدمات",
+    "أنواع الخدمات"
+   ],
+   "purpose": "أنواع الأعمال على المركبات، مثل الإطارات أو الخدمة الدورية."
+  }
+ },
+ {
+  "key": "vehicle-statuses",
+  "file": "plant",
+  "menus": [
+   "fleet.fleet_vehicle_state_menu"
+  ],
+  "article": "maintenance",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Status",
+   "path": [
+    "Plant & equipment",
+    "Fleet & Vehicles",
+    "Configuration",
+    "Vehicle",
+    "Status"
+   ],
+   "purpose": "The columns on the board of vehicles, from ordered to out of use."
+  },
+  "ar": {
+   "title": "الحالة",
+   "path": [
+    "الآليات والمعدات",
+    "الأسطول والمركبات",
+    "التهيئة",
+    "المركبة",
+    "الحالة"
+   ],
+   "purpose": "أعمدة لوحة المركبات من مطلوبة إلى خارج الاستخدام."
+  }
+ },
+ {
+  "key": "vehicle-tags",
+  "file": "plant",
+  "menus": [
+   "fleet.fleet_vehicle_tag_menu"
+  ],
+  "article": "maintenance",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Tags",
+   "path": [
+    "Plant & equipment",
+    "Fleet & Vehicles",
+    "Configuration",
+    "Vehicle",
+    "Tags"
+   ],
+   "purpose": "Short words that you put on vehicles to find them again."
+  },
+  "ar": {
+   "title": "علامات التصنيف",
+   "path": [
+    "الآليات والمعدات",
+    "الأسطول والمركبات",
+    "التهيئة",
+    "المركبة",
+    "علامات التصنيف"
+   ],
+   "purpose": "كلمات قصيرة تضعها على المركبات لتعثر عليها."
+  }
+ },
+ {
+  "key": "fleet-activity-types",
+  "file": "plant",
+  "menus": [
+   "fleet.fleet_menu_config_activity_type"
+  ],
+  "article": "communication",
+  "who": [
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Activity types",
+   "path": [
+    "Plant & equipment",
+    "Fleet & Vehicles",
+    "Configuration",
+    "Activity types"
+   ],
+   "purpose": "The kinds of reminder you can set on a vehicle, such as a contract to renew."
+  },
+  "ar": {
+   "title": "أنواع الأنشطة",
+   "path": [
+    "الآليات والمعدات",
+    "الأسطول والمركبات",
+    "التهيئة",
+    "أنواع الأنشطة"
+   ],
+   "purpose": "أنواع التذكير التي تضعها على المركبة، مثل عقد يجب تجديده."
+  }
+ },
+ {
+  "key": "hire-charges",
+  "file": "plant",
+  "menus": [
+   "jakh_resources.menu_resource_charges"
+  ],
+  "article": "plant-charges",
+  "who": [
+   "project_accountant",
+   "director",
+   "project_manager",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Internal hire charges",
+   "path": [
+    "Plant & equipment",
+    "Hire charges",
+    "Internal hire charges"
+   ],
+   "purpose": "What each project pays for the company's own machines, crews and lent items."
+  },
+  "ar": {
+   "title": "رسوم التأجير الداخلي",
+   "path": [
+    "الآليات والمعدات",
+    "رسوم التأجير",
+    "رسوم التأجير الداخلي"
+   ],
+   "purpose": "ما يدفعه كل مشروع عن معدات الشركة وفرقها وموادها المعارة."
+  }
+ },
+ {
+  "key": "diary-plant-hours",
+  "file": "plant",
+  "menus": [
+   "jakh_resources.menu_diary_plant_hours"
+  ],
+  "article": "plant-charges",
+  "who": [
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Plant hours from site diaries",
+   "path": [
+    "Plant & equipment",
+    "Hire charges",
+    "Plant hours from site diaries"
+   ],
+   "purpose": "The working and idle hours of machines, taken from the site diaries. Here somebody confirms why a machine stood still."
+  },
+  "ar": {
+   "title": "ساعات الآليات من يوميات الموقع",
+   "path": [
+    "الآليات والمعدات",
+    "رسوم التأجير",
+    "ساعات الآليات من يوميات الموقع"
+   ],
+   "purpose": "ساعات عمل المعدات وتوقفها من يوميات الموقع. وهنا يؤكد أحد لماذا توقفت المعدة."
+  }
+ },
+ {
+  "key": "item-write-down",
+  "file": "plant",
+  "menus": [
+   "jakh_resources.menu_returnable_writedowns"
+  ],
+  "article": "plant-charges",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Write-down of returnable items",
+   "path": [
+    "Plant & equipment",
+    "Hire charges",
+    "Write-down of returnable items"
+   ],
+   "purpose": "Lowers the value of lent items each month, because they wear out."
+  },
+  "ar": {
+   "title": "تخفيض قيمة المواد القابلة للإرجاع",
+   "path": [
+    "الآليات والمعدات",
+    "رسوم التأجير",
+    "تخفيض قيمة المواد القابلة للإرجاع"
+   ],
+   "purpose": "يخفّض قيمة المواد المعارة كل شهر لأنها تبلى."
+  }
+ },
+ {
+  "key": "rate-cards",
+  "file": "plant",
+  "menus": [
+   "jakh_resources.menu_equipment_rates"
+  ],
+  "article": "plant-charges",
+  "who": [
+   "project_accountant",
+   "director",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Internal rate cards",
+   "path": [
+    "Plant & equipment",
+    "Set-up",
+    "Internal rate cards"
+   ],
+   "purpose": "The prices that projects pay for the company's own machines, tools and lent items."
+  },
+  "ar": {
+   "title": "بطاقات الأسعار الداخلية",
+   "path": [
+    "الآليات والمعدات",
+    "الإعداد",
+    "بطاقات الأسعار الداخلية"
+   ],
+   "purpose": "الأسعار التي تدفعها المشاريع عن معدات الشركة وعددها وموادها المعارة."
+  }
+ },
+ {
+  "key": "allocation-analysis",
+  "file": "plant",
+  "menus": [
+   "jakh_operations.menu_allocation_analysis"
+  ],
+  "article": "plant",
+  "who": [
+   "director",
+   "planner",
+   "project_manager",
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Allocation analysis",
+   "path": [
+    "Plant & equipment",
+    "Analysis",
+    "Allocation analysis"
+   ],
+   "purpose": "Adds up the booked hours of machines and crews by project."
+  },
+  "ar": {
+   "title": "تحليل التخصيص",
+   "path": [
+    "الآليات والمعدات",
+    "التحليل",
+    "تحليل التخصيص"
+   ],
+   "purpose": "يجمع الساعات المحجوزة للمعدات والفرق حسب المشروع."
+  }
+ },
+ {
+  "key": "utilisation-report",
+  "file": "plant",
+  "menus": [
+   "jakh_resources.menu_plant_utilisation"
+  ],
+  "article": "plant",
+  "who": [
+   "project_accountant",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Plant utilisation and idle",
+   "path": [
+    "Plant & equipment",
+    "Analysis",
+    "Plant utilisation and idle"
+   ],
+   "purpose": "Shows how much of its time on site each machine really worked."
+  },
+  "ar": {
+   "title": "استخدام الآليات والتوقف",
+   "path": [
+    "الآليات والمعدات",
+    "التحليل",
+    "استخدام الآليات والتوقف"
+   ],
+   "purpose": "يبيّن كم من وقتها في الموقع عملت كل معدة فعلًا."
+  }
+ },
+ {
+  "key": "recovery-report",
+  "file": "plant",
+  "menus": [
+   "jakh_resources.menu_plant_recovery"
+  ],
+  "article": "plant-charges",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Plant recovery vs ownership cost",
+   "path": [
+    "Plant & equipment",
+    "Analysis",
+    "Plant recovery vs ownership cost"
+   ],
+   "purpose": "Compares what projects pay for a machine with what the machine costs the company."
+  },
+  "ar": {
+   "title": "استرداد الآليات مقابل تكلفة الملكية",
+   "path": [
+    "الآليات والمعدات",
+    "التحليل",
+    "استرداد الآليات مقابل تكلفة الملكية"
+   ],
+   "purpose": "يقارن ما تدفعه المشاريع عن المعدة بما تكلفه المعدة على الشركة."
+  }
+ },
+ {
+  "key": "cost-by-machine",
+  "file": "plant",
+  "menus": [
+   "jakh_resources.menu_plant_cost_by_machine"
+  ],
+  "article": "plant-charges",
+  "who": [
+   "project_accountant",
+   "director",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Plant cost by machine",
+   "path": [
+    "Plant & equipment",
+    "Analysis",
+    "Plant cost by machine"
+   ],
+   "purpose": "Shows what each machine cost each project."
+  },
+  "ar": {
+   "title": "تكلفة الآليات حسب الآلة",
+   "path": [
+    "الآليات والمعدات",
+    "التحليل",
+    "تكلفة الآليات حسب الآلة"
+   ],
+   "purpose": "يبيّن كم كلفت كل معدة كل مشروع."
+  }
+ },
+ {
+  "key": "custody-report",
+  "file": "plant",
+  "menus": [
+   "jakh_resources.menu_plant_custody"
+  ],
+  "article": "custody",
+  "who": [
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Tool and returnable custody",
+   "path": [
+    "Plant & equipment",
+    "Analysis",
+    "Tool and returnable custody"
+   ],
+   "purpose": "Shows for each project how many tools and lent items came, went back, were lost or are late."
+  },
+  "ar": {
+   "title": "عهدة الأدوات والمواد القابلة للإرجاع",
+   "path": [
+    "الآليات والمعدات",
+    "التحليل",
+    "عهدة الأدوات والمواد القابلة للإرجاع"
+   ],
+   "purpose": "يبيّن لكل مشروع كم من العدد والمواد المعارة وصل أو عاد أو فُقد أو تأخر."
+  }
+ },
+ {
+  "key": "recharge-log",
+  "file": "plant",
+  "menus": [
+   "jakh_resources.menu_plant_recharge_log"
+  ],
+  "article": "plant-charges",
+  "who": [
+   "project_accountant",
+   "director",
+   "project_manager",
+   "auditor",
+   "plant_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Internal recharge and transfer log",
+   "path": [
+    "Plant & equipment",
+    "Analysis",
+    "Internal recharge and transfer log"
+   ],
+   "purpose": "One list of all transfers and all internal charges of plant, by date."
+  },
+  "ar": {
+   "title": "سجل إعادة التحميل الداخلي والنقل",
+   "path": [
+    "الآليات والمعدات",
+    "التحليل",
+    "سجل إعادة التحميل الداخلي والنقل"
+   ],
+   "purpose": "قائمة واحدة بكل تحويلات المعدات وتحميلاتها الداخلية حسب التاريخ."
+  }
+ },
+ {
   "key": "site-quality-home",
   "file": "site",
   "menus": [
