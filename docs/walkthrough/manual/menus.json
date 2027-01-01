@@ -7922,6 +7922,31 @@
   "model": "account.payment"
  },
  {
+  "menu": "jakh_einvoice.menu_submission",
+  "path": {
+   "en": [
+    "Finance & accounting",
+    "Customers",
+    "E-invoices sent"
+   ],
+   "ar": [
+    "المالية والمحاسبة",
+    "العملاء",
+    "الفواتير الإلكترونية المرسلة"
+   ]
+  },
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_einvoice.action_submission",
+  "kind": "act_window",
+  "model": "jakh.einvoice.submission"
+ },
+ {
   "menu": "account.product_product_menu_sellable",
   "path": {
    "en": [
@@ -13655,6 +13680,23 @@
   "action": "jakh_operations.action_integration_events",
   "kind": "act_window",
   "model": "jakh.integration.event"
+ },
+ {
+  "menu": "jakh_einvoice.menu_connection",
+  "path": {
+   "en": [
+    "Settings & administration",
+    "E-invoicing connection"
+   ],
+   "ar": [
+    "الإعدادات والإدارة",
+    "اتصال الفوترة الإلكترونية"
+   ]
+  },
+  "who": [],
+  "action": "jakh_einvoice.action_connection",
+  "kind": "act_window",
+  "model": "jakh.einvoice.connection"
  },
  {
   "menu": "jakh_operations.menu_production_readiness",

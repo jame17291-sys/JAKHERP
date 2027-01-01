@@ -28,7 +28,7 @@ const {chromium} = createRequire(import.meta.url)(process.env.JAKH_PLAYWRIGHT ||
 const manual = process.argv.includes('--manual');
 const folder = arg('tasks', manual ? 'docs/walkthrough/manual' : 'docs/walkthrough/tasks');
 /* The manual is read on large screens: twice the pixels, on a window whose text stays readable. */
-const view = manual ? {width: 1280, height: 1500, scale: 2} : {width: 1440, height: 1500, scale: 1.25};
+const view = manual ? {width: 1280, height: 1500, scale: 2} : {width: 1440, height: 1500, scale: 2};
 const only = arg('only', '').split(',').filter(Boolean);
 const [part, parts] = arg('part', '0/1').split('/').map(Number);
 const out = arg('out');

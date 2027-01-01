@@ -52,6 +52,7 @@ A line is never removed: its status changes.
 | 44 | Reports: Saved dashboards, Sales | The revenue is shown in US dollars and is below zero (-234), while the average order stands in dirhams. The monthly chart is empty. | The picture of the saved dashboards. | Open. The sheet takes the currency of the main company; it must take the currency of the company that is shown. |
 | 45 | Reports: Saved dashboards | People without any dashboard, such as the site engineer, still see the menu and then an empty page with the words No available dashboard. | Opening the screen as the site engineer. | Open. Hide the menu when the person has no dashboard, or say where the reports are. |
 | 46 | Arabic: My dashboard | The explanation on the empty page is half English, half Arabic. | The Arabic picture of that screen. | Open. |
+| 47 | Sample data: expense claims | The demo claims for a taxi and for printing stand under the kind Communication (phone bills, postage), because the script takes the first kind it finds (`scripts/demo_people_and_contracts.py`, `expense_claims`). | Taking the pictures of the expense guide. | Open. Use Travel & Accommodation for the taxi. |
 
 ## Questions for the owner
 

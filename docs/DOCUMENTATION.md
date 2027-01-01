@@ -75,7 +75,8 @@ the contents by area on the left, the page in the middle and its outline on the 
 - `menus.json` is the inventory of all screens and who has them, `screens.json` what the described screens contain,
   `labels.json` the names found while taking the pictures. All three are written by the tools.
 - `left-out.json` lists menus without a page, each with its reason: today only those of the developer mode.
-- `addons/jakh_core/data/documentation/manual/missing.json` lists the screens that still wait for their page.
+- `addons/jakh_core/data/documentation/manual/missing.json` lists the screens that still wait for their page. It is empty since
+  1 January 2027 and stays empty: a new screen needs its page at once.
 
 To write or renew a page, on two private copies of the sample company (one English, one Arabic):
 

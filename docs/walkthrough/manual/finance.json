@@ -2632,5 +2632,164 @@
     ]
    ]
   ]
+ },
+ {
+  "key": "e-invoices-sent",
+  "menu": "jakh_einvoice.menu_submission",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "client-invoices",
+   "e-invoice-connection"
+  ],
+  "purpose": [
+   "Every invoice that was sent electronically, with the answer. At present only to a test system.",
+   "كل فاتورة أُرسلت إلكترونيًا مع الرد. وحاليًا إلى نظام تجريبي فقط."
+  ],
+  "when": [
+   "After you have sent invoices, until all are taken.",
+   "بعد إرسال الفواتير وحتى قبولها كلها."
+  ],
+  "setup": [
+   [
+    "The company must be connected to a provider first, in {menu:jakh_einvoice.menu_connection}.",
+    "يجب ربط الشركة بمزود أولًا في {menu:jakh_einvoice.menu_connection}."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what became of them",
+     "شاهد ما آل إليه أمرها"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:number",
+      "{} is the invoice.",
+      "{} هو الفاتورة."
+     ],
+     [
+      "column:state",
+      "{} shows whether the provider took it.",
+      "{} تبيّن هل قبلها المزود."
+     ],
+     [
+      "column:explanation",
+      "{} says in plain words what to do.",
+      "{} يقول بكلمات بسيطة ما يجب فعله."
+     ]
+    ],
+    "tip": [
+     "To send one, open a posted customer invoice and press Send to the test system in the part E-invoice.",
+     "لإرسال واحدة افتح فاتورة عميل مرحّلة واضغط إرسال إلى النظام التجريبي في قسم الفاتورة الإلكترونية."
+    ]
+   }
+  ],
+  "example": [
+   "The sample company is not connected to a provider, so the list is empty.",
+   "شركة العينة غير مرتبطة بمزود، فالقائمة فارغة."
+  ],
+  "after": [
+   "While the provider is busy, the ERP tries again by itself. It never sends the same invoice twice.",
+   "ما دام المزود مشغولًا يحاول النظام من نفسه. ولا يرسل الفاتورة نفسها مرتين أبدًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "An invoice was refused",
+     "رُفضت فاتورة"
+    ],
+    [
+     "Read what it means, correct the customer or the invoice and send it again.",
+     "اقرأ المعنى وصحّح بيانات العميل أو الفاتورة وأرسلها من جديد."
+    ]
+   ],
+   [
+    [
+     "Is the invoice now with the tax authority?",
+     "هل وصلت الفاتورة إلى الهيئة الضريبية؟"
+    ],
+    [
+     "No. This is a test system. Nothing reaches a customer or the authority.",
+     "لا. هذا نظام تجريبي. ولا يصل شيء إلى عميل أو إلى الهيئة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "seal-entries",
+  "menu": "account.menu_action_secure_entries",
+  "article": "accounting",
+  "person": "admin",
+  "related": [
+   "lock-dates",
+   "client-invoices"
+  ],
+  "purpose": [
+   "Seals posted entries so that nobody can ever change them, not even an administrator.",
+   "يختم القيود المرحّلة فلا يستطيع أحد تغييرها أبدًا، ولا حتى مدير النظام."
+  ],
+  "when": [
+   "When a law or your auditor asks for it, after a year is closed.",
+   "عندما يطلب ذلك قانون أو مدققك بعد إقفال السنة."
+  ],
+  "setup": [
+   [
+    "The menu appears when the first journal of the company is sealed. Until then most companies lock the dates, and that is enough.",
+    "تظهر القائمة عند ختم أول دفتر يومية في الشركة. وقبل ذلك تقفل معظم الشركات التواريخ وهذا يكفي."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Seal up to a day",
+     "اختم حتى يوم"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:hash_date",
+      "Choose the last day. Everything before it is sealed too.",
+      "اختر آخر يوم. ويُختم كل ما قبله أيضًا."
+     ],
+     [
+      "css:.modal-footer button, .o_dialog footer button",
+      "Ask your auditor first. Then press {}.",
+      "اسأل مدققك أولًا. ثم اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has sealed nothing. It can still correct its entries.",
+   "لم تختم شركة العينة شيئًا. وما زالت تستطيع تصحيح قيودها."
+  ],
+  "after": [
+   "A mistake in a sealed entry is corrected with a new entry, never in the old one.",
+   "يُصحح الخطأ في قيد مختوم بقيد جديد وليس في القديم أبدًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "You want to undo it",
+     "تريد التراجع عنه"
+    ],
+    [
+     "That is not possible. Nobody can, and no program can.",
+     "هذا غير ممكن. لا يستطيع ذلك أي شخص ولا أي برنامج."
+    ]
+   ],
+   [
+    [
+     "A warning appears at the top",
+     "يظهر تحذير في الأعلى"
+    ],
+    [
+     "There are drafts or bank lines before that day. Settle them first.",
+     "هناك مسودات أو أسطر بنكية قبل ذلك اليوم. عالجها أولًا."
+    ]
+   ]
+  ]
  }
 ]

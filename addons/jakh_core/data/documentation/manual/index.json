@@ -9945,6 +9945,39 @@
   }
  },
  {
+  "key": "e-invoices-sent",
+  "file": "finance",
+  "menus": [
+   "jakh_einvoice.menu_submission"
+  ],
+  "article": "accounting",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "E-invoices sent",
+   "path": [
+    "Finance & accounting",
+    "Customers",
+    "E-invoices sent"
+   ],
+   "purpose": "Every invoice that was sent electronically, with the answer. At present only to a test system."
+  },
+  "ar": {
+   "title": "الفواتير الإلكترونية المرسلة",
+   "path": [
+    "المالية والمحاسبة",
+    "العملاء",
+    "الفواتير الإلكترونية المرسلة"
+   ],
+   "purpose": "كل فاتورة أُرسلت إلكترونيًا مع الرد. وحاليًا إلى نظام تجريبي فقط."
+  }
+ },
+ {
   "key": "client-products",
   "file": "finance",
   "menus": [
@@ -10220,6 +10253,35 @@
     "العناصر التحليلية"
    ],
    "purpose": "تكاليف كل مشروع وإيراداته سطرًا سطرًا كما تراها المالية."
+  }
+ },
+ {
+  "key": "seal-entries",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_secure_entries"
+  ],
+  "article": "accounting",
+  "who": [],
+  "en": {
+   "title": "Secure entries",
+   "path": [
+    "Finance & accounting",
+    "Accounting",
+    "Closing",
+    "Secure entries"
+   ],
+   "purpose": "Seals posted entries so that nobody can ever change them, not even an administrator."
+  },
+  "ar": {
+   "title": "تأمين القيود",
+   "path": [
+    "المالية والمحاسبة",
+    "المحاسبة",
+    "جاري الإغلاق",
+    "تأمين القيود"
+   ],
+   "purpose": "يختم القيود المرحّلة فلا يستطيع أحد تغييرها أبدًا، ولا حتى مدير النظام."
   }
  },
  {
@@ -16880,6 +16942,31 @@
     "صندوق وارد التكامل"
    ],
    "purpose": "كل ما وصل من برامج أخرى وهل استُخدم."
+  }
+ },
+ {
+  "key": "e-invoice-connection",
+  "file": "settings",
+  "menus": [
+   "jakh_einvoice.menu_connection"
+  ],
+  "article": "integrations",
+  "who": [],
+  "en": {
+   "title": "E-invoicing connection",
+   "path": [
+    "Settings & administration",
+    "E-invoicing connection"
+   ],
+   "purpose": "Connects your company with the provider that passes electronic invoices on. Test system only."
+  },
+  "ar": {
+   "title": "اتصال الفوترة الإلكترونية",
+   "path": [
+    "الإعدادات والإدارة",
+    "اتصال الفوترة الإلكترونية"
+   ],
+   "purpose": "يربط شركتك بالمزود الذي يمرر الفواتير الإلكترونية. النظام التجريبي فقط."
   }
  },
  {

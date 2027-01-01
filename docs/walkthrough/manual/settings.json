@@ -2175,5 +2175,91 @@
     ]
    ]
   ]
+ },
+ {
+  "key": "e-invoice-connection",
+  "menu": "jakh_einvoice.menu_connection",
+  "article": "integrations",
+  "person": "admin",
+  "related": [
+   "e-invoices-sent",
+   "company-details"
+  ],
+  "purpose": [
+   "Connects your company with the provider that passes electronic invoices on. Test system only.",
+   "يربط شركتك بالمزود الذي يمرر الفواتير الإلكترونية. النظام التجريبي فقط."
+  ],
+  "when": [
+   "Once, when you have an account at the provider.",
+   "مرة واحدة عندما يكون لديك حساب لدى المزود."
+  ],
+  "setup": [
+   [
+    "Ask the provider for the name of your company there and for a test key.",
+    "اطلب من المزود اسم شركتك لديه ومفتاح اختبار."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Enter the connection",
+     "أدخل الاتصال"
+    ],
+    "new": true,
+    "full": true,
+    "steps": [
+     [
+      "field:company_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:taxpayer_id",
+      "Enter the {}. The provider shows it.",
+      "أدخل {}. ويعرضه المزود."
+     ],
+     [
+      "field:key_entry",
+      "Paste the key and save.",
+      "الصق المفتاح واحفظ."
+     ],
+     [
+      "field:key_state",
+      "{} then shows that it is stored.",
+      "{} يبيّن بعدها أنه محفوظ."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has no account at a provider, so nothing is entered here.",
+   "ليس لشركة العينة حساب لدى مزود، فلا شيء مدخل هنا."
+  ],
+  "after": [
+   "Customer invoices now have a part E-invoice, with buttons to check and to send.",
+   "أصبح لفواتير العملاء قسم للفاتورة الإلكترونية فيه أزرار للفحص والإرسال."
+  ],
+  "mistakes": [
+   [
+    [
+     "The provider does not accept the connection",
+     "لا يقبل المزود الاتصال"
+    ],
+    [
+     "The key has ended, or belongs to another company. Ask for a new one and enter it here.",
+     "انتهى المفتاح أو يخص شركة أخرى. اطلب مفتاحًا جديدًا وأدخله هنا."
+    ]
+   ],
+   [
+    [
+     "Somebody saw the key",
+     "رأى شخص المفتاح"
+    ],
+    [
+     "Press Remove key, and end the key at the provider too.",
+     "اضغط إزالة المفتاح وأنهِ المفتاح لدى المزود أيضًا."
+    ]
+   ]
+  ]
  }
 ]

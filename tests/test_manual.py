@@ -69,6 +69,20 @@ class ManualCoverage(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, 'does not exist any more'):
                 manual.compiled()
 
+    def test_menu_paths_named_in_the_articles_exist(self):
+        """"Open Finance & accounting → Finance set-up" must be a place in the menu, in both languages."""
+        menus = json.loads((ROOT / 'docs/walkthrough/manual/menus.json').read_text(encoding='utf-8'))
+        for language, arrow in (('en', ' → '), ('ar', ' ← ')):
+            paths = {arrow.join(row['path'][language][:end]).lower() for row in menus for end in range(2, len(row['path'][language]) + 1)}
+            for source in ('addons/jakh_core/data/documentation/handbook.json', 'addons/jakh_manufacturing/guide.json'):
+                articles = json.loads((ROOT / source).read_text(encoding='utf-8'))
+                for article in articles['articles'] if isinstance(articles, dict) else articles:
+                    for line in [article['purpose'][language], *article['steps'][language], *article['checks'][language]]:
+                        self.assertNotRegex(line, '›', (article['key'], 'use the arrow of the language'))
+                        for place in re.finditer(re.escape(arrow), line):
+                            self.assertTrue(any(found <= place.start() < found + len(path) for path in paths
+                                                for found in [line.lower().find(path)] if found >= 0), (article['key'], language, line[:200]))
+
     def test_what_is_left_out_has_a_written_reason(self):
         for menu, reason in manual.load(manual.LEFT_OUT).items():
             self.assertGreater(len(reason), 30, menu)

@@ -555,6 +555,14 @@
 "Sends it to the client.",
 "يرسلها إلى العميل."
 ],
+"account.move.action_jakh_einvoice_check": [
+"Asks the provider whether the invoice would be accepted. Nothing is sent.",
+"يسأل المزود هل ستُقبل الفاتورة. ولا يُرسل شيء."
+],
+"account.move.action_jakh_einvoice_send": [
+"Sends the invoice to the provider's test system.",
+"يرسل الفاتورة إلى النظام التجريبي لدى المزود."
+],
 "account.move.action_move_download_all": [
 "Gives you the PDF files of all ticked documents.",
 "يعطيك ملفات PDF لكل المستندات المحددة."
@@ -662,6 +670,22 @@
 "account.move.invoice_user_id": [
 "The salesperson.",
 "البائع."
+],
+"account.move.jakh_einvoice_continuous": [
+"Tick it when the work goes on over months and is invoiced in parts.",
+"ضع علامة عندما يستمر العمل أشهرًا ويُفوتر على أجزاء."
+],
+"account.move.jakh_einvoice_ids": [
+"Each time it was sent, with the answer.",
+"كل مرة أُرسلت فيها مع الرد."
+],
+"account.move.jakh_einvoice_reason": [
+"Why you credit the customer. The tax authority asks for it.",
+"سبب إصدار الإشعار الدائن. وتطلبه الهيئة الضريبية."
+],
+"account.move.jakh_einvoice_state": [
+"What became of this invoice at the provider.",
+"ما آل إليه أمر هذه الفاتورة لدى المزود."
 ],
 "account.move.jakh_wip_snapshot_id": [
 "The project figures behind a month-end entry.",
@@ -935,9 +959,21 @@
 "What was paid after the tax held back.",
 "ما دُفع بعد الضريبة المحجوزة."
 ],
+"account.secure.entries.wizard.": [
+"Closes the window. Nothing is changed.",
+"يغلق النافذة. ولا يتغير شيء."
+],
 "account.secure.entries.wizard.action_secure_entries": [
-"Locks all entries until the chosen day.",
-"يقفل كل القيود حتى اليوم المختار."
+"Seals the entries for good. Nobody can undo it.",
+"يختم القيود نهائيًا. ولا يمكن لأحد التراجع عنه."
+],
+"account.secure.entries.wizard.hash_date": [
+"All entries up to and including this day are sealed.",
+"تُختم كل القيود حتى هذا اليوم شاملًا."
+],
+"account.secure.entries.wizard.warnings": [
+"What you should settle first, with a button to open it.",
+"ما يجب أن تعالجه أولًا، مع زر لفتحه."
 ],
 "account.tax.amount": [
 "The percentage.",
@@ -1475,6 +1511,14 @@
 "The leader of the team.",
 "قائد الفريق."
 ],
+"discuss.call.history.action_jakh_legal_hold": [
+"Keeps the recording, for example while a dispute is open. It is then not deleted on its day.",
+"يحتفظ بالتسجيل، مثلًا أثناء نزاع. فلا يُحذف في موعده."
+],
+"discuss.call.history.action_jakh_release_legal_hold": [
+"Ends the hold. The recording is deleted on its day again.",
+"ينهي الحفظ. ويُحذف التسجيل في موعده من جديد."
+],
 "discuss.call.history.artifact_ids": [
 "Recording, written text and summary, if there are any.",
 "التسجيل والنص المكتوب والملخص إن وُجدت."
@@ -1490,6 +1534,14 @@
 "discuss.call.history.end_dt": [
 "When it ended.",
 "متى انتهت."
+],
+"discuss.call.history.jakh_consent_ids": [
+"Who agreed to be recorded, and who did not.",
+"من وافق على تسجيله ومن لم يوافق."
+],
+"discuss.call.history.jakh_legal_hold": [
+"The recording is kept and will not be deleted.",
+"التسجيل محفوظ ولن يُحذف."
 ],
 "discuss.call.history.jakh_project_id": [
 "The project it was about.",
@@ -5575,6 +5627,106 @@
 "The month the number comes from.",
 "الشهر الذي يأتي منه الرقم."
 ],
+"jakh.einvoice.connection.action_remove_key": [
+"Deletes the key. No invoice is sent until you enter a new one.",
+"يحذف المفتاح. ولا تُرسل أي فاتورة حتى تدخل مفتاحًا جديدًا."
+],
+"jakh.einvoice.connection.grant_id": [
+"The permission the provider gave. It begins with tgr_.",
+"الإذن الذي أعطاه المزود. ويبدأ بـ tgr_."
+],
+"jakh.einvoice.connection.key_entry": [
+"Paste the key here once. After saving it disappears from the screen.",
+"الصق المفتاح هنا مرة واحدة. ويختفي من الشاشة بعد الحفظ."
+],
+"jakh.einvoice.connection.key_state": [
+"Whether a key is saved. The key itself is never shown again.",
+"هل حُفظ مفتاح. والمفتاح نفسه لا يُعرض مرة أخرى."
+],
+"jakh.einvoice.connection.mode": [
+"The test system. Nothing reaches a customer or the tax authority.",
+"النظام التجريبي. ولا يصل شيء إلى عميل أو إلى الهيئة الضريبية."
+],
+"jakh.einvoice.connection.provider": [
+"The company that passes your invoices on.",
+"الشركة التي تمرر فواتيرك."
+],
+"jakh.einvoice.connection.taxpayer_id": [
+"The name of your company at the provider. It begins with txpay_.",
+"اسم شركتك لدى المزود. ويبدأ بـ txpay_."
+],
+"jakh.einvoice.submission.accepted_at": [
+"When the provider took it.",
+"متى قبله المزود."
+],
+"jakh.einvoice.submission.attempts": [
+"How often it was tried.",
+"عدد المحاولات."
+],
+"jakh.einvoice.submission.authority_status": [
+"Whether the tax authority was told.",
+"هل أُبلغت الهيئة الضريبية."
+],
+"jakh.einvoice.submission.body": [
+"The exact text that was sent. Only administrators see it.",
+"النص المرسل بالضبط. ولا يراه إلا مديرو النظام."
+],
+"jakh.einvoice.submission.body_fingerprint": [
+"Proves that what was sent did not change.",
+"تثبت أن المرسل لم يتغير."
+],
+"jakh.einvoice.submission.delivery_status": [
+"How far it has come on the way to the customer.",
+"إلى أين وصل في الطريق إلى العميل."
+],
+"jakh.einvoice.submission.document_id": [
+"The name the provider gave it. Tell it to them when you ask a question.",
+"الاسم الذي أعطاه المزود. اذكره لهم عند السؤال."
+],
+"jakh.einvoice.submission.explanation": [
+"The same in plain words, with what to do.",
+"الشيء نفسه بكلمات بسيطة مع ما يجب فعله."
+],
+"jakh.einvoice.submission.kind": [
+"Invoice or credit note.",
+"فاتورة أو إشعار دائن."
+],
+"jakh.einvoice.submission.message": [
+"The answer in the words of the provider.",
+"الرد بكلمات المزود."
+],
+"jakh.einvoice.submission.mode": [
+"The test system. Nothing reaches a customer or the tax authority.",
+"النظام التجريبي. ولا يصل شيء إلى عميل أو إلى الهيئة الضريبية."
+],
+"jakh.einvoice.submission.move_id": [
+"The invoice or credit note that was sent.",
+"الفاتورة أو الإشعار الدائن المرسل."
+],
+"jakh.einvoice.submission.next_try": [
+"When the ERP tries again by itself.",
+"متى يحاول النظام من نفسه مرة أخرى."
+],
+"jakh.einvoice.submission.number": [
+"The number of the invoice.",
+"رقم الفاتورة."
+],
+"jakh.einvoice.submission.saved_at": [
+"When it was last looked at.",
+"متى فُحص آخر مرة."
+],
+"jakh.einvoice.submission.send_key": [
+"Makes sure that it is never sent twice.",
+"يضمن ألا يُرسل مرتين."
+],
+"jakh.einvoice.submission.source_id": [
+"The name the ERP gave it.",
+"الاسم الذي أعطاه النظام."
+],
+"jakh.einvoice.submission.state": [
+"Whether it waits, was taken or was refused.",
+"هل ينتظر أم قُبل أم رُفض."
+],
 "jakh.emiratisation.check.": [
 "Closes the window. Nothing is changed.",
 "يغلق النافذة ولا يتغير شيء."
@@ -9142,6 +9294,10 @@
 "jakh.meeting.recording.consent.participant_name": [
 "Who was asked.",
 "من سُئل."
+],
+"jakh.meeting.recording.notice.action_approve": [
+"Lets the text be used. Somebody else than the writer has to do it.",
+"يسمح باستخدام النص. ويجب أن يفعله شخص غير كاتبه."
 ],
 "jakh.meeting.recording.notice.approved_on": [
 "When it was approved.",
@@ -15402,6 +15558,26 @@
 "res.partner.invoice_template_pdf_report_id": [
 "The layout of the printed invoice.",
 "شكل الفاتورة المطبوعة."
+],
+"res.partner.jakh_einvoice_tin": [
+"10 digits that stand for the customer on e-invoices. Enter them only when the customer has no tax number.",
+"عشرة أرقام تدل على العميل في الفواتير الإلكترونية. أدخلها فقط إن لم يكن للعميل رقم ضريبي."
+],
+"res.partner.jakh_registration_authority": [
+"Who issued the trade licence.",
+"الجهة التي أصدرت الرخصة التجارية."
+],
+"res.partner.jakh_registration_country_id": [
+"The country that issued the passport.",
+"البلد الذي أصدر جواز السفر."
+],
+"res.partner.jakh_registration_number": [
+"The number on that paper.",
+"الرقم المكتوب في تلك الوثيقة."
+],
+"res.partner.jakh_registration_type": [
+"Trade licence, passport or another proof of who the customer is.",
+"رخصة تجارية أو جواز سفر أو إثبات آخر لهوية العميل."
 ],
 "res.partner.mail_action_blacklist_remove": [
 "Allows marketing emails to this address again.",

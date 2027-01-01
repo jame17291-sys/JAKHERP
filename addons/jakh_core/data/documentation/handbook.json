@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewed_on": "2026-12-29",
+  "reviewed_on": "2027-01-01",
   "articles": [
     {
       "key": "workspace",
@@ -25,7 +25,7 @@
           "Filter a list before exporting it. Combine project, status and date; clear saved favourites when investigating missing records.",
           "My Work contains approvals, activities and the report inbox. Employee learning and requests are in People & HR. A personal page can be empty while colleagues have records.",
           "Use Sales & tenders for opportunities, quotations and estimating; Projects for delivery and timesheets; People & HR for employee services; Productivity for contacts, team discussions, calendar and personal tasks. A menu location never changes its access or approval rules.",
-          "Close an activity with Mark done and a short note on the outcome, or reschedule it. Activities, messages, notes and attachments are kept as history: only an administrator can delete them."
+          "Close an activity with Done and a short note on the outcome, or reschedule it. Activities, messages, notes and attachments are kept as history: only an administrator can delete them."
         ],
         "ar": [
           "اختر الشركة النشطة من ملفك قبل إدخال المعاملات؛ فهذا يغيّر السجلات المعروضة أيضاً.",
@@ -2787,7 +2787,7 @@
           "Use Understand your figures to explain the difference from revised-budget margin, certification versus gross billing, or changes from the latest approved detailed month-end snapshot. These answers are deterministic calculations, not generated forecasts.",
           "Review each WBS forecast basis. Revised budget fallback is labelled explicitly; approved forecasts older than 30 days are marked for review. An old forecast is not automatically invalidated or replaced.",
           "Open WIP and month-end evidence to inspect the approved reporting basis. The latest approved WIP period may differ from the current-day CVR. The existing AI review button reviews the saved project only after the normal consent and provider-readiness checks.",
-          "My Work › Projects shows one card per delivery project: client, project manager, revised contract value, forecast final cost and margin, physical, certified and billed progress bars, CPI, SPI, open exceptions and actions, and a status chip. The strip above totals contract value, committed cost, billing, retention and projects at risk for the current search, each opening its records. Templates, internal and DEMO ONLY projects are hidden by the default Delivery projects filter; remove it or choose Templates, internal and demonstration-only to see them. The list view stays available.",
+          "Projects → Project register → Projects shows one card per delivery project: client, project manager, revised contract value, forecast final cost and margin, physical, certified and billed progress bars, CPI, SPI, open exceptions and actions, and a status chip. The strip above totals contract value, committed cost, billing, retention and projects at risk for the current search, each opening its records. Templates, internal and DEMO ONLY projects are hidden by the default Delivery projects filter; remove it or choose Templates, internal and demonstration-only to see them. The list view stays available.",
           "Select a card to open the project page: a status headline written by fixed rules from the project's own figures (never by AI), contract tiles, earned value and billing with progress bars, progress billing per BOQ line, costs by cost type (they add up to the CVR's actual cost), your to-do on the project, quick links and the WIP table by WBS. Red numbers there open their explanation as on the dashboard."
         ],
         "ar": [
@@ -2799,7 +2799,7 @@
           "استخدم افهم أرقامك لتفسير الفرق عن هامش الميزانية المعدّلة، أو التصديق مقابل إجمالي الفوترة، أو التغيّر عن أحدث نهاية شهر معتمدة مفصّلة. هذه حسابات محددة وليست توقعات مولّدة.",
           "راجع أساس توقع كل بند عمل. يُذكر استخدام الميزانية بديلاً بوضوح، وتُعلّم التوقعات المعتمدة الأقدم من 30 يوماً للمراجعة دون إبطالها أو استبدالها تلقائياً.",
           "افتح أدلة الأعمال تحت التنفيذ ونهاية الشهر لفحص الأساس المعتمد؛ قد تختلف فترته عن تقرير اليوم. يراجع زر الذكاء الاصطناعي الموجود سجل المشروع المحفوظ فقط بعد الموافقة المعتادة والتحقق من جاهزية المزود.",
-          "تعرض «عملي › المشاريع» بطاقة لكل مشروع تنفيذ: العميل ومدير المشروع وقيمة العقد المعدّلة والتكلفة النهائية المتوقعة والهامش، وأشرطة الإنجاز الفعلي والمعتمد والمفوتر، ومؤشري أداء التكلفة والجدول الزمني، والاستثناءات والإجراءات المفتوحة، وشارة الحالة. ويجمع الشريط العلوي قيمة العقود والتكلفة الملتزم بها والفوترة والمحتجزات والمشاريع المعرّضة للخطر للبحث الحالي، ويفتح كل إجمالي سجلاته. تُخفى القوالب والمشاريع الداخلية ومشاريع «DEMO ONLY» بالمرشح الافتراضي «مشاريع التنفيذ»؛ أزله أو اختر «القوالب والمشاريع الداخلية والتجريبية فقط» لعرضها. وتبقى طريقة عرض القائمة متاحة.",
+          "تعرض شاشة المشاريع ← المشروع ← المشاريع بطاقة لكل مشروع تنفيذ: العميل ومدير المشروع وقيمة العقد المعدّلة والتكلفة النهائية المتوقعة والهامش، وأشرطة الإنجاز الفعلي والمعتمد والمفوتر، ومؤشري أداء التكلفة والجدول الزمني، والاستثناءات والإجراءات المفتوحة، وشارة الحالة. ويجمع الشريط العلوي قيمة العقود والتكلفة الملتزم بها والفوترة والمحتجزات والمشاريع المعرّضة للخطر للبحث الحالي، ويفتح كل إجمالي سجلاته. تُخفى القوالب والمشاريع الداخلية ومشاريع «DEMO ONLY» بالمرشح الافتراضي «مشاريع التنفيذ»؛ أزله أو اختر «القوالب والمشاريع الداخلية والتجريبية فقط» لعرضها. وتبقى طريقة عرض القائمة متاحة.",
           "اختر بطاقة لفتح صفحة المشروع: عنوان حالة تكتبه قواعد ثابتة من أرقام المشروع نفسه (وليس الذكاء الاصطناعي)، ومربعات العقد، والقيمة المكتسبة والفوترة مع أشرطة التقدم، والفوترة المرحلية لكل بند في جدول الكميات، والتكاليف حسب نوع التكلفة (يساوي مجموعها التكلفة الفعلية في تقرير التكلفة والقيمة)، ومهامك في المشروع، والروابط السريعة، وجدول الأعمال تحت التنفيذ حسب هيكل تجزئة العمل. وتفتح الأرقام الحمراء فيها تفسيرها كما في اللوحة."
         ]
       },
@@ -2849,7 +2849,7 @@
       },
       "steps": {
         "en": [
-          "Open Commercial → WIP adjustment policies with a Finance or Construction Director role. AP/AR clerk capabilities cannot configure or post these adjustments.",
+          "Open Finance & accounting → Finance set-up → WIP adjustment policies with a Finance or Construction Director role. AP/AR clerk capabilities cannot configure or post these adjustments.",
           "Create a configuration draft in the selected company. Document the approved method, assumptions and permitted use of the WIP snapshot. Choose a company-currency general journal.",
           "Choose three distinct active accounts: an under-billing asset, an over-billing liability and an income adjustment counterpart. The asset and liability accounts must be dedicated, without unattributed posted history. Reconcile legacy balances separately before activation.",
           "Approve the Finance policy. One policy may be active in a company. Approved mappings and the documented basis are frozen.",
@@ -2859,7 +2859,7 @@
           "Post using the native journal action after Finance review. Posting rechecks the source, delta, policy, period and project. Native reversals preserve project/policy attribution for subsequent balance calculations. Retire a policy only after drafts are resolved and every project WIP balance is cleared."
         ],
         "ar": [
-          "افتح التجاري ← سياسات تعديل الأعمال تحت التنفيذ بدور المالية أو مدير الإنشاءات. لا تسمح صلاحيات كتبة الدائنين أو المدينين بإعداد السياسة أو ترحيل هذه التعديلات.",
+          "افتح المالية والمحاسبة ← إعداد المالية ← سياسات تعديل الأعمال تحت التنفيذ بدور المالية أو مدير الإنشاءات. لا تسمح صلاحيات كتبة الدائنين أو المدينين بإعداد السياسة أو ترحيل هذه التعديلات.",
           "أنشئ مسودة إعداد في الشركة المختارة. وثّق الطريقة المعتمدة وافتراضاتها والاستخدام المسموح للقطة، واختر دفتر يومية عاماً بعملة الشركة.",
           "اختر ثلاثة حسابات نشطة ومنفصلة: أصل للإيراد غير المفوتر، والتزام للفوترة الزائدة، وحساب إيراد مقابل للتعديل. يجب تخصيص حسابي الأصل والالتزام دون تاريخ مرحّل غير مسند؛ وتسوّى الأرصدة القديمة منفصلة قبل التفعيل.",
           "اعتمد السياسة المالية. يمكن تفعيل سياسة واحدة في الشركة؛ وتُقفل التعيينات والأساس الموثق بعد الاعتماد.",

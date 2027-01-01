@@ -1569,7 +1569,42 @@
      "يعرض النظام الطلبات الأخرى في الأعلى. احتفظ بالأحدث وارفض الآخر كمكرر."
     ]
    ]
-  ]
+  ],
+  "clip": {
+   "title": [
+    "Move an applicant to the next stage",
+    "انقل متقدمًا إلى المرحلة التالية"
+   ],
+   "height": 820,
+   "click": [
+    "view:kanban"
+   ],
+   "steps": [
+    [
+     [
+      "drag",
+      "css:.o_kanban_group:nth-child(1) .o_kanban_record:not(.o_kanban_ghost)",
+      "css:.o_kanban_group:nth-child(2) .o_kanban_header"
+     ]
+    ],
+    [
+     [
+      "wait",
+      "1.5"
+     ]
+    ]
+   ],
+   "captions": [
+    [
+     "Hold the card and drag it to the next column.",
+     "أمسك البطاقة واسحبها إلى العمود التالي."
+    ],
+    [
+     "The applicant is now in that stage. Everybody in HR sees it.",
+     "أصبح المتقدم في تلك المرحلة. ويرى ذلك كل من في الموارد البشرية."
+    ]
+   ]
+  }
  },
  {
   "key": "hiring-report",
@@ -4390,8 +4425,8 @@
    }
   ],
   "example": [
-   "The sample company has one test expense of AED 75 for a taxi, so a new person sees an empty list.",
-   "لدى شركة العينة مصروف تجريبي واحد قدره 75 درهمًا، لذلك يرى الموظف الجديد قائمة فارغة."
+   "Ahmed Raza paid AED 48 for a taxi to the consultant and sent the claim on the same day.",
+   "دفع أحمد رضا 48 درهمًا لسيارة أجرة إلى الاستشاري وأرسل المطالبة في اليوم نفسه."
   ],
   "after": [
    "Your manager approves, Finance posts and pays it back.",
@@ -4414,7 +4449,7 @@
   "key": "expenses-to-do",
   "menu": "hr_expense.menu_hr_expense_expenses_to_process",
   "article": "expenses",
-  "person": "director",
+  "person": "accountant",
   "related": [
    "my-expenses",
    "expense-analysis"
@@ -4450,8 +4485,8 @@
    }
   ],
   "example": [
-   "Nothing waits in the sample company.",
-   "لا شيء ينتظر في شركة العينة."
+   "Two claims wait in the sample company: AED 48 for a taxi and AED 35 for printing the programme.",
+   "تنتظر مطالبتان في شركة العينة: 48 درهمًا لسيارة أجرة و35 درهمًا لطباعة البرنامج."
   ],
   "mistakes": [
    [
@@ -4506,8 +4541,8 @@
    }
   ],
   "example": [
-   "The sample company has one test expense of AED 75.",
-   "لدى شركة العينة مصروف تجريبي واحد قدره 75 درهمًا."
+   "The sample company has three claims, together AED 158.",
+   "لدى شركة العينة ثلاث مطالبات مجموعها 158 درهمًا."
   ],
   "mistakes": [
    [

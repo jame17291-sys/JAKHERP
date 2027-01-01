@@ -388,7 +388,58 @@
      "ضع علامة على السطرين واختر دمج من قائمة الإجراءات."
     ]
    ]
-  ]
+  ],
+  "clip": {
+   "title": [
+    "Sort a long list into groups",
+    "رتّب قائمة طويلة في مجموعات"
+   ],
+   "height": 860,
+   "steps": [
+    [
+     [
+      "click",
+      "css:.o_searchview_dropdown_toggler"
+     ]
+    ],
+    [
+     [
+      "click",
+      "css:.o_group_by_menu .o_menu_item ~ .o_menu_item ~ .o_menu_item"
+     ]
+    ],
+    [
+     [
+      "click",
+      "css:.o_searchview_dropdown_toggler"
+     ]
+    ],
+    [
+     [
+      "wait",
+      "1.5"
+     ]
+    ]
+   ],
+   "captions": [
+    [
+     "Press the small arrow beside the search field.",
+     "اضغط السهم الصغير بجانب خانة البحث."
+    ],
+    [
+     "Choose how to group the list.",
+     "اختر كيف تُجمع القائمة."
+    ],
+    [
+     "Press the arrow again to close the menu.",
+     "اضغط السهم مرة أخرى لإغلاق القائمة."
+    ],
+    [
+     "This works in every list. Press the cross beside the filter to go back.",
+     "يعمل هذا في كل قائمة. اضغط علامة الإغلاق بجانب المرشح للرجوع."
+    ]
+   ]
+  }
  },
  {
   "key": "contact-tags",

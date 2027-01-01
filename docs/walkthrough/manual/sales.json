@@ -175,7 +175,39 @@
      "احتمال حقيقي لبيع عمل لعميل."
     ]
    ]
-  ]
+  ],
+  "clip": {
+   "title": [
+    "Move an opportunity to the next stage",
+    "انقل فرصة إلى المرحلة التالية"
+   ],
+   "height": 820,
+   "steps": [
+    [
+     [
+      "drag",
+      "css:.o_kanban_group:nth-child(1) .o_kanban_record:not(.o_kanban_ghost)",
+      "css:.o_kanban_group:nth-child(2) .o_kanban_header"
+     ]
+    ],
+    [
+     [
+      "wait",
+      "1.5"
+     ]
+    ]
+   ],
+   "captions": [
+    [
+     "Hold the card and drag it to the next column.",
+     "أمسك البطاقة واسحبها إلى العمود التالي."
+    ],
+    [
+     "The stage is saved at once, and the totals at the top change.",
+     "تُحفظ المرحلة فورًا وتتغير المجاميع في الأعلى."
+    ]
+   ]
+  }
  },
  {
   "key": "my-sales-activities",

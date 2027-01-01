@@ -522,6 +522,9 @@
    "css:.o_searchview_input": "Search...",
    "row:0": "-"
   },
+  "clip-applicants": {},
+  "clip-contacts": {},
+  "clip-my-pipeline": {},
   "clip-my-tasks": {},
   "clip-workshop-screen": {},
   "commercial-dashboard-1": {
@@ -861,6 +864,17 @@
    "css:.o_searchview": "Dropships",
    "new": "New"
   },
+  "e-invoice-connection-1": {
+   "field:company_id": "Company",
+   "field:taxpayer_id": "Taxpayer ID",
+   "field:key_entry": "New key",
+   "field:key_state": "Key"
+  },
+  "e-invoices-sent-1": {
+   "column:number": "Number",
+   "column:state": "Status",
+   "column:explanation": "What it means"
+  },
   "earned-value-1": {
    "css:.o_graph_renderer canvas": "",
    "css:.o_searchview_input": "Search..."
@@ -978,8 +992,8 @@
    "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
   },
   "expenses-to-do-1": {
-   "css:.o_search_panel .o_search_panel_filter_value:nth-child(2), .o_search_panel": "STATUS Draft 1 Submitted Approved Posted In Payment Paid Refused EMPLOYEE All Administrator",
-   "css:.o_list_table thead, .o_list_renderer": "Upload or drop an expense receipt Employee Description Date Product Reimbursement Activities Analytic Distribution Total Status"
+   "css:.o_search_panel .o_search_panel_filter_value:nth-child(2), .o_search_panel": "STATUS Draft 1 Submitted 2 Approved Posted In Payment Paid Refused EMPLOYEE All Administrator Ahmed Raza Lina Kassem",
+   "css:.o_list_table thead, .o_list_renderer": "Employee Description Date Product Reimbursement Activities Analytic Distribution Total Status Lina Kassem Printing of the programme 30 Dec 2026 [COMM] Communication Employee (Through a Purchase Receipt) Expense Approval 35.00 AED Submitted Ahmed Raza Taxi to the consultant 30 Dec 2026 [COMM] Communication Employee (Through a Purchase Receipt) Expense Approval 48.00 AED Submitted 83.00 AED"
   },
   "fabrication-requests-1": {
    "column:remaining": "Not planned yet",
@@ -2949,6 +2963,10 @@
    "css:.jd-new-screen": "New screen name",
    "css:.jd-create-screen": "Create screen"
   },
+  "seal-entries-1": {
+   "field:hash_date": "-",
+   "css:.modal-footer button, .o_dialog footer button": "Secure Entries"
+  },
   "services-material-1": {
    "css:.o_searchview_facet": "My",
    "new": "New"
@@ -4352,6 +4370,9 @@
    "css:.o_searchview_input": "بحث...",
    "row:0": "-"
   },
+  "clip-applicants": {},
+  "clip-contacts": {},
+  "clip-my-pipeline": {},
   "clip-my-tasks": {},
   "clip-workshop-screen": {},
   "commercial-dashboard-1": {
@@ -4691,6 +4712,17 @@
    "css:.o_searchview": "إحالة الشحن",
    "new": "جديد"
   },
+  "e-invoice-connection-1": {
+   "field:company_id": "الشركة",
+   "field:taxpayer_id": "معرّف دافع الضريبة",
+   "field:key_entry": "مفتاح جديد",
+   "field:key_state": "المفتاح"
+  },
+  "e-invoices-sent-1": {
+   "column:number": "الرقم",
+   "column:state": "الحالة",
+   "column:explanation": "المعنى"
+  },
   "earned-value-1": {
    "css:.o_graph_renderer canvas": "",
    "css:.o_searchview_input": "بحث..."
@@ -4808,8 +4840,8 @@
    "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
   },
   "expenses-to-do-1": {
-   "css:.o_search_panel .o_search_panel_filter_value:nth-child(2), .o_search_panel": "الحالة مسودة 1 تم الإرسال تمت الموافقة مُرحّل بانتظار التسوية مدفوع تم الرفض الموظف الكل Administrator",
-   "css:.o_list_table thead, .o_list_renderer": "قم برفع أو وضع إيصال النفقات الموظف الوصف التاريخ المنتج تعويض المصروفات الأنشطة التوزيع التحليلي الإجمالي الحالة"
+   "css:.o_search_panel .o_search_panel_filter_value:nth-child(2), .o_search_panel": "الحالة مسودة 1 تم الإرسال 2 تمت الموافقة مُرحّل بانتظار التسوية مدفوع تم الرفض الموظف الكل Administrator Ahmed Raza Lina Kassem",
+   "css:.o_list_table thead, .o_list_renderer": "الموظف الوصف التاريخ المنتج تعويض المصروفات الأنشطة التوزيع التحليلي الإجمالي الحالة Lina Kassem Printing of the programme ٣٠ ديسمبر ٢٠٢٦ [COMM] التواصل الموظف (من خلال إيصال شراء) Expense Approval 35.00 AED تم الإرسال Ahmed Raza Taxi to the consultant ٣٠ ديسمبر ٢٠٢٦ [COMM] التواصل الموظف (من خلال إيصال شراء) Expense Approval 48.00 AED تم الإرسال 83.00 AED"
   },
   "fabrication-requests-1": {
    "column:remaining": "غير مخطط بعد",
@@ -6778,6 +6810,10 @@
   "screen-builder-1": {
    "css:.jd-new-screen": "اسم الشاشة الجديدة",
    "css:.jd-create-screen": "إنشاء شاشة"
+  },
+  "seal-entries-1": {
+   "field:hash_date": "-",
+   "css:.modal-footer button, .o_dialog footer button": "تأمين القيود"
   },
   "services-material-1": {
    "css:.o_searchview_facet": "بحث",
