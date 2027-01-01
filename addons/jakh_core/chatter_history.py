@@ -45,7 +45,7 @@ HISTORY_MODELS = (
     'jakh.project.threshold.policy', 'jakh.project.variation', 'jakh.purchase.request',
     'jakh.quality.check', 'jakh.quality.recovery', 'jakh.quality.rejection', 'jakh.resource.assignment',
     'jakh.returnable.writedown', 'jakh.returnable.writeoff', 'jakh.rfi', 'jakh.schedule.import', 'jakh.site.diary',
-    'jakh.site.receipt', 'jakh.subcontract.amendment', 'jakh.subcontract.application', 'jakh.subcontract.cash.document',
+    'jakh.site.receipt', 'jakh.steel.certificate', 'jakh.steel.list', 'jakh.steel.load', 'jakh.subcontract.amendment', 'jakh.subcontract.application', 'jakh.subcontract.cash.document',
     'jakh.subcontract.finance.agreement', 'jakh.subcontract.payment.certificate', 'jakh.subcontract.service.entry',
     'jakh.subcontract.service.reversal', 'jakh.submittal', 'jakh.supplier.submission', 'jakh.training.assignment',
     'jakh.wbs', 'jakh.website.enquiry', 'jakh.wip.policy',
