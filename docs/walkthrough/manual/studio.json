@@ -1,0 +1,367 @@
+[
+ {
+  "key": "studio-home",
+  "menu": "jakh_designer.menu_area_studio",
+  "article": "studio",
+  "person": "admin",
+  "related": [
+   "form-designer",
+   "screen-builder",
+   "report-builder",
+   "automation-builder"
+  ],
+  "purpose": [
+   "Change forms, lists, reports and reminders yourself, without a programmer.",
+   "غيّر النماذج والقوائم والتقارير والتذكيرات بنفسك بلا مبرمج."
+  ],
+  "when": [
+   "When people keep the same fact in a separate Excel file.",
+   "عندما يحتفظ الناس بالمعلومة نفسها في ملف إكسل منفصل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose what you want to change",
+     "اختر ما تريد تغييره"
+    ],
+    "width": 1600,
+    "height": 1000,
+    "steps": [
+     [
+      "css:.jd-home button.btn-primary",
+      "Press the button on the card you need.",
+      "اضغط الزر في البطاقة التي تحتاجها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has changed nothing yet. All four cards show zero.",
+   "لم تغير شركة العينة شيئًا بعد. وتعرض البطاقات الأربع صفرًا."
+  ],
+  "after": [
+   "Each change is a draft until you publish it, and you can go back.",
+   "كل تغيير مسودة حتى تنشره، ويمكنك الرجوع."
+  ],
+  "mistakes": [
+   [
+    [
+     "You do not see Studio",
+     "لا ترى الاستوديو"
+    ],
+    [
+     "Only administrators do.",
+     "لا يراه إلا مديرو النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "form-designer",
+  "menu": "jakh_designer.menu_designer",
+  "article": "studio",
+  "person": "admin",
+  "related": [
+   "studio-home",
+   "screen-builder"
+  ],
+  "purpose": [
+   "Adds your own fields to a form and hides fields you do not use.",
+   "يضيف حقولك إلى نموذج ويخفي الحقول التي لا تستخدمها."
+  ],
+  "when": [
+   "When a form does not ask for something you need.",
+   "عندما لا يسأل نموذج عن شيء تحتاجه."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Open a form",
+     "افتح نموذجًا"
+    ],
+    "width": 1500,
+    "height": 800,
+    "steps": [
+     [
+      "css:.jakh-designer select",
+      "Choose the form.",
+      "اختر النموذج."
+     ],
+     [
+      "css:.jakh-designer button.btn-primary",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Change the form",
+     "غيّر النموذج"
+    ],
+    "width": 1600,
+    "height": 1300,
+    "click": [
+     "css:.jakh-designer button.btn-primary"
+    ],
+    "steps": [
+     [
+      "css:.jd-palette button, .jd-palette li, .jd-palette [draggable]",
+      "Pull a kind of field from here to its place.",
+      "اسحب نوع حقل من هنا إلى مكانه."
+     ],
+     [
+      "css:.jd-actions > button:nth-of-type(1)",
+      "Press {}. Nobody else sees the draft.",
+      "اضغط {}. ولا يرى المسودة أحد غيرك."
+     ],
+     [
+      "css:.jd-actions .btn-group button:nth-of-type(3)",
+      "{} shows it with real entries.",
+      "تعرض {} المسودة ببيانات حقيقية."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A company that rents cranes could add the field crane licence number to its tender studies.",
+   "تستطيع شركة تستأجر الرافعات إضافة حقل رقم رخصة الرافعة إلى دراسات المناقصات."
+  ],
+  "after": [
+   "When the preview is right, publish the draft. Everybody who uses the form sees the new field, as far as they may change the document.",
+   "عندما تكون المعاينة صحيحة انشر المسودة. يرى كل من يستخدم النموذج الحقل الجديد بقدر ما يجوز له تغيير المستند."
+  ],
+  "mistakes": [
+   [
+    [
+     "A published field is not needed any more",
+     "حقل منشور لم يعد لازمًا"
+    ],
+    [
+     "Hide it. What people entered is kept.",
+     "أخفه. ويبقى ما أدخله الناس."
+    ]
+   ],
+   [
+    [
+     "You want another rule for approval",
+     "تريد قاعدة أخرى للموافقة"
+    ],
+    [
+     "Forms do not change rules. Use {menu:jakh_core.menu_approval_rules}.",
+     "النماذج لا تغير القواعد. استخدم {menu:jakh_core.menu_approval_rules}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "report-builder",
+  "menu": "jakh_designer.menu_report_builder",
+  "article": "studio",
+  "person": "admin",
+  "related": [
+   "studio-home",
+   "reports-home"
+  ],
+  "purpose": [
+   "Makes your own list with the columns and filters you choose.",
+   "ينشئ قائمتك الخاصة بالأعمدة والمرشحات التي تختارها."
+  ],
+  "when": [
+   "When no report shows just what you need.",
+   "عندما لا يعرض أي تقرير ما تحتاجه بالضبط."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Build a report",
+     "ابنِ تقريرًا"
+    ],
+    "width": 1700,
+    "height": 1300,
+    "steps": [
+     [
+      "css:.jd-builder input.form-control",
+      "Give the report a name.",
+      "أعطِ التقرير اسمًا."
+     ],
+     [
+      "css:.jd-canvas .jd-toolbar label:nth-of-type(2) select",
+      "Choose what it is about.",
+      "اختر موضوعه."
+     ],
+     [
+      "css:.jd-builder input[type=checkbox]",
+      "Tick the columns, up to 12.",
+      "ضع علامة على الأعمدة، حتى 12."
+     ],
+     [
+      "css:.jd-builder .btn-outline-secondary",
+      "Press {} to show only some lines.",
+      "اضغط {} لعرض بعض الأسطر فقط."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "You could list all tender studies with customer, margin and status, sorted by value.",
+   "يمكنك عرض كل دراسات المناقصات مع العميل والهامش والحالة مرتبة حسب القيمة."
+  ],
+  "after": [
+   "Look at the preview, save it and share it with a designation. People see only what their rights allow.",
+   "انظر إلى المعاينة واحفظها وشاركها مع وظيفة. ولا يرى الناس إلا ما تسمح به صلاحياتهم."
+  ],
+  "mistakes": [
+   [
+    [
+     "The preview stops after some lines",
+     "تتوقف المعاينة بعد بعض الأسطر"
+    ],
+    [
+     "It shows up to 200. The Excel file holds up to 1,000.",
+     "تعرض حتى 200 سطر. ويضم ملف إكسل حتى 1,000."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "automation-builder",
+  "menu": "jakh_designer.menu_automation_builder",
+  "article": "studio",
+  "person": "admin",
+  "related": [
+   "studio-home",
+   "approval-rules"
+  ],
+  "purpose": [
+   "Makes the ERP do small things by itself, such as a reminder when a date comes near.",
+   "يجعل النظام ينفذ أشياء صغيرة من نفسه، مثل تذكير عند اقتراب تاريخ."
+  ],
+  "when": [
+   "When somebody forgets the same step again and again.",
+   "عندما ينسى شخص الخطوة نفسها مرارًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Write a rule",
+     "اكتب قاعدة"
+    ],
+    "width": 1700,
+    "height": 1500,
+    "steps": [
+     [
+      "css:.jd-builder input.form-control",
+      "Give the rule a name.",
+      "أعطِ القاعدة اسمًا."
+     ],
+     [
+      "css:.jd-builder h3:nth-of-type(1), .jd-builder h3",
+      "Say when it should happen.",
+      "حدد متى تحدث."
+     ],
+     [
+      "css:.jd-builder .btn-outline-secondary",
+      "Press {} if it counts only in some cases.",
+      "اضغط {} إن كانت تسري في بعض الحالات فقط."
+     ],
+     [
+      "css:.jd-builder .btn-primary",
+      "Say what should happen, then press {}.",
+      "حدد ما يجب أن يحدث ثم اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "You could make a to-do for the estimator three days before a tender closes.",
+   "يمكنك إنشاء مهمة للمقدّر قبل ثلاثة أيام من إغلاق مناقصة."
+  ],
+  "after": [
+   "Test the rule on your own records first. Then turn it on for everybody.",
+   "جرّب القاعدة على سجلاتك أولًا. ثم فعّلها للجميع."
+  ],
+  "mistakes": [
+   [
+    [
+     "The rule stopped",
+     "توقفت القاعدة"
+    ],
+    [
+     "It could not do its step. Read the reason under your rules, correct it and start it again.",
+     "لم تستطع تنفيذ خطوتها. اقرأ السبب تحت قواعدك وصحّحه وشغّلها من جديد."
+    ]
+   ],
+   [
+    [
+     "You want it to approve or pay",
+     "تريد أن توافق أو تدفع"
+    ],
+    [
+     "Rules can never do that.",
+     "لا تستطيع القواعد ذلك أبدًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "screen-builder",
+  "menu": "jakh_designer.menu_screen_builder",
+  "article": "studio",
+  "person": "admin",
+  "related": [
+   "studio-home",
+   "form-designer"
+  ],
+  "purpose": [
+   "Makes a whole new list with a form and a place in the menu.",
+   "ينشئ قائمة جديدة كاملة مع نموذج ومكان في القائمة."
+  ],
+  "when": [
+   "When you want to keep a record the ERP does not have, such as visitors.",
+   "عندما تريد حفظ سجل لا يوجد في النظام، مثل الزوار."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Begin a screen",
+     "ابدأ شاشة"
+    ],
+    "width": 1500,
+    "height": 800,
+    "steps": [
+     [
+      "css:.jd-new-screen",
+      "Type the name, such as Site visitors.",
+      "اكتب الاسم، مثل زوار الموقع."
+     ],
+     [
+      "css:.jd-create-screen",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has no screens of its own yet.",
+   "ليس لدى شركة العينة شاشات خاصة بعد."
+  ],
+  "after": [
+   "Publish the screen, then add fields in {menu:jakh_designer.menu_designer}.",
+   "انشر الشاشة ثم أضف الحقول في {menu:jakh_designer.menu_designer}."
+  ],
+  "mistakes": [
+   [
+    [
+     "You want to delete an entry",
+     "تريد حذف سجل"
+    ],
+    [
+     "Entries are archived, never deleted.",
+     "تُؤرشف السجلات ولا تُحذف أبدًا."
+    ]
+   ]
+  ]
+ }
+]

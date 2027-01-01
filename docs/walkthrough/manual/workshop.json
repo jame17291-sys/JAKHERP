@@ -1,0 +1,3520 @@
+[
+ {
+  "key": "cutting-plans",
+  "menu": "jakh_manufacturing.menu_cuttings",
+  "article": "workshop-cutting",
+  "person": "production_manager",
+  "tasks": [
+   "cutting-plan"
+  ],
+  "related": [
+   "workshop-screen",
+   "offcuts",
+   "releases"
+  ],
+  "purpose": [
+   "A cutting plan shows how to divide bars or sheets so that little is lost. It uses offcuts that you kept before it opens new material.",
+   "تبين خطة القص كيف تُقسم القضبان أو الألواح بأقل فاقد. وهي تستخدم القطع المتبقية المحفوظة قبل فتح مادة جديدة."
+  ],
+  "when": [
+   "Before the saw starts on a batch of frames, gates or boards.",
+   "قبل أن يبدأ المنشار بالعمل على دفعة من الإطارات أو البوابات أو الألواح."
+  ],
+  "setup": [
+   [
+    "Measure how much your saw blade takes away in one cut. This is the {field:kerf_mm} value.",
+    "قِس ما يزيله نصل المنشار في القصة الواحدة. هذه هي قيمة {field:kerf_mm}."
+   ],
+   [
+    "Agree the shortest piece that is worth storing. This is the {field:keep_mm} value.",
+    "اتفقوا على أقصر قطعة تستحق التخزين. هذه هي قيمة {field:keep_mm}."
+   ],
+   [
+    "Give every kept offcut its own lot number, with its length as the stock quantity. The plan can then find it.",
+    "أعطِ كل قطعة محفوظة رقم دفعة خاصًا بها، واجعل طولها هو كمية المخزون، فتجدها الخطة."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a plan or start a new one",
+     "اعثر على خطة أو ابدأ خطة جديدة"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} to start a plan.",
+      "اضغط {} لبدء خطة."
+     ],
+     [
+      "column:yield_pct",
+      "Compare the plans in the column {}. A higher number means less loss.",
+      "قارن الخطط في العمود {}. الرقم الأعلى يعني فاقدًا أقل."
+     ],
+     [
+      "row:0",
+      "Press a row to open its plan.",
+      "اضغط سطرًا لفتح خطته."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Say what you cut",
+     "حدد ما ستقصه"
+    ],
+    "new": true,
+    "steps": [
+     [
+      "field:title",
+      "Give the plan a short name in {}.",
+      "أعطِ الخطة اسمًا قصيرًا في {}."
+     ],
+     [
+      "field:release_id",
+      "Choose the {} if the pieces belong to one batch. The number of units comes with it.",
+      "اختر {} إذا كانت القطع لدفعة واحدة، فيأتي معها عدد الوحدات."
+     ],
+     [
+      "field:product_id",
+      "Choose the {} that you divide.",
+      "اختر {} التي ستقسمها."
+     ],
+     [
+      "field:kind",
+      "Choose bars or sheets in {}.",
+      "اختر القضبان أو الألواح في {}."
+     ],
+     [
+      "field:kerf_mm",
+      "Enter the {}. Every cut takes this much away.",
+      "أدخل {}، فكل قصة تزيل هذا المقدار."
+     ],
+     [
+      "add:piece_ids",
+      "Add one line for each different piece: its mark, its length and how many one unit needs.",
+      "أضف سطرًا لكل قطعة مختلفة: علامتها وطولها وكم تحتاج الوحدة الواحدة منها."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Check the plan and send it to the saw",
+     "راجع الخطة وأرسلها إلى المنشار"
+    ],
+    "domain": [
+     [
+      "state",
+      "in",
+      [
+       "planned",
+       "released",
+       "done"
+      ]
+     ],
+     [
+      "kind",
+      "=",
+      "bar"
+     ]
+    ],
+    "order": "state, id",
+    "click": [
+     "tab:plan"
+    ],
+    "steps": [
+     [
+      "field:yield_pct",
+      "Read {}. This share of the material becomes parts or kept offcuts.",
+      "اقرأ {}، وهي حصة المادة التي تصبح أجزاء أو قطعًا محفوظة."
+     ],
+     [
+      "tab:plan",
+      "Open {} to see every bar with its cuts.",
+      "افتح {} لترى كل قضيب وقصّاته."
+     ]
+    ],
+    "tip": [
+     "The same picture is on the printed plan and on the Workshop screen.",
+     "تظهر الصورة نفسها على الخطة المطبوعة وعلى شاشة الورشة."
+    ]
+   }
+  ],
+  "example": [
+   "Six gates for stock need two posts of 2,200 mm, three rails of 1,200 mm and one brace of 1,650 mm each. The plan CUT-00002 takes 11 bars of 6,000 mm. That is 66,000 mm: 57,900 mm become parts, 6,864 mm are kept as offcuts and 1,236 mm are lost. So 98.13 % of the steel is used well.",
+   "تحتاج ست بوابات للمخزون، لكل منها عمودان بطول 2,200 مم وثلاث عوارض بطول 1,200 مم ودعامة بطول 1,650 مم. تأخذ الخطة CUT-00002 أحد عشر قضيبًا بطول 6,000 مم، أي 66,000 مم: يصبح 57,900 مم أجزاء، ويُحفظ 6,864 مم، ويُفقد 1,236 مم. أي أن 98.13% من الحديد استُخدم جيدًا."
+  ],
+  "after": [
+   "The plan appears on the Workshop screen of the batch. After {button:action_cut} it is closed, and an empty cutting record of the batch gets its figures.",
+   "تظهر الخطة على شاشة الورشة للدفعة. وبعد {button:action_cut} تُغلق، ويأخذ سجل القص الفارغ في الدفعة أرقامها."
+  ],
+  "mistakes": [
+   [
+    [
+     "Some pieces have no place",
+     "بعض القطع بلا مكان"
+    ],
+    [
+     "There is not enough material in the list. Add bars or sheets, or enter 0 as the number available for as many as needed. Then calculate again.",
+     "المادة في القائمة غير كافية. أضف قضبانًا أو ألواحًا، أو أدخل 0 في العدد المتاح ليعني أي عدد مطلوب، ثم احسب من جديد."
+    ]
+   ],
+   [
+    [
+     "The plan went back to draft",
+     "عادت الخطة إلى مسودة"
+    ],
+    [
+     "You changed a size or a quantity, so the old result no longer fits. Calculate again.",
+     "غيّرت مقاسًا أو كمية، فلم تعد النتيجة القديمة صالحة. احسب من جديد."
+    ]
+   ],
+   [
+    [
+     "A plan in the workshop cannot be changed",
+     "لا يمكن تغيير خطة موجودة في الورشة"
+    ],
+    [
+     "Press {button:action_reopen} first, or copy the plan if the material was already cut.",
+     "اضغط {button:action_reopen} أولًا، أو انسخ الخطة إذا قُصت المادة بالفعل."
+    ]
+   ],
+   [
+    [
+     "No offcut is found",
+     "لا توجد قطع متبقية"
+    ],
+    [
+     "{button:action_load_offcuts} finds only free offcuts of this material that have a lot number and are not in another plan. Enter sheet offcuts yourself.",
+     "يجد {button:action_load_offcuts} القطع الحرة من هذه المادة فقط إذا كان لها رقم دفعة وليست في خطة أخرى. أدخل قطع الألواح بنفسك."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Offcut",
+     "القطعة المتبقية"
+    ],
+    [
+     "The piece that is left after cutting and is long enough to use again.",
+     "ما يبقى بعد القص ويكفي طوله لاستخدامه مرة أخرى."
+    ]
+   ],
+   [
+    [
+     "Trim",
+     "تشذيب الطرف"
+    ],
+    [
+     "What you cut off the end of a new bar because the end is not clean.",
+     "ما يُقص من طرف القضيب الجديد لأن طرفه غير نظيف."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "curing",
+  "menu": "jakh_manufacturing.menu_curing",
+  "article": "workshop-curing",
+  "person": "production_manager",
+  "tasks": [
+   "cure-unit"
+  ],
+  "related": [
+   "strength-tests",
+   "curing-schedules",
+   "tools"
+  ],
+  "purpose": [
+   "Follows every cast unit from the mould to delivery: when it may leave the mould, how long it cures and which strength tests are still open.",
+   "تتابع هذه الشاشة كل وحدة مصبوبة من القالب إلى التسليم: متى تخرج من القالب، وكم تستمر المعالجة، وأي اختبارات المقاومة ما زالت مفتوحة."
+  ],
+  "when": [
+   "Every morning, to see which moulds become free and which units still wait.",
+   "كل صباح، لمعرفة القوالب التي ستفرغ والوحدات التي ما زالت تنتظر."
+  ],
+  "setup": [
+   [
+    "Your engineer writes the times and strengths in {menu:jakh_manufacturing.menu_curing_plans}.",
+    "يكتب مهندسك الأوقات والمقاومات في {menu:jakh_manufacturing.menu_curing_plans}."
+   ],
+   [
+    "Choose that schedule on the casting operation of the product. The curing record then opens by itself when casting is finished.",
+    "اختر ذلك الجدول في عملية الصب للمنتج، فيُفتح سجل المعالجة تلقائيًا عند انتهاء الصب."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what is curing",
+     "اعرف ما الذي تجري معالجته"
+    ],
+    "steps": [
+     [
+      "column:strip_from",
+      "Read in {} when each unit may leave its mould.",
+      "اقرأ في {} متى يجوز إخراج كل وحدة من قالبها."
+     ],
+     [
+      "column:next_test",
+      "Read in {} when the laboratory must test.",
+      "اقرأ في {} موعد اختبار المختبر التالي."
+     ],
+     [
+      "row:0",
+      "Press a row to open its record.",
+      "اضغط سطرًا لفتح سجله."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Follow one unit",
+     "تابع وحدة واحدة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "curing"
+     ]
+    ],
+    "order": "stripped_at desc, id",
+    "steps": [
+     [
+      "field:tool_id",
+      "{} is the mould that the unit occupies.",
+      "{} هو القالب الذي تشغله الوحدة."
+     ],
+     [
+      "field:strip_from",
+      "The unit stays in its mould until the time in {}.",
+      "تبقى الوحدة في قالبها حتى الوقت المبين في {}."
+     ],
+     [
+      "field:cure_until",
+      "{} is the end of curing.",
+      "{} هو نهاية المعالجة."
+     ],
+     [
+      "tab:tests",
+      "Open {} to see each result and its lowest strength.",
+      "افتح {} لترى كل نتيجة والحد الأدنى لمقاومتها."
+     ],
+     [
+      "tab:temperatures",
+      "Enter readings in {} if your schedule sets temperature limits.",
+      "أدخل القراءات في {} إذا كان جدولك يحدد درجات الحرارة."
+     ]
+    ],
+    "tip": [
+     "Press Taken out of the mould when time and strength allow it, and Curing is complete at the end.",
+     "اضغط أُخرجت من القالب عندما يسمح الوقت والمقاومة، ثم اكتملت المعالجة في النهاية."
+    ]
+   }
+  ],
+  "example": [
+   "Wall panels in the sample company stay in the mould for 16 hours and cure for 7 days. A panel cast on Monday at 10:00 may leave the mould on Tuesday at 02:00, if the first test reached 15 MPa. It may be lifted after the 3-day test reached 25 MPa. These are example values; your engineer gives the real ones.",
+   "تبقى ألواح الجدران في شركة العينة 16 ساعة في القالب وتُعالج 7 أيام. فاللوح المصبوب يوم الاثنين الساعة 10:00 يجوز إخراجه يوم الثلاثاء الساعة 02:00 إذا بلغ الاختبار الأول 15 ميغاباسكال. ويجوز رفعه بعد أن يبلغ اختبار اليوم الثالث 25 ميغاباسكال. هذه قيم للمثال، ومهندسك هو من يحدد القيم الحقيقية."
+  ],
+  "after": [
+   "When curing is complete, quality can pass the unit and it can be delivered. The mould is free from the moment the unit leaves it.",
+   "عند اكتمال المعالجة تستطيع الجودة قبول الوحدة ويمكن تسليمها. ويصبح القالب متاحًا منذ لحظة خروج الوحدة منه."
+  ],
+  "mistakes": [
+   [
+    [
+     "The unit stays in its mould until a later time",
+     "تبقى الوحدة في قالبها حتى وقت لاحق"
+    ],
+    [
+     "The hours in the mould have not passed. If the casting time is wrong, correct {field:cast_at} before the first test is recorded.",
+     "لم تنقضِ ساعات البقاء في القالب. إذا كان وقت الصب خاطئًا فصحح {field:cast_at} قبل تسجيل أول اختبار."
+    ]
+   ],
+   [
+    [
+     "The status is Strength too low",
+     "الحالة: المقاومة منخفضة"
+    ],
+    [
+     "Keep the unit back. Test again once, or let quality and the engineer decide.",
+     "أبقِ الوحدة جانبًا. أعد الاختبار مرة واحدة، أو دع الجودة والمهندس يقرران."
+    ]
+   ],
+   [
+    [
+     "You cannot make a new record here",
+     "لا يمكنك إنشاء سجل جديد هنا"
+    ],
+    [
+     "Records open by themselves when a casting operation with a schedule is finished. Check that the operation has a curing schedule.",
+     "تُفتح السجلات تلقائيًا عند انتهاء عملية صب لها جدول. تحقق من أن للعملية جدول معالجة."
+    ]
+   ],
+   [
+    [
+     "A unit was scrapped while it cured",
+     "أُتلفت وحدة أثناء معالجتها"
+    ],
+    [
+     "Record the scrap first. Then press {button:action_cancel} on this record.",
+     "سجّل الإتلاف أولًا، ثم اضغط {button:action_cancel} في هذا السجل."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Curing",
+     "المعالجة"
+    ],
+    [
+     "Keeping fresh concrete damp and warm so that it reaches its strength.",
+     "إبقاء الخرسانة الجديدة رطبة ودافئة حتى تبلغ مقاومتها."
+    ]
+   ],
+   [
+    [
+     "MPa",
+     "ميغاباسكال"
+    ],
+    [
+     "The unit of strength: newtons on one square millimetre.",
+     "وحدة المقاومة: نيوتن على المليمتر المربع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "strength-tests",
+  "menu": "jakh_manufacturing.menu_curing_tests",
+  "article": "workshop-curing",
+  "person": "quality_hse",
+  "tasks": [
+   "cure-unit"
+  ],
+  "related": [
+   "curing",
+   "curing-schedules"
+  ],
+  "purpose": [
+   "One list of every strength test that the laboratory must do, with the lowest strength that is accepted.",
+   "قائمة واحدة بكل اختبارات المقاومة المطلوبة من المختبر، مع أدنى مقاومة مقبولة."
+  ],
+  "when": [
+   "Each morning, to send specimens to the laboratory, and when a result arrives.",
+   "كل صباح لإرسال العينات إلى المختبر، وعند وصول كل نتيجة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Record a result",
+     "سجّل نتيجة"
+    ],
+    "steps": [
+     [
+      "column:needed_for",
+      "{} names the step that waits for the result. The tests that are due first are at the top.",
+      "يذكر {} الخطوة التي تنتظر النتيجة. والاختبارات الأقرب موعدًا في الأعلى."
+     ],
+     [
+      "column:minimum",
+      "Compare with {}. The engineer gave this value.",
+      "قارن مع {}، وهي قيمة حددها المهندس."
+     ],
+     [
+      "column:strength",
+      "Press the line and enter the result in {}.",
+      "اضغط السطر وأدخل النتيجة في {}."
+     ],
+     [
+      "column:reference",
+      "Enter the number of the laboratory report in {}.",
+      "أدخل رقم تقرير المختبر في {}."
+     ],
+     [
+      "button:action_record",
+      "Press {}. After this the result cannot be changed.",
+      "اضغط {}، وبعدها لا يمكن تغيير النتيجة."
+     ]
+    ],
+    "width": 1700
+   }
+  ],
+  "example": [
+   "Panels of record CUR-00003 needed 25 MPa before lifting. The laboratory reported 21 MPa in report LAB-EX-0008. The result turned red and the panels stayed where they were. A new test was asked for, and it is waiting.",
+   "احتاجت ألواح السجل CUR-00003 إلى 25 ميغاباسكال قبل الرفع. أفاد المختبر بنتيجة 21 ميغاباسكال في التقرير LAB-EX-0008. أصبحت النتيجة حمراء وبقيت الألواح في مكانها. وطُلب اختبار جديد وهو قيد الانتظار."
+  ],
+  "after": [
+   "A good result opens the next step of the unit. A weak result stops the unit until it is tested again or somebody decides.",
+   "تفتح النتيجة الجيدة الخطوة التالية للوحدة. أما النتيجة الضعيفة فتوقف الوحدة حتى يُعاد الاختبار أو يُتخذ قرار."
+  ],
+  "mistakes": [
+   [
+    [
+     "The result cannot be recorded",
+     "لا يمكن تسجيل النتيجة"
+    ],
+    [
+     "The strength or the number of the laboratory report is missing. Both are needed.",
+     "المقاومة أو رقم تقرير المختبر ناقص، وكلاهما مطلوب."
+    ]
+   ],
+   [
+    [
+     "The wrong value was recorded",
+     "سُجلت قيمة خاطئة"
+    ],
+    [
+     "A recorded result stays as evidence. A weak result can be tested again once: open the unit on {menu:jakh_manufacturing.menu_curing} and press **Test again**. For any other mistake, write a note there and tell quality.",
+     "تبقى النتيجة المسجلة دليلًا. يمكن إعادة اختبار النتيجة الضعيفة مرة واحدة: افتح الوحدة في {menu:jakh_manufacturing.menu_curing} واضغط **إعادة الاختبار**. ولأي خطأ آخر اكتب ملاحظة هناك وأبلغ الجودة."
+    ]
+   ],
+   [
+    [
+     "A test is missing",
+     "هناك اختبار غير موجود"
+    ],
+    [
+     "Tests come from the curing schedule. Ask the engineer to add the test there. It applies to units cast after the change.",
+     "تأتي الاختبارات من جدول المعالجة. اطلب من المهندس إضافة الاختبار هناك، فيسري على الوحدات المصبوبة بعد التغيير."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Specimen",
+     "العينة"
+    ],
+    [
+     "A cube or cylinder cast together with the unit and broken in the laboratory.",
+     "مكعب أو أسطوانة تُصب مع الوحدة وتُكسر في المختبر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "curing-schedules",
+  "menu": "jakh_manufacturing.menu_curing_plans",
+  "article": "workshop-curing",
+  "person": "technical_engineer",
+  "related": [
+   "curing",
+   "strength-tests",
+   "mrp-boms"
+  ],
+  "purpose": [
+   "The rules that a cast product cures by: hours in the mould, days of curing, temperature limits and strength tests.",
+   "القواعد التي يُعالج بها المنتج المصبوب: ساعات القالب وأيام المعالجة وحدود الحرارة واختبارات المقاومة."
+  ],
+  "when": [
+   "Before a new concrete mix or a new cast product is used for the first time.",
+   "قبل استخدام خلطة خرسانة جديدة أو منتج مصبوب جديد لأول مرة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Write a schedule",
+     "اكتب جدولًا"
+    ],
+    "new": true,
+    "steps": [
+     [
+      "css:.o_field_widget[name=name]",
+      "Give the schedule a name that the workshop knows, such as C40 with steam.",
+      "أعطِ الجدول اسمًا تعرفه الورشة، مثل C40 بالبخار."
+     ],
+     [
+      "field:reference",
+      "Enter in {} the document that the values come from.",
+      "أدخل في {} المستند الذي جاءت منه القيم."
+     ],
+     [
+      "field:strip_hours",
+      "Enter {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:cure_days",
+      "Enter {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:lowest",
+      "Enter the {} and the {field:highest}, if the mix has limits.",
+      "أدخل {} و{field:highest} إذا كانت للخلطة حدود."
+     ],
+     [
+      "add:line_ids",
+      "Add each strength test: its age, what it is needed for and the lowest strength.",
+      "أضف كل اختبار مقاومة: عمره وسبب الحاجة إليه وأدنى مقاومة."
+     ],
+     [
+      "tab:how",
+      "Write in {} what the workshop must do.",
+      "اكتب في {} ما يجب على الورشة فعله."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Check a schedule in use",
+     "راجع جدولًا مستخدمًا"
+    ],
+    "domain": [
+     [
+      "name",
+      "like",
+      "Wall"
+     ]
+    ],
+    "steps": [
+     [
+      "field:strip_hours",
+      "This schedule keeps units in the mould for the hours in {}.",
+      "يُبقي هذا الجدول الوحدات في القالب بعدد {}."
+     ],
+     [
+      "tab:tests",
+      "{} lists three tests. Only the first two hold the unit back; the last one is for the record.",
+      "تعرض {} ثلاثة اختبارات. الأول والثاني فقط يوقفان الوحدة، والأخير للتوثيق."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The schedule Wall panels C40 keeps a panel 16 hours in the mould and 7 days in curing. It asks for 15 MPa before the mould is opened, 25 MPa before lifting and a 28-day test for the record.",
+   "يُبقي الجدول Wall panels C40 اللوح 16 ساعة في القالب و7 أيام في المعالجة. ويطلب 15 ميغاباسكال قبل فتح القالب، و25 ميغاباسكال قبل الرفع، واختبارًا بعد 28 يومًا للتوثيق."
+  ],
+  "after": [
+   "Choose the schedule on the casting operation of the bill of materials. Every unit cast after that gets its own curing record.",
+   "اختر الجدول في عملية الصب ضمن قائمة المواد. بعد ذلك تحصل كل وحدة تُصب على سجل معالجة خاص بها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The time in the mould cannot be longer than the curing time",
+     "لا يمكن أن تزيد مدة القالب على مدة المعالجة"
+    ],
+    [
+     "The first is in hours and the second in days. For example, 48 hours need at least 2 days.",
+     "الأولى بالساعات والثانية بالأيام. مثلًا تحتاج 48 ساعة إلى يومين على الأقل."
+    ]
+   ],
+   [
+    [
+     "A strength is asked for",
+     "تُطلب قيمة المقاومة"
+    ],
+    [
+     "Every test that opens a step needs its lowest strength. The system never proposes a value.",
+     "كل اختبار يفتح خطوة يحتاج إلى أدنى مقاومة له. ولا يقترح النظام أي قيمة."
+    ]
+   ],
+   [
+    [
+     "A changed schedule does not change old units",
+     "تغيير الجدول لا يغير الوحدات السابقة"
+    ],
+    [
+     "Units keep the times they were cast with. The change is for the next units.",
+     "تحتفظ الوحدات بالأوقات التي صُبت بها، ويسري التغيير على الوحدات التالية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "tools",
+  "menu": "jakh_manufacturing.menu_tools",
+  "article": "workshop-tools",
+  "person": "production_manager",
+  "tasks": [
+   "tool-service"
+  ],
+  "related": [
+   "workshop-screen",
+   "curing",
+   "mrp-workcenters"
+  ],
+  "purpose": [
+   "The register of moulds, jigs and lifting devices. It counts every use and says when a service is due.",
+   "سجل القوالب والمثبتات وأجهزة الرفع. يحسب كل استخدام ويبين موعد الصيانة."
+  ],
+  "when": [
+   "When you buy or make a mould or tool, when it needs a service, and when it is worn out.",
+   "عند شراء قالب أو أداة أو صنعهما، وعند حاجتهما إلى صيانة، وعند اهترائهما."
+  ],
+  "setup": [
+   [
+    "Give each mould and tool its own number and paint or fix that number on it.",
+    "أعطِ كل قالب وأداة رقمًا خاصًا واكتب الرقم عليه."
+   ],
+   [
+    "Ask the maker or your engineer after how many uses or days a service is needed, and how long the tool may be used.",
+    "اسأل الصانع أو مهندسك بعد كم استخدام أو يوم تلزم الصيانة، وما عمر الأداة."
+   ],
+   [
+    "On the operation that uses it, turn on the need for a tool. The workshop must then choose one before it starts.",
+    "في العملية التي تستخدمه فعّل الحاجة إلى أداة، فيجب على الورشة اختيارها قبل البدء."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See which tools need care",
+     "اعرف الأدوات التي تحتاج عناية"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} for a new mould or tool.",
+      "اضغط {} لإضافة قالب أو أداة."
+     ],
+     [
+      "row:0",
+      "Press a tool to open it. A colour shows that a service is near or in progress.",
+      "اضغط أداة لفتحها. ويدل اللون على قرب الصيانة أو جريانها."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look after one mould",
+     "اعتنِ بقالب واحد"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "M-01"
+     ]
+    ],
+    "steps": [
+     [
+      "button:action_service",
+      "Press {} when the mould goes to its service. Nobody can use it until the service is done.",
+      "اضغط {} عندما يذهب القالب للصيانة، ولا يستطيع أحد استخدامه حتى تنتهي."
+     ],
+     [
+      "field:service_every",
+      "{} says after how many uses a service is due.",
+      "يبين {} بعد كم استخدام تستحق الصيانة."
+     ],
+     [
+      "field:stop_when_due",
+      "With {}, the workshop cannot start with a tool whose service is overdue.",
+      "مع {} لا تستطيع الورشة البدء بأداة فات موعد صيانتها."
+     ],
+     [
+      "field:uses_left",
+      "{} counts down with every finished operation.",
+      "يتناقص {} مع كل عملية منتهية."
+     ],
+     [
+      "tab:uses",
+      "{} lists every order that used this tool.",
+      "تعرض {} كل أمر استخدم هذه الأداة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Mould M-01 was used 24 times before it was recorded here. Orders in this ERP added 12 uses, so the count is 36. It needs a service after every 40 uses, so 4 uses are left. The mould makes two panels in one use: an order of six panels counts as three uses.",
+   "استُخدم القالب M-01 عدد 24 مرة قبل تسجيله هنا، وأضافت أوامر هذا النظام 12 استخدامًا فأصبح العدد 36. ويحتاج إلى صيانة كل 40 استخدامًا، فبقيت 4 استخدامات. ويصنع القالب لوحين في المرة الواحدة، فيُحسب أمر من ستة ألواح ثلاثة استخدامات."
+  ],
+  "after": [
+   "The count grows by itself when an operation is finished. When a service is due, the person in {field:responsible_id} gets a reminder.",
+   "يزيد العدد تلقائيًا عند انتهاء كل عملية. وعند استحقاق الصيانة يصل تذكير إلى الشخص المحدد في {field:responsible_id}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The tool still holds a unit that cures",
+     "ما زالت الأداة تحمل وحدة قيد المعالجة"
+    ],
+    [
+     "Take the unit out of the mould on its curing record first. Then start the service or use the mould again.",
+     "أخرج الوحدة من القالب في سجل معالجتها أولًا، ثم ابدأ الصيانة أو استخدم القالب مرة أخرى."
+    ]
+   ],
+   [
+    [
+     "The tool is not made for this product",
+     "الأداة غير مخصصة لهذا المنتج"
+    ],
+    [
+     "Add the product in {field:product_ids}, or leave that field empty if the tool fits every product.",
+     "أضف المنتج في {field:product_ids}، أو اترك الحقل فارغًا إذا كانت الأداة تناسب كل المنتجات."
+    ]
+   ],
+   [
+    [
+     "The first count is wrong",
+     "العدد الأول خاطئ"
+    ],
+    [
+     "{field:opening_uses} can be corrected only before the first use here. After that, write the difference in the remarks.",
+     "يمكن تصحيح {field:opening_uses} قبل أول استخدام هنا فقط. وبعده اكتب الفرق في الملاحظات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "fabrication-requests",
+  "menu": "jakh_manufacturing.menu_demands",
+  "article": "fabrication",
+  "person": "production_manager",
+  "tasks": [
+   "release-batch"
+  ],
+  "related": [
+   "releases",
+   "revisions"
+  ],
+  "purpose": [
+   "The list of units that the site needs from your workshop. Each line comes from an approved share of a BOQ item.",
+   "قائمة الوحدات التي يحتاجها الموقع من ورشتك. يأتي كل سطر من حصة معتمدة من بند في جدول الكميات."
+  ],
+  "when": [
+   "When you plan the coming weeks, to see which units have no batch yet.",
+   "عند تخطيط الأسابيع القادمة، لمعرفة الوحدات التي لا دفعة لها بعد."
+  ],
+  "setup": [
+   [
+    "The project needs a contract with BOQ items and released work packages.",
+    "يحتاج المشروع إلى عقد فيه بنود جدول كميات وحزم عمل صادرة."
+   ],
+   [
+    "The quantity of the item is divided over the building and approved. On that approved record, press Request or open fabrication.",
+    "تُوزع كمية البند على المبنى وتُعتمد. وفي السجل المعتمد اضغط طلب التصنيع أو فتحه."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find units without a batch",
+     "اعثر على الوحدات التي لا دفعة لها"
+    ],
+    "steps": [
+     [
+      "column:remaining",
+      "Look for a number above zero in {}.",
+      "ابحث عن رقم أكبر من صفر في {}."
+     ],
+     [
+      "column:planned",
+      "{} shows what is already in batches.",
+      "يعرض {} ما هو موجود في دفعات."
+     ],
+     [
+      "row:0",
+      "Press the row to open the request.",
+      "اضغط السطر لفتح الطلب."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Start the engineering",
+     "ابدأ الأعمال الهندسية"
+    ],
+    "domain": [],
+    "order": "id",
+    "steps": [
+     [
+      "field:quantity",
+      "Check the {}.",
+      "تحقق من {}."
+     ],
+     [
+      "field:allocation_id",
+      "{} names the part of the building.",
+      "يبين {} الجزء المقصود من المبنى."
+     ],
+     [
+      "button:action_engineering",
+      "Press {}. It opens the batch, where you enter drawing, materials and sizes.",
+      "اضغط {}، فتُفتح الدفعة لإدخال المخطط والمواد والمقاسات."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The Silver Palm project needs 24 precast wall panels. Four batches cover them: WP-A makes 10, WP-B makes 6, WP-C and WP-D make 4 each. So 24 are planned and 0 are left to plan.",
+   "يحتاج مشروع Silver Palm إلى 24 لوح جدار مسبق الصب. تغطيها أربع دفعات: تصنع WP-A عشرة ألواح وWP-B ستة، وتصنع كل من WP-C وWP-D أربعة. فالمخطط 24 ولم يبقَ شيء للتخطيط."
+  ],
+  "after": [
+   "The batch gets its own approval. When it is approved, the workshop sees the order.",
+   "تمر الدفعة باعتمادها الخاص. وبعد الاعتماد ترى الورشة الأمر."
+  ],
+  "mistakes": [
+   [
+    [
+     "There is no button to make a new request",
+     "لا يوجد زر لإنشاء طلب جديد"
+    ],
+    [
+     "Requests come only from an approved share of a BOQ item. This keeps the workshop inside the contract quantity.",
+     "تأتي الطلبات فقط من حصة معتمدة من بند في جدول الكميات، فتبقى الورشة ضمن كمية العقد."
+    ]
+   ],
+   [
+    [
+     "The quantity is wrong",
+     "الكمية خاطئة"
+    ],
+    [
+     "Correct the allocation of the BOQ item and have it approved again. The request cannot be typed over.",
+     "صحح توزيع بند جدول الكميات واعتمده من جديد. لا يمكن الكتابة فوق الطلب."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "releases",
+  "menu": "jakh_manufacturing.menu_releases",
+  "article": "fabrication",
+  "person": "production_manager",
+  "tasks": [
+   "release-batch",
+   "inspect-batch",
+   "install-unit"
+  ],
+  "related": [
+   "fabrication-requests",
+   "workshop-checks",
+   "rework",
+   "scrap-records",
+   "project-cost-check"
+  ],
+  "purpose": [
+   "The home of a fabrication batch. Drawing, materials, orders, inspections, deliveries and cost of the same units are kept together from the first plan until the site accepts them.",
+   "بيت دفعة التصنيع. يبقى فيه المخطط والمواد والأوامر والفحوص والتسليم والتكلفة للوحدات نفسها معًا من أول خطة حتى قبول الموقع."
+  ],
+  "when": [
+   "Whenever you work on units for a project: planning, making, checking, installing or answering a question about them.",
+   "كلما عملت على وحدات لمشروع: عند التخطيط أو التصنيع أو الفحص أو التركيب أو الإجابة عن سؤال بشأنها."
+  ],
+  "setup": [
+   [
+    "The construction drawing is approved in the document register.",
+    "أن يكون مخطط التنفيذ معتمدًا في سجل المستندات."
+   ],
+   [
+    "The bill of materials has a version number, components and work steps, and the product is tracked by lot.",
+    "أن يكون لقائمة المواد رقم إصدار ومكونات وخطوات عمل، وأن يُتتبع المنتج بالدفعات."
+   ],
+   [
+    "Two managers are available: the one who submits a batch cannot approve it.",
+    "أن يتوفر مديران، فمن يرسل الدفعة لا يعتمدها."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a batch",
+     "اعثر على دفعة"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} to plan a batch.",
+      "اضغط {} لتخطيط دفعة."
+     ],
+     [
+      "search:",
+      "Type a mark, project or drawing number to find a batch.",
+      "اكتب علامة أو مشروعًا أو رقم مخطط للعثور على دفعة."
+     ],
+     [
+      "row:0",
+      "Press a row to open the batch.",
+      "اضغط سطرًا لفتح الدفعة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Plan a new batch",
+     "خطط دفعة جديدة"
+    ],
+    "new": true,
+    "steps": [
+     [
+      "field:demand_id",
+      "Choose the {}. Project and quantity come with it.",
+      "اختر {}، فيأتي معه المشروع والكمية."
+     ],
+     [
+      "field:bom_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:revision_id",
+      "Choose the {}. Only an approved drawing is offered.",
+      "اختر {}. لا يُعرض إلا المخطط المعتمد."
+     ],
+     [
+      "field:trade",
+      "Choose the {}. It decides which sizes are asked for.",
+      "اختر {}، فهو يحدد المقاسات المطلوبة."
+     ],
+     [
+      "field:mark",
+      "Enter the {} exactly as on the drawing.",
+      "أدخل {} كما في المخطط تمامًا."
+     ],
+     [
+      "tab:criteria",
+      "Open {} and enter what is measured and its limits.",
+      "افتح {} وأدخل ما سيُقاس وحدوده."
+     ],
+     [
+      "button:action_submit",
+      "Press {}. Another manager approves it.",
+      "اضغط {}، ثم يعتمدها مدير آخر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Follow a batch in production",
+     "تابع دفعة في الإنتاج"
+    ],
+    "domain": [
+     [
+      "mark",
+      "=",
+      "WP-A"
+     ]
+    ],
+    "steps": [
+     [
+      "status:work",
+      "The arrow shows the stage of the batch.",
+      "يبين السهم مرحلة الدفعة."
+     ],
+     [
+      "field:production_id",
+      "{} is the order that the workshop works on.",
+      "{} هو الأمر الذي تعمل عليه الورشة."
+     ],
+     [
+      "field:cleared",
+      "{} counts the units that quality passed.",
+      "يحسب {} الوحدات التي اجتازت الجودة."
+     ],
+     [
+      "field:pending",
+      "{} still wait for a decision.",
+      "{} ما زالت تنتظر القرار."
+     ],
+     [
+      "field:rejected",
+      "{} need a repair, a replacement or a scrap record.",
+      "{} تحتاج إلى إصلاح أو بديل أو سجل إتلاف."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Batch WP-A makes 10 wall panels to drawing WP-101. Each panel must be between 147 and 153 mm thick. Quality passed 8 panels. Two had a fault and were scrapped, for AED 1,052.00. The approved quantity stays 10, so an approved replacement order makes two new panels, and these two still wait for their inspection.",
+   "تصنع الدفعة WP-A عشرة ألواح جدران وفق المخطط WP-101. ويجب أن تكون سماكة كل لوح بين 147 و153 مم. اجتازت 8 ألواح الجودة. ووُجد عيب في لوحين فأُتلفا بقيمة 1,052.00 درهم. تبقى الكمية المعتمدة 10، لذلك يصنع أمر بديل معتمد لوحين جديدين، وهما ما زالا بانتظار الفحص."
+  ],
+  "after": [
+   "Released units are issued to their locations, installed and accepted on site. The project is charged when units are issued to site, not when they are made.",
+   "تُصرف الوحدات المفرج عنها إلى مواقعها وتُركب وتُقبل في الموقع. ويُحمّل المشروع بالتكلفة عند صرف الوحدات إلى الموقع، لا عند صنعها."
+  ],
+  "mistakes": [
+   [
+    [
+     "An independent approver is required",
+     "يلزم معتمِد مستقل"
+    ],
+    [
+     "You submitted this batch yourself. Ask another manager to approve it.",
+     "أنت من أرسل هذه الدفعة. اطلب من مدير آخر اعتمادها."
+    ]
+   ],
+   [
+    [
+     "Work cannot start",
+     "لا يمكن بدء العمل"
+    ],
+    [
+     "The components were not inspected yet. Quality enters a new number in {field:check_reference} and presses {button:action_check}.",
+     "لم تُفحص المكونات بعد. تُدخل الجودة رقمًا جديدًا في {field:check_reference} ثم تضغط {button:action_check}."
+    ]
+   ],
+   [
+    [
+     "The batch cannot be released",
+     "لا يمكن الإفراج عن الدفعة"
+    ],
+    [
+     "A lot has no decision, a measured value is missing or outside its limits, or goods are still at a subcontractor. The message names the lot.",
+     "هناك دفعة بلا قرار، أو قيمة مقيسة ناقصة أو خارج حدودها، أو بضاعة ما زالت لدى مقاول باطن. وتذكر الرسالة رقم الدفعة."
+    ]
+   ],
+   [
+    [
+     "The drawing changed after approval",
+     "تغيّر المخطط بعد الاعتماد"
+    ],
+    [
+     "Write the reason in {field:change_reason}, say what happens to finished units, and press {button:action_request_change}. Do not start a second batch.",
+     "اكتب السبب في {field:change_reason} وحدد مصير الوحدات المنتهية، ثم اضغط {button:action_request_change}. لا تبدأ دفعة ثانية."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Batch",
+     "دفعة التصنيع"
+    ],
+    [
+     "The units of one fabrication release.",
+     "وحدات إذن تصنيع واحد."
+    ]
+   ],
+   [
+    [
+     "Lot",
+     "رقم الدفعة"
+    ],
+    [
+     "Units that share one number and one quality decision.",
+     "وحدات تشترك في رقم واحد وقرار جودة واحد."
+    ]
+   ],
+   [
+    [
+     "Released",
+     "مفرج عنها"
+    ],
+    [
+     "Passed by quality and free to go to site.",
+     "اجتازت الجودة ويجوز إرسالها إلى الموقع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "revisions",
+  "menu": "jakh_manufacturing.menu_revisions",
+  "article": "fabrication",
+  "person": "production_manager",
+  "related": [
+   "releases",
+   "fabrication-requests"
+  ],
+  "purpose": [
+   "Shows which drawing and recipe a batch was made to before a change. Nothing here can be edited.",
+   "تعرض المخطط والوصفة اللذين صُنعت الدفعة وفقهما قبل التغيير. ولا يمكن تعديل شيء هنا."
+  ],
+  "when": [
+   "When somebody asks which revision an older unit was made to, or why a drawing was replaced.",
+   "عندما يسأل أحدهم عن الإصدار الذي صُنعت وفقه وحدة سابقة أو عن سبب استبدال مخطط."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the history",
+     "اقرأ السجل"
+    ],
+    "steps": [
+     [
+      "search:",
+      "Search by drawing, batch or project.",
+      "ابحث بالمخطط أو الدفعة أو المشروع."
+     ],
+     [
+      "column:quantity",
+      "{} shows how many were finished before the change.",
+      "يبين {} كم وحدة انتهت قبل التغيير."
+     ],
+     [
+      "column:reason",
+      "{} says why the revision ended.",
+      "يوضح {} سبب انتهاء الإصدار."
+     ],
+     [
+      "row:0",
+      "Press the row for all details.",
+      "اضغط السطر لكل التفاصيل."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "See one earlier revision",
+     "اطلع على إصدار سابق"
+    ],
+    "domain": [],
+    "steps": [
+     [
+      "field:drawing",
+      "{} was in force until the date in {field:ended_on}.",
+      "كان {} ساريًا حتى التاريخ في {field:ended_on}."
+     ],
+     [
+      "field:decided_by",
+      "{} is the second manager who agreed.",
+      "{} هو المدير الثاني الذي وافق."
+     ],
+     [
+      "field:criteria",
+      "These limits applied to units of that revision.",
+      "هذه الحدود كانت تنطبق على وحدات ذلك الإصدار."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The posts of gate frame GF-A became 100 mm longer on drawing GT-01 revision R2. No frame was built to R1, so nothing had to be replaced. The history keeps R1 with its reason.",
+   "أصبحت أعمدة إطار البوابة GF-A أطول بمقدار 100 مم في الإصدار R2 من المخطط GT-01. لم يُصنع أي إطار وفق R1، فلم يلزم استبدال شيء. ويحتفظ السجل بالإصدار R1 مع سببه."
+  ],
+  "mistakes": [
+   [
+    [
+     "The list is empty",
+     "القائمة فارغة"
+    ],
+    [
+     "No batch was changed after its approval. That is good news.",
+     "لم تتغير أي دفعة بعد اعتمادها، وهذا أمر جيد."
+    ]
+   ],
+   [
+    [
+     "You want to go back to an old revision",
+     "تريد العودة إلى إصدار قديم"
+    ],
+    [
+     "Request a new change on the batch. An earlier revision is not opened again.",
+     "اطلب تغييرًا جديدًا على الدفعة، فلا يُعاد فتح إصدار سابق."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "workshop-screen",
+  "menu": "jakh_manufacturing.menu_screen",
+  "article": "workshop-screen",
+  "person": "production_operator",
+  "tasks": [
+   "workshop-work"
+  ],
+  "related": [
+   "workshop-checks",
+   "tools",
+   "stoppages",
+   "cutting-plans"
+  ],
+  "purpose": [
+   "The screen for the person at the machine. It shows only the work of one work centre, with large buttons for a phone or tablet.",
+   "شاشة من يعمل على الآلة. تعرض عمل مركز عمل واحد فقط، بأزرار كبيرة تناسب الهاتف أو الجهاز اللوحي."
+  ],
+  "when": [
+   "All day, from the first job to the last.",
+   "طوال اليوم من أول عمل إلى آخره."
+  ],
+  "setup": [
+   [
+    "Give every operator an own sign-in. Hours and checks are recorded under that name.",
+    "أعطِ كل مشغّل حساب دخول خاصًا به، فالساعات والفحوص تُسجل باسمه."
+   ],
+   [
+    "Print the labels of work centres, orders and tools, and fix them where the work is done.",
+    "اطبع ملصقات مراكز العمل والأوامر والأدوات وثبّتها في مكان العمل."
+   ],
+   [
+    "For scanning with the camera, the address of your ERP must start with https.",
+    "للمسح بالكاميرا يجب أن يبدأ عنوان النظام بـ https."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose your work",
+     "اختر عملك"
+    ],
+    "steps": [
+     [
+      "css:.jakh-workshop-centre select",
+      "Choose your work centre here, or scan its label.",
+      "اختر مركز عملك هنا أو امسح ملصقه."
+     ],
+     [
+      "css:.jakh-workshop-scan input",
+      "Or scan the label of the order here.",
+      "أو امسح ملصق الأمر هنا."
+     ],
+     [
+      "css:.jakh-workshop-row",
+      "Press the job at the top. A green label means that it is running.",
+      "اضغط العمل في الأعلى. والعلامة الخضراء تعني أنه جارٍ."
+     ],
+     [
+      "css:.jakh-workshop-head .btn-outline-danger",
+      "Press {} when the machine stands still.",
+      "اضغط {} عندما تتوقف الآلة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Do the job",
+     "نفّذ العمل"
+    ],
+    "click": [
+     "css:.jakh-workshop-row"
+    ],
+    "steps": [
+     [
+      "css:.jakh-workshop-facts",
+      "Compare order, project and lot with the paper on the job.",
+      "قارن الأمر والمشروع والدفعة بالورقة المرافقة للعمل."
+     ],
+     [
+      "css:.jakh-workshop-tool select",
+      "Choose the mould or tool that you use.",
+      "اختر القالب أو الأداة التي تستخدمها."
+     ],
+     [
+      "css:.jakh-workshop-buttons .btn-success, .jakh-workshop-buttons .btn-warning",
+      "Press {} when you begin, and again after a break.",
+      "اضغط {} عند البدء ومرة أخرى بعد الاستراحة."
+     ],
+     [
+      "css:.jakh-workshop-buttons .btn-primary",
+      "Press {} when all units are ready.",
+      "اضغط {} عندما تصبح كل الوحدات جاهزة."
+     ],
+     [
+      "css:.jakh-workshop-material",
+      "Read here which material you need and whether it is in stock.",
+      "اقرأ هنا المواد التي تحتاجها وهل هي متوفرة."
+     ]
+    ]
+   }
+  ],
+  "clip": {
+   "title": [
+    "Start a job and see its details",
+    "ابدأ عملًا واطّلع على تفاصيله"
+   ],
+   "steps": [
+    [
+     [
+      "choose",
+      "css:.jakh-workshop-centre select",
+      "2"
+     ]
+    ],
+    [
+     [
+      "choose",
+      "css:.jakh-workshop-centre select",
+      "0"
+     ]
+    ],
+    [
+     [
+      "click",
+      "css:.jakh-workshop-row"
+     ]
+    ],
+    [
+     [
+      "wait",
+      "1.500"
+     ]
+    ]
+   ],
+   "captions": [
+    [
+     "Choose the work centre. The list changes at once.",
+     "اختر مركز العمل، فتتغير القائمة فورًا."
+    ],
+    [
+     "Go to the machine where you work now.",
+     "انتقل إلى الآلة التي تعمل عليها الآن."
+    ],
+    [
+     "Press the job at the top.",
+     "اضغط العمل في الأعلى."
+    ],
+    [
+     "Check the order, choose the tool and press the green button.",
+     "راجع الأمر واختر الأداة ثم اضغط الزر الأخضر."
+    ]
+   ]
+  },
+  "example": [
+   "Sunil works at the welding bay on five pedestrian gates. The operator scans the order, chooses jig J-01 and starts. After welding, the two diagonals differ by 2 mm. The limit is 3 mm, so the check is in order and the job can be finished.",
+   "يعمل Sunil في قسم اللحام على خمس بوابات مشاة. يمسح المشغّل ملصق الأمر ويختار المثبت J-01 ويبدأ. بعد اللحام يختلف القطران بمقدار 2 مم. الحد هو 3 مم، فالفحص سليم ويمكن إنهاء العمل."
+  ],
+  "after": [
+   "Your time, the tool use and the finished quantity are recorded. The next step appears at its own work centre.",
+   "يُسجل وقتك واستخدام الأداة والكمية المنتهية، وتظهر الخطوة التالية في مركز عملها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The button to finish is grey",
+     "زر الإنهاء رمادي"
+    ],
+    [
+     "A check is still open, or the job was not started. Answer the check first.",
+     "ما زال هناك فحص مفتوح أو لم يبدأ العمل. أجب عن الفحص أولًا."
+    ]
+   ],
+   [
+    [
+     "The work centre is stopped",
+     "مركز العمل متوقف"
+    ],
+    [
+     "Somebody reported a stop. When the machine works again, end the stop on {menu:jakh_manufacturing.menu_stoppages}.",
+     "أبلغ أحدهم عن توقف. عندما تعود الآلة إلى العمل أنهِ التوقف في {menu:jakh_manufacturing.menu_stoppages}."
+    ]
+   ],
+   [
+    [
+     "You forgot to press Pause",
+     "نسيت الضغط على إيقاف مؤقت"
+    ],
+    [
+     "Tell the production manager. The time can be corrected on the manufacturing order.",
+     "أبلغ مدير الإنتاج، فيمكن تصحيح الوقت في أمر التصنيع."
+    ]
+   ],
+   [
+    [
+     "The camera does not open",
+     "الكاميرا لا تفتح"
+    ],
+    [
+     "Allow the camera in the browser, or type the order number and press Enter.",
+     "اسمح بالكاميرا في المتصفح، أو اكتب رقم الأمر واضغط Enter."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Work centre",
+     "مركز العمل"
+    ],
+    [
+     "A machine or work place with its own list of jobs.",
+     "آلة أو مكان عمل له قائمة أعمال خاصة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "standard-designs",
+  "menu": "jakh_manufacturing.menu_designs",
+  "article": "workshop-methods",
+  "person": "production_manager",
+  "related": [
+   "mrp-boms",
+   "releases",
+   "mrp-orders"
+  ],
+  "purpose": [
+   "Products that the workshop makes again and again. Each design is approved once and then used for every order.",
+   "المنتجات التي تصنعها الورشة مرارًا. يُعتمد كل تصميم مرة واحدة ثم يُستخدم لكل أمر."
+  ],
+  "when": [
+   "When a product is made for more than one customer or project, such as kerbs and gates.",
+   "عندما يُصنع المنتج لأكثر من عميل أو مشروع، مثل البردورات والبوابات."
+  ],
+  "setup": [
+   [
+    "The product exists, is kept in stock and is tracked by lot.",
+    "أن يكون المنتج موجودًا ويُحفظ في المخزون ويُتتبع بالدفعات."
+   ],
+   [
+    "Work centres exist for each work step.",
+    "أن توجد مراكز عمل لكل خطوة."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See all standard products",
+     "اطلع على كل المنتجات القياسية"
+    ],
+    "steps": [
+     [
+      "column:jakh_method",
+      "{} says whether a product is made on order or kept in stock.",
+      "يبين {} هل يُصنع المنتج عند الطلب أم يُحفظ في المخزون."
+     ],
+     [
+      "column:jakh_minimum",
+      "{} is the stock level that opens a new order.",
+      "{} هو مستوى المخزون الذي يفتح أمرًا جديدًا."
+     ],
+     [
+      "column:design_state",
+      "{} must be approved before anybody can produce it.",
+      "يجب أن يكون {} معتمدًا قبل أن يُنتج."
+     ],
+     [
+      "row:0",
+      "Press a row to open the design.",
+      "اضغط سطرًا لفتح التصميم."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read or change a design",
+     "اقرأ تصميمًا أو غيّره"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "KERB-R1"
+     ]
+    ],
+    "steps": [
+     [
+      "button:action_change_design",
+      "Press {} before you edit an approved design.",
+      "اضغط {} قبل تعديل تصميم معتمد."
+     ],
+     [
+      "field:design_reference",
+      "{} names the document the product is made to.",
+      "يذكر {} المستند الذي يُصنع المنتج وفقه."
+     ],
+     [
+      "field:jakh_maximum",
+      "The two stock levels can change at any time, without a new approval.",
+      "يمكن تغيير مستويي المخزون في أي وقت بدون اعتماد جديد."
+     ],
+     [
+      "tab:components",
+      "{} lists the material for one unit.",
+      "تعرض {} مواد الوحدة الواحدة."
+     ],
+     [
+      "tab:operations",
+      "{} lists the work steps and their minutes.",
+      "تعرض {} خطوات العمل ودقائقها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Kerbs are kept in stock. When only 20 are left, an order opens for as many as are needed to reach 60. Gates are made to order: a confirmed sales order for 3 gates opens an order for 3.",
+   "تُحفظ البردورات في المخزون. عندما يبقى 20 فقط يُفتح أمر بالعدد اللازم للوصول إلى 60. أما البوابات فتُصنع عند الطلب: أمر بيع مؤكد لثلاث بوابات يفتح أمرًا لثلاث."
+  ],
+  "after": [
+   "An approved design can be produced at once. Orders that are already open keep the design they started with.",
+   "يمكن إنتاج التصميم المعتمد فورًا. وتحتفظ الأوامر المفتوحة بالتصميم الذي بدأت به."
+  ],
+  "mistakes": [
+   [
+    [
+     "This standard design is approved or waits for approval",
+     "هذا التصميم القياسي معتمد أو ينتظر الاعتماد"
+    ],
+    [
+     "Press {button:action_change_design} first. After the change it needs approval again.",
+     "اضغط {button:action_change_design} أولًا. وبعد التغيير يحتاج إلى اعتماد جديد."
+    ]
+   ],
+   [
+    [
+     "Someone else approves this design",
+     "يعتمد هذا التصميم شخص آخر"
+    ],
+    [
+     "You submitted it. A technical engineer or another manager approves.",
+     "أنت من أرسله. يعتمده مهندس فني أو مدير آخر."
+    ]
+   ],
+   [
+    [
+     "The design belongs to one project only",
+     "التصميم يخص مشروعًا واحدًا فقط"
+    ],
+    [
+     "Do not add it here. Plan it as a fabrication release of that project.",
+     "لا تضفه هنا، بل خطط له كإذن تصنيع لذلك المشروع."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Make to order",
+     "التصنيع عند الطلب"
+    ],
+    [
+     "Production starts when somebody orders the product.",
+     "يبدأ الإنتاج عندما يطلب أحدهم المنتج."
+    ]
+   ],
+   [
+    [
+     "Make to stock",
+     "التصنيع للمخزون"
+    ],
+    [
+     "Production starts when the shelf runs low.",
+     "يبدأ الإنتاج عندما ينخفض المخزون."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "workshop-checks",
+  "menu": "jakh_manufacturing.menu_workshop_checks",
+  "article": "workshop-quality",
+  "person": "quality_hse",
+  "tasks": [
+   "inspect-batch"
+  ],
+  "related": [
+   "first-pass-rate",
+   "rework",
+   "concessions",
+   "workshop-screen"
+  ],
+  "purpose": [
+   "All quality checks of the workshop: during a work step and on finished goods.",
+   "كل فحوص الجودة في الورشة: أثناء خطوة العمل وعلى البضاعة المنتهية."
+  ],
+  "when": [
+   "Several times a day. A work step cannot be finished while its check is open.",
+   "عدة مرات في اليوم. فلا يمكن إنهاء خطوة عمل ما دام فحصها مفتوحًا."
+  ],
+  "setup": [
+   [
+    "A quality control point says which step or product is checked, by whom and with which questions.",
+    "تحدد نقطة فحص الجودة الخطوة أو المنتج المطلوب فحصه ومن يفحصه والأسئلة."
+   ],
+   [
+    "Measuring tools are registered with a valid calibration.",
+    "أن تكون أدوات القياس مسجلة بمعايرة سارية."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what waits for you",
+     "اعرف ما ينتظرك"
+    ],
+    "steps": [
+     [
+      "filter:0",
+      "The list opens with the checks that wait. Remove this filter to see finished checks.",
+      "تفتح القائمة بالفحوص المنتظرة. أزل هذا المرشح لرؤية الفحوص المنتهية."
+     ],
+     [
+      "row:0",
+      "Press a check to open it.",
+      "اضغط فحصًا لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Answer the check",
+     "أجب عن الفحص"
+    ],
+    "domain": [
+     [
+      "stage",
+      "in",
+      [
+       "operation",
+       "finished"
+      ]
+     ],
+     [
+      "state",
+      "=",
+      "waiting"
+     ]
+    ],
+    "steps": [
+     [
+      "field:product_id",
+      "{} is what you check. Read what the control point asks for.",
+      "{} هو ما تفحصه. اقرأ ما تطلبه نقطة الفحص."
+     ],
+     [
+      "css:.o_field_widget[name=line_ids]",
+      "Answer every question. Enter the measured value where one is asked for.",
+      "أجب عن كل سؤال، وأدخل القيمة المقيسة حيث تُطلب."
+     ],
+     [
+      "field:rejected_quantity",
+      "Enter how many units failed in {}.",
+      "أدخل عدد الوحدات المرفوضة في {}."
+     ],
+     [
+      "button:action_complete",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Before concrete is poured, the cover to the mesh must be at least 25 mm. The inspector measures 22 mm with calliper CAL-0147 and fails the check. The spacers are corrected, the second check shows 27 mm and passes. The first-time pass rate counts the first result only.",
+   "قبل صب الخرسانة يجب ألا يقل الغطاء فوق الشبك عن 25 مم. يقيس المفتش 22 مم بالقدمة CAL-0147 فيفشل الفحص. تُصحح المباعدات، ويُظهر الفحص الثاني 27 مم فينجح. وتحتسب نسبة النجاح من أول مرة النتيجة الأولى فقط."
+  ],
+  "after": [
+   "A passed check frees the work step. A failed check keeps the units on hold until somebody decides: repair, accept as it is, or scrap.",
+   "يحرر الفحص الناجح خطوة العمل. ويُبقي الفحص الفاشل الوحدات محجوزة حتى يُتخذ القرار: إصلاح أو قبول كما هي أو إتلاف."
+  ],
+  "mistakes": [
+   [
+    [
+     "Describe what was corrected",
+     "صف ما تم تصحيحه"
+    ],
+    [
+     "The last check of this step failed. Write what was repaired in {field:correction} before you complete the new check.",
+     "فشل آخر فحص لهذه الخطوة. اكتب ما أُصلح في {field:correction} قبل إكمال الفحص الجديد."
+    ]
+   ],
+   [
+    [
+     "The measuring tool cannot be chosen",
+     "لا يمكن اختيار أداة القياس"
+    ],
+    [
+     "Its calibration has expired. Use another tool, or record the new certificate first.",
+     "انتهت معايرتها. استخدم أداة أخرى أو سجّل الشهادة الجديدة أولًا."
+    ]
+   ],
+   [
+    [
+     "No check opens for a step",
+     "لا يُفتح فحص لخطوة"
+    ],
+    [
+     "No control point covers this step. Ask quality to add one.",
+     "لا توجد نقطة فحص تغطي هذه الخطوة. اطلب من الجودة إضافتها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "sub-assemblies",
+  "menu": "jakh_manufacturing.menu_parts",
+  "article": "fabrication",
+  "person": "production_manager",
+  "related": [
+   "releases",
+   "mrp-boms",
+   "rework"
+  ],
+  "purpose": [
+   "Parts that a batch makes for itself before the final unit, such as a gate post with its hinges.",
+   "أجزاء تصنعها الدفعة لنفسها قبل الوحدة النهائية، مثل عمود بوابة مع مفصلاته."
+  ],
+  "when": [
+   "When a unit waits for a part that your own workshop makes.",
+   "عندما تنتظر وحدة جزءًا تصنعه ورشتك."
+  ],
+  "setup": [
+   [
+    "Make a bill of materials for the part.",
+    "أنشئ قائمة مواد للجزء."
+   ],
+   [
+    "On the bill of materials of the final unit, choose that recipe in the column Made in the batch from.",
+    "في قائمة مواد الوحدة النهائية اختر تلك الوصفة في عمود يُصنع في الدفعة من."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See which parts are ready",
+     "اعرف الأجزاء الجاهزة"
+    ],
+    "steps": [
+     [
+      "column:quantity",
+      "{} is what the batch needs.",
+      "{} هو ما تحتاجه الدفعة."
+     ],
+     [
+      "column:done",
+      "{} is what is finished.",
+      "{} هو ما انتهى."
+     ],
+     [
+      "row:0",
+      "Press the row to open the part.",
+      "اضغط السطر لفتح الجزء."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Check the components of a part",
+     "افحص مكونات الجزء"
+    ],
+    "domain": [],
+    "steps": [
+     [
+      "field:production_id",
+      "{} is the order that makes the part.",
+      "{} هو الأمر الذي يصنع الجزء."
+     ],
+     [
+      "field:check_reference",
+      "Quality enters the number of the inspection in {}.",
+      "تُدخل الجودة رقم الفحص في {}."
+     ]
+    ],
+    "tip": [
+     "Work on the part can start after its components were inspected.",
+     "يمكن بدء العمل على الجزء بعد فحص مكوناته."
+    ]
+   }
+  ],
+  "example": [
+   "Batch GF-A makes 4 gate frames. Each frame needs one welded post with hinges, recipe POST-R1. So the batch makes 4 posts first, on their own order.",
+   "تصنع الدفعة GF-A أربعة إطارات بوابات. ويحتاج كل إطار إلى عمود ملحوم بمفصلاته حسب الوصفة POST-R1. لذلك تصنع الدفعة 4 أعمدة أولًا بأمر خاص."
+  ],
+  "mistakes": [
+   [
+    [
+     "The part has no order",
+     "لا يوجد أمر للجزء"
+    ],
+    [
+     "Open the batch and press Start missing sub-assemblies.",
+     "افتح الدفعة واضغط بدء التجميعات الفرعية الناقصة."
+    ]
+   ],
+   [
+    [
+     "You cannot add a part here",
+     "لا يمكنك إضافة جزء هنا"
+    ],
+    [
+     "Parts follow the approved recipe. Change the recipe through a change request on the batch.",
+     "تتبع الأجزاء الوصفة المعتمدة. غيّر الوصفة عبر طلب تغيير على الدفعة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "rework",
+  "menu": "jakh_manufacturing.menu_reworks",
+  "article": "fabrication-losses",
+  "person": "production_manager",
+  "tasks": [
+   "failed-unit"
+  ],
+  "related": [
+   "workshop-checks",
+   "concessions",
+   "repair-losses"
+  ],
+  "purpose": [
+   "Repairs of units that quality sent back. Each repair has a method, a second approver, its own order and a new inspection.",
+   "إصلاحات الوحدات التي أعادتها الجودة. لكل إصلاح طريقة ومعتمِد ثانٍ وأمر خاص وفحص جديد."
+  ],
+  "when": [
+   "When an inspector decides that a unit can be repaired.",
+   "عندما يقرر المفتش أن الوحدة قابلة للإصلاح."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See open repairs",
+     "اطلع على الإصلاحات المفتوحة"
+    ],
+    "steps": [
+     [
+      "column:defect",
+      "{} says what is wrong.",
+      "يوضح {} المشكلة."
+     ],
+     [
+      "column:state",
+      "{} shows whether a manager has decided.",
+      "يبين {} هل اتخذ المدير قراره."
+     ],
+     [
+      "row:0",
+      "Press a row to open the repair.",
+      "اضغط سطرًا لفتح الإصلاح."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read or prepare one repair",
+     "اقرأ إصلاحًا أو جهّزه"
+    ],
+    "domain": [],
+    "steps": [
+     [
+      "field:lot_id",
+      "{} is the lot that comes back.",
+      "{} هي الدفعة العائدة."
+     ],
+     [
+      "field:method",
+      "{} is what the approver agrees to. Name the document.",
+      "{} هي ما يوافق عليه المعتمِد. اذكر المستند."
+     ],
+     [
+      "tab:steps",
+      "List in {} what is done, where and for how long.",
+      "اذكر في {} ما يُنجز وأين وكم يستغرق."
+     ],
+     [
+      "tab:materials",
+      "List extra materials in {}.",
+      "اذكر المواد الإضافية في {}."
+     ],
+     [
+      "field:done",
+      "{} is turned on by the workshop. Quality then inspects again.",
+      "تُفعّل الورشة {}، ثم تفحص الجودة من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Panel WP-D-02 has honeycombing at a lifting insert. The repair method MS-REP-04 says: cut back and fill, 60 minutes at Finishing and crane, with repair mortar. The hours and mortar are counted as rework cost. The panel itself does not become more expensive.",
+   "في اللوح WP-D-02 تعشيش عند قطعة رفع. تنص طريقة الإصلاح MS-REP-04 على القطع والتعبئة لمدة 60 دقيقة في مركز Finishing and crane مع مونة إصلاح. تُحتسب الساعات والمونة كتكلفة إعادة عمل، ولا ترتفع قيمة اللوح نفسه."
+  ],
+  "after": [
+   "The lot returns to the inspector, who measures it again. Finance later decides who bears the cost.",
+   "تعود الدفعة إلى المفتش ليقيسها من جديد، ثم تقرر المالية من يتحمل التكلفة."
+  ],
+  "mistakes": [
+   [
+    [
+     "No lot can be chosen",
+     "لا يمكن اختيار دفعة"
+    ],
+    [
+     "Only a lot that an inspector sent to rework can be repaired here. Record that decision on the batch first.",
+     "لا تُصلح هنا إلا دفعة أرسلها المفتش لإعادة العمل. سجّل ذلك القرار في الدفعة أولًا."
+    ]
+   ],
+   [
+    [
+     "A different manager must decide",
+     "يجب أن يقرر مدير آخر"
+    ],
+    [
+     "The person who asks cannot approve. Ask a second manager.",
+     "لا يعتمد مقدم الطلب طلبه. اطلب من مدير ثانٍ."
+    ]
+   ],
+   [
+    [
+     "The rework cannot be cancelled",
+     "لا يمكن إلغاء إعادة العمل"
+    ],
+    [
+     "Work was already recorded. Finish it and inspect the lot again.",
+     "سُجل عمل بالفعل. أنهِه ثم افحص الدفعة من جديد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "concessions",
+  "menu": "jakh_manufacturing.menu_concessions",
+  "article": "workshop-quality",
+  "person": "production_manager",
+  "tasks": [
+   "failed-unit"
+  ],
+  "related": [
+   "workshop-checks",
+   "rework",
+   "scrap-records"
+  ],
+  "purpose": [
+   "Requests to use a unit although it differs a little from the drawing. An engineer decides.",
+   "طلبات استخدام وحدة رغم اختلافها قليلًا عن المخطط. ويقرر المهندس."
+  ],
+  "when": [
+   "When a repair makes no sense and the difference does no harm.",
+   "عندما لا يفيد الإصلاح ولا يضر الاختلاف."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the requests",
+     "اطلع على الطلبات"
+    ],
+    "steps": [
+     [
+      "column:deviation",
+      "Read here in one line what the problem is.",
+      "اقرأ هنا المشكلة في سطر واحد."
+     ],
+     [
+      "column:state",
+      "{} shows whether the engineer has decided.",
+      "يبين {} هل اتخذ المهندس قراره."
+     ],
+     [
+      "row:0",
+      "Press a row to open the request.",
+      "اضغط سطرًا لفتح الطلب."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Describe the difference",
+     "صف الاختلاف"
+    ],
+    "domain": [],
+    "steps": [
+     [
+      "field:deviation",
+      "Write in {} what the drawing asks and what you measured.",
+      "اكتب في {} ما يطلبه المخطط وما قسته."
+     ],
+     [
+      "field:reason",
+      "Write in {} why the unit is still safe.",
+      "اكتب في {} سبب بقاء الوحدة آمنة."
+     ],
+     [
+      "field:condition",
+      "The engineer can write {}, for example a place where the unit may be used.",
+      "يمكن للمهندس إضافة {}، مثل مكان محدد لاستخدام الوحدة."
+     ],
+     [
+      "field:evidence_ids",
+      "Add calculations or photos in {}.",
+      "أضف الحسابات أو الصور في {}."
+     ]
+    ],
+    "tip": [
+     "Start a new request from the batch: open it and press Accept as it is.",
+     "قدّم طلبًا جديدًا من الدفعة نفسها: افتحها واضغط قبول كما هي."
+    ]
+   }
+  ],
+  "example": [
+   "Four panels of batch WP-C are 146 mm thick. The drawing allows at least 147 mm. They stand between two columns and carry no load, so the production manager asks to accept them as they are.",
+   "سماكة أربعة ألواح من الدفعة WP-C هي 146 مم، والمخطط يسمح بـ 147 مم على الأقل. تقف الألواح بين عمودين ولا تحمل أي حمل، لذلك يطلب مدير الإنتاج قبولها كما هي."
+  ],
+  "after": [
+   "When the request is accepted, the inspector can pass the lot. A later repair needs a new decision.",
+   "عند قبول الطلب يستطيع المفتش تمرير الدفعة. ويحتاج أي إصلاح لاحق إلى قرار جديد."
+  ],
+  "mistakes": [
+   [
+    [
+     "Someone else decides this",
+     "يقرر هذا شخص آخر"
+    ],
+    [
+     "You asked for it yourself. A technical engineer or another manager decides.",
+     "أنت من قدّم الطلب. يقرر مهندس فني أو مدير آخر."
+    ]
+   ],
+   [
+    [
+     "The lot is not in the list",
+     "الدفعة ليست في القائمة"
+    ],
+    [
+     "It already has a final quality decision, or it belongs to another batch.",
+     "لها قرار جودة نهائي، أو هي من دفعة تصنيع أخرى."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "lot-numbers",
+  "menu": "jakh_manufacturing.menu_relabels",
+  "article": "fabrication-lots",
+  "person": "quality_hse",
+  "related": [
+   "releases",
+   "workshop-checks",
+   "mrp-lots"
+  ],
+  "purpose": [
+   "Splits a lot into several, or joins several into one, before quality judges them.",
+   "تقسّم دفعة إلى عدة دفعات أو تضم عدة دفعات في واحدة، قبل أن تحكم عليها الجودة."
+  ],
+  "when": [
+   "When one unit of a lot is damaged and the others are good.",
+   "عندما تتلف وحدة واحدة من الدفعة وتكون البقية سليمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a change or start one",
+     "اعثر على تغيير أو ابدأه"
+    ],
+    "steps": [
+     [
+      "column:reason",
+      "{} says why the numbers changed.",
+      "يوضح {} سبب تغيير الأرقام."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط سطرًا لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read one change",
+     "اقرأ تغييرًا"
+    ],
+    "domain": [],
+    "steps": [
+     [
+      "field:lot_id",
+      "{} is the old lot.",
+      "{} هي الدفعة القديمة."
+     ],
+     [
+      "field:line_ids",
+      "These are the new numbers, with their units.",
+      "هذه هي الأرقام الجديدة مع وحداتها."
+     ],
+     [
+      "field:reference",
+      "{} says where the new labels were recorded.",
+      "يبين {} أين سُجلت الملصقات الجديدة."
+     ],
+     [
+      "field:reason",
+      "{} explains the change to the next reader.",
+      "يشرح {} التغيير لمن يقرأ لاحقًا."
+     ]
+    ],
+    "tip": [
+     "Start a new split from the batch: open it and press Split or join lots.",
+     "ابدأ تقسيمًا جديدًا من الدفعة نفسها: افتحها واضغط تقسيم الدفعات أو ضمها."
+    ]
+   }
+  ],
+  "example": [
+   "Batch WP-D made 4 panels in one lot. One panel has honeycombing. The inspector splits it off as WP-D-02, with 1 unit. The other three can pass, and only WP-D-02 goes to repair.",
+   "صنعت الدفعة WP-D أربعة ألواح برقم دفعة واحد. في لوح منها تعشيش. يفصله المفتش برقم WP-D-02 بوحدة واحدة. فتجتاز الثلاثة الباقية، ويذهب WP-D-02 وحده للإصلاح."
+  ],
+  "after": [
+   "Each new lot is measured and judged on its own. Print new labels and fix them on the units.",
+   "تُقاس كل دفعة جديدة ويُحكم عليها وحدها. اطبع ملصقات جديدة وثبّتها على الوحدات."
+  ],
+  "mistakes": [
+   [
+    [
+     "Every lot already has a decision",
+     "لكل دفعة قرار بالفعل"
+    ],
+    [
+     "Split a lot before it is judged. After the decision it keeps its number.",
+     "قسّم الدفعة قبل الحكم عليها. فبعد القرار تحتفظ برقمها."
+    ]
+   ],
+   [
+    [
+     "The lot number is already used",
+     "رقم الدفعة مستخدم"
+    ],
+    [
+     "Choose a number that no other lot of this product has.",
+     "اختر رقمًا لا تحمله دفعة أخرى من هذا المنتج."
+    ]
+   ],
+   [
+    [
+     "The quantities do not fit",
+     "الكميات غير متوافقة"
+    ],
+    [
+     "The new lots together cannot be more than the old lot. Units that you do not list keep the old number.",
+     "لا يزيد مجموع الدفعات الجديدة على القديمة. وتحتفظ الوحدات غير المذكورة بالرقم القديم."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "reversed-production",
+  "menu": "jakh_manufacturing.menu_reversals",
+  "article": "fabrication-losses",
+  "person": "production_manager",
+  "related": [
+   "releases",
+   "repair-losses",
+   "mrp-unbuild"
+  ],
+  "purpose": [
+   "Takes back an order that was finished wrongly. The units leave stock and their components return.",
+   "تعكس أمرًا أُنهي بالخطأ، فتخرج الوحدات من المخزون وتعود مكوناتها."
+  ],
+  "when": [
+   "When an order was entered by mistake, or units were taken apart and every component can be used again.",
+   "عند إدخال أمر بالخطأ، أو تفكيك الوحدات مع إمكانية استخدام كل المكونات من جديد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what was reversed",
+     "اطلع على ما جرى عكسه"
+    ],
+    "steps": [
+     [
+      "column:reason",
+      "{} says why.",
+      "يوضح {} السبب."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط سطرًا لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read one reversal",
+     "اقرأ عملية عكس"
+    ],
+    "domain": [],
+    "steps": [
+     [
+      "field:production_id",
+      "{} is the order that was taken back.",
+      "{} هو الأمر الذي عُكس."
+     ],
+     [
+      "field:note",
+      "{} tells what happened.",
+      "يذكر {} ما جرى."
+     ],
+     [
+      "field:charge",
+      "Hours cannot come back. {} says who bears them.",
+      "الساعات لا تعود. ويبين {} من يتحملها."
+     ],
+     [
+      "field:new_order_id",
+      "{} makes the units again.",
+      "{} يصنع الوحدات من جديد."
+     ]
+    ],
+    "tip": [
+     "Start a reversal from the batch: open it and press Reverse production.",
+     "ابدأ العكس من الدفعة نفسها: افتحها واضغط عكس الإنتاج."
+    ]
+   }
+  ],
+  "example": [
+   "Two copings of batch CP-C had their dowels on the wrong side. They were taken apart: concrete and dowels went back to stock, and AED 30.00 for the lost time was borne by the company. Order JSD/MO/00011 makes two new copings.",
+   "كانت الأوتاد في قطعتي تتويج من الدفعة CP-C على الجانب الخاطئ. فُككتا وعادت الخرسانة والأوتاد إلى المخزون، وتحملت الشركة 30.00 درهمًا عن الوقت الضائع. ويصنع الأمر JSD/MO/00011 قطعتين جديدتين."
+  ],
+  "mistakes": [
+   [
+    [
+     "No completed order can be reversed",
+     "لا يوجد أمر منته يمكن عكسه"
+    ],
+    [
+     "Its units already have a final decision. Reject or scrap them instead.",
+     "لوحداته قرار نهائي. ارفضها أو أتلفها بدلًا من ذلك."
+    ]
+   ],
+   [
+    [
+     "Every unit must still be in the workshop",
+     "يجب أن تكون كل الوحدات في الورشة"
+    ],
+    [
+     "Bring units back first, or use a scrap record for those that are gone.",
+     "أعد الوحدات أولًا، أو استخدم سجل إتلاف لما ذهب منها."
+    ]
+   ],
+   [
+    [
+     "The components are damaged",
+     "المكونات تالفة"
+    ],
+    [
+     "Do not reverse. Reject the unit and record scrap, so that stock stays true.",
+     "لا تعكس الأمر. ارفض الوحدة وسجّل إتلافًا ليبقى المخزون صحيحًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "shared-stock",
+  "menu": "jakh_manufacturing.menu_transfers",
+  "article": "fabrication-lots",
+  "person": "production_manager",
+  "related": [
+   "releases",
+   "revisions",
+   "project-cost-check"
+  ],
+  "purpose": [
+   "Lets a batch use finished units or bought components of another batch.",
+   "تتيح لدفعة استخدام وحدات منتهية أو مكونات مشتراة تخص دفعة أخرى."
+  ],
+  "when": [
+   "When one project needs units sooner than another project that already has them.",
+   "عندما يحتاج مشروع إلى وحدات أبكر من مشروع آخر يملكها."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what was shared",
+     "اطلع على ما تمت مشاركته"
+    ],
+    "steps": [
+     [
+      "column:release_id",
+      "{} receives the goods.",
+      "{} تستلم البضاعة."
+     ],
+     [
+      "column:source_id",
+      "{} gives them.",
+      "{} تعطيها."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط سطرًا لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read one transfer",
+     "اقرأ عملية مشاركة"
+    ],
+    "domain": [],
+    "steps": [
+     [
+      "field:lot_id",
+      "{} is the lot that moves.",
+      "{} هي الدفعة المنقولة."
+     ],
+     [
+      "field:reason",
+      "{} is what the approver reads first.",
+      "{} هو أول ما يقرؤه المعتمِد."
+     ],
+     [
+      "field:check_reference",
+      "Quality enters the number of the inspection on arrival in {} and confirms it.",
+      "تُدخل الجودة رقم فحص الوصول في {} ثم تؤكده."
+     ]
+    ],
+    "tip": [
+     "Ask from the batch that needs the goods: open it and press Use stock of another batch.",
+     "قدّم الطلب من الدفعة المحتاجة: افتحها واضغط استخدام مخزون دفعة أخرى."
+    ]
+   }
+  ],
+  "example": [
+   "The south boundary is ahead of the plan. Batch CP-C takes 2 finished copings from batch CP-B. CP-B then needs an approved replacement for them. The project that installs the copings pays.",
+   "الحد الجنوبي متقدم على الخطة. تأخذ الدفعة CP-C قطعتي تتويج منتهيتين من الدفعة CP-B. وتحتاج CP-B بعدها إلى بديل معتمد. والمشروع الذي يركبهما هو من يدفع."
+  ],
+  "mistakes": [
+   [
+    [
+     "Only units that passed inspection can be shared",
+     "لا تُشارك إلا الوحدات التي اجتازت الفحص"
+    ],
+    [
+     "The other batch must be released first.",
+     "يجب الإفراج عن الدفعة الأخرى أولًا."
+    ]
+   ],
+   [
+    [
+     "The units were made to another size or recipe",
+     "صُنعت الوحدات بمقاس أو وصفة أخرى"
+    ],
+    [
+     "They do not fit this batch. Trade, size, specification and recipe must be the same.",
+     "لا تناسب هذه الدفعة. يجب أن تتطابق المهنة والمقاس والمواصفة والوصفة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "supplier-recalls",
+  "menu": "jakh_manufacturing.menu_notices",
+  "article": "fabrication-lots",
+  "person": "quality_hse",
+  "tasks": [
+   "supplier-recall"
+  ],
+  "related": [
+   "mrp-lots",
+   "releases",
+   "scrap-records"
+  ],
+  "purpose": [
+   "Stops material that a supplier recalled, and finds everything that was made from it in every project.",
+   "توقف المادة التي استدعاها المورد، وتجد كل ما صُنع منها في جميع المشاريع."
+  ],
+  "when": [
+   "At once, when a supplier warns you about a delivery.",
+   "فورًا عند تلقي تحذير من المورد بشأن توريد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See recalls",
+     "اطلع على الاستدعاءات"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} when a warning arrives.",
+      "اضغط {} عند وصول تحذير."
+     ],
+     [
+      "row:0",
+      "Press a row to follow an open recall.",
+      "اضغط سطرًا لمتابعة استدعاء مفتوح."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Follow an open recall",
+     "تابع استدعاء مفتوحًا"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "open"
+     ]
+    ],
+    "steps": [
+     [
+      "button:action_lots",
+      "Press {} to decide each lot: safe to use, or take out of use.",
+      "اضغط {} لاتخاذ قرار لكل دفعة: آمنة للاستخدام أو تُسحب."
+     ],
+     [
+      "button:action_find",
+      "Press {} to look for lots made in the meantime.",
+      "اضغط {} للبحث عن دفعات صُنعت في هذه الأثناء."
+     ],
+     [
+      "field:waiting",
+      "{} counts the lots without a decision.",
+      "يحسب {} الدفعات التي بلا قرار."
+     ],
+     [
+      "field:line_ids",
+      "The list shows where each lot is: in stock or on site.",
+      "تعرض القائمة مكان كل دفعة: في المخزون أو في الموقع."
+     ],
+     [
+      "field:conclusion",
+      "Write the {} before you close the recall.",
+      "اكتب {} قبل إغلاق الاستدعاء."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A supplier reports low bond strength for one lot of repair mortar, notice SR-0415. The mortar was used in the repair of panel WP-D-02. Both lots are held at once: the mortar in the store and the panel.",
+   "يبلغ مورد عن ضعف التصاق في دفعة من مونة الإصلاح بالإشعار SR-0415. استُخدمت المونة في إصلاح اللوح WP-D-02. تُحجز الدفعتان فورًا: المونة في المخزن واللوح."
+  ],
+  "after": [
+   "Held lots cannot be used, moved or delivered. When every lot has its decision, another manager closes the recall.",
+   "لا يمكن استخدام الدفعات المحجوزة أو نقلها أو تسليمها. وعندما يصدر قرار لكل دفعة يغلق مدير آخر الاستدعاء."
+  ],
+  "mistakes": [
+   [
+    [
+     "Another inspector must declare the lot safe",
+     "يجب أن يعلن مفتش آخر سلامة الدفعة"
+    ],
+    [
+     "The person who placed the hold cannot lift it. Ask a colleague in quality.",
+     "من وضع الحجز لا يرفعه. اطلب من زميل في الجودة."
+    ]
+   ],
+   [
+    [
+     "Lots still wait, but you do not see them",
+     "ما زالت دفعات تنتظر لكنك لا تراها"
+    ],
+    [
+     "They belong to projects that you may not open. Ask a manager who can.",
+     "تخص مشاريع لا يحق لك فتحها. اطلب من مدير يستطيع ذلك."
+    ]
+   ],
+   [
+    [
+     "A lot is still in stock at closing",
+     "ما زالت دفعة في المخزون عند الإغلاق"
+    ],
+    [
+     "Return it to the supplier or scrap it first.",
+     "أعدها إلى المورد أو أتلفها أولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "subcontractor-work",
+  "menu": "jakh_manufacturing.menu_custodies",
+  "article": "fabrication-lots",
+  "person": "storekeeper",
+  "tasks": [
+   "send-out-work"
+  ],
+  "related": [
+   "releases",
+   "scrap-records"
+  ],
+  "purpose": [
+   "Follows units and components that you send out for work, such as coating or galvanising, until they are back.",
+   "تتابع الوحدات والمكونات التي ترسلها لتنفيذ عمل خارجي، مثل الطلاء أو الجلفنة، حتى تعود."
+  ],
+  "when": [
+   "When goods leave for a subcontractor, when they return, and once a week to chase late ones.",
+   "عند خروج البضاعة إلى مقاول باطن وعند عودتها، ومرة في الأسبوع لمتابعة المتأخر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what is away",
+     "اعرف ما هو في الخارج"
+    ],
+    "steps": [
+     [
+      "column:due_on",
+      "A red line is past its date in {}.",
+      "السطر الأحمر تجاوز تاريخه في {}."
+     ],
+     [
+      "column:partner_id",
+      "{} is the company that has the goods.",
+      "{} هو الشركة التي لديها البضاعة."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط سطرًا لفتحه."
+     ]
+    ],
+    "width": 1950
+   },
+   {
+    "title": [
+     "Take goods back",
+     "استلم البضاعة العائدة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "out"
+     ]
+    ],
+    "steps": [
+     [
+      "field:away",
+      "{} shows how many are missing.",
+      "يعرض {} عدد ما لم يعد."
+     ],
+     [
+      "field:back_quantity",
+      "Enter how many arrived in {}.",
+      "أدخل عدد ما وصل في {}."
+     ],
+     [
+      "field:back_reference",
+      "Enter the number of the delivery note in {}.",
+      "أدخل رقم سند التسليم في {}."
+     ],
+     [
+      "button:action_receive",
+      "Press {}.",
+      "اضغط {}."
+     ],
+     [
+      "button:action_loss",
+      "If something will not come back, press {}.",
+      "إذا كان شيء لن يعود فاضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Three panels went to Blue Harbour Coatings with delivery note DN-COAT-07 for a protective coating. They were due back on 26 December. Two are back and one is still there, so the record is marked as late.",
+   "ذهبت ثلاثة ألواح إلى Blue Harbour Coatings بسند التسليم DN-COAT-07 لتطبيق طلاء واقٍ. كان موعد عودتها 26 ديسمبر. عاد اثنان وبقي واحد هناك، لذلك عُلّم السجل متأخرًا."
+  ],
+  "after": [
+   "The goods stay in your stock value all the time. The batch can be released only when everything is back or recorded as lost.",
+   "تبقى البضاعة ضمن قيمة مخزونك طوال الوقت. ولا يُفرج عن الدفعة إلا بعد عودة كل شيء أو تسجيله مفقودًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "Reserve the components first",
+     "احجز المكونات أولًا"
+    ],
+    [
+     "Components can be sent only when they are reserved for this batch.",
+     "لا تُرسل المكونات إلا إذا كانت محجوزة لهذه الدفعة."
+    ]
+   ],
+   [
+    [
+     "Record a new delivery note",
+     "سجّل سند تسليم جديدًا"
+    ],
+    [
+     "Each return needs its own number, even on the same day.",
+     "تحتاج كل عودة إلى رقم خاص حتى في اليوم نفسه."
+    ]
+   ],
+   [
+    [
+     "The subcontractor sent a bill",
+     "أرسل مقاول الباطن فاتورة"
+    ],
+    [
+     "This screen follows goods only. Pay the work through a purchase order.",
+     "تتابع هذه الشاشة البضاعة فقط. ادفع مقابل العمل عبر أمر شراء."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "workshop-capacity",
+  "menu": "jakh_manufacturing.menu_capacity",
+  "article": "fabrication-capacity",
+  "person": "production_manager",
+  "related": [
+   "stoppages",
+   "mrp-workcenters",
+   "releases"
+  ],
+  "purpose": [
+   "Compares the hours that are planned with the hours that each work centre has, for the next eight weeks.",
+   "تقارن الساعات المخططة بالساعات المتاحة لكل مركز عمل للأسابيع الثمانية القادمة."
+  ],
+  "when": [
+   "Before you promise a date, and every week when you plan.",
+   "قبل الوعد بتاريخ، وكل أسبوع عند التخطيط."
+  ],
+  "setup": [
+   [
+    "Each work centre needs its working hours. See {menu:mrp.menu_view_resource_search_mrp}.",
+    "يحتاج كل مركز عمل إلى ساعات عمله. انظر {menu:mrp.menu_view_resource_search_mrp}."
+   ],
+   [
+    "Plan the operations of each batch, or their hours stay without a place in the week.",
+    "خطط عمليات كل دفعة، وإلا بقيت ساعاتها بلا مكان في الأسبوع."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find the full weeks",
+     "اعثر على الأسابيع الممتلئة"
+    ],
+    "click": [
+     "css:.o_group_header"
+    ],
+    "steps": [
+     [
+      "css:.o_group_header .o_group_name",
+      "Press a work centre to see its weeks.",
+      "اضغط مركز عمل لرؤية أسابيعه."
+     ],
+     [
+      "column:available",
+      "{} is what the working hours allow.",
+      "{} هو ما تسمح به ساعات العمل."
+     ],
+     [
+      "column:planned",
+      "{} is what the plan asks for.",
+      "{} هو ما تطلبه الخطة."
+     ],
+     [
+      "column:load",
+      "Above 100 in {} means too much work for that week.",
+      "أكثر من 100 في {} يعني عملًا يفوق طاقة الأسبوع."
+     ],
+     [
+      "column:waiting",
+      "{} still need a place in the plan.",
+      "{} ما زالت تحتاج إلى مكان في الخطة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company the welding bay has 40 open hours a week and 6 hours 40 minutes without a place in the plan. They fit easily. If 50 hours were planned in one week, the load would be 125 % and the row would turn red.",
+   "لدى قسم اللحام في شركة العينة 40 ساعة متاحة في الأسبوع و6 ساعات و40 دقيقة بلا مكان في الخطة، وهي تتسع بسهولة. ولو خُططت 50 ساعة في أسبوع واحد لأصبحت النسبة 125% وتحول السطر إلى أحمر."
+  ],
+  "mistakes": [
+   [
+    [
+     "All loads are zero",
+     "كل النسب صفر"
+    ],
+    [
+     "Nothing is planned. Open the batch and press Plan operations.",
+     "لا يوجد شيء مخطط. افتح الدفعة واضغط تخطيط العمليات."
+    ]
+   ],
+   [
+    [
+     "The figures look old",
+     "تبدو الأرقام قديمة"
+    ],
+    [
+     "The screen is worked out when you open it. Open it again from the menu.",
+     "تُحسب الشاشة عند فتحها. افتحها من جديد من القائمة."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Load",
+     "نسبة التحميل"
+    ],
+    [
+     "Planned hours divided by open hours.",
+     "الساعات المخططة مقسومة على الساعات المتاحة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "first-pass-rate",
+  "menu": "jakh_manufacturing.menu_first_pass",
+  "article": "workshop-quality",
+  "person": "quality_hse",
+  "related": [
+   "workshop-checks",
+   "rework"
+  ],
+  "purpose": [
+   "Shows how much of the work passes its first check, week by week.",
+   "تعرض حصة العمل الذي يجتاز فحصه الأول أسبوعًا بعد أسبوع."
+  ],
+  "when": [
+   "Once a month, in the quality meeting.",
+   "مرة في الشهر في اجتماع الجودة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the chart",
+     "اقرأ الرسم"
+    ],
+    "steps": [
+     [
+      "css:.o_graph_renderer",
+      "Each bar is the average of one week. Higher is better.",
+      "كل عمود هو متوسط أسبوع. والأعلى أفضل."
+     ],
+     [
+      "view:pivot",
+      "Press {} to compare work centres and products.",
+      "اضغط {} لمقارنة مراكز العمل والمنتجات."
+     ],
+     [
+      "view:list",
+      "Press {} to see the single checks.",
+      "اضغط {} لرؤية الفحوص واحدًا واحدًا."
+     ]
+    ],
+    "height": 820
+   }
+  ],
+  "example": [
+   "In the sample company one casting check and one welding check failed the first time. Their repairs passed, but the rate stays below 100 because only the first try counts.",
+   "في شركة العينة فشل فحص صب وفحص لحام في المرة الأولى. نجح الإصلاح لاحقًا، لكن النسبة تبقى أقل من 100 لأن المحاولة الأولى وحدها تُحتسب."
+  ],
+  "after": [
+   "When one work centre stays low, start a corrective action for its most frequent fault.",
+   "عندما تبقى نسبة أحد المراكز منخفضة، ابدأ إجراءً تصحيحيًا لأكثر عيوبه تكرارًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "The chart is empty",
+     "الرسم فارغ"
+    ],
+    [
+     "No check was completed yet. Checks come from quality control points.",
+     "لم يكتمل أي فحص بعد. تأتي الفحوص من نقاط فحص الجودة."
+    ]
+   ],
+   [
+    [
+     "The rate went up after repairs",
+     "ارتفعت النسبة بعد الإصلاحات"
+    ],
+    [
+     "It cannot: checks after a repair are left out. Look for a change in the number of first checks.",
+     "لا يمكن ذلك، فالفحوص بعد الإصلاح مستبعدة. ابحث عن تغير في عدد الفحوص الأولى."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "stoppages",
+  "menu": "jakh_manufacturing.menu_stoppages",
+  "article": "fabrication-capacity",
+  "person": "production_manager",
+  "related": [
+   "workshop-capacity",
+   "workshop-screen",
+   "mrp-effectiveness"
+  ],
+  "purpose": [
+   "The record of machines and work places that stand still, why, and until when.",
+   "سجل الآلات وأماكن العمل المتوقفة وسبب التوقف وموعد انتهائه."
+  ],
+  "when": [
+   "As soon as a machine stops, and again when it works.",
+   "فور توقف آلة، ومرة أخرى عند عودتها للعمل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See stops",
+     "اطلع على التوقفات"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} to report a stop.",
+      "اضغط {} للإبلاغ عن توقف."
+     ],
+     [
+      "column:ended_on",
+      "An empty {} means that the machine still stands.",
+      "إذا كان {} فارغًا فالآلة ما زالت متوقفة."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط سطرًا لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Report a stop",
+     "أبلغ عن توقف"
+    ],
+    "new": true,
+    "steps": [
+     [
+      "field:workcenter_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:loss_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:note",
+      "Write {} in one sentence.",
+      "اكتب {} في جملة واحدة."
+     ],
+     [
+      "field:expected_end",
+      "Enter in {} when work can go on.",
+      "أدخل في {} الوقت المتوقع لاستئناف العمل."
+     ],
+     [
+      "save",
+      "Press {}. No work can start there until you end the stop.",
+      "اضغط {}. ولا يبدأ أي عمل هناك حتى تنهي التوقف."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The wire feeder of the welding machine jammed at 10:00. The stop ended at 13:00. Three hours are counted for the welding bay, and work planned in that time can be moved with one button.",
+   "تعطلت مغذية السلك في آلة اللحام الساعة 10:00 وانتهى التوقف الساعة 13:00. تُحتسب ثلاث ساعات لقسم اللحام، ويمكن نقل العمل المخطط خلالها بزر واحد."
+  ],
+  "after": [
+   "Batches with work in that time are listed on the record. Press {button:action_move} to plan them again.",
+   "تُدرج في السجل الدفعات التي لها عمل في ذلك الوقت. اضغط {button:action_move} لإعادة تخطيطها."
+  ],
+  "mistakes": [
+   [
+    [
+     "This work centre is already stopped",
+     "مركز العمل هذا متوقف بالفعل"
+    ],
+    [
+     "Open the running stop and move its expected end, instead of adding a second one.",
+     "افتح التوقف الجاري وغيّر موعد انتهائه بدلًا من إضافة توقف ثانٍ."
+    ]
+   ],
+   [
+    [
+     "No clear slot was found",
+     "لم يُعثر على وقت مناسب"
+    ],
+    [
+     "The machine has no free hours in the coming weeks. The old plan was kept. Look at {menu:jakh_manufacturing.menu_capacity}.",
+     "لا توجد ساعات حرة للآلة في الأسابيع القادمة، وبقيت الخطة السابقة. انظر {menu:jakh_manufacturing.menu_capacity}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-cost-check",
+  "menu": "jakh_manufacturing.menu_costs",
+  "article": "fabrication-cost",
+  "person": "cfo",
+  "related": [
+   "cost-corrections",
+   "repair-losses",
+   "releases"
+  ],
+  "purpose": [
+   "Compares the value of a batch in stock, in the accounts and on the project, and marks what does not agree.",
+   "تقارن قيمة الدفعة في المخزون والحسابات والمشروع، وتعلّم ما لا يتطابق."
+  ],
+  "when": [
+   "Before you close a month.",
+   "قبل إقفال الشهر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find rows that need you",
+     "اعثر على السطور التي تحتاجك"
+    ],
+    "steps": [
+     [
+      "column:kind",
+      "{} names the part of the cost.",
+      "يسمي {} جزء التكلفة."
+     ],
+     [
+      "column:stock_value",
+      "{} comes from the store.",
+      "يأتي {} من المخزن."
+     ],
+     [
+      "column:journal_value",
+      "{} comes from the accounts. The two should be equal.",
+      "يأتي {} من الحسابات. ويجب أن يتساويا."
+     ],
+     [
+      "column:difference",
+      "{} should be zero.",
+      "يجب أن يكون {} صفرًا."
+     ],
+     [
+      "column:status",
+      "{} says what to do next.",
+      "يبين {} الخطوة التالية."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Batch CP-A shows a difference. The dowels were ordered at AED 18.00 each and the supplier billed AED 21.00. The row says that a correction is needed.",
+   "تظهر الدفعة CP-A فرقًا. طُلبت الأوتاد بسعر 18.00 درهمًا للقطعة وأصدر المورد الفاتورة بسعر 21.00 درهمًا. ويبين السطر الحاجة إلى تصحيح."
+  ],
+  "after": [
+   "Rows to correct are posted on {menu:jakh_manufacturing.menu_adjustments}. Rows that wait for Finance are decided on {menu:jakh_manufacturing.menu_losses}.",
+   "تُرحّل السطور المطلوب تصحيحها في {menu:jakh_manufacturing.menu_adjustments}. ويُبت في السطور المنتظرة للمالية في {menu:jakh_manufacturing.menu_losses}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The status is Check the setup",
+     "الحالة: راجع الإعداد"
+    ],
+    [
+     "Labour or unfinished work does not agree. The ERP never posts this by itself. Look at the accounts of the work centre and the product category with your accountant.",
+     "لا يتطابق العمل أو الإنتاج غير المنتهي. لا يرحّل النظام ذلك تلقائيًا. راجع مع محاسبك حسابات مركز العمل وفئة المنتج."
+    ]
+   ],
+   [
+    [
+     "The project shows no cost yet",
+     "لا تظهر تكلفة على المشروع بعد"
+    ],
+    [
+     "That is right until units are issued to site.",
+     "هذا صحيح حتى تُصرف الوحدات إلى الموقع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "repair-losses",
+  "menu": "jakh_manufacturing.menu_losses",
+  "article": "fabrication-losses",
+  "person": "cfo",
+  "related": [
+   "rework",
+   "reversed-production",
+   "project-cost-check"
+  ],
+  "purpose": [
+   "Costs of repairs and reversals that made nothing new. Finance decides whether the project or the company bears them.",
+   "تكاليف الإصلاح والعكس التي لم تنتج شيئًا جديدًا. وتقرر المالية هل يتحملها المشروع أم الشركة."
+  ],
+  "when": [
+   "After a repair or reversal is finished, before you close the month.",
+   "بعد انتهاء إصلاح أو عكس، وقبل إقفال الشهر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what waits for a decision",
+     "اعرف ما ينتظر قرارًا"
+    ],
+    "steps": [
+     [
+      "column:amount",
+      "{} is the cost that is still open.",
+      "{} هو التكلفة المفتوحة."
+     ],
+     [
+      "column:state",
+      "{} shows whether it was posted.",
+      "يبين {} هل رُحّلت."
+     ],
+     [
+      "row:0",
+      "Press a row to decide.",
+      "اضغط سطرًا لاتخاذ القرار."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Decide who pays",
+     "قرر من يدفع"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "open"
+     ]
+    ],
+    "steps": [
+     [
+      "field:amount",
+      "Check the {}.",
+      "تحقق من {}."
+     ],
+     [
+      "field:charge",
+      "Choose in {} who pays.",
+      "اختر في {} من يدفع."
+     ],
+     [
+      "field:note",
+      "Write a {} when this is not the usual choice.",
+      "اكتب {} عندما لا يكون هذا الخيار المعتاد."
+     ],
+     [
+      "field:date",
+      "The {} must be in an open period.",
+      "يجب أن يكون {} في فترة مفتوحة."
+     ],
+     [
+      "button:action_post",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The repair of panel WP-D-02 cost AED 170.00 in hours and mortar. It waits for Finance. An earlier loss of AED 30.00, for two copings that the workshop made wrongly, was borne by the company, so the project did not pay for it.",
+   "كلّف إصلاح اللوح WP-D-02 مبلغ 170.00 درهمًا من الساعات والمونة، وهو ينتظر المالية. وتحملت الشركة خسارة سابقة قدرها 30.00 درهمًا لقطعتي تتويج صنعتهما الورشة بشكل خاطئ، فلم يدفعها المشروع."
+  ],
+  "after": [
+   "The cost leaves unfinished production and appears as a loss. The units keep the value they had.",
+   "تخرج التكلفة من الإنتاج غير المنتهي وتظهر خسارةً. وتحتفظ الوحدات بقيمتها."
+  ],
+  "mistakes": [
+   [
+    [
+     "A different person must decide",
+     "يجب أن يقرر شخص آخر"
+    ],
+    [
+     "You asked for this repair or reversal. Another finance user posts it.",
+     "أنت من طلب هذا الإصلاح أو العكس. يرحّله مستخدم مالي آخر."
+    ]
+   ],
+   [
+    [
+     "The date is in a locked period",
+     "التاريخ في فترة مقفلة"
+    ],
+    [
+     "Choose a date in an open month.",
+     "اختر تاريخًا في شهر مفتوح."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "cost-corrections",
+  "menu": "jakh_manufacturing.menu_adjustments",
+  "article": "fabrication-cost",
+  "person": "cfo",
+  "related": [
+   "project-cost-check",
+   "repair-losses"
+  ],
+  "purpose": [
+   "Brings the accounts and the project in line when a supplier bill came late or differed from the order.",
+   "تطابق الحسابات والمشروع عند تأخر فاتورة المورد أو اختلافها عن الطلب."
+  ],
+  "when": [
+   "When the cost check marks a batch for correction.",
+   "عندما يعلّم فحص التكلفة دفعة للتصحيح."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See corrections",
+     "اطلع على التصحيحات"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} to correct a batch.",
+      "اضغط {} لتصحيح دفعة."
+     ],
+     [
+      "column:state",
+      "{} shows drafts that wait for a second person.",
+      "يعرض {} المسودات التي تنتظر شخصًا ثانيًا."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط سطرًا لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Post a correction",
+     "رحّل تصحيحًا"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "steps": [
+     [
+      "field:release_id",
+      "Check the {}.",
+      "تحقق من {}."
+     ],
+     [
+      "field:reason",
+      "Read the {}.",
+      "اقرأ {}."
+     ],
+     [
+      "field:check_ids",
+      "Read the comparison. The ERP works out every amount; you do not type any.",
+      "اقرأ المقارنة. يحسب النظام كل المبالغ ولا تكتب أيًّا منها."
+     ],
+     [
+      "button:action_post",
+      "Another finance user presses {}.",
+      "يضغط مستخدم مالي آخر {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The dowels of batch CP-A were ordered at AED 18.00 each, but the supplier billed AED 21.00. The ERP works out what the difference means for this batch. The part for units on site is charged to the project; the part for units in stock stays in their value.",
+   "طُلبت أوتاد الدفعة CP-A بسعر 18.00 درهمًا للقطعة، لكن المورد أصدر الفاتورة بسعر 21.00 درهمًا. يحسب النظام أثر الفرق على هذه الدفعة. يُحمّل جزء وحدات الموقع على المشروع، ويبقى جزء وحدات المخزون ضمن قيمتها."
+  ],
+  "mistakes": [
+   [
+    [
+     "A different finance user must post",
+     "يجب أن يرحّل مستخدم مالي آخر"
+    ],
+    [
+     "The person who prepared the correction cannot post it.",
+     "من أعد التصحيح لا يرحّله."
+    ]
+   ],
+   [
+    [
+     "The table is empty",
+     "الجدول فارغ"
+    ],
+    [
+     "Nothing of this batch differs. No correction is needed.",
+     "لا يوجد فرق في هذه الدفعة، ولا حاجة إلى تصحيح."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "scrap-records",
+  "menu": "jakh_manufacturing.menu_scraps",
+  "article": "fabrication-losses",
+  "person": "quality_hse",
+  "tasks": [
+   "failed-unit"
+  ],
+  "related": [
+   "waste-transfers",
+   "offcuts",
+   "releases",
+   "mrp-scrap"
+  ],
+  "purpose": [
+   "Takes rejected units, damaged components and short offcuts of a batch out of stock, with a second person who decides.",
+   "تخرج الوحدات المرفوضة والمكونات التالفة والقطع القصيرة من مخزون الدفعة، بقرار من شخص ثانٍ."
+  ],
+  "when": [
+   "When something of a batch can no longer be used.",
+   "عندما لا يعود شيء من الدفعة صالحًا للاستخدام."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a record or start one",
+     "اعثر على سجل أو ابدأه"
+    ],
+    "steps": [
+     [
+      "column:kind",
+      "{} says what was scrapped.",
+      "يبين {} ما الذي أُتلف."
+     ],
+     [
+      "column:state",
+      "{} shows which records wait for a decision.",
+      "يبين {} السجلات التي تنتظر قرارًا."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط سطرًا لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read one record",
+     "اقرأ سجلًا"
+    ],
+    "domain": [],
+    "steps": [
+     [
+      "field:quantity",
+      "{} left the stock.",
+      "خرجت {} من المخزون."
+     ],
+     [
+      "field:cause",
+      "{} feeds the reports. Choose it with care.",
+      "يغذي {} التقارير، فاختره بعناية."
+     ],
+     [
+      "field:charge",
+      "Finance chooses in {} who pays when the stock has a value.",
+      "تختار المالية في {} من يدفع عندما يكون للمخزون قيمة."
+     ],
+     [
+      "button:action_open_recovery",
+      "Press {} to record parts that can be used again.",
+      "اضغط {} لتسجيل الأجزاء القابلة لإعادة الاستخدام."
+     ]
+    ],
+    "tip": [
+     "Finance also sees the value that was written off.",
+     "ترى المالية أيضًا القيمة المشطوبة."
+    ]
+   }
+  ],
+  "example": [
+   "Two panels of batch WP-A were too thin at one edge. AED 1,052.00 was written off and charged to the project. The inserts and the mesh were taken out and went back to the store after a check.",
+   "كان لوحان من الدفعة WP-A رقيقين عند أحد الأطراف. شُطب 1,052.00 درهم وحُمّل على المشروع. واستُخرجت قطع الرفع والشبك وعادت إلى المخزن بعد الفحص."
+  ],
+  "after": [
+   "Add the record to a waste transfer when the material leaves. If the project still needs the unit, ask for a replacement on the batch.",
+   "أضف السجل إلى عملية نقل مخلفات عند خروج المادة. وإذا كان المشروع يحتاج الوحدة فاطلب بديلًا من الدفعة."
+  ],
+  "mistakes": [
+   [
+    [
+     "Only part of the quantity can be scrapped",
+     "لا يمكن إتلاف سوى جزء من الكمية"
+    ],
+    [
+     "The rest is reserved, away at a subcontractor or already used.",
+     "الباقي محجوز أو لدى مقاول باطن أو مستخدم."
+    ]
+   ],
+   [
+    [
+     "The stock changed since the request",
+     "تغيّر المخزون منذ الطلب"
+    ],
+    [
+     "Refuse this record and make a new one with the quantity that is left.",
+     "ارفض هذا السجل وأنشئ سجلًا جديدًا بالكمية المتبقية."
+    ]
+   ],
+   [
+    [
+     "An expense account is missing",
+     "حساب المصروف ناقص"
+    ],
+    [
+     "The accountant sets it on the scrap location, in the settings of the store.",
+     "يحدده المحاسب في موقع التلف ضمن إعدادات المخزن."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "offcuts",
+  "menu": "jakh_manufacturing.menu_offcuts",
+  "article": "workshop-cutting",
+  "person": "storekeeper",
+  "related": [
+   "cutting-plans",
+   "scrap-records"
+  ],
+  "purpose": [
+   "Lists the pieces that were left after cutting and are long enough to use again.",
+   "تعرض القطع المتبقية بعد القص والكافية لإعادة الاستخدام."
+  ],
+  "when": [
+   "Before you order new bars, and when you plan a cut.",
+   "قبل طلب قضبان جديدة وعند تخطيط القص."
+  ],
+  "setup": [
+   [
+    "Add the offcut as a by-product on the bill of materials, counted in millimetres and tracked by lot.",
+    "أضف القطعة المتبقية كمنتج ثانوي في قائمة المواد، تُحسب بالمليمتر وتُتتبع بالدفعات."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what is kept",
+     "اعرف ما هو محفوظ"
+    ],
+    "steps": [
+     [
+      "search:",
+      "Search by material or lot.",
+      "ابحث بالمادة أو رقم الدفعة."
+     ],
+     [
+      "css:.o_action_manager .o_view_controller .o_content",
+      "The list is empty in the sample company: no offcut was kept yet. Each kept piece appears here with its lot, place and length.",
+      "القائمة فارغة في شركة العينة، فلم تُحفظ أي قطعة بعد. وتظهر هنا كل قطعة محفوظة مع رقم دفعتها ومكانها وطولها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Plan CUT-00002 leaves 6,864 mm in pieces longer than 400 mm. After the cut they are put in stock, each with its own lot. The next plan uses them before a new bar.",
+   "تترك الخطة CUT-00002 مقدار 6,864 مم في قطع أطول من 400 مم. بعد القص تدخل المخزون برقم دفعة لكل منها، وتستخدمها الخطة التالية قبل أي قضيب جديد."
+  ],
+  "mistakes": [
+   [
+    [
+     "A kept piece is not in the list",
+     "قطعة محفوظة غير موجودة في القائمة"
+    ],
+    [
+     "It was not entered as a by-product when the order was finished, or it is on hold.",
+     "لم تُدخل كمنتج ثانوي عند إنهاء الأمر، أو هي محجوزة."
+    ]
+   ],
+   [
+    [
+     "The piece is too short after all",
+     "القطعة أقصر من المطلوب"
+    ],
+    [
+     "Record it as scrap, so that no plan counts on it.",
+     "سجّلها كتلف حتى لا تعتمد عليها أي خطة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "waste-transfers",
+  "menu": "jakh_manufacturing.menu_waste",
+  "article": "fabrication-losses",
+  "person": "quality_hse",
+  "tasks": [
+   "waste-transfer"
+  ],
+  "related": [
+   "scrap-records"
+  ],
+  "purpose": [
+   "The paper trail of waste that leaves your site or workshop: who took it, how much and where to.",
+   "سجل المخلفات الخارجة من موقعك أو ورشتك: من أخذها وكم كانت وإلى أين ذهبت."
+  ],
+  "when": [
+   "Every time a carrier collects waste.",
+   "كلما جمع ناقل المخلفات."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the loads",
+     "اطلع على الحمولات"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} for a new load.",
+      "اضغط {} لحمولة جديدة."
+     ],
+     [
+      "column:state",
+      "{} shows loads whose signed note is still missing.",
+      "يبين {} الحمولات التي ينقصها السند الموقّع."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط سطرًا لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Close a load",
+     "أغلق حمولة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "dispatched"
+     ]
+    ],
+    "steps": [
+     [
+      "field:mass_kg",
+      "Compare {} with the weighbridge ticket.",
+      "قارن {} بتذكرة الميزان."
+     ],
+     [
+      "field:manifest",
+      "{} must be the number on the signed note.",
+      "يجب أن يطابق {} الرقم على السند الموقّع."
+     ],
+     [
+      "field:diverted_kg",
+      "Enter in {} what was not buried.",
+      "أدخل في {} ما لم يُدفن."
+     ],
+     [
+      "button:action_close",
+      "Attach the signed note, then press {}. Another person than the one who handed the waste over does this.",
+      "أرفق السند الموقّع ثم اضغط {}. ويقوم بذلك شخص غير الذي سلّم المخلفات."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Desert Loop Waste Services took 1,840 kg of concrete with note WTN-0244. All of it is crushed for backfill, so 1,840 kg were kept out of landfill. The load is closed when the signed note is attached.",
+   "أخذت Desert Loop Waste Services مقدار 1,840 كجم من الخرسانة بالسند WTN-0244. تُكسر كلها لاستخدامها في الردم، أي حُفظت 1,840 كجم من الدفن. وتُغلق الحمولة عند إرفاق السند الموقّع."
+  ],
+  "after": [
+   "The weights go into the waste reports. If the scrap was sold, link the invoice line to show the income.",
+   "تدخل الأوزان في تقارير المخلفات. وإذا بيعت الخردة فاربط سطر الفاتورة لإظهار الدخل."
+  ],
+  "mistakes": [
+   [
+    [
+     "The carrier's permit has expired",
+     "انتهى تصريح الناقل"
+    ],
+    [
+     "Record the new permit first. Hazardous waste cannot leave without one.",
+     "سجّل التصريح الجديد أولًا. لا تخرج المخلفات الخطرة بدونه."
+    ]
+   ],
+   [
+    [
+     "The note is already recorded for this carrier",
+     "السند مسجل بالفعل لهذا الناقل"
+    ],
+    [
+     "The load was entered before. Search for the number.",
+     "أُدخلت الحمولة سابقًا. ابحث عن الرقم."
+    ]
+   ],
+   [
+    [
+     "A closed load is wrong",
+     "حمولة مغلقة فيها خطأ"
+    ],
+    [
+     "It stays on record. Write a note on it and tell quality.",
+     "تبقى في السجل. اكتب ملاحظة عليها وأبلغ الجودة."
+    ]
+   ]
+  ]
+ }
+]

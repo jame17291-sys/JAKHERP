@@ -1,81 +1,134 @@
 <templates xml:space="preserve">
   <t t-name="jakh_core.Guides">
     <main class="jakh-documentation jakh-scroll-root o_action" tabindex="-1">
-      <header class="jakh-doc-heading"><span class="jakh-home-icon"><i class="oi" data-icon="menu_book" aria-hidden="true"/></span><div><h1 t-out="this.labels.title"/><p t-out="this.labels.subtitle"/></div></header>
+      <header class="jakh-doc-heading"><span class="jakh-home-icon"><i class="oi" data-icon="menu_book" aria-hidden="true"/></span><div><h1><button type="button" t-on-click="() => this.choose('home', null)" t-out="this.labels.title"/></h1><p t-out="this.labels.subtitle"/></div>
+        <input t-if="this.state.index" type="search" class="form-control" t-att-placeholder="this.labels.search" t-att-aria-label="this.labels.search" t-att-value="this.state.query" t-on-input="(ev) => this.state.query = ev.target.value"/>
+      </header>
       <div t-if="this.state.indexFailed" class="alert alert-warning" role="alert"><p t-out="this.labels.failed"/><button class="btn btn-primary" t-on-click="this.loadIndex" t-out="this.labels.retry"/></div>
-      <t t-if="this.state.index">
-        <div class="jakh-doc-tools">
-          <input type="search" class="form-control" t-att-placeholder="this.labels.search" t-att-aria-label="this.labels.search" t-att-value="this.state.query" t-on-input="(ev) => this.state.query = ev.target.value"/>
-          <select class="form-select" t-att-aria-label="this.labels.all" t-att-value="this.state.area" t-on-change="(ev) => this.state.area = ev.target.value"><option value="all" t-out="this.labels.all"/><option t-foreach="this.areas" t-as="area" t-key="area.id" t-att-value="area.id" t-out="area.title"/></select>
-        </div>
-        <p class="jakh-doc-scope" t-out="this.labels.scope"/>
-        <div class="jakh-doc-layout">
-          <aside class="jakh-doc-sidebar">
-            <div class="jakh-doc-modes" role="group" t-att-aria-label="this.labels.title">
-              <button type="button" class="jakh-doc-mode-wide" t-att-aria-pressed="this.state.mode === 'guides' ? 'true' : 'false'" t-on-click="() => this.chooseMode('guides')"><span t-out="this.labels.guides"/> <small t-out="this.guides.length"/></button>
-              <button type="button" t-att-aria-pressed="this.state.mode === 'articles' ? 'true' : 'false'" t-on-click="() => this.chooseMode('articles')"><span t-out="this.labels.articles"/> <small t-out="this.articles.length"/></button>
-              <button type="button" t-att-aria-pressed="this.state.mode === 'screens' ? 'true' : 'false'" t-on-click="() => this.chooseMode('screens')"><span t-out="this.labels.screens"/> <small t-out="this.screens.length"/></button>
+      <div t-if="this.state.index" class="jakh-doc-layout" t-att-class="{'has-outline': this.outline.length and !this.state.query}">
+        <button type="button" class="btn btn-outline-primary jakh-doc-open-contents" t-att-aria-expanded="this.state.contents ? 'true' : 'false'" t-on-click="() => this.state.contents = !this.state.contents" t-out="this.labels.contents"/>
+        <nav class="jakh-doc-contents" t-att-class="{'is-open': this.state.contents}" t-att-aria-label="this.labels.contents">
+          <section t-foreach="this.contents" t-as="area" t-key="area.title">
+            <button type="button" class="jakh-doc-area" t-att-aria-expanded="this.state.openArea === area.title ? 'true' : 'false'" t-on-click="() => this.toggleArea(area.title)"><span t-out="area.title"/><small t-out="area.rows.length"/></button>
+            <div t-if="this.state.openArea === area.title" class="jakh-doc-results">
+              <details t-foreach="this.sections(area)" t-as="part" t-key="part.key" t-att-open="part.rows.some((row) => this.isOpen(row))"><summary><span t-out="part.title"/> <small t-out="part.rows.length"/></summary><t t-call="jakh_core.DocumentationLinks" rows="part.rows"/></details>
             </div>
-            <nav t-att-aria-label="this.labels[this.state.mode]" class="jakh-doc-results">
-              <t t-if="this.state.mode === 'guides'"><t t-foreach="this.guideGroups" t-as="group" t-key="group.key"><h3 t-out="group.title"/><button type="button" t-foreach="group.rows" t-as="row" t-key="row.key" t-att-class="{'is-active': this.state.guide === row.key}" t-on-click="() => this.chooseGuide(row.key)"><strong t-out="row.title"/></button></t><p t-if="!this.guides.length" t-out="this.labels.empty"/></t>
-              <t t-elif="this.state.mode === 'articles'"><button type="button" t-foreach="this.articles" t-as="article" t-key="article.key" t-att-class="{'is-active': !this.state.screenId and this.state.article === article.key}" t-on-click="() => this.chooseArticle(article.key)"><strong t-out="article.title"/></button><p t-if="!this.articles.length" t-out="this.labels.empty"/></t>
-              <t t-else=""><button type="button" t-foreach="this.screens" t-as="screen" t-key="screen.id" t-att-class="{'is-active': this.state.screenId === screen.id}" t-on-click="() => this.chooseScreen(screen.id)"><strong t-out="screen.title"/><small t-out="screen.path"/></button><p t-if="!this.screens.length" t-out="this.labels.empty"/></t>
-            </nav>
-          </aside>
-          <article class="jakh-doc-body" t-att-aria-busy="this.state.loading ? 'true' : 'false'">
-            <t t-if="this.showsGuides and this.guide" t-call="jakh_core.DocumentationGuide"/>
-            <t t-elif="this.showsGuides" t-call="jakh_core.DocumentationStart"/>
-            <t t-elif="!this.state.screenId and this.article"><header><p class="jakh-doc-eyebrow" t-out="this.labels.articles"/><h2 t-out="this.article.title"/></header><t t-call="jakh_core.DocumentationArticle"/></t>
-            <t t-if="this.state.screenId">
-              <header class="jakh-doc-screen-heading"><div><p class="jakh-doc-eyebrow" t-out="this.labels.current"/><h2 t-out="this.selectedMenu?.title"/><p class="text-muted" t-out="this.selectedMenu?.path"/></div><button class="btn btn-primary" t-if="this.selectedMenu?.has_action" t-on-click="() => this.openScreen(this.state.screenId)" t-out="this.labels.open"/></header>
+          </section>
+        </nav>
+        <article class="jakh-doc-body" t-att-aria-busy="this.state.loading ? 'true' : 'false'">
+          <section t-if="this.state.query" class="jakh-doc-found"><h2 t-out="this.labels.results"/><p t-if="!this.results.length" t-out="this.labels.empty"/>
+            <ul class="jakh-doc-related"><li t-foreach="this.results.slice(0, 60)" t-as="row" t-key="row.kind + row.key"><button type="button" t-on-click="() => this.choose(row.kind, row.key)"><small class="jakh-doc-eyebrow"><t t-out="this.kindLabel(row)"/> · <t t-out="row.area"/></small><strong t-out="row.title"/><small><t t-foreach="this.parts(row.note)" t-as="part" t-key="part_index" t-out="part.text"/></small></button></li></ul>
+          </section>
+          <t t-else="">
+            <nav t-if="this.state.kind !== 'home'" class="jakh-doc-trail" t-att-aria-label="this.labels.title"><button type="button" t-on-click="() => this.choose('home', null)" t-out="this.labels.title"/><t t-foreach="this.trail" t-as="step" t-key="step_index"><i aria-hidden="true">›</i><button t-if="step.open" type="button" t-on-click="step.open" t-out="step.title"/><span t-else="" t-out="step.title"/></t></nav>
+            <t t-if="this.state.kind === 'home'" t-call="jakh_core.DocumentationStart"/>
+            <t t-elif="this.state.kind === 'area' and this.area" t-call="jakh_core.DocumentationArea"/>
+            <t t-elif="this.state.kind === 'article' and this.article" t-call="jakh_core.DocumentationArticle"/>
+            <t t-elif="this.guide" t-call="jakh_core.DocumentationGuide"/>
+            <t t-else="">
               <p t-if="this.state.loading" role="status" t-out="this.labels.loading"/>
-              <div t-if="this.state.screenFailed" class="alert alert-warning" role="alert"><p t-out="this.labels.failed"/><button class="btn btn-outline-primary" t-on-click="() => this.chooseScreen(this.state.screenId)" t-out="this.labels.retry"/></div>
-              <t t-if="this.state.screen"><p t-out="this.article?.purpose"/><button class="btn btn-link px-0" t-on-click="() => this.chooseArticle(this.article.key)" t-out="this.labels.workflow"/>
-                <p class="jakh-doc-note" t-out="this.labels.viewNote"/>
-                <p t-if="this.state.screen.client" t-out="this.labels.clientNote"/>
-                <div t-foreach="this.state.screen.warnings" t-as="warning" t-key="warning.view" class="alert alert-light"><span t-out="warning.view"/>: <span t-out="warning.message"/></div>
-                <section t-if="this.state.screen.reports.length"><h3 t-out="this.labels.reportReference"/><div t-foreach="this.state.screen.reports" t-as="report" t-key="report.code"><h4 t-out="report.name"/><p t-out="report.purpose"/><p t-if="report.audience" t-out="report.audience"/><p t-if="report.notes" class="jakh-doc-metric-notes" t-out="report.notes"/><p t-if="report.exports.length" t-out="report.exports.join(', ').toUpperCase()"/></div></section><section t-if="this.state.screen.tabs.length"><h3 t-out="this.labels.tabs"/><div class="jakh-doc-tabs" role="group" t-att-aria-label="this.labels.tabs"><button type="button" t-foreach="this.state.screen.tabs" t-as="tab" t-key="tab.key" t-att-aria-pressed="this.state.tab === tab.key ? 'true' : 'false'" t-on-click="() => this.state.tab = tab.key" t-out="tab.title"/></div>
-                  <div t-if="this.tab" class="jakh-doc-fields"><div class="jakh-doc-field" t-foreach="this.tab.fields" t-as="field" t-key="field.key"><div><small t-if="field.section" class="jakh-doc-eyebrow" t-out="field.section"/><h4 t-out="field.label"/><span t-if="field.required" class="jakh-doc-badge" t-out="this.labels.required"/><span t-if="field.readonly" class="jakh-doc-badge" t-out="this.labels.readonly"/></div><div><p t-out="field.help"/><small t-if="field.conditional" t-out="this.labels.conditional"/><details t-if="field.choices.length"><summary t-out="this.labels.options"/><ul><li t-foreach="field.choices" t-as="choice" t-key="choice.key" t-out="choice.label"/></ul></details></div></div></div>
-                </section>
-                <section t-if="this.state.screen.buttons.length"><h3 t-out="this.labels.buttons"/><p t-out="this.labels.buttonNote"/><ul class="jakh-doc-chips"><li t-foreach="this.state.screen.buttons" t-as="button" t-key="button" t-out="button"/></ul></section>
-                <details t-if="this.state.screen.columns.length"><summary t-out="this.labels.columns"/><dl><t t-foreach="this.state.screen.columns" t-as="field" t-key="field.key"><dt t-out="field.label"/><dd t-out="field.help"/></t></dl></details>
-                <details t-if="this.state.screen.filters.length"><summary t-out="this.labels.filters"/><dl><t t-foreach="this.state.screen.filters" t-as="filter" t-key="filter_index"><dt t-out="filter.label"/><dd t-if="filter.help" t-out="filter.help"/></t></dl></details>
-                <section t-if="this.children.length"><h3 t-out="this.labels.children"/><ul class="jakh-doc-related"><li t-foreach="this.children" t-as="child" t-key="child.id"><button type="button" t-on-click="() => this.chooseScreen(child.id)" t-out="child.title"/></li></ul></section>
-              </t>
+              <div t-if="this.state.failed" class="alert alert-warning" role="alert"><p t-out="this.labels.failed"/><button class="btn btn-outline-primary" t-on-click="() => this.choose(this.state.kind, this.state.key)" t-out="this.labels.retry"/></div>
+              <t t-if="this.state.page" t-call="jakh_core.DocumentationPage"/>
+              <t t-if="this.state.kind === 'screen'" t-call="jakh_core.DocumentationScreen"/>
             </t>
-          </article>
-        </div>
-      </t>
+            <nav t-if="this.beside(-1) or this.beside(1)" class="jakh-doc-beside" t-att-aria-label="this.labels.contents">
+              <button t-if="this.beside(-1)" type="button" t-on-click="() => this.choose(this.beside(-1).kind, this.beside(-1).key)"><small t-out="this.labels.previous"/><span t-out="this.beside(-1).title"/></button>
+              <button t-if="this.beside(1)" type="button" class="is-next" t-on-click="() => this.choose(this.beside(1).kind, this.beside(1).key)"><small t-out="this.labels.next"/><span t-out="this.beside(1).title"/></button>
+            </nav>
+          </t>
+        </article>
+        <nav t-if="this.outline.length and !this.state.query" class="jakh-doc-outline" t-att-aria-label="this.labels.onPage"><h2 t-out="this.labels.onPage"/><button type="button" t-foreach="this.outline" t-as="row" t-key="row.id" t-on-click="() => this.goTo(row.id)" t-out="row.title"/></nav>
+      </div>
+      <div t-if="this.state.zoom and this.pictures[this.state.zoom.at]" class="jakh-doc-zoom" role="dialog" aria-modal="true" tabindex="-1" t-att-aria-label="this.pictures[this.state.zoom.at].title" t-on-keydown="(ev) => this.onZoomKey(ev)">
+        <header><strong t-out="this.pictures[this.state.zoom.at].title"/><span t-if="this.pictures.length > 1"><t t-out="this.state.zoom.at + 1"/> / <t t-out="this.pictures.length"/></span>
+          <button t-if="this.pictures.length > 1" type="button" class="btn btn-light" t-on-click="() => this.turn(-1)" t-out="this.labels.previous"/><button t-if="this.pictures.length > 1" type="button" class="btn btn-light" t-on-click="() => this.turn(1)" t-out="this.labels.next"/>
+          <button type="button" class="btn btn-light" t-on-click="() => this.shrink()" t-out="this.labels.close"/></header>
+        <div t-att-class="{'is-full': this.state.zoom.full}" t-on-click="() => this.state.zoom.full = !this.state.zoom.full"><img t-att-src="this.pictures[this.state.zoom.at].src" t-att-alt="this.pictures[this.state.zoom.at].title"/></div>
+      </div>
     </main>
   </t>
+  <t t-name="jakh_core.DocumentationLinks"><button type="button" t-foreach="rows" t-as="row" t-key="row.kind + row.key" t-att-class="{'is-active': this.isOpen(row)}" t-att-aria-current="this.isOpen(row) ? 'page' : false" t-on-click="() => this.choose(row.kind, row.key)" t-out="row.title"/></t>
+  <t t-name="jakh_core.DocumentationText"><t t-foreach="this.parts(text)" t-as="part" t-key="part_index"><strong t-if="part.strong" t-out="part.text"/><t t-else="" t-out="part.text"/></t></t>
+  <t t-name="jakh_core.DocumentationShots">
+    <section t-foreach="shots" t-as="shot" t-key="shot.picture" class="jakh-doc-shot">
+      <h4 t-if="shot.title"><t t-call="jakh_core.DocumentationText" text="shot.title"/></h4>
+      <ol class="jakh-doc-steps"><li t-foreach="shot.steps" t-as="step" t-key="step.number"><span class="jakh-doc-number" t-out="step.number"/><p><t t-call="jakh_core.DocumentationText" text="step.text"/></p></li></ol>
+      <figure class="jakh-doc-figure"><button type="button" t-att-aria-label="this.labels.enlarge" t-att-title="this.labels.enlarge" t-on-click="() => this.enlarge(shot.picture)"><img t-att-src="shot.picture" t-att-alt="shot.alt || title" t-att-width="shot.size ? shot.size[0] : false" t-att-height="shot.size ? shot.size[1] : false" loading="lazy"/></button></figure>
+      <p t-if="shot.tip" class="jakh-doc-tip"><strong t-out="this.labels.tip"/> <t t-call="jakh_core.DocumentationText" text="shot.tip"/></p>
+    </section>
+  </t>
+  <t t-name="jakh_core.DocumentationCards"><ul class="jakh-doc-related"><li t-foreach="rows" t-as="row" t-key="row.kind + row.key"><button type="button" t-on-click="() => this.choose(row.kind, row.key)"><span t-out="row.title"/><small><t t-foreach="this.parts(row.note)" t-as="part" t-key="part_index" t-out="part.text"/></small></button></li></ul></t>
   <t t-name="jakh_core.DocumentationStart">
-    <header><p class="jakh-doc-eyebrow" t-out="this.labels.guides"/><h2 t-out="this.state.index.role ? this.state.index.role.name : this.labels.guides"/></header>
+    <header><p class="jakh-doc-eyebrow" t-out="this.labels.title"/><h2 t-out="this.state.index.role ? this.state.index.role.name : this.labels.title"/></header>
     <section t-if="this.state.index.role"><h3 t-out="this.labels.yourRole"/><ol class="jakh-doc-workflow"><li t-foreach="this.state.index.role.habits" t-as="habit" t-key="habit_index" t-out="habit"/></ol></section>
-    <section t-foreach="this.guideGroups" t-as="group" t-key="group.key"><h3 t-out="group.title"/><ul class="jakh-doc-related"><li t-foreach="group.rows" t-as="row" t-key="row.key"><button type="button" t-on-click="() => this.chooseGuide(row.key)"><span t-out="row.title"/><small t-out="row.when"/></button></li></ul></section>
-    <p t-if="!this.guides.length" t-out="this.labels.empty"/>
+    <section t-if="this.mine.length"><h3 t-out="this.labels.yourGuides"/><t t-call="jakh_core.DocumentationCards" rows="this.mine"/></section>
+    <section><h3 t-out="this.labels.chooseApp"/><div class="jakh-doc-tiles"><button type="button" t-foreach="this.contents" t-as="area" t-key="area.title" t-on-click="() => this.choose('area', area.title)"><strong t-out="area.title"/><small><t t-out="area.rows.length"/> <t t-out="this.labels.pagesCount"/></small></button></div></section>
+    <p class="text-muted" t-out="this.labels.scope"/>
+  </t>
+  <t t-name="jakh_core.DocumentationArea">
+    <header><h2 t-out="this.area.title"/></header>
+    <section t-if="this.area.articles.length"><h3 t-out="this.labels.concepts"/><t t-call="jakh_core.DocumentationCards" rows="this.area.articles"/></section>
+    <section t-if="this.area.guides.length"><h3 t-out="this.labels.guides"/><t t-call="jakh_core.DocumentationCards" rows="this.area.guides"/></section>
+    <section t-foreach="this.area.groups" t-as="group" t-key="group.key"><h3 t-out="group.title || this.labels.screens"/><t t-call="jakh_core.DocumentationCards" rows="group.rows"/></section>
+  </t>
+  <t t-name="jakh_core.DocumentationPage">
+    <t t-set="page" t-value="this.state.page"/>
+    <header class="jakh-doc-screen-heading"><div><h2 t-out="page.title"/><p class="jakh-doc-lead"><t t-call="jakh_core.DocumentationText" text="page.purpose"/></p></div><button class="btn btn-primary" t-if="this.pageScreen" t-on-click="() => this.openScreen(this.pageScreen)" t-out="this.labels.open"/></header>
+    <section id="jakh-doc-when"><dl class="jakh-doc-facts"><dt t-out="this.labels.whenUse"/><dd><t t-call="jakh_core.DocumentationText" text="page.when"/></dd><t t-if="page.who.length"><dt t-out="this.labels.whoSees"/><dd t-out="page.who.join(' · ')"/></t><dt t-out="this.labels.menu"/><dd><strong t-out="page.path.join(' › ')"/></dd></dl>
+      <p t-if="!this.pageScreen" class="jakh-doc-note" t-out="this.labels.notYours"/></section>
+    <section t-if="page.setup.length" id="jakh-doc-setup"><h3 t-out="this.labels.firstTime"/><ol class="jakh-doc-workflow"><li t-foreach="page.setup" t-as="line" t-key="line_index"><t t-call="jakh_core.DocumentationText" text="line"/></li></ol></section>
+    <section id="jakh-doc-steps"><h3 t-out="this.labels.stepByStep"/><t t-call="jakh_core.DocumentationShots" shots="page.shots" title="page.title"/><p class="text-muted" t-out="this.labels.pictureNote"/></section>
+    <section t-if="page.clip" id="jakh-doc-clip"><h3 t-out="this.labels.watch"/><p><strong t-out="page.clip.title"/><br/><span class="text-muted" t-out="this.labels.clipNote"/></p>
+      <figure class="jakh-doc-figure"><video controls="controls" muted="muted" playsinline="playsinline" preload="none" t-att-poster="page.clip.poster" t-att-src="page.clip.video" t-att-width="page.clip.size[0]" t-att-height="page.clip.size[1]" t-att-aria-label="page.clip.title"/></figure>
+      <ol class="jakh-doc-steps"><li t-foreach="page.clip.captions" t-as="caption" t-key="caption_index"><span class="jakh-doc-number" t-out="caption_index + 1"/><p><t t-call="jakh_core.DocumentationText" text="caption"/></p></li></ol></section>
+    <section t-if="page.example" id="jakh-doc-example" class="jakh-doc-example"><h3 t-out="this.labels.example"/><p><t t-call="jakh_core.DocumentationText" text="page.example"/></p></section>
+    <section t-if="page.after" id="jakh-doc-after"><h3 t-out="this.labels.after"/><p><t t-call="jakh_core.DocumentationText" text="page.after"/></p></section>
+    <section t-if="page.mistakes.length" id="jakh-doc-mistakes" class="jakh-doc-note"><h3 t-out="this.labels.mistakes"/><dl><t t-foreach="page.mistakes" t-as="line" t-key="line_index"><dt><t t-call="jakh_core.DocumentationText" text="line.title"/></dt><dd><t t-call="jakh_core.DocumentationText" text="line.text"/></dd></t></dl></section>
+    <section t-if="page.fields.length" id="jakh-doc-fields"><h3 t-out="this.labels.fieldTable"/>
+      <t t-foreach="page.fields" t-as="part" t-key="part_index"><h4 t-if="part.title" t-out="part.title"/>
+        <div class="table-responsive"><table class="jakh-doc-table"><thead><tr><th t-out="this.labels.field"/><th t-out="this.labels.meaning"/></tr></thead><tbody><tr t-foreach="part.rows" t-as="row" t-key="row_index"><th scope="row"><t t-out="row.label"/><span t-if="row.required" class="jakh-doc-badge" t-out="this.labels.required"/></th><td><t t-call="jakh_core.DocumentationText" text="row.note"/><small t-if="row.choices"><t t-out="this.labels.choicesAre"/>: <t t-out="row.choices.join(' · ')"/></small><small t-if="row.columns"><t t-out="this.labels.columnsAre"/>: <t t-out="row.columns.join(' · ')"/></small></td></tr></tbody></table></div></t></section>
+    <section t-if="page.buttons.length" id="jakh-doc-buttons"><h3 t-out="this.labels.buttonTable"/>
+      <div class="table-responsive"><table class="jakh-doc-table"><tbody><tr t-foreach="page.buttons" t-as="row" t-key="row_index"><th scope="row" t-out="row.label"/><td><t t-call="jakh_core.DocumentationText" text="row.note"/></td></tr></tbody></table></div></section>
+    <section t-if="page.terms.length" id="jakh-doc-words"><h3 t-out="this.labels.words"/><dl class="jakh-doc-words"><t t-foreach="page.terms" t-as="line" t-key="line_index"><dt t-out="line.term"/><dd><t t-call="jakh_core.DocumentationText" text="line.text"/></dd></t></dl></section>
+    <section t-if="page.related.length or page.tasks.length" id="jakh-doc-related"><h3 t-out="this.labels.relatedPages"/>
+      <t t-if="page.tasks.length"><h4 t-out="this.labels.fullTasks"/><t t-call="jakh_core.DocumentationCards" rows="this.rows('guide', page.tasks)"/></t>
+      <t t-call="jakh_core.DocumentationCards" rows="[...this.rows('page', page.related), ...this.rows('article', [page.article])]"/></section>
   </t>
   <t t-name="jakh_core.DocumentationGuide">
     <header class="jakh-doc-screen-heading"><div><p class="jakh-doc-eyebrow" t-out="this.labels.guides"/><h2 t-out="this.guide.title"/></div><button class="btn btn-primary" t-if="this.guide.screen" t-on-click="() => this.openScreen(this.guide.screen)" t-out="this.labels.open"/></header>
     <dl class="jakh-doc-facts"><dt t-out="this.labels.when"/><dd t-out="this.guide.when"/><dt t-out="this.labels.who"/><dd t-out="this.guide.who.join(' · ')"/><dt t-out="this.labels.menu"/><dd><strong t-out="this.guide.path.join(' › ')"/></dd></dl>
     <p t-if="!this.guide.screen" class="jakh-doc-note" t-out="this.labels.notYours"/>
-    <section t-foreach="this.guide.shots" t-as="shot" t-key="shot.picture" class="jakh-doc-shot">
-      <ol class="jakh-doc-steps"><li t-foreach="shot.steps" t-as="step" t-key="step.number"><span class="jakh-doc-number" t-out="step.number"/><p><t t-foreach="this.parts(step.text)" t-as="part" t-key="part_index"><strong t-if="part.strong" t-out="part.text"/><t t-else="" t-out="part.text"/></t></p></li></ol>
-      <figure class="jakh-doc-figure"><a t-att-href="shot.picture" target="_blank" rel="noopener"><img t-att-src="shot.picture" t-att-alt="this.guide.title" loading="lazy"/></a></figure>
-    </section>
-    <p class="text-muted" t-out="this.labels.pictureNote"/>
-    <section><h3 t-out="this.labels.after"/><p t-out="this.guide.result"/></section>
-    <section t-if="this.guide.help.length" class="jakh-doc-note"><h3 t-out="this.labels.different"/><dl><t t-foreach="this.guide.help" t-as="line" t-key="line_index"><dt t-out="line.title"/><dd t-out="line.text"/></t></dl></section>
-    <button class="btn btn-link px-0" t-on-click="() => this.chooseArticle(this.guide.article)" t-out="this.labels.more"/>
+    <section id="jakh-doc-steps"><t t-call="jakh_core.DocumentationShots" shots="this.guide.shots" title="this.guide.title"/><p class="text-muted" t-out="this.labels.pictureNote"/></section>
+    <section id="jakh-doc-after"><h3 t-out="this.labels.after"/><p t-out="this.guide.result"/></section>
+    <section t-if="this.guide.help.length" id="jakh-doc-mistakes" class="jakh-doc-note"><h3 t-out="this.labels.different"/><dl><t t-foreach="this.guide.help" t-as="line" t-key="line_index"><dt t-out="line.title"/><dd t-out="line.text"/></t></dl></section>
+    <button class="btn btn-link px-0" t-on-click="() => this.choose('article', this.guide.article)" t-out="this.labels.more"/>
   </t>
   <t t-name="jakh_core.DocumentationArticle">
-    <section><h3 t-out="this.labels.purpose"/><p t-out="this.article.purpose"/></section>
-    <section><h3 t-out="this.labels.steps"/><ol class="jakh-doc-workflow"><li t-foreach="this.article.steps" t-as="step" t-key="step_index" t-out="step"/></ol></section>
-    <section t-if="this.articleGuides.length"><h3 t-out="this.labels.howTo"/><ul class="jakh-doc-related"><li t-foreach="this.articleGuides" t-as="row" t-key="row.key"><button type="button" t-on-click="() => this.chooseGuide(row.key)"><span t-out="row.title"/><small t-out="row.when"/></button></li></ul></section>
-    <section t-if="this.article.pictures and this.article.pictures.length"><h3 t-out="this.labels.pictures"/><p class="text-muted" t-out="this.labels.pictureNote"/>
-      <figure class="jakh-doc-figure" t-foreach="this.article.pictures" t-as="picture" t-key="picture.src"><a t-att-href="picture.src" target="_blank" rel="noopener"><img t-att-src="picture.src" t-att-alt="picture.caption" t-att-class="{'is-phone': picture.phone}" loading="lazy"/></a><figcaption t-out="picture.caption"/></figure></section>
-    <section class="jakh-doc-note"><h3 t-out="this.labels.checks"/><ul><li t-foreach="this.article.checks" t-as="check" t-key="check_index" t-out="check"/></ul></section>
-    <section><h3 t-out="this.labels.terms"/><ul><li t-foreach="this.article.terms" t-as="term" t-key="term_index" t-out="term"/></ul></section>
-    <section><h3 t-out="this.labels.related"/><ul class="jakh-doc-related"><li t-foreach="this.articleScreens" t-as="screen" t-key="screen.id"><button type="button" t-on-click="() => this.chooseScreen(screen.id)"><span t-out="screen.title"/><small t-out="screen.path"/></button></li></ul></section>
+    <header><p class="jakh-doc-eyebrow" t-out="this.labels.concepts"/><h2 t-out="this.article.title"/></header>
+    <section id="jakh-doc-purpose"><h3 t-out="this.labels.purpose"/><p t-out="this.article.purpose"/></section>
+    <section id="jakh-doc-steps"><h3 t-out="this.labels.steps"/><ol class="jakh-doc-workflow"><li t-foreach="this.article.steps" t-as="step" t-key="step_index" t-out="step"/></ol></section>
+    <section t-if="this.articleRows.length" id="jakh-doc-related"><h3 t-out="this.labels.howTo"/><t t-call="jakh_core.DocumentationCards" rows="this.articleRows"/></section>
+    <section t-if="this.article.pictures and this.article.pictures.length" id="jakh-doc-pictures"><h3 t-out="this.labels.pictures"/><p class="text-muted" t-out="this.labels.pictureNote"/>
+      <figure class="jakh-doc-figure" t-foreach="this.article.pictures" t-as="picture" t-key="picture.src"><button type="button" t-att-aria-label="this.labels.enlarge" t-att-title="this.labels.enlarge" t-on-click="() => this.enlarge(picture.src)"><img t-att-src="picture.src" t-att-alt="picture.caption" t-att-class="{'is-phone': picture.phone}" loading="lazy"/></button><figcaption t-out="picture.caption"/></figure></section>
+    <section id="jakh-doc-checks" class="jakh-doc-note"><h3 t-out="this.labels.checks"/><ul><li t-foreach="this.article.checks" t-as="check" t-key="check_index" t-out="check"/></ul></section>
+    <section id="jakh-doc-words"><h3 t-out="this.labels.terms"/><ul><li t-foreach="this.article.terms" t-as="term" t-key="term_index" t-out="term"/></ul></section>
     <footer class="jakh-doc-reviewed"><span t-out="this.labels.reviewed"/> · <time t-out="this.state.index.reviewed_on"/></footer>
+  </t>
+  <t t-name="jakh_core.DocumentationScreen">
+    <header class="jakh-doc-screen-heading"><div><p class="jakh-doc-eyebrow" t-out="this.labels.current"/><h2 t-out="this.selectedMenu?.title"/><p class="text-muted" t-out="this.selectedMenu?.path"/></div><button class="btn btn-primary" t-if="this.selectedMenu?.has_action" t-on-click="() => this.openScreen(this.state.key)" t-out="this.labels.open"/></header>
+    <p class="jakh-doc-note" t-out="this.labels.notWritten"/>
+    <t t-if="this.state.screen"><p t-out="this.article?.purpose"/><button t-if="this.article" class="btn btn-link px-0" t-on-click="() => this.choose('article', this.article.key)" t-out="this.labels.workflow"/>
+      <p class="text-muted" t-out="this.labels.viewNote"/>
+      <p t-if="this.state.screen.client" t-out="this.labels.clientNote"/>
+      <div t-foreach="this.state.screen.warnings" t-as="warning" t-key="warning.view" class="alert alert-light"><span t-out="warning.view"/>: <span t-out="warning.message"/></div>
+      <section t-if="this.state.screen.reports.length"><h3 t-out="this.labels.reportReference"/><div t-foreach="this.state.screen.reports" t-as="report" t-key="report.code"><h4 t-out="report.name"/><p t-out="report.purpose"/><p t-if="report.audience" t-out="report.audience"/><p t-if="report.notes" class="jakh-doc-metric-notes" t-out="report.notes"/><p t-if="report.exports.length" t-out="report.exports.join(', ').toUpperCase()"/></div></section>
+      <section t-if="this.state.screen.tabs.length"><h3 t-out="this.labels.tabs"/><div class="jakh-doc-tabs" role="group" t-att-aria-label="this.labels.tabs"><button type="button" t-foreach="this.state.screen.tabs" t-as="tab" t-key="tab.key" t-att-aria-pressed="this.state.tab === tab.key ? 'true' : 'false'" t-on-click="() => this.state.tab = tab.key" t-out="tab.title"/></div>
+        <div t-if="this.tab" class="jakh-doc-fields"><div class="jakh-doc-field" t-foreach="this.tab.fields" t-as="field" t-key="field.key"><div><small t-if="field.section" class="jakh-doc-eyebrow" t-out="field.section"/><h4 t-out="field.label"/><span t-if="field.required" class="jakh-doc-badge" t-out="this.labels.required"/><span t-if="field.readonly" class="jakh-doc-badge" t-out="this.labels.readonly"/></div><div><p t-out="field.help"/><small t-if="field.conditional" t-out="this.labels.conditional"/><details t-if="field.choices.length"><summary t-out="this.labels.options"/><ul><li t-foreach="field.choices" t-as="choice" t-key="choice.key" t-out="choice.label"/></ul></details></div></div></div>
+      </section>
+      <section t-if="this.state.screen.buttons.length"><h3 t-out="this.labels.buttons"/><p t-out="this.labels.buttonNote"/><ul class="jakh-doc-chips"><li t-foreach="this.state.screen.buttons" t-as="button" t-key="button" t-out="button"/></ul></section>
+      <details t-if="this.state.screen.columns.length"><summary t-out="this.labels.columns"/><dl><t t-foreach="this.state.screen.columns" t-as="field" t-key="field.key"><dt t-out="field.label"/><dd t-out="field.help"/></t></dl></details>
+      <details t-if="this.state.screen.filters.length"><summary t-out="this.labels.filters"/><dl><t t-foreach="this.state.screen.filters" t-as="filter" t-key="filter_index"><dt t-out="filter.label"/><dd t-if="filter.help" t-out="filter.help"/></t></dl></details>
+      <section t-if="this.children.length"><h3 t-out="this.labels.children"/><ul class="jakh-doc-related"><li t-foreach="this.children" t-as="child" t-key="child.id"><button type="button" t-on-click="() => this.choose('screen', child.id)" t-out="child.title"/></li></ul></section>
+    </t>
   </t>
 </templates>

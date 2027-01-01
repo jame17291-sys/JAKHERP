@@ -1,0 +1,2296 @@
+[
+ {
+  "key": "site-quality-home",
+  "menu": "jakh_core.menu_assurance",
+  "article": "quality",
+  "person": "quality_hse",
+  "related": [
+   "site-diaries",
+   "work-inspections",
+   "permits"
+  ],
+  "purpose": [
+   "The front page of the site, quality and safety area. It shows cards for the screens you may open.",
+   "الصفحة الأولى لقسم الموقع والجودة والسلامة. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  ],
+  "when": [
+   "When you look for a screen and do not know its place in the menu.",
+   "عندما تبحث عن شاشة ولا تعرف مكانها في القائمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find your screen",
+     "اعثر على شاشتك"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.jakh-area-card .jakh-area-title",
+      "Press the title of a card to open that screen.",
+      "اضغط عنوان البطاقة لفتح شاشتها."
+     ],
+     [
+      "css:.jakh-area-card li button",
+      "Or press one of the names under it.",
+      "أو اضغط أحد الأسماء تحته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The quality inspector of the sample company opens inspections, permits and incidents from here. An accountant sees fewer cards.",
+   "يفتح مفتش الجودة في شركة العينة من هنا الفحوص والتصاريح والحوادث. ويرى المحاسب بطاقات أقل."
+  ],
+  "mistakes": [
+   [
+    [
+     "A screen from this guide is missing",
+     "شاشة من هذا الدليل غير موجودة"
+    ],
+    [
+     "Your designation does not include it. Ask an administrator.",
+     "وظيفتك لا تشملها. اسأل مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "site-diaries",
+  "menu": "jakh_operations.menu_site_diaries",
+  "article": "quality",
+  "person": "site_engineer",
+  "related": [
+   "diary-analysis",
+   "work-inspections",
+   "incidents"
+  ],
+  "tasks": [
+   "site-diary"
+  ],
+  "purpose": [
+   "The daily report of the site: weather, workers, machines, work done and delays.",
+   "التقرير اليومي للموقع: الطقس والعمال والمعدات والأعمال المنفذة والتأخير."
+  ],
+  "when": [
+   "At the end of every day on every project. It is your proof when you claim more time later.",
+   "في نهاية كل يوم في كل مشروع. وهو دليلك عندما تطالب بتمديد الوقت لاحقًا."
+  ],
+  "setup": [
+   [
+    "The site engineer, technical engineer, planner or project manager writes it. Only a project manager or a director approves it.",
+    "يكتبها مهندس الموقع أو المهندس الفني أو المخطط أو مدير المشروع. ولا يعتمدها إلا مدير المشروع أو المدير العام."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Open the diaries",
+     "افتح اليوميات"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:date",
+      "One line is one day of one project.",
+      "السطر الواحد يوم واحد لمشروع واحد."
+     ],
+     [
+      "column:lost_hours",
+      "{} shows days with a delay.",
+      "{} يبيّن الأيام التي فيها تأخير."
+     ],
+     [
+      "new",
+      "Press {} at the end of the day.",
+      "اضغط {} في نهاية اليوم."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Describe the day",
+     "صِف اليوم"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:project_id",
+      "Choose the {} and the {field:date}.",
+      "اختر {} و{field:date}."
+     ],
+     [
+      "field:weather",
+      "Choose the {} and enter the {field:temperature}.",
+      "اختر {} وأدخل {field:temperature}."
+     ],
+     [
+      "add:manpower_line_ids",
+      "Add a line for each trade with the number of people and the hours.",
+      "أضف سطرًا لكل مهنة بعدد العمال والساعات."
+     ],
+     [
+      "tab:equipment",
+      "On {} do the same for the machines.",
+      "في {} افعل الشيء نفسه للمعدات."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Write what happened and submit",
+     "اكتب ما حدث ثم قدّم"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "click": [
+     "tab:work"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:work_done",
+      "Write what was built and where.",
+      "اكتب ما نُفذ وأين."
+     ],
+     [
+      "field:delays",
+      "Write what stopped the work, and the {field:lost_hours}.",
+      "اكتب ما أوقف العمل و{field:lost_hours}."
+     ],
+     [
+      "tab:photos",
+      "Add pictures of the day on {}.",
+      "أضف صور اليوم في {}."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Approve it",
+     "اعتمدها"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "submitted"
+     ]
+    ],
+    "person": "project_manager",
+    "full": true,
+    "steps": [
+     [
+      "field:manpower_line_ids",
+      "The project manager reads the lines and the events.",
+      "يقرأ مدير المشروع الأسطر والأحداث."
+     ],
+     [
+      "button:action_approve",
+      "Press {} when it is right.",
+      "اضغط {} إذا كانت صحيحة."
+     ],
+     [
+      "button:action_return",
+      "Or press {} and say in a message what to correct.",
+      "أو اضغط {} واكتب في رسالة ما يجب تصحيحه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "On 22 December 2026 Palm Crest Villas had 90 people on site: 18 carpenters, 22 steel fixers, 30 masons, 16 MEP technicians of Skyline MEP and 4 foremen. Each worked eight hours.",
+   "في 22 ديسمبر 2026 كان في بالم كريست 90 شخصًا: 18 نجارًا و22 حداد تسليح و30 بنّاءً و16 فنيًا من سكاي لاين و4 مراقبين. وعمل كل منهم ثماني ساعات."
+  ],
+  "after": [
+   "An approved diary cannot be changed by anyone. Its figures go to {menu:jakh_operations.menu_site_diary_analysis}.",
+   "لا يستطيع أحد تغيير اليومية المعتمدة. وتذهب أرقامها إلى {menu:jakh_operations.menu_site_diary_analysis}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The diary cannot be submitted",
+     "لا يمكن تقديم اليومية"
+    ],
+    [
+     "Add at least one line of workers. On a rest day add a line for the guard.",
+     "أضف سطر عمال واحدًا على الأقل. وفي يوم العطلة أضف سطرًا للحارس."
+    ]
+   ],
+   [
+    [
+     "The ERP says that a diary already exists",
+     "يقول النظام إن اليومية موجودة"
+    ],
+    [
+     "Each project has one diary for each day. Open that one and add to it.",
+     "لكل مشروع يومية واحدة في اليوم. افتحها وأضف إليها."
+    ]
+   ],
+   [
+    [
+     "You found a mistake after submitting",
+     "وجدت خطأ بعد التقديم"
+    ],
+    [
+     "Ask the project manager to press Return for correction.",
+     "اطلب من مدير المشروع أن يضغط إعادة للتصحيح."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Hours lost",
+     "الساعات الضائعة"
+    ],
+    [
+     "Working hours in which the site could not work, for example because of wind.",
+     "ساعات عمل تعذر فيها العمل في الموقع، بسبب الرياح مثلًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "material-inspections",
+  "menu": "jakh_operations.menu_mir",
+  "article": "quality",
+  "person": "quality_hse",
+  "related": [
+   "goods-checks",
+   "material-plans",
+   "installation-records"
+  ],
+  "purpose": [
+   "A request to inspect delivered material before it is used. People call it MIR.",
+   "طلب لفحص المواد المستلمة قبل استخدامها. ويسمى اختصارًا MIR."
+  ],
+  "when": [
+   "When a delivery arrives for a project whose materials follow an approved plan.",
+   "عند وصول تسليم لمشروع تتبع مواده خطة معتمدة."
+  ],
+  "setup": [
+   [
+    "The receipt must be done, and its order must come from a requisition of the same project.",
+    "يجب أن يكون الاستلام منفذًا وأن يأتي أمره من طلب شراء للمشروع نفسه."
+   ],
+   [
+    "Engineers write requests. Quality or a director accepts and closes them.",
+    "يكتب المهندسون الطلبات. ويقبلها ويغلقها فريق الجودة أو المدير العام."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what waits",
+     "شاهد ما ينتظر"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:state",
+      "The status shows where each request stands.",
+      "تبيّن الحالة أين وصل كل طلب."
+     ],
+     [
+      "column:due_date",
+      "A late request is red.",
+      "الطلب المتأخر أحمر."
+     ],
+     [
+      "new",
+      "Press {} for a new delivery.",
+      "اضغط {} لتسليم جديد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Write the request",
+     "اكتب الطلب"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "MIR-0007"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Give it a number in {}.",
+      "أعطه رقمًا في {}."
+     ],
+     [
+      "field:material_receipt_line_id",
+      "Choose the delivered goods in {}.",
+      "اختر البضاعة المستلمة في {}."
+     ],
+     [
+      "field:description",
+      "Say what must be checked.",
+      "اكتب ما يجب فحصه."
+     ],
+     [
+      "field:material_result",
+      "After the inspection choose the result in {}.",
+      "بعد الفحص اختر النتيجة في {}."
+     ],
+     [
+      "button:action_resolve",
+      "Write the result on the tab Resolution and press {}.",
+      "اكتب النتيجة في تبويب المعالجة واضغط {}."
+     ],
+     [
+      "button:action_print_mir",
+      "Press {} for the paper form.",
+      "اضغط {} للنموذج الورقي."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "MIR-0007 covers one window of the sample tower. It is in progress, so that window stays in the store. The six requests before it are closed, and their windows could be issued.",
+   "يخص MIR-0007 نافذة واحدة من برج العينة. وهو قيد التنفيذ فتبقى النافذة في المخزن. أما الطلبات الستة السابقة فمغلقة وأمكن صرف نوافذها."
+  ],
+  "after": [
+   "Attach the evidence and press Verify & Close. When the result is accepted, release the lot on {menu:jakh_operations.menu_material_plans}. Only then may the store issue it.",
+   "أرفق الدليل واضغط تحقق وإغلاق. وإذا قُبلت النتيجة فأفرج عن الدفعة في {menu:jakh_operations.menu_material_plans}. وعندها فقط يجوز للمخزن صرفها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The delivery is not in the list of goods",
+     "التسليم غير موجود في قائمة البضاعة"
+    ],
+    [
+     "The receipt is not done yet, or its order belongs to another project.",
+     "الاستلام غير منفذ بعد، أو أن أمره يتبع مشروعًا آخر."
+    ]
+   ],
+   [
+    [
+     "It cannot be closed",
+     "لا يمكن إغلاقه"
+    ],
+    [
+     "Choose the result and attach a picture or a certificate to the record first.",
+     "اختر النتيجة أولًا وأرفق صورة أو شهادة بالسجل."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "MIR",
+     "طلب فحص المواد"
+    ],
+    [
+     "Material inspection request.",
+     "طلب لفحص مواد مستلمة، ويرمز له MIR."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "work-inspections",
+  "menu": "jakh_operations.menu_wir",
+  "article": "quality",
+  "person": "site_engineer",
+  "related": [
+   "material-inspections",
+   "installation-records",
+   "non-conformance"
+  ],
+  "tasks": [
+   "ask-inspection"
+  ],
+  "purpose": [
+   "A request to inspect finished work before it is covered. People call it WIR.",
+   "طلب لفحص عمل منجز قبل تغطيته. ويسمى اختصارًا WIR."
+  ],
+  "when": [
+   "Before concrete is poured, before a wall is closed and after an item is installed.",
+   "قبل صب الخرسانة، وقبل إغلاق الجدار، وبعد تركيب قطعة."
+  ],
+  "setup": [
+   [
+    "The project needs an inspection and test plan in document control. It says what is checked.",
+    "يحتاج المشروع إلى خطة فحص واختبار في ضبط المستندات. وهي تحدد ما يُفحص."
+   ],
+   [
+    "Engineers write requests. Quality or a director accepts and closes them.",
+    "يكتب المهندسون الطلبات. ويقبلها ويغلقها فريق الجودة أو المدير العام."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Say what is ready",
+     "اكتب ما هو جاهز"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      "WIR-0102"
+     ],
+     [
+      "field:project_id",
+      "Marina Gate",
+      true
+     ],
+     [
+      "field:inspection_activity",
+      [
+       "Formwork of the level 3 slab",
+       "شدة بلاطة الطابق الثالث"
+      ]
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Give the request a number in {}.",
+      "أعطِ الطلب رقمًا في {}."
+     ],
+     [
+      "field:project_id",
+      "Choose the {} and the {field:wbs_id}.",
+      "اختر {} و{field:wbs_id}."
+     ],
+     [
+      "field:due_date",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:inspection_activity",
+      "Write the {}.",
+      "اكتب {}."
+     ],
+     [
+      "field:inspection_itp_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:location_id",
+      "Choose the {}.",
+      "اختر {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Add the checklist and submit",
+     "أضف قائمة الفحص ثم قدّم"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      "WIR-0102"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:description",
+      "Say what the inspector must know.",
+      "اكتب ما يجب أن يعرفه الفاحص."
+     ],
+     [
+      "field:inspection_appointment",
+      "Ask for a day and time in {}.",
+      "اطلب يومًا ووقتًا في {}."
+     ],
+     [
+      "add:inspection_checkpoint_ids",
+      "Add one line for each point to check. Tick hold point where work must stop.",
+      "أضف سطرًا لكل نقطة تُفحص. وضع علامة نقطة توقف حيث يجب أن يتوقف العمل."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ],
+    "height": 2200
+   },
+   {
+    "title": [
+     "Inspect the work",
+     "افحص العمل"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "WIR-0101"
+     ]
+    ],
+    "person": "quality_hse",
+    "full": true,
+    "steps": [
+     [
+      "button:action_start",
+      "Quality presses {}.",
+      "يضغط فريق الجودة {}."
+     ],
+     [
+      "field:inspection_checkpoint_ids",
+      "On site enter the measurement and the result of each point.",
+      "في الموقع أدخل القياس ونتيجة كل نقطة."
+     ],
+     [
+      "field:portal_inspection_party_id",
+      "When the Engineer must inspect too, choose them here and share the evidence.",
+      "إذا كان على المهندس الاستشاري أن يفحص أيضًا فاختره هنا وشارك الأدلة."
+     ],
+     [
+      "button:action_print_wir",
+      "Press {} for the paper form.",
+      "اضغط {} للنموذج الورقي."
+     ]
+    ],
+    "height": 2200
+   }
+  ],
+  "example": [
+   "WIR-0101 asks for the steel of the level 3 slab of Marina Gate on 4 January at 10:00. Bar spacing and concrete cover are hold points, so the afternoon pour waits for both.",
+   "يطلب WIR-0101 فحص حديد بلاطة الطابق الثالث في مارينا جيت يوم 4 يناير الساعة 10:00. والمسافات بين القضبان والغطاء الخرساني نقطتا توقف، فينتظر الصب بعد الظهر نجاحهما."
+  ],
+  "after": [
+   "Write the result, press Resolve, attach the evidence and press Verify & Close. Work may then go on. A failed inspection opens a {menu:jakh_assurance.menu_ncrs}.",
+   "اكتب النتيجة واضغط إتمام المعالجة، ثم أرفق الدليل واضغط تحقق وإغلاق. وعندها يستمر العمل. والفحص الراسب يُكتب له {menu:jakh_assurance.menu_ncrs}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The request cannot be submitted",
+     "لا يمكن تقديم الطلب"
+    ],
+    [
+     "Location, activity, time, inspection plan and at least one checklist point are needed.",
+     "الموقع والعمل والوقت وخطة الفحص ونقطة فحص واحدة على الأقل مطلوبة."
+    ]
+   ],
+   [
+    [
+     "The Engineer approved with comments",
+     "قبل المهندس الاستشاري بملاحظات"
+    ],
+    [
+     "The work is not accepted yet. Correct it and press Resubmit inspection.",
+     "العمل غير مقبول بعد. صححه واضغط إعادة تقديم الفحص."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "WIR",
+     "طلب فحص الأعمال"
+    ],
+    [
+     "Work inspection request.",
+     "طلب لفحص عمل منجز، ويرمز له WIR."
+    ]
+   ],
+   [
+    [
+     "Hold point",
+     "نقطة توقف"
+    ],
+    [
+     "A point where work stops until it has passed.",
+     "نقطة يتوقف عندها العمل حتى تنجح."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "all-inspections",
+  "menu": "jakh_assurance.menu_general_inspections",
+  "article": "quality",
+  "person": "quality_hse",
+  "related": [
+   "material-inspections",
+   "work-inspections",
+   "quality-actions"
+  ],
+  "purpose": [
+   "Every inspection in one list: of materials, of work and of anything else.",
+   "كل الفحوص في قائمة واحدة: المواد والأعمال وغيرها."
+  ],
+  "when": [
+   "When you look for an old inspection, or plan the inspections of the week.",
+   "عندما تبحث عن فحص قديم أو تخطط لفحوص الأسبوع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find an inspection",
+     "اعثر على فحص"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a project or a name here.",
+      "اكتب هنا اسم مشروع أو فحص."
+     ],
+     [
+      "column:due_date",
+      "The newest date stands first. A late one is red.",
+      "أحدث تاريخ أولًا، والمتأخر أحمر."
+     ],
+     [
+      "column:responsible_id",
+      "{} is the person to ask.",
+      "{} هو من تسأله."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط السطر لفتحه."
+     ]
+    ],
+    "tip": [
+     "Write new requests on the two screens for material and for work. Their forms have the right questions.",
+     "اكتب الطلبات الجديدة في شاشتي المواد والأعمال، ففي نماذجهما الأسئلة الصحيحة."
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has more than 100 inspections. Four of them are material inspections still in progress, one on each running project; the one of Marina Gate was due on 27 December and is red.",
+   "لدى شركة العينة أكثر من 100 فحص. منها أربعة فحوص مواد قيد التنفيذ، واحد في كل مشروع قائم. وكان فحص مارينا جيت مستحقًا في 27 ديسمبر فهو أحمر."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot change an old inspection",
+     "لا يمكنك تغيير فحص قديم"
+    ],
+    [
+     "A closed inspection is proof and stays as it is. Write a new one.",
+     "الفحص المغلق دليل ويبقى كما هو. اكتب فحصًا جديدًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "non-conformance",
+  "menu": "jakh_assurance.menu_ncrs",
+  "article": "quality",
+  "person": "site_engineer",
+  "related": [
+   "corrective-actions",
+   "work-inspections",
+   "snags"
+  ],
+  "tasks": [
+   "ncr"
+  ],
+  "purpose": [
+   "A report that work or material does not meet the drawing or the specification. People call it NCR.",
+   "تقرير بأن عملًا أو مادة لا يطابق المخطط أو المواصفات. ويسمى اختصارًا NCR."
+  ],
+  "when": [
+   "As soon as you see the fault, before it is covered.",
+   "فور رؤية العيب وقبل تغطيته."
+  ],
+  "setup": [
+   [
+    "Engineers and quality staff write reports. Somebody else than the writer must close them.",
+    "يكتب المهندسون وفريق الجودة التقارير. ويجب أن يغلقها شخص غير كاتبها."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Report the fault",
+     "سجّل العيب"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Cover too small in beam B7",
+       "غطاء خرساني قليل في الجسر B7"
+      ]
+     ],
+     [
+      "field:project_id",
+      "Marina Gate",
+      true
+     ],
+     [
+      "field:description",
+      [
+       "Cover is 15 mm. The drawing asks for 30 mm.",
+       "الغطاء 15 مم والمطلوب في المخطط 30 مم."
+      ]
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Say in {} what is wrong and where.",
+      "اكتب في {} ما الخطأ وأين."
+     ],
+     [
+      "field:project_id",
+      "Choose the {} and the {field:wbs_id}.",
+      "اختر {} و{field:wbs_id}."
+     ],
+     [
+      "field:responsible_id",
+      "Choose who must correct it, until the {field:due_date}.",
+      "اختر من يصححه قبل {field:due_date}."
+     ],
+     [
+      "field:severity",
+      "Say how serious it is.",
+      "حدد مدى خطورته."
+     ],
+     [
+      "field:description",
+      "Write the facts: what you measured and what is required.",
+      "اكتب الحقائق: ما قستَه وما هو مطلوب."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Accept it and follow the correction",
+     "اقبله وتابع التصحيح"
+    ],
+    "domain": [
+     [
+      "name",
+      "like",
+      "NCR-0102"
+     ]
+    ],
+    "person": "quality_hse",
+    "full": true,
+    "steps": [
+     [
+      "button:action_start",
+      "Quality presses {} and the correction begins.",
+      "يضغط فريق الجودة {} ويبدأ التصحيح."
+     ],
+     [
+      "field:share_with_parties",
+      "Tick {} when the Engineer must verify it.",
+      "ضع علامة {} عندما يجب أن يتحقق المهندس الاستشاري."
+     ],
+     [
+      "css:.o_notebook .nav-item:nth-child(2) button",
+      "On {} write how it was repaired.",
+      "في {} اكتب كيف أُصلح."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "NCR-0102 reports honeycombing, 300 mm high, at the foot of column C4 on level 2. The site engineer has until 8 January to repair it.",
+   "يسجل NCR-0102 تعشيشًا بارتفاع 300 مم أسفل العمود C4 في الطابق الثاني. وأمام مهندس الموقع حتى 8 يناير لإصلاحه."
+  ],
+  "after": [
+   "After the repair press Resolve. Attach a picture, and another person presses Verify & Close. If the same fault can come back, open a {menu:jakh_assurance.menu_corrective_actions}.",
+   "بعد الإصلاح اضغط إتمام المعالجة. ثم أرفق صورة ويضغط شخص آخر تحقق وإغلاق. وإذا كان العيب قد يتكرر فافتح سجلًا في {menu:jakh_assurance.menu_corrective_actions}."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot close your own report",
+     "لا يمكنك إغلاق تقريرك"
+    ],
+    [
+     "A second person must check the correction.",
+     "يجب أن يتحقق شخص آخر من التصحيح."
+    ]
+   ],
+   [
+    [
+     "A shared report does not close",
+     "تقرير مشترك لا يُغلق"
+    ],
+    [
+     "The Engineer has not verified it yet. Enter their letter with Record a response received by letter.",
+     "لم يتحقق المهندس الاستشاري بعد. سجّل خطابه بزر تسجيل رد وارد بخطاب."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "NCR",
+     "تقرير عدم المطابقة"
+    ],
+    [
+     "Non-conformance report.",
+     "تقرير بأن العمل لا يطابق المطلوب، ويرمز له NCR."
+    ]
+   ],
+   [
+    [
+     "Honeycombing",
+     "التعشيش"
+    ],
+    [
+     "Holes in concrete where the mix did not fill the formwork.",
+     "فراغات في الخرسانة لم تملأها الخلطة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "snags",
+  "menu": "jakh_assurance.menu_snags",
+  "article": "quality",
+  "person": "site_engineer",
+  "related": [
+   "non-conformance",
+   "quality-analysis",
+   "site-diaries"
+  ],
+  "tasks": [
+   "snag"
+  ],
+  "purpose": [
+   "Small faults that must be repaired before the building is handed over, with a picture before and after.",
+   "عيوب صغيرة يجب إصلاحها قبل تسليم المبنى، مع صورة قبل الإصلاح وبعده."
+  ],
+  "when": [
+   "While you walk through finished rooms. It works well on a phone.",
+   "أثناء مرورك في الغرف المنجزة. ويعمل جيدًا على الهاتف."
+  ],
+  "setup": [
+   [
+    "Engineers and quality staff record snags. Quality or a director accepts and closes them.",
+    "يسجل الملاحظات المهندسون وفريق الجودة. ويقبلها ويغلقها فريق الجودة أو المدير العام."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what is open",
+     "شاهد المفتوح"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:responsible_partner_id",
+      "{} is the company that must repair it.",
+      "{} هي الشركة التي يجب أن تصلحه."
+     ],
+     [
+      "column:due_date",
+      "A red line is late.",
+      "السطر الأحمر متأخر."
+     ],
+     [
+      "view:kanban",
+      "Press {} for cards, which are easier on a phone.",
+      "اضغط {} للبطاقات، وهي أسهل على الهاتف."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Record one",
+     "سجّل ملاحظة"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Scratched window frame, flat 204",
+       "خدش في إطار نافذة، شقة 204"
+      ]
+     ],
+     [
+      "field:project_id",
+      "Marina Gate",
+      true
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Say what is wrong and where.",
+      "اكتب ما الخطأ وأين."
+     ],
+     [
+      "field:location_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:responsible_partner_id",
+      "Choose who must repair it, until the {field:due_date}.",
+      "اختر من يصلحه قبل {field:due_date}."
+     ],
+     [
+      "field:photo_before_ids",
+      "Add a picture.",
+      "أضف صورة."
+     ],
+     [
+      "field:description",
+      "Describe it in {}.",
+      "صِفه في {}."
+     ],
+     [
+      "save",
+      "Press save. Then the button to submit appears.",
+      "اضغط حفظ. وبعدها يظهر زر التقديم."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Prove the repair",
+     "أثبت الإصلاح"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Door frame out of plumb, level 2"
+     ],
+     [
+      "project_id.name",
+      "like",
+      "Marina Gate"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:resolution",
+      "Write what was done.",
+      "اكتب ما نُفذ."
+     ],
+     [
+      "field:photo_after_ids",
+      "Add a picture of the repaired work.",
+      "أضف صورة للعمل بعد الإصلاح."
+     ],
+     [
+      "button:action_resolve",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A door frame on level 2 of Marina Gate is out of plumb. Titan Piling & Shoring had until 25 December to repair it, so the line is red now.",
+   "إطار باب في الطابق الثاني من مارينا جيت مائل. وكان على شركة تيتان إصلاحه قبل 25 ديسمبر، لذلك السطر أحمر الآن."
+  ],
+  "after": [
+   "Quality looks at the second picture and presses Verify & Close. Open snags show on the project until they are closed.",
+   "ينظر فريق الجودة إلى الصورة الثانية ويضغط تحقق وإغلاق. وتظهر الملاحظات المفتوحة في المشروع حتى تُغلق."
+  ],
+  "mistakes": [
+   [
+    [
+     "The snag cannot be closed",
+     "لا يمكن إغلاق الملاحظة"
+    ],
+    [
+     "The picture after the repair is missing.",
+     "صورة ما بعد الإصلاح ناقصة."
+    ]
+   ],
+   [
+    [
+     "The place or the project is wrong",
+     "المكان أو المشروع خاطئ"
+    ],
+    [
+     "They are fixed after submitting. Ask quality to cancel it, and write a new one.",
+     "يثبتان بعد التقديم. اطلب من فريق الجودة إلغاءها واكتب ملاحظة جديدة."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Snag",
+     "ملاحظة استلام"
+    ],
+    [
+     "A small fault found before handover.",
+     "عيب صغير يُكتشف قبل التسليم."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "corrective-actions",
+  "menu": "jakh_assurance.menu_corrective_actions",
+  "article": "quality",
+  "person": "quality_hse",
+  "related": [
+   "non-conformance",
+   "rejected-goods",
+   "incidents"
+  ],
+  "purpose": [
+   "What you change so that the same fault does not come back.",
+   "ما تغيره حتى لا يتكرر العيب نفسه."
+  ],
+  "when": [
+   "After a serious fault, an incident, or a fault that came back.",
+   "بعد عيب خطير أو حادث أو عيب تكرر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Write the action",
+     "اكتب الإجراء"
+    ],
+    "domain": [
+     [
+      "name",
+      "like",
+      "Check vibrator"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Say in {} what will change.",
+      "اكتب في {} ما الذي سيتغير."
+     ],
+     [
+      "field:responsible_id",
+      "One person is responsible, until the {field:due_date}.",
+      "شخص واحد مسؤول قبل {field:due_date}."
+     ],
+     [
+      "field:description",
+      "Write what caused the fault and what you will do differently.",
+      "اكتب سبب العيب وما ستفعله بشكل مختلف."
+     ],
+     [
+      "css:.o_notebook .nav-item:nth-child(2) button",
+      "When it is done, write on {} how you know that it works.",
+      "عند الانتهاء اكتب في {} كيف عرفت أنه ناجح."
+     ],
+     [
+      "button:action_resolve",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Honeycombing was found twice in columns. From now on the foreman checks the vibrator and the pour height before each pour. The action is due on 10 January.",
+   "وُجد التعشيش مرتين في الأعمدة. ومن الآن يفحص المراقب الهزاز وارتفاع الصب قبل كل صبة. والإجراء مستحق في 10 يناير."
+  ],
+  "after": [
+   "Another person than the writer checks it after some weeks and presses Verify & Close.",
+   "يتحقق منه شخص غير كاتبه بعد أسابيع ويضغط تحقق وإغلاق."
+  ],
+  "mistakes": [
+   [
+    [
+     "The action only says that people must be careful",
+     "الإجراء يقول فقط إن على الناس الانتباه"
+    ],
+    [
+     "Write something that can be checked, such as a new step or a new tool.",
+     "اكتب شيئًا يمكن التحقق منه، مثل خطوة جديدة أو أداة جديدة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "installation-records",
+  "menu": "jakh_operations.menu_material_installations",
+  "article": "material-traceability",
+  "person": "site_engineer",
+  "related": [
+   "material-plans",
+   "work-inspections",
+   "material-inspections"
+  ],
+  "purpose": [
+   "Shows which item was installed in which place, and the result of its inspection.",
+   "يبيّن أي قطعة رُكبت في أي مكان ونتيجة فحصها."
+  ],
+  "when": [
+   "For items that you must be able to trace, such as windows and doors with a serial number.",
+   "للقطع التي يجب تتبعها، مثل النوافذ والأبواب ذات الرقم التسلسلي."
+  ],
+  "setup": [
+   [
+    "The project needs an approved material plan, a passed inspection of the delivery and a store issue to that floor.",
+    "يحتاج المشروع إلى خطة مواد معتمدة وفحص ناجح للتسليم وصرف من المخزن لذلك الطابق."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a place",
+     "اعثر على مكان"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:opening",
+      "One line is one place, such as a window opening.",
+      "السطر الواحد مكان واحد، مثل فتحة نافذة."
+     ],
+     [
+      "column:lot_id",
+      "{} says which item is there.",
+      "{} يبيّن أي قطعة موجودة هناك."
+     ],
+     [
+      "column:state",
+      "{} shows whether it was accepted.",
+      "{} يبيّن هل قُبلت."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Record an installation",
+     "سجّل التركيب"
+    ],
+    "new": true,
+    "full": true,
+    "steps": [
+     [
+      "field:opening",
+      "Enter the place.",
+      "أدخل المكان."
+     ],
+     [
+      "field:plan_id",
+      "Choose the {} and the {field:location_id}.",
+      "اختر {} و{field:location_id}."
+     ],
+     [
+      "field:issue_line_id",
+      "Choose the goods that left the store.",
+      "اختر البضاعة التي صُرفت من المخزن."
+     ],
+     [
+      "field:batch_release_id",
+      "Choose the passed inspection of the delivery.",
+      "اختر الفحص الناجح للتسليم."
+     ],
+     [
+      "button:action_install",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Deal with a rejection",
+     "عالج الرفض"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "rejected"
+     ]
+    ],
+    "person": "quality_hse",
+    "click": [
+     "css:.o_notebook .nav-item:nth-child(2) button"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:ncr_id",
+      "A rejected item has a report here.",
+      "للقطعة المرفوضة تقرير هنا."
+     ],
+     [
+      "field:inspection_id",
+      "After the repair, link the new inspection.",
+      "بعد الإصلاح اربط الفحص الجديد."
+     ],
+     [
+      "button:action_record_inspection",
+      "Press {} to take over its result.",
+      "اضغط {} لأخذ نتيجته."
+     ],
+     [
+      "button:action_remove",
+      "If the item must go, write the reason and press {}.",
+      "إذا وجبت إزالة القطعة فاكتب السبب واضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Window F01-East-W002 of the sample tower was rejected because of its seal. W003 had the same fault, was corrected and passed its second inspection. W005 broke: it was removed and a new one took its place.",
+   "رُفضت النافذة F01-East-W002 في برج العينة بسبب مانع التسرب. وكان في W003 العيب نفسه فصُححت ونجحت في فحصها الثاني. وانكسرت W005 فأُزيلت وحلت محلها نافذة جديدة."
+  ],
+  "after": [
+   "Every result stays in the list of decisions, also the first rejection. A scrapped item is a cost that Finance links.",
+   "تبقى كل النتائج في قائمة القرارات، ومنها الرفض الأول. والقطعة المتلفة تكلفة تربطها المالية."
+  ],
+  "mistakes": [
+   [
+    [
+     "The installation is refused because of the issue or the receipt",
+     "يُرفض التركيب بسبب الصرف أو الاستلام"
+    ],
+    [
+     "The issue and the inspected delivery must be of the same lot or serial number, and the issue must be to this floor.",
+     "يجب أن يكون الصرف والتسليم المفحوص للدفعة أو الرقم التسلسلي نفسه، وأن يكون الصرف لهذا الطابق."
+    ]
+   ],
+   [
+    [
+     "The place already has an item",
+     "المكان فيه قطعة"
+    ],
+    [
+     "Record the removal of the old one first.",
+     "سجّل إزالة القديمة أولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "control-points",
+  "menu": "jakh_operations.menu_quality_points",
+  "article": "receiving-quality",
+  "person": "quality_hse",
+  "related": [
+   "goods-checks",
+   "measuring-tools",
+   "rejected-goods"
+  ],
+  "purpose": [
+   "The rules that say which goods or work steps are checked, and with which questions.",
+   "القواعد التي تحدد أي بضاعة أو خطوات عمل تُفحص وبأي أسئلة."
+  ],
+  "when": [
+   "Once at the start, and when a new product or supplier needs a check.",
+   "مرة عند البداية، وعندما يحتاج منتج أو مورد جديد إلى فحص."
+  ],
+  "setup": [
+   [
+    "Only quality staff and directors may change rules. Without an active rule nothing is checked.",
+    "لا يغير القواعد إلا فريق الجودة والمدير العام. ولا يُفحص شيء بلا قاعدة مفعّلة."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the rules",
+     "اقرأ القواعد"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:stage",
+      "{} tells the moment of the check.",
+      "{} يبيّن لحظة الفحص."
+     ],
+     [
+      "column:applies_to",
+      "{} tells which goods it covers.",
+      "{} يبيّن أي بضاعة يغطيها."
+     ],
+     [
+      "column:active",
+      "Switch a rule off here. Old checks stay.",
+      "أوقف القاعدة هنا، وتبقى الفحوص القديمة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Set up a rule",
+     "أعدّ قاعدة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Welded frame"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Give it a name that people understand.",
+      "أعطها اسمًا يفهمه الناس."
+     ],
+     [
+      "field:stage",
+      "Choose the moment in {}.",
+      "اختر اللحظة في {}."
+     ],
+     [
+      "field:product_ids",
+      "Limit it to products or groups, or leave these empty for all goods.",
+      "اقصرها على منتجات أو فئات، أو اترك هذه فارغة لكل البضاعة."
+     ],
+     [
+      "field:hours_to_check",
+      "Say how long a check may wait.",
+      "حدد كم يجوز أن ينتظر الفحص."
+     ],
+     [
+      "field:line_ids",
+      "Write the questions. A measured answer needs its lowest and highest value.",
+      "اكتب الأسئلة. والإجابة المقيسة تحتاج إلى حدها الأدنى والأعلى."
+     ]
+    ],
+    "tip": [
+     "Limits come from the responsible engineer. The ERP never suggests one.",
+     "الحدود يعطيها المهندس المسؤول. ولا يقترحها النظام أبدًا."
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has five rules: one for all goods, one for steel sections, one before concrete is poured, one for welded frames and one for finished precast units. Steel sections follow their own rule, because the closest rule wins.",
+   "لدى شركة العينة خمس قواعد: للبضاعة كلها، ولمقاطع الحديد، وقبل صب الخرسانة، وللإطارات الملحومة، وللقطع الجاهزة. وتتبع مقاطع الحديد قاعدتها الخاصة لأن القاعدة الأقرب هي التي تُطبق."
+  ],
+  "after": [
+   "From now on every matching receipt or work step makes a check in {menu:jakh_operations.menu_quality_checks}.",
+   "من الآن ينشئ كل استلام أو خطوة عمل مطابقة فحصًا في {menu:jakh_operations.menu_quality_checks}."
+  ],
+  "mistakes": [
+   [
+    [
+     "Two rules fit the same goods",
+     "قاعدتان تنطبقان على البضاعة نفسها"
+    ],
+    [
+     "Only the closest is used: the product first, then the group, then the supplier.",
+     "تُستخدم الأقرب فقط: المنتج أولًا ثم الفئة ثم المورد."
+    ]
+   ],
+   [
+    [
+     "A changed question does not show in an old check",
+     "سؤال معدّل لا يظهر في فحص قديم"
+    ],
+    [
+     "A check keeps the questions of the day it was made.",
+     "يحتفظ الفحص بأسئلة يوم إنشائه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "measuring-tools",
+  "menu": "jakh_operations.menu_quality_gauges",
+  "article": "receiving-quality",
+  "person": "quality_hse",
+  "related": [
+   "control-points",
+   "goods-checks"
+  ],
+  "purpose": [
+   "The register of tapes, callipers and other tools, with the date until their calibration is valid.",
+   "سجل الأشرطة والقدمات وغيرها من الأدوات، مع تاريخ صلاحية معايرتها."
+  ],
+  "when": [
+   "When you buy a tool, and each time it comes back from the laboratory.",
+   "عند شراء أداة، وكلما عادت من المختبر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See which are still valid",
+     "شاهد الصالح منها"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:valid_until",
+      "The tool may be used until {}.",
+      "يجوز استخدام الأداة حتى {}."
+     ],
+     [
+      "column:kept_by",
+      "{} has the tool.",
+      "الأداة لدى {}."
+     ],
+     [
+      "row:0",
+      "Press a tool to open it.",
+      "اضغط أداة لفتحها."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Enter a new calibration",
+     "أدخل معايرة جديدة"
+    ],
+    "domain": [
+     [
+      "serial",
+      "=",
+      "WG-0011"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:calibrated_on",
+      "Enter the date on the certificate.",
+      "أدخل التاريخ المكتوب في الشهادة."
+     ],
+     [
+      "field:valid_until",
+      "Enter the last valid day.",
+      "أدخل آخر يوم صلاحية."
+     ],
+     [
+      "field:certificate",
+      "Enter the number of the certificate.",
+      "أدخل رقم الشهادة."
+     ],
+     [
+      "field:certificate_ids",
+      "Add the certificate as a file.",
+      "أضف الشهادة كملف."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The welding gauge WG-0011 was valid until 15 December 2026, so it must go to the laboratory. The rebound hammer follows on 19 January.",
+   "كان مقياس اللحام WG-0011 صالحًا حتى 15 ديسمبر 2026، فيجب إرساله إلى المختبر. ويليه مطرقة الارتداد في 19 يناير."
+  ],
+  "after": [
+   "A check that needs a measuring tool asks which one was used.",
+   "الفحص الذي يحتاج إلى أداة قياس يسأل عن الأداة المستخدمة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The number is already in the register",
+     "الرقم موجود في السجل"
+    ],
+    [
+     "The same tool was entered before, perhaps archived. Use the filter Archived to find it.",
+     "أُدخلت الأداة نفسها من قبل وربما أُرشفت. استخدم مرشح مؤرشفة للعثور عليها."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Calibration",
+     "المعايرة"
+    ],
+    [
+     "A laboratory compares a tool with an exact one.",
+     "يقارن المختبر الأداة بأداة دقيقة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "permits",
+  "menu": "jakh_assurance.menu_permits",
+  "article": "quality",
+  "person": "site_engineer",
+  "related": [
+   "risk-assessments",
+   "incidents",
+   "site-diaries"
+  ],
+  "tasks": [
+   "permit"
+  ],
+  "purpose": [
+   "Written permission for dangerous work, with a start and an end. People call it PTW.",
+   "إذن مكتوب لعمل خطر، له بداية ونهاية. ويسمى اختصارًا PTW."
+  ],
+  "when": [
+   "Before hot work, lifting, work at height, digging or work in a closed space.",
+   "قبل الأعمال الساخنة أو الرفع أو العمل على ارتفاع أو الحفر أو الأماكن المغلقة."
+  ],
+  "setup": [
+   [
+    "Engineers ask for a permit. Quality or a director starts it.",
+    "يطلب المهندسون التصريح. ويبدؤه فريق الجودة أو المدير العام."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Ask for a permit",
+     "اطلب تصريحًا"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Hot work: cutting steel at the roof",
+       "أعمال ساخنة: قص حديد في السطح"
+      ]
+     ],
+     [
+      "field:project_id",
+      "Marina Gate",
+      true
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Say in {} what work it is and where.",
+      "اكتب في {} ما العمل وأين."
+     ],
+     [
+      "field:responsible_id",
+      "Choose who supervises the work on site.",
+      "اختر من يشرف على العمل في الموقع."
+     ],
+     [
+      "field:permit_start",
+      "Enter {} and {field:permit_end}. Keep it to one shift.",
+      "أدخل {} و{field:permit_end}، في حدود وردية واحدة."
+     ],
+     [
+      "field:description",
+      "Write the dangers and what protects people.",
+      "اكتب المخاطر وما يحمي الناس."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Check and start it",
+     "تحقق ثم ابدأ"
+    ],
+    "domain": [
+     [
+      "kind",
+      "=",
+      "permit"
+     ],
+     [
+      "state",
+      "=",
+      "submitted"
+     ]
+    ],
+    "person": "quality_hse",
+    "full": true,
+    "steps": [
+     [
+      "field:description",
+      "Go to the place and compare it with the text.",
+      "اذهب إلى المكان وقارنه بالنص."
+     ],
+     [
+      "button:action_start",
+      "Press {} inside the hours of the permit. Work may begin now.",
+      "اضغط {} خلال ساعات التصريح. ويجوز بدء العمل الآن."
+     ],
+     [
+      "button:action_cancel",
+      "Press {} when the work will not happen.",
+      "اضغط {} إذا لن يُنفذ العمل."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Lifting the roof plant units of Marina Gate has a permit for 31 December from 15:00. It still waits for quality, so nobody may lift yet.",
+   "لرفع وحدات السطح في مارينا جيت تصريح ليوم 31 ديسمبر من الساعة 15:00. وهو ينتظر فريق الجودة، فلا يجوز لأحد الرفع بعد."
+  ],
+  "after": [
+   "When the work is finished, write in Resolution that the area is safe, attach a picture and close the permit.",
+   "عند انتهاء العمل اكتب في المعالجة أن المكان آمن، وأرفق صورة وأغلق التصريح."
+  ],
+  "mistakes": [
+   [
+    [
+     "The permit does not start",
+     "التصريح لا يبدأ"
+    ],
+    [
+     "Its start time has not come yet, or its end has passed. Ask for a new one when it has passed.",
+     "لم يحن وقت بدايته بعد أو انتهى وقته. اطلب تصريحًا جديدًا إذا انتهى."
+    ]
+   ],
+   [
+    [
+     "Work goes on after the end",
+     "العمل مستمر بعد وقت الانتهاء"
+    ],
+    [
+     "The ERP does not stop anyone. Stop the work and ask for a new permit.",
+     "لا يوقف النظام أحدًا. أوقف العمل واطلب تصريحًا جديدًا."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "PTW",
+     "تصريح عمل"
+    ],
+    [
+     "Permit to work.",
+     "إذن مكتوب لعمل خطر، ويرمز له PTW."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "incidents",
+  "menu": "jakh_assurance.menu_incidents",
+  "article": "quality",
+  "person": "site_engineer",
+  "related": [
+   "corrective-actions",
+   "permits",
+   "risk-assessments"
+  ],
+  "tasks": [
+   "incident"
+  ],
+  "purpose": [
+   "Accidents, injuries and near misses, with their cause and what was changed.",
+   "الحوادث والإصابات والحوادث الوشيكة، مع سببها وما تغير بعدها."
+  ],
+  "when": [
+   "At once, also when nobody was hurt. First help the person and make the place safe.",
+   "فورًا، حتى إذا لم يُصب أحد. ساعد المصاب أولًا وأمّن المكان."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Report it",
+     "سجّل الحادث"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Worker slipped on the wet stair, block A",
+       "انزلاق عامل على درج مبلل، المبنى أ"
+      ]
+     ],
+     [
+      "field:project_id",
+      "Marina Gate",
+      true
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Say in {} what happened and where.",
+      "اكتب في {} ما حدث وأين."
+     ],
+     [
+      "field:severity",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:due_date",
+      "Enter until when it must be investigated.",
+      "أدخل متى يجب أن ينتهي التحقيق."
+     ],
+     [
+      "field:description",
+      "Write only facts: when, who saw it, what was done at once.",
+      "اكتب الحقائق فقط: متى ومن رآه وما فُعل فورًا."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Investigate it",
+     "حقّق فيه"
+    ],
+    "domain": [
+     [
+      "name",
+      "like",
+      "Near miss: plank"
+     ]
+    ],
+    "person": "quality_hse",
+    "full": true,
+    "steps": [
+     [
+      "button:action_start",
+      "Quality presses {} and looks for the cause.",
+      "يضغط فريق الجودة {} ويبحث عن السبب."
+     ],
+     [
+      "css:.o_notebook .nav-item:nth-child(2) button",
+      "On {} write the cause and what will change.",
+      "في {} اكتب السبب وما سيتغير."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A loose plank fell from level 2 of the scaffold at Marina Gate. Nobody was under it. It is still reported, because next time somebody may be there.",
+   "سقط لوح غير مثبت من الطابق الثاني للسقالة في مارينا جيت. ولم يكن أحد تحته. ومع ذلك سُجّل، فقد يكون أحد هناك في المرة القادمة."
+  ],
+  "after": [
+   "Open a {menu:jakh_assurance.menu_corrective_actions} for the change. Another person than the writer closes the incident.",
+   "افتح سجلًا في {menu:jakh_assurance.menu_corrective_actions} للتغيير المطلوب. ويغلق الحادث شخص غير كاتبه."
+  ],
+  "mistakes": [
+   [
+    [
+     "You think this record informs the authorities",
+     "تظن أن هذا السجل يُبلغ الجهات الرسمية"
+    ],
+    [
+     "It does not. Report to them as the law of your country asks.",
+     "لا يفعل ذلك. أبلغها كما يطلب قانون بلدك."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Near miss",
+     "حادث وشيك"
+    ],
+    [
+     "Something that could have hurt somebody, but did not.",
+     "شيء كان يمكن أن يؤذي أحدًا ولم يفعل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "risk-assessments",
+  "menu": "jakh_assurance.menu_risk_assessments",
+  "article": "quality",
+  "person": "site_engineer",
+  "related": [
+   "permits",
+   "incidents",
+   "corrective-actions"
+  ],
+  "purpose": [
+   "Says before the work what can go wrong and what protects people.",
+   "يبيّن قبل العمل ما قد يحدث من خطر وما يحمي الناس."
+  ],
+  "when": [
+   "Before a new kind of work starts, and again when the work changes.",
+   "قبل بدء نوع جديد من الأعمال، ومرة أخرى عندما يتغير العمل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Write the dangers and the protection",
+     "اكتب المخاطر والحماية"
+    ],
+    "domain": [
+     [
+      "name",
+      "like",
+      "lifting precast stairs"
+     ]
+    ],
+    "person": "quality_hse",
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "{} says which work it is.",
+      "{} يبيّن أي عمل هو."
+     ],
+     [
+      "field:severity",
+      "{} is how bad the worst danger is.",
+      "{} هو مدى سوء أكبر خطر."
+     ],
+     [
+      "field:description",
+      "List each danger, and next to it what you do against it.",
+      "اكتب كل خطر وبجانبه ما تفعله ضده."
+     ],
+     [
+      "button:action_start",
+      "Quality reads it and presses {}.",
+      "يقرؤه فريق الجودة ويضغط {}."
+     ],
+     [
+      "css:.o_notebook .nav-item:nth-child(2) button",
+      "On {} write that the crew was told, and when.",
+      "في {} اكتب أن الفريق أُبلغ ومتى."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "For lifting precast stairs at Marina Gate the dangers are a falling load, crushing and wind. The zone is closed, one person gives the signals, and work stops above 32 km/h of wind.",
+   "في رفع الأدراج الجاهزة في مارينا جيت المخاطر هي سقوط الحمل والانحشار والرياح. تُغلق المنطقة ويعطي شخص واحد الإشارات ويتوقف العمل إذا زادت الرياح على 32 كم/س."
+  ],
+  "after": [
+   "Attach the signed list of the crew and close it. A dangerous step also needs a {menu:jakh_assurance.menu_permits}.",
+   "أرفق قائمة الفريق الموقعة وأغلقه. والخطوة الخطرة تحتاج أيضًا إلى سجل في {menu:jakh_assurance.menu_permits}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The same text is used for every job",
+     "النص نفسه لكل عمل"
+    ],
+    [
+     "Look at the real place first. Wind, neighbours and other crews differ.",
+     "انظر إلى المكان الحقيقي أولًا. فالرياح والجيران والفرق الأخرى تختلف."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "quality-actions",
+  "menu": "jakh_assurance.menu_cases",
+  "article": "quality",
+  "person": "quality_hse",
+  "related": [
+   "all-inspections",
+   "quality-analysis",
+   "non-conformance"
+  ],
+  "purpose": [
+   "Everything that is open in quality and safety, of every kind, in one list.",
+   "كل ما هو مفتوح في الجودة والسلامة بكل أنواعه في قائمة واحدة."
+  ],
+  "when": [
+   "Every morning, and before the weekly site meeting.",
+   "كل صباح وقبل اجتماع الموقع الأسبوعي."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Work through the list",
+     "راجع القائمة"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "css:.o_searchview_facet",
+      "Only open records show. Remove this filter to see closed ones.",
+      "تظهر السجلات المفتوحة فقط. أزل هذا المرشح لترى المغلقة."
+     ],
+     [
+      "column:kind",
+      "{} tells what it is.",
+      "{} يبيّن نوعه."
+     ],
+     [
+      "column:due_date",
+      "Begin with the red lines.",
+      "ابدأ بالأسطر الحمراء."
+     ],
+     [
+      "view:calendar",
+      "Press {} to see them by day.",
+      "اضغط {} لرؤيتها حسب اليوم."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Before the weekly meeting the quality inspector goes through the red lines: four snags of 25 December, the late material inspection of Marina Gate and the rework of a wall panel.",
+   "قبل الاجتماع الأسبوعي يراجع مفتش الجودة الأسطر الحمراء: أربع ملاحظات ليوم 25 ديسمبر وفحص المواد المتأخر في مارينا جيت وإعادة العمل على لوح جدار."
+  ],
+  "mistakes": [
+   [
+    [
+     "A record of yours is not there",
+     "سجلك غير موجود"
+    ],
+    [
+     "It is closed or cancelled, or it belongs to a project that you may not see.",
+     "أُغلق أو أُلغي، أو يتبع مشروعًا لا يجوز لك رؤيته."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "quality-analysis",
+  "menu": "jakh_assurance.menu_case_analysis",
+  "article": "quality",
+  "person": "quality_hse",
+  "related": [
+   "quality-actions",
+   "snags",
+   "supplier-quality"
+  ],
+  "purpose": [
+   "Counts inspections, faults and incidents by kind, status and project. Closed ones are included.",
+   "يعدّ الفحوص والعيوب والحوادث حسب النوع والحالة والمشروع، ومنها المغلقة."
+  ],
+  "when": [
+   "Every month, to see where faults come from.",
+   "كل شهر لترى من أين تأتي العيوب."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the picture",
+     "اقرأ الرسم"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas",
+      "One bar is one kind. Its colours are the statuses.",
+      "العمود الواحد نوع واحد، وألوانه هي الحالات."
+     ],
+     [
+      "view:pivot",
+      "Press {} for the numbers by project.",
+      "اضغط {} للأرقام حسب المشروع."
+     ],
+     [
+      "view:list",
+      "Press {} for the records themselves.",
+      "اضغط {} للسجلات نفسها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Inspections are by far the largest bar, and nearly all are closed. That is healthy. Look at the small bars instead: non-conformance and snags that stay open.",
+   "عمود الفحوص هو الأكبر بفارق كبير، ومعظمها مغلق، وهذا جيد. انظر بدلًا من ذلك إلى الأعمدة الصغيرة: عدم المطابقة والملاحظات التي تبقى مفتوحة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A project with no faults looks perfect",
+     "مشروع بلا عيوب يبدو مثاليًا"
+    ],
+    [
+     "Perhaps nobody writes them down. Compare it with the number of its inspections.",
+     "ربما لا يسجلها أحد. قارنه بعدد فحوصه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "supplier-quality",
+  "menu": "jakh_operations.menu_supplier_quality",
+  "article": "receiving-quality",
+  "person": "quality_hse",
+  "related": [
+   "goods-checks",
+   "rejected-goods",
+   "vendors"
+  ],
+  "purpose": [
+   "Shows how much of each supplier's goods passed the check.",
+   "يبيّن كم من بضاعة كل مورد نجح في الفحص."
+  ],
+  "when": [
+   "Before you buy again, and when you choose between two suppliers.",
+   "قبل أن تشتري مرة أخرى، وعندما تختار بين موردين."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare the suppliers",
+     "قارن الموردين"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas",
+      "A higher bar is better: 100 means that nothing was rejected.",
+      "العمود الأعلى أفضل: 100 يعني أن شيئًا لم يُرفض."
+     ],
+     [
+      "view:pivot",
+      "Press {} for the numbers.",
+      "اضغط {} للأرقام."
+     ],
+     [
+      "view:list",
+      "Press {} for the single checks.",
+      "اضغط {} للفحوص المفردة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Falcon Bay Steel and Lagoon Fixings both reach a little over 90 percent. The buyer asks each what went wrong before the next order.",
+   "تصل فالكون باي ستيل ولاجون فيكسنغز إلى أكثر بقليل من 90 بالمئة. ويسأل المشتري كلًا منهما عما حدث قبل الأمر التالي."
+  ],
+  "mistakes": [
+   [
+    [
+     "A supplier is missing",
+     "مورد غير موجود"
+    ],
+    [
+     "Only finished checks count. Nothing of this supplier was checked yet.",
+     "لا تُحسب إلا الفحوص المكتملة، ولم يُفحص شيء من هذا المورد بعد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "poor-quality-cost",
+  "menu": "jakh_operations.menu_quality_costs",
+  "article": "receiving-quality",
+  "person": "director",
+  "related": [
+   "rejected-goods",
+   "recovered-material",
+   "supplier-quality"
+  ],
+  "purpose": [
+   "Shows what faults cost: rejected goods, scrap and repairs, less what was saved.",
+   "يبيّن كم كلّفت العيوب: البضاعة المرفوضة والإتلاف والإصلاح، ناقصًا ما استُعيد."
+  ],
+  "when": [
+   "Every month, together with the reasons for rejection.",
+   "كل شهر مع أسباب الرفض."
+  ],
+  "setup": [
+   [
+    "Directors and finance staff see this report, because it shows money.",
+    "يرى هذا التقرير المدير العام وموظفو المالية لأنه يعرض المبالغ."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what it costs",
+     "شاهد التكلفة"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas",
+      "The part below zero was saved.",
+      "الجزء تحت الصفر هو ما استُعيد."
+     ],
+     [
+      "view:pivot",
+      "Press {} for the amounts.",
+      "اضغط {} للمبالغ."
+     ],
+     [
+      "view:list",
+      "Press {} and then a row to open the record behind it.",
+      "اضغط {} ثم سطرًا لفتح السجل الذي وراءه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In December 2026 the sample company lost 1,560: 1,052 for a scrapped wall panel, 478 for rejected steel and kerbs and 30 for a repair. It saved 84 by using parts again, so faults cost 1,476.",
+   "في ديسمبر 2026 خسرت شركة العينة 1,560: منها 1,052 للوح جدار متلف و478 لحديد وحواف مرفوضة و30 لإصلاح. واستعادت 84 بإعادة استخدام أجزاء، فكلّفت العيوب 1,476."
+  ],
+  "mistakes": [
+   [
+    [
+     "A rejected delivery is not here",
+     "تسليم مرفوض غير موجود هنا"
+    ],
+    [
+     "Goods that the supplier replaces or credits cost nothing.",
+     "البضاعة التي يستبدلها المورد أو يرد ثمنها لا تكلف شيئًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "review-turnaround",
+  "menu": "jakh_assurance.menu_document_reports",
+  "article": "quality",
+  "person": "quality_hse",
+  "related": [
+   "site-quality-home",
+   "quality-analysis"
+  ],
+  "purpose": [
+   "Shows how many days each reviewer needs for drawings and documents.",
+   "يبيّن كم يومًا يحتاج كل مراجع للمخططات والمستندات."
+  ],
+  "when": [
+   "When the site waits for drawings.",
+   "عندما ينتظر الموقع المخططات."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare the reviewers",
+     "قارن المراجعين"
+    ],
+    "width": 1500,
+    "height": 850,
+    "keep": 240,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "One row is one reviewer. Press the plus sign to open it further.",
+      "السطر الواحد مراجع واحد. اضغط علامة الزائد لفتحه أكثر."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "The number is the average of days. Press it to see the documents.",
+      "الرقم هو متوسط الأيام. اضغطه لرؤية المستندات."
+     ],
+     [
+      "view:graph",
+      "Press {} for a picture.",
+      "اضغط {} لرسم."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The reviews of the sample company take 1.43 days on average. One that was rejected took 11 days: ask why before the next one is sent.",
+   "تستغرق المراجعات في شركة العينة 1.43 يوم في المتوسط. واستغرقت مراجعة مرفوضة 11 يومًا: اسأل عن السبب قبل إرسال التالية."
+  ],
+  "mistakes": [
+   [
+    [
+     "A drawing that still waits is not counted",
+     "مخطط ما زال ينتظر لا يُحسب"
+    ],
+    [
+     "The report counts finished reviews only. Waiting ones are in the list of document revisions.",
+     "يحسب التقرير المراجعات المنتهية فقط. والمنتظرة في قائمة مراجعات المستندات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "diary-analysis",
+  "menu": "jakh_operations.menu_site_diary_analysis",
+  "article": "quality",
+  "person": "project_manager",
+  "related": [
+   "site-diaries",
+   "schedule-progress",
+   "labour-plant-analysis"
+  ],
+  "purpose": [
+   "Adds up workers, machines and lost hours of all diaries by project and month.",
+   "يجمع العمال والمعدات والساعات الضائعة في كل اليوميات حسب المشروع والشهر."
+  ],
+  "when": [
+   "When you prepare a claim for time, or compare the crews of two months.",
+   "عندما تُعد مطالبة بالوقت أو تقارن فرق شهرين."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare months",
+     "قارن الأشهر"
+    ],
+    "width": 1700,
+    "height": 850,
+    "keep": 240,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "One row is one project.",
+      "السطر الواحد مشروع واحد."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "Press a number to see its diaries.",
+      "اضغط رقمًا لرؤية يومياته."
+     ],
+     [
+      "view:graph",
+      "Press {} for a picture.",
+      "اضغط {} لرسم."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Each project of the sample company lost 4 hours in October, 2 in November and 4 in December. The diaries behind these numbers say why.",
+   "خسر كل مشروع في شركة العينة 4 ساعات في أكتوبر و2 في نوفمبر و4 في ديسمبر. واليوميات وراء هذه الأرقام تبيّن السبب."
+  ],
+  "mistakes": [
+   [
+    [
+     "The number of workers looks very high",
+     "عدد العمال يبدو كبيرًا جدًا"
+    ],
+    [
+     "It adds the workers of every day. Ninety people on four days make 360.",
+     "يجمع عمال كل يوم. فتسعون شخصًا في أربعة أيام يساوون 360."
+    ]
+   ]
+  ]
+ }
+]

@@ -1,0 +1,3406 @@
+[
+ {
+  "key": "plant-home",
+  "menu": "jakh_operations.menu_area_plant",
+  "article": "plant",
+  "person": "plant_manager",
+  "related": [
+   "where-is",
+   "equipment-requests",
+   "maintenance-requests"
+  ],
+  "purpose": [
+   "The front page of the plant and equipment area. It shows cards for the screens you may open.",
+   "الصفحة الأولى لقسم المعدات والآليات. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  ],
+  "when": [
+   "When you look for a screen and do not know its place in the menu.",
+   "عندما تبحث عن شاشة ولا تعرف مكانها في القائمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find your screen",
+     "اعثر على شاشتك"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.jakh-area-card .jakh-area-title",
+      "Press the title of a card to open that screen.",
+      "اضغط عنوان البطاقة لفتح شاشتها."
+     ],
+     [
+      "css:.jakh-area-card li button",
+      "Or press one of the names under it.",
+      "أو اضغط أحد الأسماء تحته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The plant manager of the sample company opens requests, repairs and vehicles from here. A site engineer sees only requests and repairs.",
+   "يفتح مدير المعدات في شركة العينة من هنا الطلبات والإصلاحات والمركبات. ولا يرى مهندس الموقع إلا الطلبات والإصلاحات."
+  ],
+  "mistakes": [
+   [
+    [
+     "A screen from this guide is missing",
+     "شاشة من هذا الدليل غير موجودة"
+    ],
+    [
+     "Your designation does not include it. Ask an administrator.",
+     "وظيفتك لا تشملها. اسأل مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "where-is",
+  "menu": "jakh_resources.menu_equipment_whereabouts",
+  "article": "plant",
+  "person": "plant_manager",
+  "related": [
+   "plant-register",
+   "plant-bookings",
+   "maintenance-equipment"
+  ],
+  "purpose": [
+   "Shows where every machine is now, whether it is free and until when it is booked.",
+   "يبيّن أين كل معدة الآن، وهل هي متاحة، وحتى متى هي محجوزة."
+  ],
+  "when": [
+   "When a site asks for a machine, before you hire one from outside.",
+   "عندما يطلب موقع معدة، وقبل أن تستأجر واحدة من الخارج."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what is where",
+     "شاهد ماذا يوجد أين"
+    ],
+    "width": 1900,
+    "click": [
+     "css:.o_facet_remove"
+    ],
+    "steps": [
+     [
+      "column:status",
+      "{} tells whether the machine is free, on a project or under repair.",
+      "{} تبيّن هل المعدة متاحة أو في مشروع أو تحت الإصلاح."
+     ],
+     [
+      "column:project_id",
+      "{} is where it stands.",
+      "{} هو مكانها الآن."
+     ],
+     [
+      "column:expected_return",
+      "It is free again after this date.",
+      "تصبح متاحة بعد هذا التاريخ."
+     ],
+     [
+      "view:kanban",
+      "Press {} for cards.",
+      "اضغط {} للبطاقات."
+     ]
+    ],
+    "tip": [
+     "The screen opens with the filter In the plant register. Remove it to see every machine, also those that projects cannot book yet.",
+     "تُفتح الشاشة بمرشح في سجل الآليات. أزله لترى كل المعدات، ومنها ما لا تستطيع المشاريع حجزه بعد."
+    ]
+   }
+  ],
+  "example": [
+   "Generator GN-024 of 100 kVA stands at Palm Crest Villas and is booked until 13 January. Tower crane TC-02 is under repair.",
+   "المولد GN-024 بقدرة 100 ك.ف.أ موجود في بالم كريست ومحجوز حتى 13 يناير. والرافعة البرجية TC-02 تحت الإصلاح."
+  ],
+  "after": [
+   "Press a machine to open its page. To move it, write a {menu:jakh_resources.menu_equipment_transfers}.",
+   "اضغط معدة لفتح صفحتها. ولنقلها اكتب سجلًا في {menu:jakh_resources.menu_equipment_transfers}."
+  ],
+  "mistakes": [
+   [
+    [
+     "A machine is not in the list",
+     "معدة غير موجودة في القائمة"
+    ],
+    [
+     "Remove the filter first. If it is still missing, register it in {menu:maintenance.menu_equipment_form}.",
+     "أزل المرشح أولًا. وإذا بقيت غير موجودة فسجلها في {menu:maintenance.menu_equipment_form}."
+    ]
+   ],
+   [
+    [
+     "The machine shows a project but it stands elsewhere",
+     "تظهر المعدة في مشروع وهي في مكان آخر"
+    ],
+    [
+     "Somebody moved it without a transfer. Record the transfer now.",
+     "نقلها أحد بلا تحويل. سجّل التحويل الآن."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "plant-register",
+  "menu": "jakh_operations.menu_plant_register",
+  "article": "plant",
+  "person": "plant_manager",
+  "also": [
+   "jakh_operations.menu_site_resources"
+  ],
+  "related": [
+   "where-is",
+   "plant-bookings",
+   "rate-cards"
+  ],
+  "purpose": [
+   "The list of machines and crews that projects can book.",
+   "قائمة المعدات وفرق العمال التي تستطيع المشاريع حجزها."
+  ],
+  "when": [
+   "When you get a new machine or make up a new crew.",
+   "عندما تحصل على معدة جديدة أو تشكّل فريقًا جديدًا."
+  ],
+  "setup": [
+   [
+    "A machine needs its page in {menu:maintenance.menu_equipment_form} first.",
+    "تحتاج المعدة أولًا إلى صفحتها في {menu:maintenance.menu_equipment_form}."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what can be booked",
+     "شاهد ما يمكن حجزه"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:kind",
+      "{} tells whether it is a machine or a crew.",
+      "{} يبيّن هل هو معدة أم فريق."
+     ],
+     [
+      "column:ownership",
+      "{} tells whose it is.",
+      "{} تبيّن لمن هي."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Add a machine",
+     "أضف معدة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Generator 100 kVA"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Give it a clear name.",
+      "أعطها اسمًا واضحًا."
+     ],
+     [
+      "field:kind",
+      "Choose machine or crew.",
+      "اختر معدة أو فريقًا."
+     ],
+     [
+      "field:equipment_id",
+      "Link its page, so that repairs and meter readings count.",
+      "اربط صفحتها لتُحسب الإصلاحات وقراءات العدّاد."
+     ],
+     [
+      "field:ownership",
+      "Say whose it is.",
+      "حدد لمن هي."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Generator 100 kVA is company-owned and linked to GN-024. Each running project also has its own crane, excavator, pump and two crews.",
+   "المولد 100 ك.ف.أ ملك الشركة ومرتبط بالمعدة GN-024. ولكل مشروع قائم أيضًا رافعته وحفارته ومضخته وفريقان."
+  ],
+  "after": [
+   "Finance sets its price in {menu:jakh_resources.menu_equipment_rates}. Then projects can book it.",
+   "تحدد المالية سعره في {menu:jakh_resources.menu_equipment_rates}. ثم تستطيع المشاريع حجزه."
+  ],
+  "mistakes": [
+   [
+    [
+     "A hired machine must be typed in",
+     "معدة مستأجرة تحتاج إلى إدخال يدوي"
+    ],
+    [
+     "No. It joins the list by itself when you put the hire on.",
+     "لا. تدخل القائمة تلقائيًا عندما تبدأ الاستئجار."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "returnables-on-site",
+  "menu": "jakh_resources.menu_returnables_on_site",
+  "article": "plant",
+  "person": "storekeeper",
+  "related": [
+   "lost-items",
+   "custody-report",
+   "equipment-transfers"
+  ],
+  "purpose": [
+   "Shows barriers, scaffold, props and tools that are lent to projects and must come back.",
+   "يعرض الحواجز والسقالات والدعامات والعدد المعارة للمشاريع والتي يجب أن تعود."
+  ],
+  "when": [
+   "When you look for items that you can send to the next site, and before a project closes.",
+   "عندما تبحث عن مواد ترسلها إلى الموقع التالي، وقبل إغلاق مشروع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what is lent out",
+     "شاهد ما هو معار"
+    ],
+    "width": 1700,
+    "click": [
+     "css:.o_group_header"
+    ],
+    "keep": 140,
+    "steps": [
+     [
+      "css:.o_group_header .o_group_name",
+      "Each group is one project. Press it to open it.",
+      "كل مجموعة مشروع واحد. اضغطها لفتحها."
+     ],
+     [
+      "column:product_id",
+      "{} is the item.",
+      "{} هي المادة."
+     ],
+     [
+      "column:quantity",
+      "{} stands on the site now.",
+      "{} موجودة في الموقع الآن."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Ten safety barriers of 2 m are at Palm Crest Villas. They stay company property; the project pays for the days.",
+   "عشرة حواجز سلامة بطول 2 م موجودة في بالم كريست. وتبقى ملك الشركة ويدفع المشروع عن الأيام."
+  ],
+  "after": [
+   "To bring items back, write a {menu:jakh_resources.menu_equipment_transfers} from the project to the yard.",
+   "لإعادة المواد اكتب سجلًا في {menu:jakh_resources.menu_equipment_transfers} من المشروع إلى الساحة."
+  ],
+  "mistakes": [
+   [
+    [
+     "Fewer items are on site than the list says",
+     "الموجود في الموقع أقل مما في القائمة"
+    ],
+    [
+     "Record the difference in {menu:jakh_resources.menu_returnable_writeoffs}.",
+     "سجّل الفرق في {menu:jakh_resources.menu_returnable_writeoffs}."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Returnable item",
+     "مادة قابلة للإرجاع"
+    ],
+    [
+     "Something that is lent to a site and used again on the next one.",
+     "شيء يُعار لموقع ثم يُستخدم مرة أخرى في الموقع التالي."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "lost-items",
+  "menu": "jakh_resources.menu_returnable_writeoffs",
+  "article": "plant",
+  "person": "plant_manager",
+  "related": [
+   "returnables-on-site",
+   "custody-report",
+   "recharge-log"
+  ],
+  "purpose": [
+   "Records items that a project lost or broke, and charges the project.",
+   "يسجل المواد التي فقدها مشروع أو كسرها ويحمّل المشروع ثمنها."
+  ],
+  "when": [
+   "When a count on site shows that something is missing or broken.",
+   "عندما يُظهر عدّ في الموقع أن شيئًا مفقود أو مكسور."
+  ],
+  "setup": [
+   [
+    "Three people take part: one reports, the plant team confirms, and Finance approves.",
+    "يشارك ثلاثة أشخاص: واحد يبلّغ وفريق المعدات يؤكد والمالية توافق."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Report it",
+     "بلّغ عنه"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:project_id",
+      "Palm Crest",
+      true
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:project_id",
+      "Choose the {} that had the items.",
+      "اختر {} الذي كانت لديه المواد."
+     ],
+     [
+      "field:product_id",
+      "Choose the {} and the {field:quantity}.",
+      "اختر {} و{field:quantity}."
+     ],
+     [
+      "field:kind",
+      "Say whether it is lost or damaged.",
+      "حدد هل فُقدت أم تلفت."
+     ],
+     [
+      "field:reason",
+      "Write what happened and attach a photo.",
+      "اكتب ما حدث وأرفق صورة."
+     ],
+     [
+      "save",
+      "Save, then submit it.",
+      "احفظ ثم قدّمه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Confirm it",
+     "أكده"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "WOF-0001"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:reason",
+      "The plant team reads the report.",
+      "يقرأ فريق المعدات البلاغ."
+     ],
+     [
+      "button:action_confirm",
+      "Press {} when it is true.",
+      "اضغط {} إذا كان صحيحًا."
+     ],
+     [
+      "button:action_reject",
+      "Press {} when it is not.",
+      "اضغط {} إذا لم يكن كذلك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "WOF-0001 reports one broken barrier at Palm Crest Villas. It waits for the plant team, so the project has not been charged.",
+   "يبلّغ WOF-0001 عن حاجز مكسور واحد في بالم كريست. وهو ينتظر فريق المعدات فلم يُحمَّل المشروع شيئًا."
+  ],
+  "after": [
+   "Finance approves it. The item leaves the stock and its value becomes a cost of the project.",
+   "توافق المالية عليه. وتخرج المادة من المخزون وتصبح قيمتها تكلفة على المشروع."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot confirm your own report",
+     "لا يمكنك تأكيد بلاغك"
+    ],
+    [
+     "Another person of the plant team must do it.",
+     "يجب أن يفعل ذلك شخص آخر من فريق المعدات."
+    ]
+   ],
+   [
+    [
+     "Finance cannot approve a damaged item",
+     "لا تستطيع المالية الموافقة على مادة تالفة"
+    ],
+    [
+     "Enter the repair cost first.",
+     "أدخل تكلفة الإصلاح أولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "equipment-requests",
+  "menu": "jakh_resources.menu_equipment_requests",
+  "article": "plant",
+  "person": "project_manager",
+  "related": [
+   "where-is",
+   "equipment-transfers",
+   "hire-ins"
+  ],
+  "purpose": [
+   "A site asks for machines, tools or lent items. The plant team decides where they come from.",
+   "يطلب الموقع معدات أو عددًا أو مواد معارة. ويقرر فريق المعدات من أين تأتي."
+  ],
+  "when": [
+   "As early as you can: two weeks before the work is good.",
+   "بأبكر ما يمكن: أسبوعان قبل العمل مناسبان."
+  ],
+  "setup": [
+   [
+    "Engineers, the project manager and directors may ask. The plant team handles machines, and the stores handle tools and items.",
+    "يجوز أن يطلب المهندسون ومدير المشروع والمدير العام. ويتولى فريق المعدات الآليات وتتولى المخازن العدد والمواد."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Ask for a machine",
+     "اطلب معدة"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:project_id",
+      "Marina Gate",
+      true
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:project_id",
+      "Choose the {} and the {field:wbs_id}.",
+      "اختر {} و{field:wbs_id}."
+     ],
+     [
+      "field:required_date",
+      "Enter the day it must be on site.",
+      "أدخل اليوم الذي يجب أن تكون فيه في الموقع."
+     ],
+     [
+      "field:urgency",
+      "Say how urgent it is.",
+      "حدد مدى الاستعجال."
+     ],
+     [
+      "add:line_ids",
+      "Add one line for each sort of machine, with quantity and dates.",
+      "أضف سطرًا لكل نوع معدة مع الكمية والتواريخ."
+     ],
+     [
+      "save",
+      "Save, then submit it.",
+      "احفظ ثم قدّمه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Decide where it comes from",
+     "قرر من أين تأتي"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "EQR-0002"
+     ]
+    ],
+    "person": "plant_manager",
+    "full": true,
+    "steps": [
+     [
+      "css:.o_field_widget[name=line_ids] .o_data_row:first-child button[name=action_jakh_open]",
+      "The plant team opens each line and chooses: own machine, transfer, hire, lease or purchase.",
+      "يفتح فريق المعدات كل سطر ويختار: معدة للشركة أو تحويل أو استئجار أو إيجار أو شراء."
+     ],
+     [
+      "button:action_approve",
+      "Then press {}.",
+      "ثم اضغط {}."
+     ],
+     [
+      "button:action_jakh_return",
+      "Press {} when something is missing.",
+      "اضغط {} إذا كان شيء ناقصًا."
+     ]
+    ],
+    "width": 2200
+   }
+  ],
+  "example": [
+   "EQR-0002 asks for the site set-up of Harbour Logistics Warehouse: cabins, toilets, a guard hut, a container, a water tank, a generator and a skip. All are needed on 11 January.",
+   "يطلب EQR-0002 تجهيز موقع مستودع هاربر: كبائن ودورات مياه وكشك حراسة وحاوية وخزان ماء ومولدًا وحاوية نفايات. وكلها مطلوبة في 11 يناير."
+  ],
+  "after": [
+   "After approval press Fulfil. The ERP then makes the bookings, the transfers and the requisitions for hiring.",
+   "بعد الموافقة اضغط تنفيذ. وعندها ينشئ النظام الحجوزات والتحويلات وطلبات الشراء للاستئجار."
+  ],
+  "mistakes": [
+   [
+    [
+     "The request cannot be approved",
+     "لا يمكن الموافقة على الطلب"
+    ],
+    [
+     "A line has no source yet, or it does not say why no own machine will do.",
+     "سطر بلا مصدر بعد، أو لا يبيّن لماذا لا تصلح معدة من الشركة."
+    ]
+   ],
+   [
+    [
+     "The chosen machine is not free",
+     "المعدة المختارة غير متاحة"
+    ],
+    [
+     "Choose another one or a transfer. {menu:jakh_resources.menu_equipment_whereabouts} shows what is free.",
+     "اختر أخرى أو تحويلًا. وتبيّن {menu:jakh_resources.menu_equipment_whereabouts} ما هو متاح."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "equipment-transfers",
+  "menu": "jakh_resources.menu_equipment_transfers",
+  "article": "plant",
+  "person": "plant_manager",
+  "related": [
+   "where-is",
+   "equipment-requests",
+   "recharge-log"
+  ],
+  "purpose": [
+   "Moves machines and lent items from one site to another, or between a site and the yard.",
+   "ينقل المعدات والمواد المعارة من موقع إلى آخر أو بين موقع والساحة."
+  ],
+  "when": [
+   "Before a machine leaves. The cost moves to the new project with it.",
+   "قبل أن تغادر المعدة. وتنتقل التكلفة معها إلى المشروع الجديد."
+  ],
+  "setup": [
+   [
+    "The sending project, the receiving project and the plant team must agree. Nobody agrees for two sides.",
+    "يجب أن يوافق المشروع المرسل والمشروع المستلم وفريق المعدات. ولا يوافق شخص عن طرفين."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Write the transfer",
+     "اكتب التحويل"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "TRF-0001"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:from_project_id",
+      "Choose where it leaves. Empty means the yard.",
+      "اختر من أين تغادر. والفارغ يعني الساحة."
+     ],
+     [
+      "field:to_project_id",
+      "Choose where it goes, and the {field:to_wbs_id} that pays.",
+      "اختر إلى أين تذهب و{field:to_wbs_id} الذي يدفع."
+     ],
+     [
+      "field:planned_at",
+      "Enter when it arrives.",
+      "أدخل متى تصل."
+     ],
+     [
+      "field:line_ids",
+      "List the machines and items.",
+      "اذكر المعدات والمواد."
+     ],
+     [
+      "field:transport_mode",
+      "Say who drives it.",
+      "حدد من ينقلها."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "TRF-0002 took ten barriers from the yard to Palm Crest Villas on 30 December. TRF-0001 for an excavator is still a draft.",
+   "نقل TRF-0002 عشرة حواجز من الساحة إلى بالم كريست في 30 ديسمبر. أما TRF-0001 لحفارة فما زال مسودة."
+  ],
+  "after": [
+   "Press Dispatch when it leaves and Receive when it arrives. From then on the new project pays.",
+   "اضغط إرسال عند المغادرة واستلام عند الوصول. ومن ذلك الوقت يدفع المشروع الجديد."
+  ],
+  "mistakes": [
+   [
+    [
+     "The machine is already on another transfer",
+     "المعدة في تحويل آخر"
+    ],
+    [
+     "Receive or cancel that one first.",
+     "استلم ذاك التحويل أو ألغه أولًا."
+    ]
+   ],
+   [
+    [
+     "The dispatch is refused because of missing hours",
+     "تُرفض المغادرة بسبب ساعات ناقصة"
+    ],
+    [
+     "Enter the hours the machine worked on the old project; no site diary names it.",
+     "أدخل ساعات عمل المعدة في المشروع القديم، فلا توجد يومية موقع تذكرها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "hire-ins",
+  "menu": "jakh_resources.menu_hire_orders",
+  "article": "hire",
+  "person": "plant_manager",
+  "related": [
+   "equipment-requests",
+   "purchase-orders",
+   "plant-register"
+  ],
+  "purpose": [
+   "Follows a machine that you hire from a supplier, from the day it comes to the last bill.",
+   "يتابع معدة تستأجرها من مورد من يوم وصولها إلى آخر فاتورة."
+  ],
+  "when": [
+   "On the day the machine arrives, and again on the day you no longer need it.",
+   "يوم وصول المعدة، ومرة أخرى يوم لا تعود تحتاج إليها."
+  ],
+  "setup": [
+   [
+    "It is made by the ERP when purchasing confirms an order for hire. Nobody types it in.",
+    "ينشئه النظام عندما تؤكد المشتريات أمر استئجار. ولا يكتبه أحد."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Record the real days",
+     "سجّل الأيام الفعلية"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "HIR-0001"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:hire_from",
+      "The order runs from here until {field:hire_to}.",
+      "يمتد الأمر من هنا حتى {field:hire_to}."
+     ],
+     [
+      "button:action_on_hire",
+      "Press {} on the day the machine arrives. You pay from that day.",
+      "اضغط {} يوم وصول المعدة. ومن ذلك اليوم تدفع."
+     ],
+     [
+      "button:action_jakh_extend",
+      "If you need it longer, enter the new last day and press {}.",
+      "إذا احتجت إليها مدة أطول فأدخل آخر يوم جديد واضغط {}."
+     ],
+     [
+      "field:on_hire_at",
+      "The real first day stands here.",
+      "يظهر هنا أول يوم فعلي."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "HIR-0001 is an excavator hired from Metro Tiles & Ceramics for Palm Crest Villas from 30 December to 3 January. It waits for the machine.",
+   "يخص HIR-0001 حفارة مستأجرة من مترو لبالم كريست من 30 ديسمبر إلى 3 يناير. وهو ينتظر وصول المعدة."
+  ],
+  "after": [
+   "When you no longer need it, enter the supplier's off-hire reference and request the off-hire. Record the collection, and close it when the bills are in.",
+   "عندما لا تعود تحتاج إليها أدخل مرجع إنهاء الاستئجار من المورد واطلب الإنهاء. ثم سجّل الاستعادة وأغلقه بعد وصول الفواتير."
+  ],
+  "mistakes": [
+   [
+    [
+     "The supplier bills more days than you used",
+     "يصدر المورد فواتير بأيام أكثر مما استخدمت"
+    ],
+    [
+     "The bill check turns red. Show the supplier the off-hire reference.",
+     "يظهر فحص الفاتورة باللون الأحمر. أظهر للمورد مرجع إنهاء الاستئجار."
+    ]
+   ],
+   [
+    [
+     "The machine stands idle but is still paid for",
+     "المعدة متوقفة وما زلت تدفع"
+    ],
+    [
+     "Nobody asked for the off-hire. The hire does not stop by itself.",
+     "لم يطلب أحد الإنهاء. فالاستئجار لا يتوقف وحده."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Off-hire",
+     "إنهاء الاستئجار"
+    ],
+    [
+     "You tell the supplier that you stop paying from that day.",
+     "تبلغ المورد بأنك تتوقف عن الدفع من ذلك اليوم."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "plant-bookings",
+  "menu": "jakh_operations.menu_resource_assignments",
+  "article": "plant",
+  "person": "project_manager",
+  "related": [
+   "where-is",
+   "hire-charges",
+   "allocation-analysis"
+  ],
+  "purpose": [
+   "Books a machine or a crew for a project, for certain days.",
+   "يحجز معدة أو فريقًا لمشروع لأيام محددة."
+  ],
+  "when": [
+   "When a free machine goes to a project. Fulfilled requests and transfers make the booking by themselves.",
+   "عندما تذهب معدة متاحة إلى مشروع. والطلبات المنفذة والتحويلات تنشئ الحجز تلقائيًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See who has what",
+     "شاهد من لديه ماذا"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:resource_id",
+      "One line is one machine or crew on one project.",
+      "السطر الواحد معدة أو فريق في مشروع واحد."
+     ],
+     [
+      "column:start_at",
+      "It is booked from here until {column:end_at}.",
+      "محجوزة من هنا حتى {column:end_at}."
+     ],
+     [
+      "view:calendar",
+      "Press {} to see the days.",
+      "اضغط {} لرؤية الأيام."
+     ],
+     [
+      "new",
+      "Press {} to book.",
+      "اضغط {} للحجز."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look at a booking",
+     "انظر إلى حجز"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "approved"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:resource_id",
+      "{} is the machine.",
+      "{} هي المعدة."
+     ],
+     [
+      "field:capacity_percent",
+      "100 means that it is fully booked.",
+      "100 يعني أنها محجوزة بالكامل."
+     ],
+     [
+      "field:operator_mode",
+      "Say who drives it.",
+      "حدد من يشغّلها."
+     ],
+     [
+      "field:rate_basis",
+      "The price was fixed when the booking was made.",
+      "ثُبت السعر عند إنشاء الحجز."
+     ],
+     [
+      "field:charge_ids",
+      "Here you see what each month was charged.",
+      "هنا ترى ما حُمّل عن كل شهر."
+     ],
+     [
+      "button:action_prepare_actual",
+      "At the end press {}.",
+      "في النهاية اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The generator GN-024 is booked for Palm Crest Villas from 1 November to 13 January at a daily price. November was charged with 21 working days.",
+   "المولد GN-024 محجوز لبالم كريست من 1 نوفمبر إلى 13 يناير بسعر يومي. وحُمّل شهر نوفمبر 21 يوم عمل."
+  ],
+  "after": [
+   "The ERP charges the project at the end of each month. See {menu:jakh_resources.menu_resource_charges}.",
+   "يحمّل النظام المشروع في نهاية كل شهر. انظر {menu:jakh_resources.menu_resource_charges}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The booking is refused",
+     "يُرفض الحجز"
+    ],
+    [
+     "The machine is already booked for these days. Take another one, other days or a part of it.",
+     "المعدة محجوزة لهذه الأيام. خذ أخرى أو أيامًا أخرى أو جزءًا منها."
+    ]
+   ],
+   [
+    [
+     "The machine came back earlier",
+     "عادت المعدة مبكرًا"
+    ],
+    [
+     "Press Returned early and enter the day, so that the project stops paying.",
+     "اضغط أُعيدت مبكرًا وأدخل اليوم حتى يتوقف المشروع عن الدفع."
+    ]
+   ]
+  ],
+  "setup": [
+   [
+    "A project manager or a director books. The plant team, planners and Finance read.",
+    "يحجز مدير المشروع أو المدير العام. ويقرأ فريق المعدات والمخططون والمالية."
+   ]
+  ]
+ },
+ {
+  "key": "hire-charges",
+  "menu": "jakh_resources.menu_resource_charges",
+  "article": "plant-charges",
+  "person": "project_accountant",
+  "related": [
+   "diary-plant-hours",
+   "rate-cards",
+   "recharge-log"
+  ],
+  "purpose": [
+   "What each project pays for the company's own machines, crews and lent items.",
+   "ما يدفعه كل مشروع عن معدات الشركة وفرقها وموادها المعارة."
+  ],
+  "when": [
+   "After the end of a month, to check the charges.",
+   "بعد نهاية الشهر لمراجعة التحميلات."
+  ],
+  "setup": [
+   [
+    "The machine needs an approved price, and the site diaries of the month must be approved.",
+    "تحتاج المعدة إلى سعر معتمد، ويجب اعتماد يوميات الموقع لذلك الشهر."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Check the charges",
+     "راجع التحميلات"
+    ],
+    "width": 2300,
+    "steps": [
+     [
+      "column:assignment_id",
+      "{} is what was used.",
+      "{} هو ما استُخدم."
+     ],
+     [
+      "column:quantity",
+      "{} is how many hours or days are charged.",
+      "{} هي عدد الساعات أو الأيام المحمَّلة."
+     ],
+     [
+      "column:amount",
+      "{} is what the project pays.",
+      "{} هو ما يدفعه المشروع."
+     ],
+     [
+      "view:pivot",
+      "Press {} to add them up by project.",
+      "اضغط {} لجمعها حسب المشروع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Palm Crest Villas paid 3,150 for generator GN-024 in November: 21 days at 150.",
+   "دفعت بالم كريست 3,150 عن المولد GN-024 في نوفمبر: 21 يومًا بسعر 150."
+  ],
+  "after": [
+   "Finance accepts each charge. It then counts as a cost of the project.",
+   "تقبل المالية كل تحميل. وعندها يُحسب تكلفة على المشروع."
+  ],
+  "mistakes": [
+   [
+    [
+     "A machine was used but not charged",
+     "استُخدمت معدة ولم تُحمَّل"
+    ],
+    [
+     "It has no approved price, or its booking is missing. Correct that and press Prepare internal hire charges.",
+     "ليس لها سعر معتمد أو ينقصها الحجز. صحح ذلك واضغط إعداد رسوم التأجير الداخلي."
+    ]
+   ],
+   [
+    [
+     "A charge is wrong",
+     "تحميل خاطئ"
+    ],
+    [
+     "It cannot be changed. Correct the diary or the booking; the ERP posts a correction.",
+     "لا يمكن تغييره. صحح اليومية أو الحجز فينشئ النظام تصحيحًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "diary-plant-hours",
+  "menu": "jakh_resources.menu_diary_plant_hours",
+  "article": "plant-charges",
+  "person": "plant_manager",
+  "related": [
+   "site-diaries",
+   "hire-charges",
+   "utilisation-report"
+  ],
+  "purpose": [
+   "The working and idle hours of machines, taken from the site diaries. Here somebody confirms why a machine stood still.",
+   "ساعات عمل المعدات وتوقفها من يوميات الموقع. وهنا يؤكد أحد لماذا توقفت المعدة."
+  ],
+  "when": [
+   "Every week. The cause decides who pays for the idle hours.",
+   "كل أسبوع. فالسبب يحدد من يدفع عن ساعات التوقف."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Confirm the causes",
+     "أكد الأسباب"
+    ],
+    "width": 2200,
+    "steps": [
+     [
+      "column:idle_hours",
+      "{} are the hours the machine stood still.",
+      "{} هي الساعات التي توقفت فيها المعدة."
+     ],
+     [
+      "column:idle_cause",
+      "{} was written on site.",
+      "{} كُتب في الموقع."
+     ],
+     [
+      "row:0",
+      "Press a row, read the cause and confirm it or choose another.",
+      "اضغط سطرًا واقرأ السبب ثم أكده أو اختر غيره."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The generator of Palm Crest Villas stood still for two hours on 26 December and one hour on 27 December. The site wrote: no work for it.",
+   "توقف مولد بالم كريست ساعتين في 26 ديسمبر وساعة في 27 ديسمبر. وكتب الموقع: لا عمل لها."
+  ],
+  "after": [
+   "Confirmed hours go into the charge of the month and into {menu:jakh_resources.menu_plant_utilisation}.",
+   "تدخل الساعات المؤكدة في تحميل الشهر وفي {menu:jakh_resources.menu_plant_utilisation}."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot confirm a cause",
+     "لا يمكنك تأكيد سبب"
+    ],
+    [
+     "You wrote that diary yourself, or it is still a draft.",
+     "أنت من كتب تلك اليومية أو ما زالت مسودة."
+    ]
+   ],
+   [
+    [
+     "A machine has no hours here",
+     "معدة بلا ساعات هنا"
+    ],
+    [
+     "The site diary named it only by words. Choose the machine in the diary line.",
+     "ذكرتها يومية الموقع بالكلام فقط. اختر المعدة في سطر اليومية."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Idle hours",
+     "ساعات التوقف"
+    ],
+    [
+     "Hours in which a machine was on site but did not work.",
+     "ساعات كانت فيها المعدة في الموقع ولم تعمل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "item-write-down",
+  "menu": "jakh_resources.menu_returnable_writedowns",
+  "article": "plant-charges",
+  "person": "project_accountant",
+  "related": [
+   "returnables-on-site",
+   "hire-charges",
+   "lost-items"
+  ],
+  "purpose": [
+   "Lowers the value of lent items each month, because they wear out.",
+   "يخفّض قيمة المواد المعارة كل شهر لأنها تبلى."
+  ],
+  "when": [
+   "Once a month, by Finance.",
+   "مرة في الشهر من المالية."
+  ],
+  "setup": [
+   [
+    "Each item needs its useful life, and Finance sets the accounts in the purchase settings.",
+    "تحتاج كل مادة إلى عمرها الإنتاجي، وتحدد المالية الحسابات في إعدادات المشتريات."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Check and post it",
+     "راجعه ورحّله"
+    ],
+    "domain": [
+     [
+      "period_start",
+      "=",
+      "2026-11-01"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:line_ids",
+      "Each line shows the item, its life and the value it loses.",
+      "يبيّن كل سطر المادة وعمرها والقيمة التي تفقدها."
+     ],
+     [
+      "field:amount",
+      "{} is the total.",
+      "{} هو المجموع."
+     ],
+     [
+      "button:action_post",
+      "Press {} to write it in the books.",
+      "اضغط {} لترحيله إلى الدفاتر."
+     ],
+     [
+      "button:action_prepare_again",
+      "If something changed, press {} first.",
+      "إذا تغير شيء فاضغط {} أولًا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Forty safety barriers last 24 months. In November 2026 they lost 300 of their value.",
+   "تدوم أربعون حاجز سلامة 24 شهرًا. وفي نوفمبر 2026 فقدت 300 من قيمتها."
+  ],
+  "after": [
+   "The entry stands in the accounts. Projects do not pay it directly; they pay the daily price.",
+   "يظهر القيد في الحسابات. ولا تدفعه المشاريع مباشرة بل تدفع السعر اليومي."
+  ],
+  "mistakes": [
+   [
+    [
+     "No write-down was made",
+     "لم يُنشأ أي تخفيض"
+    ],
+    [
+     "The items have no useful life, or the month is not over.",
+     "المواد بلا عمر إنتاجي أو لم ينتهِ الشهر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "rate-cards",
+  "menu": "jakh_resources.menu_equipment_rates",
+  "article": "plant-charges",
+  "person": "project_accountant",
+  "related": [
+   "hire-charges",
+   "plant-register",
+   "recovery-report"
+  ],
+  "purpose": [
+   "The prices that projects pay for the company's own machines, tools and lent items.",
+   "الأسعار التي تدفعها المشاريع عن معدات الشركة وعددها وموادها المعارة."
+  ],
+  "when": [
+   "Once a year, and when a new machine arrives.",
+   "مرة في السنة وعندما تصل معدة جديدة."
+  ],
+  "setup": [
+   [
+    "Finance writes the prices. A second person in Finance approves them.",
+    "تكتب المالية الأسعار. ويعتمدها شخص ثانٍ في المالية."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the prices",
+     "شاهد الأسعار"
+    ],
+    "width": 2000,
+    "steps": [
+     [
+      "column:resource_id",
+      "A price is for one machine, or for a whole {column:category_id}.",
+      "السعر لمعدة واحدة أو لكل {column:category_id}."
+     ],
+     [
+      "column:unit_rate",
+      "{} is what a project pays.",
+      "{} هو ما يدفعه المشروع."
+     ],
+     [
+      "column:date_from",
+      "It counts from {}.",
+      "يسري من {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Write a price",
+     "اكتب سعرًا"
+    ],
+    "new": true,
+    "full": true,
+    "steps": [
+     [
+      "field:resource_id",
+      "Choose one machine, or a category.",
+      "اختر معدة واحدة أو فئة."
+     ],
+     [
+      "field:basis",
+      "Choose by hour, day, week or month.",
+      "اختر بالساعة أو اليوم أو الأسبوع أو الشهر."
+     ],
+     [
+      "field:unit_rate",
+      "Enter the {} and the {field:standby_rate} for waiting.",
+      "أدخل {} و{field:standby_rate} للانتظار."
+     ],
+     [
+      "field:date_from",
+      "Enter the first day.",
+      "أدخل أول يوم."
+     ],
+     [
+      "save",
+      "Save, then submit it for approval.",
+      "احفظ ثم قدّمه للاعتماد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The generator GN-024 costs a project 150 a day from 1 November 2026. Sara Haddad wrote the price and Vikram Shah approved it.",
+   "يكلف المولد GN-024 المشروع 150 في اليوم من 1 نوفمبر 2026. كتبت سارة حداد السعر واعتمده فيكرام شاه."
+  ],
+  "after": [
+   "New bookings take this price. Bookings that already run keep their old one.",
+   "تأخذ الحجوزات الجديدة هذا السعر. وتحتفظ الحجوزات الجارية بسعرها القديم."
+  ],
+  "mistakes": [
+   [
+    [
+     "An approved price cannot be changed",
+     "لا يمكن تغيير سعر معتمد"
+    ],
+    [
+     "Retire it and write a new card from the day the price changes.",
+     "أنهِ العمل به واكتب بطاقة جديدة من يوم تغير السعر."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Standby rate",
+     "سعر الانتظار"
+    ],
+    [
+     "A lower price for hours in which the machine waits through the fault of the project.",
+     "سعر أقل لساعات تنتظر فيها المعدة بسبب المشروع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "allocation-analysis",
+  "menu": "jakh_operations.menu_allocation_analysis",
+  "article": "plant",
+  "person": "plant_manager",
+  "related": [
+   "plant-bookings",
+   "utilisation-report"
+  ],
+  "purpose": [
+   "Adds up the booked hours of machines and crews by project.",
+   "يجمع الساعات المحجوزة للمعدات والفرق حسب المشروع."
+  ],
+  "when": [
+   "When you plan the coming months or buy another machine.",
+   "عندما تخطط للأشهر القادمة أو تشتري معدة أخرى."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare the machines",
+     "قارن المعدات"
+    ],
+    "width": 1700,
+    "height": 850,
+    "keep": 240,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "One row is one machine or crew. Press the plus sign to open it.",
+      "السطر الواحد معدة أو فريق. اضغط علامة الزائد لفتحه."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(1) td",
+      "Press a number to see its bookings.",
+      "اضغط رقمًا لرؤية حجوزاته."
+     ],
+     [
+      "view:graph",
+      "Press {} for a picture.",
+      "اضغط {} لرسم."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Marina Gate used its machines for 210 hours and Harbour Logistics Warehouse for 190. Each machine worked only for its own project.",
+   "استخدمت مارينا جيت معداتها 210 ساعات ومستودع هاربر 190 ساعة. وعملت كل معدة لمشروعها فقط."
+  ],
+  "mistakes": [
+   [
+    [
+     "A machine has no hours",
+     "معدة بلا ساعات"
+    ],
+    [
+     "The booking is not finished yet, so its real hours are missing.",
+     "لم ينتهِ الحجز بعد فتنقص ساعاته الفعلية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "utilisation-report",
+  "menu": "jakh_resources.menu_plant_utilisation",
+  "article": "plant",
+  "person": "plant_manager",
+  "related": [
+   "diary-plant-hours",
+   "recovery-report",
+   "where-is"
+  ],
+  "purpose": [
+   "Shows how much of its time on site each machine really worked.",
+   "يبيّن كم من وقتها في الموقع عملت كل معدة فعلًا."
+  ],
+  "when": [
+   "Every month. A machine that stands still can go to another site or back to the supplier.",
+   "كل شهر. فالمعدة المتوقفة يمكن أن تذهب إلى موقع آخر أو تعود إلى المورد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find idle machines",
+     "اعثر على المعدات المتوقفة"
+    ],
+    "width": 1500,
+    "height": 850,
+    "keep": 240,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "One row is one group. Press the plus sign to see the machines.",
+      "السطر الواحد مجموعة. اضغط علامة الزائد لرؤية المعدات."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "This number is the share of hours it worked.",
+      "هذا الرقم هو نسبة ساعات العمل."
+     ],
+     [
+      "view:list",
+      "Press {} to see each day.",
+      "اضغط {} لرؤية كل يوم."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The generator of Palm Crest Villas worked 29 of 32 recorded hours in December. That is 90.6 percent.",
+   "عمل مولد بالم كريست 29 ساعة من 32 ساعة مسجلة في ديسمبر. أي 90.6 بالمئة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A busy machine is missing",
+     "معدة مشغولة غير موجودة"
+    ],
+    [
+     "The site diaries do not name it. Only machines chosen in a diary line count.",
+     "لا تذكرها يوميات الموقع. فلا تُحسب إلا المعدات المختارة في سطر اليومية."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Utilisation",
+     "الاستخدام"
+    ],
+    [
+     "Worked hours as a share of all hours on site.",
+     "ساعات العمل كنسبة من كل الساعات في الموقع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "recovery-report",
+  "menu": "jakh_resources.menu_plant_recovery",
+  "article": "plant-charges",
+  "person": "project_accountant",
+  "related": [
+   "rate-cards",
+   "cost-by-machine",
+   "hire-charges"
+  ],
+  "purpose": [
+   "Compares what projects pay for a machine with what the machine costs the company.",
+   "يقارن ما تدفعه المشاريع عن المعدة بما تكلفه المعدة على الشركة."
+  ],
+  "when": [
+   "Every quarter, and before you change the prices.",
+   "كل ربع سنة وقبل تغيير الأسعار."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare income and cost",
+     "قارن الدخل بالتكلفة"
+    ],
+    "width": 1600,
+    "height": 850,
+    "keep": 240,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "One row is one machine.",
+      "السطر الواحد معدة واحدة."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td:nth-of-type(3)",
+      "Above zero the price covers the cost. Below zero it is too low.",
+      "فوق الصفر يغطي السعر التكلفة. وتحت الصفر هو منخفض جدًا."
+     ],
+     [
+      "view:list",
+      "Press {} to see each month.",
+      "اضغط {} لرؤية كل شهر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The generator brought in 3,150 in November. No cost is recorded for it yet, so the report shows the whole amount as surplus. That is not a profit.",
+   "أدخل المولد 3,150 في نوفمبر. ولم تُسجل له تكلفة بعد فيعرض التقرير المبلغ كله فائضًا. وهذا ليس ربحًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "A machine shows a large surplus",
+     "معدة تُظهر فائضًا كبيرًا"
+    ],
+    [
+     "Check whether its depreciation, repairs and fuel are recorded.",
+     "تأكد من تسجيل إهلاكها وإصلاحاتها ووقودها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "cost-by-machine",
+  "menu": "jakh_resources.menu_plant_cost_by_machine",
+  "article": "plant-charges",
+  "person": "project_accountant",
+  "related": [
+   "hire-charges",
+   "recovery-report",
+   "labour-plant-analysis"
+  ],
+  "purpose": [
+   "Shows what each machine cost each project.",
+   "يبيّن كم كلفت كل معدة كل مشروع."
+  ],
+  "when": [
+   "When a project manager asks why plant costs are high.",
+   "عندما يسأل مدير مشروع لماذا تكلفة المعدات عالية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find the expensive machine",
+     "اعثر على المعدة المكلفة"
+    ],
+    "width": 1500,
+    "height": 850,
+    "keep": 240,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "One row is one machine.",
+      "السطر الواحد معدة واحدة."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "Press the amount to see its lines.",
+      "اضغط المبلغ لرؤية أسطره."
+     ],
+     [
+      "view:list",
+      "Press {} and open a line to see its source.",
+      "اضغط {} وافتح سطرًا لرؤية مصدره."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Generator GN-024 cost Palm Crest Villas 3,150.",
+   "كلف المولد GN-024 بالم كريست 3,150."
+  ],
+  "mistakes": [
+   [
+    [
+     "The total is lower than the plant cost of the project",
+     "المجموع أقل من تكلفة المعدات في المشروع"
+    ],
+    [
+     "Only costs that name a machine are here. Bills without a machine are in the project costs.",
+     "هنا فقط التكاليف التي تذكر معدة. والفواتير بلا معدة في تكاليف المشروع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "custody-report",
+  "menu": "jakh_resources.menu_plant_custody",
+  "article": "custody",
+  "person": "plant_manager",
+  "related": [
+   "returnables-on-site",
+   "lost-items",
+   "equipment-transfers"
+  ],
+  "purpose": [
+   "Shows for each project how many tools and lent items came, went back, were lost or are late.",
+   "يبيّن لكل مشروع كم من العدد والمواد المعارة وصل أو عاد أو فُقد أو تأخر."
+  ],
+  "when": [
+   "Every month, and before a project closes.",
+   "كل شهر وقبل إغلاق مشروع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Check a project",
+     "راجع مشروعًا"
+    ],
+    "width": 2000,
+    "steps": [
+     [
+      "column:on_site",
+      "{} should be on the site now.",
+      "{} يجب أن تكون في الموقع الآن."
+     ],
+     [
+      "column:returned",
+      "{} went back to the yard.",
+      "{} عادت إلى الساحة."
+     ],
+     [
+      "column:lost",
+      "{} was written off.",
+      "{} شُطبت."
+     ],
+     [
+      "column:overdue",
+      "A mark here means that it should be back already.",
+      "العلامة هنا تعني أنه كان يجب أن تعود."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Palm Crest Villas received ten safety barriers and still has all ten. One of them is reported as broken but not yet confirmed.",
+   "استلمت بالم كريست عشرة حواجز سلامة وما زالت كلها لديها. وأُبلغ عن كسر واحد منها ولم يتأكد بعد."
+  ],
+  "mistakes": [
+   [
+    [
+     "Nobody knows when an item should come back",
+     "لا يعرف أحد متى يجب أن تعود مادة"
+    ],
+    [
+     "The transfer had no end date. Enter it on the next one.",
+     "لم يكن في التحويل تاريخ نهاية. أدخله في التحويل التالي."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "recharge-log",
+  "menu": "jakh_resources.menu_plant_recharge_log",
+  "article": "plant-charges",
+  "person": "plant_manager",
+  "related": [
+   "hire-charges",
+   "equipment-transfers",
+   "custody-report"
+  ],
+  "purpose": [
+   "One list of all transfers and all internal charges of plant, by date.",
+   "قائمة واحدة بكل تحويلات المعدات وتحميلاتها الداخلية حسب التاريخ."
+  ],
+  "when": [
+   "When two projects disagree about who had a machine and who pays.",
+   "عندما يختلف مشروعان على من كانت لديه المعدة ومن يدفع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Follow a machine",
+     "تابع معدة"
+    ],
+    "width": 2100,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a project or a machine here.",
+      "اكتب هنا مشروعًا أو معدة."
+     ],
+     [
+      "column:kind",
+      "{} tells whether it is a transfer or a charge.",
+      "{} يبيّن هل هو تحويل أم تحميل."
+     ],
+     [
+      "column:charge_state",
+      "{} shows whether Finance accepted it.",
+      "{} يبيّن هل قبلته المالية."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "On 30 December ten barriers were transferred to Palm Crest Villas. The line above the charges of 10 December shows it.",
+   "في 30 ديسمبر نُقلت عشرة حواجز إلى بالم كريست. ويظهر ذلك في السطر فوق تحميلات 10 ديسمبر."
+  ],
+  "mistakes": [
+   [
+    [
+     "You do not see the amounts",
+     "لا ترى المبالغ"
+    ],
+    [
+     "Your designation has no access to financial data.",
+     "وظيفتك لا تشمل البيانات المالية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "maintenance-board",
+  "menu": "maintenance.menu_m_dashboard",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "maintenance-requests",
+   "maintenance-teams"
+  ],
+  "purpose": [
+   "Shows for each repair team how much work waits.",
+   "يبيّن لكل فريق إصلاح كم من العمل ينتظر."
+  ],
+  "when": [
+   "At the start of the day in the workshop.",
+   "في بداية اليوم في الورشة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the work of a team",
+     "شاهد عمل الفريق"
+    ],
+    "width": 1400,
+    "height": 800,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost) button, .o_kanban_record:not(.o_kanban_ghost) a.btn",
+      "Press the number to see all open requests of the team.",
+      "اضغط الرقم لرؤية كل طلبات الفريق المفتوحة."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost) .o_kanban_primary_right, .o_kanban_record:not(.o_kanban_ghost) .row .col:last-child, .o_kanban_record:not(.o_kanban_ghost) .row > div:last-child",
+      "On this side you see how many have a date and how many are urgent.",
+      "في هذا الجانب ترى كم منها له تاريخ وكم منها عاجل."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The plant workshop of the sample company has 24 open requests. All have a date and two are urgent.",
+   "لدى ورشة المعدات في شركة العينة 24 طلبًا مفتوحًا. كلها لها تاريخ واثنان منها عاجلان."
+  ],
+  "mistakes": [
+   [
+    [
+     "A team is not shown",
+     "فريق لا يظهر"
+    ],
+    [
+     "It has no name in {menu:maintenance.menu_maintenance_teams} yet.",
+     "لم يُسجل بعد في {menu:maintenance.menu_maintenance_teams}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "maintenance-requests",
+  "menu": "maintenance.menu_m_request_form",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "maintenance-equipment",
+   "repair-parts",
+   "maintenance-board"
+  ],
+  "purpose": [
+   "Reports a broken machine, or plans a service, and follows the repair.",
+   "يبلّغ عن معدة معطلة أو يخطط لخدمة ويتابع الإصلاح."
+  ],
+  "when": [
+   "At once when something breaks. Services by working hours or by date open by themselves.",
+   "فورًا عند حدوث عطل. أما الخدمات حسب ساعات العمل أو التاريخ فتُفتح تلقائيًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the repairs",
+     "شاهد الإصلاحات"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_kanban_group:nth-child(1) .o_kanban_header",
+      "Each column is one stage. Drag a card to the next stage.",
+      "كل عمود مرحلة. اسحب البطاقة إلى المرحلة التالية."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Press a card to open it.",
+      "اضغط بطاقة لفتحها."
+     ],
+     [
+      "new",
+      "Press {} to report a fault.",
+      "اضغط {} للإبلاغ عن عطل."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Describe the fault",
+     "صِف العطل"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Slew ring noise under load"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Say what is wrong.",
+      "اكتب ما العطل."
+     ],
+     [
+      "field:equipment_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:maintenance_type",
+      "Corrective means a fault. Preventive means a planned service.",
+      "تصحيحي يعني عطلًا. ووقائي يعني خدمة مخططة."
+     ],
+     [
+      "field:schedule_date",
+      "Enter when it will be repaired.",
+      "أدخل متى ستُصلح."
+     ],
+     [
+      "field:user_ids",
+      "Choose who repairs it.",
+      "اختر من يصلحها."
+     ],
+     [
+      "css:.o_notebook .nav-item:nth-child(3) button, .o_notebook .nav-item:nth-child(3) a",
+      "On {} add the parts that were used.",
+      "في {} أضف القطع المستخدمة."
+     ],
+     [
+      "field:stage_id",
+      "Press the next stage when the work goes on.",
+      "اضغط المرحلة التالية عندما يتقدم العمل."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Tower crane TC-02 makes a noise in its slew ring. Samir Khoury has had the repair in progress since 29 December, so projects cannot book the crane.",
+   "تصدر الرافعة البرجية TC-02 صوتًا من حلقة الدوران. ويعمل سمير خوري على إصلاحها منذ 29 ديسمبر فلا تستطيع المشاريع حجزها."
+  ],
+  "after": [
+   "When a fault is repaired, the machine is free again in {menu:jakh_resources.menu_equipment_whereabouts}.",
+   "عند إصلاح العطل تعود المعدة متاحة في {menu:jakh_resources.menu_equipment_whereabouts}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The machine is repaired but still shown under repair",
+     "أُصلحت المعدة وما زالت تظهر تحت الإصلاح"
+    ],
+    [
+     "Move the request to Repaired. Look also for a second open request.",
+     "انقل الطلب إلى مرحلة تم الإصلاح. وابحث أيضًا عن طلب مفتوح آخر."
+    ]
+   ],
+   [
+    [
+     "The cost of the repair is missing",
+     "تكلفة الإصلاح ناقصة"
+    ],
+    [
+     "Parts count when they are taken from the store in the tab for spare parts.",
+     "تُحسب القطع عندما تُصرف من المخزن في تبويب قطع الغيار."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "maintenance-equipment",
+  "menu": "maintenance.menu_equipment_form",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "meter-readings",
+   "equipment-groups",
+   "plant-register"
+  ],
+  "purpose": [
+   "The page of every machine: its number, its category, its hour meter, its repairs and its fuel.",
+   "صفحة كل معدة: رقمها وفئتها وعدّاد ساعاتها وإصلاحاتها ووقودها."
+  ],
+  "when": [
+   "When you buy a machine, and whenever you want to know something about it.",
+   "عند شراء معدة، وكلما أردت أن تعرف شيئًا عنها."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Open a machine",
+     "افتح معدة"
+    ],
+    "domain": [
+     [
+      "serial_no",
+      "=",
+      "GN-024"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Give it a name people know.",
+      "أعطها اسمًا يعرفه الناس."
+     ],
+     [
+      "field:category_id",
+      "Choose the {}. It brings the service hours.",
+      "اختر {}. وهي تحدد ساعات الخدمة."
+     ],
+     [
+      "field:jakh_resource_id",
+      "With a {} projects can book it.",
+      "مع {} تستطيع المشاريع حجزها."
+     ],
+     [
+      "field:jakh_status",
+      "Here you see whether it is free.",
+      "هنا ترى هل هي متاحة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Follow its working hours",
+     "تابع ساعات عملها"
+    ],
+    "domain": [
+     [
+      "serial_no",
+      "=",
+      "GN-024"
+     ]
+    ],
+    "click": [
+     "css:.o_notebook .nav-item:nth-child(4) button, .o_notebook .nav-item:nth-child(4) a"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:jakh_meter_hours",
+      "{} is the last reading.",
+      "{} هي آخر قراءة."
+     ],
+     [
+      "button:action_jakh_record_reading",
+      "Press {} to enter a new one.",
+      "اضغط {} لإدخال قراءة جديدة."
+     ],
+     [
+      "field:jakh_reading_ids",
+      "Every reading is listed here.",
+      "كل القراءات مدرجة هنا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Generator GN-024 shows 29 hours. All four readings came from approved site diaries of Palm Crest Villas; nobody typed them.",
+   "يبيّن المولد GN-024 ساعات عددها 29. وجاءت القراءات الأربع كلها من يوميات معتمدة في بالم كريست ولم يكتبها أحد."
+  ],
+  "after": [
+   "When the service hours come near, the ERP opens a request by itself.",
+   "عندما تقترب ساعات الخدمة يفتح النظام طلبًا تلقائيًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "No service request opens",
+     "لا يُفتح أي طلب خدمة"
+    ],
+    [
+     "The category has no service hours, or nobody records the meter.",
+     "الفئة بلا ساعات خدمة أو لا يسجل أحد العدّاد."
+    ]
+   ],
+   [
+    [
+     "The same machine exists twice",
+     "المعدة موجودة مرتين"
+    ],
+    [
+     "Compare the serial numbers, and archive the page without repairs.",
+     "قارن الأرقام التسلسلية وأرشف الصفحة التي بلا إصلاحات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "meter-readings",
+  "menu": "jakh_resources.menu_meter_readings",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "maintenance-equipment",
+   "diary-plant-hours"
+  ],
+  "purpose": [
+   "All readings of hour meters, with the person or the diary they came from.",
+   "كل قراءات عدّادات الساعات مع الشخص أو اليومية التي جاءت منها."
+  ],
+  "when": [
+   "Every week for machines that no site diary names.",
+   "كل أسبوع للمعدات التي لا تذكرها أي يومية موقع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Record a reading",
+     "سجّل قراءة"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:equipment_id",
+      "One line is one reading of one machine.",
+      "السطر الواحد قراءة واحدة لمعدة واحدة."
+     ],
+     [
+      "column:hours",
+      "{} is what the meter showed.",
+      "{} هو ما أظهره العدّاد."
+     ],
+     [
+      "column:source",
+      "{} tells where the number came from.",
+      "{} يبيّن من أين جاء الرقم."
+     ],
+     [
+      "new",
+      "Press {} to type in a reading.",
+      "اضغط {} لكتابة قراءة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The meter of GN-024 went from 8 to 29 hours between 25 and 28 December.",
+   "ارتفع عدّاد GN-024 من 8 إلى 29 ساعة بين 25 و28 ديسمبر."
+  ],
+  "mistakes": [
+   [
+    [
+     "You typed a wrong number",
+     "كتبت رقمًا خاطئًا"
+    ],
+    [
+     "A reading cannot be changed. Record the right one as a correction, with the reason.",
+     "لا يمكن تغيير القراءة. سجّل الصحيحة كتصحيح مع السبب."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "maintenance-report",
+  "menu": "maintenance.maintenance_request_reporting",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "maintenance-requests",
+   "recovery-report"
+  ],
+  "purpose": [
+   "Shows who has how many repairs, and how long they take.",
+   "يبيّن من لديه كم إصلاحًا وكم تستغرق."
+  ],
+  "when": [
+   "Every month, to see which machine costs too much time.",
+   "كل شهر لترى أي معدة تأخذ وقتًا كثيرًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the picture",
+     "اقرأ الرسم"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_searchview_facet",
+      "Only open requests count. Remove this filter to see finished ones too.",
+      "تُحسب الطلبات المفتوحة فقط. أزل هذا المرشح لترى المنتهية أيضًا."
+     ],
+     [
+      "css:.o_graph_renderer canvas",
+      "One bar is one person.",
+      "العمود الواحد شخص واحد."
+     ],
+     [
+      "view:pivot",
+      "Press {} to group them by machine.",
+      "اضغط {} لتجميعها حسب المعدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Samir Khoury has almost all open requests, and most of them have not been started. One request has nobody yet.",
+   "لدى سمير خوري كل الطلبات المفتوحة تقريبًا ومعظمها لم يبدأ. وطلب واحد بلا مسؤول بعد."
+  ],
+  "mistakes": [
+   [
+    [
+     "The bars show hours, not requests",
+     "الأعمدة تبيّن الساعات لا الطلبات"
+    ],
+    [
+     "Press the green button at the top and choose count.",
+     "اضغط الزر الأخضر في الأعلى واختر التعداد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "maintenance-settings",
+  "menu": "maintenance.menu_maintenance_config",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "maintenance-teams",
+   "equipment-groups"
+  ],
+  "purpose": [
+   "Turns optional parts of maintenance on or off for the whole company.",
+   "يفعّل أجزاء اختيارية من الصيانة أو يوقفها للشركة كلها."
+  ],
+  "when": [
+   "Once, at the start.",
+   "مرة واحدة عند البداية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose what the workshop uses",
+     "اختر ما تستخدمه الورشة"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_setting_box",
+      "Each box is one option. Its text says what changes.",
+      "كل مربع خيار، ويشرح نصه ما يتغير."
+     ],
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Press {}. The page reloads.",
+      "اضغط {}، فتُحمّل الصفحة من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company keeps the supplied settings. Its repairs work without any change here.",
+   "تحتفظ شركة العينة بالإعدادات الأصلية. وتعمل الإصلاحات فيها بلا أي تغيير هنا."
+  ],
+  "mistakes": [
+   [
+    [
+     "You do not see this screen",
+     "لا ترى هذه الشاشة"
+    ],
+    [
+     "Only an administrator may change settings.",
+     "لا يغير الإعدادات إلا مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "maintenance-teams",
+  "menu": "maintenance.menu_maintenance_teams",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "maintenance-board",
+   "maintenance-requests"
+  ],
+  "purpose": [
+   "The teams that repair machines.",
+   "الفرق التي تصلح المعدات."
+  ],
+  "when": [
+   "When you start, and when somebody joins or leaves.",
+   "عند البداية، وعندما ينضم شخص أو يغادر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the teams",
+     "شاهد الفرق"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is what people choose on a request.",
+      "{} هو ما يختاره الناس في الطلب."
+     ],
+     [
+      "new",
+      "Press {} to add a team.",
+      "اضغط {} لإضافة فريق."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Set up a team",
+     "أعدّ فريقًا"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Plant workshop"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter the name of the team.",
+      "أدخل اسم الفريق."
+     ],
+     [
+      "field:member_ids",
+      "Choose the people.",
+      "اختر الأشخاص."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company one team does all repairs: Plant workshop.",
+   "في شركة العينة فريق واحد ينفذ كل الإصلاحات: ورشة المعدات."
+  ],
+  "mistakes": [
+   [
+    [
+     "A person cannot be chosen",
+     "لا يمكن اختيار شخص"
+    ],
+    [
+     "The person has no account in the ERP.",
+     "ليس للشخص حساب في النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "equipment-groups",
+  "menu": "maintenance.menu_maintenance_cat",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "maintenance-equipment",
+   "rate-cards"
+  ],
+  "purpose": [
+   "The groups and types of machines, with their service hours and what they can do.",
+   "مجموعات المعدات وأنواعها مع ساعات خدمتها وقدراتها."
+  ],
+  "when": [
+   "When you buy a new sort of machine.",
+   "عندما تشتري نوعًا جديدًا من المعدات."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the groups",
+     "شاهد المجموعات"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:name",
+      "A type stands under its group in {column:jakh_parent_id}.",
+      "يقع النوع تحت مجموعته في {column:jakh_parent_id}."
+     ],
+     [
+      "column:jakh_tracking_class",
+      "{} tells how it is followed.",
+      "{} يبيّن كيف تُتابع."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look at a group",
+     "انظر إلى مجموعة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Earthmoving and excavation"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "{} is the group.",
+      "{} هي المجموعة."
+     ],
+     [
+      "css:.o_field_widget[name=jakh_service_hours], .o_field_widget[name=jakh_service_interval_hours], .o_field_widget[name=jakh_service_every_hours], .o_group .o_field_float",
+      "Enter after how many hours a service is due. Zero means none.",
+      "أدخل بعد كم ساعة تستحق الخدمة. والصفر يعني بلا خدمة."
+     ],
+     [
+      "field:jakh_tracking_class",
+      "Choose heavy plant, light plant, tool or returnable item.",
+      "اختر معدة ثقيلة أو خفيفة أو عدة أو مادة قابلة للإرجاع."
+     ],
+     [
+      "field:jakh_type_ids",
+      "Here are its types.",
+      "هنا أنواعها."
+     ]
+    ],
+    "height": 2200
+   }
+  ],
+  "example": [
+   "Earthmoving and excavation has types such as excavators, loaders, dozers and dumpers. All are heavy plant, except hydraulic breakers.",
+   "تضم مجموعة معدات الحفر وتحريك التربة أنواعًا مثل الحفارات واللوادر والجرافات والقلابات. وكلها معدات ثقيلة ما عدا الكسارات الهيدروليكية."
+  ],
+  "mistakes": [
+   [
+    [
+     "A new type is not offered on a request",
+     "نوع جديد غير معروض في الطلب"
+    ],
+    [
+     "It has no group above it, or it belongs to another company.",
+     "ليس له مجموعة فوقه أو يتبع شركة أخرى."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "vehicles",
+  "menu": "fleet.fleet_vehicle_menu",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "vehicle-contracts",
+   "vehicle-services",
+   "vehicle-odometers"
+  ],
+  "purpose": [
+   "The register of cars, buses and trucks with a number plate: driver, contract, services and cost.",
+   "سجل السيارات والحافلات والشاحنات ذات اللوحات: السائق والعقد والخدمات والتكلفة."
+  ],
+  "when": [
+   "When you buy or lease a vehicle, and when its driver changes.",
+   "عند شراء مركبة أو استئجارها، وعندما يتغير سائقها."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the vehicles",
+     "شاهد المركبات"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_kanban_group:nth-child(3) .o_kanban_header, .o_kanban_group:first-child .o_kanban_header",
+      "Each column is one status.",
+      "كل عمود حالة واحدة."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Press a card to open the vehicle.",
+      "اضغط بطاقة لفتح المركبة."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Register a vehicle",
+     "سجّل مركبة"
+    ],
+    "domain": [
+     [
+      "license_plate",
+      "=",
+      "DXB K 48213"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:license_plate",
+      "Enter the number plate.",
+      "أدخل رقم اللوحة."
+     ],
+     [
+      "field:model_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:driver_id",
+      "Choose who drives it.",
+      "اختر من يقودها."
+     ],
+     [
+      "field:acquisition_date",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:odometer",
+      "Enter what the odometer shows.",
+      "أدخل ما يظهر على عدّاد المسافة."
+     ],
+     [
+      "css:.o_notebook .nav-item:last-child button, .o_notebook .nav-item:last-child a",
+      "On {} you see what it has cost so far.",
+      "في {} ترى كم كلفت حتى الآن."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has ten vehicles: five pickups, three staff buses and two water tankers. Ahmed Raza drives the pickup DXB K 48213.",
+   "لدى شركة العينة عشر مركبات: خمس شاحنات صغيرة وثلاث حافلات للموظفين وصهريجا ماء. ويقود أحمد رضا الشاحنة DXB K 48213."
+  ],
+  "after": [
+   "Add its lease and insurance in {menu:fleet.fleet_vehicle_log_contract_menu}. The ERP warns before they end.",
+   "أضف إيجارها وتأمينها في {menu:fleet.fleet_vehicle_log_contract_menu}. وينبه النظام قبل انتهائهما."
+  ],
+  "mistakes": [
+   [
+    [
+     "The vehicle still shows the old driver",
+     "ما زالت المركبة تظهر السائق القديم"
+    ],
+    [
+     "Enter the new one as future driver and press Apply New Driver on the day of the handover.",
+     "أدخل الجديد كسائق مستقبلي واضغط تطبيق سائق جديد يوم التسليم."
+    ]
+   ],
+   [
+    [
+     "An excavator is registered here",
+     "حفارة مسجلة هنا"
+    ],
+    [
+     "Machines without a number plate belong in {menu:maintenance.menu_equipment_form}.",
+     "المعدات بلا لوحة مكانها {menu:maintenance.menu_equipment_form}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "vehicle-contracts",
+  "menu": "fleet.fleet_vehicle_log_contract_menu",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "vehicles",
+   "vehicle-contract-types",
+   "vehicle-costs"
+  ],
+  "purpose": [
+   "The leases and insurance policies of the vehicles, with their last day.",
+   "عقود إيجار المركبات ووثائق تأمينها مع آخر يوم لها."
+  ],
+  "when": [
+   "When a contract starts, and each month to see what ends.",
+   "عندما يبدأ عقد، وكل شهر لترى ما ينتهي."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what ends soon",
+     "شاهد ما ينتهي قريبًا"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:expiration_date",
+      "{} is the last day. Renew before it.",
+      "{} هو آخر يوم. جدّد قبله."
+     ],
+     [
+      "column:vehicle_id",
+      "One line is one contract of one vehicle.",
+      "السطر الواحد عقد لمركبة واحدة."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Enter a contract",
+     "أدخل عقدًا"
+    ],
+    "domain": [
+     [
+      "vehicle_id.license_plate",
+      "=",
+      "DXB F 21566"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:cost_subtype_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:insurer_id",
+      "Choose the company.",
+      "اختر الشركة."
+     ],
+     [
+      "field:expiration_date",
+      "Enter the last day.",
+      "أدخل آخر يوم."
+     ],
+     [
+      "field:cost_generated",
+      "Enter the price that repeats, and how often.",
+      "أدخل المبلغ المتكرر وكم مرة يتكرر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Two staff buses are leased from Dunes Fleet Leasing for 36 months at 9,500 a month each. The pickups are insured with Sandstone Insurance.",
+   "حافلتان للموظفين مستأجرتان من ديونز لمدة 36 شهرًا بمبلغ 9,500 في الشهر لكل منهما. والشاحنات الصغيرة مؤمنة لدى ساندستون للتأمين."
+  ],
+  "mistakes": [
+   [
+    [
+     "A contract ended and nobody noticed",
+     "انتهى عقد ولم ينتبه أحد"
+    ],
+    [
+     "Name a responsible person on the contract. That person gets the warning.",
+     "حدد شخصًا مسؤولًا في العقد. فهو من يصله التنبيه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "vehicle-services",
+  "menu": "fleet.fleet_vehicle_log_services_menu",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "vehicles",
+   "vehicle-service-types",
+   "vehicle-costs"
+  ],
+  "purpose": [
+   "What was done to each vehicle, where, and for how much.",
+   "ما نُفذ لكل مركبة وأين وبكم."
+  ],
+  "when": [
+   "When a vehicle comes back from the garage.",
+   "عندما تعود مركبة من الورشة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Look at the services",
+     "انظر إلى الخدمات"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:vehicle_id",
+      "One line is one visit of one vehicle.",
+      "السطر الواحد زيارة لمركبة واحدة."
+     ],
+     [
+      "column:amount",
+      "{} is what it cost.",
+      "{} هو ما كلفته."
+     ],
+     [
+      "new",
+      "Press {} to record a visit.",
+      "اضغط {} لتسجيل زيارة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Record a service",
+     "سجّل خدمة"
+    ],
+    "domain": [
+     [
+      "vehicle_id.license_plate",
+      "=",
+      "DXB K 48213"
+     ],
+     [
+      "date_from",
+      "=",
+      "2026-01-06"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:description",
+      "Say what was done.",
+      "اكتب ما نُفذ."
+     ],
+     [
+      "field:service_type_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:vehicle_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:amount",
+      "Enter the {} and the {field:vendor_id}.",
+      "أدخل {} و{field:vendor_id}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The pickup of Ahmed Raza has a service every three months at Al Quoz Auto Workshop. Each costs 650.",
+   "لشاحنة أحمد رضا خدمة كل ثلاثة أشهر في ورشة القوز. وتكلف كل مرة 650."
+  ],
+  "mistakes": [
+   [
+    [
+     "The cost is not in the books",
+     "التكلفة ليست في الدفاتر"
+    ],
+    [
+     "This list only follows the vehicle. The bill of the garage is entered in Finance.",
+     "هذه القائمة تتابع المركبة فقط. وفاتورة الورشة تُسجل في المالية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "vehicle-odometers",
+  "menu": "fleet.fleet_vehicle_odometer_menu",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "vehicles",
+   "mileage-report"
+  ],
+  "purpose": [
+   "The readings of the odometers of all vehicles.",
+   "قراءات عدّادات المسافة لكل المركبات."
+  ],
+  "when": [
+   "Every month, and at every refuelling if you can.",
+   "كل شهر، وعند كل تعبئة وقود إن أمكن."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Enter a reading",
+     "أدخل قراءة"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:vehicle_id",
+      "Each line is one reading.",
+      "كل سطر قراءة واحدة."
+     ],
+     [
+      "column:value",
+      "{} is what the odometer showed.",
+      "{} هو ما أظهره العدّاد."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The three buses and the two tankers were read on 30 December at 18,620 km each. The pickups have no reading yet.",
+   "قُرئت الحافلات الثلاث والصهريجان في 30 ديسمبر على 18,620 كم لكل منها. ولا قراءة للشاحنات الصغيرة بعد."
+  ],
+  "mistakes": [
+   [
+    [
+     "The new reading is lower than the last",
+     "القراءة الجديدة أقل من السابقة"
+    ],
+    [
+     "One of them is wrong. Look at the vehicle and correct the line.",
+     "إحداهما خاطئة. انظر إلى المركبة وصحح السطر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "vehicle-costs",
+  "menu": "fleet.menu_fleet_reporting_costs",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "vehicle-contracts",
+   "vehicle-services",
+   "mileage-report"
+  ],
+  "purpose": [
+   "Adds up the contracts and services of the vehicles by month.",
+   "يجمع عقود المركبات وخدماتها حسب الشهر."
+  ],
+  "when": [
+   "When you decide whether to keep a vehicle.",
+   "عندما تقرر هل تحتفظ بمركبة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare the costs",
+     "قارن التكاليف"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_searchview_facet",
+      "This filter shows one year. Change it to see another.",
+      "يعرض هذا المرشح سنة واحدة. غيّره لترى أخرى."
+     ],
+     [
+      "css:.o_graph_renderer canvas",
+      "The colours tell contracts from services.",
+      "تميّز الألوان العقود من الخدمات."
+     ],
+     [
+      "view:pivot",
+      "Press {} for the numbers by vehicle.",
+      "اضغط {} للأرقام حسب المركبة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Most of the cost of January 2027 is leases and insurance. Services are only the small part on top.",
+   "معظم تكلفة يناير 2027 إيجار وتأمين. والخدمات هي الجزء الصغير فوقها فقط."
+  ],
+  "mistakes": [
+   [
+    [
+     "Fuel is missing",
+     "الوقود غير موجود"
+    ],
+    [
+     "This report holds contracts and services. Open the vehicle and its tab Cost of ownership for everything.",
+     "يضم هذا التقرير العقود والخدمات. افتح المركبة وتبويب تكلفة الملكية لترى كل شيء."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mileage-report",
+  "menu": "fleet.menu_fleet_odometer_reporting_odometer",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "vehicle-odometers",
+   "vehicles"
+  ],
+  "purpose": [
+   "Shows how far the vehicles drove each month.",
+   "يبيّن كم سارت المركبات كل شهر."
+  ],
+  "when": [
+   "When you plan services or look for vehicles that hardly drive.",
+   "عندما تخطط للخدمات أو تبحث عن مركبات قلما تسير."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the line",
+     "اقرأ الخط"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas",
+      "Each point is the distance of one month.",
+      "كل نقطة هي مسافة شهر واحد."
+     ],
+     [
+      "view:list",
+      "Press {} to see each vehicle.",
+      "اضغط {} لرؤية كل مركبة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The distance per month rises as more vehicles joined the fleet.",
+   "ترتفع المسافة في الشهر كلما انضمت مركبات إلى الأسطول."
+  ],
+  "mistakes": [
+   [
+    [
+     "The line looks too smooth",
+     "الخط يبدو منتظمًا أكثر من اللازم"
+    ],
+    [
+     "Between two readings the ERP shares the distance evenly over the days. Read the odometer more often.",
+     "يوزع النظام المسافة بين قراءتين بالتساوي على الأيام. اقرأ العدّاد مرات أكثر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "fleet-settings",
+  "menu": "fleet.fleet_config_settings_menu",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "vehicle-contracts",
+   "vehicles"
+  ],
+  "purpose": [
+   "Sets how early the ERP warns about a vehicle contract that ends.",
+   "يحدد كم يومًا قبل الانتهاء ينبه النظام إلى عقد مركبة."
+  ],
+  "when": [
+   "Once, at the start.",
+   "مرة واحدة عند البداية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Set the warning",
+     "حدد التنبيه"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_field_widget[name=delay_alert_contract]",
+      "Enter the number of days.",
+      "أدخل عدد الأيام."
+     ],
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "With 30 days, the insurance that ends on 11 January already shows a warning in December.",
+   "مع 30 يومًا يظهر تنبيه التأمين الذي ينتهي في 11 يناير منذ ديسمبر."
+  ],
+  "mistakes": [
+   [
+    [
+     "Nobody gets the warning",
+     "لا يصل التنبيه إلى أحد"
+    ],
+    [
+     "The contract names no responsible person.",
+     "لا يحدد العقد شخصًا مسؤولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "vehicle-makers",
+  "menu": "fleet.fleet_vehicle_model_brand_menu",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "vehicle-models",
+   "vehicles"
+  ],
+  "purpose": [
+   "The makers of vehicles.",
+   "صانعو المركبات."
+  ],
+  "when": [
+   "Only when a maker is missing from the list.",
+   "فقط عندما يكون صانع غير موجود في القائمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a maker",
+     "اعثر على صانع"
+    ],
+    "width": 1500,
+    "height": 800,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Only makers that you already use are shown. Remove the filter and type a name here to search them all.",
+      "يظهر فقط الصانعون الذين تستخدمهم. أزل المرشح واكتب اسمًا هنا للبحث فيهم جميعًا."
+     ],
+     [
+      "new",
+      "Press {} when it is missing.",
+      "اضغط {} إذا لم يكن موجودًا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The vehicles of the sample company come from Falcon Motors, Gulf Coachworks and Oasis Trucks, three invented names.",
+   "تأتي مركبات شركة العينة من ثلاثة أسماء مخترعة: فالكون موتورز وغلف كوتشووركس وأويسس تراكس."
+  ],
+  "mistakes": [
+   [
+    [
+     "The same maker stands twice",
+     "الصانع نفسه موجود مرتين"
+    ],
+    [
+     "Move the models to one of them and delete the other.",
+     "انقل الطرازات إلى أحدهما واحذف الآخر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "vehicle-models",
+  "menu": "fleet.fleet_vehicle_model_menu",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "vehicle-makers",
+   "vehicle-groups",
+   "vehicles"
+  ],
+  "purpose": [
+   "The models of vehicles, with fuel, seats and engine. New vehicles copy these facts.",
+   "طرازات المركبات مع الوقود والمقاعد والمحرك. وتنسخ المركبات الجديدة هذه البيانات."
+  ],
+  "when": [
+   "Before you register the first vehicle of a model.",
+   "قبل أن تسجل أول مركبة من طراز."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the models",
+     "شاهد الطرازات"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:name",
+      "{} is one model of one {column:brand_id}.",
+      "{} هو طراز واحد من {column:brand_id}."
+     ],
+     [
+      "column:vehicle_count",
+      "{} is how many of them you have.",
+      "{} هو كم لديك منها."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Describe a model",
+     "صِف طرازًا"
+    ],
+    "domain": [
+     [
+      "name",
+      "like",
+      "Double-cab"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter the name.",
+      "أدخل الاسم."
+     ],
+     [
+      "field:brand_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:seats",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:default_fuel_type",
+      "Choose the {}.",
+      "اختر {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Five vehicles are of the model Double-cab pickup 4x4, a diesel car with five seats.",
+   "خمس مركبات من طراز شاحنة صغيرة بمقصورتين 4×4، تعمل بالديزل ولها خمسة مقاعد."
+  ],
+  "mistakes": [
+   [
+    [
+     "A change does not reach old vehicles",
+     "التغيير لا يصل إلى المركبات القديمة"
+    ],
+    [
+     "Facts are copied when a vehicle is made. Correct the vehicle itself.",
+     "تُنسخ البيانات عند إنشاء المركبة. صحح المركبة نفسها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "vehicle-groups",
+  "menu": "fleet.fleet_vehicle_model_category_menu",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "vehicle-models",
+   "vehicles"
+  ],
+  "purpose": [
+   "Groups of vehicles for lists and reports.",
+   "فئات المركبات للقوائم والتقارير."
+  ],
+  "when": [
+   "When you want to separate buses from tankers in a report.",
+   "عندما تريد فصل الحافلات عن الصهاريج في تقرير."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Add a group",
+     "أضف فئة"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the group.",
+      "{} هو الفئة."
+     ],
+     [
+      "new",
+      "Press {} and type a name.",
+      "اضغط {} واكتب اسمًا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one group: Site support vehicles.",
+   "لدى شركة العينة فئة واحدة: مركبات دعم المواقع."
+  ],
+  "mistakes": [
+   [
+    [
+     "A group is empty in the reports",
+     "فئة فارغة في التقارير"
+    ],
+    [
+     "Choose it on the model or on the vehicle first.",
+     "اخترها في الطراز أو المركبة أولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "vehicle-contract-types",
+  "menu": "fleet.fleet_vehicle_contract_types_menu",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "vehicle-contracts",
+   "vehicle-service-types"
+  ],
+  "purpose": [
+   "The kinds of vehicle contract, such as lease or insurance.",
+   "أنواع عقود المركبات، مثل الإيجار أو التأمين."
+  ],
+  "when": [
+   "When you sign a new kind of contract.",
+   "عندما توقّع نوعًا جديدًا من العقود."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Add a type",
+     "أضف نوعًا"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is what people choose on a contract.",
+      "{} هو ما يختاره الناس في العقد."
+     ],
+     [
+      "new",
+      "Press {} and type a name.",
+      "اضغط {} واكتب اسمًا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses two of them: operating lease and comprehensive insurance.",
+   "تستخدم شركة العينة نوعين منها: الإيجار التشغيلي والتأمين الشامل."
+  ],
+  "mistakes": [
+   [
+    [
+     "A type is used and cannot be deleted",
+     "نوع مستخدم ولا يمكن حذفه"
+    ],
+    [
+     "Give it a clearer name instead.",
+     "أعطه اسمًا أوضح بدلًا من ذلك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "vehicle-service-types",
+  "menu": "fleet.fleet_vehicle_service_types_menu",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "vehicle-services",
+   "vehicle-contract-types"
+  ],
+  "purpose": [
+   "The kinds of work on vehicles, such as tyres or a regular service.",
+   "أنواع الأعمال على المركبات، مثل الإطارات أو الخدمة الدورية."
+  ],
+  "when": [
+   "When a garage does a new kind of work.",
+   "عندما تنفذ ورشة نوعًا جديدًا من العمل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Add a type",
+     "أضف نوعًا"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is what people choose on a service.",
+      "{} هو ما يختاره الناس في الخدمة."
+     ],
+     [
+      "new",
+      "Press {} and type a name.",
+      "اضغط {} واكتب اسمًا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses regular service, tyre replacement, and brake and suspension repair.",
+   "تستخدم شركة العينة الخدمة الدورية وتبديل الإطارات وإصلاح الفرامل ونظام التعليق."
+  ],
+  "mistakes": [
+   [
+    [
+     "Everything is recorded as other work",
+     "كل شيء مسجل كعمل آخر"
+    ],
+    [
+     "Add a few clear types. Then the cost report can tell them apart.",
+     "أضف بضعة أنواع واضحة، وعندها يميز تقرير التكلفة بينها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "vehicle-statuses",
+  "menu": "fleet.fleet_vehicle_state_menu",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "vehicles",
+   "vehicle-tags"
+  ],
+  "purpose": [
+   "The columns on the board of vehicles, from ordered to out of use.",
+   "أعمدة لوحة المركبات من مطلوبة إلى خارج الاستخدام."
+  ],
+  "when": [
+   "Once, at the start.",
+   "مرة واحدة عند البداية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Order the statuses",
+     "رتّب الحالات"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the title of a column.",
+      "{} هو عنوان العمود."
+     ],
+     [
+      "css:.o_data_row:first-child .o_row_handle",
+      "Drag this handle to change the order.",
+      "اسحب هذا المقبض لتغيير الترتيب."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has New Request, To Order, Registered and Downgraded. All ten vehicles are registered.",
+   "لدى شركة العينة طلب جديد وبحاجة إلى الطلب ومُسجل وخفض الرتبة. والمركبات العشر كلها مسجلة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A status cannot be deleted",
+     "لا يمكن حذف حالة"
+    ],
+    [
+     "Vehicles still stand in it. Move them first.",
+     "ما زالت فيها مركبات. انقلها أولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "vehicle-tags",
+  "menu": "fleet.fleet_vehicle_tag_menu",
+  "article": "maintenance",
+  "person": "plant_manager",
+  "related": [
+   "vehicles",
+   "vehicle-statuses"
+  ],
+  "purpose": [
+   "Short words that you put on vehicles to find them again.",
+   "كلمات قصيرة تضعها على المركبات لتعثر عليها."
+  ],
+  "when": [
+   "When several vehicles belong together, such as all for one camp.",
+   "عندما تنتمي عدة مركبات معًا، مثل كل مركبات سكن واحد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Add a tag",
+     "أضف وسمًا"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the word.",
+      "{} هي الكلمة."
+     ],
+     [
+      "new",
+      "Press {} and type it.",
+      "اضغط {} واكتبها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has the tag Site transport.",
+   "لدى شركة العينة الوسم نقل المواقع."
+  ],
+  "mistakes": [
+   [
+    [
+     "There are two tags for the same thing",
+     "هناك وسمان للشيء نفسه"
+    ],
+    [
+     "Keep one. Look in the list before you add a new one.",
+     "احتفظ بواحد. وانظر في القائمة قبل إضافة جديد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "fleet-activity-types",
+  "menu": "fleet.fleet_menu_config_activity_type",
+  "article": "communication",
+  "person": "plant_manager",
+  "related": [
+   "vehicles",
+   "vehicle-contracts"
+  ],
+  "purpose": [
+   "The kinds of reminder you can set on a vehicle, such as a contract to renew.",
+   "أنواع التذكير التي تضعها على المركبة، مثل عقد يجب تجديده."
+  ],
+  "when": [
+   "When you want another kind, or another number of days.",
+   "عندما تريد نوعًا آخر أو عدد أيام آخر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the kinds",
+     "اعرف الأنواع"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:name",
+      "{} is what people choose.",
+      "{} هو ما يختاره الأشخاص."
+     ],
+     [
+      "column:delay_label",
+      "{} says after how many days it falls due.",
+      "يبيّن {} بعد كم يوم يستحق."
+     ],
+     [
+      "new",
+      "Press {} to add a kind.",
+      "اضغط {} لإضافة نوع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The reminder Contract to Renew is made for vehicles. The ERP sets it when a contract comes to its end.",
+   "التذكير العقود المراد تجديدها مخصص للمركبات. ويضعه النظام عندما يقترب العقد من نهايته."
+  ],
+  "mistakes": [
+   [
+    [
+     "The kind shows on other screens too",
+     "يظهر النوع في شاشات أخرى أيضًا"
+    ],
+    [
+     "Kinds without a chosen document are shared by the whole ERP.",
+     "الأنواع بلا مستند محدد مشتركة في النظام كله."
+    ]
+   ]
+  ]
+ }
+]

@@ -1,0 +1,2220 @@
+[
+ {
+  "key": "contract-admin-home",
+  "menu": "jakh_portal.menu_area_contract_administration",
+  "article": "correspondence",
+  "person": "document_controller",
+  "related": [
+   "questions-to-engineer",
+   "submittals",
+   "project-letters"
+  ],
+  "purpose": [
+   "The front page for everything you exchange with the client and the Engineer. It shows cards for the screens you may open.",
+   "الصفحة الأولى لكل ما تتبادله مع المالك والمهندس الاستشاري. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  ],
+  "when": [
+   "When you look for a screen and do not know its place in the menu.",
+   "عندما تبحث عن شاشة ولا تعرف مكانها في القائمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find your screen",
+     "اعثر على شاشتك"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.jakh-area-card .jakh-area-title",
+      "Press the title of a card to open that screen.",
+      "اضغط عنوان البطاقة لفتح شاشتها."
+     ],
+     [
+      "css:.jakh-area-card li button",
+      "Or press one of the names under it.",
+      "أو اضغط أحد الأسماء تحته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The document controller of the sample company opens questions, submittals, drawings and letters from here.",
+   "يفتح مراقب المستندات في شركة العينة من هنا الأسئلة وطلبات الاعتماد والمخططات والخطابات."
+  ],
+  "mistakes": [
+   [
+    [
+     "A screen from this guide is missing",
+     "شاشة من هذا الدليل غير موجودة"
+    ],
+    [
+     "Your designation does not include it. Ask an administrator.",
+     "وظيفتك لا تشملها. اسأل مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "questions-to-engineer",
+  "menu": "jakh_portal.menu_rfis",
+  "article": "correspondence",
+  "person": "project_manager",
+  "related": [
+   "ball-in-court",
+   "project-parties",
+   "drawings"
+  ],
+  "tasks": [
+   "rfi"
+  ],
+  "purpose": [
+   "Questions to the Engineer when a drawing or a specification is not clear. People call it RFI.",
+   "أسئلة للمهندس الاستشاري عندما يكون مخطط أو مواصفة غير واضحة. ويسمى اختصارًا RFI."
+  ],
+  "when": [
+   "Before you build something you are not sure of.",
+   "قبل أن تنفذ شيئًا لست متأكدًا منه."
+  ],
+  "setup": [
+   [
+    "The Engineer must be appointed on the project in {menu:jakh_portal.menu_project_parties}.",
+    "يجب أن يكون المهندس الاستشاري معيّنًا في المشروع في {menu:jakh_portal.menu_project_parties}."
+   ],
+   [
+    "Engineers, the project manager, the document controller and directors may ask.",
+    "يجوز أن يسأل المهندسون ومدير المشروع ومراقب المستندات والمدير العام."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what is still open",
+     "شاهد ما زال مفتوحًا"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:court",
+      "{} shows who must act now.",
+      "{} يبيّن من عليه أن يتصرف الآن."
+     ],
+     [
+      "column:due_date",
+      "The answer is due on {}.",
+      "الرد مستحق في {}."
+     ],
+     [
+      "column:days_late",
+      "{} counts the days of delay. Keep them for a claim.",
+      "{} يحسب أيام التأخير. احتفظ بها للمطالبة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Ask the question",
+     "اكتب السؤال"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:subject",
+      [
+       "Which door size governs at the plant room?",
+       "أي مقاس باب هو المعتمد في غرفة المعدات؟"
+      ]
+     ],
+     [
+      "field:project_id",
+      "Marina Gate",
+      true
+     ],
+     [
+      "field:question",
+      [
+       "Drawing A-210 shows 1000 mm. The door schedule says 1200 mm.",
+       "المخطط A-210 يبيّن 1000 مم وجدول الأبواب يذكر 1200 مم."
+      ]
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:subject",
+      "Write the question in a few words in {}.",
+      "اكتب السؤال في كلمات قليلة في {}."
+     ],
+     [
+      "field:project_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:spec_section",
+      "Name the drawing or clause in {}.",
+      "اذكر المخطط أو البند في {}."
+     ],
+     [
+      "field:required_by",
+      "Enter when the site needs it.",
+      "أدخل متى يحتاجه الموقع."
+     ],
+     [
+      "field:cost_impact",
+      "Say honestly whether it may cost money, and the same for {field:time_impact}.",
+      "بيّن بصدق هل قد يكلف مالًا، ومثله {field:time_impact}."
+     ],
+     [
+      "field:question",
+      "Write the full question, and what you propose under it.",
+      "اكتب السؤال كاملًا وما تقترحه تحته."
+     ],
+     [
+      "save",
+      "Save. The button to send it then appears.",
+      "احفظ. وبعدها يظهر زر الإرسال."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read the answer and act",
+     "اقرأ الرد وتصرف"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "RFI-0002"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:answer",
+      "The {} stands here.",
+      "{} يظهر هنا."
+     ],
+     [
+      "field:change_event_id",
+      "A costly answer has its {} here. Make it with the button Raise change event.",
+      "للرد المكلف {} هنا. وتنشئه بزر إنشاء حدث تغيير."
+     ],
+     [
+      "button:action_close",
+      "Then press {}.",
+      "ثم اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "RFI-0002 asked about the lobby of Marina Gate. The Engineer lowered the ceiling from 3.2 m to 3.0 m and added a bulkhead. That costs money and time, so it became change event CE-0001.",
+   "سأل RFI-0002 عن بهو مارينا جيت. فخفّض المهندس الاستشاري السقف من 3.2 م إلى 3.0 م وأضاف جزءًا ساقطًا. وهذا يكلف مالًا ووقتًا، فأصبح حدث التغيير CE-0001."
+  ],
+  "after": [
+   "The Engineer answers in the portal. A letter is entered by the document controller. The change goes on in {menu:jakh_operations.menu_change_events}.",
+   "يرد المهندس الاستشاري في البوابة. والخطاب يسجله مراقب المستندات. ويستمر التغيير في {menu:jakh_operations.menu_change_events}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The question cannot be sent",
+     "لا يمكن إرسال السؤال"
+    ],
+    [
+     "No Engineer is appointed on this project yet.",
+     "لم يُعيَّن مهندس استشاري في هذا المشروع بعد."
+    ]
+   ],
+   [
+    [
+     "The answered question does not close",
+     "السؤال المجاب لا يُغلق"
+    ],
+    [
+     "It has a cost or time impact. Raise the change event, or write in the closing note why none is needed.",
+     "له أثر في التكلفة أو الوقت. أنشئ حدث تغيير أو اكتب في ملاحظة الإغلاق لماذا لا يلزم."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "RFI",
+     "طلب استيضاح"
+    ],
+    [
+     "Request for information.",
+     "سؤال رسمي للمهندس الاستشاري، ويرمز له RFI."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "submittals",
+  "menu": "jakh_portal.menu_submittals",
+  "article": "correspondence",
+  "person": "document_controller",
+  "related": [
+   "material-approvals",
+   "method-submissions",
+   "document-revisions"
+  ],
+  "purpose": [
+   "Documents that the Engineer must approve before you buy or build: materials, methods and inspection plans.",
+   "مستندات يجب أن يعتمدها المهندس الاستشاري قبل الشراء أو التنفيذ: المواد وطرق التنفيذ وخطط الفحص."
+  ],
+  "when": [
+   "Early enough: the usual answer time is two weeks, and a refusal costs two more.",
+   "مبكرًا بما يكفي: فمدة الرد المعتادة أسبوعان والرفض يكلف أسبوعين آخرين."
+  ],
+  "setup": [
+   [
+    "First register the document and submit its revision in {menu:jakh_assurance.menu_documents}. Only a locked file can be sent.",
+    "سجّل المستند أولًا وقدّم مراجعته في {menu:jakh_assurance.menu_documents}. فلا يُرسل إلا ملف مقفل."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what waits and for whom",
+     "شاهد ما ينتظر ولدى من"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:court",
+      "{} shows who must act now.",
+      "{} يبيّن من عليه أن يتصرف الآن."
+     ],
+     [
+      "column:review_code",
+      "{} is the Engineer's answer.",
+      "{} هو رد المهندس الاستشاري."
+     ],
+     [
+      "new",
+      "Press {} to send a document.",
+      "اضغط {} لإرسال مستند."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Follow one submittal",
+     "تابع طلب اعتماد"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "SUB-0003"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:document_revision_id",
+      "{} is the exact file that was sent.",
+      "{} هي الملف المحدد الذي أُرسل."
+     ],
+     [
+      "field:due_date",
+      "The answer is due on {}.",
+      "الرد مستحق في {}."
+     ],
+     [
+      "button:action_record_response",
+      "If the answer comes on paper, press {}.",
+      "إذا وصل الرد ورقيًا فاضغط {}."
+     ],
+     [
+      "button:action_void",
+      "If it is no longer needed, write the reason and press {}.",
+      "إذا لم يعد مطلوبًا فاكتب السبب واضغط {}."
+     ]
+    ],
+    "tip": [
+     "After the answer, press the button that applies the code to the revision. Then close it, or resubmit the next revision.",
+     "بعد الرد اضغط زر تطبيق الرمز على المراجعة. ثم أغلق طلب الاعتماد أو أعد تقديم المراجعة التالية."
+    ]
+   }
+  ],
+  "example": [
+   "SUB-0002 for the chilled water pipes came back with C: the pressure certificate was missing. The next revision went out as SUB-0002-R01 and is due on 7 January.",
+   "عاد SUB-0002 الخاص بأنابيب المياه المبردة بالرمز C لأن شهادة الضغط ناقصة. وأُرسلت المراجعة التالية باسم SUB-0002-R01 ويستحق ردها في 7 يناير."
+  ],
+  "after": [
+   "With A or B the revision becomes the approved one and work may start. With C or D you correct it and resubmit.",
+   "مع A أو B تصبح المراجعة هي المعتمدة ويجوز البدء. ومع C أو D تصححها وتعيد تقديمها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The document cannot be sent",
+     "لا يمكن إرسال المستند"
+    ],
+    [
+     "Its revision is still a draft. Submit the revision in document control first.",
+     "مراجعته ما زالت مسودة. قدّم المراجعة في ضبط المستندات أولًا."
+    ]
+   ],
+   [
+    [
+     "An answer B does not close",
+     "الرد B لا يُغلق"
+    ],
+    [
+     "Write what you did about the comments, and confirm it with the button Acknowledge approval comments.",
+     "اكتب ما فعلته بشأن الملاحظات وأكده بزر تأكيد معالجة ملاحظات الاعتماد."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Review code",
+     "رمز المراجعة"
+    ],
+    [
+     "A: approved. B: approved with comments. C: correct and send again. D: rejected. R: for information only.",
+     "A معتمد. وB معتمد بملاحظات. وC صحح وأعد الإرسال. وD مرفوض. وR للعلم فقط."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "material-approvals",
+  "menu": "jakh_portal.menu_mar",
+  "article": "correspondence",
+  "person": "document_controller",
+  "related": [
+   "submittals",
+   "sample-requests",
+   "material-documents"
+  ],
+  "purpose": [
+   "Asks the Engineer to approve a material before you order it. People call it MAR.",
+   "يطلب من المهندس الاستشاري اعتماد مادة قبل طلبها. ويسمى اختصارًا MAR."
+  ],
+  "when": [
+   "Before the purchase order, for every material that the specification wants approved.",
+   "قبل أمر الشراء، لكل مادة تطلب المواصفات اعتمادها."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose the document",
+     "اختر المستند"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:subject",
+      [
+       "Floor tiles for the lobby",
+       "بلاط أرضية البهو"
+      ]
+     ],
+     [
+      "field:project_id",
+      "Marina Gate",
+      true
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:subject",
+      "Write in {} what the material is.",
+      "اكتب في {} ما هي المادة."
+     ],
+     [
+      "field:project_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:document_revision_id",
+      "Choose the submitted revision with the data sheet.",
+      "اختر المراجعة المقدمة التي فيها ورقة البيانات."
+     ],
+     [
+      "field:manager_id",
+      "Choose who follows it.",
+      "اختر من يتابعه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Describe the material",
+     "صِف المادة"
+    ],
+    "new": true,
+    "height": 2200,
+    "fill": [
+     [
+      "field:subject",
+      [
+       "Floor tiles for the lobby",
+       "بلاط أرضية البهو"
+      ]
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:mar_specification",
+      "Enter the clause that asks for it.",
+      "أدخل البند الذي يطلبها."
+     ],
+     [
+      "field:mar_required_on_site",
+      "Enter when the site needs it.",
+      "أدخل متى يحتاجها الموقع."
+     ],
+     [
+      "field:mar_compliance",
+      "Say that it complies, or where it differs.",
+      "بيّن أنها مطابقة أو أين تختلف."
+     ],
+     [
+      "add:mar_item_ids",
+      "Add one line for each material, with maker, model and standard.",
+      "أضف سطرًا لكل مادة مع الصانع والطراز والمعيار."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The waterproofing membrane of Marina Gate is with the Engineer until 11 January. The buyer waits with the order until the answer is A or B.",
+   "غشاء العزل المائي في مارينا جيت لدى المهندس الاستشاري حتى 11 يناير. وينتظر المشتري بالأمر حتى يكون الرد A أو B."
+  ],
+  "after": [
+   "Save, send it to the Engineer and follow it in {menu:jakh_portal.menu_submittals}. Press Print MAR PDF for the paper form.",
+   "احفظ وأرسله إلى المهندس الاستشاري وتابعه في {menu:jakh_portal.menu_submittals}. ويطبع زر طباعة PDF النموذج الورقي."
+  ],
+  "mistakes": [
+   [
+    [
+     "A different product was proposed without saying so",
+     "اقتُرح منتج مختلف دون ذكر ذلك"
+    ],
+    [
+     "Write it in the column for deviations. An honest difference is often accepted; a hidden one is rejected.",
+     "اكتبه في عمود الاختلاف. فالاختلاف المعلن يُقبل كثيرًا والمخفي يُرفض."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "MAR",
+     "طلب اعتماد مادة"
+    ],
+    [
+     "Material approval request.",
+     "طلب اعتماد مادة، ويرمز له MAR."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "method-submissions",
+  "menu": "jakh_portal.menu_method_submissions",
+  "article": "correspondence",
+  "person": "document_controller",
+  "related": [
+   "submittals",
+   "method-statements",
+   "plan-submissions"
+  ],
+  "purpose": [
+   "Sends the description of how you will do a work to the Engineer.",
+   "يرسل وصف طريقة تنفيذ عمل إلى المهندس الاستشاري."
+  ],
+  "when": [
+   "Before difficult or dangerous work, and when the contract asks for it.",
+   "قبل العمل الصعب أو الخطر، وعندما يطلبه العقد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what was approved",
+     "شاهد ما اعتُمد"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:document_id",
+      "{} is the method statement.",
+      "{} هو بيان طريقة التنفيذ."
+     ],
+     [
+      "column:review_code",
+      "A or B means that you may work this way.",
+      "A أو B يعني أنه يجوز لك العمل بهذه الطريقة."
+     ],
+     [
+      "new",
+      "Press {} to send another.",
+      "اضغط {} لإرسال آخر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Send a method",
+     "أرسل طريقة"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:subject",
+      [
+       "Method statement: lifting of roof units",
+       "بيان طريقة: رفع وحدات السطح"
+      ]
+     ],
+     [
+      "field:project_id",
+      "Marina Gate",
+      true
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:subject",
+      "Name the work in {}.",
+      "سمِّ العمل في {}."
+     ],
+     [
+      "field:document_revision_id",
+      "Choose the submitted revision of the method statement.",
+      "اختر المراجعة المقدمة لبيان الطريقة."
+     ],
+     [
+      "field:description",
+      "Say what the Engineer must look at.",
+      "اكتب ما يجب أن ينظر إليه المهندس الاستشاري."
+     ],
+     [
+      "save",
+      "Save, then send it.",
+      "احفظ ثم أرسله."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "SUB-0001, the method for post-tensioned slabs of Marina Gate, came back with A and is closed. The slabs were built that way.",
+   "عاد SUB-0001 الخاص بطريقة البلاطات لاحقة الشد في مارينا جيت بالرمز A وأُغلق. ونُفذت البلاطات بهذه الطريقة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The crew works in another way than approved",
+     "الفريق يعمل بطريقة غير المعتمدة"
+    ],
+    [
+     "Stop, change the method statement and send its next revision.",
+     "أوقف العمل وعدّل بيان الطريقة وأرسل مراجعته التالية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "plan-submissions",
+  "menu": "jakh_portal.menu_itp_submissions",
+  "article": "correspondence",
+  "person": "document_controller",
+  "related": [
+   "submittals",
+   "inspection-plans",
+   "work-inspections"
+  ],
+  "purpose": [
+   "Sends an inspection and test plan to the Engineer.",
+   "يرسل خطة فحص واختبار إلى المهندس الاستشاري."
+  ],
+  "when": [
+   "Before the first inspection of that work.",
+   "قبل أول فحص لذلك العمل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Send a plan",
+     "أرسل خطة"
+    ],
+    "domain": [
+     [
+      "subject",
+      "=",
+      "Inspection and test plan for review"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:subject",
+      "{} says which plan it is.",
+      "{} يبيّن أي خطة هي."
+     ],
+     [
+      "field:document_revision_id",
+      "{} is the file the Engineer will see.",
+      "{} هي الملف الذي سيراه المهندس الاستشاري."
+     ],
+     [
+      "field:manager_id",
+      "This person follows it.",
+      "هذا الشخص يتابعه."
+     ],
+     [
+      "field:description",
+      "Write a note to the Engineer, if needed.",
+      "اكتب ملاحظة للمهندس الاستشاري عند الحاجة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The glazing plan of the sample tower is ready as a draft submission. It has no number yet, because it was not sent.",
+   "خطة أعمال الزجاج في برج العينة جاهزة كمسودة طلب اعتماد. وليس لها رقم بعد لأنها لم تُرسل."
+  ],
+  "after": [
+   "When it is approved, engineers choose it in every {menu:jakh_operations.menu_wir}.",
+   "بعد اعتمادها يختارها المهندسون في كل {menu:jakh_operations.menu_wir}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The plan is not offered for an inspection",
+     "الخطة غير معروضة عند الفحص"
+    ],
+    [
+     "It belongs to another project, or it was registered as another kind of document.",
+     "تتبع مشروعًا آخر أو سُجلت كنوع آخر من المستندات."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "ITP",
+     "خطة الفحص والاختبار"
+    ],
+    [
+     "Inspection and test plan: what is checked, when and by whom.",
+     "تبيّن ما يُفحص ومتى ومن يفحصه، ويرمز لها ITP."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "document-control",
+  "menu": "jakh_assurance.menu_documents",
+  "article": "quality",
+  "person": "document_controller",
+  "related": [
+   "document-revisions",
+   "drawings",
+   "submittals"
+  ],
+  "purpose": [
+   "The register of all project documents with every revision. It tells which one is valid today.",
+   "سجل كل مستندات المشاريع مع كل مراجعاتها. وهو يبيّن أيها سارية اليوم."
+  ],
+  "when": [
+   "Whenever a drawing, a specification or another controlled document comes in or changes.",
+   "كلما وصل مخطط أو مواصفة أو مستند مضبوط آخر أو تغير."
+  ],
+  "setup": [
+   [
+    "The document controller, engineers, quality staff and directors may register documents.",
+    "يجوز لمراقب المستندات والمهندسين وفريق الجودة والمدير العام تسجيل المستندات."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a document",
+     "اعثر على مستند"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a number or a name here.",
+      "اكتب هنا رقمًا أو اسمًا."
+     ],
+     [
+      "column:current_revision_id",
+      "{} is the only one to build from.",
+      "{} هي الوحيدة التي يُنفذ منها."
+     ],
+     [
+      "new",
+      "Press {} for a new document.",
+      "اضغط {} لمستند جديد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Register it",
+     "سجّله"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Roof plan",
+       "مخطط السطح"
+      ]
+     ],
+     [
+      "field:code",
+      "JSD-TOW-DWG-010"
+     ],
+     [
+      "field:project_id",
+      "Marina Gate",
+      true
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter the title and the {field:code}.",
+      "أدخل العنوان و{field:code}."
+     ],
+     [
+      "field:project_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:kind",
+      "Choose what sort of document it is.",
+      "اختر نوع المستند."
+     ],
+     [
+      "add:revision_ids",
+      "Add the first revision with its reviewer and date.",
+      "أضف المراجعة الأولى مع المراجع والتاريخ."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Marina Gate has its drawings, one method statement, two material documents and an inspection plan here.",
+   "في مارينا جيت هنا المخططات وبيان طريقة واحد ومستندا مواد وخطة فحص."
+  ],
+  "after": [
+   "Open the revision, attach the file and submit it. See {menu:jakh_assurance.menu_revisions}.",
+   "افتح المراجعة وأرفق الملف وقدّمها. انظر {menu:jakh_assurance.menu_revisions}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The number is already used",
+     "الرقم مستخدم"
+    ],
+    [
+     "Do not make a second document. Open the first and add a revision.",
+     "لا تنشئ مستندًا ثانيًا. افتح الأول وأضف مراجعة."
+    ]
+   ],
+   [
+    [
+     "The number or the kind cannot be changed",
+     "لا يمكن تغيير الرقم أو النوع"
+    ],
+    [
+     "A revision is approved already, so they are fixed. Register a new document.",
+     "اعتُمدت مراجعة فأصبحا ثابتين. سجّل مستندًا جديدًا."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Revision",
+     "مراجعة"
+    ],
+    [
+     "One version of a document. The old ones are kept.",
+     "إصدار من المستند، وتبقى الإصدارات القديمة محفوظة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "drawings",
+  "menu": "jakh_assurance.menu_drawings",
+  "article": "quality",
+  "person": "site_engineer",
+  "related": [
+   "document-control",
+   "document-revisions",
+   "questions-to-engineer"
+  ],
+  "purpose": [
+   "The register of drawings.",
+   "سجل المخططات."
+  ],
+  "when": [
+   "Before you build, to be sure that your print is the valid one.",
+   "قبل التنفيذ، لتتأكد أن نسختك هي السارية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Check a drawing",
+     "تحقق من مخطط"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "JSD-TOW-DWG-002"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:code",
+      "Compare the {} with your print.",
+      "قارن {} مع نسختك."
+     ],
+     [
+      "field:revision_ids",
+      "The green line is valid. One that is in review must not be used yet.",
+      "السطر الأخضر هو الساري. وما هو قيد المراجعة لا يُستخدم بعد."
+     ],
+     [
+      "css:.o_field_widget[name=revision_ids] .o_data_row:first-child .o_data_cell",
+      "Press a line to open the revision and its file.",
+      "اضغط سطرًا لفتح المراجعة وملفها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Of the structural drawings of Marina Gate revision A is valid. Revision B waits for its reviewer, so the site still builds from A.",
+   "في المخططات الإنشائية لمارينا جيت المراجعة A هي السارية. والمراجعة B تنتظر المراجع، فما زال الموقع ينفذ من A."
+  ],
+  "mistakes": [
+   [
+    [
+     "The site built from an old print",
+     "نفّذ الموقع من نسخة قديمة"
+    ],
+    [
+     "Write a non-conformance report and take all old prints away.",
+     "اكتب تقرير عدم مطابقة وأزل كل النسخ القديمة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "specifications",
+  "menu": "jakh_assurance.menu_specifications",
+  "article": "quality",
+  "person": "technical_engineer",
+  "related": [
+   "document-control",
+   "material-approvals"
+  ],
+  "purpose": [
+   "The register of specifications: what quality the contract asks for.",
+   "سجل المواصفات: أي جودة يطلبها العقد."
+  ],
+  "when": [
+   "Before you choose a material or write a submittal.",
+   "قبل أن تختار مادة أو تكتب طلب اعتماد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Open a specification",
+     "افتح مواصفة"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "CT-SPECIFICATION"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "{} and {field:code} tell which one it is.",
+      "{} و{field:code} يبيّنان أي مواصفة هي."
+     ],
+     [
+      "field:standard_edition",
+      "Enter the edition of the standard here.",
+      "أدخل هنا إصدار المعيار."
+     ],
+     [
+      "field:revision_ids",
+      "Press the valid line to read the file.",
+      "اضغط السطر الساري لقراءة الملف."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The façade specification of the sample tower is valid in revision C. The windows were inspected against it.",
+   "مواصفة الواجهة في برج العينة سارية بالمراجعة C. وفُحصت النوافذ وفقها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The drawing and the specification disagree",
+     "المخطط والمواصفة مختلفان"
+    ],
+    [
+     "Do not choose yourself. Ask in {menu:jakh_portal.menu_rfis}.",
+     "لا تختر بنفسك. اسأل في {menu:jakh_portal.menu_rfis}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "material-documents",
+  "menu": "jakh_assurance.menu_material_documents",
+  "article": "quality",
+  "person": "document_controller",
+  "related": [
+   "material-approvals",
+   "document-control"
+  ],
+  "purpose": [
+   "The register of data sheets and certificates that go to the Engineer for approval.",
+   "سجل أوراق البيانات والشهادات التي تُرسل إلى المهندس الاستشاري للاعتماد."
+  ],
+  "when": [
+   "When a supplier sends the papers of a material.",
+   "عندما يرسل مورد أوراق مادة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Look at the revisions",
+     "انظر إلى المراجعات"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "DEMO-MAT-001"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "{} says which material it is.",
+      "{} يبيّن أي مادة هي."
+     ],
+     [
+      "field:revision_ids",
+      "Each line is one set of papers and what was decided.",
+      "السطر الواحد مجموعة أوراق وما تقرر بشأنها."
+     ],
+     [
+      "add:revision_ids",
+      "Add a line when you send better papers.",
+      "أضف سطرًا عندما ترسل أوراقًا أفضل."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The first papers of the chilled water pipes were rejected. Revision 01 with the missing certificate is under review.",
+   "رُفضت الأوراق الأولى لأنابيب المياه المبردة. والمراجعة 01 التي فيها الشهادة الناقصة قيد المراجعة."
+  ],
+  "after": [
+   "Send the revision in {menu:jakh_portal.menu_mar}.",
+   "أرسل المراجعة في {menu:jakh_portal.menu_mar}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The papers were registered but the Engineer does not see them",
+     "سُجلت الأوراق ولا يراها المهندس الاستشاري"
+    ],
+    [
+     "This is only our register. They go out with a material approval request.",
+     "هذا سجلنا فقط. وهي تُرسل مع طلب اعتماد مادة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "method-statements",
+  "menu": "jakh_assurance.menu_method_documents",
+  "article": "quality",
+  "person": "technical_engineer",
+  "related": [
+   "method-submissions",
+   "risk-assessments",
+   "document-control"
+  ],
+  "purpose": [
+   "The register of method statements: how each work is done, step by step.",
+   "سجل بيانات طرق التنفيذ: كيف يُنفذ كل عمل خطوة بخطوة."
+  ],
+  "when": [
+   "When you plan a new kind of work.",
+   "عندما تخطط لنوع جديد من الأعمال."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Open a method",
+     "افتح طريقة"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "DEMO-MS-001"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "{} tells which work it covers.",
+      "{} يبيّن أي عمل يغطيه."
+     ],
+     [
+      "field:revision_ids",
+      "Only the valid revision may be used.",
+      "لا يُستخدم إلا المراجعة السارية."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The method for post-tensioned slabs of Marina Gate is approved in its first revision, 00.",
+   "طريقة البلاطات لاحقة الشد في مارينا جيت معتمدة في مراجعتها الأولى 00."
+  ],
+  "after": [
+   "Send it in {menu:jakh_portal.menu_method_submissions} when the Engineer must approve it.",
+   "أرسلها في {menu:jakh_portal.menu_method_submissions} عندما يجب أن يعتمدها المهندس الاستشاري."
+  ],
+  "mistakes": [
+   [
+    [
+     "The crew never saw it",
+     "الفريق لم يره"
+    ],
+    [
+     "Explain it on site before the work starts, and note that in the {menu:jakh_operations.menu_site_diaries}.",
+     "اشرحه في الموقع قبل بدء العمل، ودوّن ذلك في {menu:jakh_operations.menu_site_diaries}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "inspection-plans",
+  "menu": "jakh_assurance.menu_itp_documents",
+  "article": "quality",
+  "person": "quality_hse",
+  "related": [
+   "plan-submissions",
+   "work-inspections",
+   "document-control"
+  ],
+  "purpose": [
+   "The register of inspection and test plans: what is checked, when and by whom.",
+   "سجل خطط الفحص والاختبار: ما يُفحص ومتى ومن يفحصه."
+  ],
+  "when": [
+   "Before the first work inspection of a trade.",
+   "قبل أول فحص أعمال في تخصص ما."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Register a plan",
+     "سجّل خطة"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "ITP-CON-01"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter a clear {} and the {field:code}.",
+      "أدخل {} واضحًا و{field:code}."
+     ],
+     [
+      "field:project_id",
+      "The plan can be used only on this project.",
+      "لا تُستخدم الخطة إلا في هذا المشروع."
+     ],
+     [
+      "field:revision_ids",
+      "Press the line, attach the file and submit the revision.",
+      "اضغط السطر وأرفق الملف وقدّم المراجعة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Plan ITP-CON-01 covers reinforcement, formwork and concrete at Marina Gate. Work inspection WIR-0101 uses it.",
+   "تغطي الخطة ITP-CON-01 حديد التسليح والشدة والخرسانة في مارينا جيت. ويستخدمها طلب فحص الأعمال WIR-0101."
+  ],
+  "mistakes": [
+   [
+    [
+     "The plan has no file",
+     "الخطة بلا ملف"
+    ],
+    [
+     "The ERP needs the file before the revision can be submitted. Attach it in the messages of the revision.",
+     "يحتاج النظام إلى الملف قبل تقديم المراجعة. أرفقه في رسائل المراجعة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "document-letters",
+  "menu": "jakh_assurance.menu_correspondence",
+  "article": "correspondence",
+  "person": "document_controller",
+  "related": [
+   "project-letters",
+   "transmittals",
+   "document-control"
+  ],
+  "purpose": [
+   "Letters and meeting notes that are kept as documents with revisions.",
+   "الخطابات ومحاضر الاجتماعات التي تُحفظ كمستندات لها مراجعات."
+  ],
+  "when": [
+   "When a letter itself needs a revision and a reviewer, such as meeting notes that both sides agree.",
+   "عندما يحتاج الخطاب نفسه إلى مراجعة ومراجع، مثل محضر اجتماع يتفق عليه الطرفان."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Open a record",
+     "افتح سجلًا"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "MG-COR-001"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "{} says what it is.",
+      "{} يبيّن ما هو."
+     ],
+     [
+      "add:revision_ids",
+      "Add a revision and attach the file to it.",
+      "أضف مراجعة وأرفق الملف بها."
+     ]
+    ],
+    "tip": [
+     "For normal letters and emails use {menu:jakh_portal.menu_project_correspondence}. It knows who sent them and when an answer is due.",
+     "للخطابات والرسائل العادية استخدم {menu:jakh_portal.menu_project_correspondence}. فهي تعرف من أرسلها ومتى يستحق الرد."
+    ]
+   }
+  ],
+  "example": [
+   "The notes of a meeting with the consultant of Marina Gate are registered as MG-COR-001. No file is attached yet.",
+   "محضر اجتماع مع المهندس الاستشاري لمارينا جيت مسجل باسم MG-COR-001. ولم يُرفق به ملف بعد."
+  ],
+  "mistakes": [
+   [
+    [
+     "You look for a letter and cannot find it here",
+     "تبحث عن خطاب ولا تجده هنا"
+    ],
+    [
+     "It is most likely in {menu:jakh_portal.menu_project_correspondence}.",
+     "هو غالبًا في {menu:jakh_portal.menu_project_correspondence}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "document-revisions",
+  "menu": "jakh_assurance.menu_revisions",
+  "article": "quality",
+  "person": "document_controller",
+  "related": [
+   "document-control",
+   "review-turnaround",
+   "submittals"
+  ],
+  "purpose": [
+   "Every revision of every document, with its file, its reviewer and the decision.",
+   "كل مراجعة لكل مستند، مع ملفها ومراجعها والقرار."
+  ],
+  "when": [
+   "When you submit a file, or when you are the reviewer.",
+   "عندما تقدم ملفًا، أو عندما تكون أنت المراجع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what waits for a review",
+     "شاهد ما ينتظر المراجعة"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:reviewer_id",
+      "{} is the person who must decide.",
+      "{} هو من يجب أن يقرر."
+     ],
+     [
+      "column:register_status",
+      "{} shows which revision is valid.",
+      "{} تبيّن أي مراجعة سارية."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط السطر لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Review one",
+     "راجع واحدة"
+    ],
+    "domain": [
+     [
+      "document_id.code",
+      "=",
+      "JSD-TOW-DWG-002"
+     ],
+     [
+      "name",
+      "=",
+      "B"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "button:action_view_drawing",
+      "Press {} to read the file.",
+      "اضغط {} لقراءة الملف."
+     ],
+     [
+      "field:summary",
+      "Read what changed.",
+      "اقرأ ما تغير."
+     ],
+     [
+      "field:issued_for_construction",
+      "This mark says that the site may build from it.",
+      "هذه العلامة تعني أنه يجوز للموقع التنفيذ منها."
+     ],
+     [
+      "button:action_approve",
+      "Press {} when it is right.",
+      "اضغط {} إذا كانت صحيحة."
+     ],
+     [
+      "button:action_reject",
+      "Press {} when it is not, and write why in a message.",
+      "اضغط {} إذا لم تكن كذلك، واكتب السبب في رسالة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Revision B of the structural drawings of Marina Gate was due for review on 1 January. Until it is approved, A stays valid.",
+   "كانت مراجعة B للمخططات الإنشائية في مارينا جيت مستحقة في 1 يناير. وحتى تُعتمد تبقى A سارية."
+  ],
+  "after": [
+   "An approved revision becomes the valid one, and the one before it is marked as replaced.",
+   "تصبح المراجعة المعتمدة هي السارية، وتوضع على السابقة علامة أنها استُبدلت."
+  ],
+  "mistakes": [
+   [
+    [
+     "The revision cannot be submitted",
+     "لا يمكن تقديم المراجعة"
+    ],
+    [
+     "Attach the file first, and choose a reviewer who is not yourself.",
+     "أرفق الملف أولًا واختر مراجعًا غيرك."
+    ]
+   ],
+   [
+    [
+     "A submitted file is wrong",
+     "الملف المقدم خاطئ"
+    ],
+    [
+     "It is locked. Ask the reviewer to reject it and add the next revision.",
+     "هو مقفل. اطلب من المراجع رفضه وأضف المراجعة التالية."
+    ]
+   ],
+   [
+    [
+     "The revision is with the Engineer",
+     "المراجعة لدى المهندس الاستشاري"
+    ],
+    [
+     "You cannot approve it here. The code of the submittal decides.",
+     "لا يمكنك اعتمادها هنا. فرمز طلب الاعتماد هو الذي يقرر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "ball-in-court",
+  "menu": "jakh_portal.menu_ball_in_court",
+  "article": "correspondence",
+  "person": "project_manager",
+  "related": [
+   "questions-to-engineer",
+   "submittals",
+   "client-answers"
+  ],
+  "purpose": [
+   "All open questions and submittals in one list, grouped by who must act now.",
+   "كل الأسئلة وطلبات الاعتماد المفتوحة في قائمة واحدة، مجمعة حسب من عليه أن يتصرف الآن."
+  ],
+  "when": [
+   "Before every meeting with the Engineer.",
+   "قبل كل اجتماع مع المهندس الاستشاري."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See who holds what",
+     "شاهد ما لدى كل طرف"
+    ],
+    "width": 1700,
+    "click": [
+     "css:.o_group_header:nth-child(2)",
+     "css:.o_group_header:nth-child(1)"
+    ],
+    "keep": 120,
+    "steps": [
+     [
+      "css:.o_group_header:nth-child(1) .o_group_name",
+      "Each group is one side. Press it to open or close it.",
+      "كل مجموعة طرف واحد. اضغطها لفتحها أو إغلاقها."
+     ],
+     [
+      "column:due_date",
+      "The answer is due on {}.",
+      "الرد مستحق في {}."
+     ],
+     [
+      "column:days_late",
+      "{} is what you say in the meeting.",
+      "{} هو ما تذكره في الاجتماع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "At Marina Gate four records are with the Engineer. The lift pit question, RFI-0001, is nine days late. One record, the lobby ceiling, is with us.",
+   "في مارينا جيت أربعة سجلات لدى المهندس الاستشاري. وسؤال حفرة المصعد RFI-0001 متأخر تسعة أيام. وسجل واحد لدينا هو سقف البهو."
+  ],
+  "after": [
+   "Press a line to open its record. Late answers of the Engineer are a reason for more time; note them in the site diary.",
+   "اضغط سطرًا لفتح سجله. وتأخر ردود المهندس الاستشاري سبب لتمديد الوقت، فدوّنه في يومية الموقع."
+  ],
+  "mistakes": [
+   [
+    [
+     "A question you wrote is not in the list",
+     "سؤال كتبته غير موجود في القائمة"
+    ],
+    [
+     "It was never sent. Open it and press Send to the Engineer.",
+     "لم يُرسل أصلًا. افتحه واضغط إرسال إلى المهندس."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Ball in court",
+     "لدى من الإجراء"
+    ],
+    [
+     "Who must do the next step.",
+     "من عليه الخطوة التالية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "client-answers",
+  "menu": "jakh_portal.menu_client_responses",
+  "article": "correspondence",
+  "person": "project_manager",
+  "related": [
+   "ball-in-court",
+   "project-parties",
+   "questions-to-engineer"
+  ],
+  "purpose": [
+   "Every answer that the client and the Engineer gave, in the order they came.",
+   "كل رد أعطاه المالك والمهندس الاستشاري، بترتيب وصوله."
+  ],
+  "when": [
+   "When you must prove what was decided and when.",
+   "عندما يجب أن تثبت ما تقرر ومتى."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the answers",
+     "اقرأ الردود"
+    ],
+    "width": 2700,
+    "steps": [
+     [
+      "column:partner_id",
+      "{} gave the answer.",
+      "{} هي من ردت."
+     ],
+     [
+      "column:decision",
+      "{} is what they said.",
+      "{} هو ما قالوه."
+     ],
+     [
+      "column:recorded_on_behalf",
+      "A mark here means that our staff entered it from a letter.",
+      "العلامة هنا تعني أن موظفينا أدخلوه من خطاب."
+     ],
+     [
+      "row:0",
+      "Press a row for the full text and the files.",
+      "اضغط السطر للنص الكامل والملفات."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Marina Gate Holdings acknowledged three payment certificates. Al Noor Engineering answered the lobby question and gave two review codes, A and C.",
+   "أقرت مارينا جيت القابضة بثلاث شهادات دفع. وردت النور للاستشارات على سؤال البهو وأعطت رمزي مراجعة A وC."
+  ],
+  "mistakes": [
+   [
+    [
+     "You want to correct an answer",
+     "تريد تصحيح رد"
+    ],
+    [
+     "Nobody can change or delete an answer. Ask for a new one.",
+     "لا يستطيع أحد تغيير رد أو حذفه. اطلب ردًا جديدًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-parties",
+  "menu": "jakh_portal.menu_project_parties",
+  "article": "portal",
+  "person": "document_controller",
+  "related": [
+   "questions-to-engineer",
+   "client-answers",
+   "transmittals"
+  ],
+  "purpose": [
+   "Says who the client, the Engineer and the other companies of a project are, and which of their people may use the portal.",
+   "يبيّن من هو المالك والمهندس الاستشاري والشركات الأخرى في المشروع، ومن من أشخاصهم يجوز له استخدام البوابة."
+  ],
+  "when": [
+   "At the start of a project, and when a person or company joins or leaves.",
+   "عند بداية المشروع، وعندما ينضم شخص أو شركة أو يغادر."
+  ],
+  "setup": [
+   [
+    "A director, the document controller or the manager of the project gives access.",
+    "يمنح الوصول المدير العام أو مراقب المستندات أو مدير المشروع."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Appoint a company",
+     "عيّن شركة"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:project_id",
+      "Palm Crest",
+      true
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:project_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:partner_id",
+      "Choose the company, not a person.",
+      "اختر الشركة لا شخصًا."
+     ],
+     [
+      "field:role",
+      "The {} decides what its people see.",
+      "{} يحدد ما يراه أشخاصها."
+     ],
+     [
+      "field:appointment_reference",
+      "Enter the letter that names it.",
+      "أدخل الخطاب الذي يسميها."
+     ],
+     [
+      "save",
+      "Save. Then press the button to appoint it.",
+      "احفظ. ثم اضغط زر التعيين."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Give a person access",
+     "امنح شخصًا وصولًا"
+    ],
+    "domain": [
+     [
+      "partner_id.name",
+      "=",
+      "Al Noor Engineering Consultants"
+     ],
+     [
+      "project_id.name",
+      "like",
+      "Marina Gate"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "button:action_invite",
+      "Press {} and choose the person, the level and the last day.",
+      "اضغط {} واختر الشخص والمستوى وآخر يوم."
+     ],
+     [
+      "field:member_ids",
+      "Here you see who has access and until when.",
+      "هنا ترى من له وصول وحتى متى."
+     ],
+     [
+      "button:action_end",
+      "{} closes the portal for all of them at once.",
+      "{} يغلق البوابة أمامهم جميعًا فورًا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Marina Gate has three companies: the client Marina Gate Holdings, the Engineer Al Noor and the sub-consultant Coastline MEP. Each has one person with access.",
+   "في مارينا جيت ثلاث شركات: المالك مارينا جيت القابضة والمهندس الاستشاري النور والاستشاري الفرعي كوستلاين. ولكل منها شخص واحد له وصول."
+  ],
+  "after": [
+   "From now on questions and submittals reach the Engineer in the portal.",
+   "من الآن تصل الأسئلة وطلبات الاعتماد إلى المهندس الاستشاري في البوابة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A second Engineer cannot be appointed",
+     "لا يمكن تعيين مهندس استشاري ثانٍ"
+    ],
+    [
+     "Each contract has one. End the first appointment, or appoint the other as sub-consultant.",
+     "لكل عقد واحد. أنهِ التعيين الأول أو عيّن الآخر استشاريًا فرعيًا."
+    ]
+   ],
+   [
+    [
+     "A person left the company",
+     "غادر شخص الشركة"
+    ],
+    [
+     "Revoke the access of that person in the list at once.",
+     "ألغِ وصول ذلك الشخص في القائمة فورًا."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Viewer, reviewer, signatory",
+     "مشاهد ومراجع ومفوّض بالتوقيع"
+    ],
+    [
+     "A viewer reads. A reviewer also answers. A signatory decides for the company, after a second person of ours approved it.",
+     "المشاهد يقرأ. والمراجع يرد أيضًا. والمفوّض يقرر باسم شركته بعد موافقة شخص ثانٍ من طرفنا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-letters",
+  "menu": "jakh_portal.menu_project_correspondence",
+  "article": "correspondence",
+  "person": "document_controller",
+  "related": [
+   "transmittals",
+   "sample-requests",
+   "letter-approval-steps"
+  ],
+  "tasks": [
+   "letter"
+  ],
+  "purpose": [
+   "The register of all letters and emails of a project, with the day an answer is due.",
+   "سجل كل خطابات المشروع ورسائله، مع يوم استحقاق الرد."
+  ],
+  "when": [
+   "On the day a letter comes or goes.",
+   "في اليوم الذي يصل فيه الخطاب أو يُرسل."
+  ],
+  "setup": [
+   [
+    "The document controller and directors register. Others on the project read.",
+    "يسجل مراقب المستندات والمدير العام. ويقرأ الآخرون في المشروع."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what needs an answer",
+     "شاهد ما يحتاج إلى رد"
+    ],
+    "width": 2000,
+    "steps": [
+     [
+      "column:due_date",
+      "{} is the day an answer is due.",
+      "{} هو يوم استحقاق الرد."
+     ],
+     [
+      "column:responsible_id",
+      "{} must answer.",
+      "{} يجب أن يرد."
+     ],
+     [
+      "column:answered",
+      "{} shows that the answer went out or came in.",
+      "{} يبيّن أن الرد أُرسل أو وصل."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Register a letter",
+     "سجّل خطابًا"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:subject",
+      [
+       "Access road closed on Friday",
+       "إغلاق طريق الدخول يوم الجمعة"
+      ]
+     ],
+     [
+      "field:source_reference",
+      "EMP/MG/060"
+     ],
+     [
+      "field:project_id",
+      "Marina Gate",
+      true
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:subject",
+      "Write the {} as on the letter.",
+      "اكتب {} كما في الخطاب."
+     ],
+     [
+      "field:direction",
+      "Say whether it came in or went out.",
+      "حدد هل هو وارد أم صادر."
+     ],
+     [
+      "field:source_reference",
+      "Enter the number on the original, and the real date in {field:sent_received_at}.",
+      "أدخل الرقم المكتوب على الأصل، والتاريخ الفعلي في {field:sent_received_at}."
+     ],
+     [
+      "field:project_id",
+      "Choose the {} and the sender.",
+      "اختر {} والمرسل."
+     ],
+     [
+      "field:due_date",
+      "Enter when the answer is due and who must give it.",
+      "أدخل متى يستحق الرد ومن يجب أن يرد."
+     ],
+     [
+      "button:action_register",
+      "Attach the original in the messages and press {}.",
+      "أرفق الأصل في الرسائل واضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Answer it",
+     "رد عليه"
+    ],
+    "domain": [
+     [
+      "number",
+      "=",
+      "PC-2026-000009"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:body",
+      "Read the letter.",
+      "اقرأ الخطاب."
+     ],
+     [
+      "button:action_new_reply",
+      "Press {} to write the answer. Both stay linked.",
+      "اضغط {} لكتابة الرد. ويبقى الاثنان مرتبطين."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "On 28 December the client wrote about access to level 3. The answer is due on 5 January. The letter about the gate levels was answered one day before its date.",
+   "كتب المالك في 28 ديسمبر عن الدخول إلى الطابق الثالث. والرد مستحق في 5 يناير. أما خطاب مناسيب البوابة فرُد عليه قبل موعده بيوم."
+  ],
+  "after": [
+   "A registered letter has a number and can no longer be changed. Correct a mistake with a new linked record.",
+   "الخطاب المسجل له رقم ولا يمكن تغييره. صحح الخطأ بسجل جديد مرتبط."
+  ],
+  "mistakes": [
+   [
+    [
+     "The letter cannot be registered",
+     "لا يمكن تسجيل الخطاب"
+    ],
+    [
+     "The original file, its number, the date or the sender is missing.",
+     "ينقص الملف الأصلي أو رقمه أو التاريخ أو المرسل."
+    ]
+   ],
+   [
+    [
+     "A due date needs a person",
+     "موعد الرد يحتاج إلى شخص"
+    ],
+    [
+     "Choose an action owner together with the date.",
+     "اختر مسؤول الإجراء مع التاريخ."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "transmittals",
+  "menu": "jakh_portal.menu_project_transmittals",
+  "article": "correspondence",
+  "person": "document_controller",
+  "related": [
+   "project-letters",
+   "document-revisions",
+   "letter-approval-steps"
+  ],
+  "purpose": [
+   "Proves which revisions of which documents you sent to whom.",
+   "يثبت أي مراجعات من أي مستندات أرسلتها ولمن."
+  ],
+  "when": [
+   "Each time you send drawings or documents out.",
+   "كلما أرسلت مخططات أو مستندات."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Prepare it",
+     "حضّرها"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:subject",
+      [
+       "Issue of the general arrangement drawings",
+       "إصدار المخططات العامة"
+      ]
+     ],
+     [
+      "field:source_reference",
+      "SC/MG/T-023"
+     ],
+     [
+      "field:project_id",
+      "Marina Gate",
+      true
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:subject",
+      "Write what you send.",
+      "اكتب ما ترسله."
+     ],
+     [
+      "field:source_reference",
+      "Enter your own number.",
+      "أدخل رقمك."
+     ],
+     [
+      "field:recipient_ids",
+      "Choose who must act in {}, and who only reads in {field:cc_party_ids}.",
+      "اختر من يجب أن يتصرف في {}، ومن يقرأ فقط في {field:cc_party_ids}."
+     ],
+     [
+      "field:revision_ids",
+      "Choose the exact revisions.",
+      "اختر المراجعات المحددة."
+     ],
+     [
+      "button:action_request_approval",
+      "If your project has approval steps, press {}.",
+      "إذا كان لمشروعك خطوات موافقة فاضغط {}."
+     ],
+     [
+      "button:action_register",
+      "Otherwise attach the evidence and press {}.",
+      "وإلا فأرفق الدليل واضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Approve it as the next person",
+     "وافق عليها إذا كان دورك"
+    ],
+    "domain": [
+     [
+      "source_reference",
+      "=",
+      "SC/MG/T-022"
+     ]
+    ],
+    "person": "technical_engineer",
+    "full": true,
+    "steps": [
+     [
+      "button:action_open_approval_decision",
+      "Press {}, then approve it or return it with a reason.",
+      "اضغط {} ثم وافق أو أعدها مع السبب."
+     ],
+     [
+      "field:revision_ids",
+      "First compare the revisions with what should go out.",
+      "قارن أولًا المراجعات بما يجب أن يُرسل."
+     ],
+     [
+      "field:approval_step_ids",
+      "Here you see who comes after you.",
+      "هنا ترى من يأتي بعدك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The next transmittal of Marina Gate waits for two people: first Nadia Karim checks it, then Omar Farouk approves it. Until then it cannot go out.",
+   "تنتظر الإرسالية التالية في مارينا جيت شخصين: تفحصها نادية كريم أولًا ثم يوافق عمر فاروق. وقبل ذلك لا يمكن إرسالها."
+  ],
+  "after": [
+   "Press Send to Portal. Each recipient confirms the receipt there, and the list counts the confirmations.",
+   "اضغط إرسال إلى البوابة. ويؤكد كل مستلم الاستلام هناك وتحسب القائمة التأكيدات."
+  ],
+  "mistakes": [
+   [
+    [
+     "A draft revision cannot be chosen",
+     "لا يمكن اختيار مراجعة مسودة"
+    ],
+    [
+     "Submit the revision in document control first.",
+     "قدّم المراجعة في ضبط المستندات أولًا."
+    ]
+   ],
+   [
+    [
+     "Your own transmittal waits for your approval",
+     "إرساليتك تنتظر موافقتك"
+    ],
+    [
+     "Nobody approves their own record. Let another person prepare it, or change the steps.",
+     "لا يوافق أحد على سجله. ليحضّرها شخص آخر أو غيّر الخطوات."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Transmittal",
+     "إرسالية مستندات"
+    ],
+    [
+     "The list that goes with documents, as proof of what was sent.",
+     "قائمة ترافق المستندات وتثبت ما أُرسل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "sample-requests",
+  "menu": "jakh_portal.menu_project_samples",
+  "article": "correspondence",
+  "person": "document_controller",
+  "related": [
+   "material-approvals",
+   "project-letters"
+  ],
+  "purpose": [
+   "Follows real samples, such as a tile or a piece of stone, from us to the Engineer and back.",
+   "تتابع العينات الفعلية، مثل بلاطة أو قطعة حجر، منا إلى المهندس الاستشاري وعودتها."
+  ],
+  "when": [
+   "When the Engineer wants to see and touch a material.",
+   "عندما يريد المهندس الاستشاري رؤية المادة ولمسها."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Register the sample",
+     "سجّل العينة"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:subject",
+      [
+       "Sample of the façade stone",
+       "عينة حجر الواجهة"
+      ]
+     ],
+     [
+      "field:project_id",
+      "Marina Gate",
+      true
+     ],
+     [
+      "field:sample_reference",
+      "SMP-015"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:subject",
+      "Say what it is.",
+      "اكتب ما هي."
+     ],
+     [
+      "field:recipient_ids",
+      "Choose the Engineer in {}.",
+      "اختر المهندس الاستشاري في {}."
+     ],
+     [
+      "field:due_date",
+      "Enter when you need the decision.",
+      "أدخل متى تحتاج إلى القرار."
+     ],
+     [
+      "field:sample_reference",
+      "Write the same number on the sample itself.",
+      "اكتب الرقم نفسه على العينة نفسها."
+     ],
+     [
+      "field:sample_description",
+      "Describe maker, colour and size.",
+      "صِف الصانع واللون والمقاس."
+     ],
+     [
+      "button:action_register",
+      "Attach the delivery note and press {}.",
+      "أرفق إيصال التسليم واضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Record the decision",
+     "سجّل القرار"
+    ],
+    "domain": [
+     [
+      "number",
+      "=",
+      "PC-2026-000010"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:reply_ids",
+      "The decision stands here as a reply.",
+      "يظهر القرار هنا كرد."
+     ],
+     [
+      "button:action_new_reply",
+      "Press {} when the Engineer has decided.",
+      "اضغط {} عندما يقرر المهندس الاستشاري."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Sample SMP-014, the lobby floor tile of Marina Gate, went to Al Noor on 18 December and was approved a week later.",
+   "ذهبت العينة SMP-014، بلاطة أرضية بهو مارينا جيت، إلى النور في 18 ديسمبر واعتُمدت بعد أسبوع."
+  ],
+  "after": [
+   "Keep the approved sample on site and compare each delivery with it.",
+   "احتفظ بالعينة المعتمدة في الموقع وقارن بها كل تسليم."
+  ],
+  "mistakes": [
+   [
+    [
+     "The sample was refused",
+     "رُفضت العينة"
+    ],
+    [
+     "Register a new request and choose the old one as previous sample request.",
+     "سجّل طلبًا جديدًا واختر القديم كطلب العينة السابق."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "letter-approval-steps",
+  "menu": "jakh_portal.menu_correspondence_policy",
+  "article": "correspondence",
+  "person": "director",
+  "related": [
+   "transmittals",
+   "project-letters",
+   "sample-requests"
+  ],
+  "purpose": [
+   "Says who must approve letters, transmittals and samples before they go out, and in which order.",
+   "يبيّن من يجب أن يوافق على الخطابات والإرساليات والعينات قبل إرسالها وبأي ترتيب."
+  ],
+  "when": [
+   "Once for each project that needs a check. Without steps nothing has to be approved.",
+   "مرة لكل مشروع يحتاج إلى فحص. وبلا خطوات لا تلزم أي موافقة."
+  ],
+  "setup": [
+   [
+    "Only a director may change the steps.",
+    "لا يغير الخطوات إلا المدير العام."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Set the steps",
+     "حدد الخطوات"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:project_id",
+      "Each {} has its own steps.",
+      "لكل {} خطواته."
+     ],
+     [
+      "column:kind",
+      "{} says which records need the step.",
+      "{} يبيّن أي السجلات تحتاج إلى الخطوة."
+     ],
+     [
+      "column:sequence",
+      "The lowest {} comes first.",
+      "أصغر {} يأتي أولًا."
+     ],
+     [
+      "column:user_id",
+      "{} is the person who approves.",
+      "{} هو من يوافق."
+     ],
+     [
+      "new",
+      "Press {} to add a step.",
+      "اضغط {} لإضافة خطوة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Transmittals of Marina Gate have two steps: 10, technical check by Nadia Karim, and 20, approval by project manager Omar Farouk.",
+   "لإرساليات مارينا جيت خطوتان: 10 الفحص الفني لدى نادية كريم و20 موافقة مدير المشروع عمر فاروق."
+  ],
+  "after": [
+   "New records ask for these approvals. Records that are already in approval keep their old steps.",
+   "تطلب السجلات الجديدة هذه الموافقات. وتحتفظ السجلات التي هي قيد الموافقة بخطواتها القديمة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The same person stands in two steps",
+     "الشخص نفسه في خطوتين"
+    ],
+    [
+     "Choose different people; one person cannot check twice.",
+     "اختر أشخاصًا مختلفين، فلا يفحص شخص واحد مرتين."
+    ]
+   ]
+  ]
+ }
+]

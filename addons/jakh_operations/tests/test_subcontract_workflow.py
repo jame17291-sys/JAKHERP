@@ -99,6 +99,23 @@ class TestSubcontractWorkflow(TransactionCase):
         amendment.action_submit()
         return amendment
 
+    def test_project_manager_submits_and_finance_accepts(self):
+        """Neither may change purchase orders; the system's own mark and received quantity must not need it (faults list, no. 19)."""
+        line = self._order().order_line
+        people = {code: new_test_user(self.env, login='ses.%s' % code, groups='jakh_core.group_%s' % code, company_id=self.company.id,
+                                      company_ids=[Command.set(self.company.ids)]) for code in ('project_manager', 'finance')}
+        entry = self.env['jakh.subcontract.service.entry'].with_user(people['project_manager']).create({
+            'name': 'Measured with the site engineer', 'purchase_line_id': line.id, 'quantity': 4, 'notes': 'Axis A to C.'})
+        entry.action_submit()
+        self.assertEqual(entry.state, 'submitted')
+        self.assertTrue(line.jakh_requires_ses)
+        with self.assertRaises(AccessError):
+            entry.action_approve()
+        entry.with_user(people['finance']).action_approve()
+        self.assertEqual((entry.state, line.qty_received), ('approved', 4))
+        with self.assertRaises(AccessError):
+            line.with_user(people['project_manager']).write({'jakh_requires_ses': False})
+
     def test_service_invoice_cannot_precede_acceptance_or_disable_matching(self):
         order = self._order(); line = order.order_line
         self.assertTrue(line.jakh_requires_ses, 'Every project service line needs matching before its first SES.')

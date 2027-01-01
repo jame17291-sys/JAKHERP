@@ -3,6 +3,7 @@ from datetime import datetime, time, timedelta
 from odoo import Command, fields
 from odoo.exceptions import UserError
 from demo_presentation_examples import presenter_employee
+from uae_calendar import next_leave_day
 
 
 def create(coverage, presentation_records):
@@ -13,14 +14,12 @@ def create(coverage, presentation_records):
     annual = hr['hr.work.entry.type'].search([('code', '=', 'AE-ANNUAL')], limit=1)
     if not annual:
         raise UserError('The installed annual-leave type is required.')
+    leave_day, balance_until = next_leave_day(today)
     allocation = save('presenter_leave_balance', hr['hr.leave.allocation'].create({
         'name': 'Fictional presenter annual leave balance', 'employee_id': employee.id,
         'work_entry_type_id': annual.id, 'number_of_days': 5, 'date_from': today,
-        'date_to': today.replace(month=12, day=31)}))
+        'date_to': balance_until}))
     allocation.action_approve()
-    leave_day = today + timedelta(days=10)
-    while leave_day.weekday() > 4:
-        leave_day += timedelta(days=1)
     save('presenter_time_off', env['hr.leave'].create({'name': 'Fictional presenter leave request',
         'employee_id': employee.id, 'work_entry_type_id': annual.id,
         'request_date_from': leave_day, 'request_date_to': leave_day}))

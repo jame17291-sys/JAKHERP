@@ -63,7 +63,7 @@
 6. Use Understand your figures to explain the difference from revised-budget margin, certification versus gross billing, or changes from the latest approved detailed month-end snapshot. These answers are deterministic calculations, not generated forecasts.
 7. Review each WBS forecast basis. Revised budget fallback is labelled explicitly; approved forecasts older than 30 days are marked for review. An old forecast is not automatically invalidated or replaced.
 8. Open WIP and month-end evidence to inspect the approved reporting basis. The latest approved WIP period may differ from the current-day CVR. The existing AI review button reviews the saved project only after the normal consent and provider-readiness checks.
-9. My Work › Projects shows one card per delivery project: client, project manager, revised contract value, forecast final cost and margin, physical, certified and billed progress bars, CPI, SPI, open exceptions and actions, and a status chip. The strip above totals contract value, committed cost, billing, retention and projects at risk for the current search, each opening its records. Templates, internal and DEMO ONLY projects are hidden by the default Delivery projects filter; remove it or choose Templates, internal and demonstration-only to see them. The list view stays available.
+9. Projects → Project register → Projects shows one card per delivery project: client, project manager, revised contract value, forecast final cost and margin, physical, certified and billed progress bars, CPI, SPI, open exceptions and actions, and a status chip. The strip above totals contract value, committed cost, billing, retention and projects at risk for the current search, each opening its records. Templates, internal and DEMO ONLY projects are hidden by the default Delivery projects filter; remove it or choose Templates, internal and demonstration-only to see them. The list view stays available.
 10. Select a card to open the project page: a status headline written by fixed rules from the project's own figures (never by AI), contract tiles, earned value and billing with progress bars, progress billing per BOQ line, costs by cost type (they add up to the CVR's actual cost), your to-do on the project, quick links and the WIP table by WBS. Red numbers there open their explanation as on the dashboard.
 
 ### Screens
@@ -196,7 +196,7 @@
 
 ### Steps
 
-1. Open Commercial → WIP adjustment policies with a Finance or Construction Director role. AP/AR clerk capabilities cannot configure or post these adjustments.
+1. Open Finance & accounting → Finance set-up → WIP adjustment policies with a Finance or Construction Director role. AP/AR clerk capabilities cannot configure or post these adjustments.
 2. Create a configuration draft in the selected company. Document the approved method, assumptions and permitted use of the WIP snapshot. Choose a company-currency general journal.
 3. Choose three distinct active accounts: an under-billing asset, an over-billing liability and an income adjustment counterpart. The asset and liability accounts must be dedicated, without unattributed posted history. Reconcile legacy balances separately before activation.
 4. Approve the Finance policy. One policy may be active in a company. Approved mappings and the documented basis are frozen.

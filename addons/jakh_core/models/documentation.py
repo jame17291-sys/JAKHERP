@@ -38,6 +38,22 @@ def roles():
     return {row['code']: row for row in json.loads((Path(__file__).resolve().parents[1] / 'data/documentation/roles.json').read_text())}
 
 
+MANUAL = Path(__file__).resolve().parents[1] / 'data/documentation/manual'
+MEDIA = '/jakh_core/static/documentation/manual/'
+
+
+@lru_cache(maxsize=1)
+def manual():
+    """One page for each screen: titles, places and purposes. Written by scripts/build_manual.py."""
+    return {row['key']: row for row in json.loads((MANUAL / 'index.json').read_text())}
+
+
+@lru_cache(maxsize=4)
+def manual_pages(name):
+    """The full pages of one area. Only an area that somebody reads is kept in memory."""
+    return json.loads((MANUAL / (name + '.json')).read_text())
+
+
 def localized(value, lang):
     return value.get('ar' if (lang or '').startswith('ar') else 'en', value.get('en', ''))
 
@@ -47,6 +63,19 @@ LABELS = {
  'subtitle': ('Workflows, screen reference and answers for every area of JAKH ERP.', 'مسارات العمل ومرجع الشاشات والإجابات لكل مجالات نظام JAKH.'),
  'search': ('Search topics, screens, tabs and field labels', 'ابحث في الموضوعات والشاشات والتبويبات والحقول'),
  'guides': ('Step-by-step guides', 'أدلة خطوة بخطوة'),
+ 'contents': ('Contents', 'المحتويات'), 'onPage': ('On this page', 'في هذه الصفحة'), 'home': ('Start', 'البداية'),
+ 'whoSees': ('Who has this screen', 'من لديه هذه الشاشة'), 'whenUse': ('When to use it', 'متى تستخدمها'), 'firstTime': ('Set it up the first time', 'الإعداد لأول مرة'),
+ 'stepByStep': ('Step by step', 'خطوة بخطوة'), 'watch': ('Watch how it works', 'شاهد طريقة العمل'),
+ 'clipNote': ('A short clip without sound. The steps are written below it.', 'مقطع قصير بلا صوت، وخطواته مكتوبة أسفله.'),
+ 'fieldTable': ('Every field explained', 'شرح كل حقل'), 'buttonTable': ('What each button does', 'وظيفة كل زر'),
+ 'example': ('Worked example', 'مثال عملي'), 'mistakes': ('Common mistakes and how to correct them', 'أخطاء شائعة وكيفية تصحيحها'),
+ 'words': ('Words explained', 'شرح المصطلحات'), 'relatedPages': ('Related pages', 'صفحات مرتبطة'), 'concepts': ('How it works', 'كيف يعمل'),
+ 'fullTasks': ('Complete tasks on this screen', 'مهام كاملة على هذه الشاشة'),
+ 'previous': ('Previous', 'السابق'), 'next': ('Next', 'التالي'), 'close': ('Close', 'إغلاق'), 'enlarge': ('Enlarge the picture', 'تكبير الصورة'),
+ 'results': ('Search results', 'نتائج البحث'), 'chooseApp': ('Choose an area', 'اختر مجالاً'),
+ 'pagesCount': ('pages', 'صفحات'), 'tip': ('Tip', 'نصيحة'), 'choicesAre': ('Choices', 'الخيارات'), 'columnsAre': ('Columns', 'الأعمدة'),
+ 'liveReference': ('Columns, filters and settings of this screen in your workspace', 'أعمدة هذه الشاشة ومرشحاتها وإعداداتها في مساحة عملك'),
+ 'notWritten': ('The full page of this screen is still being written. Below is its reference, read from the screen itself.', 'ما زالت الصفحة الكاملة لهذه الشاشة قيد الكتابة. وفيما يلي مرجعها مقروءاً من الشاشة نفسها.'),
  'yourGuides': ('Your guides', 'أدلتك'), 'otherGuides': ('Other guides', 'أدلة أخرى'),
  'yourRole': ('What matters in your work', 'المهم في عملك'), 'everyone': ('Everyone', 'الجميع'),
  'when': ('When', 'متى'), 'who': ('Who does this', 'من يقوم بذلك'), 'menu': ('Menu', 'القائمة'),
@@ -147,7 +176,7 @@ class Documentation(models.AbstractModel):
     def _guides(self, menus):
         """Every guide whose module is installed; the ones of the user's own designation are marked."""
         side = 'ar' if (self.env.lang or '').startswith('ar') else 'en'
-        own = self.env.user.sudo().jakh_access_preset_id.code or ('administrator' if self.env.user.has_group('base.group_system') else '')
+        own = self._own_designation()
         visible, out = {row.get('xmlid'): key for key, row in menus.items()}, []
         for row in tasks():
             if not self.env.ref(row['menu'], raise_if_not_found=False):
@@ -160,9 +189,49 @@ class Documentation(models.AbstractModel):
         role = roles().get(own)
         return {'guides': out, 'role': {'name': localized(role['name'], self.env.lang), 'habits': role[side]} if role else False}
 
+    def _own_designation(self):
+        user = self.env.user
+        return user.sudo().jakh_access_preset_id.code or ('administrator' if user.has_group('base.group_system') else '')
+
+    def _pages(self, menus):
+        """The manual: every page whose module is installed, and the menu that opens its screen for this user."""
+        side = 'ar' if (self.env.lang or '').startswith('ar') else 'en'
+        visible, out = {row.get('xmlid'): key for key, row in menus.items()}, []
+        for row in manual().values():
+            if self.env.ref(row['menus'][0], raise_if_not_found=False):
+                out.append(dict(row[side], key=row['key'], article=row['article'],
+                                screens=[visible[menu] for menu in row['menus'] if menu in visible]))
+        return out
+
+    @api.model
+    def get_page(self, key):
+        """One page of the manual in the language of the user. It holds texts and pictures of the sample company only."""
+        self._require_internal()
+        known = manual().get(key) if isinstance(key, str) else None
+        if not known or not self.env.ref(known['menus'][0], raise_if_not_found=False):
+            raise UserError(self.env._('This page does not exist.'))
+        side = 'ar' if (self.env.lang or '').startswith('ar') else 'en'
+        row = manual_pages(known['file'])[key]
+        page = dict(row[side], key=key, tasks=row['tasks'], related=row['related'], article=row['article'],
+                    who=[localized(roles()[code]['name'], self.env.lang) for code in row['who'] if code in roles()],
+                    shots=[dict(shot, picture=MEDIA + shot['picture']) for shot in row[side]['shots']])
+        if page.get('clip'):
+            page['clip'] = dict(page['clip'], video=MEDIA + page['clip']['video'], poster=MEDIA + page['clip']['poster'])
+        return page
+
     def _menus(self):
         self._require_internal()
         return {key: row for key, row in self.env['ir.ui.menu'].load_menus(False).items() if type(key) is int}
+
+    def _side_bar(self, menus):
+        """The menus in the order of the side bar."""
+        found, waiting = {}, list(self.env['ir.ui.menu'].load_menus(False).get('root', {}).get('children', []))
+        while waiting:
+            key = waiting.pop(0)
+            if key in menus and key not in found:
+                found[key] = True
+                waiting = list(menus[key].get('children', [])) + waiting
+        return [*found, *(key for key in menus if key not in found)]
 
     def _topic(self, model, menu, menus):
         for row in handbook()['articles']:
@@ -191,15 +260,16 @@ class Documentation(models.AbstractModel):
     def get_index(self):
         menus = self._menus()
         parents = {child: key for key, row in menus.items() for child in row.get('children', [])}
-        def path(key):
-            names, seen = [], set()
+        def names(key):
+            found, seen = [], set()
             while key in menus and key not in seen:
-                seen.add(key); names.append(menus[key]['name']); key = parents.get(key)
-            return ' / '.join(reversed(names))
+                seen.add(key); found.append(menus[key]['name']); key = parents.get(key)
+            return found[::-1]
         ids = {row['action_id'] for row in menus.values() if row.get('action_model') == 'ir.actions.act_window'}
         actions = {row.id: row for row in self.env['ir.actions.act_window'].sudo().browse(sorted(ids)).exists()}
         field_terms, tab_terms, screens = {}, {}, []
-        for ident, menu in menus.items():
+        for ident in self._side_bar(menus):
+            menu = menus[ident]
             action = actions.get(menu.get('action_id')) if menu.get('action_model') == 'ir.actions.act_window' else None
             model = action.res_model if action else ''
             if model and (model not in self.env or not self.env[model].has_access('read')):
@@ -223,14 +293,14 @@ class Documentation(models.AbstractModel):
                         except (AccessError, UserError, ValueError, etree.XMLSyntaxError):
                             tab_terms[cache_key] = ''
                     tabs = tab_terms[cache_key]
-            screens.append({'id': ident, 'title': menu['name'], 'path': path(ident), 'area_id': menu.get('app_id') or ident,
+            screens.append({'id': ident, 'title': menu['name'], 'path': ' / '.join(names(ident)), 'names': names(ident), 'area_id': menu.get('app_id') or ident,
                 'area': menus.get(menu.get('app_id'), menu)['name'], 'article': self._topic(model, menu, menus),
                 'has_action': bool(menu.get('action_id')), 'keywords': field_terms[model] + ' ' + tabs})
         side = 'ar' if (self.env.lang or '').startswith('ar') else 'en'
         articles = [dict(row, pictures=[{'src': '/jakh_core/static/documentation/%s-%s.webp' % (item['name'], side), 'phone': item['phone'],
                                          'caption': localized(item['caption'], self.env.lang)} for item in pictures().get(row['key'], [])])
                     for row in self._articles()]
-        return {'articles': articles, 'screens': screens, **self._guides(menus),
+        return {'articles': articles, 'screens': screens, 'pages': self._pages(menus), **self._guides(menus),
                 'labels': {key: self._label(key) for key in LABELS}, 'reviewed_on': handbook()['reviewed_on']}
 
     def _field_reference(self, Model, name, node, location):

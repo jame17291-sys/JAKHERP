@@ -17,7 +17,7 @@
     <field name="model">jakh.emiratisation.year</field>
     <field name="arch" type="xml">
       <list>
-        <field name="year"/>
+        <field name="year" options="{'enable_formatting': false}"/>
         <field name="target_percent"/>
         <field name="large_from"/>
         <field name="small_minimum"/>
@@ -37,7 +37,7 @@
           <div class="alert alert-info" role="status">Enter the year's figures from the ministry's own notice and name it under Source. JAKH ships no figures; leave a figure empty where it does not apply.</div>
           <group>
             <group string="Year">
-              <field name="year" options="{'format': false}"/>
+              <field name="year" options="{'enable_formatting': false}"/>
               <field name="source"/>
               <field name="company_id" groups="base.group_multi_company"/>
             </group>
