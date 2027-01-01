@@ -5131,6 +5131,741 @@
   }
  },
  {
+  "key": "site-quality-home",
+  "file": "site",
+  "menus": [
+   "jakh_core.menu_assurance"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "commercial_manager",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Site, quality & HSE",
+   "path": [
+    "Site, quality & HSE"
+   ],
+   "purpose": "The front page of the site, quality and safety area. It shows cards for the screens you may open."
+  },
+  "ar": {
+   "title": "الموقع والجودة والسلامة",
+   "path": [
+    "الموقع والجودة والسلامة"
+   ],
+   "purpose": "الصفحة الأولى لقسم الموقع والجودة والسلامة. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  }
+ },
+ {
+  "key": "site-diaries",
+  "file": "site",
+  "menus": [
+   "jakh_operations.menu_site_diaries"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "quality_hse",
+   "director",
+   "planner",
+   "technical_engineer",
+   "project_manager",
+   "auditor"
+  ],
+  "en": {
+   "title": "Site diaries",
+   "path": [
+    "Site, quality & HSE",
+    "Site diaries"
+   ],
+   "purpose": "The daily report of the site: weather, workers, machines, work done and delays."
+  },
+  "ar": {
+   "title": "يوميات الموقع",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "يوميات الموقع"
+   ],
+   "purpose": "التقرير اليومي للموقع: الطقس والعمال والمعدات والأعمال المنفذة والتأخير."
+  }
+ },
+ {
+  "key": "material-inspections",
+  "file": "site",
+  "menus": [
+   "jakh_operations.menu_mir"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "quality_hse",
+   "director",
+   "technical_engineer",
+   "project_manager",
+   "auditor"
+  ],
+  "en": {
+   "title": "Material inspection requests (MIR)",
+   "path": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Material inspection requests (MIR)"
+   ],
+   "purpose": "A request to inspect delivered material before it is used. People call it MIR."
+  },
+  "ar": {
+   "title": "طلبات فحص المواد (MIR)",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "طلبات فحص المواد (MIR)"
+   ],
+   "purpose": "طلب لفحص المواد المستلمة قبل استخدامها. ويسمى اختصارًا MIR."
+  }
+ },
+ {
+  "key": "work-inspections",
+  "file": "site",
+  "menus": [
+   "jakh_operations.menu_wir"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "quality_hse",
+   "director",
+   "technical_engineer",
+   "project_manager",
+   "auditor"
+  ],
+  "en": {
+   "title": "Work inspection requests (WIR)",
+   "path": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Work inspection requests (WIR)"
+   ],
+   "purpose": "A request to inspect finished work before it is covered. People call it WIR."
+  },
+  "ar": {
+   "title": "طلبات فحص الأعمال (WIR)",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "طلبات فحص الأعمال (WIR)"
+   ],
+   "purpose": "طلب لفحص عمل منجز قبل تغطيته. ويسمى اختصارًا WIR."
+  }
+ },
+ {
+  "key": "all-inspections",
+  "file": "site",
+  "menus": [
+   "jakh_assurance.menu_general_inspections"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "All inspections",
+   "path": [
+    "Site, quality & HSE",
+    "Quality control",
+    "All inspections"
+   ],
+   "purpose": "Every inspection in one list: of materials, of work and of anything else."
+  },
+  "ar": {
+   "title": "جميع الفحوصات",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "جميع الفحوصات"
+   ],
+   "purpose": "كل الفحوص في قائمة واحدة: المواد والأعمال وغيرها."
+  }
+ },
+ {
+  "key": "non-conformance",
+  "file": "site",
+  "menus": [
+   "jakh_assurance.menu_ncrs"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Non-conformance reports (NCR)",
+   "path": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Non-conformance reports (NCR)"
+   ],
+   "purpose": "A report that work or material does not meet the drawing or the specification. People call it NCR."
+  },
+  "ar": {
+   "title": "تقارير عدم المطابقة (NCR)",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "تقارير عدم المطابقة (NCR)"
+   ],
+   "purpose": "تقرير بأن عملًا أو مادة لا يطابق المخطط أو المواصفات. ويسمى اختصارًا NCR."
+  }
+ },
+ {
+  "key": "snags",
+  "file": "site",
+  "menus": [
+   "jakh_assurance.menu_snags"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Snags & defects",
+   "path": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Snags & defects"
+   ],
+   "purpose": "Small faults that must be repaired before the building is handed over, with a picture before and after."
+  },
+  "ar": {
+   "title": "الملاحظات والعيوب",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "الملاحظات والعيوب"
+   ],
+   "purpose": "عيوب صغيرة يجب إصلاحها قبل تسليم المبنى، مع صورة قبل الإصلاح وبعده."
+  }
+ },
+ {
+  "key": "corrective-actions",
+  "file": "site",
+  "menus": [
+   "jakh_assurance.menu_corrective_actions"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Corrective actions",
+   "path": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Corrective actions"
+   ],
+   "purpose": "What you change so that the same fault does not come back."
+  },
+  "ar": {
+   "title": "الإجراءات التصحيحية",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "الإجراءات التصحيحية"
+   ],
+   "purpose": "ما تغيره حتى لا يتكرر العيب نفسه."
+  }
+ },
+ {
+  "key": "installation-records",
+  "file": "site",
+  "menus": [
+   "jakh_operations.menu_material_installations"
+  ],
+  "article": "material-traceability",
+  "who": [
+   "site_engineer",
+   "quality_hse",
+   "director",
+   "technical_engineer",
+   "project_manager"
+  ],
+  "en": {
+   "title": "Installation records & exceptions",
+   "path": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Installation records & exceptions"
+   ],
+   "purpose": "Shows which item was installed in which place, and the result of its inspection."
+  },
+  "ar": {
+   "title": "سجلات التركيب والاستثناءات",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "سجلات التركيب والاستثناءات"
+   ],
+   "purpose": "يبيّن أي قطعة رُكبت في أي مكان ونتيجة فحصها."
+  }
+ },
+ {
+  "key": "control-points",
+  "file": "site",
+  "menus": [
+   "jakh_operations.menu_quality_points"
+  ],
+  "article": "receiving-quality",
+  "who": [
+   "quality_hse",
+   "director"
+  ],
+  "en": {
+   "title": "Quality control points",
+   "path": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Quality control points"
+   ],
+   "purpose": "The rules that say which goods or work steps are checked, and with which questions."
+  },
+  "ar": {
+   "title": "نقاط مراقبة الجودة",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "نقاط مراقبة الجودة"
+   ],
+   "purpose": "القواعد التي تحدد أي بضاعة أو خطوات عمل تُفحص وبأي أسئلة."
+  }
+ },
+ {
+  "key": "measuring-tools",
+  "file": "site",
+  "menus": [
+   "jakh_operations.menu_quality_gauges"
+  ],
+  "article": "receiving-quality",
+  "who": [
+   "quality_hse",
+   "director"
+  ],
+  "en": {
+   "title": "Measuring tools",
+   "path": [
+    "Site, quality & HSE",
+    "Quality control",
+    "Measuring tools"
+   ],
+   "purpose": "The register of tapes, callipers and other tools, with the date until their calibration is valid."
+  },
+  "ar": {
+   "title": "أدوات القياس",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "ضبط الجودة",
+    "أدوات القياس"
+   ],
+   "purpose": "سجل الأشرطة والقدمات وغيرها من الأدوات، مع تاريخ صلاحية معايرتها."
+  }
+ },
+ {
+  "key": "permits",
+  "file": "site",
+  "menus": [
+   "jakh_assurance.menu_permits"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Permits to work (PTW)",
+   "path": [
+    "Site, quality & HSE",
+    "Health, safety & environment (HSE)",
+    "Permits to work (PTW)"
+   ],
+   "purpose": "Written permission for dangerous work, with a start and an end. People call it PTW."
+  },
+  "ar": {
+   "title": "تصاريح العمل (PTW)",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "الصحة والسلامة والبيئة (HSE)",
+    "تصاريح العمل (PTW)"
+   ],
+   "purpose": "إذن مكتوب لعمل خطر، له بداية ونهاية. ويسمى اختصارًا PTW."
+  }
+ },
+ {
+  "key": "incidents",
+  "file": "site",
+  "menus": [
+   "jakh_assurance.menu_incidents"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "HSE incidents",
+   "path": [
+    "Site, quality & HSE",
+    "Health, safety & environment (HSE)",
+    "HSE incidents"
+   ],
+   "purpose": "Accidents, injuries and near misses, with their cause and what was changed."
+  },
+  "ar": {
+   "title": "حوادث الصحة والسلامة والبيئة",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "الصحة والسلامة والبيئة (HSE)",
+    "حوادث الصحة والسلامة والبيئة"
+   ],
+   "purpose": "الحوادث والإصابات والحوادث الوشيكة، مع سببها وما تغير بعدها."
+  }
+ },
+ {
+  "key": "risk-assessments",
+  "file": "site",
+  "menus": [
+   "jakh_assurance.menu_risk_assessments"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Risk assessments",
+   "path": [
+    "Site, quality & HSE",
+    "Health, safety & environment (HSE)",
+    "Risk assessments"
+   ],
+   "purpose": "Says before the work what can go wrong and what protects people."
+  },
+  "ar": {
+   "title": "تقييمات المخاطر",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "الصحة والسلامة والبيئة (HSE)",
+    "تقييمات المخاطر"
+   ],
+   "purpose": "يبيّن قبل العمل ما قد يحدث من خطر وما يحمي الناس."
+  }
+ },
+ {
+  "key": "quality-actions",
+  "file": "site",
+  "menus": [
+   "jakh_assurance.menu_cases"
+  ],
+  "article": "quality",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "document_controller",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "All quality & HSE actions",
+   "path": [
+    "Site, quality & HSE",
+    "All quality & HSE actions"
+   ],
+   "purpose": "Everything that is open in quality and safety, of every kind, in one list."
+  },
+  "ar": {
+   "title": "جميع إجراءات الجودة والصحة والسلامة والبيئة",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "جميع إجراءات الجودة والصحة والسلامة والبيئة"
+   ],
+   "purpose": "كل ما هو مفتوح في الجودة والسلامة بكل أنواعه في قائمة واحدة."
+  }
+ },
+ {
+  "key": "quality-analysis",
+  "file": "site",
+  "menus": [
+   "jakh_assurance.menu_case_analysis"
+  ],
+  "article": "quality",
+  "who": [
+   "production_manager",
+   "commercial_manager",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Quality & HSE analysis",
+   "path": [
+    "Site, quality & HSE",
+    "Analysis",
+    "Quality & HSE analysis"
+   ],
+   "purpose": "Counts inspections, faults and incidents by kind, status and project. Closed ones are included."
+  },
+  "ar": {
+   "title": "تحليل الجودة والصحة والسلامة والبيئة",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "التحليل",
+    "تحليل الجودة والصحة والسلامة والبيئة"
+   ],
+   "purpose": "يعدّ الفحوص والعيوب والحوادث حسب النوع والحالة والمشروع، ومنها المغلقة."
+  }
+ },
+ {
+  "key": "supplier-quality",
+  "file": "site",
+  "menus": [
+   "jakh_operations.menu_supplier_quality"
+  ],
+  "article": "receiving-quality",
+  "who": [
+   "quality_hse",
+   "director",
+   "purchase_manager",
+   "auditor"
+  ],
+  "en": {
+   "title": "Quality of suppliers",
+   "path": [
+    "Site, quality & HSE",
+    "Analysis",
+    "Quality of suppliers"
+   ],
+   "purpose": "Shows how much of each supplier's goods passed the check."
+  },
+  "ar": {
+   "title": "جودة المورّدين",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "التحليل",
+    "جودة المورّدين"
+   ],
+   "purpose": "يبيّن كم من بضاعة كل مورد نجح في الفحص."
+  }
+ },
+ {
+  "key": "poor-quality-cost",
+  "file": "site",
+  "menus": [
+   "jakh_operations.menu_quality_costs"
+  ],
+  "article": "receiving-quality",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Cost of poor quality",
+   "path": [
+    "Site, quality & HSE",
+    "Analysis",
+    "Cost of poor quality"
+   ],
+   "purpose": "Shows what faults cost: rejected goods, scrap and repairs, less what was saved."
+  },
+  "ar": {
+   "title": "تكلفة ضعف الجودة",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "التحليل",
+    "تكلفة ضعف الجودة"
+   ],
+   "purpose": "يبيّن كم كلّفت العيوب: البضاعة المرفوضة والإتلاف والإصلاح، ناقصًا ما استُعيد."
+  }
+ },
+ {
+  "key": "review-turnaround",
+  "file": "site",
+  "menus": [
+   "jakh_assurance.menu_document_reports"
+  ],
+  "article": "quality",
+  "who": [
+   "production_manager",
+   "commercial_manager",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Review turnaround",
+   "path": [
+    "Site, quality & HSE",
+    "Analysis",
+    "Review turnaround"
+   ],
+   "purpose": "Shows how many days each reviewer needs for drawings and documents."
+  },
+  "ar": {
+   "title": "زمن المراجعة",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "التحليل",
+    "زمن المراجعة"
+   ],
+   "purpose": "يبيّن كم يومًا يحتاج كل مراجع للمخططات والمستندات."
+  }
+ },
+ {
+  "key": "diary-analysis",
+  "file": "site",
+  "menus": [
+   "jakh_operations.menu_site_diary_analysis"
+  ],
+  "article": "quality",
+  "who": [
+   "quality_hse",
+   "director",
+   "planner",
+   "technical_engineer",
+   "project_manager",
+   "auditor"
+  ],
+  "en": {
+   "title": "Site diary analysis",
+   "path": [
+    "Site, quality & HSE",
+    "Analysis",
+    "Site diary analysis"
+   ],
+   "purpose": "Adds up workers, machines and lost hours of all diaries by project and month."
+  },
+  "ar": {
+   "title": "تحليل يوميات الموقع",
+   "path": [
+    "الموقع والجودة والسلامة",
+    "التحليل",
+    "تحليل يوميات الموقع"
+   ],
+   "purpose": "يجمع العمال والمعدات والساعات الضائعة في كل اليوميات حسب المشروع والشهر."
+  }
+ },
+ {
   "key": "mrp-orders",
   "file": "manufacturing",
   "menus": [

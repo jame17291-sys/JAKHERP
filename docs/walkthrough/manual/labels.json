@@ -47,6 +47,12 @@
    "column:reducible_by": "Guarantee can be reduced by",
    "column:status": "Status"
   },
+  "all-inspections-1": {
+   "css:.o_searchview_input": "Search...",
+   "column:due_date": "Due Date",
+   "column:responsible_id": "Responsible",
+   "row:0": "-"
+  },
   "all-timesheets-1": {
    "column:employee_id": "Employee",
    "column:jakh_wbs_id": "WBS",
@@ -170,6 +176,26 @@
    "field:condition": "Conditions",
    "field:evidence_ids": "Calculations and photos"
   },
+  "control-points-1": {
+   "column:stage": "When",
+   "column:applies_to": "Applies to",
+   "column:active": "Active"
+  },
+  "control-points-2": {
+   "field:name": "Name",
+   "field:stage": "When",
+   "field:product_ids": "Products",
+   "field:hours_to_check": "Check within (hours)",
+   "field:line_ids": "-"
+  },
+  "corrective-actions-1": {
+   "field:name": "Name",
+   "field:responsible_id": "Responsible",
+   "field:due_date": "Due Date",
+   "field:description": "-",
+   "css:.o_notebook .nav-item:nth-child(2) button": "Resolution",
+   "button:action_resolve": "Resolve"
+  },
   "cost-corrections-1": {
    "new": "New",
    "column:state": "Stage",
@@ -253,6 +279,11 @@
    "column:destination_project_id": "Sent to",
    "column:status": "Status"
   },
+  "diary-analysis-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "360",
+   "view:graph": "Graph"
+  },
   "dropships-1": {
    "css:.o_searchview": "Dropships",
    "new": "New"
@@ -310,6 +341,36 @@
    "button:action_complete": "Complete the check",
    "button:action_reject_all": "Reject everything"
   },
+  "incidents-1": {
+   "field:name": "Name",
+   "field:severity": "Severity",
+   "field:due_date": "Due Date",
+   "field:description": "-",
+   "button:action_submit": "Submit"
+  },
+  "incidents-2": {
+   "button:action_start": "Accept / Start",
+   "css:.o_notebook .nav-item:nth-child(2) button": "Resolution"
+  },
+  "installation-records-1": {
+   "column:opening": "Opening / installation position",
+   "column:lot_id": "Lot/Serial Number",
+   "column:state": "Status"
+  },
+  "installation-records-2": {
+   "field:opening": "-",
+   "field:plan_id": "Plan",
+   "field:location_id": "Floor / zone",
+   "field:issue_line_id": "Actual issue lot / serial",
+   "field:batch_release_id": "Receipt inspection release",
+   "button:action_install": "Record installation"
+  },
+  "installation-records-3": {
+   "field:ncr_id": "Defect / non-conformance",
+   "field:inspection_id": "Installation inspection",
+   "button:action_record_inspection": "Record inspection result",
+   "button:action_remove": "Record removal"
+  },
   "internal-moves-1": {
    "column:location_id": "From",
    "column:location_dest_id": "To",
@@ -365,6 +426,19 @@
    "column:issued_quantity": "Issued",
    "column:usage_percent": "% used"
   },
+  "material-inspections-1": {
+   "column:state": "Status",
+   "column:due_date": "Due Date",
+   "new": "New"
+  },
+  "material-inspections-2": {
+   "field:name": "Name",
+   "field:material_receipt_line_id": "Inspected receipt lot / serial",
+   "field:description": "-",
+   "field:material_result": "Material / installation result",
+   "button:action_resolve": "Resolve",
+   "button:action_print_mir": "Print MIR PDF"
+  },
   "material-lists-1": {
    "field:project_id": "Project",
    "field:wbs_id": "WBS line",
@@ -410,6 +484,17 @@
    "field:quantity": "Quantity",
    "field:evidence_attachment_ids": "-",
    "button:action_prepare_picking": "Create / open return transfer"
+  },
+  "measuring-tools-1": {
+   "column:valid_until": "Calibration valid until",
+   "column:kept_by": "Kept by",
+   "row:0": "-"
+  },
+  "measuring-tools-2": {
+   "field:calibrated_on": "Last calibrated",
+   "field:valid_until": "Calibration valid until",
+   "field:certificate": "Certificate number",
+   "field:certificate_ids": "Certificates"
   },
   "mobilisation-assets-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
@@ -604,6 +689,21 @@
    "column:name": "Description",
    "column:unit_amount": "Time Spent"
   },
+  "non-conformance-1": {
+   "field:name": "Name",
+   "field:project_id": "Project",
+   "field:wbs_id": "WBS",
+   "field:responsible_id": "Responsible",
+   "field:due_date": "Due Date",
+   "field:severity": "Severity",
+   "field:description": "-",
+   "button:action_submit": "Submit"
+  },
+  "non-conformance-2": {
+   "button:action_start": "Accept / Start",
+   "field:share_with_parties": "Share with the Engineer",
+   "css:.o_notebook .nav-item:nth-child(2) button": "Resolution"
+  },
   "notice-clauses-1": {
    "column:clause": "Clause",
    "column:trigger_event": "Event that starts the clock",
@@ -670,6 +770,24 @@
   },
   "payment-certificates-5": {
    "button:action_create_invoice": "Create draft invoice"
+  },
+  "permits-1": {
+   "field:name": "Name",
+   "field:responsible_id": "Responsible",
+   "field:permit_start": "Permit Start",
+   "field:permit_end": "Permit End",
+   "field:description": "-",
+   "button:action_submit": "Submit"
+  },
+  "permits-2": {
+   "field:description": "-",
+   "button:action_start": "Accept / Start",
+   "button:action_cancel": "Cancel"
+  },
+  "poor-quality-cost-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "Pivot",
+   "view:list": "List"
   },
   "price-requests-1": {
    "column:partner_id": "Vendor",
@@ -890,6 +1008,17 @@
    "column:location_out_id": "Store to",
    "new": "New"
   },
+  "quality-actions-1": {
+   "css:.o_searchview_facet": "Open",
+   "column:kind": "Kind",
+   "column:due_date": "Due Date",
+   "view:calendar": "Calendar"
+  },
+  "quality-analysis-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "Pivot",
+   "view:list": "List"
+  },
   "receipts-1": {
    "column:partner_id": "Contact",
    "column:origin": "Source Document",
@@ -1019,6 +1148,11 @@
    "field:charge": "Lost labour and overhead borne by",
    "field:new_order_id": "New order"
   },
+  "review-turnaround-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Khalid Al Mansoori",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "0.00",
+   "view:graph": "Graph"
+  },
   "revisions-1": {
    "search:": "Search...",
    "column:quantity": "Units built",
@@ -1042,6 +1176,13 @@
    "tab:steps": "Repair operations",
    "tab:materials": "Repair materials",
    "field:done": "Rework finished"
+  },
+  "risk-assessments-1": {
+   "field:name": "Name",
+   "field:severity": "Severity",
+   "field:description": "-",
+   "button:action_start": "Accept / Start",
+   "css:.o_notebook .nav-item:nth-child(2) button": "Resolution"
   },
   "schedule-activities-1": {
    "column:start": "Start",
@@ -1096,6 +1237,35 @@
    "field:reason": "Reason",
    "field:check_reference": "Receiving inspection"
   },
+  "site-diaries-1": {
+   "column:date": "Date",
+   "column:lost_hours": "Hours lost",
+   "new": "New"
+  },
+  "site-diaries-2": {
+   "field:project_id": "Project",
+   "field:date": "Date",
+   "field:weather": "Weather",
+   "field:temperature": "Peak temperature (°C)",
+   "add:manpower_line_ids": "Add a line",
+   "tab:equipment": "Equipment"
+  },
+  "site-diaries-3": {
+   "field:work_done": "Work carried out",
+   "field:delays": "Delays and disruptions",
+   "field:lost_hours": "Hours lost",
+   "tab:photos": "Photos",
+   "button:action_submit": "Submit"
+  },
+  "site-diaries-4": {
+   "field:manpower_line_ids": "-",
+   "button:action_approve": "Approve",
+   "button:action_return": "Return for correction"
+  },
+  "site-quality-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "Site diaries",
+   "css:.jakh-area-card li button": "Quality checks"
+  },
   "site-receipts-1": {
    "field:request_id": "Project requisition",
    "field:delivery_note_ref": "Delivery note number",
@@ -1105,6 +1275,25 @@
    "field:line_ids": "-",
    "button:action_validate": "Receive into stock",
    "button:action_return_to_site": "Return to site"
+  },
+  "snags-1": {
+   "column:responsible_partner_id": "Responsible party",
+   "column:due_date": "Due Date",
+   "view:kanban": "Kanban"
+  },
+  "snags-2": {
+   "field:name": "-",
+   "field:location_id": "Location",
+   "field:responsible_partner_id": "Responsible party",
+   "field:due_date": "Due Date",
+   "field:photo_before_ids": "-",
+   "field:description": "-",
+   "save": "Save manually"
+  },
+  "snags-3": {
+   "field:resolution": "-",
+   "field:photo_after_ids": "Photos after the fix",
+   "button:action_resolve": "Mark fixed"
   },
   "standard-designs-1": {
    "column:jakh_method": "How it is made",
@@ -1287,6 +1476,11 @@
   "subcontracts-home-1": {
    "css:.jakh-area-card .jakh-area-title": "Agreements"
   },
+  "supplier-quality-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "Pivot",
+   "view:list": "List"
+  },
   "supplier-recalls-1": {
    "new": "New",
    "row:0": "-"
@@ -1457,6 +1651,27 @@
    "field:reason": "Reason",
    "button:action_submit": "Submit correction"
   },
+  "work-inspections-1": {
+   "field:name": "Name",
+   "field:project_id": "Project",
+   "field:wbs_id": "WBS",
+   "field:due_date": "Due Date",
+   "field:inspection_activity": "Work activity",
+   "field:inspection_itp_id": "Inspection and test plan",
+   "field:location_id": "Location"
+  },
+  "work-inspections-2": {
+   "field:description": "-",
+   "field:inspection_appointment": "Requested inspection time",
+   "add:inspection_checkpoint_ids": "Add a line",
+   "button:action_submit": "Submit"
+  },
+  "work-inspections-3": {
+   "button:action_start": "Accept / Start",
+   "field:inspection_checkpoint_ids": "-",
+   "field:portal_inspection_party_id": "Inspecting consultant",
+   "button:action_print_wir": "Print WIR PDF"
+  },
   "workshop-capacity-1": {
    "css:.o_group_header .o_group_name": "Casting bed 8 records",
    "column:available": "Open hours",
@@ -1535,6 +1750,12 @@
    "column:guarantee_amount": "تغطية الضمان",
    "column:reducible_by": "يمكن تخفيض الضمان بمقدار",
    "column:status": "الحالة"
+  },
+  "all-inspections-1": {
+   "css:.o_searchview_input": "بحث...",
+   "column:due_date": "تاريخ الاستحقاق",
+   "column:responsible_id": "المسؤول",
+   "row:0": "-"
   },
   "all-timesheets-1": {
    "column:employee_id": "الموظف",
@@ -1659,6 +1880,26 @@
    "field:condition": "الشروط",
    "field:evidence_ids": "الحسابات والصور"
   },
+  "control-points-1": {
+   "column:stage": "متى",
+   "column:applies_to": "ينطبق على",
+   "column:active": "سارية"
+  },
+  "control-points-2": {
+   "field:name": "الاسم",
+   "field:stage": "متى",
+   "field:product_ids": "المنتجات",
+   "field:hours_to_check": "الفحص خلال (ساعات)",
+   "field:line_ids": "-"
+  },
+  "corrective-actions-1": {
+   "field:name": "الاسم",
+   "field:responsible_id": "المسؤول",
+   "field:due_date": "تاريخ الاستحقاق",
+   "field:description": "-",
+   "css:.o_notebook .nav-item:nth-child(2) button": "المعالجة",
+   "button:action_resolve": "إتمام المعالجة"
+  },
   "cost-corrections-1": {
    "new": "جديد",
    "column:state": "المرحلة",
@@ -1742,6 +1983,11 @@
    "column:destination_project_id": "أُرسلت إلى",
    "column:status": "الحالة"
   },
+  "diary-analysis-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "360",
+   "view:graph": "الرسم البياني"
+  },
   "dropships-1": {
    "css:.o_searchview": "إحالة الشحن",
    "new": "جديد"
@@ -1799,6 +2045,36 @@
    "button:action_complete": "إكمال الفحص",
    "button:action_reject_all": "رفض الكل"
   },
+  "incidents-1": {
+   "field:name": "الاسم",
+   "field:severity": "درجة الخطورة",
+   "field:due_date": "تاريخ الاستحقاق",
+   "field:description": "-",
+   "button:action_submit": "تقديم"
+  },
+  "incidents-2": {
+   "button:action_start": "قبول أو بدء",
+   "css:.o_notebook .nav-item:nth-child(2) button": "المعالجة"
+  },
+  "installation-records-1": {
+   "column:opening": "الفتحة أو موضع التركيب",
+   "column:lot_id": "رقم الدفعة أو الرقم التسلسلي",
+   "column:state": "الحالة"
+  },
+  "installation-records-2": {
+   "field:opening": "-",
+   "field:plan_id": "الخطة",
+   "field:location_id": "الطابق أو المنطقة",
+   "field:issue_line_id": "حركة الصرف الفعلية للدفعة أو الرقم التسلسلي",
+   "field:batch_release_id": "التصريح بعد فحص الاستلام",
+   "button:action_install": "تسجيل التركيب"
+  },
+  "installation-records-3": {
+   "field:ncr_id": "العيب أو عدم المطابقة",
+   "field:inspection_id": "فحص التركيب",
+   "button:action_record_inspection": "تسجيل نتيجة الفحص",
+   "button:action_remove": "تسجيل الفك"
+  },
   "internal-moves-1": {
    "column:location_id": "من",
    "column:location_dest_id": "إلى",
@@ -1854,6 +2130,19 @@
    "column:issued_quantity": "مصروفة",
    "column:usage_percent": "% مستخدم"
   },
+  "material-inspections-1": {
+   "column:state": "الحالة",
+   "column:due_date": "تاريخ الاستحقاق",
+   "new": "جديد"
+  },
+  "material-inspections-2": {
+   "field:name": "الاسم",
+   "field:material_receipt_line_id": "دفعة الاستلام أو الرقم التسلسلي المفحوص",
+   "field:description": "-",
+   "field:material_result": "نتيجة فحص المادة أو التركيب",
+   "button:action_resolve": "إتمام المعالجة",
+   "button:action_print_mir": "طباعة طلب فحص المواد"
+  },
   "material-lists-1": {
    "field:project_id": "المشروع",
    "field:wbs_id": "بند هيكل تجزئة العمل",
@@ -1899,6 +2188,17 @@
    "field:quantity": "الكمية",
    "field:evidence_attachment_ids": "-",
    "button:action_prepare_picking": "إنشاء / فتح تحويل الإرجاع"
+  },
+  "measuring-tools-1": {
+   "column:valid_until": "المعايرة صالحة حتى",
+   "column:kept_by": "في عهدة",
+   "row:0": "-"
+  },
+  "measuring-tools-2": {
+   "field:calibrated_on": "آخر معايرة",
+   "field:valid_until": "المعايرة صالحة حتى",
+   "field:certificate": "رقم الشهادة",
+   "field:certificate_ids": "المستخلصات"
   },
   "mobilisation-assets-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
@@ -2093,6 +2393,21 @@
    "column:name": "الوصف",
    "column:unit_amount": "الوقت المقضي"
   },
+  "non-conformance-1": {
+   "field:name": "الاسم",
+   "field:project_id": "المشروع",
+   "field:wbs_id": "هيكل تجزئة العمل",
+   "field:responsible_id": "المسؤول",
+   "field:due_date": "تاريخ الاستحقاق",
+   "field:severity": "درجة الخطورة",
+   "field:description": "-",
+   "button:action_submit": "تقديم"
+  },
+  "non-conformance-2": {
+   "button:action_start": "قبول أو بدء",
+   "field:share_with_parties": "مشاركة مع المهندس",
+   "css:.o_notebook .nav-item:nth-child(2) button": "المعالجة"
+  },
   "notice-clauses-1": {
    "column:clause": "البند",
    "column:trigger_event": "الحدث الذي يبدأ عنده احتساب المهلة",
@@ -2159,6 +2474,24 @@
   },
   "payment-certificates-5": {
    "button:action_create_invoice": "إنشاء مسودة فاتورة"
+  },
+  "permits-1": {
+   "field:name": "الاسم",
+   "field:responsible_id": "المسؤول",
+   "field:permit_start": "بداية التصريح",
+   "field:permit_end": "نهاية التصريح",
+   "field:description": "-",
+   "button:action_submit": "تقديم"
+  },
+  "permits-2": {
+   "field:description": "-",
+   "button:action_start": "قبول أو بدء",
+   "button:action_cancel": "إلغاء"
+  },
+  "poor-quality-cost-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "محور",
+   "view:list": "القائمة"
   },
   "price-requests-1": {
    "column:partner_id": "المورد",
@@ -2379,6 +2712,17 @@
    "column:location_out_id": "التخزين في",
    "new": "جديد"
   },
+  "quality-actions-1": {
+   "css:.o_searchview_facet": "فتح",
+   "column:kind": "النوع",
+   "column:due_date": "تاريخ الاستحقاق",
+   "view:calendar": "التقويم"
+  },
+  "quality-analysis-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "محور",
+   "view:list": "القائمة"
+  },
   "receipts-1": {
    "column:partner_id": "جهة الاتصال",
    "column:origin": "المستند المصدر",
@@ -2508,6 +2852,11 @@
    "field:charge": "من يتحمل العمالة والنفقات العامة المفقودة",
    "field:new_order_id": "الأمر الجديد"
   },
+  "review-turnaround-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Khalid Al Mansoori",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "0.00",
+   "view:graph": "الرسم البياني"
+  },
   "revisions-1": {
    "search:": "بحث...",
    "column:quantity": "الوحدات المصنّعة",
@@ -2531,6 +2880,13 @@
    "tab:steps": "عمليات الإصلاح",
    "tab:materials": "مواد الإصلاح",
    "field:done": "اكتملت إعادة العمل"
+  },
+  "risk-assessments-1": {
+   "field:name": "الاسم",
+   "field:severity": "درجة الخطورة",
+   "field:description": "-",
+   "button:action_start": "قبول أو بدء",
+   "css:.o_notebook .nav-item:nth-child(2) button": "المعالجة"
   },
   "schedule-activities-1": {
    "column:start": "البداية",
@@ -2585,6 +2941,35 @@
    "field:reason": "السبب",
    "field:check_reference": "فحص الاستلام"
   },
+  "site-diaries-1": {
+   "column:date": "التاريخ",
+   "column:lost_hours": "الساعات الضائعة",
+   "new": "جديد"
+  },
+  "site-diaries-2": {
+   "field:project_id": "المشروع",
+   "field:date": "التاريخ",
+   "field:weather": "الطقس",
+   "field:temperature": "أعلى درجة حرارة (°م)",
+   "add:manpower_line_ids": "إضافة بند",
+   "tab:equipment": "المعدات"
+  },
+  "site-diaries-3": {
+   "field:work_done": "الأعمال المنفذة",
+   "field:delays": "التأخيرات والتعطلات",
+   "field:lost_hours": "الساعات الضائعة",
+   "tab:photos": "الصور",
+   "button:action_submit": "تقديم"
+  },
+  "site-diaries-4": {
+   "field:manpower_line_ids": "-",
+   "button:action_approve": "اعتماد",
+   "button:action_return": "إعادة للتصحيح"
+  },
+  "site-quality-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "يوميات الموقع",
+   "css:.jakh-area-card li button": "فحوص الجودة"
+  },
   "site-receipts-1": {
    "field:request_id": "طلب شراء المشروع",
    "field:delivery_note_ref": "رقم إشعار التسليم",
@@ -2594,6 +2979,25 @@
    "field:line_ids": "-",
    "button:action_validate": "الاستلام في المخزون",
    "button:action_return_to_site": "إعادة إلى الموقع"
+  },
+  "snags-1": {
+   "column:responsible_partner_id": "الجهة المسؤولة",
+   "column:due_date": "تاريخ الاستحقاق",
+   "view:kanban": "كانبان"
+  },
+  "snags-2": {
+   "field:name": "-",
+   "field:location_id": "الموقع",
+   "field:responsible_partner_id": "الجهة المسؤولة",
+   "field:due_date": "تاريخ الاستحقاق",
+   "field:photo_before_ids": "-",
+   "field:description": "-",
+   "save": "الحفظ يدوياً"
+  },
+  "snags-3": {
+   "field:resolution": "-",
+   "field:photo_after_ids": "الصور بعد الإصلاح",
+   "button:action_resolve": "تحديد كمُصلح"
   },
   "standard-designs-1": {
    "column:jakh_method": "طريقة التصنيع",
@@ -2776,6 +3180,11 @@
   "subcontracts-home-1": {
    "css:.jakh-area-card .jakh-area-title": "الاتفاقيات"
   },
+  "supplier-quality-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "محور",
+   "view:list": "القائمة"
+  },
   "supplier-recalls-1": {
    "new": "جديد",
    "row:0": "-"
@@ -2945,6 +3354,27 @@
    "field:quantity": "الكمية",
    "field:reason": "السبب",
    "button:action_submit": "تقديم التصحيح"
+  },
+  "work-inspections-1": {
+   "field:name": "الاسم",
+   "field:project_id": "المشروع",
+   "field:wbs_id": "هيكل تجزئة العمل",
+   "field:due_date": "تاريخ الاستحقاق",
+   "field:inspection_activity": "نشاط العمل",
+   "field:inspection_itp_id": "خطة الفحص والاختبار",
+   "field:location_id": "الموقع"
+  },
+  "work-inspections-2": {
+   "field:description": "-",
+   "field:inspection_appointment": "موعد الفحص المطلوب",
+   "add:inspection_checkpoint_ids": "إضافة بند",
+   "button:action_submit": "تقديم"
+  },
+  "work-inspections-3": {
+   "button:action_start": "قبول أو بدء",
+   "field:inspection_checkpoint_ids": "-",
+   "field:portal_inspection_party_id": "الاستشاري المكلف بالفحص",
+   "button:action_print_wir": "طباعة طلب فحص الأعمال"
   },
   "workshop-capacity-1": {
    "css:.o_group_header .o_group_name": "Casting bed 8 records",

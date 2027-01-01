@@ -125,28 +125,6 @@
   "jakh_resources.menu_plant_custody",
   "jakh_resources.menu_plant_recharge_log"
  ],
- "Site, quality & HSE": [
-  "jakh_core.menu_assurance",
-  "jakh_operations.menu_site_diaries",
-  "jakh_operations.menu_mir",
-  "jakh_operations.menu_wir",
-  "jakh_assurance.menu_general_inspections",
-  "jakh_assurance.menu_ncrs",
-  "jakh_assurance.menu_snags",
-  "jakh_assurance.menu_corrective_actions",
-  "jakh_operations.menu_material_installations",
-  "jakh_operations.menu_quality_points",
-  "jakh_operations.menu_quality_gauges",
-  "jakh_assurance.menu_permits",
-  "jakh_assurance.menu_incidents",
-  "jakh_assurance.menu_risk_assessments",
-  "jakh_assurance.menu_cases",
-  "jakh_assurance.menu_case_analysis",
-  "jakh_operations.menu_supplier_quality",
-  "jakh_operations.menu_quality_costs",
-  "jakh_assurance.menu_document_reports",
-  "jakh_operations.menu_site_diary_analysis"
- ],
  "Finance & accounting": [
   "account.menu_board_journal_1",
   "account.menu_action_move_out_invoice_type",

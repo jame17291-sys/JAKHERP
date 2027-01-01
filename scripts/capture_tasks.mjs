@@ -197,7 +197,7 @@ async function shoot(page, base, task, number, shot, language, first, results) {
         const mark = step[0], text = step[language === 'ar' ? 2 : 1];
         if (mark) {
             const spot = await marked(page, mark);
-            if (spot.hidden || spot.top < 0 || spot.bottom > view.height) throw new Error('outside the picture: ' + mark);
+            if (spot.hidden || spot.top < 0 || spot.bottom > (shot.height || view.height)) throw new Error('outside the picture: ' + mark);
             spots.push({...spot, number: first + at, row: mark.startsWith('row')});
             labels[mark] = spot.label;
         }

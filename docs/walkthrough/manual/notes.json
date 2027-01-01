@@ -363,6 +363,234 @@
 "What starts the clock, in words.",
 "ما يبدأ العد، بالكلمات."
 ],
+"jakh.assurance.case.action_apply_portal_inspection": [
+"Takes over the consultant's final answer and closes the inspection.",
+"يعتمد الرد النهائي للاستشاري ويغلق الفحص."
+],
+"jakh.assurance.case.action_cancel": [
+"Stops a record that was opened by mistake. It stays in the list.",
+"يوقف سجلًا فُتح بالخطأ، ويبقى في القائمة."
+],
+"jakh.assurance.case.action_close": [
+"Quality confirms the result and closes the record. A file must be attached.",
+"يؤكد فريق الجودة النتيجة ويغلق السجل. ويجب إرفاق ملف."
+],
+"jakh.assurance.case.action_print_mir": [
+"Makes the form as a PDF.",
+"ينشئ النموذج بصيغة PDF."
+],
+"jakh.assurance.case.action_print_wir": [
+"Makes the form as a PDF.",
+"ينشئ النموذج بصيغة PDF."
+],
+"jakh.assurance.case.action_record_response": [
+"Enters an answer that came on paper.",
+"يسجل ردًا وصل ورقيًا."
+],
+"jakh.assurance.case.action_request_portal_inspection": [
+"Sends the inspection to the consultant.",
+"يرسل الفحص إلى المهندس الاستشاري."
+],
+"jakh.assurance.case.action_request_verification": [
+"Asks the Engineer again after a refused correction.",
+"يطلب من المهندس الاستشاري التحقق مجددًا بعد رفض التصحيح."
+],
+"jakh.assurance.case.action_resolve": [
+"Says that the work is done. Write the result first.",
+"يبيّن أن العمل أُنجز. اكتب النتيجة أولًا."
+],
+"jakh.assurance.case.action_resubmit_portal_inspection": [
+"Opens a new inspection after a refusal or an approval with comments.",
+"يفتح فحصًا جديدًا بعد الرفض أو القبول بملاحظات."
+],
+"jakh.assurance.case.action_start": [
+"Quality accepts the record and the work on it begins.",
+"يقبل فريق الجودة السجل ويبدأ العمل عليه."
+],
+"jakh.assurance.case.action_submit": [
+"Sends the record to quality for review.",
+"يرسل السجل إلى فريق الجودة للمراجعة."
+],
+"jakh.assurance.case.authority_reference": [
+"A number of an authority or code that the project uses. It proves nothing by itself.",
+"رقم جهة أو كود يستخدمه المشروع. ولا يثبت شيئًا بذاته."
+],
+"jakh.assurance.case.closed_at": [
+"Filled in by the ERP when it was closed.",
+"يملؤه النظام عند الإغلاق."
+],
+"jakh.assurance.case.contract_line_id": [
+"The item of the contract that the work belongs to.",
+"بند العقد الذي يتبعه العمل."
+],
+"jakh.assurance.case.description": [
+"What was found or what will be done, with the dangers.",
+"ما وُجد أو ما سيُنفذ، مع المخاطر."
+],
+"jakh.assurance.case.due_date": [
+"The day it must be done. After that day the line turns red.",
+"اليوم الذي يجب أن يُنجز فيه. وبعده يصبح السطر أحمر."
+],
+"jakh.assurance.case.engineer_court": [
+"Who must act now: the contractor or the Engineer.",
+"من عليه أن يتصرف الآن: المقاول أو المهندس الاستشاري."
+],
+"jakh.assurance.case.engineer_verification": [
+"What the Engineer answered about the correction.",
+"رد المهندس الاستشاري على التصحيح."
+],
+"jakh.assurance.case.fabrication_lot_id": [
+"The workshop lot that this record belongs to.",
+"دفعة الورشة التي يتبعها هذا السجل."
+],
+"jakh.assurance.case.fabrication_release_id": [
+"The workshop release that this record belongs to.",
+"أمر الورشة الذي يتبعه هذا السجل."
+],
+"jakh.assurance.case.inspection_activity": [
+"The work that is ready.",
+"العمل الجاهز."
+],
+"jakh.assurance.case.inspection_appointment": [
+"The day and time you ask for.",
+"اليوم والوقت المطلوبان."
+],
+"jakh.assurance.case.inspection_checkpoint_ids": [
+"The points to check. Give each a result. A hold point must pass before work goes on.",
+"النقاط التي تُفحص. أعطِ كلًا منها نتيجة. ونقطة التوقف يجب أن تنجح قبل متابعة العمل."
+],
+"jakh.assurance.case.inspection_contract_reference": [
+"The clause or item of the contract.",
+"البند أو المادة في العقد."
+],
+"jakh.assurance.case.inspection_drawing_ids": [
+"The drawings to check against.",
+"المخططات التي يُقارن بها."
+],
+"jakh.assurance.case.inspection_itp_id": [
+"The approved plan that says what is checked.",
+"الخطة المعتمدة التي تحدد ما يُفحص."
+],
+"jakh.assurance.case.inspection_method_id": [
+"The approved way of doing the work.",
+"الطريقة المعتمدة لتنفيذ العمل."
+],
+"jakh.assurance.case.inspection_test_reference": [
+"The number of the test report or certificate.",
+"رقم تقرير الاختبار أو الشهادة."
+],
+"jakh.assurance.case.kind": [
+"What sort of record it is. The menu you came from fills it in.",
+"نوع السجل. وتملؤه القائمة التي جئت منها."
+],
+"jakh.assurance.case.location_id": [
+"The building, floor or zone.",
+"المبنى أو الطابق أو المنطقة."
+],
+"jakh.assurance.case.material_installation_id": [
+"The installed item that is inspected.",
+"القطعة المركبة التي تُفحص."
+],
+"jakh.assurance.case.material_receipt_line_id": [
+"The delivered lot or serial number that is inspected.",
+"الدفعة أو الرقم التسلسلي المستلم الذي يُفحص."
+],
+"jakh.assurance.case.material_result": [
+"Accepted or rejected. It decides whether the goods or the installed item may be used.",
+"مقبول أو مرفوض. وهو يحدد هل يجوز استخدام البضاعة أو القطعة المركبة."
+],
+"jakh.assurance.case.mir_companion_ids": [
+"Other inspections of the same delivery, to print them together.",
+"فحوص أخرى للتسليم نفسه، لطباعتها معًا."
+],
+"jakh.assurance.case.mir_delivery_note": [
+"The number on the supplier's paper.",
+"الرقم المكتوب على ورقة المورد."
+],
+"jakh.assurance.case.permit_end": [
+"Until when work is allowed. After this time it cannot be started.",
+"إلى متى يُسمح بالعمل. ولا يمكن بدؤه بعد هذا الوقت."
+],
+"jakh.assurance.case.permit_start": [
+"From when work is allowed. The permit cannot start earlier.",
+"متى يُسمح بالعمل. ولا يبدأ التصريح قبل ذلك."
+],
+"jakh.assurance.case.photo_after_ids": [
+"Pictures of the repaired work. Needed before a snag is closed.",
+"صور العمل بعد الإصلاح. وهي مطلوبة قبل إغلاق الملاحظة."
+],
+"jakh.assurance.case.photo_before_ids": [
+"Pictures of the fault.",
+"صور العيب."
+],
+"jakh.assurance.case.portal_inspection_file_ids": [
+"The PDF files and pictures that the consultant may see.",
+"ملفات PDF والصور التي يمكن للاستشاري رؤيتها."
+],
+"jakh.assurance.case.portal_inspection_party_id": [
+"The appointed Engineer who inspects through the portal.",
+"المهندس الاستشاري المعيّن الذي يفحص عبر البوابة."
+],
+"jakh.assurance.case.portal_inspection_previous_id": [
+"The earlier inspection that this one follows.",
+"الفحص السابق الذي يتبعه هذا الفحص."
+],
+"jakh.assurance.case.portal_inspection_requested_at": [
+"When the request went to the consultant.",
+"متى أُرسل الطلب إلى المهندس الاستشاري."
+],
+"jakh.assurance.case.portal_inspection_response_id": [
+"The consultant's decision.",
+"قرار المهندس الاستشاري."
+],
+"jakh.assurance.case.resolution": [
+"What was done and what the result is. Needed before you resolve.",
+"ما نُفذ وما النتيجة. وهو مطلوب قبل الحل."
+],
+"jakh.assurance.case.resolved_at": [
+"Filled in by the ERP when it was resolved.",
+"يملؤه النظام عند الحل."
+],
+"jakh.assurance.case.response_ids": [
+"Every answer of the Engineer, with its date.",
+"كل ردود المهندس الاستشاري مع تواريخها."
+],
+"jakh.assurance.case.responsible_id": [
+"The person who must deal with it.",
+"الشخص الذي يجب أن يعالجه."
+],
+"jakh.assurance.case.responsible_partner_id": [
+"The subcontractor or supplier who must repair it.",
+"مقاول الباطن أو المورد الذي يجب أن يصلحه."
+],
+"jakh.assurance.case.severity": [
+"How serious it is: low, medium, high or critical.",
+"مدى خطورته: منخفض أو متوسط أو مرتفع أو حرج."
+],
+"jakh.assurance.case.share_with_parties": [
+"Tick it when the Engineer must verify the correction. The Employer can read it.",
+"ضع علامة عندما يجب أن يتحقق المهندس الاستشاري من التصحيح. ويستطيع المالك قراءته."
+],
+"jakh.assurance.case.submitted_at": [
+"Filled in by the ERP when it was submitted.",
+"يملؤه النظام عند التقديم."
+],
+"jakh.assurance.case.verification_requested_at": [
+"When the Engineer was asked to verify.",
+"متى طُلب من المهندس الاستشاري التحقق."
+],
+"jakh.assurance.case.verified_by_id": [
+"Who checked the result and closed it.",
+"من تحقق من النتيجة وأغلق السجل."
+],
+"jakh.assurance.case.wbs_id": [
+"The part of the work it concerns.",
+"جزء الأعمال الذي يخصه."
+],
+"jakh.assurance.case.work_request": [
+"On for work without an installed item, such as steel fixing or formwork.",
+"مفعّل للأعمال التي ليس لها قطعة مركبة، مثل حديد التسليح أو الشدة."
+],
 "jakh.bank.guarantee.action_activate": [
 "Says that the guarantee is in force.",
 "يبيّن أن الضمان ساري المفعول."
@@ -946,6 +1174,78 @@
 "jakh.demobilisation.return.writeoff_id": [
 "The record that removes a lost or damaged item from the books.",
 "السجل الذي يشطب المفقود أو التالف من الدفاتر."
+],
+"jakh.document.revision.action_approve": [
+"Accepts the revision. It becomes the current one.",
+"يعتمد المراجعة فتصبح هي السارية."
+],
+"jakh.document.revision.action_reject": [
+"Refuses the revision. A new one is needed.",
+"يرفض المراجعة، ويلزم إصدار جديد."
+],
+"jakh.document.revision.action_submit": [
+"Sends the revision to the reviewer. Attach the file first.",
+"يرسل المراجعة إلى المراجع. أرفق الملف أولًا."
+],
+"jakh.document.revision.action_view_drawing": [
+"Opens the file.",
+"يفتح الملف."
+],
+"jakh.document.revision.approved_by_id": [
+"Who approved it.",
+"من اعتمدها."
+],
+"jakh.document.revision.completed_at": [
+"When the review ended.",
+"متى انتهت المراجعة."
+],
+"jakh.document.revision.cycle_days": [
+"How many days the review took.",
+"كم يومًا استغرقت المراجعة."
+],
+"jakh.document.revision.discipline_id": [
+"The trade, such as structure or MEP.",
+"التخصص، مثل الإنشائي أو الكهروميكانيكي."
+],
+"jakh.document.revision.document_id": [
+"The drawing or document it belongs to.",
+"المخطط أو المستند الذي تتبعه."
+],
+"jakh.document.revision.due_date": [
+"The day the review should be finished.",
+"اليوم الذي يجب أن تنتهي فيه المراجعة."
+],
+"jakh.document.revision.issued_for_construction": [
+"On when the site may build from it.",
+"مفعّل عندما يجوز للموقع التنفيذ منها."
+],
+"jakh.document.revision.location_id": [
+"The building or floor it shows.",
+"المبنى أو الطابق الذي تعرضه."
+],
+"jakh.document.revision.name": [
+"The letter or number of the revision.",
+"حرف المراجعة أو رقمها."
+],
+"jakh.document.revision.pending_days": [
+"How many days it has been waiting.",
+"كم يومًا وهي تنتظر."
+],
+"jakh.document.revision.register_status": [
+"Current is the one to build from. Superseded is old.",
+"السارية هي التي يُبنى منها، والملغاة قديمة."
+],
+"jakh.document.revision.reviewer_id": [
+"Who must review it.",
+"من يجب أن يراجعها."
+],
+"jakh.document.revision.submitted_at": [
+"When it was submitted.",
+"متى قُدمت."
+],
+"jakh.document.revision.summary": [
+"What changed in this revision.",
+"ما تغير في هذه المراجعة."
 ],
 "jakh.fabrication.adjustment.action_post": [
 "Posts the difference to the accounts and the project. A second finance user does this.",
@@ -2547,6 +2847,26 @@
 "What kind of waste it is. Hazardous waste needs a permit.",
 "نوع المخلفات. وتحتاج المخلفات الخطرة إلى تصريح."
 ],
+"jakh.inspection.checkpoint.criterion": [
+"What is checked and when it is good.",
+"ما يُفحص ومتى يكون جيدًا."
+],
+"jakh.inspection.checkpoint.hold_point": [
+"Work stops here until this point passes.",
+"يتوقف العمل هنا حتى تنجح هذه النقطة."
+],
+"jakh.inspection.checkpoint.measured": [
+"What was measured or seen.",
+"ما قيس أو شوهد."
+],
+"jakh.inspection.checkpoint.note": [
+"A short remark.",
+"ملاحظة قصيرة."
+],
+"jakh.inspection.checkpoint.result": [
+"Pending, pass, fail or not applicable.",
+"معلق أو ناجح أو راسب أو لا ينطبق."
+],
 "jakh.labour.charge.": [
 "Closes the window. Nothing changes.",
 "يغلق النافذة، ولا يتغير شيء."
@@ -2602,6 +2922,122 @@
 "jakh.landed.cost.split_method": [
 "Divide by value, by quantity or equally.",
 "التوزيع حسب القيمة أو الكمية أو بالتساوي."
+],
+"jakh.material.installation.action_install": [
+"Says that the item is in place. Identity and place are then fixed.",
+"يبيّن أن القطعة في مكانها. وتُثبت هويتها ومكانها بعد ذلك."
+],
+"jakh.material.installation.action_record_inspection": [
+"Takes over the result of the closed inspection.",
+"يأخذ نتيجة الفحص المغلق."
+],
+"jakh.material.installation.action_record_scrap_cost": [
+"Finance links the cost of the scrapped item.",
+"تربط المالية تكلفة القطعة المتلفة."
+],
+"jakh.material.installation.action_remove": [
+"Says that the item was taken out. Give the reason first.",
+"يبيّن أن القطعة أُزيلت. اكتب السبب أولًا."
+],
+"jakh.material.installation.batch_release_id": [
+"The passed inspection of the delivery.",
+"الفحص الناجح للتسليم."
+],
+"jakh.material.installation.decided_at": [
+"When it was recorded.",
+"متى سُجّلت."
+],
+"jakh.material.installation.decided_by": [
+"Who recorded the result.",
+"من سجّل النتيجة."
+],
+"jakh.material.installation.decision_ids": [
+"Every result, also the earlier rejections.",
+"كل النتائج، ومنها حالات الرفض السابقة."
+],
+"jakh.material.installation.disposition": [
+"What happened to it: rework, return or scrap.",
+"ما مصيرها: إعادة عمل أو إرجاع أو إتلاف."
+],
+"jakh.material.installation.disposition_line_id": [
+"The store movement that returned or scrapped it.",
+"حركة المخزن التي أرجعتها أو أتلفتها."
+],
+"jakh.material.installation.inspection_id": [
+"The work inspection with the result.",
+"فحص الأعمال الذي فيه النتيجة."
+],
+"jakh.material.installation.installed_at": [
+"When it was recorded.",
+"متى سُجّل."
+],
+"jakh.material.installation.installed_by": [
+"Who recorded the installation.",
+"من سجّل التركيب."
+],
+"jakh.material.installation.issue_line_id": [
+"The goods that left the store for this floor.",
+"البضاعة التي صُرفت من المخزن لهذا الطابق."
+],
+"jakh.material.installation.issue_reference": [
+"The number of that store transfer.",
+"رقم حركة المخزن هذه."
+],
+"jakh.material.installation.location_id": [
+"The floor or zone.",
+"الطابق أو المنطقة."
+],
+"jakh.material.installation.loss_cost_entry_id": [
+"The cost line of the scrapped item.",
+"سطر تكلفة القطعة المتلفة."
+],
+"jakh.material.installation.lot_id": [
+"The lot or serial number of the installed item.",
+"رقم الدفعة أو الرقم التسلسلي للقطعة المركبة."
+],
+"jakh.material.installation.ncr_id": [
+"The non-conformance report. Needed when the item is rejected.",
+"تقرير عدم المطابقة. وهو مطلوب عند رفض القطعة."
+],
+"jakh.material.installation.opening": [
+"The exact place, such as a window opening.",
+"المكان الدقيق، مثل فتحة نافذة."
+],
+"jakh.material.installation.plan_id": [
+"The approved material plan that the item belongs to.",
+"خطة المواد المعتمدة التي تتبعها القطعة."
+],
+"jakh.material.installation.product_id": [
+"Taken from the plan: the material that is installed.",
+"يؤخذ من الخطة: المادة المركبة."
+],
+"jakh.material.installation.quantity": [
+"How much is installed. One piece when it has a serial number.",
+"الكمية المركبة. قطعة واحدة إذا كان لها رقم تسلسلي."
+],
+"jakh.material.installation.receipt_line_id": [
+"The received goods that it came from.",
+"البضاعة المستلمة التي جاءت منها."
+],
+"jakh.material.installation.receipt_reference": [
+"The number of the receipt.",
+"رقم الاستلام."
+],
+"jakh.material.installation.removal_reason": [
+"Why the item was taken out.",
+"لماذا أُزيلت القطعة."
+],
+"jakh.material.installation.removed_at": [
+"When it was recorded.",
+"متى سُجّلت."
+],
+"jakh.material.installation.removed_by": [
+"Who recorded the removal.",
+"من سجّل الإزالة."
+],
+"jakh.material.installation.replaces_id": [
+"The removed item that this one replaces.",
+"القطعة المزالة التي تحل هذه محلها."
 ],
 "jakh.material.plan.action_approve": [
 "Approves the plan as the basis of the budget.",
@@ -3891,6 +4327,130 @@
 "The work step that waits for this check.",
 "خطوة العمل التي تنتظر هذا الفحص."
 ],
+"jakh.quality.cost.amount": [
+"A loss is above zero. Value that was saved is below zero.",
+"الخسارة فوق الصفر، والقيمة المستعادة تحت الصفر."
+],
+"jakh.quality.cost.date": [
+"The day the loss or the recovery was recorded.",
+"اليوم الذي سُجلت فيه الخسارة أو الاستعادة."
+],
+"jakh.quality.cost.kind": [
+"Where the cost comes from.",
+"مصدر التكلفة."
+],
+"jakh.quality.cost.partner_id": [
+"The supplier of the goods.",
+"مورد البضاعة."
+],
+"jakh.quality.cost.source_id": [
+"The record behind the amount.",
+"السجل الذي وراء المبلغ."
+],
+"jakh.quality.cost.source_model": [
+"The kind of that record.",
+"نوع ذلك السجل."
+],
+"jakh.quality.gauge.calibrated_on": [
+"The day of the last calibration.",
+"يوم آخر معايرة."
+],
+"jakh.quality.gauge.certificate": [
+"The number of its certificate.",
+"رقم شهادتها."
+],
+"jakh.quality.gauge.certificate_ids": [
+"The certificate as a file.",
+"الشهادة كملف."
+],
+"jakh.quality.gauge.kept_by": [
+"Who looks after the tool.",
+"من يحتفظ بالأداة."
+],
+"jakh.quality.gauge.laboratory": [
+"The laboratory that calibrated it.",
+"المختبر الذي عايرها."
+],
+"jakh.quality.gauge.name": [
+"What the tool is.",
+"ما هي الأداة."
+],
+"jakh.quality.gauge.serial": [
+"The number on the tool. Each number is used once.",
+"الرقم المكتوب على الأداة. ويُستخدم كل رقم مرة واحدة."
+],
+"jakh.quality.gauge.valid_until": [
+"The last day the tool may be used.",
+"آخر يوم يجوز فيه استخدام الأداة."
+],
+"jakh.quality.point.applies_to": [
+"Says in words what the rule covers.",
+"يبيّن بالكلمات ما تغطيه القاعدة."
+],
+"jakh.quality.point.category_ids": [
+"Only these product groups. Leave it empty for all.",
+"فئات المنتجات هذه فقط. اتركه فارغًا للكل."
+],
+"jakh.quality.point.days_to_decide": [
+"How many days a decision on rejected goods may take.",
+"كم يومًا يجوز أن يستغرق القرار في البضاعة المرفوضة."
+],
+"jakh.quality.point.hours_to_check": [
+"How many hours the check may wait.",
+"كم ساعة يجوز أن ينتظر الفحص."
+],
+"jakh.quality.point.instructions": [
+"What the person must look at.",
+"ما يجب أن ينظر إليه الفاحص."
+],
+"jakh.quality.point.line_ids": [
+"The questions, with the limits for measured answers.",
+"الأسئلة مع الحدود للإجابات المقيسة."
+],
+"jakh.quality.point.name": [
+"A short name that people recognise.",
+"اسم قصير يعرفه الناس."
+],
+"jakh.quality.point.operation_name": [
+"Only the work step with this name.",
+"خطوة العمل التي تحمل هذا الاسم فقط."
+],
+"jakh.quality.point.operator_checks": [
+"On when the person at the machine may do the check.",
+"مفعّل عندما يجوز لعامل الآلة أن يجري الفحص."
+],
+"jakh.quality.point.partner_ids": [
+"Only goods of these suppliers.",
+"بضاعة هؤلاء الموردين فقط."
+],
+"jakh.quality.point.photo_required": [
+"On when a rejection needs a picture.",
+"مفعّل عندما يحتاج الرفض إلى صورة."
+],
+"jakh.quality.point.product_ids": [
+"Only these products. Leave it empty for all.",
+"هذه المنتجات فقط. اتركه فارغًا للكل."
+],
+"jakh.quality.point.responsible_id": [
+"Who is reminded. Leave it empty to remind all quality staff.",
+"من يُذكَّر. اتركه فارغًا لتذكير كل فريق الجودة."
+],
+"jakh.quality.point.separate_person": [
+"On when another person than the one who recorded the work must check it.",
+"مفعّل عندما يجب أن يفحصه شخص غير الذي سجّل العمل."
+],
+"jakh.quality.point.sequence": [
+"The order in which the rules are listed.",
+"ترتيب القواعد في القائمة."
+],
+"jakh.quality.point.stage": [
+"The moment of the check: when goods arrive, at a work step or on finished goods.",
+"لحظة الفحص: عند وصول البضاعة أو في خطوة عمل أو للمنتج النهائي."
+],
+"jakh.quality.point.workcenter_ids": [
+"Only work at these work centres.",
+"الأعمال في مراكز العمل هذه فقط."
+],
 "jakh.quality.recovery.action_done": [
 "Adds the recovered parts to the stock.",
 "يضيف الأجزاء المستردة إلى المخزون."
@@ -4134,6 +4694,86 @@
 "jakh.schedule.import.summary": [
 "What the check found: how many lines and activities, and which do not match.",
 "ما وجده الفحص: عدد الأسطر والأنشطة وما لا يطابق."
+],
+"jakh.site.diary.action_approve": [
+"Accepts the diary. Nobody can change it after that.",
+"يعتمد اليومية، ولا يمكن لأحد تغييرها بعد ذلك."
+],
+"jakh.site.diary.action_jakh_request_equipment": [
+"Opens an equipment request for the same project.",
+"يفتح طلب معدات للمشروع نفسه."
+],
+"jakh.site.diary.action_return": [
+"Gives it back to the writer to correct it.",
+"يعيدها إلى كاتبها لتصحيحها."
+],
+"jakh.site.diary.action_submit": [
+"Sends the diary to the project manager. Record the workers first.",
+"يرسل اليومية إلى مدير المشروع. سجّل العمال أولًا."
+],
+"jakh.site.diary.approved_at": [
+"When it was approved.",
+"متى اعتُمدت."
+],
+"jakh.site.diary.approved_by": [
+"Who approved the diary.",
+"من اعتمد اليومية."
+],
+"jakh.site.diary.date": [
+"The day it describes. One diary for each project and day.",
+"اليوم الذي تصفه. يومية واحدة لكل مشروع ويوم."
+],
+"jakh.site.diary.delays": [
+"What stopped or slowed the work, and why.",
+"ما أوقف العمل أو أبطأه ولماذا."
+],
+"jakh.site.diary.equipment_line_ids": [
+"One line for each machine: working hours and idle hours.",
+"سطر لكل معدة: ساعات العمل وساعات التوقف."
+],
+"jakh.site.diary.equipment_total": [
+"Counted by the ERP from the machines.",
+"يحسبه النظام من المعدات."
+],
+"jakh.site.diary.hse_notes": [
+"What was seen about safety.",
+"ما لوحظ بشأن السلامة."
+],
+"jakh.site.diary.instructions": [
+"Instructions received, visitors and inspections.",
+"التعليمات المستلمة والزوار والفحوص."
+],
+"jakh.site.diary.jakh_original_language": [
+"The language in which the text was written.",
+"اللغة التي كُتب بها النص."
+],
+"jakh.site.diary.lost_hours": [
+"How many hours were lost.",
+"كم ساعة ضاعت."
+],
+"jakh.site.diary.manpower_line_ids": [
+"One line for each trade: how many people and how many hours.",
+"سطر لكل مهنة: كم عاملًا وكم ساعة."
+],
+"jakh.site.diary.manpower_total": [
+"Counted by the ERP from the trades.",
+"يحسبه النظام من المهن."
+],
+"jakh.site.diary.photo_ids": [
+"Pictures of the day.",
+"صور اليوم."
+],
+"jakh.site.diary.temperature": [
+"The highest temperature of the day.",
+"أعلى درجة حرارة في اليوم."
+],
+"jakh.site.diary.weather": [
+"The weather of the day.",
+"طقس اليوم."
+],
+"jakh.site.diary.work_done": [
+"What was built today and where.",
+"ما نُفذ اليوم وأين."
 ],
 "jakh.site.receipt.action_return_to_site": [
 "Sends it back to the site to be corrected.",
