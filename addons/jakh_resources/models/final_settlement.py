@@ -76,6 +76,29 @@ def annual_leave_balance(env, employee, on):
     return Decimal(str(sum(allocated.mapped('number_of_days')))) - Decimal(str(sum(taken.mapped('number_of_days'))))
 
 
+def other_leave_balances(env, employee, on):
+    """[(leave type, days)] of other time off allocated and not taken by ``on``: a settlement pays none of it, and says so.
+
+    Days kept under another paid type than the UAE annual leave (a company that used Odoo's own "Legal leave" type before)
+    were left out in silence until January 2027, and the leaver was underpaid."""
+    annual = env.ref('jakh_resources.uae_leave_annual', raise_if_not_found=False)
+    allocations = env['hr.leave.allocation'].sudo().search([
+        ('employee_id', '=', employee.id), ('state', '=', 'validate'), ('date_from', '<=', on),
+        '|', ('date_to', '=', False), ('date_to', '>=', on)])
+    balances = []
+    for kind in allocations.work_entry_type_id - (annual or allocations.work_entry_type_id.browse()):
+        if kind.unpaid or kind.request_unit == 'hour':
+            continue
+        taken = env['hr.leave'].sudo().search([
+            ('employee_id', '=', employee.id), ('work_entry_type_id', '=', kind.id), ('state', '=', 'validate'),
+            ('request_date_from', '<=', on)])
+        days = (sum(allocations.filtered(lambda row: row.work_entry_type_id == kind).mapped('number_of_days'))
+                - sum(taken.mapped('number_of_days')))
+        if days > 0.005:
+            balances.append((kind, days))
+    return balances
+
+
 def work_fraction(settings, version):
     """Part-time workers' gratuity pro rata: their hours a day against the full-time day of the payroll settings."""
     if version.jakh_work_pattern != 'part_time' or not version.jakh_daily_hours:
@@ -115,6 +138,8 @@ class FinalSettlement(models.Model):
     leave_days = fields.Float(string='Unused annual leave (days)', digits=(6, 2), readonly=True)
     leave_pay = fields.Monetary(string='Unused leave pay', readonly=True)
     notice_pay = fields.Monetary(string='Notice pay', readonly=True)
+    other_leave = fields.Char(string='Other unused time off', compute='_compute_other_leave',
+                              help='Time off of other types that the employee has left. This settlement does not pay it.')
     deductions = fields.Monetary(string='Recoveries', readonly=True)
     total = fields.Monetary(string='Total payable', readonly=True)
     details = fields.Text(readonly=True, groups='hr.group_hr_manager,jakh_core.group_finance')
@@ -122,6 +147,13 @@ class FinalSettlement(models.Model):
     due_state = fields.Selection(DUE_STATES, string='Payment', compute='_compute_due')
     paid_date = fields.Date(string='Paid on', readonly=True, tracking=True)
     payment_reference = fields.Char(string='Payment reference', readonly=True, tracking=True)
+
+    @api.depends('employee_id', 'end_date', 'state')
+    def _compute_other_leave(self):
+        for row in self:
+            found = other_leave_balances(self.env, row.employee_id._origin, row.end_date) if row.employee_id and row.end_date else []
+            row.other_leave = ', '.join(self.env._(_lt('%(type)s: %(days)s days', type=kind.name, days='{:g}'.format(days)))
+                                        for kind, days in found) or False
 
     @api.depends('employee_id', 'end_date')
     def _compute_name(self):

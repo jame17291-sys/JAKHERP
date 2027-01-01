@@ -34,6 +34,7 @@
           </group>
         </group>
         <p class="text-muted" invisible="state != 'draft'">Calculate shares fills the projects from the project-cost ledger of the period. With fixed percentages or equal shares, add the projects first. Each project is charged to a released WBS line: one budgeted for overhead or preliminaries when there is one.</p>
+        <div class="alert alert-warning" role="status" invisible="state != 'draft' or not unbudgeted_projects">These projects have no WBS line budgeted for overhead or preliminaries, so the cost would land on a line of work: <field name="unbudgeted_projects" class="d-inline" nolabel="1"/>. Choose another line below, or add a line for overhead to the project first.</div>
         <field name="line_ids" readonly="state != 'draft'">
           <list editable="bottom" create="1">
             <field name="project_id" options="{'no_create': True}"/>

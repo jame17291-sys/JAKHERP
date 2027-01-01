@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Construction Foundation',
-    'version': '20.0.2.40.0',
+    'version': '20.0.2.41.0',
     'category': 'Construction',
     'summary': 'Unified contracting ERP, typed WBS and cost codes, shared module navigation',
     'author': 'JAKH',
@@ -14,7 +14,7 @@
         'jakh_core/static/src/dashboard.js',
         'jakh_core/static/src/dashboard.xml',
         'jakh_core/static/src/theme.scss', 'jakh_core/static/src/home.js', 'jakh_core/static/src/home.xml', 'jakh_core/static/src/home.scss', 'jakh_core/static/src/guides.js', 'jakh_core/static/src/guides.xml', 'jakh_core/static/src/documentation.scss', 'jakh_core/static/src/approvals.js', 'jakh_core/static/src/approvals.xml', 'jakh_core/static/src/delegations.js', 'jakh_core/static/src/delegations.xml', 'jakh_core/static/src/journey.js', 'jakh_core/static/src/journey.xml',
-        'jakh_core/static/src/delete_guard.js',
+        'jakh_core/static/src/delete_guard.js', 'jakh_core/static/src/activity_menu.js',
     ],
         # R44: posted messages and attachments in the portal chatter follow the same delete rule.
         'portal.assets_chatter_helpers': ['jakh_core/static/src/delete_guard.js'],

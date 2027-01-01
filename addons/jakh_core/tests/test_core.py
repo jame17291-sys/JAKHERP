@@ -20,6 +20,31 @@ class TestJakhCore(TransactionCase):
             'project_id': cls.project.id, 'cost_code_id': cls.cost_code.id, 'budget_amount': 10000,
         })
 
+    def test_audit_entry_reads_in_words(self):
+        """An entry showed its stored codes and lists of numbers, with the reason buried among them."""
+        Event, company = self.env['jakh.audit.event'], self.env.company
+        quality = self.env.ref('jakh_core.group_quality')
+        event = Event._append(company, 'access.applied', self.technical, {
+            'reason': 'New on the site team', 'preset': 'quality_hse',
+            'before': {'groups': [], 'companies': [company.id], 'readonly': False, 'effective_groups': [1]},
+            'after': {'groups': [quality.id], 'companies': [company.id], 'readonly': True, 'effective_groups': [1, 2]}})
+        self.assertEqual((event.reason, event.record_name), ('New on the site team', self.technical.display_name))
+        self.assertEqual(event.story.splitlines(), ['Groups: nothing → %s' % quality.display_name, 'Readonly: nothing → Yes', 'Preset: quality_hse'])
+        change = Event._append(company, 'document.edited', self.wbs, {'changes': {'budget_amount': {'before': 1.5, 'after': 12000.0}}})
+        self.assertEqual(change.story, '%s: 1.50 → 12,000' % self.wbs._fields['budget_amount'].string)
+        # A record the reader may not open, or that is gone, keeps its number.
+        self.assertEqual(Event._jakh_names('jakh.wbs', [0]), ['0'])
+        self.assertFalse(Event._append(company, 'contract.active', self.wbs).story)
+
+    def test_an_address_names_its_emirate(self):
+        """The page a client sees said "DU" for Dubai."""
+        partner = self.env['res.partner'].create({
+            'name': 'Address test', 'street': 'Plot 7', 'city': 'Al Barsha', 'state_id': self.env.ref('base.state_ae_du').id,
+            'country_id': self.env.ref('base.ae').id})
+        self.assertEqual(partner._display_address().splitlines(), ['Plot 7', 'Al Barsha Dubai', 'United Arab Emirates'])
+        partner.city = 'Dubai'
+        self.assertEqual(partner._display_address().splitlines(), ['Plot 7', 'Dubai', 'United Arab Emirates'])
+
     def test_release_guard_and_audit_immutable(self):
         with self.assertRaises(AccessError):
             self.wbs.with_user(self.manager).write({'state': 'released'})

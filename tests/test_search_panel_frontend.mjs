@@ -201,6 +201,8 @@ const stripModule = (text) => text.replace(/^import[\s\S]*?;\n/gm, '').replace(/
 
 function loadSearchMenu() {
     const calls = [];
+    const mounted = [];
+    const page = { activeElement: null };
     class SearchModel {
         _createGroupOfSearchItems() {}
         _getRelativeFilterDomain(item, optionId) { return `native:${optionId}`; }
@@ -211,7 +213,7 @@ function loadSearchMenu() {
     class Component {}
     const DateTime = { DATE_MED: 'DATE_MED' };
     const context = vm.createContext({
-        Component, onMounted() {}, proxy: (v) => v, signal: { ref: () => () => null }, t: chain(), useProps: () => ({}),
+        Component, onMounted: (callback) => mounted.push(callback), document: page, proxy: (v) => v, signal: { ref: () => () => null }, t: chain(), useProps: () => ({}),
         hasTouch: () => false, Dialog: class Dialog {}, _t: sprintf, rpcBus: { trigger: (...a) => calls.push(['bus', ...a]) },
         MultiRecordSelector: class {}, condition: (path, operator, value) => ({ type: 'condition', path, operator, value }),
         connector: (value, children) => ({ type: 'connector', value, children }), domainFromTree: (t) => t,
@@ -219,10 +221,23 @@ function loadSearchMenu() {
         patch, CustomFavoriteItem: class CustomFavoriteItem {}, SearchBarMenu, SearchModel, luxon: { DateTime }, ...logic,
     });
     vm.runInContext(stripModule(read(branding, 'static/src/search_menu.js'))
-        + '\nglobalThis.exported = { LAST_12_MONTHS, jakhTwelveMonthsLabel, clearOtherDefaults, JakhSaveViewDialog };', context);
-    return { calls, SearchModel, SearchBarMenu, ...context.exported };
+        + '\nglobalThis.exported = { LAST_12_MONTHS, jakhTwelveMonthsLabel, clearOtherDefaults, JakhSaveViewDialog, JakhSearchMenuFind };', context);
+    return { calls, mounted, page, SearchModel, SearchBarMenu, ...context.exported };
 }
 const menu = loadSearchMenu();
+
+// Words typed after a click in a list's search box search its records: the panel that opens with the click does not take the
+// focus (fault found while filming, January 2027). Opened in any other way, "Find" is ready for typing.
+for (const [element, focused] of [[{ classList: { contains: (name) => name === 'o_searchview_input' } }, 0], [{ classList: { contains: () => false } }, 1], [null, 1]]) {
+    let count = 0;
+    const find = new menu.JakhSearchMenuFind();
+    Object.assign(find, { props: { value: '', onOpened() {} }, input: () => ({ focus: () => { count += 1; } }) });
+    menu.mounted.length = 0;
+    find.setup();
+    menu.page.activeElement = element;
+    menu.mounted.forEach((callback) => callback());
+    check(() => assert.equal(count, focused));
+}
 
 // A relative date filter gets "Last 12 months"; its domain uses the engine's relative dates (both field shapes).
 const model = new menu.SearchModel();

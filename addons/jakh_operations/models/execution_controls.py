@@ -94,7 +94,8 @@ class SubcontractServiceEntry(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        require_role(self.env, SERVICE_RECORDERS)
+        if not self.env.su:  # an accepted payment application writes its entries for the reviewer (jakh_portal)
+            require_role(self.env, SERVICE_RECORDERS)
         if (_has_server_defaults(self.env, self._server_fields)
                 or any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list)):
             raise AccessError(_('Service-entry workflow values are assigned by server actions.'))

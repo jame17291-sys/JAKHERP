@@ -36,3 +36,4 @@ from . import test_emiratisation
 from . import test_hiring
 from . import test_health_insurance
 from . import test_linked_counts
+from . import test_filming_faults

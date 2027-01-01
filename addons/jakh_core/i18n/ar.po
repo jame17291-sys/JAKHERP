@@ -3436,6 +3436,7 @@ msgstr "تمت المعاينة"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__record_ids
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_event__record_name
 msgid "Record"
 msgstr "السجل"
 
@@ -8569,6 +8570,7 @@ msgstr "؟ يرى مقدّم الطلب السبب الذي تكتبه."
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
 msgid "By"
 msgstr "بواسطة"
 
@@ -8579,11 +8581,13 @@ msgstr "الحدث"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
 msgid "Event code"
 msgstr "رمز الحدث"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
 msgid "Model"
 msgstr "النموذج"
 
@@ -8595,6 +8599,7 @@ msgstr "سبب الرفض"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
 msgid "Record number"
 msgstr "رقم السجل"
 
@@ -8605,6 +8610,7 @@ msgstr "نوع السجل"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
 msgid "When"
 msgstr "الوقت"
 
@@ -8680,3 +8686,37 @@ msgstr "لوحة معلوماتك الشخصية فارغة"
 #: code:addons/board/static/src/board_controller.xml:0
 msgid "in the extended search options."
 msgstr "في خيارات البحث الموسعة."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Search by document, project or person"
+msgstr "ابحث بالمستند أو المشروع أو الشخص"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Nothing here matches your search."
+msgstr "لا يوجد هنا ما يطابق بحثك."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_event__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
+msgid "Stored entry"
+msgstr "القيد المخزن"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_event__story
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
+msgid "What was recorded"
+msgstr "ما سُجل"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/foundation.py:0
+msgid "nothing"
+msgstr "لا شيء"

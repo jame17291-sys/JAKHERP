@@ -14,6 +14,7 @@ return is approved, each member of Finance who may approve the credit gets a to-
 import math
 from odoo import api, fields, models, Command, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.addons.jakh_assurance.models.documents import claim_photos
 from odoo.addons.jakh_core.workflow import has_server_defaults
 from .procurement import FINANCIAL, form_action, lock_records, refuse_read_only, require_role
 from .construction_dimensions import check_dimensions
@@ -544,7 +545,8 @@ class MaterialReturn(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin', 'jakh.audit.mixin']
     _check_company_auto = True
 
-    name = fields.Char(required=True, tracking=True)
+    name = fields.Char(string='Number', required=True, tracking=True, copy=False,
+                       default=lambda self: self.env['ir.sequence'].next_by_code('jakh.material.return'))
     issue_move_id = fields.Many2one('stock.move', required=True, check_company=True, ondelete='restrict')
     material_request_id = fields.Many2one(related='issue_move_id.jakh_material_request_id', store=True)
     project_id = fields.Many2one(related='material_request_id.project_id', store=True)
@@ -626,6 +628,7 @@ class MaterialReturn(models.Model):
                 raise ValidationError(_('A material return needs a finite positive quantity.'))
         records = super().create(values_list)
         records.project_id._jakh_assert_open()
+        claim_photos(records, 'evidence_attachment_ids')
         # Its creator set its value when it starts at assessed value or with a share or assessment of its own, given or
         # taken from the caller's defaults (plan M4). A return created at issue cost names nobody yet.
         records.filtered(lambda record: record.valuation == 'assessed' or record.assessment_note
@@ -642,6 +645,8 @@ class MaterialReturn(models.Model):
         if 'quantity' in values and not math.isfinite(float(values['quantity'] or 0)):
             raise ValidationError(_('A material return needs a finite positive quantity.'))
         result = super().write(values)
+        if 'evidence_attachment_ids' in values:
+            claim_photos(self, 'evidence_attachment_ids')
         if set(values) & set(ASSESSMENT):
             self._jakh_add_assessor()
         return result

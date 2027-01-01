@@ -65,7 +65,7 @@ from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools.misc import clean_context
 
-from odoo.addons.jakh_core.workflow import has_server_defaults
+from odoo.addons.jakh_core.workflow import has_server_defaults, local_moment
 from odoo.addons.jakh_operations.models.cost_control import TRACKING_CLASSES, BudgetExceeded
 from odoo.addons.jakh_operations.models.hire_terms import over_twelve_months
 from odoo.addons.jakh_operations.models.procurement import FINANCIAL, lock_records, require_role
@@ -154,9 +154,18 @@ class EquipmentRequest(models.Model):
     purchase_request_ids = fields.One2many('jakh.purchase.request', 'jakh_equipment_request_id', string='Requisitions',
                                            groups=REQUISITION_READERS)
     purchase_order_ids = fields.One2many('purchase.order', 'jakh_equipment_request_id', string='Company purchases', groups=FINANCIAL)
+    # The plant team raises requisitions but reads none of them (prices): they follow theirs by name and status.
+    purchase_progress = fields.Char(string='Requisitions and purchases', compute='_compute_purchase_progress', compute_sudo=True)
     transfer_ids = fields.One2many('jakh.equipment.transfer', 'request_id', string='Transfers', groups=TRANSFER_READERS)
 
     _server_fields = {'name', 'state', 'requested_by', 'submitted_by', 'submitted_at', 'approved_by', 'approved_at', 'fulfilled_at'}
+
+    @api.depends('purchase_request_ids.state', 'purchase_order_ids.state')
+    def _compute_purchase_progress(self):
+        for request in self:
+            request.purchase_progress = ', '.join(
+                '%s (%s)' % (row.display_name, dict(row._fields['state']._description_selection(row.env)).get(row.state, row.state))
+                for rows in (request.purchase_request_ids, request.purchase_order_ids) for row in rows) or False
 
     @api.depends('line_ids.estimated_cost', 'line_ids.source')
     def _compute_estimates(self):
@@ -1196,7 +1205,7 @@ class EquipmentRequestLine(models.Model):
         now = fields.Datetime.now()
         for line in self:
             stamp = Markup('<p><em>%s</em></p>') % self.env._('Available on %(moment)s, when %(user)s confirmed the source.',
-                                                               moment=fields.Datetime.to_string(now), user=self.env.user.name)
+                                                               moment=local_moment(line.company_id, now), user=self.env.user.name)
             summary, table = line._jakh_availability(True)
             super(EquipmentRequestLine, line.sudo()).write({
                 'sourced_by': self.env.user.id, 'sourced_at': now,

@@ -260,6 +260,42 @@ class TestStudioR44(TransactionCase):
         with self.assertRaises(ValidationError):
             api.save_draft(design['id'], api.browse(design['id']).version, bad)
 
+    def test_a_new_box_stands_where_the_preview_shows_it_on_every_form(self):
+        api = self.designs()
+        for model, (label, xmlid) in TARGETS.items():
+            design = api.create_design(model)
+            # The last named boxes of the page are those that a page with two columns moves.
+            for after in {design['original']['fields'][0]['name'], design['original']['fields'][-1]['name'],
+                          *(item['name'] for item in design['original']['fields'] if item['name'] == 'required_date')}:
+                with self.subTest(model=model, after=after), self.cr.savepoint() as savepoint:
+                    layout = json.loads(json.dumps(design['layout']))
+                    layout['tabs'][0]['sections'] = [{'id': 'section_after', 'label': 'Site', 'place': {'after': after},
+                                                      'fields': [{'id': 'field_gate', 'label': 'Gate', 'type': 'char', 'visibility': 'internal'}]}]
+                    saved = api.save_draft(design['id'], design['version'], layout)
+                    api.publish_design(design['id'], saved['version'], True)
+                    arch = self.env.ref(xmlid).with_context(lang='en_US')._get_combined_arch()
+                    gate = arch.xpath('//field[@name="x_jakh_d%d_field_gate"]' % design['id'])[0]
+                    self.assertEqual(gate.getprevious().get('name'), after)
+                    savepoint.rollback()
+
+    def test_a_site_engineer_fills_a_box_added_to_the_purchase_request(self):
+        """The box could be typed in, and saving was refused: the form lets site engineers change quantities only."""
+        api, design = self.publish('jakh.purchase.request', [{'id': 'field_gate', 'label': 'Gate', 'type': 'char', 'visibility': 'internal'}])
+        name = 'x_jakh_d%d_field_gate' % design['id']
+        engineer = self.env['res.users'].with_context(no_reset_password=True).create({
+            'name': 'Studio engineer', 'login': 'studio-r44-engineer',
+            'group_ids': [Command.set([self.env.ref('base.group_user').id, self.env.ref('jakh_core.group_technical').id])]})
+        project = self.env['project.project'].create({
+            'name': 'Studio project', 'company_id': self.env.company.id, 'privacy_visibility': 'employees'})
+        project.message_subscribe(engineer.partner_id.ids)
+        wbs = self.env['jakh.wbs'].create({'name': 'Studio works', 'code': 'ST-1', 'project_id': project.id})
+        request = self.env['jakh.purchase.request'].with_user(engineer).create({
+            'name': 'Studio request', 'project_id': project.id, 'wbs_id': wbs.id, 'material_plan_reference': 'Plan'})
+        request.write({name: 'Gate 4'})
+        self.assertEqual(request[name], 'Gate 4')
+        with self.assertRaises(AccessError):
+            request.write({name: 'Gate 5', 'wbs_id': wbs.id})
+
     def test_rename_hide_and_roles_keep_business_controls(self):
         api = self.designs()
         design = api.create_design('jakh.document')

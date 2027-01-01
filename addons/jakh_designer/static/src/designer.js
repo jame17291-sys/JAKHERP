@@ -201,6 +201,8 @@ export class JakhFormDesigner extends Component {
     accept(design) {
         this.state.design = design; this.state.dirty = false; this.state.scope = false;
         this.state.confirmExisting = false; this.state.confirmReplace = false; this.state.record = null;
+        // The record shown belonged to the previous version: back to the layout, or the page said there was no record.
+        if (this.state.preview === 'record') { this.state.preview = false; }
         this.state.tab = Math.min(this.state.tab, design.layout.tabs.length - 1);
     }
     async openDesign() {

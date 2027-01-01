@@ -18082,6 +18082,7 @@ msgstr "المطالبات"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__name
 msgid "Number"
 msgstr "الرقم"
 
@@ -32369,3 +32370,51 @@ msgstr ""
 #: code:addons/jakh_operations/models/retention_vat.py:0
 msgid "Retention held for a year: VAT can fall due"
 msgstr "محتجزات قائمة منذ سنة: قد تُستحق ضريبتها"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__unbudgeted_projects
+msgid "Projects without a line for overhead"
+msgstr "مشاريع بلا سطر للمصاريف العامة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation_line__wbs_unbudgeted
+msgid "No budget for overhead"
+msgstr "لا ميزانية للمصاريف العامة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_allocation_line__wbs_unbudgeted
+msgid "The WBS line has no budget for overhead or preliminaries: the cost lands on a line of work."
+msgstr "بند هيكل تجزئة العمل بلا ميزانية للمصاريف العامة أو الأعمال التمهيدية، فتُحمّل التكلفة على سطر من أعمال المشروع."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_search
+msgid "Draft or active"
+msgstr "مسودة أو سارية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_form
+msgid "These projects have no WBS line budgeted for overhead or preliminaries, so the cost would land on a line of work:"
+msgstr "ليس لهذه المشاريع بند في هيكل تجزئة العمل بميزانية للمصاريف العامة أو الأعمال التمهيدية، فستُحمّل التكلفة على سطر من أعمال المشروع:"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_form
+msgid ". Choose another line below, or add a line for overhead to the project first."
+msgstr ". اختر سطرًا آخر أدناه، أو أضف أولًا سطرًا للمصاريف العامة إلى المشروع."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
+msgid "Reference, project, WBS line or supplier"
+msgstr "المرجع أو المشروع أو بند هيكل تجزئة العمل أو المورد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/commercial.py:0
+#, python-format
+msgid "%(item)s: %(measured)s measured to date, %(limit)s in the contract."
+msgstr "%(item)s: المقيس حتى تاريخه %(measured)s، وفي العقد %(limit)s."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/commercial.py:0
+msgid "Correct the quantity, or get the contract quantity or the variation approved first."
+msgstr "صحّح الكمية، أو احصل أولًا على اعتماد كمية العقد أو أمر التغيير."

@@ -78,10 +78,29 @@ class CrmLead(models.Model):
         return self.write({'jakh_tender_status': 'submitted'})
 
     def action_jakh_tender_won(self):
-        return self.write({'jakh_tender_status': 'won'})
+        return self.action_set_won_rainbowman() if len(self) == 1 else self.action_set_won()
 
     def action_jakh_tender_lost(self):
-        return self.write({'jakh_tender_status': 'lost'})
+        """The same window as for any opportunity, which asks for the reason."""
+        return self.env['ir.actions.act_window']._for_xml_id('crm.crm_lead_lost_action') | {
+            'context': {'active_model': self._name, 'active_ids': self.ids, 'active_id': self[:1].id, 'default_lead_ids': self.ids}}
+
+    # One result for a tender. Until January 2027 "Won" and "Tender won" stood side by side and each changed only its own half:
+    # the tender register could say submitted for a job that the pipeline had won.
+    def action_set_won(self):
+        result = super().action_set_won()
+        self.filtered(lambda lead: lead.jakh_is_tender and lead.jakh_tender_status != 'won').write({'jakh_tender_status': 'won'})
+        return result
+
+    def action_restore(self):
+        result = super().action_restore()
+        self.filtered(lambda lead: lead.jakh_is_tender and lead.jakh_tender_status == 'lost').write({'jakh_tender_status': 'submitted'})
+        return result
+
+    def action_set_lost(self, **additional_values):
+        result = super().action_set_lost(**additional_values)
+        self.filtered(lambda lead: lead.jakh_is_tender and lead.jakh_tender_status not in ('lost', 'no_bid')).write({'jakh_tender_status': 'lost'})
+        return result
 
     @api.depends('jakh_bid_decision', 'jakh_tender_status', 'jakh_estimate_ids.state', 'jakh_estimate_ids.line_ids')
     def _compute_jakh_journey(self):
