@@ -8607,3 +8607,8 @@ msgstr "هذه الصفحة غير موجودة."
 #: model:res.groups,name:jakh_core.group_product_editor
 msgid "Add and change products"
 msgstr "إضافة المنتجات وتعديلها"
+
+#. module: jakh_core
+#: model:res.groups,name:jakh_core.group_service_recorder
+msgid "Record measured subcontract work"
+msgstr "تسجيل الأعمال المقيسة لمقاولي الباطن"

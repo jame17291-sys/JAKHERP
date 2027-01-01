@@ -420,6 +420,12 @@
      "اضغط زر التصحيح في السجل. ولا يُعدّل السجل المقبول أبدًا."
     ]
    ]
+  ],
+  "setup": [
+   [
+    "The project manager, the subcontract manager or a buyer records the work. A director or Finance accepts it.",
+    "يسجل العمل مدير المشروع أو مدير عقود الباطن أو المشتري. ويقبله المدير العام أو المالية."
+   ]
   ]
  },
  {
