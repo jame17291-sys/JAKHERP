@@ -1,0 +1,851 @@
+# Arabic translation of JAKH E-Invoicing.
+msgid ""
+msgstr ""
+"Project-Id-Version: JAKH ERP 2.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "\"%(line)s\" has a discount that cannot be sent."
+msgstr "\"%(line)s\" عليه خصم لا يمكن إرساله."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "\"%(line)s\" has no quantity or no price."
+msgstr "\"%(line)s\" بلا كمية أو بلا سعر."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "\"%(line)s\" is exempt from VAT but its tax names no exemption reason."
+msgstr "\"%(line)s\" معفى من ضريبة القيمة المضافة، لكن الضريبة المختارة لا تذكر سبب الإعفاء."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "\"%(line)s\" needs one VAT rate: 5%%, or 0%% with its tax category chosen on the tax."
+msgstr "\"%(line)s\" يحتاج نسبة ضريبة واحدة: 5%% أو 0%% مع اختيار فئة الضريبة في إعداد الضريبة."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "\"%(line)s\" takes money off the invoice. Minus lines are not sent."
+msgstr "\"%(line)s\" يخصم مبلغًا من الفاتورة. لا تُرسل البنود السالبة."
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,help:jakh_einvoice.field_res_partner__jakh_einvoice_tin
+msgid "10 digits. Only for a business without a VAT number: with one, its first 10 digits are used."
+msgstr "10 أرقام. للمنشأة التي ليس لها رقم ضريبي فقط، وإن وُجد تُستخدم أول 10 أرقام منه."
+
+#. module: jakh_einvoice
+#: model:ir.model.constraint,message:jakh_einvoice.constraint_jakh_einvoice_connection_one_company
+msgid "A company has one e-invoicing connection."
+msgstr "لكل شركة اتصال واحد للفوترة الإلكترونية."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/submission.py:0
+msgid "A record of what was sent cannot be deleted."
+msgstr "لا يمكن حذف سجل ما أُرسل."
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__delivery_status__delivered_confirmed
+msgid "Accepted by the customer's provider"
+msgstr "قبله مزوّد خدمة العميل"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_connection__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: jakh_einvoice
+#: model_terms:ir.ui.view,arch_db:jakh_einvoice.move_form
+#: model_terms:ir.ui.view,arch_db:jakh_einvoice.submission_list
+msgid "Asked for"
+msgstr "تاريخ الطلب"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__account_move__jakh_einvoice_state__check
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__state__check
+msgid "Being looked into"
+msgstr "قيد التحقق"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__authority_status__reporting
+msgid "Being reported"
+msgstr "قيد الإبلاغ"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__account_move__jakh_einvoice_state__sending
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__state__sending
+msgid "Being sent"
+msgstr "قيد الإرسال"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__res_partner__jakh_registration_type__cd
+msgid "Cabinet decision"
+msgstr "قرار مجلس الوزراء"
+
+#. module: jakh_einvoice
+#: model_terms:ir.ui.view,arch_db:jakh_einvoice.move_form
+msgid "Check with the provider"
+msgstr "تحقق لدى مزوّد الخدمة"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "Choose the reason for the credit note."
+msgstr "اختر سبب الإشعار الدائن."
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__res_partner__jakh_registration_type__cl
+msgid "Commercial or other licence"
+msgstr "رخصة تجارية أخرى"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_connection__company_id
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_secret__company_id
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_account_move__jakh_einvoice_connected
+msgid "Connected to an e-invoicing provider"
+msgstr "متصلة بمزوّد فوترة إلكترونية"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_account_move__jakh_einvoice_continuous
+msgid "Continuous supply"
+msgstr "توريد مستمر"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__kind__credit_note
+msgid "Credit note"
+msgstr "إشعار دائن"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__delivery_status__not_applicable
+msgid "Customer not on the network"
+msgstr "العميل غير مسجل في الشبكة"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "Customers outside the UAE are not supported yet."
+msgstr "العملاء خارج الإمارات غير مدعومين بعد."
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__delivery_status
+msgid "Delivery"
+msgstr "التسليم"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__kind
+msgid "Document"
+msgstr "المستند"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_account_move__jakh_einvoice_state
+#: model_terms:ir.ui.view,arch_db:jakh_einvoice.move_form
+msgid "E-invoice"
+msgstr "الفاتورة الإلكترونية"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_account_move__jakh_einvoice_ids
+msgid "E-invoice attempts"
+msgstr "محاولات إرسال الفاتورة الإلكترونية"
+
+#. module: jakh_einvoice
+#: model:ir.model,name:jakh_einvoice.model_jakh_einvoice_submission
+msgid "E-invoice sent to the provider"
+msgstr "فاتورة إلكترونية أُرسلت إلى مزوّد الخدمة"
+
+#. module: jakh_einvoice
+#: model:ir.actions.act_window,name:jakh_einvoice.action_submission
+#: model:ir.ui.menu,name:jakh_einvoice.menu_submission
+msgid "E-invoices sent"
+msgstr "الفواتير الإلكترونية المرسلة"
+
+#. module: jakh_einvoice
+#: model_terms:ir.ui.view,arch_db:jakh_einvoice.partner_form
+msgid "E-invoicing"
+msgstr "الفوترة الإلكترونية"
+
+#. module: jakh_einvoice
+#: model:ir.actions.act_window,name:jakh_einvoice.action_connection
+#: model:ir.model,name:jakh_einvoice.model_jakh_einvoice_connection
+#: model:ir.ui.menu,name:jakh_einvoice.menu_connection
+msgid "E-invoicing connection"
+msgstr "اتصال الفوترة الإلكترونية"
+
+#. module: jakh_einvoice
+#: model:ir.model,name:jakh_einvoice.model_jakh_einvoice_secret
+msgid "E-invoicing provider key"
+msgstr "مفتاح مزوّد الفوترة الإلكترونية"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__res_partner__jakh_registration_type__eid
+msgid "Emirates ID"
+msgstr "الهوية الإماراتية"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "Enter the country that issued the customer's passport."
+msgstr "أدخل الدولة التي أصدرت جواز سفر العميل."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "Enter the customer's VAT number, tax identification number or licence."
+msgstr "أدخل الرقم الضريبي للعميل أو رقم التعريف الضريبي أو الرخصة."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "Enter who issued the customer's trade licence."
+msgstr "أدخل الجهة التي أصدرت الرخصة التجارية للعميل."
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__body_fingerprint
+msgid "Fingerprint"
+msgstr "البصمة الرقمية"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__account_move__jakh_einvoice_reason__dl8_61_1_d
+msgid "Goods or services were returned"
+msgstr "أُعيدت سلع أو خدمات"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_connection__grant_id
+msgid "Grant ID"
+msgstr "معرّف الإذن"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__move_id
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__kind__invoice
+msgid "Invoice"
+msgstr "الفاتورة"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "Invoices made from payment certificates, advances and retention releases wait until the accountant confirms how retention is shown."
+msgstr "الفواتير الصادرة من شهادات الدفع والدفعات المقدمة والإفراج عن المحتجزات تنتظر حتى يؤكد المحاسب طريقة إظهار المحتجزات."
+
+#. module: jakh_einvoice
+#: model_terms:ir.ui.view,arch_db:jakh_einvoice.connection_form
+msgid "Invoices stop being sent until a new key is saved. Remove the key?"
+msgstr "سيتوقف إرسال الفواتير حتى يُحفظ مفتاح جديد. هل تريد إزالة المفتاح؟"
+
+#. module: jakh_einvoice
+#: model:ir.module.module,shortdesc:base.module_jakh_einvoice
+msgid "JAKH E-Invoicing"
+msgstr "الفوترة الإلكترونية من JAKH"
+
+#. module: jakh_einvoice
+#: model:ir.actions.server,name:jakh_einvoice.cron_follow_ir_actions_server
+msgid "JAKH E-Invoicing: follow what was sent"
+msgstr "الفوترة الإلكترونية من JAKH: متابعة ما أُرسل"
+
+#. module: jakh_einvoice
+#: model:ir.actions.server,name:jakh_einvoice.cron_send_ir_actions_server
+msgid "JAKH E-Invoicing: send"
+msgstr "الفوترة الإلكترونية من JAKH: الإرسال"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__source_id
+msgid "JAKH reference"
+msgstr "مرجع JAKH"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/connection.py:0
+msgid "Kept in a file on the server."
+msgstr "محفوظ في ملف على الخادم."
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_connection__key_state
+msgid "Key"
+msgstr "المفتاح"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__saved_at
+msgid "Last looked at"
+msgstr "آخر متابعة"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_res_partner__jakh_registration_type
+msgid "Legal registration"
+msgstr "التسجيل القانوني"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_res_partner__jakh_registration_authority
+msgid "Licence issued by"
+msgstr "جهة إصدار الرخصة"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "Line %(line)s has no description."
+msgstr "البند %(line)s بلا وصف."
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__authority_status__unresolved
+msgid "Needs the provider"
+msgstr "يحتاج إلى مزوّد الخدمة"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_connection__key_entry
+msgid "New key"
+msgstr "مفتاح جديد"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__next_try
+msgid "Next try"
+msgstr "المحاولة التالية"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/connection.py:0
+msgid "No key saved."
+msgstr "لا يوجد مفتاح محفوظ."
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__delivery_status__attention_required
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__delivery_status__failed
+msgid "Not delivered"
+msgstr "لم تُسلَّم"
+
+#. module: jakh_einvoice
+#: model_terms:ir.ui.view,arch_db:jakh_einvoice.submission_search
+msgid "Not finished"
+msgstr "غير مكتملة"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__authority_status__not_reported
+msgid "Not reported"
+msgstr "لم يُبلَّغ عنها"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__account_move__jakh_einvoice_state__none
+msgid "Not sent"
+msgstr "لم تُرسل"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__number
+msgid "Number"
+msgstr "الرقم"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__delivery_status__queued
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__delivery_status__sending
+msgid "On its way"
+msgstr "في الطريق"
+
+#. module: jakh_einvoice
+#: model:ir.model.constraint,message:jakh_einvoice.constraint_jakh_einvoice_secret_one_company
+msgid "One key per company."
+msgstr "مفتاح واحد لكل شركة."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "Only a posted customer invoice or credit note can be sent as an e-invoice."
+msgstr "لا تُرسل كفاتورة إلكترونية إلا فاتورة عميل أو إشعار دائن مرحّل."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/connection.py:0
+msgid "Only a system administrator can manage the e-invoicing key."
+msgstr "لا يدير مفتاح الفوترة الإلكترونية إلا مسؤول النظام."
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__delivery_status__forwarded
+msgid "Passed on to the customer"
+msgstr "مُررت إلى العميل"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__res_partner__jakh_registration_type__pas
+msgid "Passport"
+msgstr "جواز سفر"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_res_partner__jakh_registration_country_id
+msgid "Passport issued by"
+msgstr "دولة إصدار الجواز"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_connection__provider
+msgid "Provider"
+msgstr "مزوّد الخدمة"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__document_id
+msgid "Provider reference"
+msgstr "مرجع مزوّد الخدمة"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__message
+msgid "Provider's answer"
+msgstr "رد مزوّد الخدمة"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__delivery_status__received_by_ap
+msgid "Reached the customer's provider"
+msgstr "وصلت إلى مزوّد خدمة العميل"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_account_move__jakh_einvoice_reason
+msgid "Reason for the credit note"
+msgstr "سبب الإشعار الدائن"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__account_move__jakh_einvoice_state__refused
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__state__refused
+#: model_terms:ir.ui.view,arch_db:jakh_einvoice.submission_search
+msgid "Refused"
+msgstr "مرفوضة"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_res_partner__jakh_registration_number
+msgid "Registration number"
+msgstr "رقم التسجيل"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__authority_status__rejected
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__delivery_status__rejected
+msgid "Rejected by the customer's provider"
+msgstr "رفضها مزوّد خدمة العميل"
+
+#. module: jakh_einvoice
+#: model_terms:ir.ui.view,arch_db:jakh_einvoice.connection_form
+msgid "Remove key"
+msgstr "إزالة المفتاح"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__authority_status__reported
+msgid "Reported"
+msgstr "تم الإبلاغ"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "Sales to private individuals are not sent as e-invoices. If the customer is a business, mark it as a company."
+msgstr "لا تُرسل المبيعات للأفراد كفواتير إلكترونية. إذا كان العميل منشأة فحدده كشركة."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/connection.py:0
+msgid "Saved."
+msgstr "محفوظ."
+
+#. module: jakh_einvoice
+#: model_terms:ir.ui.view,arch_db:jakh_einvoice.move_form
+msgid "Send to the test system"
+msgstr "إرسال إلى النظام التجريبي"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__send_key
+msgid "Sending key"
+msgstr "مفتاح الإرسال"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__delivery_status__sent
+msgid "Sent to the customer's provider"
+msgstr "أُرسلت إلى مزوّد خدمة العميل"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,help:jakh_einvoice.field_jakh_einvoice_connection__taxpayer_id
+msgid "Shown by the provider once the company is connected. Starts with txpay_"
+msgstr "يظهر لدى مزوّد الخدمة بعد ربط الشركة. يبدأ بـ txpay_"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/submission.py:0
+msgid "Something went wrong in JAKH. It tries again by itself."
+msgstr "حدث خطأ في JAKH، وستُعاد المحاولة تلقائيًا."
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,help:jakh_einvoice.field_jakh_einvoice_connection__grant_id
+msgid "Starts with tgr_"
+msgstr "يبدأ بـ tgr_"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__state
+msgid "Status"
+msgstr "الحالة"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_connection__mode
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__mode
+msgid "System"
+msgstr "النظام"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__account_move__jakh_einvoice_state__accepted
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__state__accepted
+msgid "Taken by the provider"
+msgstr "استلمها مزوّد الخدمة"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__accepted_at
+msgid "Taken on"
+msgstr "تاريخ الاستلام"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__authority_status
+msgid "Tax authority"
+msgstr "الهيئة الضريبية"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__account_move__jakh_einvoice_reason__dl8_61_1_e
+msgid "Tax was charged by mistake"
+msgstr "احتُسبت الضريبة بالخطأ"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_connection__taxpayer_id
+msgid "Taxpayer ID"
+msgstr "معرّف دافع الضريبة"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_connection__mode__test
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__mode__test
+msgid "Test system"
+msgstr "النظام التجريبي"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__account_move__jakh_einvoice_reason__dl8_61_1_c
+msgid "The agreed price changed"
+msgstr "تغيّر السعر المتفق عليه"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/submission.py:0
+msgid "The company took back JAKH's permission at the provider."
+msgstr "سحبت الشركة إذن JAKH لدى مزوّد الخدمة."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The connection is not complete. Ask your system administrator to check its key and taxpayer ID."
+msgstr "الاتصال غير مكتمل. اطلب من مسؤول النظام التحقق من المفتاح ومعرّف دافع الضريبة."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/submission.py:0
+msgid "The connection is not complete: check its key and taxpayer ID."
+msgstr "الاتصال غير مكتمل: تحقق من المفتاح ومعرّف دافع الضريبة."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The credit note is not linked to the invoice it corrects."
+msgstr "الإشعار الدائن غير مرتبط بالفاتورة التي يصححها."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The customer has no city."
+msgstr "لا توجد مدينة للعميل."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The customer has no emirate."
+msgstr "لا توجد إمارة للعميل."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The customer has no name."
+msgstr "لا يوجد اسم للعميل."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The customer has no street."
+msgstr "لا يوجد شارع للعميل."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The customer's VAT number is not a 15-digit UAE number."
+msgstr "الرقم الضريبي للعميل ليس رقمًا إماراتيًا من 15 رقمًا."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The customer's tax identification number is not 10 digits starting with 1."
+msgstr "رقم التعريف الضريبي للعميل ليس 10 أرقام تبدأ بالرقم 1."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The due date is missing."
+msgstr "تاريخ الاستحقاق غير موجود."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/connection.py:0
+msgid "The e-invoicing key is kept in a file on the server. Change it there."
+msgstr "مفتاح الفوترة الإلكترونية محفوظ في ملف على الخادم. غيّره هناك."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The exchange rate to AED is missing."
+msgstr "سعر الصرف إلى الدرهم غير موجود."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The invoice date is missing."
+msgstr "تاريخ الفاتورة غير موجود."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The invoice has more than 1,000 lines."
+msgstr "في الفاتورة أكثر من 1,000 بند."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The invoice has no lines."
+msgstr "الفاتورة بلا بنود."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The invoice has no reference of its own."
+msgstr "ليس للفاتورة مرجع خاص بها."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The invoice number is missing or longer than 64 characters."
+msgstr "رقم الفاتورة غير موجود أو أطول من 64 حرفًا."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/connection.py:0
+msgid "The key file on the server cannot be read."
+msgstr "تعذرت قراءة ملف المفتاح على الخادم."
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__account_move__jakh_einvoice_reason__dl8_61_1_b
+msgid "The nature of the supply changed its tax treatment"
+msgstr "تغيّرت طبيعة التوريد فتغيّرت معاملته الضريبية"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/submission.py:0
+msgid "The provider already has a document with this number."
+msgstr "لدى مزوّد الخدمة مستند بهذا الرقم."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/submission.py:0
+msgid "The provider asks for a paid plan."
+msgstr "يطلب مزوّد الخدمة باقة مدفوعة."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/submission.py:0
+msgid "The provider did not accept the connection. Check the key, its permissions and the company's details there."
+msgstr "لم يقبل مزوّد الخدمة الاتصال. تحقق من المفتاح وصلاحياته ومن بيانات الشركة لديه."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The provider did not answer the check (%(code)s). Try again later."
+msgstr "لم يرد مزوّد الخدمة على التحقق (%(code)s). حاول لاحقًا."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/submission.py:0
+msgid "The provider did not answer. JAKH tries again by itself."
+msgstr "لم يرد مزوّد الخدمة. سيعيد JAKH المحاولة تلقائيًا."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/submission.py:0
+msgid "The provider does not have it, so JAKH sends it again."
+msgstr "ليست لدى مزوّد الخدمة، لذلك يرسلها JAKH مرة أخرى."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The provider found something to correct:"
+msgstr "وجد مزوّد الخدمة ما يحتاج إلى تصحيح:"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/submission.py:0
+msgid "The provider is busy or not ready. JAKH tries again by itself."
+msgstr "مزوّد الخدمة مشغول أو غير جاهز. سيعيد JAKH المحاولة تلقائيًا."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/submission.py:0
+msgid "The provider may already have it. JAKH is looking."
+msgstr "قد تكون لدى مزوّد الخدمة بالفعل. يتحقق JAKH من ذلك."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/submission.py:0
+msgid "The provider refused it (%(code)s)."
+msgstr "رفضها مزوّد الخدمة (%(code)s)."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The provider's test system accepts this invoice. Nothing was sent."
+msgstr "يقبل النظام التجريبي لمزوّد الخدمة هذه الفاتورة. لم يُرسل شيء."
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__account_move__jakh_einvoice_reason__dl8_61_1_a
+msgid "The supply was cancelled"
+msgstr "أُلغي التوريد"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "The totals worked out line by line differ from the posted ones. Ask Finance to check the VAT rounding."
+msgstr "الإجماليات المحسوبة بندًا بندًا تختلف عن المرحّلة. اطلب من المالية مراجعة تقريب الضريبة."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "This company is not connected to an e-invoicing provider."
+msgstr "هذه الشركة غير متصلة بمزوّد فوترة إلكترونية."
+
+#. module: jakh_einvoice
+#: model_terms:ir.ui.view,arch_db:jakh_einvoice.connection_form
+msgid "This connects to the provider's test system. Nothing reaches a customer or the tax authority."
+msgstr "هذا اتصال بالنظام التجريبي لمزوّد الخدمة. لا يصل شيء إلى عميل أو إلى الهيئة الضريبية."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "This invoice cannot be sent yet:"
+msgstr "لا يمكن إرسال هذه الفاتورة بعد:"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+#: model:ir.model.constraint,message:jakh_einvoice.constraint_jakh_einvoice_submission_one_open
+msgid "This invoice is already sent or waiting to be sent."
+msgstr "أُرسلت هذه الفاتورة أو هي في انتظار الإرسال."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/connection.py:0
+msgid "This is a live key. JAKH connects to the test system only for now."
+msgstr "هذا مفتاح للنظام الفعلي. يتصل JAKH حاليًا بالنظام التجريبي فقط."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/connection.py:0
+msgid "This is not a test key. Copy the one that starts with pk_test_."
+msgstr "هذا ليس مفتاحًا تجريبيًا. انسخ المفتاح الذي يبدأ بـ pk_test_."
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__res_partner__jakh_registration_type__tl
+msgid "Trade licence"
+msgstr "رخصة تجارية"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__attempts
+msgid "Tries"
+msgstr "المحاولات"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__delivery_status__retrying
+msgid "Trying again"
+msgstr "تُعاد المحاولة"
+
+#. module: jakh_einvoice
+#: model:ir.module.module,summary:base.module_jakh_einvoice
+msgid "UAE e-invoices through an accredited provider: checks a posted invoice, sends it once and shows what became of it. Connects to the provider's test system only"
+msgstr "الفواتير الإلكترونية في الإمارات عبر مزوّد معتمد: يتحقق من الفاتورة المرحّلة ويرسلها مرة واحدة ويعرض ما آلت إليه. يتصل بالنظام التجريبي لمزوّد الخدمة فقط"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_res_partner__jakh_einvoice_tin
+msgid "UAE tax identification number (TIN)"
+msgstr "رقم التعريف الضريبي في الإمارات (TIN)"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_secret__value
+msgid "Value"
+msgstr "القيمة"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_connection__provider__wafeq
+msgid "Wafeq"
+msgstr "Wafeq"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__account_move__jakh_einvoice_state__ready
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__state__ready
+msgid "Waiting to be sent"
+msgstr "في انتظار الإرسال"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__explanation
+msgid "What it means"
+msgstr "المعنى"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,field_description:jakh_einvoice.field_jakh_einvoice_submission__body
+msgid "What was sent"
+msgstr "ما أُرسل"
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/submission.py:0
+msgid "What was sent cannot be changed."
+msgstr "لا يمكن تغيير ما أُرسل."
+
+#. module: jakh_einvoice
+#: model:ir.model.fields.selection,name:jakh_einvoice.selection__jakh_einvoice_submission__authority_status__withdrawn
+msgid "Withdrawn"
+msgstr "مسحوب"
+
+#. module: jakh_einvoice
+#: model:ir.model.fields,help:jakh_einvoice.field_account_move__jakh_einvoice_continuous
+msgid "Work supplied over a period and invoiced in stages under one contract."
+msgstr "أعمال تُنفذ على مدى فترة وتُفوتر على مراحل بموجب عقد واحد."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/account_move.py:0
+msgid "Your company needs its 15-digit UAE VAT number."
+msgstr "تحتاج شركتك إلى رقمها الضريبي الإماراتي المكوّن من 15 رقمًا."
+
+#. module: jakh_einvoice
+#: model_terms:ir.ui.view,arch_db:jakh_einvoice.connection_form
+msgid "pk_test_"
+msgstr "pk_test_"
+
+#. module: jakh_einvoice
+#: model_terms:ir.ui.view,arch_db:jakh_einvoice.connection_form
+msgid "tgr_"
+msgstr "tgr_"
+
+#. module: jakh_einvoice
+#: model_terms:ir.ui.view,arch_db:jakh_einvoice.connection_form
+msgid "txpay_"
+msgstr "txpay_"

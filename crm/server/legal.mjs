@@ -85,7 +85,7 @@ export const AGREEMENT_V1 = `This Subscription Agreement (the "Agreement") is be
 
 11. Warranties
 11.1 Each party warrants that it has the authority to enter into this Agreement.
-11.2 JAKH warrants that it provides the Service with reasonable skill and care. If it does not, JAKH will correct it within a reasonable time or, if it cannot, the Customer may end the affected Order and receive a refund of fees prepaid for the period after it ends.
+11.2 JAKH warrants that it provides the Service with reasonable skill and care. If it does not, JAKH will correct it within a reasonable time or, if it cannot, the Customer may end the affected Order.
 11.3 Except as this Agreement states, and to the extent the law allows, the Service is provided without other warranties. JAKH does not warrant that the Service will be uninterrupted or error-free, or that it meets requirements not agreed in an Order, including country-specific tax, e-invoicing, payroll or other regulatory requirements.
 
 12. Limitation of liability
@@ -97,8 +97,7 @@ export const AGREEMENT_V1 = `This Subscription Agreement (the "Agreement") is be
 13.1 This Agreement applies from the date the Customer first accepts an Order and continues while any Order is in force.
 13.2 Each Order runs for its Subscription Term and then renews for a further term of the same length, unless either party gives written notice of non-renewal at least {notice_days} days before the end of the current term. Notice may be given through the customer portal or by email.
 13.3 Either party may end an Order by written notice if the other materially breaches this Agreement and does not remedy the breach within 30 days of being told of it, or if the other becomes insolvent or enters liquidation or a similar procedure.
-13.4 Fees paid are not refundable, except as sections 11.2 and 13.5 state.
-13.5 If the Customer ends an Order under section 13.3, JAKH refunds fees prepaid for the period after it ends.
+13.4 Fees paid are not refundable.
 
 14. Exit: Customer Data after an Order ends
 14.1 Before an Order ends, the Customer may export its records from the Service in the formats the Service provides, such as CSV or Excel.

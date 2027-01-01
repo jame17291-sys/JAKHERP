@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="connection_list" model="ir.ui.view"><field name="name">jakh.einvoice.connection.list</field><field name="model">jakh.einvoice.connection</field>
+    <field name="arch" type="xml">
+      <list><field name="company_id"/><field name="provider"/><field name="mode"/><field name="key_state"/></list>
+    </field></record>
+  <record id="connection_form" model="ir.ui.view"><field name="name">jakh.einvoice.connection.form</field><field name="model">jakh.einvoice.connection</field>
+    <field name="arch" type="xml">
+      <form>
+        <header><button name="action_remove_key" type="object" string="Remove key" groups="base.group_system"
+                        confirm="Invoices stop being sent until a new key is saved. Remove the key?"/></header>
+        <sheet>
+          <div class="alert alert-info" role="status">This connects to the provider's test system. Nothing reaches a customer or the tax authority.</div>
+          <group>
+            <group><field name="company_id" options="{'no_create': True}"/><field name="provider"/><field name="mode"/><field name="active" invisible="1"/></group>
+            <group><field name="taxpayer_id" placeholder="txpay_"/><field name="grant_id" placeholder="tgr_"/>
+              <field name="key_state"/><field name="key_entry" password="True" placeholder="pk_test_" autocomplete="new-password" groups="base.group_system"/></group>
+          </group>
+        </sheet>
+      </form>
+    </field></record>
+  <record id="action_connection" model="ir.actions.act_window"><field name="name">E-invoicing connection</field>
+    <field name="res_model">jakh.einvoice.connection</field><field name="view_mode">list,form</field></record>
+  <menuitem id="menu_connection" name="E-invoicing connection" parent="jakh_core.menu_administration" action="action_connection" sequence="33" groups="base.group_system"/>
+</odoo>
