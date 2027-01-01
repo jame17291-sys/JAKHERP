@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STANDALONE = (
     'addons/jakh_estimate/tests/test_costing_standalone.py',
     'addons/jakh_operations/tests/test_services.py',
+    'addons/jakh_einvoice/tests/test_lib_standalone.py',
 )
 
 

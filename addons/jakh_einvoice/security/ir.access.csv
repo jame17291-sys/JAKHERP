@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+connection_company,E-invoicing connection company rule,jakh.einvoice.connection,,crud,"[('company_id', 'in', company_ids)]"
+connection_admin,E-invoicing connection for administrators,jakh.einvoice.connection,base.group_system,crud,
+connection_finance,E-invoicing connection for Finance,jakh.einvoice.connection,jakh_core.group_finance,r,
+submission_company,E-invoice attempt company rule,jakh.einvoice.submission,,crud,"[('company_id', 'in', company_ids)]"
+submission_finance,E-invoice attempts for Finance,jakh.einvoice.submission,jakh_core.group_finance,r,
+submission_auditor,E-invoice attempts for auditors,jakh.einvoice.submission,jakh_core.group_auditor,r,
+submission_admin,E-invoice attempts for administrators,jakh.einvoice.submission,base.group_system,r,
