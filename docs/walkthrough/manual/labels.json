@@ -4230,7 +4230,7 @@
   },
   "budget-cost-types-1": {
    "css:.o_group_header": "Al Qudra School Fit-out 12 records 12.000000 6,930,000.00 AED",
-   "column:amount": "الموازنة",
+   "column:amount": "الميزانية",
    "css:.o_search_panel": "المشروع الكل Al Qudra School Fit-out 12 Crescent Tower - measured labour and handover support 2 Crescent Tower — 20-floor glazing walkthrough 2 Harbour Logistics Warehouse 16 Marina Gate Residences G+4 16 Oasis Mall Retail Fit-out (completed) 8 Palm Crest Villas — 24 villas 16 نوع التكلفة المواد 19 العمالة 19 المعدات 17 مقاولة من الباطن 17",
    "view:pivot": "محور"
   },
@@ -4457,7 +4457,7 @@
    "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a": "جهات الاتصال"
   },
   "contract-admin-home-1": {
-   "css:.jakh-area-card .jakh-area-title": "طلبات الاستفسار (RFI)",
+   "css:.jakh-area-card .jakh-area-title": "طلبات الاستيضاح (RFI)",
    "css:.jakh-area-card li button": "طلبات اعتماد المواد (MAR)"
   },
   "contract-templates-1": {
@@ -7624,7 +7624,7 @@
   "wbs-budgets-2": {
    "field:code": "رمز",
    "field:project_id": "المشروع",
-   "field:budget_amount": "مبلغ الموازنة",
+   "field:budget_amount": "مبلغ الميزانية",
    "tab:budget_breakdown": "تفصيل الميزانية",
    "button:action_release": "اعتماد هيكل تجزئة العمل"
   },

@@ -10913,7 +10913,7 @@
 ],
 "jakh.project.onboarding.action_step_mobilise": [
 "Opens the mobilisation plan, or starts a new one.",
-"يفتح خطة التجهيز، أو يبدأ خطة جديدة."
+"يفتح خطة التعبئة والحشد، أو يبدأ خطة جديدة."
 ],
 "jakh.project.onboarding.action_step_project": [
 "Opens the estimate of a won tender, or creates the project of a direct award.",
@@ -10973,7 +10973,7 @@
 ],
 "jakh.project.onboarding.step_mobilise": [
 "Done when the mobilisation plan is approved and its first tasks are done.",
-"تكتمل عند اعتماد خطة التجهيز وإنجاز مهامها الأولى."
+"تكتمل عند اعتماد خطة التعبئة والحشد وإنجاز مهامها الأولى."
 ],
 "jakh.project.onboarding.step_mobilise_note": [
 "The plan and its state.",

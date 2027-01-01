@@ -2,7 +2,7 @@
 skipped Finance, the budget stop ignored subcontracts, and a UAE customer without an emirate was quoted no VAT."""
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
 
@@ -214,6 +214,57 @@ class TestHomeVat(TransactionCase):
                 'invoice_line_ids': [Command.create({'product_id': product.id, 'quantity': 1, 'price_unit': 1000})]})
             self.assertEqual(bill.amount_tax, 50)
 
+    def bill(self, company, supplier, taxes):
+        return self.env['account.move'].with_company(company).with_context(allowed_company_ids=company.ids).create({
+            'move_type': 'in_invoice', 'partner_id': supplier.id, 'company_id': company.id, 'invoice_date': fields.Date.today(),
+            'invoice_line_ids': [Command.create({'name': 'Skip hire', 'quantity': 1, 'price_unit': 1000, 'tax_ids': [Command.set(taxes.ids)]})]})
+
+    def test_a_supplier_who_is_not_registered_charges_no_vat(self):
+        company = self.company('du')
+        supplier = self.env['res.partner'].create({
+            'name': 'Small transport', 'country_id': self.env.ref('base.ae').id, 'state_id': self.env.ref('base.state_ae_sh').id})
+        product = self.env['product.product'].with_company(company).create({
+            'name': 'Transport', 'type': 'service', 'company_id': company.id,
+            'supplier_taxes_id': [Command.set(company.account_purchase_tax_id.ids)]})
+        def order():
+            with Form(self.env['purchase.order'].with_company(company).with_context(allowed_company_ids=company.ids)) as form:
+                form.partner_id = supplier
+                with form.order_line.new() as line:
+                    line.product_id = product
+                    line.price_unit = 1000
+            return form.save()
+        self.assertEqual(order().amount_tax, 50)
+        bill = self.bill(company, supplier, company.account_purchase_tax_id)
+        self.assertTrue(bill.jakh_trn_missing, 'Nobody can claim VAT back without the number of the supplier')
+        supplier.vat = '100354632100003'
+        self.assertFalse(bill.jakh_trn_missing)
+        supplier.write({'vat': False, 'jakh_not_vat_registered': True})
+        self.assertEqual(order().amount_tax, 0)
+        later = self.env['account.move'].with_company(company).with_context(allowed_company_ids=company.ids).create({
+            'move_type': 'in_invoice', 'partner_id': supplier.id, 'company_id': company.id, 'invoice_date': fields.Date.today(),
+            'invoice_line_ids': [Command.create({'product_id': product.id, 'quantity': 1, 'price_unit': 1000})]})
+        self.assertEqual(later.amount_tax, 0)
+        self.assertFalse(later.jakh_trn_missing)
+        # What we sell to them is taxed as before.
+        quotation = self.env['sale.order'].with_company(company).with_context(allowed_company_ids=company.ids).create({
+            'partner_id': supplier.id, 'company_id': company.id,
+            'order_line': [Command.create({'product_id': product.id, 'product_uom_qty': 1, 'price_unit': 100,
+                                           'tax_ids': [Command.set(company.account_sale_tax_id.ids)]})]})
+        self.assertEqual(quotation.amount_tax, 5)
+
+    def test_a_reverse_charge_inside_the_uae_stays(self):
+        company = self.company('du')
+        reverse = self.env['account.chart.template'].with_company(company).ref('uae_purchase_tax_reverse_charge')
+        positions = self.env['account.fiscal.position'].search([('company_id', '=', company.id), ('country_id.code', '=', 'AE')])
+        self.assertEqual(len(positions), 9)
+        for position in positions:
+            self.assertEqual(position.map_tax(reverse), reverse)
+            self.assertNotIn(reverse, position.map_tax(company.account_purchase_tax_id), 'Only where somebody chose it')
+        supplier = self.env['res.partner'].create({'name': 'Scrap dealer', 'country_id': self.env.ref('base.ae').id})
+        bill = self.bill(company, supplier, reverse)
+        self.assertEqual((bill.invoice_line_ids.tax_ids, bill.amount_tax), (reverse, 0))
+        self.assertFalse(bill.jakh_trn_missing)
+
     def test_zero_rated_sale_keeps_its_mark(self):
         company = self.company('du')
         zero = self.env['account.chart.template'].with_company(company).ref('uae_sale_tax_0')
@@ -224,7 +275,7 @@ class TestHomeVat(TransactionCase):
     def test_an_existing_company_is_corrected_once(self):
         company = self.company('du')
         general = self.env['account.fiscal.position'].search(
-            [('company_id', '=', company.id), ('country_id.code', '=', 'AE'), ('state_ids', '=', False)])
+            [('company_id', '=', company.id), ('country_id.code', '=', 'AE'), ('state_ids', '=', False), ('jakh_unregistered', '=', False)])
         home = company.account_sale_tax_id
         general.tax_ids -= home
         self.assertEqual(self.quotation(company).amount_tax, 0, 'The fault')

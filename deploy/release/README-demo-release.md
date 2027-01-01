@@ -91,7 +91,10 @@ After the upgrade checks, the tool adds the sample records of screens that are n
 release to the upgraded copy: `scripts/demo_workshop.py` for quality and the workshop,
 `scripts/demo_people_and_contracts.py` for people, payroll, letters and control, `scripts/demo_order_closing.py`,
 `scripts/demo_planning.py` for the planning board and the material plan, and `scripts/demo_corrections.py`, which puts
-wrong sample data right. Each runs in a container
+wrong sample data right. The last one, `scripts/demo_test_fixes_20261218.py`, tidies the demonstration as the owner decided on
+18 December 2026: it archives the accounts and records left over from tests and training, opens the administrator in the
+demonstration company, marks the sample tax number and sets approval rules by amount. It is the only step that may change
+accounts, and only in these two ways (`ACCOUNT_CHANGES` in `demo_release.py`). Each runs in a container
 without a network, as the platform owner, and a second container then reads its examples back.
 
 Samples never hold up a release. When a script fails, when an earlier invoice, account, sign-in, company

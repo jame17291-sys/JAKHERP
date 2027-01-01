@@ -32418,3 +32418,57 @@ msgstr "%(item)s: المقيس حتى تاريخه %(measured)s، وفي الع�
 #: code:addons/jakh_operations/models/commercial.py:0
 msgid "Correct the quantity, or get the contract quantity or the variation approved first."
 msgstr "صحّح الكمية، أو احصل أولًا على اعتماد كمية العقد أو أمر التغيير."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/home_vat.py:0
+msgid "UAE supplier not registered for VAT"
+msgstr "مورد في الإمارات غير مسجل في ضريبة القيمة المضافة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_account_fiscal_position__jakh_unregistered
+msgid "For suppliers not registered for VAT"
+msgstr "للموردين غير المسجلين في ضريبة القيمة المضافة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_res_partner__jakh_not_vat_registered
+#: model:ir.model.fields,field_description:jakh_operations.field_res_users__jakh_not_vat_registered
+msgid "Not registered for VAT"
+msgstr "غير مسجل في ضريبة القيمة المضافة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_res_partner__jakh_not_vat_registered
+#: model:ir.model.fields,help:jakh_operations.field_res_users__jakh_not_vat_registered
+msgid ""
+"Tick it for a supplier in the UAE without a tax registration number. Their "
+"orders and bills then take no VAT, because there is none to claim back."
+msgstr ""
+"ضع العلامة لمورد في الإمارات ليس لديه رقم تسجيل ضريبي. لا تُحتسب عندئذٍ ضريبة على "
+"أوامر شرائه وفواتيره لعدم وجود ضريبة تُسترد."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_account_bank_statement_line__jakh_trn_missing
+#: model:ir.model.fields,field_description:jakh_operations.field_account_move__jakh_trn_missing
+msgid "VAT claimed without a TRN"
+msgstr "ضريبة مطلوب استردادها دون رقم تسجيل ضريبي"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.account_move_trn_missing
+msgid ""
+"This bill claims VAT back, but the supplier has no tax registration number "
+"(TRN). Take the number from their tax invoice and enter it on the supplier. "
+"If they are not registered for VAT, tick \"Not registered for VAT\" on the "
+"supplier and take the VAT off this bill."
+msgstr ""
+"تطلب هذه الفاتورة استرداد الضريبة، لكن ليس للمورد رقم تسجيل ضريبي (TRN). خذ الرقم من "
+"فاتورته الضريبية وأدخله في بيانات المورد. وإذا لم يكن مسجلاً في الضريبة، فضع علامة "
+"«غير مسجل في ضريبة القيمة المضافة» في بيانات المورد وأزل الضريبة من هذه الفاتورة."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.financial_report_form
+msgid ""
+"Choose the statement and the dates, then press Generate from posted ledger. "
+"The figures come from posted entries only."
+msgstr ""
+"اختر القائمة والتواريخ، ثم اضغط «إنشاء من دفتر الأستاذ المرحّل». تأتي الأرقام من "
+"القيود المرحّلة فقط."
