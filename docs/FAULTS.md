@@ -40,6 +40,7 @@ A line is never removed: its status changes.
 | 32 | Sales: Estimate analysis; construction cost report: button Pivot / chart / detail | Both answered with an access error for everybody except administrators: the program read the definition of the window with the rights of the person. | Opening every screen as the tendering manager, then searching for the same mistake. | **Fixed** 1 January 2027: `jakh_estimate` 20.0.2.9.8, `jakh_operations` 20.0.6.36.3, tests `test_estimate_analysis_opens_from_its_menu_for_estimators` and `test_cost_detail_opens_for_a_person_who_is_not_an_administrator`. |
 | 33 | Sales: BOQ workbook intake | The explanation above the source documents was squeezed into a narrow column. | The picture of that screen. | **Fixed** 1 January 2027: `jakh_estimate` 20.0.2.9.8. |
 | 34 | Sample data: pipeline | Four older opportunities, among them the hotel and the townhouses, have a chance to win of zero, so they count as nothing in the forecast. | The picture of the forecast. | Open |
+| 35 | Sample data: currencies | The US dollar stands at a rate of 1 to the dirham, because no rate was entered. An invoice in dollars would be booked with the wrong amount. | The picture of the currencies. | Open |
 
 ## Questions for the owner
 

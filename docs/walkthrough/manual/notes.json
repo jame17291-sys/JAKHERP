@@ -219,6 +219,50 @@
 "The machine or work place where the work is done.",
 "الآلة أو مكان العمل الذي يُنفذ فيه العمل."
 ],
+"account.account.account_stock_variation_id": [
+"The account for changes in stock.",
+"حساب تغيرات المخزون."
+],
+"account.account.account_type": [
+"Asset, debt, income or cost. It decides where the account stands in the statements.",
+"أصل أو التزام أو إيراد أو تكلفة. ويحدد مكان الحساب في الكشوف."
+],
+"account.account.code": [
+"The number of the account.",
+"رقم الحساب."
+],
+"account.account.code_mapping_ids": [
+"Its number in other companies.",
+"رقمه في الشركات الأخرى."
+],
+"account.account.company_ids": [
+"The companies that use it.",
+"الشركات التي تستخدمه."
+],
+"account.account.is_vehicle_account": [
+"On when each line must name a vehicle.",
+"مفعّل عندما يجب أن يذكر كل سطر مركبة."
+],
+"account.account.name": [
+"The name of the account.",
+"اسم الحساب."
+],
+"account.account.parent_id": [
+"The account above it.",
+"الحساب الذي فوقه."
+],
+"account.account.tax_ids": [
+"The taxes that a line gets by itself.",
+"الضرائب التي يأخذها السطر تلقائيًا."
+],
+"account.analytic.account.name": [
+"The project or department.",
+"المشروع أو القسم."
+],
+"account.analytic.account.plan_id": [
+"The plan it belongs to.",
+"الخطة التي يتبعها."
+],
 "account.analytic.line.account_id": [
 "The cost centre of the project.",
 "مركز تكلفة المشروع."
@@ -258,6 +302,638 @@
 "account.analytic.line.x_plan2_id": [
 "The department, if you use departments in the accounts.",
 "القسم، إن كنت تستخدم الأقسام في الحسابات."
+],
+"account.analytic.plan.applicability_ids": [
+"Other rules for certain accounts.",
+"قواعد أخرى لحسابات معينة."
+],
+"account.analytic.plan.color": [
+"The colour on the lines.",
+"اللون على الأسطر."
+],
+"account.analytic.plan.default_applicability": [
+"Whether lines must, may or cannot use it.",
+"هل يجب على الأسطر استخدامها أو يجوز أو لا يجوز."
+],
+"account.analytic.plan.name": [
+"The name of the plan.",
+"اسم الخطة."
+],
+"account.analytic.plan.parent_id": [
+"The plan above it.",
+"الخطة التي فوقها."
+],
+"account.bank.statement.line.amount": [
+"Money in is above zero, money out below.",
+"المال الداخل فوق الصفر والخارج تحته."
+],
+"account.bank.statement.line.date": [
+"The day of the movement.",
+"يوم الحركة."
+],
+"account.bank.statement.line.journal_id": [
+"The bank or cash account.",
+"حساب البنك أو الصندوق."
+],
+"account.bank.statement.line.partner_id": [
+"The other side.",
+"الطرف الآخر."
+],
+"account.bank.statement.line.payment_ref": [
+"The text from the bank.",
+"النص من البنك."
+],
+"account.cash.rounding.currency_ids": [
+"Only for these currencies.",
+"لهذه العملات فقط."
+],
+"account.cash.rounding.loss_account_id": [
+"The account when you lose.",
+"الحساب عندما تخسر."
+],
+"account.cash.rounding.name": [
+"The name of the method.",
+"اسم الطريقة."
+],
+"account.cash.rounding.partner_category_ids": [
+"Only for clients with these tags.",
+"للعملاء ذوي هذه الوسوم فقط."
+],
+"account.cash.rounding.payment_method_line_ids": [
+"Only for these ways to pay.",
+"لطرق الدفع هذه فقط."
+],
+"account.cash.rounding.profit_account_id": [
+"The account when you gain.",
+"الحساب عندما تربح."
+],
+"account.cash.rounding.rounding": [
+"The smallest amount, such as 0.25.",
+"أصغر مبلغ، مثل 0.25."
+],
+"account.cash.rounding.rounding_method": [
+"Up, down or to the nearest.",
+"للأعلى أو للأسفل أو للأقرب."
+],
+"account.cash.rounding.strategy": [
+"Change the tax amount, or add a line.",
+"غيّر مبلغ الضريبة أو أضف سطرًا."
+],
+"account.fiscal.position.account_ids": [
+"Accounts that are exchanged for others.",
+"حسابات تُستبدل بأخرى."
+],
+"account.fiscal.position.action_create_foreign_taxes": [
+"Makes the taxes of the other country.",
+"ينشئ ضرائب البلد الآخر."
+],
+"account.fiscal.position.name": [
+"The name of the case.",
+"اسم الحالة."
+],
+"account.fiscal.position.state_ids": [
+"Only for these emirates or regions.",
+"لهذه الإمارات أو المناطق فقط."
+],
+"account.fiscal.position.zip_from": [
+"First postal code.",
+"أول رمز بريدي."
+],
+"account.fiscal.position.zip_to": [
+"Last postal code.",
+"آخر رمز بريدي."
+],
+"account.invoice.report.invoice_date": [
+"The date of the invoice.",
+"تاريخ الفاتورة."
+],
+"account.invoice.report.invoice_date_due": [
+"The day it must be paid.",
+"اليوم الذي يجب دفعها فيه."
+],
+"account.invoice.report.invoice_user_id": [
+"The salesperson.",
+"البائع."
+],
+"account.invoice.report.journal_id": [
+"The book.",
+"الدفتر."
+],
+"account.invoice.report.move_type": [
+"Invoice, credit note, bill or refund.",
+"فاتورة أو إشعار دائن أو فاتورة مورد أو رد."
+],
+"account.invoice.report.partner_id": [
+"The client or supplier.",
+"العميل أو المورد."
+],
+"account.invoice.report.payment_state": [
+"Paid, partly paid or open.",
+"مدفوعة أو مدفوعة جزئيًا أو مفتوحة."
+],
+"account.invoice.report.price_subtotal": [
+"The amount before tax.",
+"المبلغ قبل الضريبة."
+],
+"account.invoice.report.price_total": [
+"The amount with tax.",
+"المبلغ مع الضريبة."
+],
+"account.invoice.report.product_id": [
+"What was charged.",
+"ما حُمّل."
+],
+"account.journal.alias_domain_id": [
+"The part of the address after the @ sign.",
+"الجزء من العنوان بعد علامة @."
+],
+"account.journal.alias_email": [
+"Bills sent to this address are filed by themselves.",
+"الفواتير المرسلة إلى هذا العنوان تُحفظ تلقائيًا."
+],
+"account.journal.bank_account_id": [
+"The bank account behind the journal.",
+"الحساب البنكي وراء دفتر اليومية."
+],
+"account.journal.code": [
+"The short text at the start of its numbers.",
+"النص القصير في بداية أرقامه."
+],
+"account.journal.currency_id": [
+"The currency, when it is not the company's.",
+"العملة، عندما تختلف عن عملة الشركة."
+],
+"account.journal.default_account_id": [
+"The account that the journal uses by itself.",
+"الحساب الذي يستخدمه دفتر اليومية تلقائيًا."
+],
+"account.journal.group.included_journal_ids": [
+"The journals in it.",
+"الدفاتر التي فيها."
+],
+"account.journal.group.name": [
+"The name of the group.",
+"اسم المجموعة."
+],
+"account.journal.invoice_template_pdf_report_id": [
+"The layout for printed invoices.",
+"تصميم الفواتير المطبوعة."
+],
+"account.journal.journal_group_id": [
+"The group for reports.",
+"المجموعة للتقارير."
+],
+"account.journal.name": [
+"The name of the journal.",
+"اسم دفتر اليومية."
+],
+"account.journal.type": [
+"Sales, purchases, bank, cash or other entries.",
+"مبيعات أو مشتريات أو بنك أو نقد أو قيود أخرى."
+],
+"account.move.account.action_view_account_move_reversal": [
+"Makes the opposite entry.",
+"ينشئ القيد المعاكس."
+],
+"account.move.action_debit_note": [
+"Charges something more to an older invoice.",
+"يحمّل مبلغًا إضافيًا على فاتورة سابقة."
+],
+"account.move.action_force_register_payment": [
+"Records that it was paid.",
+"يسجل أنها دُفعت."
+],
+"account.move.action_invoice_sent": [
+"Sends it to the client.",
+"يرسلها إلى العميل."
+],
+"account.move.action_move_download_all": [
+"Gives you the PDF files of all ticked documents.",
+"يعطيك ملفات PDF لكل المستندات المحددة."
+],
+"account.move.action_post": [
+"Writes it in the books. It gets its number.",
+"يرحّله إلى الدفاتر فيحصل على رقمه."
+],
+"account.move.action_print_pdf": [
+"Makes the PDF.",
+"ينشئ ملف PDF."
+],
+"account.move.action_register_payment": [
+"Records that it was paid.",
+"يسجل أنها دُفعت."
+],
+"account.move.action_reload_imported_data": [
+"Reads the imported file again.",
+"يقرأ الملف المستورد من جديد."
+],
+"account.move.action_reverse": [
+"Takes an invoice back, in whole or in part.",
+"يعكس فاتورة كلها أو جزءًا منها."
+],
+"account.move.action_update_fpos_values": [
+"Works out taxes and accounts again.",
+"يحسب الضرائب والحسابات من جديد."
+],
+"account.move.amount_residual": [
+"What is still to be paid.",
+"ما بقي للدفع."
+],
+"account.move.button_cancel": [
+"Cancels a draft. It stays in the list.",
+"يلغي المسودة وتبقى في القائمة."
+],
+"account.move.button_create_landed_costs": [
+"Shares freight and customs on the goods.",
+"يوزع الشحن والجمارك على البضاعة."
+],
+"account.move.button_draft": [
+"Opens a posted document for correction.",
+"يفتح مستندًا مرحّلًا للتصحيح."
+],
+"account.move.button_hash": [
+"Locks it for good.",
+"يقفله نهائيًا."
+],
+"account.move.button_request_cancel": [
+"Asks the tax system to cancel it.",
+"يطلب من نظام الضريبة إلغاءها."
+],
+"account.move.date": [
+"The day it counts in the books.",
+"اليوم الذي تُحسب فيه في الدفاتر."
+],
+"account.move.debit_origin_id": [
+"The invoice that this debit note adds to.",
+"الفاتورة التي يزيد عليها هذا الإشعار المدين."
+],
+"account.move.delivery_date": [
+"The day of delivery.",
+"يوم التسليم."
+],
+"account.move.document_tax_mode": [
+"Whether prices are with or without tax.",
+"هل الأسعار شاملة الضريبة أم لا."
+],
+"account.move.duplicated_ref_ids": [
+"Another document has the same number. Check it before you post.",
+"مستند آخر له الرقم نفسه. تحقق قبل الترحيل."
+],
+"account.move.highest_name": [
+"The last number that was used.",
+"آخر رقم مستخدم."
+],
+"account.move.incoterm_location": [
+"The place named in the delivery terms.",
+"المكان المذكور في شروط التسليم."
+],
+"account.move.invoice_date": [
+"The date on the invoice.",
+"التاريخ على الفاتورة."
+],
+"account.move.invoice_date_due": [
+"The day it must be paid.",
+"اليوم الذي يجب دفعها فيه."
+],
+"account.move.invoice_line_ids": [
+"What is charged, with account and tax.",
+"ما يُحمَّل مع الحساب والضريبة."
+],
+"account.move.invoice_origin": [
+"The order or certificate behind it.",
+"الأمر أو الشهادة وراءها."
+],
+"account.move.invoice_payment_term_id": [
+"How many days until payment.",
+"كم يومًا حتى الدفع."
+],
+"account.move.invoice_source_email": [
+"The address the bill came from.",
+"العنوان الذي جاءت منه الفاتورة."
+],
+"account.move.invoice_user_id": [
+"The salesperson.",
+"البائع."
+],
+"account.move.jakh_wip_snapshot_id": [
+"The project figures behind a month-end entry.",
+"أرقام المشروع وراء قيد نهاية الشهر."
+],
+"account.move.journal_id": [
+"The book it is written in.",
+"الدفتر الذي تُكتب فيه."
+],
+"account.move.l10n_sa_confirmation_datetime": [
+"Only for Saudi Arabia: when the invoice was issued.",
+"للسعودية فقط: متى صدرت الفاتورة."
+],
+"account.move.l10n_sa_reason": [
+"Only for Saudi Arabia: why the note was made.",
+"للسعودية فقط: سبب الإشعار."
+],
+"account.move.line.account_id": [
+"The account.",
+"الحساب."
+],
+"account.move.line.action_add_from_catalog": [
+"Choose products from a page with pictures.",
+"اختر منتجات من صفحة بالصور."
+],
+"account.move.line.action_post": [
+"Posts the ticked lines.",
+"يرحّل الأسطر المحددة."
+],
+"account.move.line.analytic_line_ids": [
+"The project costs made from it.",
+"تكاليف المشروع الناتجة عنه."
+],
+"account.move.line.balance": [
+"Debit less credit.",
+"المدين ناقص الدائن."
+],
+"account.move.line.credit": [
+"The amount on the right side.",
+"المبلغ في الجانب الدائن."
+],
+"account.move.line.debit": [
+"The amount on the left side.",
+"المبلغ في الجانب المدين."
+],
+"account.move.line.full_reconcile_id": [
+"Lines with the same number belong together, such as an invoice and its payment.",
+"الأسطر ذات الرقم نفسه مترابطة، مثل فاتورة ودفعتها."
+],
+"account.move.line.move_name": [
+"The number of the document.",
+"رقم المستند."
+],
+"account.move.line.open_reconcile_view": [
+"Shows the lines that belong to it.",
+"يعرض الأسطر المرتبطة به."
+],
+"account.move.line.set_moves_checked": [
+"Marks the ticked lines as looked at.",
+"يضع على الأسطر المحددة علامة روجعت."
+],
+"account.move.line.tax_ids": [
+"The taxes on the line.",
+"الضرائب على السطر."
+],
+"account.move.line_ids": [
+"The entry itself: account, debit and credit.",
+"القيد نفسه: الحساب والمدين والدائن."
+],
+"account.move.move_type": [
+"Invoice, credit note, bill, refund or entry.",
+"فاتورة أو إشعار دائن أو فاتورة مورد أو رد أو قيد."
+],
+"account.move.name": [
+"The number, given when it is posted.",
+"الرقم، ويُعطى عند الترحيل."
+],
+"account.move.narration": [
+"Text printed under the invoice.",
+"نص يُطبع أسفل الفاتورة."
+],
+"account.move.partner_id": [
+"The client or the supplier.",
+"العميل أو المورد."
+],
+"account.move.payment_action_capture": [
+"Takes a card payment that was only reserved.",
+"يسحب دفعة بطاقة كانت محجوزة فقط."
+],
+"account.move.payment_action_void": [
+"Gives a reserved card payment free.",
+"يلغي حجز دفعة البطاقة."
+],
+"account.move.payment_reference": [
+"What the client writes on the bank transfer.",
+"ما يكتبه العميل في التحويل البنكي."
+],
+"account.move.preferred_payment_method_line_id": [
+"How it will be paid.",
+"كيف ستُدفع."
+],
+"account.move.preview_invoice": [
+"Shows what the client sees.",
+"يعرض ما يراه العميل."
+],
+"account.move.purchase_vendor_bill_id": [
+"Copies the lines from an order or an older bill.",
+"ينسخ الأسطر من أمر أو فاتورة سابقة."
+],
+"account.move.ref": [
+"The number on the other side's paper.",
+"الرقم على ورقة الطرف الآخر."
+],
+"account.move.refresh_invoice_currency_rate": [
+"Takes the exchange rate of the invoice date.",
+"يأخذ سعر الصرف في تاريخ الفاتورة."
+],
+"account.move.reversed_entry_id": [
+"The document that this one takes back.",
+"المستند الذي يعكسه هذا."
+],
+"account.move.review_state": [
+"Whether an accountant still has to look at it.",
+"هل ما زال على محاسب أن يراجعه."
+],
+"account.move.state": [
+"Draft, posted or cancelled.",
+"مسودة أو مرحّل أو ملغى."
+],
+"account.move.taxable_supply_date": [
+"The day of delivery that counts for tax.",
+"يوم التسليم المعتمد للضريبة."
+],
+"account.move.team_id": [
+"The sales team.",
+"فريق المبيعات."
+],
+"account.move.withholding_net_residual_amount_currency": [
+"What is still to be paid after the tax held back.",
+"ما بقي للدفع بعد الضريبة المحجوزة."
+],
+"account.move.withholding_residual_amount_currency": [
+"Tax that is still to be held back.",
+"ضريبة ما زال يجب حجزها."
+],
+"account.payment.action_draft": [
+"Opens it for correction.",
+"يفتحها للتصحيح."
+],
+"account.payment.action_post": [
+"Records the payment in the books.",
+"يسجل الدفعة في الدفاتر."
+],
+"account.payment.action_refund_wizard": [
+"Gives a card payment back.",
+"يرد دفعة بطاقة."
+],
+"account.payment.action_reject": [
+"The bank refused it.",
+"رفضها البنك."
+],
+"account.payment.amount": [
+"How much was paid.",
+"كم دُفع."
+],
+"account.payment.button_request_cancel": [
+"Asks the tax system to cancel it.",
+"يطلب من نظام الضريبة إلغاءها."
+],
+"account.payment.date": [
+"The day of the payment.",
+"يوم الدفع."
+],
+"account.payment.duplicate_payment_ids": [
+"Another payment looks the same. Check it first.",
+"دفعة أخرى تبدو مماثلة. تحقق أولًا."
+],
+"account.payment.journal_id": [
+"The bank or cash it went through.",
+"البنك أو الصندوق الذي مر عبره."
+],
+"account.payment.mark_as_sent": [
+"Says that the bank has it.",
+"يبيّن أنها وصلت إلى البنك."
+],
+"account.payment.memo": [
+"The text on the bank statement.",
+"النص في كشف الحساب."
+],
+"account.payment.method.line.action_open_provider_form": [
+"Opens the set-up of online payment.",
+"يفتح إعداد الدفع عبر الإنترنت."
+],
+"account.payment.name": [
+"The number, given by the ERP.",
+"الرقم، ويعطيه النظام."
+],
+"account.payment.outstanding_account_id": [
+"The account where it waits for the bank statement.",
+"الحساب الذي تنتظر فيه كشف البنك."
+],
+"account.payment.partner_bank_id": [
+"The bank account of the other side.",
+"الحساب البنكي للطرف الآخر."
+],
+"account.payment.payment_method_line_id": [
+"Transfer, cheque, cash or card.",
+"تحويل أو شيك أو نقد أو بطاقة."
+],
+"account.payment.payment_type": [
+"Money in or money out.",
+"مال داخل أو مال خارج."
+],
+"account.payment.qr_code": [
+"A picture that a bank app can read.",
+"صورة يقرؤها تطبيق البنك."
+],
+"account.payment.state": [
+"Draft, on its way, paid or cancelled.",
+"مسودة أو في الطريق أو مدفوعة أو ملغاة."
+],
+"account.payment.term.display_on_invoice": [
+"Prints the dates on the invoice.",
+"يطبع التواريخ على الفاتورة."
+],
+"account.payment.term.early_discount": [
+"On when a fast payer gets a discount.",
+"مفعّل عندما يحصل من يدفع سريعًا على خصم."
+],
+"account.payment.term.early_pay_discount_computation": [
+"Whether the tax becomes smaller too.",
+"هل تنخفض الضريبة أيضًا."
+],
+"account.payment.term.example_amount": [
+"Try the term with this amount.",
+"جرّب الشرط بهذا المبلغ."
+],
+"account.payment.term.example_date": [
+"Try the term with this date.",
+"جرّب الشرط بهذا التاريخ."
+],
+"account.payment.term.example_preview": [
+"What would be paid and when.",
+"ما سيُدفع ومتى."
+],
+"account.payment.term.example_preview_discount": [
+"What the discount would be.",
+"كم سيكون الخصم."
+],
+"account.payment.term.line_ids": [
+"The parts: how much and after how many days.",
+"الأجزاء: كم وبعد كم يوم."
+],
+"account.payment.term.name": [
+"The name on the invoice.",
+"الاسم على الفاتورة."
+],
+"account.payment.unmark_as_sent": [
+"Takes that mark back.",
+"يزيل تلك العلامة."
+],
+"account.payment.withhold": [
+"On when tax is held back.",
+"مفعّل عندما تُحجز ضريبة."
+],
+"account.payment.withholding_line_ids": [
+"The taxes that were held back.",
+"الضرائب التي حُجزت."
+],
+"account.payment.withholding_net_amount": [
+"What was paid after the tax held back.",
+"ما دُفع بعد الضريبة المحجوزة."
+],
+"account.secure.entries.wizard.action_secure_entries": [
+"Locks all entries until the chosen day.",
+"يقفل كل القيود حتى اليوم المختار."
+],
+"account.tax.amount": [
+"The percentage.",
+"النسبة."
+],
+"account.tax.children_tax_ids": [
+"The taxes it is made of.",
+"الضرائب التي تتكون منها."
+],
+"account.tax.fiscal_position_ids": [
+"The cases in which it is used.",
+"الحالات التي تُستخدم فيها."
+],
+"account.tax.invoice_label": [
+"The text on the printed invoice.",
+"النص على الفاتورة المطبوعة."
+],
+"account.tax.is_withholding_tax": [
+"On when the payer holds it back.",
+"مفعّل عندما يحجزها الدافع."
+],
+"account.tax.name": [
+"The name on the lines.",
+"الاسم على الأسطر."
+],
+"account.tax.tax_group_id": [
+"The line it is added to under the invoice.",
+"السطر الذي تُجمع فيه أسفل الفاتورة."
+],
+"account.tax.tax_scope": [
+"Only goods, only services or both.",
+"بضائع فقط أو خدمات فقط أو كلاهما."
+],
+"account.tax.type_tax_use": [
+"For sales or for purchases.",
+"للمبيعات أو للمشتريات."
+],
+"account.tax.ubl_cii_tax_exemption_reason": [
+"Why no tax is due, for electronic invoices.",
+"لماذا لا تستحق ضريبة، للفواتير الإلكترونية."
+],
+"account.tax.withholding_sequence_id": [
+"How the certificates for held back tax are numbered.",
+"كيف تُرقّم شهادات الضريبة المحجوزة."
 ],
 "crm.activity.report.author_id": [
 "Who did it.",
@@ -1626,6 +2302,38 @@
 "jakh.boq.location.budget.wbs_id": [
 "The WBS line that holds the budget.",
 "سطر هيكل العمل الذي يحمل الميزانية."
+],
+"jakh.cashflow.policy.action_approve": [
+"Makes the rule valid.",
+"يجعل القاعدة سارية."
+],
+"jakh.cashflow.policy.action_retire": [
+"Ends the rule.",
+"ينهي القاعدة."
+],
+"jakh.cashflow.policy.basis": [
+"Why you sort it this way, and who decided it.",
+"لماذا تصنفها هكذا ومن قرر ذلك."
+],
+"jakh.cashflow.policy.cash_account_ids": [
+"The bank and cash accounts.",
+"حسابات البنك والصندوق."
+],
+"jakh.cashflow.policy.effective_from": [
+"First day it counts.",
+"أول يوم تسري فيه."
+],
+"jakh.cashflow.policy.effective_to": [
+"Last day it counts.",
+"آخر يوم تسري فيه."
+],
+"jakh.cashflow.policy.line_ids": [
+"For each account: daily business, investing or financing.",
+"لكل حساب: تشغيلي أو استثماري أو تمويلي."
+],
+"jakh.cashflow.policy.name": [
+"The name of the rule.",
+"اسم القاعدة."
 ],
 "jakh.change.event.action_client_approved": [
 "Records that the client agreed.",
@@ -4435,6 +5143,170 @@
 "What kind of waste it is. Hazardous waste needs a permit.",
 "نوع المخلفات. وتحتاج المخلفات الخطرة إلى تصريح."
 ],
+"jakh.financial.report.action_export_csv": [
+"Gives you a CSV file.",
+"يعطيك ملف CSV."
+],
+"jakh.financial.report.action_export_xlsx": [
+"Gives you an Excel file.",
+"يعطيك ملف Excel."
+],
+"jakh.financial.report.action_generate": [
+"Works the statement out from the posted entries.",
+"يحسب الكشف من القيود المرحّلة."
+],
+"jakh.financial.report.action_pivot": [
+"Opens the numbers in a table that you can turn.",
+"يفتح الأرقام في جدول يمكنك تدويره."
+],
+"jakh.financial.report.action_print_pdf": [
+"Makes the PDF with your letterhead.",
+"ينشئ ملف PDF بترويسة شركتك."
+],
+"jakh.financial.report.cash_closing_balance": [
+"Cash on the last day.",
+"النقد في آخر يوم."
+],
+"jakh.financial.report.cash_financing": [
+"Cash from or to owners and banks.",
+"النقد من المالكين والبنوك أو إليهم."
+],
+"jakh.financial.report.cash_investing": [
+"Cash for machines and other long-term things.",
+"النقد للمعدات وغيرها من الأشياء طويلة الأجل."
+],
+"jakh.financial.report.cash_opening_balance": [
+"Cash on the first day.",
+"النقد في أول يوم."
+],
+"jakh.financial.report.cash_operating": [
+"Cash from daily business.",
+"النقد من العمل اليومي."
+],
+"jakh.financial.report.cash_reconciliation_residual": [
+"The difference that is not explained.",
+"الفرق غير المفسر."
+],
+"jakh.financial.report.cash_report_complete": [
+"On when every movement is sorted and the sums agree.",
+"مفعّل عندما تُصنف كل حركة وتتطابق المجاميع."
+],
+"jakh.financial.report.cash_unresolved": [
+"Cash movements that no rule covers.",
+"حركات نقد لا تغطيها أي قاعدة."
+],
+"jakh.financial.report.cashflow_policy_id": [
+"The approved rule that sorts cash movements.",
+"القاعدة المعتمدة التي تصنف حركات النقد."
+],
+"jakh.financial.report.date_from": [
+"First day.",
+"أول يوم."
+],
+"jakh.financial.report.date_to": [
+"Last day.",
+"آخر يوم."
+],
+"jakh.financial.report.generated_at": [
+"When it was made.",
+"متى أُنشئ."
+],
+"jakh.financial.report.line.action_drill": [
+"Shows the entries behind the number.",
+"يعرض القيود وراء الرقم."
+],
+"jakh.financial.report.line_ids": [
+"The lines of the statement.",
+"أسطر الكشف."
+],
+"jakh.financial.report.report_type": [
+"Which statement you want.",
+"أي كشف تريد."
+],
+"jakh.financial.report.scope_note": [
+"What the statement covers.",
+"ما يغطيه الكشف."
+],
+"jakh.fixed.asset.accumulated_account_id": [
+"The account that collects the lost value.",
+"الحساب الذي يجمع القيمة المفقودة."
+],
+"jakh.fixed.asset.acquisition_date": [
+"The day you bought it.",
+"يوم شرائه."
+],
+"jakh.fixed.asset.acquisition_value": [
+"What you paid.",
+"ما دفعته."
+],
+"jakh.fixed.asset.action_confirm": [
+"Works out all months.",
+"يحسب كل الأشهر."
+],
+"jakh.fixed.asset.action_open_disposal": [
+"Records the sale or the end.",
+"يسجل البيع أو الإنهاء."
+],
+"jakh.fixed.asset.action_prepare_entries_button": [
+"Makes draft entries for the months that are over.",
+"ينشئ قيودًا مسودة للأشهر المنتهية."
+],
+"jakh.fixed.asset.action_reset_draft": [
+"Opens it for correction, as long as nothing was posted.",
+"يفتحه للتصحيح ما دام لم يُرحّل شيء."
+],
+"jakh.fixed.asset.asset_account_id": [
+"The account of the asset itself.",
+"حساب الأصل نفسه."
+],
+"jakh.fixed.asset.book_value": [
+"What it is still worth in the books.",
+"كم يساوي الآن في الدفاتر."
+],
+"jakh.fixed.asset.depreciated_value": [
+"How much value it has lost so far.",
+"كم فقد من قيمته حتى الآن."
+],
+"jakh.fixed.asset.disposal_date": [
+"The day it was sold or thrown away.",
+"يوم بيعه أو التخلص منه."
+],
+"jakh.fixed.asset.disposal_move_id": [
+"The entry for its sale or end.",
+"قيد بيعه أو إنهائه."
+],
+"jakh.fixed.asset.equipment_id": [
+"The machine it stands for.",
+"المعدة التي يمثلها."
+],
+"jakh.fixed.asset.expense_account_id": [
+"The cost account for the lost value.",
+"حساب التكلفة للقيمة المفقودة."
+],
+"jakh.fixed.asset.first_depreciation_date": [
+"The first month that loses value.",
+"أول شهر يفقد فيه قيمة."
+],
+"jakh.fixed.asset.fully_depreciated": [
+"On when nothing is left to write off.",
+"مفعّل عندما لا يبقى شيء للإهلاك."
+],
+"jakh.fixed.asset.journal_id": [
+"The book for its entries.",
+"دفتر قيوده."
+],
+"jakh.fixed.asset.line_ids": [
+"The value it loses each month.",
+"القيمة التي يفقدها كل شهر."
+],
+"jakh.fixed.asset.name": [
+"The name of the asset.",
+"اسم الأصل."
+],
+"jakh.fixed.asset.useful_life_months": [
+"How many months you will use it.",
+"كم شهرًا ستستخدمه."
+],
 "jakh.hire.order.acquisition": [
 "Hired, leased or borrowed.",
 "مستأجرة أو مؤجرة أو مستعارة."
@@ -4662,6 +5534,38 @@
 "jakh.landed.cost.split_method": [
 "Divide by value, by quantity or equally.",
 "التوزيع حسب القيمة أو الكمية أو بالتساوي."
+],
+"jakh.lock.dates.": [
+"Closes the window. Nothing is changed.",
+"يغلق النافذة ولا يتغير شيء."
+],
+"jakh.lock.dates.action_apply": [
+"Saves the dates.",
+"يحفظ التواريخ."
+],
+"jakh.lock.dates.confirm_hard_lock": [
+"Tick it only when the year is audited and closed.",
+"ضع علامة فقط بعد تدقيق السنة وإغلاقها."
+],
+"jakh.lock.dates.fiscalyear_lock_date": [
+"No entry at all until this day can change.",
+"لا يتغير أي قيد حتى هذا اليوم."
+],
+"jakh.lock.dates.hard_lock_date": [
+"The same, but nobody can ever undo it.",
+"الشيء نفسه لكن لا يستطيع أحد التراجع عنه أبدًا."
+],
+"jakh.lock.dates.purchase_lock_date": [
+"No purchase entry until this day can change.",
+"لا يتغير أي قيد مشتريات حتى هذا اليوم."
+],
+"jakh.lock.dates.sale_lock_date": [
+"No sales entry until this day can change.",
+"لا يتغير أي قيد مبيعات حتى هذا اليوم."
+],
+"jakh.lock.dates.tax_lock_date": [
+"No entry with tax until this day can change.",
+"لا يتغير أي قيد فيه ضريبة حتى هذا اليوم."
 ],
 "jakh.mar.item.description": [
 "What the material is.",
@@ -7963,6 +8867,30 @@
 "When it was sent.",
 "متى أُرسل."
 ],
+"jakh.supplier.remittance.action_publish": [
+"Shows the proof to the supplier in the portal.",
+"يعرض الدليل على المورد في البوابة."
+],
+"jakh.supplier.remittance.invoice_id": [
+"The bill that was paid.",
+"الفاتورة التي دُفعت."
+],
+"jakh.supplier.remittance.proof": [
+"The bank paper as a file.",
+"ورقة البنك كملف."
+],
+"jakh.supplier.remittance.published_at": [
+"When it was shared.",
+"متى شُوركت."
+],
+"jakh.supplier.remittance.published_by": [
+"Who shared it.",
+"من شاركها."
+],
+"jakh.supplier.remittance.reference": [
+"The number of the transfer or cheque.",
+"رقم التحويل أو الشيك."
+],
 "jakh.supplier.submission.action_accept": [
 "Accepts what the supplier sent.",
 "يقبل ما أرسله المورد."
@@ -8143,6 +9071,34 @@
 "The line above this one. It must be in the same project.",
 "السطر الأعلى منه، ويجب أن يكون في المشروع نفسه."
 ],
+"jakh.wip.policy.action_approve": [
+"Makes the rule valid.",
+"يجعل القاعدة سارية."
+],
+"jakh.wip.policy.action_retire": [
+"Ends the rule.",
+"ينهي القاعدة."
+],
+"jakh.wip.policy.counterpart_account_id": [
+"The income account on the other side.",
+"حساب الإيراد المقابل."
+],
+"jakh.wip.policy.journal_id": [
+"The book for these entries.",
+"دفتر هذه القيود."
+],
+"jakh.wip.policy.name": [
+"The name of the rule.",
+"اسم القاعدة."
+],
+"jakh.wip.policy.over_account_id": [
+"The account for money invoiced before the work was done.",
+"حساب ما فُوتر قبل تنفيذ العمل."
+],
+"jakh.wip.policy.under_account_id": [
+"The account for work done but not invoiced yet.",
+"حساب العمل المنفذ الذي لم يُفوتر بعد."
+],
 "mail.activity.plan.department_id": [
 "The department the plan is for. Empty means all.",
 "القسم الذي تخصه الخطة. والفراغ يعني الجميع."
@@ -8174,6 +9130,74 @@
 "mail.activity.type.summary": [
 "The title a new activity starts with.",
 "العنوان الذي يبدأ به النشاط الجديد."
+],
+"mail.message.author_id": [
+"Who did it.",
+"من فعله."
+],
+"mail.message.body": [
+"What was changed.",
+"ما تغير."
+],
+"mail.message.bookmarked_partner_ids": [
+"Who marked it.",
+"من وضع عليه علامة."
+],
+"mail.message.date": [
+"When it happened.",
+"متى حدث."
+],
+"mail.message.incoming_email_cc": [
+"The addresses that got a copy.",
+"العناوين التي حصلت على نسخة."
+],
+"mail.message.incoming_email_to": [
+"The addresses it was sent to.",
+"العناوين التي أُرسل إليها."
+],
+"mail.message.mail_server_id": [
+"The server that sent the email.",
+"الخادم الذي أرسل الرسالة."
+],
+"mail.message.model": [
+"The kind of document.",
+"نوع المستند."
+],
+"mail.message.notification_ids": [
+"Who was told.",
+"من أُبلغ."
+],
+"mail.message.notified_partner_ids": [
+"Who still has to read it.",
+"من ما زال عليه قراءته."
+],
+"mail.message.parent_id": [
+"The message it answers.",
+"الرسالة التي يرد عليها."
+],
+"mail.message.partner_ids": [
+"Who it was written to.",
+"إلى من كُتب."
+],
+"mail.message.rating_ids": [
+"Ratings that belong to it.",
+"تقييمات تخصه."
+],
+"mail.message.record_name": [
+"The name of the document.",
+"اسم المستند."
+],
+"mail.message.res_id": [
+"The document.",
+"المستند."
+],
+"mail.message.subject": [
+"The title, if it has one.",
+"العنوان إن وُجد."
+],
+"mail.message.subtype_id": [
+"The kind of event.",
+"نوع الحدث."
 ],
 "maintenance.equipment.action_jakh_record_reading": [
 "Enters a new reading.",
@@ -8878,6 +9902,22 @@
 "product.category.route_ids": [
 "How these products move, are bought or made.",
 "كيف تُنقل هذه المنتجات أو تُشترى أو تُصنع."
+],
+"product.margin.action_open_window": [
+"Shows the list.",
+"يعرض القائمة."
+],
+"product.margin.from_date": [
+"First day.",
+"أول يوم."
+],
+"product.margin.invoice_state": [
+"Count paid invoices only, or all open ones too.",
+"احسب الفواتير المدفوعة فقط أو المفتوحة أيضًا."
+],
+"product.margin.to_date": [
+"Last day.",
+"آخر يوم."
 ],
 "product.pricelist.action_open_pricelist_report": [
 "Makes a price list to print.",
@@ -9895,6 +10935,10 @@
 "Working hours until somebody received the task.",
 "ساعات العمل حتى أُسندت المهمة."
 ],
+"res.config.settings.account_discount_expense_allocation_id": [
+"The accounts for discounts.",
+"حسابات الخصومات."
+],
 "res.config.settings.allow_spontaneous_returns": [
 "Take goods back without a sales order.",
 "استلام مرتجعات بلا أمر بيع."
@@ -9902,6 +10946,10 @@
 "res.config.settings.annual_inventory_day": [
 "The day of the yearly count.",
 "يوم الجرد السنوي."
+],
+"res.config.settings.cash_rounding_profit_account_id": [
+"The accounts for rounding differences.",
+"حسابات فروق التقريب."
 ],
 "res.config.settings.crm_use_auto_assignment": [
 "Shares new leads among the teams by rules.",
@@ -9911,9 +10959,17 @@
 "How many days before the end of a vehicle contract somebody is warned.",
 "قبل كم يومًا من نهاية عقد المركبة يُنبَّه أحد."
 ],
+"res.config.settings.display_invoice_amount_total_words": [
+"Prints the total in words.",
+"يطبع المجموع بالكلمات."
+],
 "res.config.settings.display_product_images_on_so": [
 "Prints the picture of each product.",
 "يطبع صورة كل منتج."
+],
+"res.config.settings.group_cash_rounding": [
+"Rounds totals, for example to whole dirhams.",
+"يقرّب المجاميع، مثلًا إلى درهم كامل."
 ],
 "res.config.settings.group_services_and_material": [
 "Shows hours and material that can be invoiced to the customer.",
@@ -9923,6 +10979,14 @@
 "How many days ahead the refill looks.",
 "عدد الأيام التي ينظر إليها حساب إعادة التعبئة."
 ],
+"res.config.settings.module_account_iso20022": [
+"Makes payment files for European banks.",
+"ينشئ ملفات دفع للبنوك الأوروبية."
+],
+"res.config.settings.module_account_peppol": [
+"Sends and receives electronic invoices over the Peppol network.",
+"يرسل الفواتير الإلكترونية ويستقبلها عبر شبكة بيبول."
+],
 "res.config.settings.module_purchase_alternative": [
 "Asks several suppliers for the same goods and compares them.",
 "يطلب من عدة موردين البضاعة نفسها ويقارنهم."
@@ -9930,6 +10994,10 @@
 "res.config.settings.module_sale_shopee": [
 "Connects the web shop Shopee.",
 "يربط المتجر الإلكتروني شوبي."
+],
+"res.config.settings.module_snailmail_account": [
+"Lets a service print and post your invoices.",
+"يتيح لخدمة طباعة فواتيرك وإرسالها بالبريد."
 ],
 "res.config.settings.module_stock_barcode_barcodelookup": [
 "Finds product details by barcode on the internet.",
@@ -9947,6 +11015,10 @@
 "The facts from which the ERP works out the chance to win.",
 "البيانات التي يحسب منها النظام احتمال الفوز."
 ],
+"res.config.settings.qr_code": [
+"Prints a code that a bank app can read.",
+"يطبع رمزًا يقرؤه تطبيق البنك."
+],
 "res.config.settings.sale_order_mandatory_product": [
 "Asks for a product on every line of a quotation.",
 "يطلب منتجًا في كل سطر من عرض السعر."
@@ -9958,6 +11030,42 @@
 "res.config.settings.stock_text_confirmation": [
 "Sends the client a message when goods leave.",
 "يرسل للعميل رسالة عند خروج البضاعة."
+],
+"res.config.settings.vat_check_vies": [
+"Checks European tax numbers.",
+"يتحقق من الأرقام الضريبية الأوروبية."
+],
+"res.config.settings.vat_disabled": [
+"Tick it when the company pays no VAT.",
+"ضع علامة عندما لا تخضع الشركة لضريبة القيمة المضافة."
+],
+"res.config.settings.withholding_tax_base_account_id": [
+"The account for tax that is held back.",
+"حساب الضريبة المحجوزة."
+],
+"res.currency.currency_subunit_label": [
+"The name of the small unit, such as fils.",
+"اسم الوحدة الصغيرة، مثل فلس."
+],
+"res.currency.currency_unit_label": [
+"The name of the whole unit, such as dirham.",
+"اسم الوحدة الكاملة، مثل درهم."
+],
+"res.currency.full_name": [
+"The full name.",
+"الاسم الكامل."
+],
+"res.currency.name": [
+"The three letters, such as AED.",
+"الأحرف الثلاثة، مثل AED."
+],
+"res.currency.rate_ids": [
+"The exchange rates with their dates.",
+"أسعار الصرف مع تواريخها."
+],
+"res.currency.symbol": [
+"The sign.",
+"الرمز."
 ],
 "res.partner.bank_ids": [
 "The bank accounts for payments. Check a new one by telephone.",

@@ -1,5 +1,6 @@
 {
  "account.menu_action_incoterm_open": "Developer mode only (Finance & accounting > Configuration > Invoicing > Incoterms). Nobody sees it in daily work, and changing it needs a developer.",
+ "account.menu_action_secure_entries": "Developer mode only (Finance & accounting > Accounting > Closing > Secure entries). Nobody sees it in daily work, and changing it needs a developer.",
  "account.menu_action_tax_group": "Developer mode only (Finance & accounting > Configuration > Accounting > Tax groups). Nobody sees it in daily work, and changing it needs a developer.",
  "base.ir_config_menu": "Developer mode only (Settings & administration > Settings > Technical > Parameters > System parameters). Nobody sees it in daily work, and changing it needs a developer.",
  "base.ir_cron_trigger_menu": "Developer mode only (Settings & administration > Settings > Technical > Automation > Scheduled actions triggers). Nobody sees it in daily work, and changing it needs a developer.",

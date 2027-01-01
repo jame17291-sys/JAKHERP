@@ -69,6 +69,30 @@
    "css:.o_pivot table tbody tr:nth-child(1) td": "140.00",
    "view:graph": "Graph"
   },
+  "analytic-accounts-1": {
+   "column:name": "Name",
+   "column:balance": "Balance",
+   "row:0": "-"
+  },
+  "analytic-plans-1": {
+   "column:name": "Name",
+   "column:default_applicability": "Default Applicability",
+   "new": "New"
+  },
+  "analytic-report-1": {
+   "css:.o_searchview_facet": "From last fiscal year",
+   "column:name": "Description",
+   "column:jakh_wbs_id": "WBS"
+  },
+  "analytic-rules-1": {
+   "css:.o_list_view, .o_list_renderer": "New Finance & accounting Analytic distribution models Accounts Prefixes Partner Product Analytic Distribution ​ ​ ​ ​",
+   "new": "New"
+  },
+  "audit-trail-1": {
+   "column:date": "Date",
+   "column:author_id": "Author",
+   "column:body": "Description"
+  },
   "ball-in-court-1": {
    "css:.o_group_header:nth-child(1) .o_group_name": "Contractor 1 record",
    "column:due_date": "Due Date",
@@ -139,6 +163,16 @@
    "button:action_approve": "Approve budget revision",
    "button:action_reject": "Reject"
   },
+  "cash-rules-1": {
+   "field:cash_account_ids": "Cash and cash-equivalent accounts",
+   "field:basis": "Accounting policy and evidence reference",
+   "field:line_ids": "-",
+   "button:action_approve": "Approve accounting policy"
+  },
+  "cashflow-analysis-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "Pivot"
+  },
   "certificate-register-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Palm Crest Villas — 24 villas",
    "css:.o_pivot table tbody tr:nth-child(2) td": "",
@@ -162,6 +196,11 @@
    "field:date_to": "Time up to",
    "field:summary": "-",
    "button:action_charge": "Charge labour"
+  },
+  "chart-of-accounts-1": {
+   "css:.o_searchview_input": "Search...",
+   "column:account_type": "Type",
+   "new": "New"
   },
   "claims-1": {
    "column:awareness_date": "Aware since",
@@ -202,6 +241,34 @@
    "field:retention_percent": "Retention Percent",
    "field:recovery_percent": "Recovery Percent",
    "tab:jakh_approval_policy": "Approval policy"
+  },
+  "client-credit-notes-1": {
+   "column:partner_id": "Customer",
+   "row:0": "-"
+  },
+  "client-credit-notes-2": {
+   "field:partner_id": "Customer",
+   "field:invoice_line_ids": "-"
+  },
+  "client-invoices-1": {
+   "column:invoice_date_due": "Due Date",
+   "column:status_in_payment": "Status",
+   "new": "New"
+  },
+  "client-invoices-2": {
+   "field:partner_id": "Customer",
+   "field:invoice_line_ids": "-",
+   "button:action_invoice_sent": "Send",
+   "css:.o_statusbar_buttons button[name=action_register_payment], .o_statusbar_buttons button[name=action_force_register_payment]": "Pay"
+  },
+  "client-payments-1": {
+   "column:date": "Date",
+   "column:partner_id": "Customer",
+   "column:state": "State"
+  },
+  "client-products-1": {
+   "css:.o_searchview_input": "Search...",
+   "row:0": "-"
   },
   "clip-my-tasks": {},
   "clip-workshop-screen": {},
@@ -298,6 +365,11 @@
   "curing-schedules-2": {
    "field:strip_hours": "Hours in the mould",
    "tab:tests": "Strength tests"
+  },
+  "currencies-1": {
+   "column:active": "Active",
+   "column:rate": "Current Rate",
+   "row:0": "-"
   },
   "custody-report-1": {
    "column:on_site": "On site",
@@ -448,10 +520,40 @@
    "field:released_retention": "Released Retention",
    "button:action_close": "Close contract and project"
   },
+  "finance-dashboard-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost):nth-of-type(1)": "Sales New 9 Unpaid 17,869,453.90 AED 3 Late 5,961,071.46 AED",
+   "css:.o_kanban_record:not(.o_kanban_ghost):nth-of-type(2)": "Purchases Upload New 27 To Pay 5,353,864.58 AED 4 Late 2,336,927.25 AED",
+   "css:.o_kanban_record:not(.o_kanban_ghost):nth-of-type(3)": "Bank Bank Setup Transactions Balance 32,256,092.97 AED"
+  },
+  "finance-settings-1": {
+   "css:.o_setting_box": "Fiscal Localization Taxes, fiscal positions, chart of accounts & legal statements for your country 🇦🇪 United Arab Emirates Reload",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
+  },
+  "financial-statements-1": {
+   "field:report_type": "Report Type",
+   "field:date_from": "Date From",
+   "field:date_to": "Date To",
+   "button:action_generate": "Generate from posted ledger",
+   "field:line_ids": "-",
+   "button:action_export_xlsx": "Download XLSX",
+   "button:action_print_pdf": "Company-branded PDF"
+  },
   "first-pass-rate-1": {
    "css:.o_graph_renderer": "Accepted (%) Stacked",
    "view:pivot": "Pivot",
    "view:list": "List"
+  },
+  "fixed-assets-1": {
+   "column:acquisition_value": "Cost",
+   "column:book_value": "Net book value",
+   "new": "New"
+  },
+  "fixed-assets-2": {
+   "field:acquisition_value": "Cost",
+   "field:useful_life_months": "Useful life (months)",
+   "field:line_ids": "-",
+   "button:action_prepare_entries_button": "Prepare due entries",
+   "button:action_open_disposal": "Dispose"
   },
   "fleet-activity-types-1": {
    "column:name": "Name",
@@ -554,11 +656,44 @@
    "column:move_ids.quantity": "Quantity",
    "button:button_validate": "Validate"
   },
+  "invoice-analysis-1": {
+   "css:.o_graph_renderer canvas": "",
+   "css:.o_action_manager button.btn-primary.dropdown-toggle": "Untaxed Amount",
+   "view:pivot": "Pivot"
+  },
   "item-write-down-1": {
    "field:line_ids": "-",
    "field:amount": "Write-down",
    "button:action_post": "Post",
    "button:action_prepare_again": "Prepare again"
+  },
+  "journal-entries-1": {
+   "column:journal_id": "Journal",
+   "column:ref": "Reference",
+   "new": "New"
+  },
+  "journal-entries-2": {
+   "field:ref": "Reference",
+   "field:date": "Accounting Date",
+   "field:journal_id": "Journal",
+   "add:line_ids": "Add a line",
+   "button:action_post": "Post"
+  },
+  "journal-groups-1": {
+   "column:name": "Ledger group",
+   "column:included_journal_ids": "Included Journals",
+   "new": "New"
+  },
+  "journal-items-1": {
+   "css:.o_searchview_input": "Search...",
+   "column:account_id": "Account",
+   "column:debit": "Debit",
+   "column:credit": "Credit",
+   "view:pivot": "Pivot"
+  },
+  "journals-1": {
+   "column:type": "Type",
+   "column:code": "Sequence Prefix"
   },
   "labour-charged-1": {
    "column:quantity": "Quantity",
@@ -607,6 +742,13 @@
    "field:line_ids": "-",
    "field:reason": "-",
    "button:action_fabrication_demand": "Request or open fabrication"
+  },
+  "lock-dates-1": {
+   "field:sale_lock_date": "Sales lock date",
+   "field:purchase_lock_date": "Purchases lock date",
+   "field:tax_lock_date": "Tax return lock date",
+   "field:hard_lock_date": "Hard lock date",
+   "button:action_apply": "Save lock dates"
   },
   "lost-items-1": {
    "field:project_id": "Project",
@@ -1099,6 +1241,20 @@
    "css:.o_kanban_record:not(.o_kanban_ghost)": "Demo Install",
    "css:.o_searchview_input": "Search..."
   },
+  "payment-proof-1": {
+   "field:invoice_id": "Invoice",
+   "field:reference": "Reference",
+   "field:proof": "Proof"
+  },
+  "payment-terms-1": {
+   "column:name": "Payment Terms",
+   "new": "New"
+  },
+  "payment-terms-2": {
+   "field:name": "Payment Terms",
+   "field:line_ids": "-",
+   "field:example_preview": "-"
+  },
   "permits-1": {
    "field:name": "Name",
    "field:responsible_id": "Responsible",
@@ -1206,6 +1362,12 @@
    "field:jakh_tracking_class": "Site tracking",
    "tab:accounting": "Accounting"
   },
+  "product-margins-1": {
+   "field:from_date": "From",
+   "field:to_date": "To",
+   "field:invoice_state": "Invoice State",
+   "button:action_open_window": "Open Margins"
+  },
   "project-cash-forecasts-1": {
    "column:cash_direction": "Cash Direction",
    "column:expected_date": "Expected Date",
@@ -1224,6 +1386,11 @@
    "column:journal_value": "In the journals",
    "column:difference": "Difference",
    "column:status": "Check"
+  },
+  "project-cost-lines-1": {
+   "css:.o_searchview_input": "Search...",
+   "column:name": "Description",
+   "column:amount": "Amount"
   },
   "project-landed-costs-1": {
    "field:description": "-",
@@ -1670,6 +1837,12 @@
    "button:action_start": "Accept / Start",
    "css:.o_notebook .nav-item:nth-child(2) button": "Resolution"
   },
+  "rounding-methods-1": {
+   "field:name": "Name",
+   "field:rounding": "Precision",
+   "field:strategy": "Strategy",
+   "field:rounding_method": "Method"
+  },
   "sales-activity-report-1": {
    "css:.o_graph_renderer canvas": "",
    "css:.o_searchview_input": "Search...",
@@ -1751,6 +1924,12 @@
   },
   "sales-teams-board-1": {
    "css:.o_kanban_record:not(.o_kanban_ghost)": "Sales"
+  },
+  "salvage-credits-1": {
+   "field:quantity": "Quantity",
+   "css:.o_field_widget[name=salvage_value_percent], .o_field_widget[name*=percent]": "50.00",
+   "css:.o_statusbar_buttons button.btn-primary": "Approve salvage credit",
+   "css:.o_statusbar_buttons button:nth-of-type(2)": "Reject salvage credit"
   },
   "sample-requests-1": {
    "field:subject": "Subject",
@@ -2082,6 +2261,26 @@
    "button:action_record_response": "Record a response received by letter",
    "button:action_void": "Void"
   },
+  "supplier-bills-1": {
+   "column:invoice_date_due": "Due Date",
+   "column:status_in_payment": "Status",
+   "new": "New"
+  },
+  "supplier-bills-2": {
+   "field:partner_id": "Vendor",
+   "field:ref": "Bill Reference",
+   "field:invoice_line_ids": "-",
+   "css:.o_statusbar_buttons button[name=action_register_payment], .o_statusbar_buttons button[name=action_force_register_payment]": "Pay"
+  },
+  "supplier-payments-1": {
+   "column:partner_id": "Vendor",
+   "column:amount_company_currency_signed": "Amount",
+   "column:state": "State"
+  },
+  "supplier-products-1": {
+   "css:.o_searchview_input": "Search...",
+   "row:0": "-"
+  },
   "supplier-quality-1": {
    "css:.o_graph_renderer canvas": "",
    "view:pivot": "Pivot",
@@ -2097,6 +2296,11 @@
    "field:waiting": "Lots to decide",
    "field:line_ids": "-",
    "field:conclusion": "Conclusion"
+  },
+  "supplier-refunds-1": {
+   "column:partner_id": "Vendor",
+   "column:ref": "Reference",
+   "row:0": "-"
   },
   "supplier-responses-1": {
    "column:kind": "Kind",
@@ -2132,6 +2336,15 @@
    "css:.o_graph_renderer": "Count Stacked",
    "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle": "Count",
    "view:pivot": "Pivot View"
+  },
+  "tax-cases-1": {
+   "column:name": "Fiscal Position",
+   "new": "New"
+  },
+  "taxes-1": {
+   "column:name": "Tax Name",
+   "column:type_tax_use": "Tax Type",
+   "column:active": "Active"
   },
   "tender-questions-1": {
    "column:lead_id": "Tender",
@@ -2379,6 +2592,12 @@
    "column:expected_return": "Booked until",
    "view:kanban": "Kanban"
   },
+  "wip-rules-1": {
+   "field:under_account_id": "Under-billing asset account",
+   "field:over_account_id": "Over-billing liability account",
+   "field:counterpart_account_id": "Revenue adjustment account",
+   "button:action_approve": "Approve Finance policy"
+  },
   "work-corrections-1": {
    "field:service_entry_id": "Service Entry",
    "field:quantity": "Quantity",
@@ -2507,6 +2726,30 @@
    "css:.o_pivot table tbody tr:nth-child(1) td": "140.00",
    "view:graph": "الرسم البياني"
   },
+  "analytic-accounts-1": {
+   "column:name": "الاسم",
+   "column:balance": "الرصيد",
+   "row:0": "-"
+  },
+  "analytic-plans-1": {
+   "column:name": "الاسم",
+   "column:default_applicability": "قابلية التطبيق الافتراضية",
+   "new": "جديد"
+  },
+  "analytic-report-1": {
+   "css:.o_searchview_facet": "من آخر سنة مالية",
+   "column:name": "الوصف",
+   "column:jakh_wbs_id": "هيكل تجزئة العمل"
+  },
+  "analytic-rules-1": {
+   "css:.o_list_view, .o_list_renderer": "جديد المالية والمحاسبة نماذج التوزيع التحليلي بادئات الحسابات الشريك المنتج التوزيع التحليلي ​ ​ ​ ​",
+   "new": "جديد"
+  },
+  "audit-trail-1": {
+   "column:date": "التاريخ",
+   "column:author_id": "الكاتب",
+   "column:body": "الوصف"
+  },
   "ball-in-court-1": {
    "css:.o_group_header:nth-child(1) .o_group_name": "المقاول 1 record",
    "column:due_date": "تاريخ الاستحقاق",
@@ -2577,6 +2820,16 @@
    "button:action_approve": "اعتماد تعديل الميزانية",
    "button:action_reject": "رفض"
   },
+  "cash-rules-1": {
+   "field:cash_account_ids": "حسابات النقد وما في حكمه",
+   "field:basis": "السياسة المحاسبية ومرجع الأدلة",
+   "field:line_ids": "-",
+   "button:action_approve": "اعتماد السياسة المحاسبية"
+  },
+  "cashflow-analysis-1": {
+   "css:.o_graph_renderer canvas": "",
+   "view:pivot": "محور"
+  },
   "certificate-register-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Palm Crest Villas — 24 villas",
    "css:.o_pivot table tbody tr:nth-child(2) td": "",
@@ -2600,6 +2853,11 @@
    "field:date_to": "الوقت حتى",
    "field:summary": "-",
    "button:action_charge": "تحميل العمالة"
+  },
+  "chart-of-accounts-1": {
+   "css:.o_searchview_input": "بحث...",
+   "column:account_type": "النوع",
+   "new": "جديد"
   },
   "claims-1": {
    "column:awareness_date": "العلم منذ",
@@ -2640,6 +2898,34 @@
    "field:retention_percent": "نسبة المحتجزات",
    "field:recovery_percent": "نسبة استرداد الدفعة المقدمة",
    "tab:jakh_approval_policy": "سياسة الاعتماد"
+  },
+  "client-credit-notes-1": {
+   "column:partner_id": "العميل",
+   "row:0": "-"
+  },
+  "client-credit-notes-2": {
+   "field:partner_id": "العميل",
+   "field:invoice_line_ids": "-"
+  },
+  "client-invoices-1": {
+   "column:invoice_date_due": "تاريخ الاستحقاق",
+   "column:status_in_payment": "الحالة",
+   "new": "جديد"
+  },
+  "client-invoices-2": {
+   "field:partner_id": "العميل",
+   "field:invoice_line_ids": "-",
+   "button:action_invoice_sent": "إرسال",
+   "css:.o_statusbar_buttons button[name=action_register_payment], .o_statusbar_buttons button[name=action_force_register_payment]": "الدفع"
+  },
+  "client-payments-1": {
+   "column:date": "التاريخ",
+   "column:partner_id": "العميل",
+   "column:state": "المحافظة"
+  },
+  "client-products-1": {
+   "css:.o_searchview_input": "بحث...",
+   "row:0": "-"
   },
   "clip-my-tasks": {},
   "clip-workshop-screen": {},
@@ -2736,6 +3022,11 @@
   "curing-schedules-2": {
    "field:strip_hours": "ساعات البقاء في القالب",
    "tab:tests": "اختبارات المقاومة"
+  },
+  "currencies-1": {
+   "column:active": "نشط",
+   "column:rate": "السعر الحالي",
+   "row:0": "-"
   },
   "custody-report-1": {
    "column:on_site": "في الموقع",
@@ -2886,10 +3177,40 @@
    "field:released_retention": "المحتجز المفرج عنه",
    "button:action_close": "إغلاق العقد والمشروع"
   },
+  "finance-dashboard-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost):nth-of-type(1)": "المبيعات جديد 9 غير مدفوعة 17,869,453.90 AED 3 متأخر 5,961,071.46 AED",
+   "css:.o_kanban_record:not(.o_kanban_ghost):nth-of-type(2)": "المشتريات رفع جديد 27 بانتظار الدفع 5,353,864.58 AED 4 متأخر 2,336,927.25 AED",
+   "css:.o_kanban_record:not(.o_kanban_ghost):nth-of-type(3)": "البنك إعداد البنك المعاملات الرصيد 32,256,092.97 AED"
+  },
+  "finance-settings-1": {
+   "css:.o_setting_box": "الأقلمة المالية الضرائب، والأوضاع المالية، وشجرة الحسابات، والتقارير المحاسبية القانونية التابعة لدولتك 🇦🇪 الإمارات العربية المتحدة إعادة تحميل",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
+  },
+  "financial-statements-1": {
+   "field:report_type": "نوع التقرير",
+   "field:date_from": "من تاريخ",
+   "field:date_to": "إلى تاريخ",
+   "button:action_generate": "إنشاء من دفتر الأستاذ المرحّل",
+   "field:line_ids": "-",
+   "button:action_export_xlsx": "تنزيل XLSX",
+   "button:action_print_pdf": "ملف PDF بشعار الشركة"
+  },
   "first-pass-rate-1": {
    "css:.o_graph_renderer": "المقبول (%) مكدسة",
    "view:pivot": "محور",
    "view:list": "القائمة"
+  },
+  "fixed-assets-1": {
+   "column:acquisition_value": "التكلفة",
+   "column:book_value": "صافي القيمة الدفترية",
+   "new": "جديد"
+  },
+  "fixed-assets-2": {
+   "field:acquisition_value": "التكلفة",
+   "field:useful_life_months": "العمر الإنتاجي (شهر)",
+   "field:line_ids": "-",
+   "button:action_prepare_entries_button": "إعداد القيود المستحقة",
+   "button:action_open_disposal": "استبعاد"
   },
   "fleet-activity-types-1": {
    "column:name": "الاسم",
@@ -2992,11 +3313,44 @@
    "column:move_ids.quantity": "الكمية",
    "button:button_validate": "تصديق"
   },
+  "invoice-analysis-1": {
+   "css:.o_graph_renderer canvas": "",
+   "css:.o_action_manager button.btn-primary.dropdown-toggle": "المبلغ دون الضريبة",
+   "view:pivot": "محور"
+  },
   "item-write-down-1": {
    "field:line_ids": "-",
    "field:amount": "تخفيض القيمة",
    "button:action_post": "ترحيل",
    "button:action_prepare_again": "إعادة الإعداد"
+  },
+  "journal-entries-1": {
+   "column:journal_id": "دفتر اليومية",
+   "column:ref": "الرقم المرجعي",
+   "new": "جديد"
+  },
+  "journal-entries-2": {
+   "field:ref": "الرقم المرجعي",
+   "field:date": "تاريخ المحاسبة",
+   "field:journal_id": "دفتر اليومية",
+   "add:line_ids": "إضافة بند",
+   "button:action_post": "ترحيل"
+  },
+  "journal-groups-1": {
+   "column:name": "مجموعة دفتر الأستاذ",
+   "column:included_journal_ids": "دفاتر اليومية المشمولة",
+   "new": "جديد"
+  },
+  "journal-items-1": {
+   "css:.o_searchview_input": "بحث...",
+   "column:account_id": "الحساب",
+   "column:debit": "المدين",
+   "column:credit": "الدائن",
+   "view:pivot": "محور"
+  },
+  "journals-1": {
+   "column:type": "النوع",
+   "column:code": "بادئة التسلسل"
   },
   "labour-charged-1": {
    "column:quantity": "الكمية",
@@ -3045,6 +3399,13 @@
    "field:line_ids": "-",
    "field:reason": "-",
    "button:action_fabrication_demand": "طلب التصنيع أو فتح الطلب"
+  },
+  "lock-dates-1": {
+   "field:sale_lock_date": "تاريخ إقفال المبيعات",
+   "field:purchase_lock_date": "تاريخ إقفال المشتريات",
+   "field:tax_lock_date": "تاريخ إقفال الإقرار الضريبي",
+   "field:hard_lock_date": "تاريخ الإقفال النهائي",
+   "button:action_apply": "حفظ تواريخ الإقفال"
   },
   "lost-items-1": {
    "field:project_id": "المشروع",
@@ -3537,6 +3898,20 @@
    "css:.o_kanban_record:not(.o_kanban_ghost)": "النسخة التجريبية تثبيت",
    "css:.o_searchview_input": "بحث..."
   },
+  "payment-proof-1": {
+   "field:invoice_id": "الفاتورة",
+   "field:reference": "الرقم المرجعي",
+   "field:proof": "الإثبات"
+  },
+  "payment-terms-1": {
+   "column:name": "شروط السداد",
+   "new": "جديد"
+  },
+  "payment-terms-2": {
+   "field:name": "شروط السداد",
+   "field:line_ids": "-",
+   "field:example_preview": "-"
+  },
   "permits-1": {
    "field:name": "الاسم",
    "field:responsible_id": "المسؤول",
@@ -3644,6 +4019,12 @@
    "field:jakh_tracking_class": "التتبع في الموقع",
    "tab:accounting": "المحاسبة"
   },
+  "product-margins-1": {
+   "field:from_date": "من",
+   "field:to_date": "إلى",
+   "field:invoice_state": "حالة الفاتورة",
+   "button:action_open_window": "فتح الهوامش"
+  },
   "project-cash-forecasts-1": {
    "column:cash_direction": "اتجاه التدفق النقدي",
    "column:expected_date": "التاريخ المتوقع",
@@ -3662,6 +4043,11 @@
    "column:journal_value": "المرحّل في القيود",
    "column:difference": "الفرق",
    "column:status": "الفحص"
+  },
+  "project-cost-lines-1": {
+   "css:.o_searchview_input": "بحث...",
+   "column:name": "الوصف",
+   "column:amount": "مبلغ"
   },
   "project-landed-costs-1": {
    "field:description": "-",
@@ -4108,6 +4494,12 @@
    "button:action_start": "قبول أو بدء",
    "css:.o_notebook .nav-item:nth-child(2) button": "المعالجة"
   },
+  "rounding-methods-1": {
+   "field:name": "الاسم",
+   "field:rounding": "الدقة",
+   "field:strategy": "استراتيجية العمل",
+   "field:rounding_method": "الطريقة"
+  },
   "sales-activity-report-1": {
    "css:.o_graph_renderer canvas": "",
    "css:.o_searchview_input": "بحث...",
@@ -4189,6 +4581,12 @@
   },
   "sales-teams-board-1": {
    "css:.o_kanban_record:not(.o_kanban_ghost)": "المبيعات"
+  },
+  "salvage-credits-1": {
+   "field:quantity": "الكمية",
+   "css:.o_field_widget[name=salvage_value_percent], .o_field_widget[name*=percent]": "50.00",
+   "css:.o_statusbar_buttons button.btn-primary": "اعتماد قيد القيمة المستردة",
+   "css:.o_statusbar_buttons button:nth-of-type(2)": "رفض قيد القيمة المستردة"
   },
   "sample-requests-1": {
    "field:subject": "الموضوع",
@@ -4520,6 +4918,26 @@
    "button:action_record_response": "تسجيل رد وارد بخطاب",
    "button:action_void": "إلغاء"
   },
+  "supplier-bills-1": {
+   "column:invoice_date_due": "تاريخ الاستحقاق",
+   "column:status_in_payment": "الحالة",
+   "new": "جديد"
+  },
+  "supplier-bills-2": {
+   "field:partner_id": "المورد",
+   "field:ref": "الرقم المرجعي للفاتورة",
+   "field:invoice_line_ids": "-",
+   "css:.o_statusbar_buttons button[name=action_register_payment], .o_statusbar_buttons button[name=action_force_register_payment]": "الدفع"
+  },
+  "supplier-payments-1": {
+   "column:partner_id": "المورد",
+   "column:amount_company_currency_signed": "مبلغ",
+   "column:state": "المحافظة"
+  },
+  "supplier-products-1": {
+   "css:.o_searchview_input": "بحث...",
+   "row:0": "-"
+  },
   "supplier-quality-1": {
    "css:.o_graph_renderer canvas": "",
    "view:pivot": "محور",
@@ -4535,6 +4953,11 @@
    "field:waiting": "دفعات بانتظار القرار",
    "field:line_ids": "-",
    "field:conclusion": "الخلاصة"
+  },
+  "supplier-refunds-1": {
+   "column:partner_id": "المورد",
+   "column:ref": "الرقم المرجعي",
+   "row:0": "-"
   },
   "supplier-responses-1": {
    "column:kind": "النوع",
@@ -4570,6 +4993,15 @@
    "css:.o_graph_renderer": "التعداد مكدسة",
    "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle": "التعداد",
    "view:pivot": "محور View"
+  },
+  "tax-cases-1": {
+   "column:name": "الوضع المالي",
+   "new": "جديد"
+  },
+  "taxes-1": {
+   "column:name": "اسم الضريبة",
+   "column:type_tax_use": "نوع الضريبة",
+   "column:active": "نشط"
   },
   "tender-questions-1": {
    "column:lead_id": "المناقصة",
@@ -4816,6 +5248,12 @@
    "column:project_id": "المشروع",
    "column:expected_return": "محجوزة حتى",
    "view:kanban": "كانبان"
+  },
+  "wip-rules-1": {
+   "field:under_account_id": "حساب أصل الإيراد المكتسب غير المفوتر",
+   "field:over_account_id": "حساب التزام الفوترة الزائدة",
+   "field:counterpart_account_id": "حساب تعديل الإيراد",
+   "button:action_approve": "اعتماد السياسة المالية"
   },
   "work-corrections-1": {
    "field:service_entry_id": "محضر قبول الأعمال",

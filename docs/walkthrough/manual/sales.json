@@ -1574,6 +1574,9 @@
      "تعرض هذه القائمة العملاء فقط. والموردون في {menu:account.menu_account_supplier}."
     ]
    ]
+  ],
+  "also": [
+   "account.menu_account_customer"
   ]
  },
  {
@@ -2090,6 +2093,9 @@
      "لا تفعل ذلك أبدًا. أدخلها فقط في بطاقة الشركة."
     ]
    ]
+  ],
+  "also": [
+   "account_payment.payment_provider_menu"
   ]
  },
  {

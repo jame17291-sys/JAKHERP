@@ -725,7 +725,8 @@
   "key": "customers",
   "file": "sales",
   "menus": [
-   "sale.res_partner_menu"
+   "sale.res_partner_menu",
+   "account.menu_account_customer"
   ],
   "article": "sales",
   "who": [
@@ -974,7 +975,8 @@
   "key": "payment-companies",
   "file": "sales",
   "menus": [
-   "sale.payment_provider_menu"
+   "sale.payment_provider_menu",
+   "account_payment.payment_provider_menu"
   ],
   "article": "sales",
   "who": [],
@@ -9316,6 +9318,1204 @@
     "تحليل يوميات الموقع"
    ],
    "purpose": "يجمع العمال والمعدات والساعات الضائعة في كل اليوميات حسب المشروع والشهر."
+  }
+ },
+ {
+  "key": "finance-dashboard",
+  "file": "finance",
+  "menus": [
+   "account.menu_board_journal_1"
+  ],
+  "article": "accounting",
+  "who": [
+   "project_accountant",
+   "director",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Dashboard",
+   "path": [
+    "Finance & accounting",
+    "Dashboard"
+   ],
+   "purpose": "The start page of Finance: one card for each book, with what waits there."
+  },
+  "ar": {
+   "title": "لوحة البيانات",
+   "path": [
+    "المالية والمحاسبة",
+    "لوحة البيانات"
+   ],
+   "purpose": "الصفحة الأولى للمالية: بطاقة لكل دفتر يومية وما ينتظر فيه."
+  }
+ },
+ {
+  "key": "client-invoices",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_move_out_invoice_type"
+  ],
+  "article": "accounting",
+  "who": [
+   "ar_clerk",
+   "project_accountant",
+   "director",
+   "auditor",
+   "ap_clerk",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Invoices",
+   "path": [
+    "Finance & accounting",
+    "Customers",
+    "Invoices"
+   ],
+   "purpose": "The invoices that you send to clients."
+  },
+  "ar": {
+   "title": "فواتير العملاء",
+   "path": [
+    "المالية والمحاسبة",
+    "العملاء",
+    "فواتير العملاء"
+   ],
+   "purpose": "الفواتير التي ترسلها إلى العملاء."
+  }
+ },
+ {
+  "key": "client-credit-notes",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_move_out_refund_type"
+  ],
+  "article": "accounting",
+  "who": [
+   "ar_clerk",
+   "project_accountant",
+   "director",
+   "auditor",
+   "ap_clerk",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Credit notes",
+   "path": [
+    "Finance & accounting",
+    "Customers",
+    "Credit notes"
+   ],
+   "purpose": "Papers that take back an invoice to a client, in whole or in part."
+  },
+  "ar": {
+   "title": "إشعارات دائنة",
+   "path": [
+    "المالية والمحاسبة",
+    "العملاء",
+    "إشعارات دائنة"
+   ],
+   "purpose": "مستندات تعكس فاتورة عميل كلها أو جزءًا منها."
+  }
+ },
+ {
+  "key": "client-payments",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_account_payments_receivable"
+  ],
+  "article": "accounting",
+  "who": [
+   "ar_clerk",
+   "project_accountant",
+   "director",
+   "auditor",
+   "ap_clerk",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Payments",
+   "path": [
+    "Finance & accounting",
+    "Customers",
+    "Payments"
+   ],
+   "purpose": "Money that came in from clients."
+  },
+  "ar": {
+   "title": "الدفعات",
+   "path": [
+    "المالية والمحاسبة",
+    "العملاء",
+    "الدفعات"
+   ],
+   "purpose": "المال الوارد من العملاء."
+  }
+ },
+ {
+  "key": "client-products",
+  "file": "finance",
+  "menus": [
+   "account.product_product_menu_sellable"
+  ],
+  "article": "products",
+  "who": [
+   "ar_clerk",
+   "project_accountant",
+   "director",
+   "auditor",
+   "ap_clerk",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Products",
+   "path": [
+    "Finance & accounting",
+    "Customers",
+    "Products"
+   ],
+   "purpose": "The works and goods that can stand on an invoice, with their account and tax."
+  },
+  "ar": {
+   "title": "المنتجات",
+   "path": [
+    "المالية والمحاسبة",
+    "العملاء",
+    "المنتجات"
+   ],
+   "purpose": "الأعمال والبضائع التي يمكن أن تظهر في الفاتورة مع حسابها وضريبتها."
+  }
+ },
+ {
+  "key": "supplier-bills",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_move_in_invoice_type"
+  ],
+  "article": "accounting",
+  "who": [
+   "ar_clerk",
+   "project_accountant",
+   "director",
+   "auditor",
+   "ap_clerk",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Bills",
+   "path": [
+    "Finance & accounting",
+    "Vendors",
+    "Bills"
+   ],
+   "purpose": "The bills that suppliers send to you."
+  },
+  "ar": {
+   "title": "الفواتير",
+   "path": [
+    "المالية والمحاسبة",
+    "الموردين",
+    "الفواتير"
+   ],
+   "purpose": "الفواتير التي يرسلها إليك الموردون."
+  }
+ },
+ {
+  "key": "supplier-refunds",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_move_in_refund_type"
+  ],
+  "article": "accounting",
+  "who": [
+   "ar_clerk",
+   "project_accountant",
+   "director",
+   "auditor",
+   "ap_clerk",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Refunds",
+   "path": [
+    "Finance & accounting",
+    "Vendors",
+    "Refunds"
+   ],
+   "purpose": "Papers by which a supplier gives you credit."
+  },
+  "ar": {
+   "title": "الاستردادات",
+   "path": [
+    "المالية والمحاسبة",
+    "الموردين",
+    "الاستردادات"
+   ],
+   "purpose": "مستندات يمنحك بها المورد رصيدًا."
+  }
+ },
+ {
+  "key": "supplier-payments",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_account_payments_payable"
+  ],
+  "article": "accounting",
+  "who": [
+   "ar_clerk",
+   "project_accountant",
+   "director",
+   "auditor",
+   "ap_clerk",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Payments",
+   "path": [
+    "Finance & accounting",
+    "Vendors",
+    "Payments"
+   ],
+   "purpose": "Money that went out to suppliers and subcontractors."
+  },
+  "ar": {
+   "title": "الدفعات",
+   "path": [
+    "المالية والمحاسبة",
+    "الموردين",
+    "الدفعات"
+   ],
+   "purpose": "المال المدفوع للموردين ومقاولي الباطن."
+  }
+ },
+ {
+  "key": "payment-proof",
+  "file": "finance",
+  "menus": [
+   "jakh_portal.supplier_remittance_menu"
+  ],
+  "article": "portal",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Supplier payment evidence",
+   "path": [
+    "Finance & accounting",
+    "Vendors",
+    "Supplier payment evidence"
+   ],
+   "purpose": "Shows a supplier in the portal that their bill was paid, with the bank paper."
+  },
+  "ar": {
+   "title": "أدلة دفعات المورد",
+   "path": [
+    "المالية والمحاسبة",
+    "الموردين",
+    "أدلة دفعات المورد"
+   ],
+   "purpose": "يبيّن للمورد في البوابة أن فاتورته دُفعت، مع ورقة البنك."
+  }
+ },
+ {
+  "key": "supplier-products",
+  "file": "finance",
+  "menus": [
+   "account.product_product_menu_purchasable"
+  ],
+  "article": "products",
+  "who": [
+   "ar_clerk",
+   "project_accountant",
+   "director",
+   "auditor",
+   "ap_clerk",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Products",
+   "path": [
+    "Finance & accounting",
+    "Vendors",
+    "Products"
+   ],
+   "purpose": "The goods and services that can stand on a supplier's bill, with their account and tax."
+  },
+  "ar": {
+   "title": "المنتجات",
+   "path": [
+    "المالية والمحاسبة",
+    "الموردين",
+    "المنتجات"
+   ],
+   "purpose": "البضائع والخدمات التي يمكن أن تظهر في فاتورة المورد مع حسابها وضريبتها."
+  }
+ },
+ {
+  "key": "journal-entries",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_move_journal_line_form"
+  ],
+  "article": "accounting",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Journal entries",
+   "path": [
+    "Finance & accounting",
+    "Accounting",
+    "Transactions",
+    "Journal entries"
+   ],
+   "purpose": "All entries in the books. Invoices, payments and stock make theirs by themselves."
+  },
+  "ar": {
+   "title": "قيود اليومية",
+   "path": [
+    "المالية والمحاسبة",
+    "المحاسبة",
+    "المعاملات",
+    "قيود اليومية"
+   ],
+   "purpose": "كل القيود في الدفاتر. والفواتير والدفعات والمخزون تنشئ قيودها تلقائيًا."
+  }
+ },
+ {
+  "key": "project-cost-lines",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_analytic_lines_tree"
+  ],
+  "article": "accounting",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Analytic items",
+   "path": [
+    "Finance & accounting",
+    "Accounting",
+    "Transactions",
+    "Analytic items"
+   ],
+   "purpose": "The costs and income of each project, line by line, as Finance sees them."
+  },
+  "ar": {
+   "title": "العناصر التحليلية",
+   "path": [
+    "المالية والمحاسبة",
+    "المحاسبة",
+    "المعاملات",
+    "العناصر التحليلية"
+   ],
+   "purpose": "تكاليف كل مشروع وإيراداته سطرًا سطرًا كما تراها المالية."
+  }
+ },
+ {
+  "key": "salvage-credits",
+  "file": "finance",
+  "menus": [
+   "jakh_operations.menu_salvage_credits"
+  ],
+  "article": "accounting",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Salvage credits",
+   "path": [
+    "Finance & accounting",
+    "Accounting",
+    "Salvage credits"
+   ],
+   "purpose": "Used material that comes back from a site. Finance decides what it is still worth and gives the project that value back."
+  },
+  "ar": {
+   "title": "قيود القيمة المستردة",
+   "path": [
+    "المالية والمحاسبة",
+    "المحاسبة",
+    "قيود القيمة المستردة"
+   ],
+   "purpose": "مواد مستعملة عائدة من موقع. تقرر المالية قيمتها الباقية وتعيد هذه القيمة إلى المشروع."
+  }
+ },
+ {
+  "key": "fixed-assets",
+  "file": "finance",
+  "menus": [
+   "jakh_resources.menu_fixed_assets"
+  ],
+  "article": "assets",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Fixed assets",
+   "path": [
+    "Finance & accounting",
+    "Accounting",
+    "Fixed assets"
+   ],
+   "purpose": "Things you use for years, such as machines and survey instruments, and how their value goes down."
+  },
+  "ar": {
+   "title": "الأصول الثابتة",
+   "path": [
+    "المالية والمحاسبة",
+    "المحاسبة",
+    "الأصول الثابتة"
+   ],
+   "purpose": "أشياء تستخدمها سنوات، مثل المعدات وأجهزة المساحة، وكيف تنخفض قيمتها."
+  }
+ },
+ {
+  "key": "journal-items",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_account_moves_all"
+  ],
+  "article": "accounting",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Journal items",
+   "path": [
+    "Finance & accounting",
+    "Review",
+    "Control",
+    "Journal items"
+   ],
+   "purpose": "Every single line in the books. Use it to find out what an account is made of."
+  },
+  "ar": {
+   "title": "عناصر اليومية",
+   "path": [
+    "المالية والمحاسبة",
+    "مراجعة",
+    "التحكم",
+    "عناصر اليومية"
+   ],
+   "purpose": "كل سطر في الدفاتر. استخدمه لتعرف مما يتكون حساب."
+  }
+ },
+ {
+  "key": "audit-trail",
+  "file": "finance",
+  "menus": [
+   "account.account_audit_trail_menu"
+  ],
+  "article": "accounting",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Audit trail",
+   "path": [
+    "Finance & accounting",
+    "Review",
+    "Control",
+    "Audit trail"
+   ],
+   "purpose": "Who did what with which financial document, and when."
+  },
+  "ar": {
+   "title": "سجل المراجعة",
+   "path": [
+    "المالية والمحاسبة",
+    "مراجعة",
+    "التحكم",
+    "سجل المراجعة"
+   ],
+   "purpose": "من فعل ماذا بأي مستند مالي ومتى."
+  }
+ },
+ {
+  "key": "financial-statements",
+  "file": "finance",
+  "menus": [
+   "jakh_operations.menu_financial_report"
+  ],
+  "article": "accounting",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Financial statements",
+   "path": [
+    "Finance & accounting",
+    "Reporting",
+    "Financial statements"
+   ],
+   "purpose": "Trial balance, balance sheet, profit and loss and other statements, made from the posted entries."
+  },
+  "ar": {
+   "title": "القوائم المالية",
+   "path": [
+    "المالية والمحاسبة",
+    "إعداد التقارير",
+    "القوائم المالية"
+   ],
+   "purpose": "ميزان المراجعة والميزانية وقائمة الدخل وكشوف أخرى من القيود المرحّلة."
+  }
+ },
+ {
+  "key": "invoice-analysis",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_account_invoice_report_all"
+  ],
+  "article": "accounting",
+  "who": [
+   "ar_clerk",
+   "project_accountant",
+   "director",
+   "auditor",
+   "ap_clerk",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Invoice analysis",
+   "path": [
+    "Finance & accounting",
+    "Reporting",
+    "Management",
+    "Invoice analysis"
+   ],
+   "purpose": "Adds up what you invoiced by month, client or item."
+  },
+  "ar": {
+   "title": "تحليل الفاتورة",
+   "path": [
+    "المالية والمحاسبة",
+    "إعداد التقارير",
+    "الإدارة",
+    "تحليل الفاتورة"
+   ],
+   "purpose": "يجمع ما فوترته حسب الشهر أو العميل أو البند."
+  }
+ },
+ {
+  "key": "cashflow-analysis",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_account_cashflow_analysis"
+  ],
+  "article": "cash",
+  "who": [
+   "ar_clerk",
+   "project_accountant",
+   "director",
+   "auditor",
+   "ap_clerk",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Cashflow analysis",
+   "path": [
+    "Finance & accounting",
+    "Reporting",
+    "Management",
+    "Cashflow analysis"
+   ],
+   "purpose": "Shows the movements on your bank statements over time."
+  },
+  "ar": {
+   "title": "تحليل التدفقات النقدية",
+   "path": [
+    "المالية والمحاسبة",
+    "إعداد التقارير",
+    "الإدارة",
+    "تحليل التدفقات النقدية"
+   ],
+   "purpose": "يعرض حركات كشوف حسابك البنكي عبر الزمن."
+  }
+ },
+ {
+  "key": "analytic-report",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_analytic_reporting"
+  ],
+  "article": "accounting",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Analytic report",
+   "path": [
+    "Finance & accounting",
+    "Reporting",
+    "Management",
+    "Analytic report"
+   ],
+   "purpose": "The project lines of Finance with the work package they belong to."
+  },
+  "ar": {
+   "title": "تقرير تحليلي",
+   "path": [
+    "المالية والمحاسبة",
+    "إعداد التقارير",
+    "الإدارة",
+    "تقرير تحليلي"
+   ],
+   "purpose": "أسطر المشاريع في المالية مع حزمة الأعمال التي تتبعها."
+  }
+ },
+ {
+  "key": "product-margins",
+  "file": "finance",
+  "menus": [
+   "product_margin.menu_action_product_margin"
+  ],
+  "article": "accounting",
+  "who": [
+   "project_accountant",
+   "director",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Product margins…",
+   "path": [
+    "Finance & accounting",
+    "Reporting",
+    "Management",
+    "Product margins…"
+   ],
+   "purpose": "Shows for each item what you invoiced, what it cost and what is left."
+  },
+  "ar": {
+   "title": "هوامش المنتج…",
+   "path": [
+    "المالية والمحاسبة",
+    "إعداد التقارير",
+    "الإدارة",
+    "هوامش المنتج…"
+   ],
+   "purpose": "يبيّن لكل بند ما فوترته وما كلّفه وما بقي."
+  }
+ },
+ {
+  "key": "cash-rules",
+  "file": "finance",
+  "menus": [
+   "jakh_operations.menu_cashflow_policies"
+  ],
+  "article": "accounting",
+  "who": [
+   "project_accountant",
+   "director",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Cash-flow accounting policies",
+   "path": [
+    "Finance & accounting",
+    "Finance set-up",
+    "Cash-flow accounting policies"
+   ],
+   "purpose": "The rules that sort cash movements into daily business, investing and financing."
+  },
+  "ar": {
+   "title": "السياسات المحاسبية للتدفقات النقدية",
+   "path": [
+    "المالية والمحاسبة",
+    "إعداد المالية",
+    "السياسات المحاسبية للتدفقات النقدية"
+   ],
+   "purpose": "القواعد التي تصنف حركات النقد إلى تشغيلية واستثمارية وتمويلية."
+  }
+ },
+ {
+  "key": "wip-rules",
+  "file": "finance",
+  "menus": [
+   "jakh_operations.menu_wip_policies"
+  ],
+  "article": "accounting",
+  "who": [
+   "project_accountant",
+   "director",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "WIP adjustment policies",
+   "path": [
+    "Finance & accounting",
+    "Finance set-up",
+    "WIP adjustment policies"
+   ],
+   "purpose": "Says which accounts are used at month end for work that was done but not invoiced, or invoiced too early."
+  },
+  "ar": {
+   "title": "سياسات تعديل الأعمال تحت التنفيذ",
+   "path": [
+    "المالية والمحاسبة",
+    "إعداد المالية",
+    "سياسات تعديل الأعمال تحت التنفيذ"
+   ],
+   "purpose": "تبيّن الحسابات المستخدمة في نهاية الشهر للعمل المنفذ غير المفوتر أو المفوتر مبكرًا."
+  }
+ },
+ {
+  "key": "finance-settings",
+  "file": "finance",
+  "menus": [
+   "account.menu_account_config"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Settings",
+   "path": [
+    "Finance & accounting",
+    "Configuration",
+    "Settings"
+   ],
+   "purpose": "Turns optional parts of Finance on or off for the whole company."
+  },
+  "ar": {
+   "title": "الإعدادات",
+   "path": [
+    "المالية والمحاسبة",
+    "التهيئة",
+    "الإعدادات"
+   ],
+   "purpose": "يفعّل أجزاء اختيارية من المالية أو يوقفها للشركة كلها."
+  }
+ },
+ {
+  "key": "lock-dates",
+  "file": "finance",
+  "menus": [
+   "jakh_core.menu_lock_dates"
+  ],
+  "article": "accounting",
+  "who": [
+   "director",
+   "cfo"
+  ],
+  "en": {
+   "title": "Lock dates",
+   "path": [
+    "Finance & accounting",
+    "Configuration",
+    "Lock dates"
+   ],
+   "purpose": "Stops changes in months that are finished."
+  },
+  "ar": {
+   "title": "تواريخ الإقفال",
+   "path": [
+    "المالية والمحاسبة",
+    "التهيئة",
+    "تواريخ الإقفال"
+   ],
+   "purpose": "يمنع التغيير في الأشهر المنتهية."
+  }
+ },
+ {
+  "key": "chart-of-accounts",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_account_form"
+  ],
+  "article": "accounting",
+  "who": [
+   "director",
+   "cfo"
+  ],
+  "en": {
+   "title": "Chart of accounts",
+   "path": [
+    "Finance & accounting",
+    "Configuration",
+    "Accounting",
+    "Chart of accounts"
+   ],
+   "purpose": "The list of all accounts."
+  },
+  "ar": {
+   "title": "شجرة الحسابات",
+   "path": [
+    "المالية والمحاسبة",
+    "التهيئة",
+    "المحاسبة",
+    "شجرة الحسابات"
+   ],
+   "purpose": "قائمة كل الحسابات."
+  }
+ },
+ {
+  "key": "taxes",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_tax_form"
+  ],
+  "article": "accounting",
+  "who": [
+   "director",
+   "cfo"
+  ],
+  "en": {
+   "title": "Taxes",
+   "path": [
+    "Finance & accounting",
+    "Configuration",
+    "Accounting",
+    "Taxes"
+   ],
+   "purpose": "The taxes for invoices and bills, with their percentage and accounts."
+  },
+  "ar": {
+   "title": "الضرائب",
+   "path": [
+    "المالية والمحاسبة",
+    "التهيئة",
+    "المحاسبة",
+    "الضرائب"
+   ],
+   "purpose": "ضرائب الفواتير بنسبها وحساباتها."
+  }
+ },
+ {
+  "key": "journals",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_account_journal_form"
+  ],
+  "article": "accounting",
+  "who": [
+   "director",
+   "cfo"
+  ],
+  "en": {
+   "title": "Journals",
+   "path": [
+    "Finance & accounting",
+    "Configuration",
+    "Accounting",
+    "Journals"
+   ],
+   "purpose": "The books in which entries are written: sales, purchases, bank and others."
+  },
+  "ar": {
+   "title": "دفاتر اليومية",
+   "path": [
+    "المالية والمحاسبة",
+    "التهيئة",
+    "المحاسبة",
+    "دفاتر اليومية"
+   ],
+   "purpose": "الدفاتر التي تُكتب فيها القيود: المبيعات والمشتريات والبنك وغيرها."
+  }
+ },
+ {
+  "key": "currencies",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_currency_form"
+  ],
+  "article": "accounting",
+  "who": [
+   "director",
+   "cfo"
+  ],
+  "en": {
+   "title": "Currencies",
+   "path": [
+    "Finance & accounting",
+    "Configuration",
+    "Accounting",
+    "Currencies"
+   ],
+   "purpose": "The currencies you work with and their exchange rates."
+  },
+  "ar": {
+   "title": "العملات",
+   "path": [
+    "المالية والمحاسبة",
+    "التهيئة",
+    "المحاسبة",
+    "العملات"
+   ],
+   "purpose": "العملات التي تعمل بها وأسعار صرفها."
+  }
+ },
+ {
+  "key": "tax-cases",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_account_fiscal_position_form"
+  ],
+  "article": "accounting",
+  "who": [
+   "director",
+   "cfo"
+  ],
+  "en": {
+   "title": "Fiscal positions",
+   "path": [
+    "Finance & accounting",
+    "Configuration",
+    "Accounting",
+    "Fiscal positions"
+   ],
+   "purpose": "Cases in which another tax is used, for example for clients abroad."
+  },
+  "ar": {
+   "title": "الأوضاع المالية",
+   "path": [
+    "المالية والمحاسبة",
+    "التهيئة",
+    "المحاسبة",
+    "الأوضاع المالية"
+   ],
+   "purpose": "حالات تُستخدم فيها ضريبة أخرى، مثل العملاء في الخارج."
+  }
+ },
+ {
+  "key": "journal-groups",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_account_journal_group_list"
+  ],
+  "article": "accounting",
+  "who": [
+   "director",
+   "cfo"
+  ],
+  "en": {
+   "title": "Multi-ledger",
+   "path": [
+    "Finance & accounting",
+    "Configuration",
+    "Accounting",
+    "Multi-ledger"
+   ],
+   "purpose": "Groups of books, for companies that keep their accounts in two ways."
+  },
+  "ar": {
+   "title": "دفتر الأستاذ المتعدد",
+   "path": [
+    "المالية والمحاسبة",
+    "التهيئة",
+    "المحاسبة",
+    "دفتر الأستاذ المتعدد"
+   ],
+   "purpose": "مجموعات من الدفاتر للشركات التي تمسك حساباتها بطريقتين."
+  }
+ },
+ {
+  "key": "rounding-methods",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_rounding_form_view"
+  ],
+  "article": "accounting",
+  "who": [
+   "director",
+   "cfo"
+  ],
+  "en": {
+   "title": "Rounding methods",
+   "path": [
+    "Finance & accounting",
+    "Configuration",
+    "Accounting",
+    "Rounding methods"
+   ],
+   "purpose": "Rules for rounding the total of an invoice, for example to 25 fils."
+  },
+  "ar": {
+   "title": "طرق التقريب",
+   "path": [
+    "المالية والمحاسبة",
+    "التهيئة",
+    "المحاسبة",
+    "طرق التقريب"
+   ],
+   "purpose": "قواعد لتقريب مجموع الفاتورة، مثلًا إلى 25 فلسًا."
+  }
+ },
+ {
+  "key": "payment-terms",
+  "file": "finance",
+  "menus": [
+   "account.menu_action_payment_term_form"
+  ],
+  "article": "accounting",
+  "who": [
+   "director",
+   "cfo"
+  ],
+  "en": {
+   "title": "Payment terms",
+   "path": [
+    "Finance & accounting",
+    "Configuration",
+    "Invoicing",
+    "Payment terms"
+   ],
+   "purpose": "The agreements about when an invoice must be paid."
+  },
+  "ar": {
+   "title": "شروط السداد",
+   "path": [
+    "المالية والمحاسبة",
+    "التهيئة",
+    "الفوترة",
+    "شروط السداد"
+   ],
+   "purpose": "الاتفاقات على موعد دفع الفاتورة."
+  }
+ },
+ {
+  "key": "analytic-rules",
+  "file": "finance",
+  "menus": [
+   "account.menu_analytic__distribution_model"
+  ],
+  "article": "accounting",
+  "who": [
+   "director",
+   "cfo"
+  ],
+  "en": {
+   "title": "Analytic distribution models",
+   "path": [
+    "Finance & accounting",
+    "Configuration",
+    "Analytic accounting",
+    "Analytic distribution models"
+   ],
+   "purpose": "Rules that put a project on a line by themselves, for example for one supplier."
+  },
+  "ar": {
+   "title": "نماذج التوزيع التحليلي",
+   "path": [
+    "المالية والمحاسبة",
+    "التهيئة",
+    "المحاسبة التحليلية",
+    "نماذج التوزيع التحليلي"
+   ],
+   "purpose": "قواعد تضع المشروع على السطر تلقائيًا، مثلًا لمورد واحد."
+  }
+ },
+ {
+  "key": "analytic-accounts",
+  "file": "finance",
+  "menus": [
+   "account.account_analytic_def_account"
+  ],
+  "article": "accounting",
+  "who": [
+   "director",
+   "cfo"
+  ],
+  "en": {
+   "title": "Analytic accounts",
+   "path": [
+    "Finance & accounting",
+    "Configuration",
+    "Analytic accounting",
+    "Analytic accounts"
+   ],
+   "purpose": "One account for each project and department, next to the normal accounts."
+  },
+  "ar": {
+   "title": "الحسابات التحليلية",
+   "path": [
+    "المالية والمحاسبة",
+    "التهيئة",
+    "المحاسبة التحليلية",
+    "الحسابات التحليلية"
+   ],
+   "purpose": "حساب لكل مشروع وقسم إلى جانب الحسابات العادية."
+  }
+ },
+ {
+  "key": "analytic-plans",
+  "file": "finance",
+  "menus": [
+   "account.account_analytic_plan_menu"
+  ],
+  "article": "accounting",
+  "who": [
+   "director",
+   "cfo"
+  ],
+  "en": {
+   "title": "Analytic plans",
+   "path": [
+    "Finance & accounting",
+    "Configuration",
+    "Analytic accounting",
+    "Analytic plans"
+   ],
+   "purpose": "The ways in which you divide costs, such as by project and by department."
+  },
+  "ar": {
+   "title": "الخطط التحليلية",
+   "path": [
+    "المالية والمحاسبة",
+    "التهيئة",
+    "المحاسبة التحليلية",
+    "الخطط التحليلية"
+   ],
+   "purpose": "الطرق التي تقسم بها التكاليف، مثل حسب المشروع وحسب القسم."
   }
  },
  {

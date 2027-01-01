@@ -108,10 +108,14 @@ class Names:
     def tables(self, side):
         """The fields of the form (or the columns of a screen without a form) and the buttons."""
         view = self.rows['form'] if self.rows['form']['fields'] else self.rows['list']
+        # A chart without a list or form shows no fields, only what one may group by: name those that are explained.
+        chart_only = set(self.screen.get('views', ())) <= {'graph', 'pivot'}
         sections, buttons, lists = {}, [], {}
         explained = {(row['model'], row['name']) for row in view['fields'] if not row['parent']}
         for row in view['fields']:
             if row['type'] in QUIET_TYPES or row['name'] in QUIET_FIELDS or not row['label'][0] or row['name'] in self.page.get('skip', ()):
+                continue
+            if chart_only and not self.known(row, 'fields'):
                 continue
             title = row['tab'] if row['tab'][0] else row['section']
             if row['parent']:
@@ -131,7 +135,7 @@ class Names:
                 line['choices'] = [choice[side] for choice in row['choices']]
             # Both languages get the same parts: the English heading decides which rows belong together.
             sections.setdefault(title[0], (title[side], []))[1].append(line)
-        for row in self.rows['form']['buttons'] + self.rows['list']['buttons']:
+        for row in [] if chart_only else self.rows['form']['buttons'] + self.rows['list']['buttons']:
             if row['label'][side] and row['label'][side] not in [line['label'] for line in buttons] and row['name'] not in self.page.get('skip', ()):
                 buttons.append({'label': row['label'][side], 'note': self.text(self.note(row, 'buttons'), side)})
         return [{'title': title, 'rows': rows} for title, rows in sections.values()], buttons
