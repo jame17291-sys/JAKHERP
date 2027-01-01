@@ -50,8 +50,23 @@ class TestCertificates(SteelBatchCase):
         html = self.env['ir.actions.report']._render_qweb_html('jakh_steel.certificate_cover', self.release.ids)[0].decode()
         for word in ('BEAMS-1', 'HEAT-7', 'MC-1', 'MC-2'):
             self.assertIn(word, html)
+        self.assertNotIn('Not finished yet', html)
         self.assertIn('/jakh/steel/certificates/%s' % self.release.id, self.release.action_certificate_pack()['url'])
         report = type(self.env['ir.actions.report'])
         self.patch(report, '_render_qweb_pdf', lambda *_args, **_values: (PDF, 'pdf'))
         from odoo.tools.pdf import PdfFileReader
         self.assertEqual(len(PdfFileReader(io.BytesIO(self.release._certificate_pdf())).pages), 3)
+
+    def test_damaged_and_locked_files(self):
+        from odoo.tools.pdf import PdfFileReader, PdfFileWriter
+
+        def locked(password):
+            writer, raw = PdfFileWriter(), io.BytesIO()
+            writer.append_pages_from_reader(PdfFileReader(io.BytesIO(PDF)))
+            writer.encrypt(password, 'owner')
+            writer.write(raw)
+            return raw.getvalue()
+        for raw in (b'not a certificate', b'%PDF-1.4 cut off', locked('secret')):
+            self.refuse(lambda raw=raw: self.certificate(file=BinaryBytes(raw)), UserError)
+        # Only its editing is locked, so the client still gets its pages.
+        self.assertFalse(PdfFileReader(io.BytesIO(self.certificate(file=BinaryBytes(locked('')))._as_pdf())).is_encrypted)

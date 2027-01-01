@@ -1,11 +1,11 @@
 """Mill certificates: the steel maker's own test record for a heat, kept with every lot it covers and everything made from it."""
 import io
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
-from odoo.tools.pdf import merge_pdf
+from odoo.tools.pdf import PdfFileReader, PdfFileWriter, merge_pdf
 from odoo.addons.jakh_operations.models.procurement import lock_records
 
 from .access import flow, in_flow, require
@@ -45,6 +45,31 @@ class Certificate(models.Model):
     def _compute_display_name(self):
         for row in self:
             row.display_name = ' · '.join(filter(None, (row.name, row.heats)))
+
+    def _as_pdf(self):
+        """The file as plain PDF pages. A picture becomes one A4 page. Suppliers send damaged and locked files too, and those stop here."""
+        self.ensure_one()
+        raw, page = self.sudo().file.content or b'', io.BytesIO()
+        try:
+            if b'%PDF' in raw[:1024]:
+                reader, writer = PdfFileReader(io.BytesIO(raw), strict=False), PdfFileWriter()
+                if reader.is_encrypted:
+                    reader.decrypt('')  # Many mills lock only the editing, and then no password is needed to read.
+                if not len(reader.pages):
+                    raise ValueError('no pages')
+                writer.append_pages_from_reader(reader)
+                writer.write(page)
+            else:
+                picture = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
+                picture.save(page, 'PDF', resolution=max(picture.width / 8.27, picture.height / 11.69))
+        except Exception as error:  # noqa: BLE001 - the readers fail in many ways on a file from outside
+            raise UserError(_('The file of certificate %s cannot be opened. Add a PDF without a password, or a picture (JPG or PNG).', self.name)) from error
+        return page.getvalue()
+
+    @api.constrains('file')
+    def _check_file(self):
+        for row in self:
+            row._as_pdf()
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -194,11 +219,18 @@ class CertifiedRelease(models.Model):
         return {'type': 'ir.actions.act_url', 'url': '/jakh/steel/certificates/%s' % self.id, 'target': 'download'}
 
     def _certificate_rows(self):
-        """[(finished lot, [(source lot, its accepted certificates)])] for the cover page."""
-        rows = []
+        """[(finished lot, [(source lot, its accepted certificates)])] for the cover page. Steel of unfinished units comes last, without a lot."""
+        def facts(lots):
+            return [(lot, lot.certificate_ids.filtered(lambda row: row.state == 'accepted'))
+                    for lot in lots.filtered(lambda row: row.needs_certificate or row.certificate_ids).sorted('name')]
+        rows, used = [], self.env['stock.lot'].sudo()
         for lot in self.sudo()._batch_lots().sorted('name'):
-            sources = lot._steel_sources().filtered(lambda row: row.needs_certificate or row.certificate_ids).sorted('name')
-            rows.append((lot, [(source, source.certificate_ids.filtered(lambda row: row.state == 'accepted')) for source in sources]))
+            sources = lot._steel_sources()
+            used |= sources
+            rows.append((lot, facts(sources)))
+        waiting = self.sudo()._steel_lots() - used
+        if waiting:
+            rows.append((self.env['stock.lot'], facts(waiting)))
         return rows
 
     def _certificate_pdf(self):
@@ -206,15 +238,7 @@ class CertifiedRelease(models.Model):
         certificates = self._steel_lots()._certificate_facts()[0].sorted('name')
         documents = [self.env['ir.actions.report'].sudo()._render_qweb_pdf('jakh_steel.print_certificate_cover', self.ids)[0]]
         for row in certificates:
-            raw = row.file.content
-            if not raw.startswith(b'%PDF'):
-                page = io.BytesIO()
-                try:
-                    Image.open(io.BytesIO(raw)).convert('RGB').save(page, 'PDF', resolution=150)
-                except OSError as error:
-                    raise UserError(_('Certificate %s is neither a PDF nor a picture.', row.name)) from error
-                raw = page.getvalue()
-            documents.append(raw)
+            documents.append(row._as_pdf())
         return merge_pdf(documents)
 
 

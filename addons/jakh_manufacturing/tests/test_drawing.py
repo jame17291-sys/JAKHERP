@@ -1,5 +1,5 @@
 """The drawing on the workshop screen: only the released files, only for people who may open the operation."""
-from odoo.tests import HttpCase, new_test_user, tagged
+from odoo.tests import HttpCase, TransactionCase, new_test_user, tagged
 from .common import BatchCase
 
 
@@ -41,3 +41,12 @@ class TestDrawing(BatchCase, HttpCase):
             self.assertEqual(self.url_open(address % (work, file)).status_code, 404)
         self.authenticate('drawing.stranger', secret)
         self.assertEqual(self.url_open(address % (self.work.id, self.files.id)).status_code, 404)
+
+
+@tagged('post_install', '-at_install', 'jakh')
+class TestStyles(TransactionCase):
+    def test_the_styles_of_the_application_compile(self):
+        """One wrong line in any add-on takes the styles of the whole application away."""
+        bundle = self.env['ir.qweb']._get_asset_bundle('web.assets_web', js=False)
+        bundle.preprocess_css()
+        self.assertEqual(bundle.css_errors, [])

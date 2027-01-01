@@ -373,12 +373,6 @@ msgid "Certificate"
 msgstr "الشهادة"
 
 #. module: jakh_steel
-#. odoo-python
-#: code:addons/jakh_steel/models/certificate.py:0
-msgid "Certificate %s is neither a PDF nor a picture."
-msgstr "الشهادة %s ليست ملف PDF ولا صورة."
-
-#. module: jakh_steel
 #: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__file
 msgid "Certificate (PDF or picture)"
 msgstr "الشهادة (PDF أو صورة)"
@@ -1198,6 +1192,11 @@ msgid "Machine files (.nc, .nc1 or a zip of them)"
 msgstr "ملفات الآلات (.nc أو .nc1 أو ملف zip منها)"
 
 #. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "Machine files that do not fit this list and are not handed out:"
+msgstr "ملفات آلات لا تطابق هذه القائمة ولا تُسلَّم:"
+
+#. module: jakh_steel
 #: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__progress
 msgid "Made (% of weight)"
 msgstr "المصنوع (% من الوزن)"
@@ -1445,6 +1444,11 @@ msgid "Not arrived yet"
 msgstr "لم تصل بعد"
 
 #. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.certificate_cover
+msgid "Not finished yet"
+msgstr "لم تنته بعد"
+
+#. module: jakh_steel
 #. odoo-python
 #: code:addons/jakh_steel/models/load.py:0
 msgid "Not loaded: %s"
@@ -1639,10 +1643,20 @@ msgid "Pieces made"
 msgstr "القطع المصنوعة"
 
 #. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.load_form
+msgid "Pieces missing or damaged on arrival:"
+msgstr "قطع مفقودة أو تالفة عند الوصول:"
+
+#. module: jakh_steel
 #. odoo-javascript
 #: code:addons/jakh_steel/static/src/scan.xml:0 model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__piece_count
 msgid "Pieces on the list"
 msgstr "عدد القطع في القائمة"
+
+#. module: jakh_steel
+#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
+msgid "Pieces that changed after work began:"
+msgstr "قطع تغيرت بعد بدء العمل:"
 
 #. module: jakh_steel
 #. odoo-python
@@ -2283,12 +2297,6 @@ msgid "The bill of materials of %s exists already."
 msgstr "قائمة مواد %s موجودة بالفعل."
 
 #. module: jakh_steel
-#. odoo-python
-#: code:addons/jakh_steel/models/parts_list.py:0
-msgid "The cutting plans of this list exist already."
-msgstr "خطط القص لهذه القائمة موجودة بالفعل."
-
-#. module: jakh_steel
 #: model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
 msgid "The drawing changed after work began on this piece. Somebody from the office decides whether it can be used."
 msgstr "تغير الرسم بعد بدء العمل على هذه القطعة. يقرر شخص من المكتب إن كان يمكن استخدامها."
@@ -2304,6 +2312,12 @@ msgstr "تغير رسم القطعة %s بعد بدء العمل. يقرر ال�
 #: code:addons/jakh_steel/models/parts_list.py:0
 msgid "The file holds no steel part."
 msgstr "لا يحتوي الملف على أي قطعة فولاذ."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/certificate.py:0
+msgid "The file of certificate %s cannot be opened. Add a PDF without a password, or a picture (JPG or PNG)."
+msgstr "تعذر فتح ملف الشهادة %s. أضف ملف PDF بلا كلمة مرور أو صورة (JPG أو PNG)."
 
 #. module: jakh_steel
 #. odoo-python
@@ -2654,13 +2668,13 @@ msgstr "استخدام القطع"
 
 #. module: jakh_steel
 #: model_terms:ir.ui.view,arch_db:jakh_steel.piece_list
-msgid "Use these pieces as they are? The office has compared them with the current drawing."
-msgstr "هل تريد استخدام هذه القطع كما هي؟ قارنها المكتب بالرسم الحالي."
+msgid "Use these pieces as they are? Confirm only after somebody from the office has checked them."
+msgstr "هل تريد استخدام هذه القطع كما هي؟ أكّد فقط بعد أن يفحصها شخص من المكتب."
 
 #. module: jakh_steel
 #: model_terms:ir.ui.view,arch_db:jakh_steel.piece_form
-msgid "Use this piece as it is? The office has compared it with the current drawing."
-msgstr "هل تريد استخدام هذه القطعة كما هي؟ قارنها المكتب بالرسم الحالي."
+msgid "Use this piece as it is? Confirm only after somebody from the office has checked it."
+msgstr "هل تريد استخدام هذه القطعة كما هي؟ أكّد فقط بعد أن يفحصها شخص من المكتب."
 
 #. module: jakh_steel
 #. odoo-javascript
@@ -2823,25 +2837,10 @@ msgid "kg"
 msgstr "كغ"
 
 #. module: jakh_steel
-#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
-msgid "machine files do not fit this list. They are not handed out."
-msgstr "ملفات آلات لا تطابق هذه القائمة، ولا تُسلَّم."
-
-#. module: jakh_steel
 #. odoo-javascript
 #: code:addons/jakh_steel/static/src/scan.xml:0
 msgid "mm"
 msgstr "مم"
-
-#. module: jakh_steel
-#: model_terms:ir.ui.view,arch_db:jakh_steel.list_form
-msgid "pieces changed after work began."
-msgstr "قطع تغيرت بعد بدء العمل."
-
-#. module: jakh_steel
-#: model_terms:ir.ui.view,arch_db:jakh_steel.load_form
-msgid "pieces were missing or damaged on arrival."
-msgstr "قطع كانت مفقودة أو تالفة عند الوصول."
 
 #. module: jakh_steel
 #: model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet

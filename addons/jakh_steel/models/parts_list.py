@@ -413,11 +413,13 @@ class PartsList(models.Model):
         if not groups:
             raise UserError(_('Choose the stock material of these sections first, under Steel sections: %s', ', '.join(sorted(missing))))
         marker = '%s · ' % self.name
-        if Plan.search_count([('title', '=like', marker + '%'), ('company_id', '=', self.company_id.id), ('state', '!=', 'cancelled')]):
-            raise UserError(_('The cutting plans of this list exist already.'))
-        plans = Plan
+        # Pressed again after another section got its stock material, it makes the plans that are missing and opens all of them.
+        plans = Plan.search([('title', '=like', marker + '%'), ('company_id', '=', self.company_id.id), ('state', '!=', 'cancelled')])
+        made = set(plans.mapped('title'))
         for section, parts in groups.items():
             title, kind = marker + section.display_name, section.kind
+            if title in made:
+                continue
             for index, chunk in enumerate(self._chunks(parts)):
                 plans |= Plan.create({
                     'title': title + (' (%s)' % (index + 1) if index else ''), 'product_id': section.product_id.id, 'kind': kind, 'company_id': self.company_id.id,

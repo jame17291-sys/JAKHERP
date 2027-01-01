@@ -32,8 +32,8 @@
         <table class="table table-sm">
           <thead><tr><th>Finished lot</th><th>Steel lot</th><th>Material</th><th>Certificate</th><th>Heat numbers</th><th>Type</th></tr></thead>
           <tbody><t t-foreach="o._certificate_rows()" t-as="row"><t t-foreach="row[1]" t-as="source">
-            <tr t-foreach="source[1]" t-as="certificate" style="page-break-inside:avoid"><td><bdi t-field="row[0].name"/></td><td><bdi t-field="source[0].name"/></td><td><span t-field="source[0].product_id"/></td><td><bdi t-field="certificate.name"/></td><td><bdi t-field="certificate.heats"/></td><td><span t-field="certificate.kind"/></td></tr>
-            <tr t-if="not source[1]"><td><bdi t-field="row[0].name"/></td><td><bdi t-field="source[0].name"/></td><td><span t-field="source[0].product_id"/></td><td colspan="3"><strong>No accepted certificate</strong></td></tr>
+            <tr t-foreach="source[1]" t-as="certificate" style="page-break-inside:avoid"><td><bdi t-if="row[0]" t-field="row[0].name"/><t t-else="">Not finished yet</t></td><td><bdi t-field="source[0].name"/></td><td><span t-field="source[0].product_id"/></td><td><bdi t-field="certificate.name"/></td><td><bdi t-field="certificate.heats"/></td><td><span t-field="certificate.kind"/></td></tr>
+            <tr t-if="not source[1]"><td><bdi t-if="row[0]" t-field="row[0].name"/><t t-else="">Not finished yet</t></td><td><bdi t-field="source[0].name"/></td><td><span t-field="source[0].product_id"/></td><td colspan="3"><strong>No accepted certificate</strong></td></tr>
           </t></t></tbody>
         </table>
       </div>

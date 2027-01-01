@@ -2,6 +2,6 @@
 .jakh-workshop-sheet {
     margin-block: 14px;
     direction: ltr;
-    iframe { width: 100%; height: min(78vh, 900px); border: 1px solid #b9cac7; border-radius: 8px; background: #fff; }
+    iframe { width: 100%; height: unquote("min(78vh, 900px)"); border: 1px solid #b9cac7; border-radius: 8px; background: #fff; }
     img { max-width: 100%; height: auto; border: 1px solid #b9cac7; border-radius: 8px; }
 }

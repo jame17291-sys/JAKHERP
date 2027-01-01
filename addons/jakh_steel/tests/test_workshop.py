@@ -87,7 +87,9 @@ class TestBatchPieces(SteelBatchCase):
         self.assertEqual(source.machine_file_ids.taken_by, self.cutter)
         self.assertEqual([(row['name'], row['kind']) for row in shown['drawing_files']], [('R1.txt', 'file')])
         self.assertEqual(shown['drawing_notice'], '')
-        self.assertEqual(screen.read_label(pieces[0]._jakh_label_code())['work'], work.id)
+        for text in (pieces[0]._jakh_label_code(), ' b1/2 ', self.order.name):
+            self.assertEqual(screen.read_label(text)['work'], work.id)
+        self.refuse(lambda: screen.read_label('B1/9'), UserError)
 
 
 @tagged('post_install', '-at_install', 'jakh')

@@ -12,7 +12,7 @@
           <field name="state" widget="statusbar" statusbar_visible="draft,loading,left,arrived"/>
         </header>
         <sheet>
-          <div class="alert alert-danger" role="alert" invisible="not problem_count"><field name="problem_count" class="oe_inline"/> pieces were missing or damaged on arrival.</div>
+          <div class="alert alert-danger" role="alert" invisible="not problem_count">Pieces missing or damaged on arrival: <field name="problem_count" class="oe_inline"/></div>
           <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
           <group>
             <group><field name="project_id" readonly="state not in ('draft', 'loading')" options="{'no_create': True}"/><field name="place" readonly="state not in ('draft', 'loading')"/><field name="planned_on" readonly="state not in ('draft', 'loading')"/><field name="company_id" groups="base.group_multi_company" readonly="id"/></group>

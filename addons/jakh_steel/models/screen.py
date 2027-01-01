@@ -66,16 +66,20 @@ class SteelScreen(models.AbstractModel):
             return record
         if record or not re.search(r'/\d+$', code):
             raise UserError(_('Scan the label of a steel piece, or type its number, for example B12/3.'))
-        domain = [('name', '=ilike', code.replace('\\', '\\\\').replace('%', r'\%').replace('_', r'\_')), ('company_id', '=', self.env.company.id),
-                  ('state', '!=', 'cancelled')]
-        if load:
-            domain.append(('project_id', '=', load.project_id.id))
-        found = self.env['jakh.steel.piece'].search(domain, limit=2)
+        found = self._named(code, load)
         if len(found) > 1:
             raise UserError(_('More than one project has a piece %s. Scan its label.', code))
         if not found:
             raise UserError(_('This label is not known here, or you may not open it.'))
         return found
+
+    @api.model
+    def _named(self, code, load=None):
+        domain = [('name', '=ilike', code.replace('\\', '\\\\').replace('%', r'\%').replace('_', r'\_')), ('company_id', '=', self.env.company.id),
+                  ('state', '!=', 'cancelled')]
+        if load:
+            domain.append(('project_id', '=', load.project_id.id))
+        return self.env['jakh.steel.piece'].search(domain, limit=2)
 
     @api.model
     def scan(self, mode, code, step=False, load_id=False, condition='good', note=''):
@@ -161,8 +165,12 @@ class WorkshopScreen(models.AbstractModel):
     @api.model
     def read_label(self, text):
         """The label of a steel piece leads to the next open operation of the batch that makes it."""
-        record = read_code(self.env, text)
+        record, word = read_code(self.env, text), (text or '').strip()
+        if not record and re.search(r'/\d+$', word) and not self.env['mrp.production'].search_count([('name', '=ilike', word)], limit=1):
+            record = self.env['jakh.steel.screen']._named(word)
         if record and record._name == 'jakh.steel.piece':
+            if len(record) > 1:
+                raise UserError(_('More than one project has a piece %s. Scan its label.', word))
             orders = record.sudo().release_id.orders.filtered(lambda order: order.state in ('confirmed', 'progress', 'to_close'))
             work = orders.workorder_ids.filtered(lambda row: row.state in OPEN).sorted(lambda row: (row.sequence, row.id))[:1]
             if not work:

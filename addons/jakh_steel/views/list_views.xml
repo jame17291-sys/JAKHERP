@@ -22,8 +22,8 @@
             <button name="action_machine_files" type="object" class="oe_stat_button" icon="manufacturing" invisible="not file_count"><field name="file_count" widget="statinfo" string="Machine files"/></button>
           </div>
           <div class="alert alert-warning" role="alert" invisible="not notes"><field name="notes" readonly="1"/></div>
-          <div class="alert alert-danger" role="alert" invisible="not changed_count"><field name="changed_count" class="oe_inline"/> pieces changed after work began. <button name="action_changed" type="object" class="btn btn-link p-0" string="Decide what happens to them"/></div>
-          <div class="alert alert-danger" role="alert" invisible="not misfit_count"><field name="misfit_count" class="oe_inline"/> machine files do not fit this list. They are not handed out.</div>
+          <div class="alert alert-danger" role="alert" invisible="not changed_count">Pieces that changed after work began: <field name="changed_count" class="oe_inline"/> <button name="action_changed" type="object" class="btn btn-link p-0" string="Decide what happens to them"/></div>
+          <div class="alert alert-danger" role="alert" invisible="not misfit_count">Machine files that do not fit this list and are not handed out: <field name="misfit_count" class="oe_inline"/></div>
           <div class="oe_title"><h1><field name="title" readonly="state != 'draft'" placeholder="For example: main frames, phase 1"/></h1><field name="name" invisible="name == '/'"/></div>
           <group>
             <group>
