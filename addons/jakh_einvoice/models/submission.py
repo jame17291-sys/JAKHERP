@@ -6,12 +6,14 @@ Nothing is sent in a web request. The sender cron saves "being sent" before it o
 """
 from datetime import timedelta
 import logging
+import re
 import uuid
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 from ..lib.document import fingerprint
+from ..lib.wafeq import RECONCILE_CODES, RETRY_CODES
 
 _logger = logging.getLogger(__name__)
 
@@ -60,19 +62,28 @@ class EinvoiceSubmission(models.Model):
     @api.depends('message', 'state')
     def _compute_explanation(self):
         _ = self.env._
+        busy = _('The provider is busy or not ready. JAKH tries again by itself.')
+        looking = _('The provider may already have it. JAKH is looking.')
+        set_up = _('The provider did not accept the connection. Check the key, its permissions and the company\'s details there.')
         texts = {
             'not_connected': _('The connection is not complete: check its key and taxpayer ID.'),
             'no_answer': _('The provider did not answer. JAKH tries again by itself.'),
             'not_found': _('The provider does not have it, so JAKH sends it again.'),
             'internal_error': _('Something went wrong in JAKH. It tries again by itself.'),
-            'subscription_required': _('The provider asks for a paid plan.'),
             'grant_not_active': _('The company took back JAKH\'s permission at the provider.'),
-            'idempotency_key_reused': _('The provider may already have it. JAKH is looking.'),
-            'idempotency_unconfirmed': _('The provider may already have it. JAKH is looking.'),
             'duplicate_number': _('The provider already has a document with this number.'),
-        }
+            **dict.fromkeys(('subscription_required', 'wallet_insufficient_funds', 'http_402'), _('The provider asks for a paid plan.')),
+            **dict.fromkeys(('insufficient_scope', 'incomplete_profile', 'missing_supplier', 'http_401', 'http_403'), set_up),
+            **dict.fromkeys((*RECONCILE_CODES, 'http_409', 'unreadable_answer', 'no_receipt'), looking),
+            **dict.fromkeys(RETRY_CODES, busy)}
         for submission in self:
-            submission.explanation = texts.get((submission.message or '').split(':')[0], submission.message)
+            code = (submission.message or '').split(':')[0]
+            text = texts.get(code)
+            if not text and submission.state in ('ready', 'check') and code.startswith('http_'):
+                text = busy
+            elif not text and submission.state == 'refused' and re.fullmatch(r'[a-z0-9_]+', code):
+                text = _('The provider refused it (%(code)s).', code=code)
+            submission.explanation = text or submission.message
 
     @api.model
     def _queue(self, move, body, source_id, kind):

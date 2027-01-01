@@ -25,7 +25,8 @@ class AccountMove(models.Model):
     @api.depends('jakh_einvoice_ids.state')
     def _compute_jakh_einvoice_state(self):
         for move in self:
-            move.jakh_einvoice_state = move.sudo().jakh_einvoice_ids[:1].state or 'none'
+            # By id: inside one transaction the newest attempt stands last, not first.
+            move.jakh_einvoice_state = move.sudo().jakh_einvoice_ids.sorted('id')[-1:].state or 'none'
 
     @api.depends('company_id')
     def _compute_jakh_einvoice_connected(self):

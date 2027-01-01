@@ -663,6 +663,12 @@ msgstr "يطلب مزوّد الخدمة باقة مدفوعة."
 
 #. module: jakh_einvoice
 #. odoo-python
+#: code:addons/jakh_einvoice/models/submission.py:0
+msgid "The provider did not accept the connection. Check the key, its permissions and the company's details there."
+msgstr "لم يقبل مزوّد الخدمة الاتصال. تحقق من المفتاح وصلاحياته ومن بيانات الشركة لديه."
+
+#. module: jakh_einvoice
+#. odoo-python
 #: code:addons/jakh_einvoice/models/account_move.py:0
 msgid "The provider did not answer the check (%(code)s). Try again later."
 msgstr "لم يرد مزوّد الخدمة على التحقق (%(code)s). حاول لاحقًا."
@@ -688,8 +694,20 @@ msgstr "وجد مزوّد الخدمة ما يحتاج إلى تصحيح:"
 #. module: jakh_einvoice
 #. odoo-python
 #: code:addons/jakh_einvoice/models/submission.py:0
+msgid "The provider is busy or not ready. JAKH tries again by itself."
+msgstr "مزوّد الخدمة مشغول أو غير جاهز. سيعيد JAKH المحاولة تلقائيًا."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/submission.py:0
 msgid "The provider may already have it. JAKH is looking."
 msgstr "قد تكون لدى مزوّد الخدمة بالفعل. يتحقق JAKH من ذلك."
+
+#. module: jakh_einvoice
+#. odoo-python
+#: code:addons/jakh_einvoice/models/submission.py:0
+msgid "The provider refused it (%(code)s)."
+msgstr "رفضها مزوّد الخدمة (%(code)s)."
 
 #. module: jakh_einvoice
 #. odoo-python

@@ -16,7 +16,7 @@ KEY = 'pk_test_' + 'q' * 24
 CONTEXT = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
 
 
-@tagged('post_install', '-at_install')
+@tagged('post_install', '-at_install', 'jakh')
 class TestEinvoice(TransactionCase):
     @classmethod
     def setUpClass(cls):
@@ -134,7 +134,8 @@ class TestEinvoice(TransactionCase):
             for _turn in range(2):
                 move.with_user(self.finance).action_jakh_einvoice_send()
                 self.Submission._cron_send()
-            self.assertEqual(move.jakh_einvoice_ids.mapped('state'), ['accepted', 'refused'])
+            self.assertEqual(move.jakh_einvoice_ids.sorted('id').mapped('state'), ['refused', 'accepted'])
+            self.assertEqual(move.jakh_einvoice_state, 'accepted')
             self.assertNotEqual(calls[0][1][2], calls[1][1][2], 'A new attempt has a new key')
 
     def test_a_document_the_provider_may_hold_is_looked_for_first(self):
@@ -198,3 +199,52 @@ class TestEinvoice(TransactionCase):
             kind, body, _key = calls[-1][1]
             self.assertEqual(kind, 'credit_note')
             self.assertIn(b'"previous_document_id":"inv_qa"', body)
+
+    def test_a_certificate_invoice_waits_even_without_a_minus_line(self):
+        manager = new_test_user(self.env, login='qa.einvoice.manager', groups='jakh_core.group_manager', company_id=self.company.id,
+                                company_ids=[Command.set(self.company.ids)])
+        project = self.env['project.project'].create({'name': 'QA e-invoice project', 'company_id': self.company.id,
+                                                      'privacy_visibility': 'employees'})
+        wbs = self.env['jakh.wbs'].create({'name': 'QA work', 'code': 'EINV-QA', 'project_id': project.id, 'budget_amount': 1000})
+        contract = self.env['jakh.project.contract'].with_user(manager).create({
+            'name': 'QA e-invoice contract', 'project_id': project.id, 'partner_id': self.customer.id, 'journal_id': self.journal.id,
+            'income_account_id': self.journal.default_account_id.id, 'tax_ids': [Command.set(self.tax.ids)],
+            'line_ids': [Command.create({'name': 'QA concrete', 'code': 'EINV-1', 'wbs_id': wbs.id, 'quantity': 10, 'unit_price': 100,
+                                         'uom_id': self.env.ref('uom.product_uom_unit').id})]})
+        contract.action_activate()
+        certificate = self.env['jakh.payment.certificate'].with_user(manager).create({
+            'name': 'QA certificate', 'contract_id': contract.id,
+            'line_ids': [Command.create({'contract_line_id': contract.line_ids.id, 'cumulative_quantity': 5})]})
+        certificate.action_submit()
+        certificate.action_approve()
+        certificate.action_create_invoice()
+        invoice = certificate.invoice_id
+        invoice.action_post()
+        self.assertEqual(len(invoice.invoice_line_ids), 1)
+        with self.provider() as calls, self.assertRaises(UserError) as error:
+            invoice.with_user(manager).action_jakh_einvoice_send()
+        self.assertIn('wait until the accountant', str(error.exception))
+        self.assertFalse(calls or invoice.jakh_einvoice_ids)
+
+    def test_the_screens_show_the_buttons_only_with_a_connection(self):
+        view = self.env['account.move'].with_user(self.finance).get_view(self.env.ref('account.view_move_form').id, 'form')['arch']
+        for name in ('action_jakh_einvoice_check', 'action_jakh_einvoice_send', 'jakh_einvoice_state'):
+            self.assertIn(name, view)
+        move = self.invoice()
+        self.assertTrue(move.with_user(self.finance).jakh_einvoice_connected)
+        other = self.env['res.company'].create({'name': 'QA without a connection'})
+        self.assertFalse(self.env['account.move'].new({'company_id': other.id}).jakh_einvoice_connected)
+
+    def test_every_answer_reads_as_a_sentence(self):
+        from ..lib import wafeq
+        move = self.invoice()
+        with self.provider():
+            move.with_user(self.finance).action_jakh_einvoice_send()
+        submission = move.jakh_einvoice_ids
+        for code in (*wafeq.SETUP_CODES, *wafeq.RETRY_CODES, *wafeq.RECONCILE_CODES, 'unreadable_answer', 'http_503', 'http_401'):
+            submission.message = code
+            with self.subTest(code=code):
+                self.assertNotIn('_', submission.explanation)
+                self.assertTrue(submission.explanation.endswith('.'))
+        submission.message = 'SCH:ibr-1 The due date is wrong'
+        self.assertEqual(submission.explanation, 'SCH:ibr-1 The due date is wrong')

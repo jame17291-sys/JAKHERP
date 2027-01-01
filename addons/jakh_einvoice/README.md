@@ -37,5 +37,6 @@ draft, and a guard for restored copies: a copy of a live database must never sen
 ## Tests
 
 `tests/test_lib_standalone.py` needs no Odoo: a made-up provider answers on this computer over HTTP, including lost
-answers, refusals and every documented error. `tests/test_einvoice.py` covers the records and access inside Odoo.
+answers, refusals and every documented error. `tests/test_einvoice.py` covers the records, access and sending inside
+Odoo with a made-up provider.
 Built from the provider's public developer guide as read on 1 January 2027.
