@@ -170,7 +170,7 @@ async function open(page, base, task, shot) {
     // A list has many columns: a wider window shows them without scrolling sideways.
     if (manual) await page.setViewportSize({width: shot.width || (shot.domain || shot.new || shot.captions ? view.width : 1500), height: shot.height || view.height});
     await page.goto(`${base}/odoo/action-${shot.action || task.action}${shot.new ? '/new' : record}`);
-    await page.waitForSelector('.o_action_manager .o_view_controller, .o_action_manager > .o_action > *, .modal .o_form_view, .o_hr_attendance_kiosk_mode, .o_hr_attendance_kiosk_mode_container', {timeout: 30000});
+    await page.waitForSelector('.o_action_manager .o_view_controller, .o_action_manager > .o_action > *, .modal .o_form_view, .o_dashboard, .o-mail-Discuss, [class*=SettingsClientAction], .o_hr_attendance_kiosk_mode, .o_hr_attendance_kiosk_mode_container', {timeout: 30000});
     page.signedOut = await page.locator('.o_hr_attendance_kiosk_mode, .o_hr_attendance_kiosk_mode_container').count() > 0;
     await settle(page);
 }

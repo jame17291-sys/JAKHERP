@@ -1,0 +1,1899 @@
+[
+ {
+  "key": "productivity-home",
+  "menu": "jakh_core.menu_area_productivity",
+  "article": "communication",
+  "person": "site_engineer",
+  "related": [
+   "talks",
+   "my-calendar",
+   "my-to-dos"
+  ],
+  "purpose": [
+   "The front page for talks, calendar, contacts and your own tasks.",
+   "الصفحة الأولى للمحادثات والتقويم وجهات الاتصال ومهامك."
+  ],
+  "when": [
+   "When you look for a screen and do not know its place in the menu.",
+   "عندما تبحث عن شاشة ولا تعرف مكانها في القائمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find your screen",
+     "اعثر على شاشتك"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.jakh-area-card .jakh-area-title",
+      "Press the title of a card to open that screen.",
+      "اضغط عنوان البطاقة لفتح شاشتها."
+     ],
+     [
+      "css:.jakh-area-card li button",
+      "Or press one of the names under it.",
+      "أو اضغط أحد الأسماء تحته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A site engineer sees talks, calendar and tasks. A director also sees contacts and the data centre.",
+   "يرى مهندس الموقع المحادثات والتقويم والمهام. ويرى المدير أيضًا جهات الاتصال ومركز البيانات."
+  ],
+  "mistakes": [
+   [
+    [
+     "A screen from this guide is missing",
+     "شاشة من هذا الدليل غير موجودة"
+    ],
+    [
+     "Your designation does not include it. Ask an administrator.",
+     "وظيفتك لا تشملها. اسأل مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "data-centre",
+  "menu": "jakh_core.menu_data_centre",
+  "article": "implementation",
+  "person": "director",
+  "related": [
+   "set-up-workbook",
+   "bring-in-opportunities"
+  ],
+  "purpose": [
+   "Brings your existing data into the ERP from Excel files, one kind at a time.",
+   "يُدخل بياناتك الحالية إلى النظام من ملفات إكسل، نوعًا بعد نوع."
+  ],
+  "when": [
+   "At the start, and when you have a long list to enter.",
+   "عند البداية وعندما يكون لديك قائمة طويلة لإدخالها."
+  ],
+  "setup": [
+   [
+    "Begin with what others depend on: cost codes, trades and places, then projects.",
+    "ابدأ بما يعتمد عليه غيره: رموز التكلفة والتخصصات والأماكن ثم المشاريع."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose what to bring in",
+     "اختر ما تريد إدخاله"
+    ],
+    "width": 1600,
+    "height": 1000,
+    "steps": [
+     [
+      "css:.jakh-data-filters input",
+      "Type a word, such as budget.",
+      "اكتب كلمة مثل ميزانية."
+     ],
+     [
+      "css:.jakh-data-grid button.btn-primary",
+      "Press {} to get the Excel file for this kind.",
+      "اضغط {} للحصول على ملف إكسل لهذا النوع."
+     ],
+     [
+      "css:.jakh-data-grid summary, .jakh-data-grid details",
+      "Press here to read what each column means.",
+      "اضغط هنا لقراءة معنى كل عمود."
+     ],
+     [
+      "css:.jakh-data-centre button.btn-secondary",
+      "{} shows what you brought in before.",
+      "يعرض {} ما أدخلته سابقًا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "For its projects the sample company can fill in the file for work packages and budgets.",
+   "لمشاريعها تستطيع شركة العينة ملء ملف حزم العمل والميزانيات."
+  ],
+  "after": [
+   "The ERP shows what it would make. Only when you agree is everything saved, or nothing at all.",
+   "يعرض النظام ما سينشئه. ولا يُحفظ شيء إلا بموافقتك، فإما الكل وإما لا شيء."
+  ],
+  "mistakes": [
+   [
+    [
+     "The file is refused",
+     "يُرفض الملف"
+    ],
+    [
+     "Read the line in the answer. Most often a name is written in another way than in the ERP.",
+     "اقرأ السطر المذكور في الرد. غالبًا يكون اسم مكتوبًا بشكل مختلف عن النظام."
+    ]
+   ],
+   [
+    [
+     "You want to bring in paid invoices",
+     "تريد إدخال فواتير مدفوعة"
+    ],
+    [
+     "Approvals, postings and payments are not brought in. Do them on their own screens.",
+     "الموافقات والترحيل والدفعات لا تُدخل هكذا. نفذها في شاشاتها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "set-up-workbook",
+  "menu": "jakh_migration.menu_implementation_import",
+  "article": "implementation",
+  "person": "director",
+  "related": [
+   "data-centre"
+  ],
+  "purpose": [
+   "One Excel file with the basic facts of a new company.",
+   "ملف إكسل واحد فيه البيانات الأساسية لشركة جديدة."
+  ],
+  "when": [
+   "Once, at the start.",
+   "مرة واحدة عند البداية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See your files",
+     "شاهد ملفاتك"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:name",
+      "{} is what you called it.",
+      "{} هو ما سمّيته."
+     ],
+     [
+      "column:state",
+      "{} shows how far it has come.",
+      "{} تبيّن إلى أين وصل."
+     ],
+     [
+      "new",
+      "Press {} to begin.",
+      "اضغط {} للبدء."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Bring in the file",
+     "أدخل الملف"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "button:action_download_template",
+      "Press {} and fill it in.",
+      "اضغط {} واملأه."
+     ],
+     [
+      "field:upload",
+      "Choose the filled file here.",
+      "اختر الملف المملوء هنا."
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "A button for the preview appears. Read the result, tick that you have read it, and bring the data in.",
+   "يظهر زر المعاينة. اقرأ النتيجة وضع علامة أنك قرأتها ثم أدخل البيانات."
+  ],
+  "example": [
+   "The sample company has one file that was only begun.",
+   "لدى شركة العينة ملف واحد بُدئ به فقط."
+  ],
+  "mistakes": [
+   [
+    [
+     "The button to bring it in is missing",
+     "زر الإدخال غير موجود"
+    ],
+    [
+     "Look at the result first and tick that you have read it.",
+     "انظر إلى النتيجة أولًا وضع علامة أنك قرأتها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "bring-in-opportunities",
+  "menu": "jakh_migration.menu_crm_import",
+  "article": "implementation",
+  "person": "director",
+  "related": [
+   "data-centre",
+   "contacts"
+  ],
+  "purpose": [
+   "Brings open opportunities from another sales program.",
+   "يُدخل الفرص المفتوحة من برنامج مبيعات آخر."
+  ],
+  "when": [
+   "Once, when you stop using the other program.",
+   "مرة واحدة عند التوقف عن استخدام البرنامج الآخر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Bring in the file",
+     "أدخل الملف"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:source_system",
+      "Choose the other program.",
+      "اختر البرنامج الآخر."
+     ],
+     [
+      "field:upload",
+      "Choose its file.",
+      "اختر ملفه."
+     ],
+     [
+      "css:.modal-footer button:nth-of-type(1), .o_dialog footer button:nth-of-type(1)",
+      "Press {}. Nothing is saved yet.",
+      "اضغط {}. ولا يُحفظ شيء بعد."
+     ],
+     [
+      "field:reviewed",
+      "Tick it when you have checked that they are real customers.",
+      "ضع علامة بعد التأكد من أنهم عملاء حقيقيون."
+     ],
+     [
+      "css:.modal-footer button:nth-of-type(2), .o_dialog footer button:nth-of-type(2)",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Nothing was brought in this way in the sample company. Its opportunities were entered by hand.",
+   "لم يُدخل شيء بهذه الطريقة في شركة العينة. فقد أُدخلت فرصها يدويًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "Amounts and payments are missing",
+     "المبالغ والدفعات غير موجودة"
+    ],
+    [
+     "Only opportunities are taken. Money is never guessed.",
+     "تؤخذ الفرص فقط. ولا تُخمَّن الأموال أبدًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "contacts",
+  "menu": "contacts.res_partner_menu_contacts",
+  "article": "crm",
+  "person": "director",
+  "related": [
+   "contact-tags",
+   "industries"
+  ],
+  "purpose": [
+   "All companies and people you work with, in one list.",
+   "كل الشركات والأشخاص الذين تعمل معهم في قائمة واحدة."
+  ],
+  "when": [
+   "When you meet somebody new, or an address changes.",
+   "عندما تلتقي شخصًا جديدًا أو يتغير عنوان."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a contact",
+     "اعثر على جهة اتصال"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name, phone number or email here.",
+      "اكتب هنا اسمًا أو رقم هاتف أو بريدًا."
+     ],
+     [
+      "new",
+      "Look first, then press {}.",
+      "ابحث أولًا ثم اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Fill in the details",
+     "املأ التفاصيل"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Al Qudra Education Trust"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter the name as it should stand on documents.",
+      "أدخل الاسم كما ينبغي أن يظهر في المستندات."
+     ],
+     [
+      "field:vat",
+      "Enter the tax number of a company.",
+      "أدخل الرقم الضريبي للشركة."
+     ],
+     [
+      "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a",
+      "Add the people of the company here.",
+      "أضف هنا أشخاص الشركة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Al Qudra Education Trust is the client of the school fit-out.",
+   "مؤسسة القدرة التعليمية هي عميل تجهيز المدرسة."
+  ],
+  "after": [
+   "The contact can be chosen on quotations, orders, invoices and projects.",
+   "يمكن اختيار جهة الاتصال في عروض الأسعار والأوامر والفواتير والمشاريع."
+  ],
+  "mistakes": [
+   [
+    [
+     "The same company is there twice",
+     "الشركة نفسها موجودة مرتين"
+    ],
+    [
+     "Tick both lines and choose Merge in the action menu.",
+     "ضع علامة على السطرين واختر دمج من قائمة الإجراءات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "contact-tags",
+  "menu": "contacts.menu_partner_category_form",
+  "article": "crm",
+  "person": "director",
+  "related": [
+   "contacts",
+   "industries"
+  ],
+  "purpose": [
+   "Short words on contacts, to group them.",
+   "كلمات قصيرة على جهات الاتصال لتجميعها."
+  ],
+  "when": [
+   "When you want to find a group again, such as consultants.",
+   "عندما تريد العثور على مجموعة مثل الاستشاريين."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the tags",
+     "شاهد الوسوم"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the word.",
+      "{} هي الكلمة."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has three tags.",
+   "لدى شركة العينة ثلاثة وسوم."
+  ],
+  "mistakes": [
+   [
+    [
+     "Nobody uses the tags",
+     "لا أحد يستخدم الوسوم"
+    ],
+    [
+     "Keep few, and agree on them.",
+     "احتفظ بعدد قليل واتفقوا عليها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "industries",
+  "menu": "contacts.res_partner_industry_menu",
+  "article": "crm",
+  "person": "director",
+  "related": [
+   "contacts",
+   "contact-tags"
+  ],
+  "purpose": [
+   "The business a company is in, such as real estate.",
+   "مجال عمل الشركة، مثل العقارات."
+  ],
+  "when": [
+   "Only when one is missing.",
+   "فقط عندما ينقص مجال."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the list",
+     "شاهد القائمة"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is what you choose on a company.",
+      "{} هو ما تختاره في صفحة الشركة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The list comes filled with 21.",
+   "تأتي القائمة بـ 21 مجالًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "Two people choose different ones for the same kind of company",
+     "شخصان يختاران مجالين لنوع الشركة نفسه"
+    ],
+    [
+     "Delete those you do not use.",
+     "احذف ما لا تستخدمه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "countries",
+  "menu": "contacts.menu_country_partner",
+  "article": "settings",
+  "person": "director",
+  "related": [
+   "states",
+   "cities",
+   "country-groups"
+  ],
+  "purpose": [
+   "All countries with phone number and the way an address is written.",
+   "كل البلدان مع رمز الهاتف وطريقة كتابة العنوان."
+  ],
+  "when": [
+   "Almost never. The list is complete.",
+   "نادرًا جدًا. فالقائمة كاملة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a country",
+     "اعثر على بلد"
+    ],
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name here.",
+      "اكتب هنا اسمًا."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط سطرًا لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look at one country",
+     "انظر إلى بلد"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "AE"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:phone_code",
+      "{} is put in front of phone numbers.",
+      "{} يوضع قبل أرقام الهاتف."
+     ],
+     [
+      "css:.o_field_widget[name=state_ids]",
+      "Here stand the emirates.",
+      "هنا الإمارات."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The United Arab Emirates have the phone number 971 and seven emirates.",
+   "رمز هاتف الإمارات العربية المتحدة 971 وفيها سبع إمارات."
+  ],
+  "mistakes": [
+   [
+    [
+     "The address is printed in the wrong order",
+     "يُطبع العنوان بترتيب خاطئ"
+    ],
+    [
+     "The order of an address is set on its country.",
+     "يُحدد ترتيب العنوان في صفحة البلد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "states",
+  "menu": "contacts.menu_country_state_partner",
+  "article": "settings",
+  "person": "director",
+  "related": [
+   "countries",
+   "cities"
+  ],
+  "purpose": [
+   "Emirates, provinces and states of all countries.",
+   "الإمارات والمحافظات والولايات في كل البلدان."
+  ],
+  "when": [
+   "When one is missing in an address.",
+   "عندما تنقص واحدة في عنوان."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find one",
+     "اعثر على واحدة"
+    ],
+    "width": 1400,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name here.",
+      "اكتب هنا اسمًا."
+     ],
+     [
+      "column:country_id",
+      "{} tells where it is.",
+      "{} يبيّن أين هي."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Dubai is in the list with the code DU.",
+   "دبي في القائمة بالرمز DU."
+  ],
+  "mistakes": [
+   [
+    [
+     "The wrong place is offered in an address",
+     "يُعرض مكان خاطئ في عنوان"
+    ],
+    [
+     "Choose the country first.",
+     "اختر البلد أولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "cities",
+  "menu": "contacts.menu_res_city",
+  "article": "settings",
+  "person": "director",
+  "related": [
+   "countries",
+   "states"
+  ],
+  "purpose": [
+   "Cities with their post code, so that nobody has to type them.",
+   "المدن مع رمزها البريدي حتى لا يكتبها أحد."
+  ],
+  "when": [
+   "When you use the same cities again and again.",
+   "عندما تستخدم المدن نفسها مرارًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the cities",
+     "شاهد المدن"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the city.",
+      "{} هي المدينة."
+     ],
+     [
+      "column:state_id",
+      "{} is the emirate or province.",
+      "{} هي الإمارة أو المحافظة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has entered one city. People type the others.",
+   "أدخلت شركة العينة مدينة واحدة. ويكتب الناس غيرها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The city is not offered",
+     "لا تُعرض المدينة"
+    ],
+    [
+     "It belongs to another country in this list.",
+     "هي تابعة لبلد آخر في هذه القائمة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "country-groups",
+  "menu": "contacts.menu_country_group",
+  "article": "settings",
+  "person": "director",
+  "related": [
+   "countries"
+  ],
+  "purpose": [
+   "Countries taken together, such as the Gulf states.",
+   "بلدان مجمّعة معًا، مثل دول الخليج."
+  ],
+  "when": [
+   "When a price list or a tax rule counts for several countries.",
+   "عندما تسري قائمة أسعار أو قاعدة ضريبية على عدة بلدان."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the groups",
+     "شاهد المجموعات"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the group.",
+      "{} هي المجموعة."
+     ],
+     [
+      "row:0",
+      "Press a row to see its countries.",
+      "اضغط سطرًا لرؤية بلدانها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Eleven groups are supplied.",
+   "توجد إحدى عشرة مجموعة جاهزة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A tax is chosen wrongly for a country",
+     "تُختار ضريبة خاطئة لبلد"
+    ],
+    [
+     "The country is missing in the group of that tax rule.",
+     "البلد غير موجود في مجموعة تلك القاعدة الضريبية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "talks",
+  "menu": "mail.menu_root_discuss",
+  "article": "communication",
+  "person": "site_engineer",
+  "also": [
+   "mail.main_menu_discuss"
+  ],
+  "related": [
+   "channels",
+   "call-history",
+   "notification-choices"
+  ],
+  "purpose": [
+   "Written talks and calls with colleagues, inside the ERP.",
+   "محادثات مكتوبة ومكالمات مع الزملاء داخل النظام."
+  ],
+  "when": [
+   "When you want a quick answer. Write about a document under the document itself.",
+   "عندما تريد ردًا سريعًا. واكتب عن مستند أسفل المستند نفسه."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Write to a colleague",
+     "اكتب إلى زميل"
+    ],
+    "width": 1600,
+    "height": 1000,
+    "steps": [
+     [
+      "css:.o-mail-MessagingMenu-searchRow button.btn-primary",
+      "Press {} and choose a colleague.",
+      "اضغط {} واختر زميلًا."
+     ],
+     [
+      "css:.o-mail-MessagingMenu-tabContent .o-mail-MessagingMenuItem, .o-mail-MessagingMenu-tabContent",
+      "Or press a talk you have already.",
+      "أو اضغط محادثة موجودة."
+     ],
+     [
+      "css:.o-mail-MessagingMenu-navbar button:nth-of-type(2)",
+      "{} are talks for many people.",
+      "{} محادثات لأشخاص كثيرين."
+     ],
+     [
+      "css:.o-mail-MessagingMenu-navbar button:nth-of-type(4)",
+      "{} tell you where you were named.",
+      "تبيّن لك {} أين ذُكر اسمك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Ahmed Raza has one talk so far, with the assistant that greets new people.",
+   "لدى أحمد رضا محادثة واحدة حتى الآن مع المساعد الذي يرحب بالجدد."
+  ],
+  "mistakes": [
+   [
+    [
+     "The colleague does not answer",
+     "الزميل لا يرد"
+    ],
+    [
+     "Look at the dot beside the name. Without green the person is away.",
+     "انظر إلى النقطة بجانب الاسم. فإن لم تكن خضراء فالشخص غائب."
+    ]
+   ],
+   [
+    [
+     "An agreement was made here and cannot be found",
+     "تم اتفاق هنا ولا يمكن العثور عليه"
+    ],
+    [
+     "Write agreements under the project or the order, where all see them.",
+     "اكتب الاتفاقات أسفل المشروع أو الأمر حيث يراها الجميع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "channels",
+  "menu": "mail.menu_channel",
+  "article": "communication",
+  "person": "site_engineer",
+  "related": [
+   "talks",
+   "channel-headings"
+  ],
+  "purpose": [
+   "Talks for many people on one subject.",
+   "محادثات لأشخاص كثيرين حول موضوع واحد."
+  ],
+  "when": [
+   "When you start a team or a project.",
+   "عندما تبدأ فريقًا أو مشروعًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the channels",
+     "شاهد القنوات"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Press a card to open the channel.",
+      "اضغط بطاقة لفتح القناة."
+     ],
+     [
+      "button:action_unfollow",
+      "Press {} when you no longer want its messages.",
+      "اضغط {} عندما لا تريد رسائلها."
+     ],
+     [
+      "new",
+      "Press {} to make one.",
+      "اضغط {} لإنشاء واحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one channel for everybody, called General.",
+   "لدى شركة العينة قناة واحدة للجميع اسمها General."
+  ],
+  "mistakes": [
+   [
+    [
+     "Strangers read the channel",
+     "يقرأ الغرباء القناة"
+    ],
+    [
+     "Open it and choose who may join.",
+     "افتحها واختر من يجوز له الانضمام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "call-history",
+  "menu": "mail.discuss_call_history_menu",
+  "article": "communication",
+  "person": "site_engineer",
+  "related": [
+   "talks",
+   "recording-notice"
+  ],
+  "purpose": [
+   "The calls you took part in, with the recording if there is one.",
+   "المكالمات التي شاركت فيها مع التسجيل إن وُجد."
+  ],
+  "when": [
+   "When you want to hear again what was said.",
+   "عندما تريد سماع ما قيل مرة أخرى."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See your calls",
+     "شاهد مكالماتك"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:start_dt",
+      "{} is when it began.",
+      "{} هو وقت البدء."
+     ],
+     [
+      "column:jakh_project_id",
+      "{} is what it was about.",
+      "{} هو ما دارت حوله."
+     ],
+     [
+      "column:jakh_recording_expires_on",
+      "After this day the recording is deleted.",
+      "بعد هذا اليوم يُحذف التسجيل."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Nobody has made a call in this copy of the sample company.",
+   "لم يُجرِ أحد مكالمة في هذه النسخة من شركة العينة."
+  ],
+  "mistakes": [
+   [
+    [
+     "There is no recording",
+     "لا يوجد تسجيل"
+    ],
+    [
+     "Recording is off until an administrator sets it up, and everybody has to agree.",
+     "التسجيل موقوف حتى يضبطه مدير النظام، ويجب أن يوافق الجميع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "talk-settings",
+  "menu": "mail.menu_settings",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "talks",
+   "recording-notice"
+  ],
+  "purpose": [
+   "Settings for talks, translation and the recording of meetings.",
+   "إعدادات المحادثات والترجمة وتسجيل الاجتماعات."
+  ],
+  "when": [
+   "Once, at the start.",
+   "مرة واحدة عند البداية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose what you use",
+     "اختر ما تستخدمه"
+    ],
+    "height": 1200,
+    "steps": [
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Each box is one option. Change what you need, then press {}.",
+      "كل مربع خيار. غيّر ما تحتاجه ثم اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Recording is off in the sample company, because it needs a server of its own.",
+   "التسجيل موقوف في شركة العينة لأنه يحتاج إلى خادم خاص."
+  ],
+  "mistakes": [
+   [
+    [
+     "You do not see this screen",
+     "لا ترى هذه الشاشة"
+    ],
+    [
+     "Only an administrator may change settings.",
+     "لا يغير الإعدادات إلا مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "channel-headings",
+  "menu": "mail.menu_discuss_category",
+  "article": "communication",
+  "person": "site_engineer",
+  "related": [
+   "channels"
+  ],
+  "purpose": [
+   "Headings that group channels in the list.",
+   "عناوين تجمع القنوات في القائمة."
+  ],
+  "when": [
+   "When you have more channels than you can see at once.",
+   "عندما تكون القنوات أكثر مما تراه دفعة واحدة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the headings",
+     "شاهد العناوين"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "css:.o_list_table thead",
+      "Each line is one heading with its channels.",
+      "كل سطر عنوان واحد مع قنواته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one channel, so it needs no headings.",
+   "لدى شركة العينة قناة واحدة فلا تحتاج إلى عناوين."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot add one",
+     "لا يمكنك إضافة واحد"
+    ],
+    [
+     "Only administrators can.",
+     "لا يستطيع ذلك إلا مديرو النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "ready-answers",
+  "menu": "mail.menu_canned_responses",
+  "article": "communication",
+  "person": "site_engineer",
+  "related": [
+   "talks"
+  ],
+  "purpose": [
+   "Sentences you write often, behind a short word.",
+   "جمل تكتبها كثيرًا خلف كلمة قصيرة."
+  ],
+  "when": [
+   "When you type the same answer again and again.",
+   "عندما تكتب الرد نفسه مرارًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the answers",
+     "شاهد الردود"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:source",
+      "Type :: and {} in a message.",
+      "اكتب :: ثم {} في الرسالة."
+     ],
+     [
+      "column:substitution",
+      "{} is what then appears.",
+      "{} هو ما يظهر بعدها."
+     ],
+     [
+      "new",
+      "Press {} to write one.",
+      "اضغط {} لكتابة واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "If you type ::hello in a talk, the greeting appears by itself.",
+   "إذا كتبت ::hello في محادثة ظهرت التحية من نفسها."
+  ],
+  "mistakes": [
+   [
+    [
+     "Colleagues cannot use your answer",
+     "لا يستطيع الزملاء استخدام ردك"
+    ],
+    [
+     "Choose the groups that may use it.",
+     "اختر المجموعات التي يجوز لها استخدامه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mention-roles",
+  "menu": "mail.menu_roles",
+  "article": "communication",
+  "person": "site_engineer",
+  "related": [
+   "talks",
+   "channels"
+  ],
+  "purpose": [
+   "One name for several people, so that you can call them all at once.",
+   "اسم واحد لعدة أشخاص لتناديهم جميعًا معًا."
+  ],
+  "when": [
+   "When you often need the same group, such as first aid.",
+   "عندما تحتاج كثيرًا إلى المجموعة نفسها، مثل الإسعاف الأولي."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the roles",
+     "شاهد الأدوار"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "css:.o_list_table thead",
+      "Each line is one role with its people.",
+      "كل سطر دور واحد مع أشخاصه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has none yet. An administrator can add them.",
+   "ليس لدى شركة العينة أي منها بعد. ويستطيع مدير النظام إضافتها."
+  ],
+  "mistakes": [
+   [
+    [
+     "A role gives no rights",
+     "الدور لا يمنح صلاحيات"
+    ],
+    [
+     "Right. It only tells people. Rights come from the access preset.",
+     "صحيح. هو يبلّغ الناس فقط. والصلاحيات تأتي من مجموعة الصلاحيات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "recording-notice",
+  "menu": "jakh_meeting.menu_recording_notice",
+  "article": "communication",
+  "person": "admin",
+  "related": [
+   "recording-consents",
+   "recording-events",
+   "call-history"
+  ],
+  "purpose": [
+   "The text people read before they agree to be recorded.",
+   "النص الذي يقرؤه الناس قبل الموافقة على تسجيلهم."
+  ],
+  "when": [
+   "Before the first recording, and when the law changes.",
+   "قبل أول تسجيل وعندما يتغير القانون."
+  ],
+  "setup": [
+   [
+    "You need the extra role Meeting recording administrator. Add it in {menu:jakh_core.menu_access_add_user} under Advanced access.",
+    "تحتاج إلى الدور الإضافي مسؤول تسجيلات الاجتماعات. أضفه في {menu:jakh_core.menu_access_add_user} تحت الصلاحيات المتقدمة."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the text",
+     "اقرأ النص"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a",
+      "Read the English text.",
+      "اقرأ النص الإنجليزي."
+     ],
+     [
+      "css:.o_notebook .nav-item:nth-child(2) button, .o_notebook .nav-item:nth-child(2) a",
+      "Read the Arabic text. Both must say the same.",
+      "اقرأ النص العربي. ويجب أن يقول الاثنان الشيء نفسه."
+     ],
+     [
+      "field:state",
+      "{} shows whether it may be used.",
+      "{} تبيّن هل يجوز استخدامه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The supplied text waits for approval in the sample company. So nothing can be recorded.",
+   "ينتظر النص الجاهز الموافقة في شركة العينة. فلا يمكن تسجيل شيء."
+  ],
+  "after": [
+   "Another administrator approves it. Each change makes a new version and stops recording until then.",
+   "يعتمده مدير نظام آخر. وكل تغيير ينشئ إصدارًا جديدًا ويوقف التسجيل حتى ذلك الحين."
+  ],
+  "mistakes": [
+   [
+    [
+     "Is the supplied text enough for the law?",
+     "هل يكفي النص الجاهز قانونيًا؟"
+    ],
+    [
+     "Ask your lawyer and a translator to read it first.",
+     "اطلب من محاميك ومترجم قراءته أولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "recording-consents",
+  "menu": "jakh_meeting.menu_recording_consents",
+  "article": "communication",
+  "person": "admin",
+  "related": [
+   "recording-notice",
+   "recording-events"
+  ],
+  "purpose": [
+   "Who agreed to be recorded, and who did not. Nobody can change it.",
+   "من وافق على تسجيله ومن لم يوافق. ولا يمكن لأحد تغييره."
+  ],
+  "when": [
+   "When somebody asks whether a recording was allowed.",
+   "عندما يسأل شخص هل كان التسجيل مسموحًا."
+  ],
+  "setup": [
+   [
+    "You need the extra role Meeting recording administrator. Add it in {menu:jakh_core.menu_access_add_user} under Advanced access.",
+    "تحتاج إلى الدور الإضافي مسؤول تسجيلات الاجتماعات. أضفه في {menu:jakh_core.menu_access_add_user} تحت الصلاحيات المتقدمة."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the answers",
+     "شاهد الردود"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:participant_name",
+      "{} is who was asked.",
+      "{} هو من سُئل."
+     ],
+     [
+      "column:decision",
+      "{} is the answer.",
+      "{} هو الرد."
+     ],
+     [
+      "column:notice_version_id",
+      "{} is the text the person saw.",
+      "{} هو النص الذي رآه الشخص."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Nothing was recorded in the sample company, so the list is empty.",
+   "لم يُسجل شيء في شركة العينة، فالقائمة فارغة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A person is in a recording but not in the list",
+     "شخص في تسجيل لكنه ليس في القائمة"
+    ],
+    [
+     "Tell an administrator at once, and do not share the recording.",
+     "أخبر مدير النظام فورًا ولا تشارك التسجيل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "recording-events",
+  "menu": "jakh_meeting.menu_recording_events",
+  "article": "communication",
+  "person": "admin",
+  "related": [
+   "recording-notice",
+   "recording-consents",
+   "business-audit"
+  ],
+  "purpose": [
+   "Each recording, each look at it and each deletion, with the name.",
+   "كل تسجيل وكل اطلاع عليه وكل حذف مع الاسم."
+  ],
+  "when": [
+   "When you want to know who opened a recording.",
+   "عندما تريد أن تعرف من فتح تسجيلًا."
+  ],
+  "setup": [
+   [
+    "You need the extra role Meeting recording administrator. Add it in {menu:jakh_core.menu_access_add_user} under Advanced access.",
+    "تحتاج إلى الدور الإضافي مسؤول تسجيلات الاجتماعات. أضفه في {menu:jakh_core.menu_access_add_user} تحت الصلاحيات المتقدمة."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what happened",
+     "شاهد ما حدث"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:create_date",
+      "{} is when it happened.",
+      "{} هو وقت الحدوث."
+     ],
+     [
+      "column:actor_id",
+      "This is who did it.",
+      "هذا هو من فعله."
+     ],
+     [
+      "column:event_label",
+      "{} says what happened.",
+      "{} يقول ما حدث."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Nothing was recorded in the sample company, so the list is empty.",
+   "لم يُسجل شيء في شركة العينة، فالقائمة فارغة."
+  ],
+  "mistakes": [
+   [
+    [
+     "You want to delete a line",
+     "تريد حذف سطر"
+    ],
+    [
+     "That is not possible. The record proves what was done.",
+     "هذا غير ممكن. فالسجل يثبت ما جرى."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "notification-choices",
+  "menu": "mail.menu_notification_settings",
+  "article": "communication",
+  "person": "site_engineer",
+  "related": [
+   "talks",
+   "sound-and-picture"
+  ],
+  "purpose": [
+   "Says for which messages you are told.",
+   "يحدد الرسائل التي تُبلّغ عنها."
+  ],
+  "when": [
+   "When you get too many signals, or miss something.",
+   "عندما تصلك إشعارات كثيرة أو يفوتك شيء."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose your signals",
+     "اختر إشعاراتك"
+    ],
+    "width": 1400,
+    "height": 700,
+    "steps": [
+     [
+      "css:.o-mail-DiscussNotificationSettings button:nth-of-type(1)",
+      "{} tells you about everything.",
+      "{}: تُبلّغ بكل شيء."
+     ],
+     [
+      "css:.o-mail-DiscussNotificationSettings button.o-selected",
+      "{} tells you only when somebody writes your name.",
+      "{}: تُبلّغ فقط عندما يكتب أحد اسمك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "New people begin with the middle choice.",
+   "يبدأ الجدد بالخيار الأوسط."
+  ],
+  "mistakes": [
+   [
+    [
+     "The phone stays silent",
+     "الهاتف صامت"
+    ],
+    [
+     "Allow notifications for this page in the browser too.",
+     "اسمح بالإشعارات لهذه الصفحة في المتصفح أيضًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "sound-and-picture",
+  "menu": "mail.menu_call_settings",
+  "article": "communication",
+  "person": "site_engineer",
+  "related": [
+   "talks",
+   "call-history"
+  ],
+  "purpose": [
+   "Your microphone, loudspeaker and camera for calls.",
+   "الميكروفون والسماعة والكاميرا للمكالمات."
+  ],
+  "when": [
+   "Before your first call.",
+   "قبل أول مكالمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Try your microphone",
+     "جرّب الميكروفون"
+    ],
+    "width": 1400,
+    "height": 700,
+    "steps": [
+     [
+      "css:.o-mail-DeviceSelect-button",
+      "Press here and allow the browser to use it.",
+      "اضغط هنا واسمح للمتصفح باستخدامه."
+     ],
+     [
+      "css:.o-mail-DiscussCallSettingsClientAction .o-mail-Tabs-content button:not(.dropdown-toggle)",
+      "Press {} and speak. The line must move.",
+      "اضغط {} وتكلم. يجب أن يتحرك الخط."
+     ],
+     [
+      "css:.o-mail-TabHeader:nth-of-type(2)",
+      "{} is for the camera.",
+      "{} للكاميرا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "On a noisy site, choose that the microphone is open only while you press a key.",
+   "في موقع صاخب اختر أن يعمل الميكروفون فقط أثناء ضغط مفتاح."
+  ],
+  "mistakes": [
+   [
+    [
+     "Nobody hears you",
+     "لا يسمعك أحد"
+    ],
+    [
+     "The browser may not use the microphone. Press the lock beside the address.",
+     "لا يُسمح للمتصفح باستخدام الميكروفون. اضغط القفل بجانب العنوان."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "my-calendar",
+  "menu": "calendar.calendar_event_menu",
+  "article": "communication",
+  "person": "site_engineer",
+  "also": [
+   "calendar.calendar_menu_config"
+  ],
+  "related": [
+   "calendars",
+   "meeting-tags",
+   "my-to-dos"
+  ],
+  "purpose": [
+   "Your meetings, your leave and your reminders.",
+   "اجتماعاتك وإجازاتك وتذكيراتك."
+  ],
+  "when": [
+   "Every day, and when you plan a meeting.",
+   "كل يوم وعندما تخطط لاجتماع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See your week",
+     "شاهد أسبوعك"
+    ],
+    "width": 1700,
+    "height": 1000,
+    "steps": [
+     [
+      "css:.o_calendar_renderer .fc-event, .o_calendar_renderer",
+      "Press an entry to read it. Press a free time to add one.",
+      "اضغط موعدًا لقراءته. واضغط وقتًا فارغًا لإضافة موعد."
+     ],
+     [
+      "css:.o_calendar_filter_items",
+      "Choose whose calendar you see.",
+      "اختر تقويم من تريد رؤيته."
+     ],
+     [
+      "new",
+      "Press {} for a meeting with all details.",
+      "اضغط {} لاجتماع بكل التفاصيل."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Plan a meeting",
+     "خطط لاجتماع"
+    ],
+    "new": true,
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Say what it is about.",
+      "اذكر موضوعه."
+     ],
+     [
+      "field:partner_ids",
+      "Add the people.",
+      "أضف الأشخاص."
+     ],
+     [
+      "css:.o_field_widget[name=start], .o_field_daterange",
+      "Choose the day and the time.",
+      "اختر اليوم والوقت."
+     ],
+     [
+      "field:location",
+      "Say where.",
+      "اذكر المكان."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Ahmed Raza has to approve a daily report on 29 December 2026. It stands in the calendar as a reminder.",
+   "على أحمد رضا اعتماد تقرير يومي في 29 ديسمبر 2026. ويظهر في التقويم كتذكير."
+  ],
+  "after": [
+   "The people get an invitation and can say yes or no.",
+   "تصل دعوة إلى الأشخاص ويمكنهم القبول أو الاعتذار."
+  ],
+  "mistakes": [
+   [
+    [
+     "The time is wrong by hours",
+     "الوقت خاطئ بساعات"
+    ],
+    [
+     "Check the time zone on your own user page.",
+     "تحقق من المنطقة الزمنية في صفحة المستخدم الخاصة بك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "calendar-settings",
+  "menu": "calendar.menu_calendar_settings",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "my-calendar"
+  ],
+  "purpose": [
+   "Connects the calendar with Outlook or Google.",
+   "يربط التقويم مع أوتلوك أو جوجل."
+  ],
+  "when": [
+   "Once, if people use one of them.",
+   "مرة واحدة إن كان الناس يستخدمون أحدهما."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose the other calendar",
+     "اختر التقويم الآخر"
+    ],
+    "height": 800,
+    "steps": [
+     [
+      "css:.o_setting_box",
+      "Each box is one connection. Its text says what it needs.",
+      "كل مربع اتصال، ويشرح نصه ما يحتاجه."
+     ],
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Press {}. The page reloads.",
+      "اضغط {}، فتُحمّل الصفحة من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses neither of them.",
+   "لا تستخدم شركة العينة أيًا منهما."
+  ],
+  "mistakes": [
+   [
+    [
+     "You do not see this screen",
+     "لا ترى هذه الشاشة"
+    ],
+    [
+     "Only an administrator may change settings.",
+     "لا يغير الإعدادات إلا مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "calendars",
+  "menu": "calendar.menu_calendar_calendars",
+  "article": "communication",
+  "person": "site_engineer",
+  "related": [
+   "my-calendar"
+  ],
+  "purpose": [
+   "The calendars you own, with the people who may look.",
+   "التقاويم التي تملكها مع من يجوز لهم الاطلاع."
+  ],
+  "when": [
+   "When a colleague should see your plans.",
+   "عندما ينبغي أن يرى زميل خططك."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See your calendars",
+     "شاهد تقاويمك"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:share_user_ids",
+      "Add the people who may look.",
+      "أضف من يجوز لهم الاطلاع."
+     ],
+     [
+      "column:calendar_default_privacy",
+      "{} says what others see of new entries.",
+      "{} يقول ما يراه الآخرون من المواعيد الجديدة."
+     ],
+     [
+      "new",
+      "Press {} for another calendar.",
+      "اضغط {} لتقويم آخر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Ahmed Raza has one calendar, and others may see it.",
+   "لدى أحمد رضا تقويم واحد ويجوز للآخرين رؤيته."
+  ],
+  "mistakes": [
+   [
+    [
+     "Others read private entries",
+     "يقرأ الآخرون مواعيد خاصة"
+    ],
+    [
+     "Mark the entry as private, or change the choice here.",
+     "ضع علامة خاص على الموعد أو غيّر الخيار هنا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "places-of-work",
+  "menu": "hr_calendar.menu_hr_homeworking_location_menu",
+  "article": "communication",
+  "person": "site_engineer",
+  "related": [
+   "my-calendar",
+   "work-places"
+  ],
+  "purpose": [
+   "The list of places where people can work.",
+   "قائمة الأماكن التي يمكن للناس العمل فيها."
+  ],
+  "when": [
+   "When you wonder what a place in the calendar means.",
+   "عندما تتساءل عن معنى مكان في التقويم."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the places",
+     "شاهد الأماكن"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the place.",
+      "{} هو المكان."
+     ],
+     [
+      "column:address_id",
+      "{} is its address.",
+      "{} هو عنوانه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has a head office. HR looks after the list.",
+   "لدى شركة العينة مكتب رئيسي. وتعتني الموارد البشرية بالقائمة."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot add a place",
+     "لا يمكنك إضافة مكان"
+    ],
+    [
+     "Ask HR. They do it in {menu:hr.menu_hr_work_location_tree}.",
+     "اسأل الموارد البشرية. فهي تضيفه في {menu:hr.menu_hr_work_location_tree}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "meeting-reminders",
+  "menu": "calendar.calendar_submenu_reminders",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "my-calendar"
+  ],
+  "purpose": [
+   "The reminders people can choose for a meeting.",
+   "التذكيرات التي يمكن اختيارها لاجتماع."
+  ],
+  "when": [
+   "When another time is needed, such as two days before.",
+   "عندما يلزم وقت آخر، مثل يومين قبل الموعد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the reminders",
+     "شاهد التذكيرات"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Each card is one way and one time.",
+      "كل بطاقة طريقة واحدة ووقت واحد."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The list has eight, from 15 minutes to one day before.",
+   "في القائمة ثمانية، من 15 دقيقة إلى يوم قبل الموعد."
+  ],
+  "mistakes": [
+   [
+    [
+     "The email reminder does not come",
+     "لا يصل التذكير بالبريد"
+    ],
+    [
+     "The ERP has no mail server yet.",
+     "لا يوجد خادم بريد للنظام بعد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "meeting-tags",
+  "menu": "calendar.calendar_submenu_event_type",
+  "article": "communication",
+  "person": "site_engineer",
+  "related": [
+   "my-calendar"
+  ],
+  "purpose": [
+   "Short words on meetings, to find them again.",
+   "كلمات قصيرة على الاجتماعات للعثور عليها."
+  ],
+  "when": [
+   "When you search old meetings often.",
+   "عندما تبحث كثيرًا في اجتماعات قديمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the tags",
+     "شاهد الوسوم"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the word.",
+      "{} هي الكلمة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one: Site coordination.",
+   "لدى شركة العينة وسم واحد: تنسيق الموقع."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot add one here",
+     "لا يمكنك إضافة واحد هنا"
+    ],
+    [
+     "Ask an administrator.",
+     "اسأل مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "my-to-dos",
+  "menu": "project_todo.menu_todo_todos",
+  "article": "communication",
+  "person": "site_engineer",
+  "related": [
+   "my-calendar",
+   "productivity-home"
+  ],
+  "purpose": [
+   "Your private list of things to do. Nobody else sees it.",
+   "قائمتك الخاصة بما يجب فعله. لا يراها غيرك."
+  ],
+  "when": [
+   "When something comes to your mind and belongs to no project.",
+   "عندما يخطر لك شيء لا يخص مشروعًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See your list",
+     "شاهد قائمتك"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_kanban_group:nth-child(1) .o_kanban_header",
+      "New things begin in the first column.",
+      "تبدأ الأشياء الجديدة في العمود الأول."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Pull a card to the column of the day you want to do it.",
+      "اسحب البطاقة إلى عمود اليوم الذي تريد إنجازها فيه."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Everybody begins with one card that says welcome.",
+   "يبدأ الجميع ببطاقة ترحيب واحدة."
+  ],
+  "mistakes": [
+   [
+    [
+     "You want to give the work to somebody",
+     "تريد إعطاء العمل لشخص"
+    ],
+    [
+     "Open it, press Convert to Task and choose the project.",
+     "افتحه واضغط تحويل إلى مهمة واختر المشروع."
+    ]
+   ]
+  ]
+ }
+]

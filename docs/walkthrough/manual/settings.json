@@ -1,0 +1,2179 @@
+[
+ {
+  "key": "administration-home",
+  "menu": "jakh_core.menu_administration",
+  "article": "settings",
+  "person": "director",
+  "related": [
+   "users-and-access",
+   "approval-rules",
+   "general-settings"
+  ],
+  "purpose": [
+   "The front page for rights, approvals and the settings of the whole company.",
+   "الصفحة الأولى للصلاحيات والموافقات وإعدادات الشركة كلها."
+  ],
+  "when": [
+   "When you set something up and do not know its place in the menu.",
+   "عندما تضبط شيئًا ولا تعرف مكانه في القائمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find your screen",
+     "اعثر على شاشتك"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.jakh-area-card .jakh-area-title",
+      "Press the title of a card to open that screen.",
+      "اضغط عنوان البطاقة لفتح شاشتها."
+     ],
+     [
+      "css:.jakh-area-card li button",
+      "Or press one of the names under it.",
+      "أو اضغط أحد الأسماء تحته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The construction director of the sample company sees the cards for approvals and project rules. Users and general settings are shown to administrators only.",
+   "يرى مدير الإنشاءات في شركة العينة بطاقات الموافقات وقواعد المشاريع. أما المستخدمون والإعدادات العامة فلمديري النظام فقط."
+  ],
+  "mistakes": [
+   [
+    [
+     "A screen from this guide is missing",
+     "شاشة من هذا الدليل غير موجودة"
+    ],
+    [
+     "Your designation does not include it. Ask an administrator.",
+     "وظيفتك لا تشملها. اسأل مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "users-and-access",
+  "menu": "jakh_core.menu_users_access",
+  "article": "access",
+  "person": "admin",
+  "also": [
+   "jakh_core.menu_access_manage_users"
+  ],
+  "related": [
+   "add-a-user",
+   "access-presets",
+   "user-details"
+  ],
+  "purpose": [
+   "Everybody who can sign in, with the rights they have.",
+   "كل من يمكنه الدخول مع صلاحياته."
+  ],
+  "when": [
+   "When somebody starts, changes the job or leaves, and once a quarter as a check.",
+   "عندما يبدأ شخص أو يغير وظيفته أو يغادر، ومرة كل ربع سنة للمراجعة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Check who may do what",
+     "تحقق من يجوز له ماذا"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name here.",
+      "اكتب هنا اسمًا."
+     ],
+     [
+      "column:jakh_designation",
+      "{} is the job of the person.",
+      "{} هي وظيفة الشخص."
+     ],
+     [
+      "column:jakh_access_preset_id",
+      "{} is the set of rights the person has.",
+      "{} هي مجموعة الصلاحيات لدى الشخص."
+     ],
+     [
+      "column:jakh_project_scope",
+      "This shows whether the person sees all projects or only chosen ones.",
+      "هذا يبيّن هل يرى الشخص كل المشاريع أم المختارة فقط."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Ahmed Raza has the rights of a site engineer and sees only the projects he is assigned to.",
+   "لأحمد رضا صلاحيات مهندس موقع، ويرى المشاريع المسندة إليه فقط."
+  ],
+  "mistakes": [
+   [
+    [
+     "Somebody left",
+     "غادر شخص"
+    ],
+    [
+     "Turn the user off on the same day. Do not delete it; the history needs the name.",
+     "أوقف المستخدم في اليوم نفسه. لا تحذفه فالسجل يحتاج إلى الاسم."
+    ]
+   ],
+   [
+    [
+     "A new release gave a job more rights, but the person does not have them",
+     "إصدار جديد أعطى وظيفة صلاحيات أكثر لكن الشخص لا يملكها"
+    ],
+    [
+     "Apply the set of rights to the person once again.",
+     "طبّق مجموعة الصلاحيات على الشخص مرة أخرى."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "add-a-user",
+  "menu": "jakh_core.menu_access_add_user",
+  "article": "access",
+  "person": "admin",
+  "related": [
+   "users-and-access",
+   "access-presets",
+   "employees"
+  ],
+  "purpose": [
+   "Gives a person a sign-in and the right set of rights in one window.",
+   "يمنح شخصًا دخولًا ومجموعة الصلاحيات المناسبة في نافذة واحدة."
+  ],
+  "when": [
+   "On the first day of a new colleague, and when somebody gets another job.",
+   "في أول يوم لزميل جديد وعندما يحصل شخص على وظيفة أخرى."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Enter the person",
+     "أدخل الشخص"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter the full name.",
+      "أدخل الاسم الكامل."
+     ],
+     [
+      "field:login",
+      "Enter the {}, usually the work email.",
+      "أدخل {}، وعادة بريد العمل."
+     ],
+     [
+      "field:designation",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:preset_id",
+      "Choose the {} for this job.",
+      "اختر {} لهذه الوظيفة."
+     ],
+     [
+      "field:project_scope",
+      "Choose whether the person sees all projects.",
+      "اختر هل يرى الشخص كل المشاريع."
+     ],
+     [
+      "field:project_ids",
+      "If not, choose the projects here.",
+      "إن لم يكن كذلك فاختر المشاريع هنا."
+     ],
+     [
+      "button:action_preview",
+      "Press {} and read what the person will be able to do.",
+      "اضغط {} واقرأ ما سيتمكن الشخص من فعله."
+     ]
+    ],
+    "tip": [
+     "Nothing is given until you press Apply Access Changes on the next page.",
+     "لا يُمنح شيء حتى تضغط تطبيق تغييرات الصلاحيات في الصفحة التالية."
+    ]
+   }
+  ],
+  "example": [
+   "For a new site engineer you choose the preset Site Engineer and the project Marina Gate Residences.",
+   "لمهندس موقع جديد تختار مجموعة مهندس موقع ومشروع مارينا جيت."
+  ],
+  "after": [
+   "The person gets an email if you ticked it, chooses a password and signs in.",
+   "تصل إلى الشخص رسالة إن وضعت العلامة، فيختار كلمة مرور ويدخل."
+  ],
+  "mistakes": [
+   [
+    [
+     "No email arrived",
+     "لم تصل رسالة"
+    ],
+    [
+     "The box for the invitation was not ticked, or the ERP has no mail server yet.",
+     "لم توضع علامة على الدعوة أو لا يوجد خادم بريد للنظام بعد."
+    ]
+   ],
+   [
+    [
+     "The person sees too much",
+     "يرى الشخص أكثر من اللازم"
+    ],
+    [
+     "Choose a smaller preset. Do not take single rights away by hand.",
+     "اختر مجموعة أصغر. ولا تزل صلاحيات منفردة يدويًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "access-presets",
+  "menu": "jakh_core.menu_access_presets",
+  "article": "access",
+  "person": "admin",
+  "related": [
+   "add-a-user",
+   "users-and-access"
+  ],
+  "purpose": [
+   "The ready sets of rights, one for each job.",
+   "مجموعات الصلاحيات الجاهزة، واحدة لكل وظيفة."
+  ],
+  "when": [
+   "When you want to know what a job may do.",
+   "عندما تريد أن تعرف ما يجوز لوظيفة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the sets",
+     "شاهد المجموعات"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:name",
+      "{} is the job.",
+      "{} هو الوظيفة."
+     ],
+     [
+      "column:finance_scope",
+      "{} shows which invoices the job sees.",
+      "{} يبيّن الفواتير التي تراها الوظيفة."
+     ],
+     [
+      "column:version",
+      "A higher number means that the set changed.",
+      "الرقم الأعلى يعني أن المجموعة تغيرت."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look into a set",
+     "انظر داخل مجموعة"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "site_engineer"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:scope_default",
+      "{} is what a new person gets first.",
+      "{} هو ما يحصل عليه الشخص الجديد أولًا."
+     ],
+     [
+      "field:group_ids",
+      "Here stand the single rights.",
+      "هنا الصلاحيات المنفردة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses the supplied sets, from accountant to timekeeper.",
+   "تستخدم شركة العينة المجموعات الجاهزة من المحاسب إلى مراقب الوقت."
+  ],
+  "mistakes": [
+   [
+    [
+     "You want a set of your own",
+     "تريد مجموعة خاصة بك"
+    ],
+    [
+     "Make a new one. Supplied sets are written again with each release.",
+     "أنشئ واحدة جديدة. فالمجموعات الجاهزة تُكتب من جديد مع كل إصدار."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "user-details",
+  "menu": "base.menu_action_res_users",
+  "article": "access",
+  "person": "admin",
+  "also": [
+   "jakh_core.menu_access_native_users"
+  ],
+  "related": [
+   "users-and-access",
+   "add-a-user"
+  ],
+  "purpose": [
+   "All details of a user: language, signature, devices and keys.",
+   "كل تفاصيل المستخدم: اللغة والتوقيع والأجهزة والمفاتيح."
+  ],
+  "when": [
+   "When somebody forgot the password or lost a phone.",
+   "عندما ينسى شخص كلمة المرور أو يفقد هاتفه."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find the user",
+     "اعثر على المستخدم"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name here.",
+      "اكتب هنا اسمًا."
+     ],
+     [
+      "column:login",
+      "{} is the name the person signs in with.",
+      "{} هو الاسم الذي يدخل به الشخص."
+     ],
+     [
+      "row:0",
+      "Press a row to open the user.",
+      "اضغط سطرًا لفتح المستخدم."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Help a person",
+     "ساعد شخصًا"
+    ],
+    "domain": [
+     [
+      "login",
+      "=",
+      "view-as.site_engineer"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "css:.o_statusbar_buttons button:nth-of-type(1)",
+      "Press {} to change what the person may do.",
+      "اضغط {} لتغيير ما يجوز للشخص."
+     ],
+     [
+      "css:.o_notebook .nav-item:nth-child(2) button, .o_notebook .nav-item:nth-child(2) a",
+      "{} holds language, time zone and signature.",
+      "يضم {} اللغة والمنطقة الزمنية والتوقيع."
+     ],
+     [
+      "css:.o_notebook .nav-item:nth-child(4) button, .o_notebook .nav-item:nth-child(4) a",
+      "{} holds devices, keys and the second code.",
+      "يضم {} الأجهزة والمفاتيح والرمز الثاني."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "If Ahmed Raza loses the phone, the administrator signs them out everywhere and sets a new password.",
+   "إن فقد أحمد رضا الهاتف يخرجه مدير النظام من كل الأجهزة ويضع كلمة مرور جديدة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The person forgot the password",
+     "نسي الشخص كلمة المرور"
+    ],
+    [
+     "They press Reset Password on the sign-in page. It needs a working mail server.",
+     "يضغط إعادة تعيين كلمة المرور في صفحة الدخول. ويحتاج ذلك إلى خادم بريد يعمل."
+    ]
+   ],
+   [
+    [
+     "You want to change single rights in the first tab",
+     "تريد تغيير صلاحيات منفردة في التبويب الأول"
+    ],
+    [
+     "Use the button at the top instead. It shows the effect first.",
+     "استخدم الزر في الأعلى بدلًا من ذلك. فهو يعرض الأثر أولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "approval-rules",
+  "menu": "jakh_core.menu_approval_rules",
+  "article": "approvals",
+  "person": "director",
+  "related": [
+   "approval-history",
+   "my-approvals",
+   "delegations"
+  ],
+  "purpose": [
+   "Says which documents need approval, from which amount and by whom.",
+   "تحدد أي المستندات تحتاج إلى موافقة ومن أي مبلغ وممن."
+  ],
+  "when": [
+   "Once, at the start, and when limits change.",
+   "مرة واحدة عند البداية وعندما تتغير الحدود."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the rules",
+     "شاهد القواعد"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:document_model",
+      "{} is what the rule is for.",
+      "{} هو ما تسري عليه القاعدة."
+     ],
+     [
+      "column:amount_min",
+      "The rule counts from this amount.",
+      "تسري القاعدة من هذا المبلغ."
+     ],
+     [
+      "column:step_ids",
+      "{} shows who approves, one after the other.",
+      "{} تبيّن من يوافق واحدًا بعد الآخر."
+     ],
+     [
+      "new",
+      "Press {} to write one.",
+      "اضغط {} لكتابة واحدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look into a rule",
+     "انظر داخل قاعدة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Equipment and tool requests"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:document_model",
+      "Choose the kind of document.",
+      "اختر نوع المستند."
+     ],
+     [
+      "field:amount_min",
+      "Enter the lowest amount, and the highest beside it. Zero means no limit.",
+      "أدخل أدنى مبلغ والأعلى بجانبه. والصفر يعني بلا حد."
+     ],
+     [
+      "field:step_ids",
+      "Add the steps in the right order.",
+      "أضف الخطوات بالترتيب الصحيح."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A mobilisation plan up to AED 250,000 needs the project manager and the director. Above that Finance looks at it too.",
+   "تحتاج خطة التجهيز حتى 250,000 درهم إلى مدير المشروع والمدير. وفوق ذلك تراجعها المالية أيضًا."
+  ],
+  "after": [
+   "From now on such a document stops and waits in {menu:jakh_core.menu_activities}.",
+   "من الآن يتوقف المستند وينتظر في {menu:jakh_core.menu_activities}."
+  ],
+  "mistakes": [
+   [
+    [
+     "A document was not stopped",
+     "لم يتوقف مستند"
+    ],
+    [
+     "The amount is outside the limits, or the rule names other projects.",
+     "المبلغ خارج الحدود أو تحدد القاعدة مشاريع أخرى."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "approval-history",
+  "menu": "jakh_core.menu_approval_requests",
+  "article": "approvals",
+  "person": "director",
+  "related": [
+   "approval-rules",
+   "my-approvals"
+  ],
+  "purpose": [
+   "All documents that were sent for approval, with every answer.",
+   "كل المستندات المرسلة للموافقة مع كل رد."
+  ],
+  "when": [
+   "When somebody asks who approved what, and when.",
+   "عندما يسأل شخص من وافق على ماذا ومتى."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a document",
+     "اعثر على مستند"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:name",
+      "{} is the document.",
+      "{} هو المستند."
+     ],
+     [
+      "column:step_id",
+      "{} shows whose turn it is.",
+      "{} تبيّن دور من الآن."
+     ],
+     [
+      "column:state",
+      "{} shows the result.",
+      "{} تبيّن النتيجة."
+     ],
+     [
+      "row:0",
+      "Press a row to read the answers.",
+      "اضغط سطرًا لقراءة الردود."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The mobilisation MOB-0005 for AED 128,800 waits for the construction director.",
+   "ينتظر التجهيز MOB-0005 بقيمة 128,800 درهم مدير الإنشاءات."
+  ],
+  "mistakes": [
+   [
+    [
+     "A document waits for somebody who is away",
+     "ينتظر مستند شخصًا غائبًا"
+    ],
+    [
+     "That person names a stand-in in {menu:jakh_core.menu_approval_delegations}.",
+     "يعيّن ذلك الشخص بديلًا في {menu:jakh_core.menu_approval_delegations}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "cost-codes",
+  "menu": "jakh_core.menu_cost_codes",
+  "article": "projects",
+  "person": "director",
+  "related": [
+   "disciplines",
+   "places-in-buildings"
+  ],
+  "purpose": [
+   "Your own short codes for kinds of cost, the same on every project.",
+   "رموزك القصيرة لأنواع التكلفة، وهي نفسها في كل المشاريع."
+  ],
+  "when": [
+   "Once, before the first budget.",
+   "مرة واحدة قبل أول ميزانية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the codes",
+     "شاهد الرموز"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:code",
+      "{} is the short form people type.",
+      "{} هو الشكل القصير الذي يكتبه الناس."
+     ],
+     [
+      "column:resource_type",
+      "{} says what kind of cost it is.",
+      "{} يقول نوع التكلفة."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has five: finishes, joinery, MEP, substructure and superstructure.",
+   "لدى شركة العينة خمسة: التشطيبات والنجارة والأعمال الكهروميكانيكية وما تحت الأرض وما فوقها."
+  ],
+  "mistakes": [
+   [
+    [
+     "Two projects cannot be compared",
+     "لا يمكن مقارنة مشروعين"
+    ],
+    [
+     "They use different codes. Keep one list for all.",
+     "يستخدمان رموزًا مختلفة. احتفظ بقائمة واحدة للجميع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "places-in-buildings",
+  "menu": "jakh_core.menu_locations",
+  "article": "projects",
+  "person": "director",
+  "related": [
+   "disciplines",
+   "cost-codes"
+  ],
+  "purpose": [
+   "The buildings, floors and zones of each project.",
+   "المباني والطوابق والمناطق في كل مشروع."
+  ],
+  "when": [
+   "At the start of each project.",
+   "عند بداية كل مشروع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the places",
+     "شاهد الأماكن"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:kind",
+      "{} says whether it is a building, floor or zone.",
+      "{} يقول هل هو مبنى أم طابق أم منطقة."
+     ],
+     [
+      "column:parent_id",
+      "{} is the larger place around it.",
+      "{} هو المكان الأكبر الذي يحيط به."
+     ],
+     [
+      "css:.o_control_panel .btn-secondary",
+      "Press {} to enter many places at once.",
+      "اضغط {} لإدخال أماكن كثيرة معًا."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Crescent Tower has one line for the building and one for each of its 20 floors.",
+   "لبرج الهلال سطر للمبنى وسطر لكل طابق من طوابقه العشرين."
+  ],
+  "after": [
+   "Inspections, deliveries and snags can then be tied to the floor.",
+   "يمكن بعدها ربط الفحوص والتسليمات والملاحظات بالطابق."
+  ],
+  "mistakes": [
+   [
+    [
+     "The floor cannot be chosen",
+     "لا يمكن اختيار الطابق"
+    ],
+    [
+     "It belongs to another project. Look at the column for the project.",
+     "هو تابع لمشروع آخر. انظر إلى عمود المشروع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "disciplines",
+  "menu": "jakh_core.menu_disciplines",
+  "article": "projects",
+  "person": "director",
+  "related": [
+   "cost-codes",
+   "places-in-buildings"
+  ],
+  "purpose": [
+   "The trades, such as civil works or MEP.",
+   "التخصصات، مثل الأعمال المدنية أو الكهروميكانيكية."
+  ],
+  "when": [
+   "Once, at the start.",
+   "مرة واحدة عند البداية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the trades",
+     "شاهد التخصصات"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:code",
+      "{} is the short form.",
+      "{} هو الشكل القصير."
+     ],
+     [
+      "column:name",
+      "{} is what people choose on drawings and inspections.",
+      "{} هو ما يختاره الناس في المخططات والفحوص."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has building works and MEP services.",
+   "لدى شركة العينة أعمال البناء والخدمات الكهروميكانيكية."
+  ],
+  "mistakes": [
+   [
+    [
+     "A trade is no longer used",
+     "تخصص لم يعد مستخدمًا"
+    ],
+    [
+     "Turn it off. Old documents keep it.",
+     "أوقفه. وتحتفظ به المستندات القديمة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "business-audit",
+  "menu": "jakh_core.menu_audit",
+  "article": "access",
+  "person": "director",
+  "related": [
+   "approval-history",
+   "users-and-access"
+  ],
+  "purpose": [
+   "A record of every important step, with time and name. Nobody can change it.",
+   "سجل لكل خطوة مهمة مع الوقت والاسم. ولا يمكن لأحد تغييره."
+  ],
+  "when": [
+   "When something looks wrong, or an auditor asks.",
+   "عندما يبدو شيء خاطئًا أو يسأل مدقق."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Search the record",
+     "ابحث في السجل"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name, a document or a step here.",
+      "اكتب هنا اسمًا أو مستندًا أو خطوة."
+     ],
+     [
+      "column:event_label",
+      "{} says what happened.",
+      "{} يقول ما حدث."
+     ],
+     [
+      "column:actor_id",
+      "This is who did it.",
+      "هذا هو من فعله."
+     ],
+     [
+      "row:0",
+      "Press a row to read what exactly was written down.",
+      "اضغط سطرًا لقراءة ما كُتب بالضبط."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The record of the sample company shows that Fatima Zahra released a requisition on 1 January 2027.",
+   "يبيّن سجل شركة العينة أن فاطمة الزهراء أصدرت طلب شراء في 1 يناير 2027."
+  ],
+  "mistakes": [
+   [
+    [
+     "A step is not in the record",
+     "خطوة غير موجودة في السجل"
+    ],
+    [
+     "Only important steps are kept here. Look at the messages under the document too.",
+     "تُحفظ هنا الخطوات المهمة فقط. انظر أيضًا إلى الرسائل أسفل المستند."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "warning-rules",
+  "menu": "jakh_operations.menu_project_threshold_policies",
+  "article": "reports",
+  "person": "director",
+  "related": [
+   "project-warnings",
+   "approval-rules"
+  ],
+  "purpose": [
+   "Limits for a project. When a number passes its limit, somebody is warned.",
+   "حدود للمشروع. وعندما يتجاوز رقم حده يُحذَّر شخص."
+  ],
+  "when": [
+   "When a project starts.",
+   "عندما يبدأ مشروع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the rules",
+     "شاهد القواعد"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:metric",
+      "{} is the number that is watched.",
+      "{} هو الرقم الذي يُراقب."
+     ],
+     [
+      "column:threshold",
+      "{} is the limit.",
+      "{} هو الحد."
+     ],
+     [
+      "column:owner_id",
+      "{} gets the warning.",
+      "{} يتلقى التحذير."
+     ],
+     [
+      "new",
+      "Press {} to write one.",
+      "اضغط {} لكتابة واحدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look into a rule",
+     "انظر داخل قاعدة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "CPI below 0.95"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:comparison",
+      "Choose whether above or below is bad.",
+      "اختر هل الأعلى أم الأدنى هو السيئ."
+     ],
+     [
+      "field:escalation_days",
+      "After so many days the warning goes one level higher.",
+      "بعد هذا العدد من الأيام ينتقل التحذير إلى مستوى أعلى."
+     ],
+     [
+      "button:action_evaluate",
+      "Press {} to look at once.",
+      "اضغط {} للفحص فورًا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "For Harbour Logistics Warehouse Omar Farouk is warned when the cost index falls below 0.95.",
+   "في مستودع هاربر اللوجستي يُحذَّر عمر فاروق عندما ينخفض مؤشر التكلفة عن 0.95."
+  ],
+  "after": [
+   "A warning appears in {menu:jakh_operations.menu_project_threshold_alerts}.",
+   "يظهر تحذير في {menu:jakh_operations.menu_project_threshold_alerts}."
+  ],
+  "mistakes": [
+   [
+    [
+     "No warning comes",
+     "لا يأتي تحذير"
+    ],
+    [
+     "The rule was not approved, or the project has no budget to compare with.",
+     "لم تُعتمد القاعدة أو ليس للمشروع ميزانية للمقارنة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "outside-matches",
+  "menu": "jakh_operations.menu_integration_bindings",
+  "article": "integrations",
+  "person": "director",
+  "related": [
+   "outside-inbox"
+  ],
+  "purpose": [
+   "Says which project and work package in Primavera P6 or Jisr belongs to which one here.",
+   "يحدد أي مشروع وحزمة عمل في بريمافيرا P6 أو جسر يقابل أيًا منها هنا."
+  ],
+  "when": [
+   "Before data from another program can come in.",
+   "قبل أن تدخل بيانات من برنامج آخر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the matches",
+     "شاهد الروابط"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:source_project_ref",
+      "This is the name in the other program.",
+      "هذا هو الاسم في البرنامج الآخر."
+     ],
+     [
+      "column:project_id",
+      "This is the project here.",
+      "هذا هو المشروع هنا."
+     ],
+     [
+      "new",
+      "Press {} to add a match.",
+      "اضغط {} لإضافة ربط."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look at one match",
+     "انظر إلى ربط"
+    ],
+    "domain": [
+     [
+      "source_project_ref",
+      "=",
+      "PALM-CREST"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:source_project_ref",
+      "Copy the name exactly as it stands there.",
+      "انسخ الاسم كما هو هناك تمامًا."
+     ],
+     [
+      "field:wbs_id",
+      "Choose the work package here.",
+      "اختر حزمة العمل هنا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "PALM-CREST in P6 belongs to Palm Crest Villas, internal finishes and joinery.",
+   "يقابل PALM-CREST في P6 فلل بالم كريست، التشطيبات الداخلية والنجارة."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot change an approved match",
+     "لا يمكنك تغيير ربط معتمد"
+    ],
+    [
+     "Make a revised one. The old one stays for the record.",
+     "أنشئ نسخة معدلة. ويبقى القديم للسجل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "outside-inbox",
+  "menu": "jakh_operations.menu_integration_events",
+  "article": "integrations",
+  "person": "director",
+  "related": [
+   "outside-matches"
+  ],
+  "purpose": [
+   "Everything that came in from other programs, and whether it was used.",
+   "كل ما وصل من برامج أخرى وهل استُخدم."
+  ],
+  "when": [
+   "After each transfer, and when a number from outside is missing.",
+   "بعد كل نقل وعندما ينقص رقم من الخارج."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what came in",
+     "شاهد ما وصل"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:kind",
+      "{} says what it is.",
+      "{} يقول ما هو."
+     ],
+     [
+      "column:state",
+      "{} shows whether it waits, was used or failed.",
+      "{} تبيّن هل ينتظر أم استُخدم أم فشل."
+     ],
+     [
+      "row:0",
+      "Press a row to read it and to see the reason of a failure.",
+      "اضغط سطرًا لقراءته ومعرفة سبب الفشل."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "One progress report from P6 for Palm Crest Villas was checked and waits for approval.",
+   "فُحص تقرير تقدم واحد من P6 لفلل بالم كريست وينتظر الموافقة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A message failed",
+     "فشلت رسالة"
+    ],
+    [
+     "Most often the match is missing. Add it, then press Retry.",
+     "غالبًا ينقص الربط. أضفه ثم اضغط إعادة المحاولة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "ready-for-real-work",
+  "menu": "jakh_operations.menu_production_readiness",
+  "article": "implementation",
+  "person": "director",
+  "related": [
+   "outside-inbox",
+   "company-details"
+  ],
+  "purpose": [
+   "A list of proofs that the ERP is safe to use with real money.",
+   "قائمة إثباتات أن النظام آمن للاستخدام بأموال حقيقية."
+  ],
+  "when": [
+   "Once, before you stop using the old system.",
+   "مرة واحدة قبل التوقف عن استخدام النظام القديم."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the lists",
+     "شاهد القوائم"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:name",
+      "{} says what is being accepted.",
+      "{} يقول ما الذي يُقبل."
+     ],
+     [
+      "column:state",
+      "{} shows how far it has come.",
+      "{} تبيّن إلى أين وصل."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط سطرًا لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Work through the list",
+     "أنجز القائمة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:backup_restore_verified",
+      "Tick a point only when somebody has really done it.",
+      "ضع علامة على نقطة فقط عندما ينفذها شخص فعلًا."
+     ],
+     [
+      "field:evidence_attachment_ids",
+      "Attach the proof.",
+      "أرفق الإثبات."
+     ],
+     [
+      "button:action_mark_ready",
+      "Press {} when all points are proved.",
+      "اضغط {} عند إثبات كل النقاط."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one example that is not accepted. The minutes in it are examples, not promises.",
+   "لدى شركة العينة مثال واحد غير مقبول. والدقائق فيه أمثلة وليست وعودًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "You want to accept without proof",
+     "تريد القبول بلا إثبات"
+    ],
+    [
+     "The ERP does not let you. That is the purpose of this screen.",
+     "لا يسمح لك النظام. وهذا هو هدف هذه الشاشة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "report-list",
+  "menu": "jakh_core.menu_report_catalogue",
+  "article": "reports",
+  "person": "director",
+  "related": [
+   "administration-home",
+   "dashboard-setup"
+  ],
+  "purpose": [
+   "The list of all reports: who reads them, where they stand and whether they are ready.",
+   "قائمة بكل التقارير: من يقرؤها وأين هي وهل هي جاهزة."
+  ],
+  "when": [
+   "When you look for a report, or plan a new one.",
+   "عندما تبحث عن تقرير أو تخطط لجديد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a report",
+     "اعثر على تقرير"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a word of the name.",
+      "اكتب كلمة من الاسم."
+     ],
+     [
+      "css:.o_group_header .o_group_name",
+      "Press a subject to see its reports.",
+      "اضغط موضوعًا لرؤية تقاريره."
+     ],
+     [
+      "css:.o_search_panel_category_value:nth-child(2), .o_search_panel",
+      "Or choose the subject here.",
+      "أو اختر الموضوع هنا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The list holds 13 subjects, from executive reports to governance. Each report says whether it is available.",
+   "تضم القائمة 13 موضوعًا من تقارير الإدارة إلى الحوكمة. ويقول كل تقرير هل هو متاح."
+  ],
+  "mistakes": [
+   [
+    [
+     "A report in the list cannot be opened",
+     "لا يمكن فتح تقرير في القائمة"
+    ],
+    [
+     "It is planned but not built, or your job does not include it.",
+     "هو مخطط ولم يُبنَ أو لا تشمله وظيفتك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "ai-connections",
+  "menu": "jakh_mcp.menu_grants",
+  "article": "ai",
+  "person": "admin",
+  "related": [
+   "form-drafts",
+   "ai-reviews"
+  ],
+  "purpose": [
+   "Which AI apps people have connected to the ERP.",
+   "تطبيقات الذكاء الاصطناعي التي ربطها الأشخاص بالنظام."
+  ],
+  "when": [
+   "Once a month, and when somebody leaves.",
+   "مرة في الشهر وعندما يغادر شخص."
+  ],
+  "setup": [
+   [
+    "The person connects the app from the app itself, by signing in here. It sees only what the person sees.",
+    "يربط الشخص التطبيق من التطبيق نفسه بالدخول إلى هنا. ولا يرى إلا ما يراه الشخص."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the connections",
+     "شاهد الاتصالات"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:user_id",
+      "{} is whose rights the app uses.",
+      "{} هو من يستخدم التطبيق صلاحياته."
+     ],
+     [
+      "column:access",
+      "{} says whether it may only read or also prepare drafts.",
+      "{} يقول هل يقرأ فقط أم يعد مسودات أيضًا."
+     ],
+     [
+      "css:.o_facet_remove",
+      "Only living connections are shown. Press here to see the ended ones too.",
+      "تُعرض الاتصالات السارية فقط. اضغط هنا لرؤية المنتهية أيضًا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Nobody in the sample company has connected an app, so the list is empty.",
+   "لم يربط أحد في شركة العينة تطبيقًا، فالقائمة فارغة."
+  ],
+  "mistakes": [
+   [
+    [
+     "You do not know an app in the list",
+     "لا تعرف تطبيقًا في القائمة"
+    ],
+    [
+     "Press Disconnect and ask the person. It stops at once.",
+     "اضغط قطع الاتصال واسأل الشخص. فيتوقف فورًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "form-drafts",
+  "menu": "jakh_mcp.menu_implementation",
+  "article": "ai",
+  "person": "admin",
+  "related": [
+   "ai-connections",
+   "form-designer"
+  ],
+  "purpose": [
+   "Lets one person use an AI app to prepare changes to one form, for a limited time.",
+   "يتيح لشخص واحد استخدام تطبيق ذكاء اصطناعي لإعداد تغييرات على نموذج واحد لمدة محدودة."
+  ],
+  "when": [
+   "When a form needs many changes and you want help.",
+   "عندما يحتاج نموذج إلى تغييرات كثيرة وتريد مساعدة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the assignments",
+     "شاهد التكليفات"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "css:.o_list_table thead",
+      "Each line names the person, the form and the last day.",
+      "كل سطر يحدد الشخص والنموذج وآخر يوم."
+     ],
+     [
+      "new",
+      "Press {} to give one.",
+      "اضغط {} لإعطاء واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has none. Most companies change forms themselves in the form designer.",
+   "ليس لدى شركة العينة أي تكليف. وتغير معظم الشركات النماذج بنفسها في مصمم النماذج."
+  ],
+  "after": [
+   "The draft goes to {menu:jakh_designer.menu_designer}. Nobody sees it until you publish it there.",
+   "تذهب المسودة إلى {menu:jakh_designer.menu_designer}. ولا يراها أحد حتى تنشرها هناك."
+  ],
+  "mistakes": [
+   [
+    [
+     "The app cannot prepare anything",
+     "لا يستطيع التطبيق إعداد شيء"
+    ],
+    [
+     "The time has ended, or the connection may only read.",
+     "انتهى الوقت أو يجوز للاتصال القراءة فقط."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "ai-reviews",
+  "menu": "jakh_ai.menu_reviews",
+  "article": "ai",
+  "person": "admin",
+  "related": [
+   "assistant-answers",
+   "assistant-log"
+  ],
+  "purpose": [
+   "Each time somebody pressed the AI review button, with the cost.",
+   "كل مرة ضغط فيها شخص زر مراجعة الذكاء الاصطناعي مع التكلفة."
+  ],
+  "when": [
+   "Once a month, to see whether it helps and what it costs.",
+   "مرة في الشهر لترى هل تفيد وكم تكلف."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the reviews",
+     "شاهد المراجعات"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:origin_user_id",
+      "{} is who asked.",
+      "{} هو من طلب."
+     ],
+     [
+      "column:estimated_cost",
+      "{} is in US dollars.",
+      "{} بالدولار الأمريكي."
+     ],
+     [
+      "view:pivot",
+      "Press {} to add up by person or month.",
+      "اضغط {} للجمع حسب الشخص أو الشهر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "AI is not turned on in this copy of the sample company, so the list is empty.",
+   "الذكاء الاصطناعي غير مفعّل في هذه النسخة من شركة العينة، فالقائمة فارغة."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot read the answer",
+     "لا يمكنك قراءة الرد"
+    ],
+    [
+     "Only the person who asked can.",
+     "لا يقرؤه إلا من سأل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "assistant-answers",
+  "menu": "jakh_assistant.menu_answer_audit",
+  "article": "ai",
+  "person": "admin",
+  "related": [
+   "assistant-log",
+   "assistant-knows"
+  ],
+  "purpose": [
+   "Up to 50 answers of the assistant each week, for you to check.",
+   "حتى 50 ردًا من المساعد كل أسبوع لمراجعتها."
+  ],
+  "when": [
+   "Every week, while people use the assistant.",
+   "كل أسبوع ما دام الناس يستخدمون المساعد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Check the answers",
+     "راجع الردود"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:question_text",
+      "Read the question and the answer beside it.",
+      "اقرأ السؤال والرد بجانبه."
+     ],
+     [
+      "column:audit_status",
+      "Say whether it was right.",
+      "قل هل كان صحيحًا."
+     ],
+     [
+      "column:audit_note",
+      "Write what was wrong.",
+      "اكتب ما الخطأ."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The assistant is not turned on in this copy of the sample company, so nothing waits.",
+   "المساعد غير مفعّل في هذه النسخة من شركة العينة، فلا شيء ينتظر."
+  ],
+  "mistakes": [
+   [
+    [
+     "The list is empty though people ask questions",
+     "القائمة فارغة مع أن الناس يسألون"
+    ],
+    [
+     "The answers are picked once a week.",
+     "تُختار الردود مرة في الأسبوع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "assistant-may-do",
+  "menu": "jakh_assistant.menu_trust_policy",
+  "article": "ai",
+  "person": "admin",
+  "related": [
+   "assistant-may-read",
+   "assistant-log"
+  ],
+  "purpose": [
+   "What the assistant may do by itself, and what needs a person.",
+   "ما يجوز للمساعد فعله من نفسه وما يحتاج إلى شخص."
+  ],
+  "when": [
+   "Before people begin to use the assistant.",
+   "قبل أن يبدأ الناس استخدام المساعد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the limits",
+     "شاهد الحدود"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:action",
+      "{} is what it might do.",
+      "{} هو ما قد يفعله."
+     ],
+     [
+      "column:setting",
+      "{} says allowed, only after approval, or never.",
+      "{} يقول مسموح أو بعد الموافقة فقط أو أبدًا."
+     ],
+     [
+      "column:locked",
+      "The tick means that nobody can loosen it.",
+      "العلامة تعني أن لا أحد يستطيع تخفيفه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The assistant may read. It sends nothing outside without approval. It never posts, approves or pays.",
+   "يجوز للمساعد القراءة. ولا يرسل شيئًا إلى الخارج بلا موافقة. ولا يرحّل ولا يوافق ولا يدفع أبدًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "You want it to post invoices",
+     "تريد أن يرحّل الفواتير"
+    ],
+    [
+     "That is not possible. A person has to do it.",
+     "هذا غير ممكن. يجب أن يفعله شخص."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "assistant-may-read",
+  "menu": "jakh_assistant.menu_trust_sources",
+  "article": "ai",
+  "person": "admin",
+  "related": [
+   "assistant-may-do",
+   "assistant-knows"
+  ],
+  "purpose": [
+   "Which parts of the ERP the assistant may look at.",
+   "أجزاء النظام التي يجوز للمساعد النظر فيها."
+  ],
+  "when": [
+   "Before people begin to use the assistant.",
+   "قبل أن يبدأ الناس استخدام المساعد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose the sources",
+     "اختر المصادر"
+    ],
+    "width": 1400,
+    "steps": [
+     [
+      "column:source",
+      "{} is one part.",
+      "{} هو جزء واحد."
+     ],
+     [
+      "css:.o_data_row:nth-child(5) .o_field_boolean_toggle, .o_data_row:nth-child(5) .o_boolean_toggle",
+      "Turn it on or off here.",
+      "فعّله أو أوقفه هنا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company it may read records, documents, the project mailbox and the site app. Bank and WhatsApp are off.",
+   "في شركة العينة يجوز له قراءة السجلات والمستندات وبريد المشروع وتطبيق الموقع. والبنك وواتساب موقوفان."
+  ],
+  "mistakes": [
+   [
+    [
+     "Does it see more than the person who asks?",
+     "هل يرى أكثر ممن يسأل؟"
+    ],
+    [
+     "No. It never goes beyond the rights of that person.",
+     "لا. فهو لا يتجاوز صلاحيات ذلك الشخص أبدًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "assistant-knows",
+  "menu": "jakh_assistant.menu_trust_facts",
+  "article": "ai",
+  "person": "admin",
+  "related": [
+   "assistant-may-read",
+   "assistant-answers"
+  ],
+  "purpose": [
+   "Facts about your company that the assistant should always keep in mind.",
+   "حقائق عن شركتك ينبغي أن يتذكرها المساعد دائمًا."
+  ],
+  "when": [
+   "When it gives a wrong answer because it does not know your habits.",
+   "عندما يعطي ردًا خاطئًا لأنه لا يعرف عاداتكم."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Teach it a fact",
+     "علّمه حقيقة"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "css:.o_list_table thead",
+      "Each line is one fact, for the company, a project or a person.",
+      "كل سطر حقيقة واحدة للشركة أو لمشروع أو لشخص."
+     ],
+     [
+      "new",
+      "Press {} and write one short sentence.",
+      "اضغط {} واكتب جملة قصيرة واحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "You could write: our client certifies on the 25th of each month.",
+   "يمكنك أن تكتب: عميلنا يعتمد في 25 من كل شهر."
+  ],
+  "mistakes": [
+   [
+    [
+     "A fact is no longer true",
+     "حقيقة لم تعد صحيحة"
+    ],
+    [
+     "Press Forget. It is then left out of all answers.",
+     "اضغط نسيان. فلا تدخل في أي رد بعد ذلك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "assistant-log",
+  "menu": "jakh_assistant.menu_trust_audit",
+  "article": "ai",
+  "person": "admin",
+  "related": [
+   "assistant-may-do",
+   "ai-reviews"
+  ],
+  "purpose": [
+   "Each step of the assistant, with the result and the cost.",
+   "كل خطوة للمساعد مع النتيجة والتكلفة."
+  ],
+  "when": [
+   "When you want to know where something came from.",
+   "عندما تريد أن تعرف من أين أتى شيء."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the steps",
+     "شاهد الخطوات"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:user_id",
+      "{} is the person it worked for.",
+      "{} هو الشخص الذي عمل لأجله."
+     ],
+     [
+      "column:tool",
+      "{} is what it used.",
+      "{} هي ما استخدمه."
+     ],
+     [
+      "column:proposal_id",
+      "{} shows which approval allowed a change.",
+      "{} يبيّن أي موافقة سمحت بالتغيير."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The assistant is not turned on in this copy of the sample company, so the list is empty.",
+   "المساعد غير مفعّل في هذه النسخة من شركة العينة، فالقائمة فارغة."
+  ],
+  "mistakes": [
+   [
+    [
+     "You want to take a change back",
+     "تريد التراجع عن تغيير"
+    ],
+    [
+     "Press Undo in the line, as long as it is shown.",
+     "اضغط تراجع في السطر ما دام ظاهرًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "assistant-versions",
+  "menu": "jakh_assistant.menu_job_versions",
+  "article": "ai",
+  "person": "admin",
+  "related": [
+   "assistant-log",
+   "assistant-nights"
+  ],
+  "purpose": [
+   "The versions of the longer jobs the assistant can do, and whether they were tested.",
+   "إصدارات المهام الطويلة التي ينفذها المساعد وهل اختُبرت."
+  ],
+  "when": [
+   "Rarely. New versions come with a release.",
+   "نادرًا. تأتي الإصدارات الجديدة مع كل تحديث."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the versions",
+     "شاهد الإصدارات"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:type",
+      "{} is the kind of job.",
+      "{} هو نوع المهمة."
+     ],
+     [
+      "column:evaluated_at",
+      "{} shows when it was tested.",
+      "{} يبيّن متى اختُبر."
+     ],
+     [
+      "column:budget_usd",
+      "One job may not cost more than this.",
+      "لا يجوز أن تكلف المهمة أكثر من هذا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "No job has run in this copy of the sample company, so the list is empty.",
+   "لم تُنفذ أي مهمة في هذه النسخة من شركة العينة، فالقائمة فارغة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A job is refused",
+     "تُرفض مهمة"
+    ],
+    [
+     "Its version was not tested yet. Use the older one, or allow it.",
+     "لم يُختبر إصدارها بعد. استخدم الأقدم أو اسمح به."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "assistant-nights",
+  "menu": "jakh_assistant.menu_nightly_runs",
+  "article": "ai",
+  "person": "admin",
+  "related": [
+   "assistant-log",
+   "assistant-versions"
+  ],
+  "purpose": [
+   "Each night the assistant reads the changes of the day and marks what you should look at.",
+   "يقرأ المساعد كل ليلة تغييرات اليوم ويحدد ما ينبغي أن تنظر إليه."
+  ],
+  "when": [
+   "When the morning list is empty and you want to know why.",
+   "عندما تكون قائمة الصباح فارغة وتريد معرفة السبب."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the nights",
+     "شاهد الليالي"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:events_count",
+      "{} is how many changes it read.",
+      "{} هو عدد التغييرات التي قرأها."
+     ],
+     [
+      "column:findings_count",
+      "{} is what it marked.",
+      "{} هو ما حدده."
+     ],
+     [
+      "column:stop_code",
+      "{} tells why it ended early.",
+      "{} يبيّن لماذا توقف مبكرًا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The assistant is not turned on in this copy of the sample company, so the list is empty.",
+   "المساعد غير مفعّل في هذه النسخة من شركة العينة، فالقائمة فارغة."
+  ],
+  "mistakes": [
+   [
+    [
+     "It stopped because of the budget",
+     "توقف بسبب الميزانية"
+    ],
+    [
+     "There were more changes than the limit allows. Raise the limit in the settings.",
+     "كانت التغييرات أكثر مما يسمح به الحد. ارفع الحد في الإعدادات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "general-settings",
+  "menu": "base_setup.menu_config",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "company-details",
+   "users-and-access"
+  ],
+  "purpose": [
+   "Settings that count for the whole ERP.",
+   "إعدادات تسري على النظام كله."
+  ],
+  "when": [
+   "At the start, and when you add a language or change the paper.",
+   "عند البداية وعندما تضيف لغة أو تغير الورق."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose an area",
+     "اختر مجالًا"
+    ],
+    "height": 1000,
+    "steps": [
+     [
+      "css:.o_searchview_input, .o_settings_container input, .o_control_panel input",
+      "Type a word to find a setting.",
+      "اكتب كلمة للعثور على إعداد."
+     ],
+     [
+      "css:.settings_tab .tab:nth-child(2), .settings_tab div:nth-child(2)",
+      "Or choose an area here.",
+      "أو اختر مجالًا هنا."
+     ],
+     [
+      "css:.o_setting_box",
+      "Each box is one setting. Its text says what changes.",
+      "كل مربع إعداد، ويشرح نصه ما يتغير."
+     ],
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Press {}. The page reloads.",
+      "اضغط {}، فتُحمّل الصفحة من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses English and Arabic and has two companies.",
+   "تستخدم شركة العينة الإنجليزية والعربية ولديها شركتان."
+  ],
+  "mistakes": [
+   [
+    [
+     "The change is gone",
+     "اختفى التغيير"
+    ],
+    [
+     "You left the page without saving.",
+     "غادرت الصفحة بلا حفظ."
+    ]
+   ],
+   [
+    [
+     "A box asks to install something",
+     "مربع يطلب تثبيت شيء"
+    ],
+    [
+     "Ask whoever looks after your ERP first.",
+     "اسأل أولًا من يعتني بنظامك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "company-details",
+  "menu": "base.menu_action_res_company_form",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "general-settings",
+   "wps-companies"
+  ],
+  "purpose": [
+   "Name, address, tax number and sign of your company. They are printed on all documents.",
+   "اسم شركتك وعنوانها ورقمها الضريبي وشعارها. وتُطبع على كل المستندات."
+  ],
+  "when": [
+   "Once, before the first quotation or invoice.",
+   "مرة واحدة قبل أول عرض سعر أو فاتورة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the companies",
+     "شاهد الشركات"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "row:0",
+      "Press a row to open the company.",
+      "اضغط سطرًا لفتح الشركة."
+     ],
+     [
+      "new",
+      "Press {} only for a company with books of its own.",
+      "اضغط {} فقط لشركة لها دفاتر خاصة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Fill in the details",
+     "املأ التفاصيل"
+    ],
+    "domain": [
+     [
+      "name",
+      "like",
+      "Sandstone"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:logo",
+      "Press here to choose the sign.",
+      "اضغط هنا لاختيار الشعار."
+     ],
+     [
+      "field:street",
+      "Enter the address.",
+      "أدخل العنوان."
+     ],
+     [
+      "field:vat",
+      "Enter the tax number. Without it a tax invoice is not valid.",
+      "أدخل الرقم الضريبي. فبدونه لا تصح الفاتورة الضريبية."
+     ],
+     [
+      "field:email",
+      "Enter the address from which emails are sent.",
+      "أدخل العنوان الذي تُرسل منه الرسائل."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Sandstone Contracting LLC is an invented company in Dubai. It has no tax number.",
+   "ساندستون للمقاولات شركة مخترعة في دبي. وليس لها رقم ضريبي."
+  ],
+  "after": [
+   "Print a quotation and look at the top and the bottom.",
+   "اطبع عرض سعر وانظر إلى أعلاه وأسفله."
+  ],
+  "mistakes": [
+   [
+    [
+     "The currency cannot be changed",
+     "لا يمكن تغيير العملة"
+    ],
+    [
+     "There are entries in the books already.",
+     "توجد قيود في الدفاتر بالفعل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "dashboard-setup",
+  "menu": "spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration_dashboards",
+  "article": "reports",
+  "person": "director",
+  "related": [
+   "dashboard-headings",
+   "dashboard-links",
+   "ready-dashboards"
+  ],
+  "purpose": [
+   "Says who sees which dashboard.",
+   "يحدد من يرى أي لوحة معلومات."
+  ],
+  "when": [
+   "When somebody should see a dashboard, or not.",
+   "عندما ينبغي أن يرى شخص لوحة أو لا يراها."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the dashboards",
+     "شاهد اللوحات"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:group_ids",
+      "Only people with one of these rights see it.",
+      "لا يراها إلا أصحاب إحدى هذه الصلاحيات."
+     ],
+     [
+      "column:is_published",
+      "Turn it off to hide it from everybody.",
+      "أوقفه لإخفائها عن الجميع."
+     ],
+     [
+      "button:action_open_dashboard",
+      "Press {} to open it.",
+      "اضغط {} لفتحها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has seven dashboards for construction, among them one for quality and safety.",
+   "لدى شركة العينة سبع لوحات للإنشاءات، منها واحدة للجودة والسلامة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A person does not see a dashboard",
+     "شخص لا يرى لوحة"
+    ],
+    [
+     "The rights of the person are not in the list.",
+     "صلاحيات الشخص ليست في القائمة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "dashboard-headings",
+  "menu": "spreadsheet_dashboard.spreadsheet_dashboard_group_menu_configuration_sections",
+  "article": "reports",
+  "person": "director",
+  "related": [
+   "dashboard-setup"
+  ],
+  "purpose": [
+   "The headings under which dashboards stand.",
+   "العناوين التي تقع تحتها لوحات المعلومات."
+  ],
+  "when": [
+   "When you want another name or a new heading.",
+   "عندما تريد اسمًا آخر أو عنوانًا جديدًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the headings",
+     "شاهد العناوين"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the heading people see.",
+      "{} هو العنوان الذي يراه الناس."
+     ],
+     [
+      "row:0",
+      "Press a line to change its name.",
+      "اضغط سطرًا لتغيير اسمه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has eight, from Sales to Construction.",
+   "لدى شركة العينة ثمانية، من المبيعات إلى الإنشاءات."
+  ],
+  "mistakes": [
+   [
+    [
+     "A heading is not shown to people",
+     "عنوان لا يظهر للناس"
+    ],
+    [
+     "It has no dashboard that they may see.",
+     "ليس تحته لوحة يجوز لهم رؤيتها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "dashboard-links",
+  "menu": "spreadsheet_dashboard.spreadsheet_dashboard_share_menu_configuration_share_links",
+  "article": "reports",
+  "person": "admin",
+  "related": [
+   "dashboard-setup"
+  ],
+  "purpose": [
+   "Links with which somebody outside can look at a dashboard.",
+   "روابط يمكن لشخص من الخارج أن يطّلع بها على لوحة."
+  ],
+  "when": [
+   "Once a month, to end links nobody needs.",
+   "مرة في الشهر لإنهاء الروابط غير اللازمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the links",
+     "شاهد الروابط"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:dashboard_id",
+      "{} is what was shared.",
+      "{} هي ما شُورك."
+     ],
+     [
+      "column:create_uid",
+      "{} is who made the link.",
+      "{} هو من أنشأ الرابط."
+     ],
+     [
+      "column:active",
+      "Turn it off to end the link.",
+      "أوقفه لإنهاء الرابط."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Nobody has shared a dashboard in the sample company.",
+   "لم يشارك أحد لوحة في شركة العينة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The link shows old numbers",
+     "يعرض الرابط أرقامًا قديمة"
+    ],
+    [
+     "It shows the day it was made. Make a new one.",
+     "يعرض يوم إنشائه. أنشئ واحدًا جديدًا."
+    ]
+   ]
+  ]
+ }
+]

@@ -1,5 +1,494 @@
 [
  {
+  "key": "my-work",
+  "file": "mywork",
+  "menus": [
+   "jakh_core.menu_construction",
+   "jakh_core.menu_dashboard"
+  ],
+  "article": "workspace",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "My work",
+   "path": [
+    "My work"
+   ],
+   "purpose": "Your first page each morning: the numbers of your job, what waits and where to go."
+  },
+  "ar": {
+   "title": "عملي",
+   "path": [
+    "عملي"
+   ],
+   "purpose": "صفحتك الأولى كل صباح: أرقام وظيفتك وما ينتظر وإلى أين تذهب."
+  }
+ },
+ {
+  "key": "my-approvals",
+  "file": "mywork",
+  "menus": [
+   "jakh_core.menu_activities"
+  ],
+  "article": "approvals",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "My approvals",
+   "path": [
+    "My work",
+    "My approvals"
+   ],
+   "purpose": "All documents that wait for your yes or no, from all parts of the ERP."
+  },
+  "ar": {
+   "title": "اعتماداتي",
+   "path": [
+    "عملي",
+    "اعتماداتي"
+   ],
+   "purpose": "كل المستندات التي تنتظر موافقتك أو رفضك من كل أجزاء النظام."
+  }
+ },
+ {
+  "key": "my-scheduled-reports",
+  "file": "mywork",
+  "menus": [
+   "jakh_operations.menu_report_inbox"
+  ],
+  "article": "reports",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "My scheduled reports",
+   "path": [
+    "My work",
+    "My approvals",
+    "My scheduled reports"
+   ],
+   "purpose": "Reports that were made for you by themselves."
+  },
+  "ar": {
+   "title": "تقاريري المجدولة",
+   "path": [
+    "عملي",
+    "اعتماداتي",
+    "تقاريري المجدولة"
+   ],
+   "purpose": "تقارير أُعدت لك تلقائيًا."
+  }
+ },
+ {
+  "key": "project-warnings",
+  "file": "mywork",
+  "menus": [
+   "jakh_operations.menu_project_threshold_alerts"
+  ],
+  "article": "reports",
+  "who": [
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Project exceptions",
+   "path": [
+    "My work",
+    "Project exceptions"
+   ],
+   "purpose": "Projects where a number has passed its limit."
+  },
+  "ar": {
+   "title": "استثناءات المشاريع",
+   "path": [
+    "عملي",
+    "استثناءات المشاريع"
+   ],
+   "purpose": "مشاريع تجاوز فيها رقم حده."
+  }
+ },
+ {
+  "key": "my-reminders",
+  "file": "mywork",
+  "menus": [
+   "jakh_core.menu_my_activities"
+  ],
+  "article": "approvals",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "My activities",
+   "path": [
+    "My work",
+    "My activities"
+   ],
+   "purpose": "Everything you promised to do, on any document, with its last day."
+  },
+  "ar": {
+   "title": "أنشطتي",
+   "path": [
+    "عملي",
+    "أنشطتي"
+   ],
+   "purpose": "كل ما عليك فعله في أي مستند مع آخر يوم له."
+  }
+ },
+ {
+  "key": "delegations",
+  "file": "mywork",
+  "menus": [
+   "jakh_core.menu_approval_delegations"
+  ],
+  "article": "approvals",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Delegations",
+   "path": [
+    "My work",
+    "Delegations"
+   ],
+   "purpose": "Names a colleague who approves for you while you are away."
+  },
+  "ar": {
+   "title": "التفويضات",
+   "path": [
+    "عملي",
+    "التفويضات"
+   ],
+   "purpose": "يعيّن زميلًا يوافق بدلًا منك أثناء غيابك."
+  }
+ },
+ {
+  "key": "guide",
+  "file": "mywork",
+  "menus": [
+   "jakh_core.menu_guides"
+  ],
+  "article": "workspace",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Documentation",
+   "path": [
+    "My work",
+    "Documentation"
+   ],
+   "purpose": "This guide. It opens with what matters in your job."
+  },
+  "ar": {
+   "title": "الوثائق",
+   "path": [
+    "عملي",
+    "الوثائق"
+   ],
+   "purpose": "هذا الدليل. يبدأ بما يهم في وظيفتك."
+  }
+ },
+ {
+  "key": "assistant-jobs",
+  "file": "mywork",
+  "menus": [
+   "jakh_assistant.menu_jobs"
+  ],
+  "article": "ai",
+  "who": [
+   "production_manager",
+   "director",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Jobs",
+   "path": [
+    "My work",
+    "Assistant",
+    "Jobs"
+   ],
+   "purpose": "Longer pieces of work that the assistant prepares for you as drafts."
+  },
+  "ar": {
+   "title": "المهام",
+   "path": [
+    "عملي",
+    "المساعد",
+    "المهام"
+   ],
+   "purpose": "أعمال أطول يعدّها المساعد لك كمسودات."
+  }
+ },
+ {
+  "key": "assistant-approvals",
+  "file": "mywork",
+  "menus": [
+   "jakh_assistant.menu_proposals"
+  ],
+  "article": "ai",
+  "who": [
+   "production_manager",
+   "director",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Approvals",
+   "path": [
+    "My work",
+    "Assistant",
+    "Approvals"
+   ],
+   "purpose": "Changes the assistant wants to make and that need your yes."
+  },
+  "ar": {
+   "title": "الموافقات",
+   "path": [
+    "عملي",
+    "المساعد",
+    "الموافقات"
+   ],
+   "purpose": "تغييرات يريد المساعد إجراءها وتحتاج إلى موافقتك."
+  }
+ },
+ {
+  "key": "site-notes",
+  "file": "mywork",
+  "menus": [
+   "jakh_assistant.menu_site_notes"
+  ],
+  "article": "ai",
+  "who": [
+   "production_manager",
+   "director",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Site notes",
+   "path": [
+    "My work",
+    "Assistant",
+    "Site notes"
+   ],
+   "purpose": "Speak or type a note on site. The assistant makes a draft for the diary from it."
+  },
+  "ar": {
+   "title": "ملاحظات الموقع",
+   "path": [
+    "عملي",
+    "المساعد",
+    "ملاحظات الموقع"
+   ],
+   "purpose": "قل أو اكتب ملاحظة في الموقع. فيعدّ المساعد منها مسودة لليومية."
+  }
+ },
+ {
+  "key": "assistant-watches",
+  "file": "mywork",
+  "menus": [
+   "jakh_assistant.menu_watches"
+  ],
+  "article": "ai",
+  "who": [
+   "director",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Watches",
+   "path": [
+    "My work",
+    "Assistant",
+    "Watches"
+   ],
+   "purpose": "Tell the assistant in your own words what it should look out for."
+  },
+  "ar": {
+   "title": "المراقبات",
+   "path": [
+    "عملي",
+    "المساعد",
+    "المراقبات"
+   ],
+   "purpose": "قل للمساعد بكلماتك ما الذي ينبغي أن ينتبه إليه."
+  }
+ },
+ {
   "key": "sales-home",
   "file": "sales",
   "menus": [
@@ -13662,6 +14151,3222 @@
     "الأجوبة المفصلة"
    ],
    "purpose": "كل إجابة أعطاها الناس."
+  }
+ },
+ {
+  "key": "productivity-home",
+  "file": "productivity",
+  "menus": [
+   "jakh_core.menu_area_productivity"
+  ],
+  "article": "communication",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Productivity",
+   "path": [
+    "Productivity"
+   ],
+   "purpose": "The front page for talks, calendar, contacts and your own tasks."
+  },
+  "ar": {
+   "title": "الإنتاجية",
+   "path": [
+    "الإنتاجية"
+   ],
+   "purpose": "الصفحة الأولى للمحادثات والتقويم وجهات الاتصال ومهامك."
+  }
+ },
+ {
+  "key": "data-centre",
+  "file": "productivity",
+  "menus": [
+   "jakh_core.menu_data_centre"
+  ],
+  "article": "implementation",
+  "who": [
+   "production_manager",
+   "director",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Implementation & data centre",
+   "path": [
+    "Productivity",
+    "Implementation & data centre"
+   ],
+   "purpose": "Brings your existing data into the ERP from Excel files, one kind at a time."
+  },
+  "ar": {
+   "title": "مركز التهيئة والبيانات",
+   "path": [
+    "الإنتاجية",
+    "مركز التهيئة والبيانات"
+   ],
+   "purpose": "يُدخل بياناتك الحالية إلى النظام من ملفات إكسل، نوعًا بعد نوع."
+  }
+ },
+ {
+  "key": "set-up-workbook",
+  "file": "productivity",
+  "menus": [
+   "jakh_migration.menu_implementation_import"
+  ],
+  "article": "implementation",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Implementation workbook",
+   "path": [
+    "Productivity",
+    "Implementation & data centre",
+    "Implementation workbook"
+   ],
+   "purpose": "One Excel file with the basic facts of a new company."
+  },
+  "ar": {
+   "title": "ملف التطبيق",
+   "path": [
+    "الإنتاجية",
+    "مركز التهيئة والبيانات",
+    "ملف التطبيق"
+   ],
+   "purpose": "ملف إكسل واحد فيه البيانات الأساسية لشركة جديدة."
+  }
+ },
+ {
+  "key": "bring-in-opportunities",
+  "file": "productivity",
+  "menus": [
+   "jakh_migration.menu_crm_import"
+  ],
+  "article": "implementation",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "CRM data import",
+   "path": [
+    "Productivity",
+    "Implementation & data centre",
+    "CRM data import"
+   ],
+   "purpose": "Brings open opportunities from another sales program."
+  },
+  "ar": {
+   "title": "استيراد بيانات علاقات العملاء",
+   "path": [
+    "الإنتاجية",
+    "مركز التهيئة والبيانات",
+    "استيراد بيانات علاقات العملاء"
+   ],
+   "purpose": "يُدخل الفرص المفتوحة من برنامج مبيعات آخر."
+  }
+ },
+ {
+  "key": "contacts",
+  "file": "productivity",
+  "menus": [
+   "contacts.res_partner_menu_contacts"
+  ],
+  "article": "crm",
+  "who": [
+   "production_manager",
+   "procurement",
+   "director",
+   "purchase_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant"
+  ],
+  "en": {
+   "title": "Contacts",
+   "path": [
+    "Productivity",
+    "Contacts",
+    "Contacts"
+   ],
+   "purpose": "All companies and people you work with, in one list."
+  },
+  "ar": {
+   "title": "جهات الاتصال",
+   "path": [
+    "الإنتاجية",
+    "جهات الاتصال",
+    "جهات الاتصال"
+   ],
+   "purpose": "كل الشركات والأشخاص الذين تعمل معهم في قائمة واحدة."
+  }
+ },
+ {
+  "key": "contact-tags",
+  "file": "productivity",
+  "menus": [
+   "contacts.menu_partner_category_form"
+  ],
+  "article": "crm",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Contact tags",
+   "path": [
+    "Productivity",
+    "Contacts",
+    "Configuration",
+    "Contact tags"
+   ],
+   "purpose": "Short words on contacts, to group them."
+  },
+  "ar": {
+   "title": "علامات تصنيف جهة الاتصال",
+   "path": [
+    "الإنتاجية",
+    "جهات الاتصال",
+    "التهيئة",
+    "علامات تصنيف جهة الاتصال"
+   ],
+   "purpose": "كلمات قصيرة على جهات الاتصال لتجميعها."
+  }
+ },
+ {
+  "key": "industries",
+  "file": "productivity",
+  "menus": [
+   "contacts.res_partner_industry_menu"
+  ],
+  "article": "crm",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Industries",
+   "path": [
+    "Productivity",
+    "Contacts",
+    "Configuration",
+    "Industries"
+   ],
+   "purpose": "The business a company is in, such as real estate."
+  },
+  "ar": {
+   "title": "مجالات العمل",
+   "path": [
+    "الإنتاجية",
+    "جهات الاتصال",
+    "التهيئة",
+    "مجالات العمل"
+   ],
+   "purpose": "مجال عمل الشركة، مثل العقارات."
+  }
+ },
+ {
+  "key": "countries",
+  "file": "productivity",
+  "menus": [
+   "contacts.menu_country_partner"
+  ],
+  "article": "settings",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Countries",
+   "path": [
+    "Productivity",
+    "Contacts",
+    "Configuration",
+    "Localization",
+    "Countries"
+   ],
+   "purpose": "All countries with phone number and the way an address is written."
+  },
+  "ar": {
+   "title": "الدول",
+   "path": [
+    "الإنتاجية",
+    "جهات الاتصال",
+    "التهيئة",
+    "الأقلمة",
+    "الدول"
+   ],
+   "purpose": "كل البلدان مع رمز الهاتف وطريقة كتابة العنوان."
+  }
+ },
+ {
+  "key": "states",
+  "file": "productivity",
+  "menus": [
+   "contacts.menu_country_state_partner"
+  ],
+  "article": "settings",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Fed. states",
+   "path": [
+    "Productivity",
+    "Contacts",
+    "Configuration",
+    "Localization",
+    "Fed. states"
+   ],
+   "purpose": "Emirates, provinces and states of all countries."
+  },
+  "ar": {
+   "title": "الولايات الفيدرالية",
+   "path": [
+    "الإنتاجية",
+    "جهات الاتصال",
+    "التهيئة",
+    "الأقلمة",
+    "الولايات الفيدرالية"
+   ],
+   "purpose": "الإمارات والمحافظات والولايات في كل البلدان."
+  }
+ },
+ {
+  "key": "cities",
+  "file": "productivity",
+  "menus": [
+   "contacts.menu_res_city"
+  ],
+  "article": "settings",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Cities",
+   "path": [
+    "Productivity",
+    "Contacts",
+    "Configuration",
+    "Localization",
+    "Cities"
+   ],
+   "purpose": "Cities with their post code, so that nobody has to type them."
+  },
+  "ar": {
+   "title": "المدن",
+   "path": [
+    "الإنتاجية",
+    "جهات الاتصال",
+    "التهيئة",
+    "الأقلمة",
+    "المدن"
+   ],
+   "purpose": "المدن مع رمزها البريدي حتى لا يكتبها أحد."
+  }
+ },
+ {
+  "key": "country-groups",
+  "file": "productivity",
+  "menus": [
+   "contacts.menu_country_group"
+  ],
+  "article": "settings",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Country group",
+   "path": [
+    "Productivity",
+    "Contacts",
+    "Configuration",
+    "Localization",
+    "Country group"
+   ],
+   "purpose": "Countries taken together, such as the Gulf states."
+  },
+  "ar": {
+   "title": "مجموعات الدول",
+   "path": [
+    "الإنتاجية",
+    "جهات الاتصال",
+    "التهيئة",
+    "الأقلمة",
+    "مجموعات الدول"
+   ],
+   "purpose": "بلدان مجمّعة معًا، مثل دول الخليج."
+  }
+ },
+ {
+  "key": "talks",
+  "file": "productivity",
+  "menus": [
+   "mail.menu_root_discuss",
+   "mail.main_menu_discuss"
+  ],
+  "article": "communication",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Team discussions",
+   "path": [
+    "Productivity",
+    "Team discussions"
+   ],
+   "purpose": "Written talks and calls with colleagues, inside the ERP."
+  },
+  "ar": {
+   "title": "المناقشة",
+   "path": [
+    "الإنتاجية",
+    "المناقشة"
+   ],
+   "purpose": "محادثات مكتوبة ومكالمات مع الزملاء داخل النظام."
+  }
+ },
+ {
+  "key": "channels",
+  "file": "productivity",
+  "menus": [
+   "mail.menu_channel"
+  ],
+  "article": "communication",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Channels",
+   "path": [
+    "Productivity",
+    "Team discussions",
+    "Channels"
+   ],
+   "purpose": "Talks for many people on one subject."
+  },
+  "ar": {
+   "title": "القنوات",
+   "path": [
+    "الإنتاجية",
+    "المناقشة",
+    "القنوات"
+   ],
+   "purpose": "محادثات لأشخاص كثيرين حول موضوع واحد."
+  }
+ },
+ {
+  "key": "call-history",
+  "file": "productivity",
+  "menus": [
+   "mail.discuss_call_history_menu"
+  ],
+  "article": "communication",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Call history",
+   "path": [
+    "Productivity",
+    "Team discussions",
+    "Call history"
+   ],
+   "purpose": "The calls you took part in, with the recording if there is one."
+  },
+  "ar": {
+   "title": "سجل المكالمات",
+   "path": [
+    "الإنتاجية",
+    "المناقشة",
+    "سجل المكالمات"
+   ],
+   "purpose": "المكالمات التي شاركت فيها مع التسجيل إن وُجد."
+  }
+ },
+ {
+  "key": "talk-settings",
+  "file": "productivity",
+  "menus": [
+   "mail.menu_settings"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Settings",
+   "path": [
+    "Productivity",
+    "Team discussions",
+    "Configuration",
+    "Settings"
+   ],
+   "purpose": "Settings for talks, translation and the recording of meetings."
+  },
+  "ar": {
+   "title": "الإعدادات",
+   "path": [
+    "الإنتاجية",
+    "المناقشة",
+    "التهيئة",
+    "الإعدادات"
+   ],
+   "purpose": "إعدادات المحادثات والترجمة وتسجيل الاجتماعات."
+  }
+ },
+ {
+  "key": "channel-headings",
+  "file": "productivity",
+  "menus": [
+   "mail.menu_discuss_category"
+  ],
+  "article": "communication",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Categories",
+   "path": [
+    "Productivity",
+    "Team discussions",
+    "Configuration",
+    "Categories"
+   ],
+   "purpose": "Headings that group channels in the list."
+  },
+  "ar": {
+   "title": "الفئات",
+   "path": [
+    "الإنتاجية",
+    "المناقشة",
+    "التهيئة",
+    "الفئات"
+   ],
+   "purpose": "عناوين تجمع القنوات في القائمة."
+  }
+ },
+ {
+  "key": "ready-answers",
+  "file": "productivity",
+  "menus": [
+   "mail.menu_canned_responses"
+  ],
+  "article": "communication",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Canned responses",
+   "path": [
+    "Productivity",
+    "Team discussions",
+    "Configuration",
+    "Canned responses"
+   ],
+   "purpose": "Sentences you write often, behind a short word."
+  },
+  "ar": {
+   "title": "الردود الجاهزة",
+   "path": [
+    "الإنتاجية",
+    "المناقشة",
+    "التهيئة",
+    "الردود الجاهزة"
+   ],
+   "purpose": "جمل تكتبها كثيرًا خلف كلمة قصيرة."
+  }
+ },
+ {
+  "key": "mention-roles",
+  "file": "productivity",
+  "menus": [
+   "mail.menu_roles"
+  ],
+  "article": "communication",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Roles",
+   "path": [
+    "Productivity",
+    "Team discussions",
+    "Configuration",
+    "Roles"
+   ],
+   "purpose": "One name for several people, so that you can call them all at once."
+  },
+  "ar": {
+   "title": "الأدوار",
+   "path": [
+    "الإنتاجية",
+    "المناقشة",
+    "التهيئة",
+    "الأدوار"
+   ],
+   "purpose": "اسم واحد لعدة أشخاص لتناديهم جميعًا معًا."
+  }
+ },
+ {
+  "key": "recording-notice",
+  "file": "productivity",
+  "menus": [
+   "jakh_meeting.menu_recording_notice"
+  ],
+  "article": "communication",
+  "who": [],
+  "en": {
+   "title": "Recording notice",
+   "path": [
+    "Productivity",
+    "Team discussions",
+    "Configuration",
+    "Meeting recording",
+    "Recording notice"
+   ],
+   "purpose": "The text people read before they agree to be recorded."
+  },
+  "ar": {
+   "title": "إشعار التسجيل",
+   "path": [
+    "الإنتاجية",
+    "المناقشة",
+    "التهيئة",
+    "تسجيل الاجتماعات",
+    "إشعار التسجيل"
+   ],
+   "purpose": "النص الذي يقرؤه الناس قبل الموافقة على تسجيلهم."
+  }
+ },
+ {
+  "key": "recording-consents",
+  "file": "productivity",
+  "menus": [
+   "jakh_meeting.menu_recording_consents"
+  ],
+  "article": "communication",
+  "who": [],
+  "en": {
+   "title": "Recording consents",
+   "path": [
+    "Productivity",
+    "Team discussions",
+    "Configuration",
+    "Meeting recording",
+    "Recording consents"
+   ],
+   "purpose": "Who agreed to be recorded, and who did not. Nobody can change it."
+  },
+  "ar": {
+   "title": "موافقات التسجيل",
+   "path": [
+    "الإنتاجية",
+    "المناقشة",
+    "التهيئة",
+    "تسجيل الاجتماعات",
+    "موافقات التسجيل"
+   ],
+   "purpose": "من وافق على تسجيله ومن لم يوافق. ولا يمكن لأحد تغييره."
+  }
+ },
+ {
+  "key": "recording-events",
+  "file": "productivity",
+  "menus": [
+   "jakh_meeting.menu_recording_events"
+  ],
+  "article": "communication",
+  "who": [],
+  "en": {
+   "title": "Recording events",
+   "path": [
+    "Productivity",
+    "Team discussions",
+    "Configuration",
+    "Meeting recording",
+    "Recording events"
+   ],
+   "purpose": "Each recording, each look at it and each deletion, with the name."
+  },
+  "ar": {
+   "title": "أحداث التسجيل",
+   "path": [
+    "الإنتاجية",
+    "المناقشة",
+    "التهيئة",
+    "تسجيل الاجتماعات",
+    "أحداث التسجيل"
+   ],
+   "purpose": "كل تسجيل وكل اطلاع عليه وكل حذف مع الاسم."
+  }
+ },
+ {
+  "key": "notification-choices",
+  "file": "productivity",
+  "menus": [
+   "mail.menu_notification_settings"
+  ],
+  "article": "communication",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Notifications",
+   "path": [
+    "Productivity",
+    "Team discussions",
+    "Configuration",
+    "User settings",
+    "Notifications"
+   ],
+   "purpose": "Says for which messages you are told."
+  },
+  "ar": {
+   "title": "الإشعارات",
+   "path": [
+    "الإنتاجية",
+    "المناقشة",
+    "التهيئة",
+    "إعدادات المستخدم",
+    "الإشعارات"
+   ],
+   "purpose": "يحدد الرسائل التي تُبلّغ عنها."
+  }
+ },
+ {
+  "key": "sound-and-picture",
+  "file": "productivity",
+  "menus": [
+   "mail.menu_call_settings"
+  ],
+  "article": "communication",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Voice & video",
+   "path": [
+    "Productivity",
+    "Team discussions",
+    "Configuration",
+    "User settings",
+    "Voice & video"
+   ],
+   "purpose": "Your microphone, loudspeaker and camera for calls."
+  },
+  "ar": {
+   "title": "الصوت والصورة",
+   "path": [
+    "الإنتاجية",
+    "المناقشة",
+    "التهيئة",
+    "إعدادات المستخدم",
+    "الصوت والصورة"
+   ],
+   "purpose": "الميكروفون والسماعة والكاميرا للمكالمات."
+  }
+ },
+ {
+  "key": "my-calendar",
+  "file": "productivity",
+  "menus": [
+   "calendar.calendar_event_menu",
+   "calendar.calendar_menu_config"
+  ],
+  "article": "communication",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Calendar",
+   "path": [
+    "Productivity",
+    "Calendar",
+    "Calendar"
+   ],
+   "purpose": "Your meetings, your leave and your reminders."
+  },
+  "ar": {
+   "title": "التقويم",
+   "path": [
+    "الإنتاجية",
+    "التقويم",
+    "التقويم"
+   ],
+   "purpose": "اجتماعاتك وإجازاتك وتذكيراتك."
+  }
+ },
+ {
+  "key": "calendar-settings",
+  "file": "productivity",
+  "menus": [
+   "calendar.menu_calendar_settings"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Settings",
+   "path": [
+    "Productivity",
+    "Calendar",
+    "Configuration",
+    "Settings"
+   ],
+   "purpose": "Connects the calendar with Outlook or Google."
+  },
+  "ar": {
+   "title": "الإعدادات",
+   "path": [
+    "الإنتاجية",
+    "التقويم",
+    "التهيئة",
+    "الإعدادات"
+   ],
+   "purpose": "يربط التقويم مع أوتلوك أو جوجل."
+  }
+ },
+ {
+  "key": "calendars",
+  "file": "productivity",
+  "menus": [
+   "calendar.menu_calendar_calendars"
+  ],
+  "article": "communication",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Calendars",
+   "path": [
+    "Productivity",
+    "Calendar",
+    "Configuration",
+    "Calendars"
+   ],
+   "purpose": "The calendars you own, with the people who may look."
+  },
+  "ar": {
+   "title": "التقويمات",
+   "path": [
+    "الإنتاجية",
+    "التقويم",
+    "التهيئة",
+    "التقويمات"
+   ],
+   "purpose": "التقاويم التي تملكها مع من يجوز لهم الاطلاع."
+  }
+ },
+ {
+  "key": "places-of-work",
+  "file": "productivity",
+  "menus": [
+   "hr_calendar.menu_hr_homeworking_location_menu"
+  ],
+  "article": "communication",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Work locations",
+   "path": [
+    "Productivity",
+    "Calendar",
+    "Configuration",
+    "Work locations"
+   ],
+   "purpose": "The list of places where people can work."
+  },
+  "ar": {
+   "title": "مواقع العمل",
+   "path": [
+    "الإنتاجية",
+    "التقويم",
+    "التهيئة",
+    "مواقع العمل"
+   ],
+   "purpose": "قائمة الأماكن التي يمكن للناس العمل فيها."
+  }
+ },
+ {
+  "key": "meeting-reminders",
+  "file": "productivity",
+  "menus": [
+   "calendar.calendar_submenu_reminders"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Reminders",
+   "path": [
+    "Productivity",
+    "Calendar",
+    "Configuration",
+    "Reminders"
+   ],
+   "purpose": "The reminders people can choose for a meeting."
+  },
+  "ar": {
+   "title": "التذكيرات",
+   "path": [
+    "الإنتاجية",
+    "التقويم",
+    "التهيئة",
+    "التذكيرات"
+   ],
+   "purpose": "التذكيرات التي يمكن اختيارها لاجتماع."
+  }
+ },
+ {
+  "key": "meeting-tags",
+  "file": "productivity",
+  "menus": [
+   "calendar.calendar_submenu_event_type"
+  ],
+  "article": "communication",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Tags",
+   "path": [
+    "Productivity",
+    "Calendar",
+    "Configuration",
+    "Tags"
+   ],
+   "purpose": "Short words on meetings, to find them again."
+  },
+  "ar": {
+   "title": "علامات التصنيف",
+   "path": [
+    "الإنتاجية",
+    "التقويم",
+    "التهيئة",
+    "علامات التصنيف"
+   ],
+   "purpose": "كلمات قصيرة على الاجتماعات للعثور عليها."
+  }
+ },
+ {
+  "key": "my-to-dos",
+  "file": "productivity",
+  "menus": [
+   "project_todo.menu_todo_todos"
+  ],
+  "article": "communication",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "My tasks",
+   "path": [
+    "Productivity",
+    "My tasks"
+   ],
+   "purpose": "Your private list of things to do. Nobody else sees it."
+  },
+  "ar": {
+   "title": "المهام المراد تنفيذها",
+   "path": [
+    "الإنتاجية",
+    "المهام المراد تنفيذها"
+   ],
+   "purpose": "قائمتك الخاصة بما يجب فعله. لا يراها غيرك."
+  }
+ },
+ {
+  "key": "reports-home",
+  "file": "reports",
+  "menus": [
+   "jakh_core.menu_reports"
+  ],
+  "article": "reports",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Reports",
+   "path": [
+    "Reports"
+   ],
+   "purpose": "All reports you may open, sorted by subject."
+  },
+  "ar": {
+   "title": "التقارير",
+   "path": [
+    "التقارير"
+   ],
+   "purpose": "كل التقارير التي يمكنك فتحها مرتبة حسب الموضوع."
+  }
+ },
+ {
+  "key": "portfolio-health",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_portfolio_summary"
+  ],
+  "article": "reports",
+  "who": [
+   "project_accountant",
+   "director",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Portfolio health",
+   "path": [
+    "Reports",
+    "Project cost & forecast",
+    "Portfolio health"
+   ],
+   "purpose": "One card for each project, red where something is wrong."
+  },
+  "ar": {
+   "title": "صحة المحفظة",
+   "path": [
+    "التقارير",
+    "تكلفة المشروع وتوقعاته",
+    "صحة المحفظة"
+   ],
+   "purpose": "بطاقة لكل مشروع، حمراء حيث توجد مشكلة."
+  }
+ },
+ {
+  "key": "cost-and-forecast",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_project_control_report"
+  ],
+  "article": "reports",
+  "who": [
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Project cost & forecast (CVR)",
+   "path": [
+    "Reports",
+    "Project cost & forecast",
+    "Project cost & forecast (CVR)"
+   ],
+   "purpose": "Budget, cost and forecast of one project, work package by work package."
+  },
+  "ar": {
+   "title": "تكلفة المشروع وتوقعاته (CVR)",
+   "path": [
+    "التقارير",
+    "تكلفة المشروع وتوقعاته",
+    "تكلفة المشروع وتوقعاته (CVR)"
+   ],
+   "purpose": "ميزانية مشروع واحد وتكلفته وتوقعه حزمة عمل بعد حزمة."
+  }
+ },
+ {
+  "key": "cost-by-kind",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_cost_by_type"
+  ],
+  "article": "reports",
+  "who": [
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Budget vs committed vs actual by cost type",
+   "path": [
+    "Reports",
+    "Project cost & forecast",
+    "Budget vs committed vs actual by cost type"
+   ],
+   "purpose": "Budget, orders and cost by material, labour, plant and subcontract."
+  },
+  "ar": {
+   "title": "الميزانية مقابل الملتزم به مقابل الفعلي حسب نوع التكلفة",
+   "path": [
+    "التقارير",
+    "تكلفة المشروع وتوقعاته",
+    "الميزانية مقابل الملتزم به مقابل الفعلي حسب نوع التكلفة"
+   ],
+   "purpose": "الميزانية والأوامر والتكلفة حسب المواد والعمالة والمعدات ومقاولي الباطن."
+  }
+ },
+ {
+  "key": "boq-cost-report",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_construction_reports"
+  ],
+  "article": "reports",
+  "who": [
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "BOQ & building cost report",
+   "path": [
+    "Reports",
+    "Project cost & forecast",
+    "BOQ & building cost report"
+   ],
+   "purpose": "Cost, progress and invoices for each item of the bill of quantities and each building."
+  },
+  "ar": {
+   "title": "تقرير تكلفة جدول الكميات والمباني",
+   "path": [
+    "التقارير",
+    "تكلفة المشروع وتوقعاته",
+    "تقرير تكلفة جدول الكميات والمباني"
+   ],
+   "purpose": "التكلفة والتقدم والفواتير لكل بند في جدول الكميات ولكل مبنى."
+  }
+ },
+ {
+  "key": "cost-by-supplier",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_commitments_by_supplier"
+  ],
+  "article": "reports",
+  "who": [
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Cost ledger detail",
+   "path": [
+    "Reports",
+    "Project cost & forecast",
+    "Cost ledger detail"
+   ],
+   "purpose": "What was ordered, received and billed, supplier by supplier."
+  },
+  "ar": {
+   "title": "تفاصيل دفتر التكاليف",
+   "path": [
+    "التقارير",
+    "تكلفة المشروع وتوقعاته",
+    "تفاصيل دفتر التكاليف"
+   ],
+   "purpose": "ما طُلب واستُلم وصدرت به فواتير لكل مورد."
+  }
+ },
+ {
+  "key": "site-overhead-recovery",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_prelims_recovery"
+  ],
+  "article": "reports",
+  "who": [
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Preliminaries recovery",
+   "path": [
+    "Reports",
+    "Project cost & forecast",
+    "Preliminaries recovery"
+   ],
+   "purpose": "Whether the client pays enough for the site office, staff, scaffolding and the like."
+  },
+  "ar": {
+   "title": "استرداد الأعمال التمهيدية",
+   "path": [
+    "التقارير",
+    "تكلفة المشروع وتوقعاته",
+    "استرداد الأعمال التمهيدية"
+   ],
+   "purpose": "هل يدفع العميل ما يكفي لمكتب الموقع والموظفين والسقالات وما شابه."
+  }
+ },
+ {
+  "key": "month-end-history",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_cost_snapshots"
+  ],
+  "article": "reports",
+  "who": [
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Month-end cost history",
+   "path": [
+    "Reports",
+    "Project cost & forecast",
+    "Month-end cost history"
+   ],
+   "purpose": "The numbers of each project at the end of each month, kept as they were."
+  },
+  "ar": {
+   "title": "سجل التكلفة في نهاية الشهر",
+   "path": [
+    "التقارير",
+    "تكلفة المشروع وتوقعاته",
+    "سجل التكلفة في نهاية الشهر"
+   ],
+   "purpose": "أرقام كل مشروع في نهاية كل شهر محفوظة كما كانت."
+  }
+ },
+ {
+  "key": "earned-value",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_earned_value"
+  ],
+  "article": "reports",
+  "who": [
+   "project_accountant",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Earned value and S-curve",
+   "path": [
+    "Reports",
+    "Project cost & forecast",
+    "Earned value and S-curve"
+   ],
+   "purpose": "Three lines over time: work planned, work done and money spent."
+  },
+  "ar": {
+   "title": "القيمة المكتسبة ومنحنى S",
+   "path": [
+    "التقارير",
+    "تكلفة المشروع وتوقعاته",
+    "القيمة المكتسبة ومنحنى S"
+   ],
+   "purpose": "ثلاثة خطوط عبر الوقت: العمل المخطط والمنجز والمال المنفق."
+  }
+ },
+ {
+  "key": "executive-dashboard",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_dashboard_d1"
+  ],
+  "article": "reports",
+  "who": [
+   "director",
+   "cfo"
+  ],
+  "en": {
+   "title": "Executive portfolio",
+   "path": [
+    "Reports",
+    "Construction dashboards",
+    "Executive portfolio"
+   ],
+   "purpose": "Budget, cost, forecast and margin of all projects on one page."
+  },
+  "ar": {
+   "title": "محفظة المشاريع التنفيذية",
+   "path": [
+    "التقارير",
+    "لوحات متابعة الإنشاءات",
+    "محفظة المشاريع التنفيذية"
+   ],
+   "purpose": "ميزانية كل المشاريع وتكلفتها وتوقعها وهامشها في صفحة واحدة."
+  }
+ },
+ {
+  "key": "project-control-dashboard",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_dashboard_d2"
+  ],
+  "article": "reports",
+  "who": [
+   "commercial_manager",
+   "project_accountant",
+   "director",
+   "project_manager",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Project control",
+   "path": [
+    "Reports",
+    "Construction dashboards",
+    "Project control"
+   ],
+   "purpose": "Budget, orders, cost and certified income for each project."
+  },
+  "ar": {
+   "title": "رقابة المشروع",
+   "path": [
+    "التقارير",
+    "لوحات متابعة الإنشاءات",
+    "رقابة المشروع"
+   ],
+   "purpose": "الميزانية والأوامر والتكلفة والإيراد المعتمد لكل مشروع."
+  }
+ },
+ {
+  "key": "stores-dashboard",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_dashboard_d4"
+  ],
+  "article": "reports",
+  "who": [
+   "procurement",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "purchase_manager"
+  ],
+  "en": {
+   "title": "Procurement & stores",
+   "path": [
+    "Reports",
+    "Construction dashboards",
+    "Procurement & stores"
+   ],
+   "purpose": "What is in stock, where it is and what is kept for a project."
+  },
+  "ar": {
+   "title": "المشتريات والمخازن",
+   "path": [
+    "التقارير",
+    "لوحات متابعة الإنشاءات",
+    "المشتريات والمخازن"
+   ],
+   "purpose": "ما في المخزون وأين هو وما المحجوز لمشروع."
+  }
+ },
+ {
+  "key": "commercial-dashboard",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_dashboard_d5"
+  ],
+  "article": "reports",
+  "who": [
+   "commercial_manager",
+   "director",
+   "cfo",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Commercial & cash",
+   "path": [
+    "Reports",
+    "Construction dashboards",
+    "Commercial & cash"
+   ],
+   "purpose": "What was certified, invoiced and spent, project by project."
+  },
+  "ar": {
+   "title": "العقود والتدفقات النقدية",
+   "path": [
+    "التقارير",
+    "لوحات متابعة الإنشاءات",
+    "العقود والتدفقات النقدية"
+   ],
+   "purpose": "ما اعتُمد وصدرت به فواتير وأُنفق لكل مشروع."
+  }
+ },
+ {
+  "key": "quality-dashboard",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_dashboard_d6"
+  ],
+  "article": "reports",
+  "who": [
+   "quality_hse",
+   "director"
+  ],
+  "en": {
+   "title": "Quality & HSE",
+   "path": [
+    "Reports",
+    "Construction dashboards",
+    "Quality & HSE"
+   ],
+   "purpose": "How many inspections, faults, risks and incidents there are, and how many are late."
+  },
+  "ar": {
+   "title": "الجودة والصحة والسلامة والبيئة",
+   "path": [
+    "التقارير",
+    "لوحات متابعة الإنشاءات",
+    "الجودة والصحة والسلامة والبيئة"
+   ],
+   "purpose": "كم عدد الفحوص والعيوب والمخاطر والحوادث وكم منها متأخر."
+  }
+ },
+ {
+  "key": "plant-dashboard",
+  "file": "reports",
+  "menus": [
+   "jakh_resources.menu_dashboard_d3"
+  ],
+  "article": "reports",
+  "who": [
+   "director",
+   "plant_manager"
+  ],
+  "en": {
+   "title": "Plant & equipment",
+   "path": [
+    "Reports",
+    "Construction dashboards",
+    "Plant & equipment"
+   ],
+   "purpose": "Hours that machines worked, and hours they stood still."
+  },
+  "ar": {
+   "title": "الآليات والمعدات",
+   "path": [
+    "التقارير",
+    "لوحات متابعة الإنشاءات",
+    "الآليات والمعدات"
+   ],
+   "purpose": "ساعات عمل المعدات وساعات توقفها."
+  }
+ },
+ {
+  "key": "unbilled-certificates",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_unbilled_reports"
+  ],
+  "article": "reports",
+  "who": [
+   "project_accountant",
+   "director",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Unbilled certificates",
+   "path": [
+    "Reports",
+    "Commercial & cash",
+    "Unbilled certificates"
+   ],
+   "purpose": "Certificates the client has approved but for which no invoice was posted."
+  },
+  "ar": {
+   "title": "المستخلصات غير المفوترة",
+   "path": [
+    "التقارير",
+    "العقود والتدفقات النقدية",
+    "المستخلصات غير المفوترة"
+   ],
+   "purpose": "شهادات اعتمدها العميل ولم تُرحّل لها فاتورة."
+  }
+ },
+ {
+  "key": "project-cash-flow",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_cashflow_report"
+  ],
+  "article": "reports",
+  "who": [
+   "project_accountant",
+   "director",
+   "project_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Project cash flow",
+   "path": [
+    "Reports",
+    "Commercial & cash",
+    "Project cash flow"
+   ],
+   "purpose": "The money a project will get and pay, month by month."
+  },
+  "ar": {
+   "title": "التدفق النقدي للمشروع",
+   "path": [
+    "التقارير",
+    "العقود والتدفقات النقدية",
+    "التدفق النقدي للمشروع"
+   ],
+   "purpose": "المال الذي سيقبضه المشروع ويدفعه شهرًا بشهر."
+  }
+ },
+ {
+  "key": "work-in-progress",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_wip_schedule"
+  ],
+  "article": "reports",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "WIP schedule",
+   "path": [
+    "Reports",
+    "Commercial & cash",
+    "WIP schedule"
+   ],
+   "purpose": "Compares for each project the income earned with the invoices sent."
+  },
+  "ar": {
+   "title": "جدول الأعمال قيد التنفيذ",
+   "path": [
+    "التقارير",
+    "العقود والتدفقات النقدية",
+    "جدول الأعمال قيد التنفيذ"
+   ],
+   "purpose": "يقارن لكل مشروع الإيراد المكتسب بالفواتير المرسلة."
+  }
+ },
+ {
+  "key": "vat-by-box",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_vat_summary"
+  ],
+  "article": "reports",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "VAT summary by return box",
+   "path": [
+    "Reports",
+    "Commercial & cash",
+    "VAT summary by return box"
+   ],
+   "purpose": "The tax numbers, sorted as on the form of the tax authority."
+  },
+  "ar": {
+   "title": "ملخص ضريبة القيمة المضافة حسب خانة الإقرار",
+   "path": [
+    "التقارير",
+    "العقود والتدفقات النقدية",
+    "ملخص ضريبة القيمة المضافة حسب خانة الإقرار"
+   ],
+   "purpose": "أرقام الضريبة مرتبة كما في نموذج الهيئة الضريبية."
+  }
+ },
+ {
+  "key": "project-audit",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_control_entries"
+  ],
+  "article": "reports",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Project-control audit",
+   "path": [
+    "Reports",
+    "Audit & data quality",
+    "Project-control audit"
+   ],
+   "purpose": "Every single entry behind the project numbers, with its document."
+  },
+  "ar": {
+   "title": "تدقيق رقابة المشروع",
+   "path": [
+    "التقارير",
+    "التدقيق وجودة البيانات",
+    "تدقيق رقابة المشروع"
+   ],
+   "purpose": "كل قيد وراء أرقام المشاريع مع مستنده."
+  }
+ },
+ {
+  "key": "books-against-projects",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_ledger_reconciliation"
+  ],
+  "article": "reports",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Ledger-to-accounts reconciliation",
+   "path": [
+    "Reports",
+    "Audit & data quality",
+    "Ledger-to-accounts reconciliation"
+   ],
+   "purpose": "Compares the cost in the books with the cost in the project reports, month by month."
+  },
+  "ar": {
+   "title": "مطابقة دفتر التكاليف مع الحسابات",
+   "path": [
+    "التقارير",
+    "التدقيق وجودة البيانات",
+    "مطابقة دفتر التكاليف مع الحسابات"
+   ],
+   "purpose": "يقارن التكلفة في الدفاتر بالتكلفة في تقارير المشاريع شهرًا بشهر."
+  }
+ },
+ {
+  "key": "things-to-correct",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_data_quality"
+  ],
+  "article": "reports",
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Data-quality exceptions",
+   "path": [
+    "Reports",
+    "Audit & data quality",
+    "Data-quality exceptions"
+   ],
+   "purpose": "Things that are missing in the records and make reports wrong."
+  },
+  "ar": {
+   "title": "استثناءات جودة البيانات",
+   "path": [
+    "التقارير",
+    "التدقيق وجودة البيانات",
+    "استثناءات جودة البيانات"
+   ],
+   "purpose": "أشياء ناقصة في السجلات تجعل التقارير خاطئة."
+  }
+ },
+ {
+  "key": "health-check",
+  "file": "reports",
+  "menus": [
+   "jakh_health.menu_health"
+  ],
+  "article": "health-check",
+  "who": [
+   "director",
+   "auditor"
+  ],
+  "en": {
+   "title": "Health Check",
+   "path": [
+    "Reports",
+    "Audit & data quality",
+    "Health Check"
+   ],
+   "purpose": "Looks through the whole ERP for mistakes, risks and unusual things."
+  },
+  "ar": {
+   "title": "فحص السلامة",
+   "path": [
+    "التقارير",
+    "التدقيق وجودة البيانات",
+    "فحص السلامة"
+   ],
+   "purpose": "يفحص النظام كله بحثًا عن أخطاء ومخاطر وأمور غير معتادة."
+  }
+ },
+ {
+  "key": "accepted-risks",
+  "file": "reports",
+  "menus": [
+   "jakh_health.menu_risks"
+  ],
+  "article": "health-check",
+  "who": [
+   "director",
+   "auditor"
+  ],
+  "en": {
+   "title": "Accepted risks",
+   "path": [
+    "Reports",
+    "Audit & data quality",
+    "Accepted risks"
+   ],
+   "purpose": "Findings somebody decided to live with, with the reason and the last day."
+  },
+  "ar": {
+   "title": "المخاطر المقبولة",
+   "path": [
+    "التقارير",
+    "التدقيق وجودة البيانات",
+    "المخاطر المقبولة"
+   ],
+   "purpose": "نتائج قرر شخص قبولها مع السبب وآخر يوم."
+  }
+ },
+ {
+  "key": "scheduled-reports",
+  "file": "reports",
+  "menus": [
+   "jakh_operations.menu_report_schedules"
+  ],
+  "article": "reports",
+  "who": [
+   "project_accountant",
+   "director",
+   "project_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Scheduled reports",
+   "path": [
+    "Reports",
+    "Scheduled reports"
+   ],
+   "purpose": "Reports the ERP makes for you every day, week or month."
+  },
+  "ar": {
+   "title": "التقارير المجدولة",
+   "path": [
+    "التقارير",
+    "التقارير المجدولة"
+   ],
+   "purpose": "تقارير يعدّها النظام لك كل يوم أو أسبوع أو شهر."
+  }
+ },
+ {
+  "key": "ready-dashboards",
+  "file": "reports",
+  "menus": [
+   "spreadsheet_dashboard.spreadsheet_dashboard_menu_root",
+   "spreadsheet_dashboard.spreadsheet_dashboard_menu_dashboard"
+  ],
+  "article": "reports",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Saved dashboards",
+   "path": [
+    "Reports",
+    "Saved dashboards"
+   ],
+   "purpose": "Ready pages with charts that you can change like a sheet."
+  },
+  "ar": {
+   "title": "لوحات البيانات",
+   "path": [
+    "التقارير",
+    "لوحات البيانات"
+   ],
+   "purpose": "صفحات جاهزة فيها رسوم يمكن تغييرها كجدول."
+  }
+ },
+ {
+  "key": "my-dashboard",
+  "file": "reports",
+  "menus": [
+   "board.menu_board_my_dash"
+  ],
+  "article": "reports",
+  "who": [
+   "site_engineer",
+   "ar_clerk",
+   "estimator",
+   "production_manager",
+   "commercial_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "timekeeper",
+   "storekeeper",
+   "director",
+   "hr_manager",
+   "planner",
+   "document_controller",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "quantity_surveyor",
+   "ap_clerk",
+   "plant_manager",
+   "cfo",
+   "production_operator",
+   "subcontractor_manager",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "My dashboard",
+   "path": [
+    "Reports",
+    "Saved dashboards",
+    "My dashboard"
+   ],
+   "purpose": "A page of your own, with the lists and charts you look at most."
+  },
+  "ar": {
+   "title": "لوحة بياناتي",
+   "path": [
+    "التقارير",
+    "لوحات البيانات",
+    "لوحة بياناتي"
+   ],
+   "purpose": "صفحة خاصة بك فيها القوائم والرسوم التي تنظر إليها أكثر."
+  }
+ },
+ {
+  "key": "studio-home",
+  "file": "studio",
+  "menus": [
+   "jakh_designer.menu_area_studio"
+  ],
+  "article": "studio",
+  "who": [],
+  "en": {
+   "title": "Studio",
+   "path": [
+    "Studio"
+   ],
+   "purpose": "Change forms, lists, reports and reminders yourself, without a programmer."
+  },
+  "ar": {
+   "title": "الاستوديو",
+   "path": [
+    "الاستوديو"
+   ],
+   "purpose": "غيّر النماذج والقوائم والتقارير والتذكيرات بنفسك بلا مبرمج."
+  }
+ },
+ {
+  "key": "form-designer",
+  "file": "studio",
+  "menus": [
+   "jakh_designer.menu_designer"
+  ],
+  "article": "studio",
+  "who": [],
+  "en": {
+   "title": "Form designer",
+   "path": [
+    "Studio",
+    "Form designer"
+   ],
+   "purpose": "Adds your own fields to a form and hides fields you do not use."
+  },
+  "ar": {
+   "title": "مصمم النماذج",
+   "path": [
+    "الاستوديو",
+    "مصمم النماذج"
+   ],
+   "purpose": "يضيف حقولك إلى نموذج ويخفي الحقول التي لا تستخدمها."
+  }
+ },
+ {
+  "key": "report-builder",
+  "file": "studio",
+  "menus": [
+   "jakh_designer.menu_report_builder"
+  ],
+  "article": "studio",
+  "who": [],
+  "en": {
+   "title": "Report builder",
+   "path": [
+    "Studio",
+    "Report builder"
+   ],
+   "purpose": "Makes your own list with the columns and filters you choose."
+  },
+  "ar": {
+   "title": "منشئ التقارير",
+   "path": [
+    "الاستوديو",
+    "منشئ التقارير"
+   ],
+   "purpose": "ينشئ قائمتك الخاصة بالأعمدة والمرشحات التي تختارها."
+  }
+ },
+ {
+  "key": "automation-builder",
+  "file": "studio",
+  "menus": [
+   "jakh_designer.menu_automation_builder"
+  ],
+  "article": "studio",
+  "who": [],
+  "en": {
+   "title": "Automation builder",
+   "path": [
+    "Studio",
+    "Automation builder"
+   ],
+   "purpose": "Makes the ERP do small things by itself, such as a reminder when a date comes near."
+  },
+  "ar": {
+   "title": "منشئ الأتمتة",
+   "path": [
+    "الاستوديو",
+    "منشئ الأتمتة"
+   ],
+   "purpose": "يجعل النظام ينفذ أشياء صغيرة من نفسه، مثل تذكير عند اقتراب تاريخ."
+  }
+ },
+ {
+  "key": "screen-builder",
+  "file": "studio",
+  "menus": [
+   "jakh_designer.menu_screen_builder"
+  ],
+  "article": "studio",
+  "who": [],
+  "en": {
+   "title": "Screen builder",
+   "path": [
+    "Studio",
+    "Screen builder"
+   ],
+   "purpose": "Makes a whole new list with a form and a place in the menu."
+  },
+  "ar": {
+   "title": "منشئ الشاشات",
+   "path": [
+    "الاستوديو",
+    "منشئ الشاشات"
+   ],
+   "purpose": "ينشئ قائمة جديدة كاملة مع نموذج ومكان في القائمة."
+  }
+ },
+ {
+  "key": "administration-home",
+  "file": "settings",
+  "menus": [
+   "jakh_core.menu_administration"
+  ],
+  "article": "settings",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Settings & administration",
+   "path": [
+    "Settings & administration"
+   ],
+   "purpose": "The front page for rights, approvals and the settings of the whole company."
+  },
+  "ar": {
+   "title": "الإعدادات والإدارة",
+   "path": [
+    "الإعدادات والإدارة"
+   ],
+   "purpose": "الصفحة الأولى للصلاحيات والموافقات وإعدادات الشركة كلها."
+  }
+ },
+ {
+  "key": "users-and-access",
+  "file": "settings",
+  "menus": [
+   "jakh_core.menu_users_access",
+   "jakh_core.menu_access_manage_users"
+  ],
+  "article": "access",
+  "who": [],
+  "en": {
+   "title": "Users & access",
+   "path": [
+    "Settings & administration",
+    "Users & access"
+   ],
+   "purpose": "Everybody who can sign in, with the rights they have."
+  },
+  "ar": {
+   "title": "المستخدمون والصلاحيات",
+   "path": [
+    "الإعدادات والإدارة",
+    "المستخدمون والصلاحيات"
+   ],
+   "purpose": "كل من يمكنه الدخول مع صلاحياته."
+  }
+ },
+ {
+  "key": "add-a-user",
+  "file": "settings",
+  "menus": [
+   "jakh_core.menu_access_add_user"
+  ],
+  "article": "access",
+  "who": [],
+  "en": {
+   "title": "Add user",
+   "path": [
+    "Settings & administration",
+    "Users & access",
+    "Add user"
+   ],
+   "purpose": "Gives a person a sign-in and the right set of rights in one window."
+  },
+  "ar": {
+   "title": "إضافة مستخدم",
+   "path": [
+    "الإعدادات والإدارة",
+    "المستخدمون والصلاحيات",
+    "إضافة مستخدم"
+   ],
+   "purpose": "يمنح شخصًا دخولًا ومجموعة الصلاحيات المناسبة في نافذة واحدة."
+  }
+ },
+ {
+  "key": "access-presets",
+  "file": "settings",
+  "menus": [
+   "jakh_core.menu_access_presets"
+  ],
+  "article": "access",
+  "who": [],
+  "en": {
+   "title": "Access presets",
+   "path": [
+    "Settings & administration",
+    "Users & access",
+    "Access presets"
+   ],
+   "purpose": "The ready sets of rights, one for each job."
+  },
+  "ar": {
+   "title": "قوالب الصلاحيات",
+   "path": [
+    "الإعدادات والإدارة",
+    "المستخدمون والصلاحيات",
+    "قوالب الصلاحيات"
+   ],
+   "purpose": "مجموعات الصلاحيات الجاهزة، واحدة لكل وظيفة."
+  }
+ },
+ {
+  "key": "approval-rules",
+  "file": "settings",
+  "menus": [
+   "jakh_core.menu_approval_rules"
+  ],
+  "article": "approvals",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Approval rules",
+   "path": [
+    "Settings & administration",
+    "Approvals",
+    "Approval rules"
+   ],
+   "purpose": "Says which documents need approval, from which amount and by whom."
+  },
+  "ar": {
+   "title": "قواعد الاعتماد",
+   "path": [
+    "الإعدادات والإدارة",
+    "الاعتمادات",
+    "قواعد الاعتماد"
+   ],
+   "purpose": "تحدد أي المستندات تحتاج إلى موافقة ومن أي مبلغ وممن."
+  }
+ },
+ {
+  "key": "approval-history",
+  "file": "settings",
+  "menus": [
+   "jakh_core.menu_approval_requests"
+  ],
+  "article": "approvals",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Approval history",
+   "path": [
+    "Settings & administration",
+    "Approvals",
+    "Approval history"
+   ],
+   "purpose": "All documents that were sent for approval, with every answer."
+  },
+  "ar": {
+   "title": "سجل الاعتماد",
+   "path": [
+    "الإعدادات والإدارة",
+    "الاعتمادات",
+    "سجل الاعتماد"
+   ],
+   "purpose": "كل المستندات المرسلة للموافقة مع كل رد."
+  }
+ },
+ {
+  "key": "cost-codes",
+  "file": "settings",
+  "menus": [
+   "jakh_core.menu_cost_codes"
+  ],
+  "article": "projects",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Cost codes",
+   "path": [
+    "Settings & administration",
+    "Cost codes"
+   ],
+   "purpose": "Your own short codes for kinds of cost, the same on every project."
+  },
+  "ar": {
+   "title": "رموز التكلفة",
+   "path": [
+    "الإعدادات والإدارة",
+    "رموز التكلفة"
+   ],
+   "purpose": "رموزك القصيرة لأنواع التكلفة، وهي نفسها في كل المشاريع."
+  }
+ },
+ {
+  "key": "places-in-buildings",
+  "file": "settings",
+  "menus": [
+   "jakh_core.menu_locations"
+  ],
+  "article": "projects",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Buildings, floors & zones",
+   "path": [
+    "Settings & administration",
+    "Buildings, floors & zones"
+   ],
+   "purpose": "The buildings, floors and zones of each project."
+  },
+  "ar": {
+   "title": "المباني والطوابق والمناطق",
+   "path": [
+    "الإعدادات والإدارة",
+    "المباني والطوابق والمناطق"
+   ],
+   "purpose": "المباني والطوابق والمناطق في كل مشروع."
+  }
+ },
+ {
+  "key": "disciplines",
+  "file": "settings",
+  "menus": [
+   "jakh_core.menu_disciplines"
+  ],
+  "article": "projects",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Construction disciplines",
+   "path": [
+    "Settings & administration",
+    "Construction disciplines"
+   ],
+   "purpose": "The trades, such as civil works or MEP."
+  },
+  "ar": {
+   "title": "التخصصات الإنشائية",
+   "path": [
+    "الإعدادات والإدارة",
+    "التخصصات الإنشائية"
+   ],
+   "purpose": "التخصصات، مثل الأعمال المدنية أو الكهروميكانيكية."
+  }
+ },
+ {
+  "key": "business-audit",
+  "file": "settings",
+  "menus": [
+   "jakh_core.menu_audit"
+  ],
+  "article": "access",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Business audit",
+   "path": [
+    "Settings & administration",
+    "Business audit"
+   ],
+   "purpose": "A record of every important step, with time and name. Nobody can change it."
+  },
+  "ar": {
+   "title": "سجل تدقيق الأعمال",
+   "path": [
+    "الإعدادات والإدارة",
+    "سجل تدقيق الأعمال"
+   ],
+   "purpose": "سجل لكل خطوة مهمة مع الوقت والاسم. ولا يمكن لأحد تغييره."
+  }
+ },
+ {
+  "key": "warning-rules",
+  "file": "settings",
+  "menus": [
+   "jakh_operations.menu_project_threshold_policies"
+  ],
+  "article": "reports",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Project threshold rules",
+   "path": [
+    "Settings & administration",
+    "Project threshold rules"
+   ],
+   "purpose": "Limits for a project. When a number passes its limit, somebody is warned."
+  },
+  "ar": {
+   "title": "قواعد حدود المشاريع",
+   "path": [
+    "الإعدادات والإدارة",
+    "قواعد حدود المشاريع"
+   ],
+   "purpose": "حدود للمشروع. وعندما يتجاوز رقم حده يُحذَّر شخص."
+  }
+ },
+ {
+  "key": "outside-matches",
+  "file": "settings",
+  "menus": [
+   "jakh_operations.menu_integration_bindings"
+  ],
+  "article": "integrations",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "P6 / Jisr source mappings",
+   "path": [
+    "Settings & administration",
+    "P6 / Jisr source mappings"
+   ],
+   "purpose": "Says which project and work package in Primavera P6 or Jisr belongs to which one here."
+  },
+  "ar": {
+   "title": "ربط مصادر P6 / جسر",
+   "path": [
+    "الإعدادات والإدارة",
+    "ربط مصادر P6 / جسر"
+   ],
+   "purpose": "يحدد أي مشروع وحزمة عمل في بريمافيرا P6 أو جسر يقابل أيًا منها هنا."
+  }
+ },
+ {
+  "key": "outside-inbox",
+  "file": "settings",
+  "menus": [
+   "jakh_operations.menu_integration_events"
+  ],
+  "article": "integrations",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Integration inbox",
+   "path": [
+    "Settings & administration",
+    "Integration inbox"
+   ],
+   "purpose": "Everything that came in from other programs, and whether it was used."
+  },
+  "ar": {
+   "title": "صندوق وارد التكامل",
+   "path": [
+    "الإعدادات والإدارة",
+    "صندوق وارد التكامل"
+   ],
+   "purpose": "كل ما وصل من برامج أخرى وهل استُخدم."
+  }
+ },
+ {
+  "key": "ready-for-real-work",
+  "file": "settings",
+  "menus": [
+   "jakh_operations.menu_production_readiness"
+  ],
+  "article": "implementation",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Production readiness",
+   "path": [
+    "Settings & administration",
+    "Production readiness"
+   ],
+   "purpose": "A list of proofs that the ERP is safe to use with real money."
+  },
+  "ar": {
+   "title": "جاهزية الإنتاج",
+   "path": [
+    "الإعدادات والإدارة",
+    "جاهزية الإنتاج"
+   ],
+   "purpose": "قائمة إثباتات أن النظام آمن للاستخدام بأموال حقيقية."
+  }
+ },
+ {
+  "key": "report-list",
+  "file": "settings",
+  "menus": [
+   "jakh_core.menu_report_catalogue"
+  ],
+  "article": "reports",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Report catalogue",
+   "path": [
+    "Settings & administration",
+    "Report catalogue"
+   ],
+   "purpose": "The list of all reports: who reads them, where they stand and whether they are ready."
+  },
+  "ar": {
+   "title": "فهرس التقارير",
+   "path": [
+    "الإعدادات والإدارة",
+    "فهرس التقارير"
+   ],
+   "purpose": "قائمة بكل التقارير: من يقرؤها وأين هي وهل هي جاهزة."
+  }
+ },
+ {
+  "key": "ai-connections",
+  "file": "settings",
+  "menus": [
+   "jakh_mcp.menu_grants"
+  ],
+  "article": "ai",
+  "who": [],
+  "en": {
+   "title": "AI connections",
+   "path": [
+    "Settings & administration",
+    "AI connections"
+   ],
+   "purpose": "Which AI apps people have connected to the ERP."
+  },
+  "ar": {
+   "title": "اتصالات الذكاء الاصطناعي",
+   "path": [
+    "الإعدادات والإدارة",
+    "اتصالات الذكاء الاصطناعي"
+   ],
+   "purpose": "تطبيقات الذكاء الاصطناعي التي ربطها الأشخاص بالنظام."
+  }
+ },
+ {
+  "key": "form-drafts",
+  "file": "settings",
+  "menus": [
+   "jakh_mcp.menu_implementation"
+  ],
+  "article": "ai",
+  "who": [],
+  "en": {
+   "title": "Form draft assignments",
+   "path": [
+    "Settings & administration",
+    "Form draft assignments"
+   ],
+   "purpose": "Lets one person use an AI app to prepare changes to one form, for a limited time."
+  },
+  "ar": {
+   "title": "تكليفات مسودات النماذج",
+   "path": [
+    "الإعدادات والإدارة",
+    "تكليفات مسودات النماذج"
+   ],
+   "purpose": "يتيح لشخص واحد استخدام تطبيق ذكاء اصطناعي لإعداد تغييرات على نموذج واحد لمدة محدودة."
+  }
+ },
+ {
+  "key": "ai-reviews",
+  "file": "settings",
+  "menus": [
+   "jakh_ai.menu_reviews"
+  ],
+  "article": "ai",
+  "who": [],
+  "en": {
+   "title": "AI reviews",
+   "path": [
+    "Settings & administration",
+    "AI reviews"
+   ],
+   "purpose": "Each time somebody pressed the AI review button, with the cost."
+  },
+  "ar": {
+   "title": "المراجعات بالذكاء الاصطناعي",
+   "path": [
+    "الإعدادات والإدارة",
+    "المراجعات بالذكاء الاصطناعي"
+   ],
+   "purpose": "كل مرة ضغط فيها شخص زر مراجعة الذكاء الاصطناعي مع التكلفة."
+  }
+ },
+ {
+  "key": "assistant-answers",
+  "file": "settings",
+  "menus": [
+   "jakh_assistant.menu_answer_audit"
+  ],
+  "article": "ai",
+  "who": [],
+  "en": {
+   "title": "Assistant answer audit",
+   "path": [
+    "Settings & administration",
+    "Assistant answer audit"
+   ],
+   "purpose": "Up to 50 answers of the assistant each week, for you to check."
+  },
+  "ar": {
+   "title": "تدقيق إجابات المساعد",
+   "path": [
+    "الإعدادات والإدارة",
+    "تدقيق إجابات المساعد"
+   ],
+   "purpose": "حتى 50 ردًا من المساعد كل أسبوع لمراجعتها."
+  }
+ },
+ {
+  "key": "assistant-may-do",
+  "file": "settings",
+  "menus": [
+   "jakh_assistant.menu_trust_policy"
+  ],
+  "article": "ai",
+  "who": [],
+  "en": {
+   "title": "What it may do",
+   "path": [
+    "Settings & administration",
+    "Assistant trust settings",
+    "What it may do"
+   ],
+   "purpose": "What the assistant may do by itself, and what needs a person."
+  },
+  "ar": {
+   "title": "ما يُسمح له بفعله",
+   "path": [
+    "الإعدادات والإدارة",
+    "إعدادات الثقة للمساعد",
+    "ما يُسمح له بفعله"
+   ],
+   "purpose": "ما يجوز للمساعد فعله من نفسه وما يحتاج إلى شخص."
+  }
+ },
+ {
+  "key": "assistant-may-read",
+  "file": "settings",
+  "menus": [
+   "jakh_assistant.menu_trust_sources"
+  ],
+  "article": "ai",
+  "who": [],
+  "en": {
+   "title": "What it can read",
+   "path": [
+    "Settings & administration",
+    "Assistant trust settings",
+    "What it can read"
+   ],
+   "purpose": "Which parts of the ERP the assistant may look at."
+  },
+  "ar": {
+   "title": "ما يمكنه قراءته",
+   "path": [
+    "الإعدادات والإدارة",
+    "إعدادات الثقة للمساعد",
+    "ما يمكنه قراءته"
+   ],
+   "purpose": "أجزاء النظام التي يجوز للمساعد النظر فيها."
+  }
+ },
+ {
+  "key": "assistant-knows",
+  "file": "settings",
+  "menus": [
+   "jakh_assistant.menu_trust_facts"
+  ],
+  "article": "ai",
+  "who": [],
+  "en": {
+   "title": "What it knows",
+   "path": [
+    "Settings & administration",
+    "Assistant trust settings",
+    "What it knows"
+   ],
+   "purpose": "Facts about your company that the assistant should always keep in mind."
+  },
+  "ar": {
+   "title": "ما يعرفه",
+   "path": [
+    "الإعدادات والإدارة",
+    "إعدادات الثقة للمساعد",
+    "ما يعرفه"
+   ],
+   "purpose": "حقائق عن شركتك ينبغي أن يتذكرها المساعد دائمًا."
+  }
+ },
+ {
+  "key": "assistant-log",
+  "file": "settings",
+  "menus": [
+   "jakh_assistant.menu_trust_audit"
+  ],
+  "article": "ai",
+  "who": [],
+  "en": {
+   "title": "Everything it did",
+   "path": [
+    "Settings & administration",
+    "Assistant trust settings",
+    "Everything it did"
+   ],
+   "purpose": "Each step of the assistant, with the result and the cost."
+  },
+  "ar": {
+   "title": "كل ما فعله",
+   "path": [
+    "الإعدادات والإدارة",
+    "إعدادات الثقة للمساعد",
+    "كل ما فعله"
+   ],
+   "purpose": "كل خطوة للمساعد مع النتيجة والتكلفة."
+  }
+ },
+ {
+  "key": "assistant-versions",
+  "file": "settings",
+  "menus": [
+   "jakh_assistant.menu_job_versions"
+  ],
+  "article": "ai",
+  "who": [],
+  "en": {
+   "title": "Job versions",
+   "path": [
+    "Settings & administration",
+    "Assistant trust settings",
+    "Job versions"
+   ],
+   "purpose": "The versions of the longer jobs the assistant can do, and whether they were tested."
+  },
+  "ar": {
+   "title": "إصدارات المهام",
+   "path": [
+    "الإعدادات والإدارة",
+    "إعدادات الثقة للمساعد",
+    "إصدارات المهام"
+   ],
+   "purpose": "إصدارات المهام الطويلة التي ينفذها المساعد وهل اختُبرت."
+  }
+ },
+ {
+  "key": "assistant-nights",
+  "file": "settings",
+  "menus": [
+   "jakh_assistant.menu_nightly_runs"
+  ],
+  "article": "ai",
+  "who": [],
+  "en": {
+   "title": "Nightly runs",
+   "path": [
+    "Settings & administration",
+    "Assistant trust settings",
+    "Nightly runs"
+   ],
+   "purpose": "Each night the assistant reads the changes of the day and marks what you should look at."
+  },
+  "ar": {
+   "title": "التشغيلات الليلية",
+   "path": [
+    "الإعدادات والإدارة",
+    "إعدادات الثقة للمساعد",
+    "التشغيلات الليلية"
+   ],
+   "purpose": "يقرأ المساعد كل ليلة تغييرات اليوم ويحدد ما ينبغي أن تنظر إليه."
+  }
+ },
+ {
+  "key": "general-settings",
+  "file": "settings",
+  "menus": [
+   "base_setup.menu_config"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "General settings",
+   "path": [
+    "Settings & administration",
+    "Settings",
+    "General settings"
+   ],
+   "purpose": "Settings that count for the whole ERP."
+  },
+  "ar": {
+   "title": "الإعدادات العامة",
+   "path": [
+    "الإعدادات والإدارة",
+    "الإعدادات",
+    "الإعدادات العامة"
+   ],
+   "purpose": "إعدادات تسري على النظام كله."
+  }
+ },
+ {
+  "key": "user-details",
+  "file": "settings",
+  "menus": [
+   "base.menu_action_res_users",
+   "jakh_core.menu_access_native_users"
+  ],
+  "article": "access",
+  "who": [],
+  "en": {
+   "title": "Users",
+   "path": [
+    "Settings & administration",
+    "Settings",
+    "Users & companies",
+    "Users"
+   ],
+   "purpose": "All details of a user: language, signature, devices and keys."
+  },
+  "ar": {
+   "title": "المستخدمون",
+   "path": [
+    "الإعدادات والإدارة",
+    "الإعدادات",
+    "المستخدمون والشركات",
+    "المستخدمون"
+   ],
+   "purpose": "كل تفاصيل المستخدم: اللغة والتوقيع والأجهزة والمفاتيح."
+  }
+ },
+ {
+  "key": "company-details",
+  "file": "settings",
+  "menus": [
+   "base.menu_action_res_company_form"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Companies",
+   "path": [
+    "Settings & administration",
+    "Settings",
+    "Users & companies",
+    "Companies"
+   ],
+   "purpose": "Name, address, tax number and sign of your company. They are printed on all documents."
+  },
+  "ar": {
+   "title": "الشركات",
+   "path": [
+    "الإعدادات والإدارة",
+    "الإعدادات",
+    "المستخدمون والشركات",
+    "الشركات"
+   ],
+   "purpose": "اسم شركتك وعنوانها ورقمها الضريبي وشعارها. وتُطبع على كل المستندات."
+  }
+ },
+ {
+  "key": "dashboard-setup",
+  "file": "settings",
+  "menus": [
+   "spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration_dashboards"
+  ],
+  "article": "reports",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Dashboards",
+   "path": [
+    "Settings & administration",
+    "Dashboard configuration",
+    "Dashboards"
+   ],
+   "purpose": "Says who sees which dashboard."
+  },
+  "ar": {
+   "title": "لوحات البيانات",
+   "path": [
+    "الإعدادات والإدارة",
+    "إعداد لوحات المعلومات",
+    "لوحات البيانات"
+   ],
+   "purpose": "يحدد من يرى أي لوحة معلومات."
+  }
+ },
+ {
+  "key": "dashboard-headings",
+  "file": "settings",
+  "menus": [
+   "spreadsheet_dashboard.spreadsheet_dashboard_group_menu_configuration_sections"
+  ],
+  "article": "reports",
+  "who": [
+   "director"
+  ],
+  "en": {
+   "title": "Sections",
+   "path": [
+    "Settings & administration",
+    "Dashboard configuration",
+    "Sections"
+   ],
+   "purpose": "The headings under which dashboards stand."
+  },
+  "ar": {
+   "title": "الأقسام",
+   "path": [
+    "الإعدادات والإدارة",
+    "إعداد لوحات المعلومات",
+    "الأقسام"
+   ],
+   "purpose": "العناوين التي تقع تحتها لوحات المعلومات."
+  }
+ },
+ {
+  "key": "dashboard-links",
+  "file": "settings",
+  "menus": [
+   "spreadsheet_dashboard.spreadsheet_dashboard_share_menu_configuration_share_links"
+  ],
+  "article": "reports",
+  "who": [],
+  "en": {
+   "title": "Share links",
+   "path": [
+    "Settings & administration",
+    "Dashboard configuration",
+    "Share links"
+   ],
+   "purpose": "Links with which somebody outside can look at a dashboard."
+  },
+  "ar": {
+   "title": "روابط المشاركة",
+   "path": [
+    "الإعدادات والإدارة",
+    "إعداد لوحات المعلومات",
+    "روابط المشاركة"
+   ],
+   "purpose": "روابط يمكن لشخص من الخارج أن يطّلع بها على لوحة."
   }
  },
  {

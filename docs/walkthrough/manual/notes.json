@@ -983,6 +983,146 @@
 "How the certificates for held back tax are numbered.",
 "كيف تُرقّم شهادات الضريبة المحجوزة."
 ],
+"calendar.alarm.alarm_type": [
+"By message, email or text message.",
+"بإشعار أو بريد أو رسالة نصية."
+],
+"calendar.alarm.duration": [
+"How long before the meeting.",
+"كم قبل الاجتماع."
+],
+"calendar.alarm.interval": [
+"Minutes, hours or days.",
+"دقائق أو ساعات أو أيام."
+],
+"calendar.alarm.notify_responsible": [
+"The organiser gets it too.",
+"يصل إلى المنظم أيضًا."
+],
+"calendar.calendar.calendar_default_privacy": [
+"Who sees new meetings in this calendar.",
+"من يرى الاجتماعات الجديدة في هذا التقويم."
+],
+"calendar.calendar.owner_id": [
+"Who the calendar belongs to.",
+"صاحب التقويم."
+],
+"calendar.calendar.share_user_ids": [
+"Who else may look at it.",
+"من يجوز له أيضًا الاطلاع عليه."
+],
+"calendar.event.accepted_count": [
+"How many said yes.",
+"عدد من قبلوا."
+],
+"calendar.event.action_confirm": [
+"Saves the meeting.",
+"يحفظ الاجتماع."
+],
+"calendar.event.action_open_composer": [
+"Writes an email to the people invited.",
+"يكتب رسالة إلى المدعوين."
+],
+"calendar.event.action_send_sms": [
+"Sends a text message to the people invited.",
+"يرسل رسالة نصية إلى المدعوين."
+],
+"calendar.event.allday": [
+"It takes the whole day.",
+"يستغرق اليوم كله."
+],
+"calendar.event.attendees_count": [
+"How many are invited.",
+"عدد المدعوين."
+],
+"calendar.event.awaiting_count": [
+"How many have not answered.",
+"عدد من لم يردوا."
+],
+"calendar.event.byday": [
+"The first, second or last of the month.",
+"الأول أو الثاني أو الأخير من الشهر."
+],
+"calendar.event.calendar_id": [
+"The calendar it stands in.",
+"التقويم الذي يقع فيه."
+],
+"calendar.event.categ_ids": [
+"Short words to find it again.",
+"كلمات قصيرة للعثور عليه."
+],
+"calendar.event.current_status": [
+"Whether you take part.",
+"هل ستشارك."
+],
+"calendar.event.day": [
+"Which day of the month.",
+"أي يوم من الشهر."
+],
+"calendar.event.declined_count": [
+"How many said no.",
+"عدد من اعتذروا."
+],
+"calendar.event.duration": [
+"How long it lasts.",
+"كم يستمر."
+],
+"calendar.event.end_type": [
+"After how many times, or on which day it stops.",
+"بعد كم مرة أو في أي يوم يتوقف."
+],
+"calendar.event.event_tz": [
+"The place whose clock counts.",
+"المكان الذي تُعتمد ساعته."
+],
+"calendar.event.invalid_email_partner_ids": [
+"People who cannot be invited because their email address is wrong.",
+"أشخاص لا يمكن دعوتهم لأن عنوان بريدهم خاطئ."
+],
+"calendar.event.location": [
+"Where you meet.",
+"أين تلتقون."
+],
+"calendar.event.month_by": [
+"On a day of the month, or on a weekday.",
+"في يوم من الشهر أو في يوم من الأسبوع."
+],
+"calendar.event.notes": [
+"What you want to talk about.",
+"ما تريدون الحديث عنه."
+],
+"calendar.event.partner_ids": [
+"Who is invited.",
+"من هو مدعو."
+],
+"calendar.event.recurrency": [
+"It takes place again and again.",
+"يتكرر مرة بعد مرة."
+],
+"calendar.event.res_record": [
+"The record the meeting is about.",
+"السجل الذي يدور حوله الاجتماع."
+],
+"calendar.event.start_date": [
+"The first day.",
+"أول يوم."
+],
+"calendar.event.tentative_count": [
+"How many said perhaps.",
+"عدد من قالوا ربما."
+],
+"calendar.event.until": [
+"The last day.",
+"آخر يوم."
+],
+"calendar.event.videocall_location": [
+"The link for people who join from afar.",
+"الرابط لمن ينضم عن بعد."
+],
+"calendar.event.weekday": [
+"Which day of the week.",
+"أي يوم من الأسبوع."
+],
 "crm.activity.report.author_id": [
 "Who did it.",
 "من نفذه."
@@ -1334,6 +1474,62 @@
 "crm.team.user_id": [
 "The leader of the team.",
 "قائد الفريق."
+],
+"discuss.call.history.artifact_ids": [
+"Recording, written text and summary, if there are any.",
+"التسجيل والنص المكتوب والملخص إن وُجدت."
+],
+"discuss.call.history.channel_id": [
+"Where the call took place.",
+"أين جرت المكالمة."
+],
+"discuss.call.history.duration_hour": [
+"How long it lasted.",
+"كم استمرت."
+],
+"discuss.call.history.end_dt": [
+"When it ended.",
+"متى انتهت."
+],
+"discuss.call.history.jakh_project_id": [
+"The project it was about.",
+"المشروع الذي دارت حوله."
+],
+"discuss.call.history.jakh_recording_expires_on": [
+"The day on which the recording is deleted.",
+"اليوم الذي يُحذف فيه التسجيل."
+],
+"discuss.call.history.start_dt": [
+"When it began.",
+"متى بدأت."
+],
+"discuss.category.channel_ids": [
+"The channels under this heading.",
+"القنوات تحت هذا العنوان."
+],
+"discuss.channel.action_unfollow": [
+"You leave the channel and get no more messages.",
+"تغادر القناة ولا تصلك رسائل بعد ذلك."
+],
+"discuss.channel.channel_join": [
+"You take part from now on.",
+"تشارك من الآن."
+],
+"discuss.channel.channel_member_ids": [
+"Who takes part.",
+"من يشارك."
+],
+"discuss.channel.discuss_category_id": [
+"The heading the channel stands under.",
+"العنوان الذي تقع تحته القناة."
+],
+"discuss.channel.group_public_id": [
+"Only people with this right may join.",
+"لا ينضم إلا أصحاب هذه الصلاحية."
+],
+"discuss.channel.is_readonly": [
+"Only the people in charge may write.",
+"لا يكتب إلا المسؤولون."
 ],
 "fleet.vehicle.acquisition_date": [
 "The day it was registered.",
@@ -3191,6 +3387,98 @@
 "Office, home or another place.",
 "مكتب أو منزل أو مكان آخر."
 ],
+"jakh.access.preset.availability_note": [
+"Why it cannot be chosen, if so.",
+"سبب عدم إمكان اختياره إن وُجد."
+],
+"jakh.access.preset.available": [
+"Whether it can be chosen for people.",
+"هل يمكن اختياره للأشخاص."
+],
+"jakh.access.preset.finance_scope": [
+"Which invoices and bills they may see.",
+"الفواتير التي يجوز لهم رؤيتها."
+],
+"jakh.access.preset.group_ids": [
+"The single rights in this set.",
+"الصلاحيات المنفردة في هذه المجموعة."
+],
+"jakh.access.preset.is_builtin": [
+"Supplied with the ERP. It is renewed with each release.",
+"جاهز مع النظام ويُجدّد مع كل إصدار."
+],
+"jakh.access.preset.readonly_business": [
+"They may look at everything but change nothing.",
+"يجوز لهم رؤية كل شيء دون تغيير شيء."
+],
+"jakh.access.preset.scope_default": [
+"Whether people with this job see all projects or only their own.",
+"هل يرى أصحاب هذه الوظيفة كل المشاريع أم مشاريعهم فقط."
+],
+"jakh.access.preset.version": [
+"Grows with each change, so that you see who still has the old rights.",
+"يزيد مع كل تغيير لترى من لا تزال لديه الصلاحيات القديمة."
+],
+"jakh.access.setup.": [
+"Closes the window.",
+"يغلق النافذة."
+],
+"jakh.access.setup.action_apply": [
+"Gives the rights. The person sees them after signing in again.",
+"يمنح الصلاحيات. ويراها الشخص بعد الدخول من جديد."
+],
+"jakh.access.setup.action_edit": [
+"Goes back to change something.",
+"يعود لتغيير شيء."
+],
+"jakh.access.setup.action_preview": [
+"Shows what the person will be able to do. Nothing is changed yet.",
+"يعرض ما سيتمكن الشخص من فعله. ولا يتغير شيء بعد."
+],
+"jakh.access.setup.company_ids": [
+"The companies the person may work in.",
+"الشركات التي يجوز للشخص العمل فيها."
+],
+"jakh.access.setup.designation": [
+"The job of the person, such as site engineer.",
+"وظيفة الشخص، مثل مهندس موقع."
+],
+"jakh.access.setup.email": [
+"Where the invitation and the messages go.",
+"العنوان الذي تصل إليه الدعوة والرسائل."
+],
+"jakh.access.setup.extra_group_ids": [
+"Rights you add for this person only. Use them rarely.",
+"صلاحيات تضيفها لهذا الشخص فقط. استخدمها نادرًا."
+],
+"jakh.access.setup.lang": [
+"The language the person sees in the ERP.",
+"اللغة التي يرى بها الشخص النظام."
+],
+"jakh.access.setup.login": [
+"The name the person types to sign in, usually the work email.",
+"الاسم الذي يكتبه الشخص للدخول، وعادة بريد العمل."
+],
+"jakh.access.setup.preset_id": [
+"The ready set of rights for this job.",
+"مجموعة الصلاحيات الجاهزة لهذه الوظيفة."
+],
+"jakh.access.setup.preview": [
+"What the person will be able to do. Read it before you apply it.",
+"ما سيتمكن الشخص من فعله. اقرأه قبل التطبيق."
+],
+"jakh.access.setup.project_ids": [
+"The projects the person may see.",
+"المشاريع التي يجوز للشخص رؤيتها."
+],
+"jakh.access.setup.project_scope": [
+"Whether the person sees all projects or only chosen ones.",
+"هل يرى الشخص كل المشاريع أم المختارة فقط."
+],
+"jakh.access.setup.target_user_id": [
+"Choose a person who can already sign in, to change what they may do. Leave it empty for a new person.",
+"اختر شخصًا لديه دخول بالفعل لتغيير صلاحياته. واتركه فارغًا لشخص جديد."
+],
 "jakh.advance.recovery.advance": [
 "The advance you received.",
 "الدفعة التي استلمتها."
@@ -3231,6 +3519,406 @@
 "What needs your attention.",
 "ما يحتاج انتباهك."
 ],
+"jakh.ai.review.action_xmlid": [
+"The screen, in the words of the program.",
+"الشاشة بلغة البرنامج."
+],
+"jakh.ai.review.cache_read_tokens": [
+"Text that was used again at a lower price.",
+"نص أُعيد استخدامه بسعر أقل."
+],
+"jakh.ai.review.cache_write_tokens": [
+"Text that was kept for the next time.",
+"نص حُفظ للمرة القادمة."
+],
+"jakh.ai.review.cached": [
+"The earlier answer was shown again because nothing had changed.",
+"أُعيد عرض الرد السابق لأن شيئًا لم يتغير."
+],
+"jakh.ai.review.checks_hit": [
+"How many checks found something.",
+"عدد الفحوص التي وجدت شيئًا."
+],
+"jakh.ai.review.checks_run": [
+"How many checks the ERP did itself.",
+"عدد الفحوص التي أجراها النظام نفسه."
+],
+"jakh.ai.review.client_tag": [
+"The part of the screen it was asked from.",
+"جزء الشاشة الذي طُلب منه."
+],
+"jakh.ai.review.content_ids": [
+"The answer itself.",
+"الرد نفسه."
+],
+"jakh.ai.review.data_as_of": [
+"The moment the data was read.",
+"لحظة قراءة البيانات."
+],
+"jakh.ai.review.dropped_findings": [
+"Remarks that were left out because no record proved them.",
+"ملاحظات أُسقطت لأن لا سجل يثبتها."
+],
+"jakh.ai.review.duration_ms": [
+"How long it took, in thousandths of a second.",
+"كم استغرق بأجزاء الألف من الثانية."
+],
+"jakh.ai.review.effort": [
+"How hard the AI worked on it.",
+"مقدار الجهد الذي بذله الذكاء الاصطناعي."
+],
+"jakh.ai.review.error_code": [
+"Why it did not work.",
+"لماذا لم تنجح."
+],
+"jakh.ai.review.estimated_cost": [
+"What it cost, in US dollars.",
+"كم كلف بالدولار الأمريكي."
+],
+"jakh.ai.review.fallback_used": [
+"Another AI model answered because the first was busy.",
+"أجاب نموذج آخر لأن الأول كان مشغولًا."
+],
+"jakh.ai.review.family": [
+"The kind of review.",
+"نوع المراجعة."
+],
+"jakh.ai.review.findings_count": [
+"How many remarks the AI made.",
+"عدد ملاحظات الذكاء الاصطناعي."
+],
+"jakh.ai.review.fingerprint": [
+"Shows whether the data changed since the last review.",
+"تبيّن هل تغيرت البيانات منذ آخر مراجعة."
+],
+"jakh.ai.review.finished_at": [
+"When it ended.",
+"متى انتهت."
+],
+"jakh.ai.review.inference_geo": [
+"The region where it was worked out.",
+"المنطقة التي عولج فيها الطلب."
+],
+"jakh.ai.review.input_tokens": [
+"How much text went in. It decides the cost.",
+"كم نصًا دخل. وهو يحدد التكلفة."
+],
+"jakh.ai.review.lang": [
+"The language of the answer.",
+"لغة الرد."
+],
+"jakh.ai.review.model": [
+"The kind of record.",
+"نوع السجل."
+],
+"jakh.ai.review.model_name": [
+"The AI model that answered.",
+"نموذج الذكاء الاصطناعي الذي أجاب."
+],
+"jakh.ai.review.output_tokens": [
+"How much text came back.",
+"كم نصًا عاد."
+],
+"jakh.ai.review.record_count": [
+"How many records were on the screen.",
+"عدد السجلات على الشاشة."
+],
+"jakh.ai.review.records_checked": [
+"How many records were read.",
+"عدد السجلات المقروءة."
+],
+"jakh.ai.review.regenerated": [
+"Somebody asked for it again.",
+"طلبه شخص مرة أخرى."
+],
+"jakh.ai.review.res_id": [
+"The number of the record.",
+"رقم السجل."
+],
+"jakh.ai.review.screen_key": [
+"The screen it was asked on.",
+"الشاشة التي طُلب منها."
+],
+"jakh.ai.review.started_at": [
+"When it began.",
+"متى بدأ."
+],
+"jakh.ai.review.title": [
+"What was looked at.",
+"ما نُظر إليه."
+],
+"jakh.ai.review.unverified_numbers": [
+"Numbers in the answer that the ERP could not find in the records.",
+"أرقام في الرد لم يجدها النظام في السجلات."
+],
+"jakh.ai.review.verdict": [
+"The result in one word.",
+"النتيجة بكلمة واحدة."
+],
+"jakh.ai.review.view_type": [
+"List, form or chart.",
+"قائمة أو نموذج أو رسم."
+],
+"jakh.approval.request.amount": [
+"The value of the document.",
+"قيمة المستند."
+],
+"jakh.approval.request.decision_ids": [
+"Who answered, when and with which words.",
+"من رد ومتى وبأي كلمات."
+],
+"jakh.approval.request.rule_id": [
+"The rule that sent the document here.",
+"القاعدة التي أرسلت المستند إلى هنا."
+],
+"jakh.approval.request.step_deadline": [
+"By when the answer is expected.",
+"متى يُتوقع الرد."
+],
+"jakh.approval.request.step_id": [
+"Whose turn it is now.",
+"دور من الآن."
+],
+"jakh.approval.request.submitted_by_id": [
+"Who sent it for approval.",
+"من أرسله للموافقة."
+],
+"jakh.approval.rule.document_model": [
+"The kind of document this rule is for.",
+"نوع المستند الذي تسري عليه القاعدة."
+],
+"jakh.approval.rule.step_ids": [
+"Who has to approve, one after the other.",
+"من يجب أن يوافق، واحدًا بعد الآخر."
+],
+"jakh.assistant.audit.action_undo": [
+"Takes the change back.",
+"يتراجع عن التغيير."
+],
+"jakh.assistant.audit.at": [
+"When it happened.",
+"متى حدث."
+],
+"jakh.assistant.audit.can_undo": [
+"Whether it can still be taken back.",
+"هل يمكن التراجع عنه بعد."
+],
+"jakh.assistant.audit.conversation_id": [
+"The talk it belongs to.",
+"المحادثة التي ينتمي إليها."
+],
+"jakh.assistant.audit.cost_usd": [
+"What it cost, in US dollars.",
+"كم كلف بالدولار الأمريكي."
+],
+"jakh.assistant.audit.effort": [
+"How hard the AI worked on it.",
+"مقدار الجهد الذي بذله الذكاء الاصطناعي."
+],
+"jakh.assistant.audit.error": [
+"Why it did not work.",
+"لماذا لم ينجح."
+],
+"jakh.assistant.audit.job_id": [
+"The job it belongs to.",
+"المهمة التي ينتمي إليها."
+],
+"jakh.assistant.audit.model": [
+"The AI model that was used.",
+"نموذج الذكاء الاصطناعي المستخدم."
+],
+"jakh.assistant.audit.nightly_run_id": [
+"The night run it belongs to.",
+"التشغيل الليلي الذي ينتمي إليه."
+],
+"jakh.assistant.audit.proposal_id": [
+"The step a person approved.",
+"الخطوة التي وافق عليها شخص."
+],
+"jakh.assistant.audit.rows_returned": [
+"How many records it got.",
+"عدد السجلات التي حصل عليها."
+],
+"jakh.assistant.audit.surface": [
+"Where it was used: screen, site app or night run.",
+"أين استُخدم: الشاشة أو تطبيق الموقع أو التشغيل الليلي."
+],
+"jakh.assistant.audit.tokens_in": [
+"How much text went in.",
+"كم نصًا دخل."
+],
+"jakh.assistant.audit.tokens_out": [
+"How much text came back.",
+"كم نصًا عاد."
+],
+"jakh.assistant.audit.tool": [
+"What the assistant used.",
+"ما استخدمه المساعد."
+],
+"jakh.assistant.fact.action_forget": [
+"The assistant no longer uses it.",
+"لا يستخدمه المساعد بعد ذلك."
+],
+"jakh.assistant.fact.action_restore": [
+"Lets the assistant use it again.",
+"يتيح للمساعد استخدامه من جديد."
+],
+"jakh.assistant.fact.confirmed_at": [
+"When it was confirmed.",
+"متى أُكد."
+],
+"jakh.assistant.fact.confirmed_by": [
+"Who said that it is true.",
+"من أكد صحته."
+],
+"jakh.assistant.fact.last_used_at": [
+"When it last helped in an answer.",
+"متى أفاد آخر مرة في رد."
+],
+"jakh.assistant.fact.scope": [
+"Whether it is about the company, a project or a person.",
+"هل يخص الشركة أم مشروعًا أم شخصًا."
+],
+"jakh.assistant.fact.scope_name": [
+"Which project or person.",
+"أي مشروع أو شخص."
+],
+"jakh.assistant.fact.status": [
+"Whether it is used.",
+"هل يُستخدم."
+],
+"jakh.assistant.fact.text": [
+"What the assistant remembers.",
+"ما يتذكره المساعد."
+],
+"jakh.assistant.job.version.action_allow": [
+"Lets people use it although it was not tested yet.",
+"يسمح باستخدامه مع أنه لم يُختبر بعد."
+],
+"jakh.assistant.job.version.action_retire": [
+"Stops using this version.",
+"يوقف استخدام هذا الإصدار."
+],
+"jakh.assistant.job.version.budget_usd": [
+"The most one job may cost.",
+"أقصى ما يجوز أن تكلفه المهمة."
+],
+"jakh.assistant.job.version.effort": [
+"How hard it works.",
+"مقدار الجهد."
+],
+"jakh.assistant.job.version.evaluated_at": [
+"When it was tested.",
+"متى اختُبر."
+],
+"jakh.assistant.job.version.jakh_assistant.action_job_version_evaluation": [
+"Writes down how the version did in a test.",
+"يسجل أداء الإصدار في اختبار."
+],
+"jakh.assistant.job.version.job_count": [
+"How many jobs used this version.",
+"عدد المهام التي استخدمت هذا الإصدار."
+],
+"jakh.assistant.job.version.model": [
+"The AI model it uses.",
+"نموذج الذكاء الاصطناعي الذي يستخدمه."
+],
+"jakh.assistant.message.action_audit_correct": [
+"Says that the answer was right.",
+"يقول إن الرد صحيح."
+],
+"jakh.assistant.message.action_audit_mistake": [
+"Says that the answer was wrong. Write why.",
+"يقول إن الرد خاطئ. اكتب السبب."
+],
+"jakh.assistant.message.audit_note": [
+"What was wrong with the answer.",
+"ما الخطأ في الرد."
+],
+"jakh.assistant.message.audit_status": [
+"Whether somebody has checked the answer.",
+"هل راجع شخص الرد."
+],
+"jakh.assistant.message.audited_by": [
+"Who checked it.",
+"من راجعه."
+],
+"jakh.assistant.message.conversation_id": [
+"The talk this belongs to.",
+"المحادثة التي ينتمي إليها."
+],
+"jakh.assistant.message.cost_usd": [
+"What it cost, in US dollars.",
+"كم كلف بالدولار الأمريكي."
+],
+"jakh.assistant.message.duration_ms": [
+"How long the answer took, in thousandths of a second.",
+"كم استغرق الرد بأجزاء الألف من الثانية."
+],
+"jakh.assistant.message.first_text_ms": [
+"How long until the first words.",
+"المدة حتى أول الكلمات."
+],
+"jakh.assistant.message.partial_text": [
+"The answer.",
+"الرد."
+],
+"jakh.assistant.message.question_text": [
+"What the person asked.",
+"ما سأله الشخص."
+],
+"jakh.assistant.message.role": [
+"The person or the assistant.",
+"الشخص أم المساعد."
+],
+"jakh.assistant.message.tokens_in": [
+"How much text went in.",
+"كم نصًا دخل."
+],
+"jakh.assistant.message.tokens_out": [
+"How much text came back.",
+"كم نصًا عاد."
+],
+"jakh.assistant.nightly.run.budget_usd": [
+"The most it may cost in one night.",
+"أقصى ما يجوز أن يكلفه في ليلة."
+],
+"jakh.assistant.nightly.run.cost_usd": [
+"What it cost, in US dollars.",
+"كم كلف بالدولار الأمريكي."
+],
+"jakh.assistant.nightly.run.events_count": [
+"How many changes of the day it read.",
+"عدد تغييرات اليوم التي قرأها."
+],
+"jakh.assistant.nightly.run.finding_ids": [
+"The single things it found.",
+"الأشياء المنفردة التي وجدها."
+],
+"jakh.assistant.nightly.run.findings_count": [
+"How many it thinks you should look at.",
+"عدد ما يرى أن عليك النظر إليه."
+],
+"jakh.assistant.nightly.run.restarts": [
+"How often it had to begin again.",
+"عدد مرات البدء من جديد."
+],
+"jakh.assistant.nightly.run.status": [
+"Whether it ended well.",
+"هل انتهى بنجاح."
+],
+"jakh.assistant.nightly.run.stop_code": [
+"Why it ended early, if it did.",
+"لماذا توقف مبكرًا إن حدث ذلك."
+],
+"jakh.assistant.nightly.run.summary": [
+"What it found, in a few words.",
+"ما وجده بكلمات قليلة."
+],
+"jakh.assistant.nightly.run.tool_calls": [
+"How often it looked something up.",
+"عدد مرات البحث عن شيء."
+],
 "jakh.assistant.notice.clause.action_confirm": [
 "A director confirms the clause. Only then does the ERP watch it.",
 "يؤكد المدير العام البند، وعندها فقط يراقبه النظام."
@@ -3262,6 +3950,86 @@
 "jakh.assistant.notice.clause.trigger": [
 "What starts the clock, in words.",
 "ما يبدأ العد، بالكلمات."
+],
+"jakh.assistant.policy.action": [
+"What the assistant might do.",
+"ما قد يفعله المساعد."
+],
+"jakh.assistant.policy.locked": [
+"Fixed by the ERP. Nobody can loosen it.",
+"ثابت من النظام. ولا يمكن لأحد تخفيفه."
+],
+"jakh.assistant.policy.setting": [
+"Never, only after a person agrees, or by itself.",
+"أبدًا أو فقط بعد موافقة شخص أو من نفسه."
+],
+"jakh.assistant.proposal.action_open_record": [
+"Opens the document.",
+"يفتح المستند."
+],
+"jakh.assistant.proposal.action_reject": [
+"Says no. Nothing is changed.",
+"يرفض. ولا يتغير شيء."
+],
+"jakh.assistant.proposal.action_review": [
+"Shows the change, then you agree.",
+"يعرض التغيير ثم توافق."
+],
+"jakh.assistant.proposal.action_undo": [
+"Takes the change back.",
+"يتراجع عن التغيير."
+],
+"jakh.assistant.proposal.action_undo_anyway": [
+"Takes it back although the document changed since then.",
+"يتراجع عنه مع أن المستند تغيّر منذ ذلك الحين."
+],
+"jakh.assistant.proposal.approver_id": [
+"Who has to agree.",
+"من عليه الموافقة."
+],
+"jakh.assistant.proposal.change_text": [
+"What would change, before and after.",
+"ما سيتغير قبل وبعد."
+],
+"jakh.assistant.proposal.create_date": [
+"When the assistant asked.",
+"متى سأل المساعد."
+],
+"jakh.assistant.proposal.executed_at": [
+"When it was done.",
+"متى نُفذ."
+],
+"jakh.assistant.proposal.expires_at": [
+"After this time it is dropped.",
+"بعد هذا الوقت يسقط."
+],
+"jakh.assistant.proposal.kind": [
+"What sort of change it is.",
+"نوع التغيير."
+],
+"jakh.assistant.proposal.record_name": [
+"The document it changes.",
+"المستند الذي يغيره."
+],
+"jakh.assistant.proposal.status": [
+"Whether it waits, was done or refused.",
+"هل ينتظر أم نُفذ أم رُفض."
+],
+"jakh.assistant.proposal.summary": [
+"What the assistant wants to do, in a few words.",
+"ما يريد المساعد فعله بكلمات قليلة."
+],
+"jakh.assistant.proposal.undo_until": [
+"Until then it can be taken back.",
+"يمكن التراجع عنه حتى ذلك الحين."
+],
+"jakh.assistant.source.enabled": [
+"Whether the assistant may read it.",
+"هل يجوز للمساعد قراءته."
+],
+"jakh.assistant.source.source": [
+"The part of the ERP.",
+"الجزء المعني من النظام."
 ],
 "jakh.assurance.case.action_apply_portal_inspection": [
 "Takes over the consultant's final answer and closes the inspection.",
@@ -3506,6 +4274,34 @@
 "jakh.attendance.booking.summary": [
 "What will be booked and what cannot.",
 "ما سيُسجل وما لا يمكن تسجيله."
+],
+"jakh.audit.event.actor_id": [
+"Who did it.",
+"من فعله."
+],
+"jakh.audit.event.details": [
+"What exactly was written down.",
+"ما كُتب بالضبط."
+],
+"jakh.audit.event.event_label": [
+"What happened.",
+"ما حدث."
+],
+"jakh.audit.event.operation": [
+"What was done, in the words of the program.",
+"ما جرى بلغة البرنامج."
+],
+"jakh.audit.event.record_type": [
+"The kind of record it happened to.",
+"نوع السجل الذي حدث له ذلك."
+],
+"jakh.audit.event.resource_id": [
+"The number of the record.",
+"رقم السجل."
+],
+"jakh.audit.event.resource_model": [
+"The kind of record, in the words of the program.",
+"نوع السجل بلغة البرنامج."
 ],
 "jakh.ball.in.court.action_open": [
 "Opens the question or the submittal.",
@@ -3991,6 +4787,114 @@
 "The variation it is about.",
 "أمر التغيير الذي يخصه."
 ],
+"jakh.construction.report.action_export_xlsx": [
+"Gives you an Excel file.",
+"يعطيك ملف إكسل."
+],
+"jakh.construction.report.action_generate": [
+"Works out the report.",
+"يحسب التقرير."
+],
+"jakh.construction.report.action_open_detail": [
+"Opens the lines as a table or chart.",
+"يفتح الأسطر كجدول أو رسم."
+],
+"jakh.construction.report.action_open_receipts": [
+"Opens the payments behind the number.",
+"يفتح الدفعات وراء الرقم."
+],
+"jakh.construction.report.action_print_pdf": [
+"Gives you a page with your company's sign on it.",
+"يعطيك صفحة عليها شعار شركتك."
+],
+"jakh.construction.report.actual_cost": [
+"The cost booked so far.",
+"التكلفة المقيدة حتى الآن."
+],
+"jakh.construction.report.as_of_date": [
+"Only what happened up to this day counts.",
+"لا يُحتسب إلا ما حدث حتى هذا اليوم."
+],
+"jakh.construction.report.basis": [
+"How the numbers were worked out.",
+"كيف حُسبت الأرقام."
+],
+"jakh.construction.report.billing_progress": [
+"How much of the value was invoiced.",
+"كم من القيمة صدرت به فواتير."
+],
+"jakh.construction.report.commitments": [
+"Orders placed, whether paid or not.",
+"الأوامر الصادرة سواء دُفعت أم لا."
+],
+"jakh.construction.report.cost_line_ids": [
+"One line for each item and place.",
+"سطر لكل بند ومكان."
+],
+"jakh.construction.report.financial_progress": [
+"How much of the value was certified.",
+"كم من القيمة اعتُمد بشهادات."
+],
+"jakh.construction.report.forecast_basis": [
+"Where the forecast comes from.",
+"من أين يأتي التوقع."
+],
+"jakh.construction.report.forecast_coverage": [
+"How many work packages have an approved forecast.",
+"كم حزمة عمل لها توقع معتمد."
+],
+"jakh.construction.report.forecast_final_cost": [
+"What it will cost in the end.",
+"كم سيكلف في النهاية."
+],
+"jakh.construction.report.forecast_margin": [
+"The profit expected at the end.",
+"الربح المتوقع في النهاية."
+],
+"jakh.construction.report.forecast_position": [
+"Whether the end cost is above or below the budget.",
+"هل التكلفة النهائية فوق الميزانية أم تحتها."
+],
+"jakh.construction.report.forecast_summary": [
+"The forecast in words.",
+"التوقع بالكلمات."
+],
+"jakh.construction.report.generated_at": [
+"When it was worked out.",
+"متى حُسب."
+],
+"jakh.construction.report.line.action_open_sources": [
+"Opens the documents behind this line.",
+"يفتح المستندات وراء هذا السطر."
+],
+"jakh.construction.report.matched_receipts": [
+"Money received that belongs to posted invoices, tax included.",
+"مال مقبوض يخص فواتير مرحّلة شاملًا الضريبة."
+],
+"jakh.construction.report.physical_progress": [
+"How much of the work is done.",
+"كم أُنجز من العمل."
+],
+"jakh.construction.report.report_type": [
+"Which report you want.",
+"التقرير الذي تريده."
+],
+"jakh.construction.report.revised_budget": [
+"The budget with all approved changes.",
+"الميزانية مع كل التغييرات المعتمدة."
+],
+"jakh.construction.report.unallocated_actual_cost": [
+"How much those costs are.",
+"كم تبلغ هذه التكاليف."
+],
+"jakh.construction.report.unallocated_row_count": [
+"Costs that are not tied to an item.",
+"تكاليف غير مرتبطة ببند."
+],
+"jakh.construction.report.unbilled_line_ids": [
+"Certificates without a posted invoice.",
+"شهادات بلا فاتورة مرحّلة."
+],
 "jakh.contract.boq.revision.action_approve": [
 "A director or Finance changes the contract and the budget together.",
 "يغيّر المدير العام أو المالية العقد والميزانية معًا."
@@ -4126,6 +5030,138 @@
 "jakh.cost.allocation.reversal_move_id": [
 "The entry that took the posting back.",
 "القيد الذي عكس الترحيل."
+],
+"jakh.cost.code.parent_id": [
+"The wider code above this one.",
+"الرمز الأوسع فوق هذا الرمز."
+],
+"jakh.cost.code.resource_type": [
+"Labour, material, plant, subcontract or other.",
+"عمالة أو مواد أو معدات أو مقاولة باطن أو غير ذلك."
+],
+"jakh.cost.snapshot.action_approve": [
+"Keeps the month as it is. It can no longer change.",
+"يثبّت الشهر كما هو. ولا يمكن تغييره بعد ذلك."
+],
+"jakh.cost.snapshot.action_download_pack_pdf": [
+"The monthly papers as a file to print.",
+"أوراق الشهر كملف للطباعة."
+],
+"jakh.cost.snapshot.action_download_pack_xlsx": [
+"The monthly papers as an Excel file.",
+"أوراق الشهر كملف إكسل."
+],
+"jakh.cost.snapshot.action_export_wip_xlsx": [
+"The schedule as an Excel file.",
+"الجدول كملف إكسل."
+],
+"jakh.cost.snapshot.action_export_xlsx": [
+"Gives you an Excel file.",
+"يعطيك ملف إكسل."
+],
+"jakh.cost.snapshot.action_prepare_pack": [
+"Makes the papers for the monthly meeting.",
+"يعد أوراق الاجتماع الشهري."
+],
+"jakh.cost.snapshot.action_prepare_wip_draft": [
+"Prepares the entry for work done but not invoiced. Finance checks and posts it.",
+"يعد قيد العمل المنجز غير المفوتر. وتراجعه المالية وترحّله."
+],
+"jakh.cost.snapshot.action_print_pdf": [
+"Gives you a file to print or send.",
+"يعطيك ملفًا للطباعة أو الإرسال."
+],
+"jakh.cost.snapshot.action_print_wip_pdf": [
+"The schedule as a file to print.",
+"الجدول كملف للطباعة."
+],
+"jakh.cost.snapshot.action_refresh": [
+"Works out the month again.",
+"يحسب الشهر من جديد."
+],
+"jakh.cost.snapshot.actual": [
+"The cost booked up to that day.",
+"التكلفة المقيدة حتى ذلك اليوم."
+],
+"jakh.cost.snapshot.actual_movement": [
+"The cost of this month only.",
+"تكلفة هذا الشهر فقط."
+],
+"jakh.cost.snapshot.earned_value": [
+"The work that is done, at budget prices.",
+"العمل المنجز بأسعار الميزانية."
+],
+"jakh.cost.snapshot.forecast": [
+"What it will cost in the end.",
+"كم سيكلف في النهاية."
+],
+"jakh.cost.snapshot.forecast_movement": [
+"How much the end cost changed since last month.",
+"كم تغيرت التكلفة النهائية منذ الشهر الماضي."
+],
+"jakh.cost.snapshot.jakh_operations.action_month_end_pack": [
+"Chooses a project and a month and makes the papers.",
+"يختار مشروعًا وشهرًا ويعد الأوراق."
+],
+"jakh.cost.snapshot.line_ids": [
+"One line for each work package.",
+"سطر لكل حزمة عمل."
+],
+"jakh.cost.snapshot.pack_prepared_at": [
+"When the monthly papers were made.",
+"متى أُعدت أوراق الشهر."
+],
+"jakh.cost.snapshot.pack_prepared_by": [
+"Who made them.",
+"من أعدها."
+],
+"jakh.cost.snapshot.period": [
+"The last day of the month.",
+"آخر يوم في الشهر."
+],
+"jakh.cost.snapshot.planned_value": [
+"The work that should be done by now.",
+"العمل الذي كان يجب إنجازه حتى الآن."
+],
+"jakh.cost.snapshot.previous_id": [
+"The month before, for the comparison.",
+"الشهر السابق للمقارنة."
+],
+"jakh.cost.snapshot.revised": [
+"The budget with all approved changes.",
+"الميزانية مع كل التغييرات المعتمدة."
+],
+"jakh.cost.snapshot.type_line_ids": [
+"The same, by labour, material and so on.",
+"الشيء نفسه حسب العمالة والمواد وغيرها."
+],
+"jakh.crm.import.": [
+"Closes the window.",
+"يغلق النافذة."
+],
+"jakh.crm.import.action_import": [
+"Makes the customers and opportunities.",
+"ينشئ العملاء والفرص."
+],
+"jakh.crm.import.action_preview": [
+"Checks the file. Nothing is saved.",
+"يفحص الملف. ولا يُحفظ شيء."
+],
+"jakh.crm.import.result": [
+"What was found and what is wrong.",
+"ما وُجد وما الخطأ فيه."
+],
+"jakh.crm.import.reviewed": [
+"Tick it when you have checked that these are real customers.",
+"ضع علامة بعد التأكد من أنهم عملاء حقيقيون."
+],
+"jakh.crm.import.source_system": [
+"The program the data comes from.",
+"البرنامج الذي تأتي منه البيانات."
+],
+"jakh.crm.import.upload": [
+"The file you got from the other program.",
+"الملف الذي حصلت عليه من البرنامج الآخر."
 ],
 "jakh.curing.action_cancel": [
 "Only for a unit that was scrapped or never cast.",
@@ -4306,6 +5342,26 @@
 "jakh.curing.tool_id": [
 "The mould that the unit was cast in.",
 "القالب الذي صُبت فيه الوحدة."
+],
+"jakh.data.quality.issue.action_open_record": [
+"Opens the document so that you can correct it.",
+"يفتح المستند لتصحيحه."
+],
+"jakh.data.quality.issue.amount": [
+"How much money is concerned.",
+"كم المال المعني."
+],
+"jakh.data.quality.issue.reference": [
+"The name of the document.",
+"اسم المستند."
+],
+"jakh.data.quality.issue.res_id": [
+"The number of the record.",
+"رقم السجل."
+],
+"jakh.data.quality.issue.res_model": [
+"The kind of record.",
+"نوع السجل."
 ],
 "jakh.demobilisation.line.action_charge_to_project": [
 "Starts a material request, so that used or wasted stock becomes a cost of the project.",
@@ -4506,6 +5562,18 @@
 "jakh.document.wbs_id": [
 "The part of the work it belongs to.",
 "جزء الأعمال الذي يتبعه."
+],
+"jakh.earned.value.period": [
+"The last day of the month.",
+"آخر يوم في الشهر."
+],
+"jakh.earned.value.series": [
+"Planned work, work done or money spent.",
+"العمل المخطط أو المنجز أو المال المنفق."
+],
+"jakh.earned.value.snapshot_id": [
+"The month the number comes from.",
+"الشهر الذي يأتي منه الرقم."
 ],
 "jakh.emiratisation.check.": [
 "Closes the window. Nothing is changed.",
@@ -7003,6 +8071,30 @@
 "How many months you will use it.",
 "كم شهرًا ستستخدمه."
 ],
+"jakh.health.acceptance.accepted_by_id": [
+"Who took the risk.",
+"من قبل المخاطرة."
+],
+"jakh.health.acceptance.area": [
+"The part of the ERP.",
+"الجزء المعني من النظام."
+],
+"jakh.health.acceptance.check_code": [
+"Which check it was.",
+"أي فحص كان."
+],
+"jakh.health.acceptance.date_until": [
+"After this day it shows again.",
+"بعد هذا اليوم يظهر من جديد."
+],
+"jakh.health.acceptance.res_id": [
+"The number of the record.",
+"رقم السجل."
+],
+"jakh.health.acceptance.res_model": [
+"The kind of record.",
+"نوع السجل."
+],
 "jakh.health.insurance.action_confirm": [
 "Makes the cover valid.",
 "يجعل التغطية سارية."
@@ -7030,6 +8122,42 @@
 "jakh.health.insurance.policy_number": [
 "The number of the policy.",
 "رقم الوثيقة."
+],
+"jakh.health.run.action_excel": [
+"The result as an Excel file.",
+"النتيجة كملف إكسل."
+],
+"jakh.health.run.action_pdf": [
+"The result as a file to print.",
+"النتيجة كملف للطباعة."
+],
+"jakh.health.run.action_request_run": [
+"Starts a new check in the background.",
+"يبدأ فحصًا جديدًا في الخلفية."
+],
+"jakh.health.run.action_review_guide": [
+"Shows how to go through the results.",
+"يبيّن كيف تراجع النتائج."
+],
+"jakh.health.run.finished_at": [
+"When it ended.",
+"متى انتهى."
+],
+"jakh.health.run.result_ids": [
+"Each check with its result.",
+"كل فحص مع نتيجته."
+],
+"jakh.health.run.started_at": [
+"When it began.",
+"متى بدأ."
+],
+"jakh.health.run.stop_reason": [
+"Why it ended early, if it did.",
+"لماذا توقف مبكرًا إن حدث ذلك."
+],
+"jakh.health.run.summary_text": [
+"What was found, in a few words.",
+"ما وُجد بكلمات قليلة."
 ],
 "jakh.hire.order.acquisition": [
 "Hired, leased or borrowed.",
@@ -7239,6 +8367,30 @@
 "What will be charged and what cannot.",
 "ما سيُحمَّل وما لا يمكن تحميله."
 ],
+"jakh.implementation.import.action_download_template": [
+"Gives you the empty Excel file to fill in.",
+"يعطيك ملف إكسل الفارغ لملئه."
+],
+"jakh.implementation.import.action_import": [
+"Makes the records.",
+"ينشئ السجلات."
+],
+"jakh.implementation.import.action_preview": [
+"Reads the file and shows what would happen. Nothing is saved.",
+"يقرأ الملف ويعرض ما سيحدث. ولا يُحفظ شيء."
+],
+"jakh.implementation.import.result": [
+"What will be made, or was made, and what is wrong.",
+"ما سيُنشأ أو أُنشئ وما الخطأ فيه."
+],
+"jakh.implementation.import.reviewed": [
+"Tick it when you have read what will be made.",
+"ضع علامة بعد قراءة ما سيُنشأ."
+],
+"jakh.implementation.import.upload": [
+"The Excel file you have filled in.",
+"ملف إكسل الذي ملأته."
+],
 "jakh.inspection.checkpoint.criterion": [
 "What is checked and when it is good.",
 "ما يُفحص ومتى يكون جيدًا."
@@ -7258,6 +8410,78 @@
 "jakh.inspection.checkpoint.result": [
 "Pending, pass, fail or not applicable.",
 "معلق أو ناجح أو راسب أو لا ينطبق."
+],
+"jakh.integration.binding.action_approve": [
+"Lets data come in with this match.",
+"يسمح بدخول البيانات بهذا الربط."
+],
+"jakh.integration.binding.action_new_revision": [
+"Makes a new version to change.",
+"ينشئ إصدارًا جديدًا لتغييره."
+],
+"jakh.integration.binding.action_retire": [
+"Stops using this match.",
+"يوقف استخدام هذا الربط."
+],
+"jakh.integration.binding.kind": [
+"What comes in: a schedule or hours.",
+"ما يصل: جدول زمني أو ساعات."
+],
+"jakh.integration.binding.revision": [
+"Which version of the match this is.",
+"رقم إصدار هذا الربط."
+],
+"jakh.integration.binding.source_project_ref": [
+"The name of the project in the other program.",
+"اسم المشروع في البرنامج الآخر."
+],
+"jakh.integration.binding.source_wbs_ref": [
+"The name of the work package in the other program.",
+"اسم حزمة العمل في البرنامج الآخر."
+],
+"jakh.integration.event.action_open_business_record": [
+"Opens what was made from it.",
+"يفتح ما أُنشئ منها."
+],
+"jakh.integration.event.action_retry": [
+"Tries again, after you have corrected the cause.",
+"يحاول من جديد بعد أن تصحح السبب."
+],
+"jakh.integration.event.attempt_count": [
+"How often it was tried.",
+"عدد المحاولات."
+],
+"jakh.integration.event.business_state": [
+"What became of the record that was made.",
+"ما آل إليه السجل الذي أُنشئ."
+],
+"jakh.integration.event.error_message": [
+"Why it did not work.",
+"لماذا لم ينجح."
+],
+"jakh.integration.event.kind": [
+"What came in.",
+"ما وصل."
+],
+"jakh.integration.event.last_attempt_at": [
+"When it was last tried.",
+"متى كانت آخر محاولة."
+],
+"jakh.integration.event.payload": [
+"The message as it came.",
+"الرسالة كما وصلت."
+],
+"jakh.integration.event.payload_hash": [
+"A fingerprint that shows that nothing was changed on the way.",
+"بصمة تثبت أن شيئًا لم يتغير في الطريق."
+],
+"jakh.integration.event.processed_by": [
+"Who let it in.",
+"من سمح بدخوله."
+],
+"jakh.integration.event.version": [
+"The version of the message.",
+"إصدار الرسالة."
 ],
 "jakh.labour.charge.": [
 "Closes the window. Nothing changes.",
@@ -7354,6 +8578,14 @@
 "jakh.landed.cost.split_method": [
 "Divide by value, by quantity or equally.",
 "التوزيع حسب القيمة أو الكمية أو بالتساوي."
+],
+"jakh.ledger.reconciliation.ledger_cost": [
+"The cost the project reports show.",
+"التكلفة التي تعرضها تقارير المشروع."
+],
+"jakh.ledger.reconciliation.status": [
+"Whether the two numbers agree.",
+"هل يتطابق الرقمان."
 ],
 "jakh.lock.dates.": [
 "Closes the window. Nothing is changed.",
@@ -7790,6 +9022,154 @@
 "jakh.material.return.salvage_status": [
 "Whether the lower value of used material is approved.",
 "هل اعتُمدت القيمة الأقل للمادة المستعملة."
+],
+"jakh.mcp.grant.access": [
+"Whether it may only read, or also prepare drafts.",
+"هل يجوز له القراءة فقط أم إعداد مسودات أيضًا."
+],
+"jakh.mcp.grant.access_expires_at": [
+"When the key ends.",
+"متى ينتهي المفتاح."
+],
+"jakh.mcp.grant.access_hash": [
+"A fingerprint of the key. The key itself is not kept.",
+"بصمة المفتاح. والمفتاح نفسه غير محفوظ."
+],
+"jakh.mcp.grant.action_disconnect": [
+"Ends the connection at once.",
+"ينهي الاتصال فورًا."
+],
+"jakh.mcp.grant.client_ref": [
+"The name the other program uses for itself.",
+"الاسم الذي يستخدمه البرنامج الآخر لنفسه."
+],
+"jakh.mcp.grant.code_challenge": [
+"Part of the safe handshake. You need not look at it.",
+"جزء من المصافحة الآمنة. لا حاجة إلى النظر إليه."
+],
+"jakh.mcp.grant.code_expires_at": [
+"When the first code ends.",
+"متى ينتهي الرمز الأول."
+],
+"jakh.mcp.grant.code_hash": [
+"A fingerprint of the first code.",
+"بصمة الرمز الأول."
+],
+"jakh.mcp.grant.connected_at": [
+"When the connection was made.",
+"متى أُنشئ الاتصال."
+],
+"jakh.mcp.grant.ended_at": [
+"When it was ended.",
+"متى انتهى."
+],
+"jakh.mcp.grant.last_used_at": [
+"When it was last used.",
+"متى استُخدم آخر مرة."
+],
+"jakh.mcp.grant.redirect_host": [
+"The website that asked for the connection.",
+"الموقع الذي طلب الاتصال."
+],
+"jakh.mcp.grant.redirect_uri": [
+"The page the person returns to.",
+"الصفحة التي يعود إليها الشخص."
+],
+"jakh.mcp.grant.refresh_expires_at": [
+"When the connection has to be made anew.",
+"متى يجب إنشاء الاتصال من جديد."
+],
+"jakh.mcp.grant.refresh_hash": [
+"A fingerprint of the key for renewal.",
+"بصمة مفتاح التجديد."
+],
+"jakh.mcp.grant.resource": [
+"The part of the ERP it may reach.",
+"الجزء الذي يجوز له الوصول إليه من النظام."
+],
+"jakh.mcp.implementation.action_revoke": [
+"Ends the assignment.",
+"ينهي التكليف."
+],
+"jakh.mcp.implementation.action_stage": [
+"Puts the draft into the form designer, where you look at it and publish it.",
+"يضع المسودة في مصمم النماذج حيث تراجعها وتنشرها."
+],
+"jakh.mcp.implementation.base_version": [
+"The version of the form the work began with.",
+"إصدار النموذج الذي بدأ به العمل."
+],
+"jakh.mcp.implementation.expires_at": [
+"After this time nothing more can be prepared.",
+"بعد هذا الوقت لا يمكن إعداد شيء."
+],
+"jakh.mcp.implementation.grant_id": [
+"The connection that may be used for the work.",
+"الاتصال الذي يجوز استخدامه للعمل."
+],
+"jakh.mcp.implementation.implementor_id": [
+"Who does the work.",
+"من ينفذ العمل."
+],
+"jakh.mcp.implementation.target_model": [
+"The screen whose form may be changed.",
+"الشاشة التي يجوز تغيير نموذجها."
+],
+"jakh.meeting.recording.consent.call_history_id": [
+"The call.",
+"المكالمة."
+],
+"jakh.meeting.recording.consent.channel_id": [
+"Where the call took place.",
+"أين جرت المكالمة."
+],
+"jakh.meeting.recording.consent.decision": [
+"Whether the person agreed to be recorded.",
+"هل وافق الشخص على التسجيل."
+],
+"jakh.meeting.recording.consent.guest_id": [
+"The person, if they came without a user of their own.",
+"الشخص إن جاء بلا مستخدم خاص."
+],
+"jakh.meeting.recording.consent.lang": [
+"The language of the text.",
+"لغة النص."
+],
+"jakh.meeting.recording.consent.notice_version_id": [
+"The text the person saw.",
+"النص الذي رآه الشخص."
+],
+"jakh.meeting.recording.consent.participant_name": [
+"Who was asked.",
+"من سُئل."
+],
+"jakh.meeting.recording.notice.approved_on": [
+"When it was approved.",
+"متى اعتُمد."
+],
+"jakh.meeting.recording.notice.edited_by_id": [
+"Who changed the text last.",
+"من غيّر النص آخر مرة."
+],
+"jakh.meeting.recording.notice.edited_on": [
+"When it was changed.",
+"متى تغيّر."
+],
+"jakh.meeting.recording.notice.text_ar": [
+"What people read in Arabic before they are recorded.",
+"ما يقرؤه الناس بالعربية قبل تسجيلهم."
+],
+"jakh.meeting.recording.notice.text_en": [
+"What people read in English before they are recorded.",
+"ما يقرؤه الناس بالإنجليزية قبل تسجيلهم."
+],
+"jakh.meeting.recording.notice.version": [
+"Grows with each approved text.",
+"يزيد مع كل نص معتمد."
+],
+"jakh.meeting.recording.notice.version_ids": [
+"The texts used before. They show what each person agreed to.",
+"النصوص المستخدمة سابقًا. وهي تبيّن ما وافق عليه كل شخص."
 ],
 "jakh.midday.flag.action_exception": [
 "The work was allowed. Write why.",
@@ -8559,6 +9939,110 @@
 "Hours it worked.",
 "ساعات عملها."
 ],
+"jakh.prelims.recovery.action_export_xlsx": [
+"Gives you an Excel file.",
+"يعطيك ملف إكسل."
+],
+"jakh.prelims.recovery.actual": [
+"The cost booked so far.",
+"التكلفة المقيدة حتى الآن."
+],
+"jakh.prelims.recovery.billed": [
+"What was invoiced to the client.",
+"ما صدرت به فواتير للعميل."
+],
+"jakh.prelims.recovery.budget": [
+"The budget with all approved changes.",
+"الميزانية مع كل التغييرات المعتمدة."
+],
+"jakh.prelims.recovery.certified": [
+"What the client has confirmed.",
+"ما أكده العميل."
+],
+"jakh.prelims.recovery.commitment": [
+"Orders placed, whether paid or not.",
+"الأوامر الصادرة سواء دُفعت أم لا."
+],
+"jakh.prelims.recovery.cost_source": [
+"The kind of document the cost comes from.",
+"نوع المستند الذي تأتي منه التكلفة."
+],
+"jakh.prelims.recovery.cost_type": [
+"Labour, material, plant, subcontract or other.",
+"عمالة أو مواد أو معدات أو مقاولة باطن أو غير ذلك."
+],
+"jakh.prelims.recovery.measurement_method": [
+"How it is paid: by time, once, or with the work.",
+"كيف يُدفع: حسب الوقت أو مرة واحدة أو مع العمل."
+],
+"jakh.prelims.recovery.parent_wbs_id": [
+"The work package above this one.",
+"حزمة العمل فوق هذه الحزمة."
+],
+"jakh.prelims.recovery.prelims_heading": [
+"Site office, staff, scaffolding and the like.",
+"مكتب الموقع والموظفون والسقالات وما شابه."
+],
+"jakh.prelims.recovery.receipt": [
+"What the client has paid.",
+"ما دفعه العميل."
+],
+"jakh.production.readiness.action_accept": [
+"Says that real work may begin.",
+"يعلن أن العمل الفعلي يجوز أن يبدأ."
+],
+"jakh.production.readiness.action_mark_ready": [
+"Checks that every point has its proof.",
+"يتحقق من أن لكل نقطة إثباتها."
+],
+"jakh.production.readiness.action_reject": [
+"Sends it back with the reason.",
+"يعيده مع السبب."
+],
+"jakh.production.readiness.backup_restore_verified": [
+"A backup was really restored, with the time measured.",
+"استُعيدت نسخة احتياطية فعلًا وقيس الوقت."
+],
+"jakh.production.readiness.country": [
+"The country the company works in.",
+"البلد الذي تعمل فيه الشركة."
+],
+"jakh.production.readiness.evidence_attachment_ids": [
+"The papers that prove each point.",
+"الوثائق التي تثبت كل نقطة."
+],
+"jakh.production.readiness.finance_uat_verified": [
+"Finance tried it with its own numbers and agreed.",
+"جربته المالية بأرقامها ووافقت."
+],
+"jakh.production.readiness.localization_verified": [
+"The rules of the country, such as tax and e-invoices, were proved.",
+"أُثبتت قواعد البلد مثل الضريبة والفواتير الإلكترونية."
+],
+"jakh.production.readiness.rpo_minutes": [
+"How many minutes of work could be lost at most, as measured.",
+"كم دقيقة من العمل يمكن أن تضيع كحد أقصى كما قيست."
+],
+"jakh.production.readiness.rto_minutes": [
+"How many minutes it took to work again, as measured.",
+"كم دقيقة استغرقت العودة إلى العمل كما قيست."
+],
+"jakh.production.readiness.security_review_verified": [
+"Somebody from outside checked the security.",
+"فحص شخص من خارج الشركة الأمان."
+],
+"jakh.production.readiness.sso_mfa_verified": [
+"People sign in with a second proof.",
+"يدخل الناس بإثبات ثانٍ."
+],
+"jakh.production.readiness.tenant_isolation_verified": [
+"The customer has a database of their own.",
+"للعميل قاعدة بيانات خاصة به."
+],
+"jakh.production.readiness.zero_critical_high_defects": [
+"No serious fault is open.",
+"لا يوجد عطل خطير مفتوح."
+],
 "jakh.project.actual.feed.account_move_id": [
 "The entry in the accounts.",
 "القيد في الحسابات."
@@ -8698,6 +10182,30 @@
 "jakh.project.cash.forecast.replaces_id": [
 "The approved forecast that this one takes the place of.",
 "التوقع المعتمد الذي يحل هذا محله."
+],
+"jakh.project.cashflow.report.action_export_xlsx": [
+"Gives you an Excel file.",
+"يعطيك ملف إكسل."
+],
+"jakh.project.cashflow.report.action_generate": [
+"Works out the forecast.",
+"يحسب التوقع."
+],
+"jakh.project.cashflow.report.action_print_pdf": [
+"Gives you a page with your company's sign on it.",
+"يعطيك صفحة عليها شعار شركتك."
+],
+"jakh.project.cashflow.report.line_ids": [
+"What comes in and goes out, week by week or month by month.",
+"ما يدخل وما يخرج أسبوعًا بأسبوع أو شهرًا بشهر."
+],
+"jakh.project.cashflow.report.opening_cash": [
+"The money the project has at the start.",
+"المال الذي لدى المشروع في البداية."
+],
+"jakh.project.cashflow.report.scope_note": [
+"How the numbers were worked out.",
+"كيف حُسبت الأرقام."
 ],
 "jakh.project.contract.action_activate": [
 "A director or Finance approves the money rules. Certificates can then be made.",
@@ -8850,6 +10358,42 @@
 "jakh.project.control.entry.source_model": [
 "The kind of record behind it.",
 "نوع السجل وراءه."
+],
+"jakh.project.control.report.action_export_xlsx": [
+"Gives you an Excel file.",
+"يعطيك ملف إكسل."
+],
+"jakh.project.control.report.action_generate": [
+"Works out the report.",
+"يحسب التقرير."
+],
+"jakh.project.control.report.action_pivot": [
+"Opens the numbers as a table you can turn.",
+"يفتح الأرقام كجدول يمكن تدويره."
+],
+"jakh.project.control.report.action_print_pdf": [
+"Gives you a file to print or send.",
+"يعطيك ملفًا للطباعة أو الإرسال."
+],
+"jakh.project.control.report.as_of_date": [
+"Only what happened up to this day counts.",
+"لا يُحتسب إلا ما حدث حتى هذا اليوم."
+],
+"jakh.project.control.report.line_ids": [
+"One line for each work package.",
+"سطر لكل حزمة عمل."
+],
+"jakh.project.control.report.scope_note": [
+"How the numbers were worked out.",
+"كيف حُسبت الأرقام."
+],
+"jakh.project.control.report.total_cpi_display": [
+"Work done for each dirham spent. Below 1 means too expensive.",
+"العمل المنجز لكل درهم أُنفق. وأقل من 1 يعني تكلفة زائدة."
+],
+"jakh.project.control.report.total_spi_display": [
+"Work done against work planned. Below 1 means late.",
+"العمل المنجز مقابل المخطط. وأقل من 1 يعني التأخر."
 ],
 "jakh.project.correspondence.acknowledgement_ids": [
 "Which companies confirmed it, and when.",
@@ -9027,6 +10571,26 @@
 "The task it concerns.",
 "المهمة التي يخصها."
 ],
+"jakh.project.cost.analysis.actual": [
+"The cost booked so far.",
+"التكلفة المقيدة حتى الآن."
+],
+"jakh.project.cost.analysis.billed": [
+"What was invoiced to the client.",
+"ما صدرت به فواتير للعميل."
+],
+"jakh.project.cost.analysis.certified": [
+"What the client has confirmed.",
+"ما أكده العميل."
+],
+"jakh.project.cost.analysis.commitment": [
+"Orders placed, whether paid or not.",
+"الأوامر الصادرة سواء دُفعت أم لا."
+],
+"jakh.project.cost.analysis.receipt": [
+"What the client has paid.",
+"ما دفعه العميل."
+],
 "jakh.project.final.account.action_approve": [
 "A director approves the last settlement.",
 "يعتمد المدير العام التسوية النهائية."
@@ -9110,6 +10674,14 @@
 "jakh.project.forecast.risk_allowance": [
 "Money kept for things that may go wrong.",
 "مبلغ لما قد يحدث من مشكلات."
+],
+"jakh.project.location.kind": [
+"Building, floor, zone or unit.",
+"مبنى أو طابق أو منطقة أو وحدة."
+],
+"jakh.project.location.parent_id": [
+"The larger place this one is in.",
+"المكان الأكبر الذي يقع فيه هذا المكان."
 ],
 "jakh.project.onboarding.action_apply_team": [
 "Sets the project manager and lets the team follow the project. Press it again after you change the team.",
@@ -9275,6 +10847,46 @@
 "What the company does in the project. It decides what its people see.",
 "ما تفعله الشركة في المشروع. وهو يحدد ما يراه أشخاصها."
 ],
+"jakh.project.portfolio.summary.action_refresh_now": [
+"Works out the numbers again.",
+"يحسب الأرقام من جديد."
+],
+"jakh.project.portfolio.summary.actual": [
+"The cost booked so far.",
+"التكلفة المقيدة حتى الآن."
+],
+"jakh.project.portfolio.summary.as_of": [
+"The day the numbers count for.",
+"اليوم الذي تسري عليه الأرقام."
+],
+"jakh.project.portfolio.summary.billed": [
+"What was invoiced.",
+"ما صدرت به فواتير."
+],
+"jakh.project.portfolio.summary.certified": [
+"What the client has confirmed.",
+"ما أكده العميل."
+],
+"jakh.project.portfolio.summary.committed": [
+"Orders placed, whether paid or not.",
+"الأوامر الصادرة سواء دُفعت أم لا."
+],
+"jakh.project.portfolio.summary.contract_value": [
+"The contract with all approved changes.",
+"العقد مع كل التغييرات المعتمدة."
+],
+"jakh.project.portfolio.summary.margin_percent": [
+"The profit expected at the end, in percent.",
+"الربح المتوقع في النهاية بالنسبة المئوية."
+],
+"jakh.project.portfolio.summary.open_alerts": [
+"Warnings nobody has settled yet.",
+"تحذيرات لم تُحل بعد."
+],
+"jakh.project.portfolio.summary.refreshed_at": [
+"When the numbers were last worked out.",
+"متى حُسبت الأرقام آخر مرة."
+],
 "jakh.project.schedule.progress.action_accept": [
 "Puts the progress into the reports.",
 "يضع التقدم في التقارير."
@@ -9338,6 +10950,102 @@
 "jakh.project.stock.warehouse_id": [
 "The store that holds it.",
 "المخزن الذي يحتفظ به."
+],
+"jakh.project.threshold.alert.action_open_report": [
+"Opens the report behind the number.",
+"يفتح التقرير وراء الرقم."
+],
+"jakh.project.threshold.alert.action_recheck": [
+"Looks again. If the number is fine, the warning closes.",
+"يفحص من جديد. وإن كان الرقم سليمًا أُغلق التحذير."
+],
+"jakh.project.threshold.alert.escalation_at": [
+"When it goes one level higher.",
+"متى ينتقل إلى مستوى أعلى."
+],
+"jakh.project.threshold.alert.metric": [
+"The number that is watched.",
+"الرقم الذي يُراقب."
+],
+"jakh.project.threshold.alert.observed_value": [
+"The number that was found.",
+"الرقم الذي وُجد."
+],
+"jakh.project.threshold.alert.occurrence_count": [
+"How often it came back.",
+"كم مرة عاد."
+],
+"jakh.project.threshold.alert.opened_at": [
+"When it began.",
+"متى بدأ."
+],
+"jakh.project.threshold.alert.owner_id": [
+"Who has to answer.",
+"من عليه الرد."
+],
+"jakh.project.threshold.alert.policy_id": [
+"The rule that made the warning.",
+"القاعدة التي أنشأت التحذير."
+],
+"jakh.project.threshold.alert.resolution_note": [
+"What was done about it.",
+"ما الذي فُعل بشأنه."
+],
+"jakh.project.threshold.alert.resolved_at": [
+"When it was settled.",
+"متى حُل."
+],
+"jakh.project.threshold.alert.threshold": [
+"The limit.",
+"الحد."
+],
+"jakh.project.threshold.policy.action_approve": [
+"Turns the rule on.",
+"يفعّل القاعدة."
+],
+"jakh.project.threshold.policy.action_evaluate": [
+"Checks the number now.",
+"يفحص الرقم الآن."
+],
+"jakh.project.threshold.policy.action_retire": [
+"Ends the rule. Its warnings stay on record.",
+"ينهي القاعدة. وتبقى تحذيراتها مسجلة."
+],
+"jakh.project.threshold.policy.alert_ids": [
+"The warnings this rule has made.",
+"التحذيرات التي أنشأتها هذه القاعدة."
+],
+"jakh.project.threshold.policy.comparison": [
+"Whether you are warned above or below the limit.",
+"هل يأتي التحذير فوق الحد أم تحته."
+],
+"jakh.project.threshold.policy.escalation_days": [
+"After so many days without an answer it goes one level higher.",
+"بعد هذا العدد من الأيام بلا رد ينتقل إلى مستوى أعلى."
+],
+"jakh.project.threshold.policy.evaluation_note": [
+"What the last check found.",
+"ما وجده آخر فحص."
+],
+"jakh.project.threshold.policy.last_checked_at": [
+"When the number was last looked at.",
+"متى فُحص الرقم آخر مرة."
+],
+"jakh.project.threshold.policy.metric": [
+"The number that is watched.",
+"الرقم الذي يُراقب."
+],
+"jakh.project.threshold.policy.owner_id": [
+"Who gets the warning.",
+"من يتلقى التحذير."
+],
+"jakh.project.threshold.policy.retirement_reason": [
+"Why the rule is no longer used.",
+"لماذا لم تعد القاعدة مستخدمة."
+],
+"jakh.project.threshold.policy.threshold": [
+"The limit.",
+"الحد."
 ],
 "jakh.project.variation.action_approve": [
 "A director or Finance approves it. It can then be billed.",
@@ -9826,6 +11534,90 @@
 "jakh.quality.rejection.split_quantity": [
 "The part that needs another decision.",
 "الجزء الذي يحتاج قرارًا آخر."
+],
+"jakh.report.catalogue.audience": [
+"Who reads it.",
+"من يقرؤه."
+],
+"jakh.report.catalogue.level": [
+"For the company, a project or a single document.",
+"للشركة أو لمشروع أو لمستند واحد."
+],
+"jakh.report.catalogue.section": [
+"The subject the report belongs to.",
+"الموضوع الذي ينتمي إليه التقرير."
+],
+"jakh.report.delivery.action_download_csv": [
+"Gives you a plain table file.",
+"يعطيك ملف جدول بسيط."
+],
+"jakh.report.delivery.action_download_xlsx": [
+"Gives you an Excel file.",
+"يعطيك ملف إكسل."
+],
+"jakh.report.delivery.action_open_report": [
+"Opens the report.",
+"يفتح التقرير."
+],
+"jakh.report.delivery.action_retry": [
+"Tries again when it did not work.",
+"يحاول من جديد عند الفشل."
+],
+"jakh.report.inbox.generated_at": [
+"When it was made.",
+"متى أُعد."
+],
+"jakh.report.inbox.report_html": [
+"The report itself.",
+"التقرير نفسه."
+],
+"jakh.report.inbox.report_type": [
+"Which report it is.",
+"أي تقرير هو."
+],
+"jakh.report.schedule.action_pause": [
+"Stops it until you resume.",
+"يوقفه حتى تستأنف."
+],
+"jakh.report.schedule.action_resume": [
+"Starts it again.",
+"يبدؤه من جديد."
+],
+"jakh.report.schedule.action_run_now": [
+"Makes one now.",
+"يعد واحدًا الآن."
+],
+"jakh.report.schedule.cash_horizon_days": [
+"How many days ahead the cash forecast looks.",
+"كم يومًا إلى الأمام ينظر توقع النقد."
+],
+"jakh.report.schedule.delivery_ids": [
+"The reports made so far.",
+"التقارير المعدة حتى الآن."
+],
+"jakh.report.schedule.frequency": [
+"How often.",
+"كم مرة."
+],
+"jakh.report.schedule.last_run_at": [
+"When the last one was made.",
+"متى أُعد الأخير."
+],
+"jakh.report.schedule.next_run_on": [
+"When the next one is made.",
+"متى يُعد التالي."
+],
+"jakh.report.schedule.opening_cash": [
+"The money the project has at the start.",
+"المال الذي لدى المشروع في البداية."
+],
+"jakh.report.schedule.owner_id": [
+"Who gets it.",
+"من يتلقاه."
+],
+"jakh.report.schedule.report_type": [
+"Which report is made.",
+"التقرير الذي يُعد."
 ],
 "jakh.resource.assignment.action_approve": [
 "Books it. Nobody else can take it at that time.",
@@ -11147,6 +12939,26 @@
 "How many seats the bus has.",
 "كم مقعدًا في الحافلة."
 ],
+"jakh.unbilled.report.line.action_open_certificate": [
+"Opens the certificate.",
+"يفتح الشهادة."
+],
+"jakh.vat.return.summary.box": [
+"The number of the box.",
+"رقم الخانة."
+],
+"jakh.vat.return.summary.period_end": [
+"The last day of the period.",
+"آخر يوم في الفترة."
+],
+"jakh.vat.return.summary.report_id": [
+"The return it belongs to.",
+"الإقرار الذي ينتمي إليه."
+],
+"jakh.vat.return.summary.report_line_id": [
+"The box on the form of the tax authority.",
+"الخانة في نموذج الهيئة الضريبية."
+],
 "jakh.wbs.action_release": [
 "A director locks the budget and opens the line for costs.",
 "يقفل المدير العام الميزانية ويفتح السطر للتكاليف."
@@ -11315,6 +13127,42 @@
 "The file you sent for the test.",
 "الملف الذي أرسلته للاختبار."
 ],
+"mail.activity.action_close_dialog": [
+"Saves it.",
+"يحفظه."
+],
+"mail.activity.action_create_calendar_event": [
+"Puts it into the calendar.",
+"يضعه في التقويم."
+],
+"mail.activity.action_done": [
+"Done. It leaves the list.",
+"أُنجز. ويغادر القائمة."
+],
+"mail.activity.action_reschedule_nextweek": [
+"Moves it to next week.",
+"ينقله إلى الأسبوع القادم."
+],
+"mail.activity.action_reschedule_today": [
+"Moves it to today.",
+"ينقله إلى اليوم."
+],
+"mail.activity.action_reschedule_tomorrow": [
+"Moves it to tomorrow.",
+"ينقله إلى الغد."
+],
+"mail.activity.activity_type_id": [
+"Call, meeting, to-do or approval.",
+"مكالمة أو اجتماع أو مهمة أو موافقة."
+],
+"mail.activity.date_deadline": [
+"The last day for it.",
+"آخر يوم له."
+],
+"mail.activity.phone": [
+"The number to call.",
+"الرقم المطلوب الاتصال به."
+],
 "mail.activity.plan.department_id": [
 "The department the plan is for. Empty means all.",
 "القسم الذي تخصه الخطة. والفراغ يعني الجميع."
@@ -11322,6 +13170,14 @@
 "mail.activity.plan.template_ids": [
 "The activities the plan creates, with their day and person.",
 "الأنشطة التي تنشئها الخطة، مع يومها ومن ينفذها."
+],
+"mail.activity.role_id": [
+"The role that should do it, instead of one person.",
+"الدور الذي عليه فعله بدلًا من شخص واحد."
+],
+"mail.activity.summary": [
+"What has to be done, in a few words.",
+"ما يجب فعله بكلمات قليلة."
 ],
 "mail.activity.type.default_note": [
 "The text a new activity starts with.",
@@ -11346,6 +13202,14 @@
 "mail.activity.type.summary": [
 "The title a new activity starts with.",
 "العنوان الذي يبدأ به النشاط الجديد."
+],
+"mail.activity.unlink": [
+"Deletes it.",
+"يحذفه."
+],
+"mail.canned.response.group_ids": [
+"Only people with these rights can use it.",
+"لا يستخدمها إلا أصحاب هذه الصلاحيات."
 ],
 "mail.message.author_id": [
 "Who did it.",
@@ -13159,9 +15023,81 @@
 "Working hours until somebody received the task.",
 "ساعات العمل حتى أُسندت المهمة."
 ],
+"res.city.state_id": [
+"The emirate or province the city is in.",
+"الإمارة أو المحافظة التي تقع فيها المدينة."
+],
+"res.city.zipcode": [
+"The post code.",
+"الرمز البريدي."
+],
+"res.company.action_jakh_wps_settings": [
+"Opens the facts for the wage agent.",
+"يفتح بيانات وكيل الأجور."
+],
+"res.company.alias_domain_id": [
+"The part of the email address after the sign @.",
+"جزء عنوان البريد بعد الإشارة @."
+],
+"res.company.chart_template": [
+"The country whose list of accounts was used.",
+"البلد الذي استُخدمت قائمة حساباته."
+],
+"res.company.child_ids": [
+"Parts of this company with their own name.",
+"أجزاء من هذه الشركة لها اسم خاص."
+],
+"res.company.city": [
+"The city.",
+"المدينة."
+],
+"res.company.email": [
+"The address emails are sent from.",
+"العنوان الذي تُرسل منه الرسائل."
+],
+"res.company.jakh_workforce_program": [
+"The programme for nationals that counts for this company.",
+"برنامج التوطين الذي يسري على هذه الشركة."
+],
+"res.company.logo": [
+"The sign printed on all documents.",
+"الشعار المطبوع على كل المستندات."
+],
+"res.company.phone": [
+"The phone number on documents.",
+"رقم الهاتف في المستندات."
+],
+"res.company.state_id": [
+"The emirate or province.",
+"الإمارة أو المحافظة."
+],
+"res.company.street": [
+"The first line of the address.",
+"السطر الأول من العنوان."
+],
+"res.company.street2": [
+"The second line of the address.",
+"السطر الثاني من العنوان."
+],
+"res.company.vat": [
+"The tax number. It is printed on invoices.",
+"الرقم الضريبي. ويُطبع على الفواتير."
+],
+"res.company.website": [
+"The website on documents.",
+"الموقع في المستندات."
+],
+"res.company.zip": [
+"The post code.",
+"الرمز البريدي."
+],
 "res.config.settings.account_discount_expense_allocation_id": [
 "The accounts for discounts.",
 "حسابات الخصومات."
+],
+"res.config.settings.active_user_count": [
+"How many people can sign in.",
+"عدد من يمكنهم الدخول."
 ],
 "res.config.settings.allow_spontaneous_returns": [
 "Take goods back without a sales order.",
@@ -13194,6 +15130,14 @@
 "res.config.settings.cash_rounding_profit_account_id": [
 "The accounts for rounding differences.",
 "حسابات فروق التقريب."
+],
+"res.config.settings.company_count": [
+"How many companies you have.",
+"عدد شركاتك."
+],
+"res.config.settings.company_name": [
+"The company these settings count for.",
+"الشركة التي تسري عليها هذه الإعدادات."
 ],
 "res.config.settings.company_tz": [
 "The time zone of the company.",
@@ -13235,6 +15179,10 @@
 "Shows who is present from the recorded attendance.",
 "يبيّن الحاضرين من سجل الحضور."
 ],
+"res.config.settings.language_count": [
+"How many languages are in use.",
+"عدد اللغات المستخدمة."
+],
 "res.config.settings.module_account_iso20022": [
 "Makes payment files for European banks.",
 "ينشئ ملفات دفع للبنوك الأوروبية."
@@ -13243,9 +15191,17 @@
 "Sends and receives electronic invoices over the Peppol network.",
 "يرسل الفواتير الإلكترونية ويستقبلها عبر شبكة بيبول."
 ],
+"res.config.settings.module_base_geolocalize": [
+"Finds the place of an address on the map.",
+"يحدد موقع العنوان على الخريطة."
+],
 "res.config.settings.module_hr_expense_stripe": [
 "Gives staff company cards for expenses.",
 "يعطي الموظفين بطاقات شركة للمصروفات."
+],
+"res.config.settings.module_product_barcodelookup": [
+"Fills in products from the number under the bars.",
+"يملأ بيانات المنتجات من الرقم تحت الخطوط."
 ],
 "res.config.settings.module_purchase_alternative": [
 "Asks several suppliers for the same goods and compares them.",
@@ -13295,6 +15251,18 @@
 "Sends the client a message when goods leave.",
 "يرسل للعميل رسالة عند خروج البضاعة."
 ],
+"res.config.settings.use_call_server": [
+"Use your own servers for calls. Helpful when calls do not connect.",
+"استخدم خوادمك للمكالمات. ويفيد عندما لا تتصل المكالمات."
+],
+"res.config.settings.use_google_translate_api": [
+"Translates messages when somebody asks.",
+"يترجم الرسائل عند الطلب."
+],
+"res.config.settings.use_tenor_api": [
+"Lets people send moving pictures in talks.",
+"يتيح إرسال صور متحركة في المحادثات."
+],
 "res.config.settings.vat_check_vies": [
 "Checks European tax numbers.",
 "يتحقق من الأرقام الضريبية الأوروبية."
@@ -13310,6 +15278,30 @@
 "res.config.settings.work_permit_expiration_notice_period": [
 "How many days before the end of a work permit somebody is warned.",
 "قبل كم يومًا من نهاية تصريح العمل يُنبَّه أحد."
+],
+"res.country.group.country_ids": [
+"The countries in this group.",
+"البلدان في هذه المجموعة."
+],
+"res.country.group.pricelist_ids": [
+"The price lists that count there.",
+"قوائم الأسعار السارية هناك."
+],
+"res.country.phone_code": [
+"The number in front of phone numbers.",
+"الرقم الذي يسبق أرقام الهاتف."
+],
+"res.country.state_ids": [
+"The emirates or provinces.",
+"الإمارات أو المحافظات."
+],
+"res.country.state_required": [
+"Whether addresses need an emirate or province.",
+"هل تحتاج العناوين إلى إمارة أو محافظة."
+],
+"res.country.zip_applicability": [
+"Whether addresses need a post code.",
+"هل تحتاج العناوين إلى رمز بريدي."
 ],
 "res.currency.currency_subunit_label": [
 "The name of the small unit, such as fils.",
@@ -13342,6 +15334,10 @@
 "res.partner.buyer_id": [
 "Who buys from this supplier.",
 "من يشتري من هذا المورد."
+],
+"res.partner.category.parent_id": [
+"The wider tag above this one.",
+"الوسم الأوسع فوق هذا الوسم."
 ],
 "res.partner.category_id": [
 "Labels to find the company again.",
@@ -13394,6 +15390,10 @@
 "res.partner.incoterm_location": [
 "The place named with the delivery terms for sales.",
 "المكان المذكور مع شروط التسليم للمبيعات."
+],
+"res.partner.industry.full_name": [
+"The long name, as an authority writes it.",
+"الاسم الطويل كما تكتبه الجهات."
 ],
 "res.partner.industry_id": [
 "The line of business.",
@@ -13523,9 +15523,185 @@
 "The postcode.",
 "الرمز البريدي."
 ],
+"res.role.user_ids": [
+"The people with this role. All of them are told when somebody writes its name.",
+"الأشخاص بهذا الدور. ويُبلّغون جميعًا عندما يكتب أحد اسمه."
+],
+"res.session.revoke": [
+"Signs the person out on this device.",
+"يخرج الشخص من هذا الجهاز."
+],
+"res.users.action_create_employee": [
+"Makes an employee page for this person.",
+"ينشئ صفحة موظف لهذا الشخص."
+],
+"res.users.action_create_passkey": [
+"Lets this device sign in by fingerprint or face.",
+"يتيح لهذا الجهاز الدخول بالبصمة أو الوجه."
+],
 "res.users.action_jakh_access_setup": [
 "Opens what this person may see and do. Administrators use it.",
 "يفتح ما يحق لهذا الشخص رؤيته وفعله. ويستخدمه مدير النظام."
+],
+"res.users.action_reset_password": [
+"Sends an email with a link to choose a password.",
+"يرسل رسالة فيها رابط لاختيار كلمة مرور."
+],
+"res.users.action_revoke_all_devices": [
+"Signs the person out everywhere. Use it when a phone is lost.",
+"يخرج الشخص من كل الأجهزة. استخدمه عند فقد هاتف."
+],
+"res.users.action_totp_enable_wizard": [
+"Asks for a second code from the phone at each sign-in.",
+"يطلب رمزًا ثانيًا من الهاتف عند كل دخول."
+],
+"res.users.action_totp_invite": [
+"Asks the person by email to turn on the second code.",
+"يطلب من الشخص بالبريد تفعيل الرمز الثاني."
+],
+"res.users.api_key_ids": [
+"Keys for other programs that sign in as this person.",
+"مفاتيح لبرامج أخرى تدخل باسم هذا الشخص."
+],
+"res.users.api_key_wizard": [
+"Makes a key for another program. It is shown only once.",
+"ينشئ مفتاحًا لبرنامج آخر. ويظهر مرة واحدة فقط."
+],
+"res.users.apikeys.remove": [
+"Deletes the key. The other program can no longer sign in.",
+"يحذف المفتاح. ولا يستطيع البرنامج الآخر الدخول بعد ذلك."
+],
+"res.users.auth_passkey_key_ids": [
+"Devices that sign in by fingerprint or face.",
+"أجهزة تدخل بالبصمة أو الوجه."
+],
+"res.users.base.action_view_base_language_install": [
+"Adds another language to the ERP.",
+"يضيف لغة أخرى إلى النظام."
+],
+"res.users.company_ids": [
+"The companies the person may work in.",
+"الشركات التي يجوز للشخص العمل فيها."
+],
+"res.users.email": [
+"Where messages for the person go.",
+"العنوان الذي تصل إليه رسائل الشخص."
+],
+"res.users.friday_location_id": [
+"Where the person works on Fridays.",
+"مكان عمل الشخص يوم الجمعة."
+],
+"res.users.image_1920": [
+"The picture of the person.",
+"صورة الشخص."
+],
+"res.users.jakh_access_managed": [
+"The rights were given through Add user, not by hand.",
+"مُنحت الصلاحيات عبر إضافة مستخدم لا يدويًا."
+],
+"res.users.jakh_access_preset_id": [
+"The set of rights the person has.",
+"مجموعة الصلاحيات لدى الشخص."
+],
+"res.users.jakh_access_preset_version": [
+"The version of the set when it was given. If the set is newer, apply it again.",
+"إصدار المجموعة عند منحها. إن كانت المجموعة أحدث فطبّقها من جديد."
+],
+"res.users.jakh_allowed_project_ids": [
+"The projects the person may see.",
+"المشاريع التي يجوز للشخص رؤيتها."
+],
+"res.users.jakh_extra_group_ids": [
+"Rights added for this person only.",
+"صلاحيات أُضيفت لهذا الشخص فقط."
+],
+"res.users.jakh_finance_scope": [
+"Which invoices and bills the person may see.",
+"الفواتير التي يجوز للشخص رؤيتها."
+],
+"res.users.jakh_project_scope": [
+"Whether the person sees all projects or only chosen ones.",
+"هل يرى الشخص كل المشاريع أم المختارة فقط."
+],
+"res.users.mobile_phone": [
+"The mobile number at work.",
+"رقم الجوال في العمل."
+],
+"res.users.monday_location_id": [
+"Where the person works on Mondays.",
+"مكان عمل الشخص يوم الاثنين."
+],
+"res.users.out_of_office_from": [
+"The first day of absence.",
+"أول يوم غياب."
+],
+"res.users.out_of_office_message": [
+"The answer people get while the person is away.",
+"الرد الذي يصل إلى الناس أثناء الغياب."
+],
+"res.users.out_of_office_to": [
+"The last day of absence.",
+"آخر يوم غياب."
+],
+"res.users.outgoing_mail_server_type": [
+"Whose mail server sends the emails of this person.",
+"الخادم الذي يرسل رسائل هذا الشخص."
+],
+"res.users.phone": [
+"The phone number of the person.",
+"رقم هاتف الشخص."
+],
+"res.users.preference_change_password": [
+"Changes the password.",
+"يغير كلمة المرور."
+],
+"res.users.property_warehouse_id": [
+"The store that is proposed on new documents of this person.",
+"المخزن المقترح في المستندات الجديدة لهذا الشخص."
+],
+"res.users.role": [
+"Administrator or normal user.",
+"مدير نظام أو مستخدم عادي."
+],
+"res.users.saturday_location_id": [
+"Where the person works on Saturdays.",
+"مكان عمل الشخص يوم السبت."
+],
+"res.users.session_ids": [
+"Where the person is signed in now.",
+"الأماكن التي دخل منها الشخص الآن."
+],
+"res.users.signature": [
+"The text under each email the person sends.",
+"النص أسفل كل رسالة يرسلها الشخص."
+],
+"res.users.sunday_location_id": [
+"Where the person works on Sundays.",
+"مكان عمل الشخص يوم الأحد."
+],
+"res.users.thursday_location_id": [
+"Where the person works on Thursdays.",
+"مكان عمل الشخص يوم الخميس."
+],
+"res.users.tuesday_location_id": [
+"Where the person works on Tuesdays.",
+"مكان عمل الشخص يوم الثلاثاء."
+],
+"res.users.wednesday_location_id": [
+"Where the person works on Wednesdays.",
+"مكان عمل الشخص يوم الأربعاء."
+],
+"res.users.work_email": [
+"The email address at work.",
+"عنوان بريد العمل."
+],
+"res.users.work_location_id": [
+"Where the person usually works.",
+"المكان الذي يعمل فيه الشخص عادة."
+],
+"res.users.work_phone": [
+"The phone at work.",
+"هاتف العمل."
 ],
 "resource.calendar.action_duplicate_and_apply_to_employee": [
 "Makes a copy for one person.",
@@ -13922,6 +16098,78 @@
 "sale.report.weight": [
 "The weight.",
 "الوزن."
+],
+"spreadsheet.dashboard.action_open_dashboard": [
+"Opens it as people see it.",
+"يفتحها كما يراها الناس."
+],
+"spreadsheet.dashboard.allowed_user_ids": [
+"Only these people see it.",
+"لا يراها إلا هؤلاء الأشخاص."
+],
+"spreadsheet.dashboard.company_ids": [
+"Only people in these companies see it.",
+"لا يراها إلا من في هذه الشركات."
+],
+"spreadsheet.dashboard.dashboard_group_id": [
+"The heading it stands under.",
+"العنوان الذي تقع تحته."
+],
+"spreadsheet.dashboard.group.dashboard_ids": [
+"All dashboards under this heading.",
+"كل لوحات المعلومات تحت هذا العنوان."
+],
+"spreadsheet.dashboard.group.published_dashboard_ids": [
+"Those that people see.",
+"اللوحات التي يراها الناس."
+],
+"spreadsheet.dashboard.group_ids": [
+"Only people with these rights see it.",
+"لا يراها إلا أصحاب هذه الصلاحيات."
+],
+"spreadsheet.dashboard.is_published": [
+"Whether people see it.",
+"هل يراها الناس."
+],
+"spreadsheet.dashboard.share.access_token": [
+"The secret part of the link.",
+"الجزء السري من الرابط."
+],
+"spreadsheet.dashboard.share.dashboard_group_id": [
+"The heading it stands under.",
+"العنوان الذي تقع تحته."
+],
+"spreadsheet.dashboard.share.dashboard_id": [
+"Which dashboard was shared.",
+"لوحة المعلومات التي شُوركت."
+],
+"spreadsheet.dashboard.share.excel_export": [
+"The Excel file people can take with them.",
+"ملف إكسل الذي يمكن للناس تنزيله."
+],
+"spreadsheet.dashboard.share.full_url": [
+"The link. Everybody who has it can look.",
+"الرابط. ويمكن لكل من لديه الرابط الاطلاع."
+],
+"spreadsheet.dashboard.share.spreadsheet_binary_data": [
+"The file as it was when the link was made.",
+"الملف كما كان عند إنشاء الرابط."
+],
+"spreadsheet.dashboard.share.spreadsheet_data": [
+"The content of the sheet.",
+"محتوى الجدول."
+],
+"spreadsheet.dashboard.share.spreadsheet_file_name": [
+"The name of the file.",
+"اسم الملف."
+],
+"spreadsheet.dashboard.share.thumbnail": [
+"A small picture of it.",
+"صورة صغيرة منها."
+],
+"spreadsheet.dashboard.spreadsheet_binary_data": [
+"The file behind it.",
+"الملف الذي تعتمد عليه."
 ],
 "stock.landed.cost.account_journal_id": [
 "The journal for the entry.",

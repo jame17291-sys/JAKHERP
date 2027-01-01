@@ -1,5 +1,10 @@
 {
  "en": {
+  "accepted-risks-1": {
+   "column:check_code": "Check",
+   "column:accepted_by_id": "Accepted by",
+   "column:date_until": "Accepted until"
+  },
   "accepted-work-1": {
    "field:purchase_line_id": "Purchase Line",
    "field:service_date": "Service Date",
@@ -20,6 +25,15 @@
    "css:.o_pivot table tbody tr:nth-child(2) th": "Apex Facade Systems",
    "css:.o_pivot table tbody tr:nth-child(2) td": "",
    "view:graph": "Graph"
+  },
+  "access-presets-1": {
+   "column:name": "Name",
+   "column:finance_scope": "Finance document scope",
+   "column:version": "Version"
+  },
+  "access-presets-2": {
+   "field:scope_default": "Default project scope",
+   "field:group_ids": "-"
   },
   "activity-plans-1": {
    "column:name": "Name",
@@ -45,12 +59,35 @@
    "field:amount": "Amount",
    "button:action_submit": "Validate feed"
   },
+  "add-a-user-1": {
+   "field:name": "Full name",
+   "field:login": "Login",
+   "field:designation": "Designation / job title",
+   "field:preset_id": "Access preset",
+   "field:project_scope": "Project access",
+   "field:project_ids": "Assigned projects",
+   "button:action_preview": "Review Effective Access"
+  },
+  "administration-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "Approvals",
+   "css:.jakh-area-card li button": "Approval rules"
+  },
   "advance-recovery-1": {
    "column:recovered": "Recovered",
    "column:outstanding": "Not yet recovered",
    "column:guarantee_amount": "Guarantee cover",
    "column:reducible_by": "Guarantee can be reduced by",
    "column:status": "Status"
+  },
+  "ai-connections-1": {
+   "column:user_id": "User",
+   "column:access": "Access",
+   "css:.o_facet_remove": "Remove"
+  },
+  "ai-reviews-1": {
+   "column:origin_user_id": "Person",
+   "column:estimated_cost": "Estimated cost (USD)",
+   "view:pivot": "Pivot"
   },
   "all-inspections-1": {
    "css:.o_searchview_input": "Search...",
@@ -112,6 +149,23 @@
    "field:recruiter_id": "Recruiter",
    "button:archive_applicant": "Refuse"
   },
+  "approval-history-1": {
+   "column:name": "Name",
+   "column:step_id": "Current step",
+   "column:state": "Status",
+   "row:0": "-"
+  },
+  "approval-rules-1": {
+   "column:document_model": "Document",
+   "column:amount_min": "From amount",
+   "column:step_ids": "Steps",
+   "new": "New"
+  },
+  "approval-rules-2": {
+   "field:document_model": "Document",
+   "field:amount_min": "From amount",
+   "field:step_ids": "-"
+  },
   "assessments-1": {
    "css:.o_kanban_record:not(.o_kanban_ghost)": "Glazing traceability — fictional induction assessment Fictional glazing training reviewer - Dec 2026 1 Questions 0h Average Duration 1 Registered 1 Completed 100 % Passed Test Results Start Live Session",
    "new": "New"
@@ -121,6 +175,50 @@
    "field:question_and_page_ids": "-",
    "css:.o_statusbar_buttons button:nth-of-type(1)": "Share",
    "css:.o_statusbar_buttons button:nth-of-type(4)": "Test"
+  },
+  "assistant-answers-1": {
+   "column:question_text": "Question",
+   "column:audit_status": "Audit",
+   "column:audit_note": "What was wrong"
+  },
+  "assistant-approvals-1": {
+   "css:.o_facet_remove": "Remove",
+   "css:.o_list_table thead": "Asked on Kind Record Summary Requested By Approver Status"
+  },
+  "assistant-jobs-1": {
+   "css:.jakh-jobs button.btn-primary": "New job"
+  },
+  "assistant-knows-1": {
+   "css:.o_list_table thead": "Text Scope About Source Confirmed By Status",
+   "new": "New"
+  },
+  "assistant-log-1": {
+   "column:user_id": "Acted for",
+   "column:tool": "Tool",
+   "column:proposal_id": "Proposal"
+  },
+  "assistant-may-do-1": {
+   "column:action": "Action",
+   "column:setting": "Setting",
+   "column:locked": "Locked"
+  },
+  "assistant-may-read-1": {
+   "column:source": "Source",
+   "css:.o_data_row:nth-child(5) .o_field_boolean_toggle, .o_data_row:nth-child(5) .o_boolean_toggle": "​"
+  },
+  "assistant-nights-1": {
+   "column:events_count": "Events read",
+   "column:findings_count": "Flags",
+   "column:stop_code": "Stopped because"
+  },
+  "assistant-versions-1": {
+   "column:type": "Type",
+   "column:evaluated_at": "Evaluated on",
+   "column:budget_usd": "Budget (USD)"
+  },
+  "assistant-watches-1": {
+   "css:.jakh-watches textarea": "Tell me when a project's forecast margin drops below 8%",
+   "css:.jakh-watches button.btn-secondary": "Check it"
   },
   "attendance-kiosk-1": {
    "css:.o_hr_attendance_kiosk": "Scan your badge Install",
@@ -170,6 +268,12 @@
    "column:author_id": "Author",
    "column:body": "Description"
   },
+  "automation-builder-1": {
+   "css:.jd-builder input.form-control": "",
+   "css:.jd-builder h3:nth-of-type(1), .jd-builder h3": "1. When",
+   "css:.jd-builder .btn-outline-secondary": "Add condition",
+   "css:.jd-builder .btn-primary": "Save as draft"
+  },
   "badges-1": {
    "css:.o_kanban_record:not(.o_kanban_ghost)": "Good Job0/∞ 0 granted, 0 this month You did great at your job. Grant",
    "new": "New"
@@ -197,6 +301,16 @@
    "field:scheduled_date": "Scheduled Date",
    "tab:page_transfers": "Transfers",
    "button:action_confirm": "Confirm"
+  },
+  "books-against-projects-1": {
+   "css:.o_facet_remove": "Remove",
+   "css:.o_list_table thead": "Month Project Posted to the project account Project-control actual cost Labour charged from timesheets Difference Status"
+  },
+  "boq-cost-report-1": {
+   "field:project_id": "Project",
+   "field:as_of_date": "As Of Date",
+   "field:location_id": "Location",
+   "button:action_generate": "Generate report"
   },
   "boq-estimates-1": {
    "column:title": "Title",
@@ -227,6 +341,13 @@
    "field:line_ids": "-",
    "button:action_submit": "Submit BOQ revision"
   },
+  "bring-in-opportunities-1": {
+   "field:source_system": "Source System",
+   "field:upload": "Upload",
+   "css:.modal-footer button:nth-of-type(1), .o_dialog footer button:nth-of-type(1)": "Validate / Preview",
+   "field:reviewed": "I reviewed the source and confirmed it contains real customer CRM data, not illustrative financial balances",
+   "css:.modal-footer button:nth-of-type(2), .o_dialog footer button:nth-of-type(2)": "Import Reviewed CRM"
+  },
   "budget-cost-types-1": {
    "css:.o_group_header": "Al Qudra School Fit-out 12 records 12.000000 6,930,000.00 AED",
    "column:amount": "Budget",
@@ -243,6 +364,26 @@
    "field:reason": "Reason",
    "button:action_approve": "Approve budget revision",
    "button:action_reject": "Reject"
+  },
+  "business-audit-1": {
+   "css:.o_searchview_input": "Search...",
+   "column:event_label": "Event",
+   "column:actor_id": "By",
+   "row:0": "-"
+  },
+  "calendar-settings-1": {
+   "css:.o_setting_box": "Outlook Calendar Synchronize your calendar with Outlook",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
+  },
+  "calendars-1": {
+   "column:share_user_ids": "Shared with",
+   "column:calendar_default_privacy": "Visibility",
+   "new": "New"
+  },
+  "call-history-1": {
+   "column:start_dt": "Date",
+   "column:jakh_project_id": "Project",
+   "column:jakh_recording_expires_on": "Recordings deleted after"
   },
   "camps-1": {
    "column:bed_count": "Beds",
@@ -290,6 +431,14 @@
    "button:action_new_subcontract_variation": "New subcontract variation",
    "button:action_submit_to_client": "Submit to client"
   },
+  "channel-headings-1": {
+   "css:.o_list_table thead": "Name Channels"
+  },
+  "channels-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "#General A place to connect and exchange news with colleagues across the company. Leave",
+   "button:action_unfollow": "Leave",
+   "new": "New"
+  },
   "charge-labour-1": {
    "field:project_ids": "Projects",
    "field:date_to": "Time up to",
@@ -300,6 +449,10 @@
    "css:.o_searchview_input": "Search...",
    "column:account_type": "Type",
    "new": "New"
+  },
+  "cities-1": {
+   "column:name": "Name",
+   "column:state_id": "State"
   },
   "claims-1": {
    "column:awareness_date": "Aware since",
@@ -371,9 +524,24 @@
   },
   "clip-my-tasks": {},
   "clip-workshop-screen": {},
+  "commercial-dashboard-1": {
+   "css:.jakh-overview-kpi": "Certified revenue 67.49M AED View contributing records",
+   "css:.jakh-overview-comparison": "AT A GLANCE Project comparison Certified revenue Billed revenue Marina Gate Residences G+4 21.38M 18.14M Palm Crest Villas — 24 villas 18.84M 18.84M Harbour Logistics Warehouse 14.7M 14.7M Al Qudra School Fit-out 8.15M 8.15M Oasis Mall Retail Fit-out (completed) 4.43M 4.43M Crescent Tower - measured labour and handover support 0 0",
+   "css:.jakh-overview-detail": "THE DETAIL BEHIND THE FIGURES Everything in one place Project Certified revenue AED Billed revenue AED Actual cost AED Open records Marina Gate Residences G+4 21,379,227.49 18,142,650 13,775,667.01 Project overview Palm Crest Villas — 24 villas 18,835,765.94 18,835,765.94 14,059,312.26 Project overview Harbour Logistics Warehouse 14,699,682.63 14,699,682.63 11,850,202.3 Project overview Al Qudra School Fit-out 8,146,068.89 8,146,068.89 5,788,341.75 Project overview Oasis Mall Retail Fit-out (completed) 4,430,741.02 4,430,741.02 3,973,730.01 Project overview Crescent Tower - measured labour and handover support 0 0 275 Project overview Crescent Tower — 20-floor glazing walkthrough 0 0 8,000 Project overview Silver Palm Boundary Walls and Gates 0 0 1,856 Project overview Total 67,491,485.97 64,254,908.48 49,457,384.33"
+  },
   "commercial-home-1": {
    "css:.jakh-area-card .jakh-area-title": "Contracts & measured BOQ",
    "css:.jakh-area-card li button": "BOQ revisions"
+  },
+  "company-details-1": {
+   "row:0": "-",
+   "new": "New"
+  },
+  "company-details-2": {
+   "field:logo": "-",
+   "field:street": "Address",
+   "field:vat": "TRN",
+   "field:email": "Email"
   },
   "company-holidays-1": {
    "column:name": "Name",
@@ -391,6 +559,19 @@
    "field:reason": "Why it can be used",
    "field:condition": "Conditions",
    "field:evidence_ids": "Calculations and photos"
+  },
+  "contact-tags-1": {
+   "column:name": "Name",
+   "new": "New"
+  },
+  "contacts-1": {
+   "css:.o_searchview_input": "Search...",
+   "new": "New"
+  },
+  "contacts-2": {
+   "field:name": "-",
+   "field:vat": "TRN",
+   "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a": "Contacts"
   },
   "contract-admin-home-1": {
    "css:.jakh-area-card .jakh-area-title": "Requests for information (RFI)",
@@ -420,10 +601,33 @@
    "css:.o_notebook .nav-item:nth-child(2) button": "Resolution",
    "button:action_resolve": "Resolve"
   },
+  "cost-and-forecast-1": {
+   "field:project_id": "Project",
+   "field:as_of_date": "As of date",
+   "button:action_generate": "Generate CVR",
+   "field:total_cpi_display": "Project CPI",
+   "field:line_ids": "-",
+   "button:action_export_xlsx": "Export XLSX"
+  },
+  "cost-by-kind-1": {
+   "css:.o_pivot thead tr:nth-child(2) th:nth-child(1)": "Material",
+   "css:.o_pivot tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
+   "css:.o_pivot_buttons button, .o_cp_buttons button, .o_control_panel button.dropdown-toggle": "Actions menu"
+  },
   "cost-by-machine-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Generator 100 kVA/GN-024",
    "css:.o_pivot table tbody tr:nth-child(2) td": "3,150.00 AED",
    "view:list": "List"
+  },
+  "cost-by-supplier-1": {
+   "css:.o_pivot tbody tr:nth-child(2) th": "Amber Dune Building Materials",
+   "css:.o_pivot thead tr:nth-child(2) th:nth-child(1)": "Approved commitment",
+   "view:list": "List"
+  },
+  "cost-codes-1": {
+   "column:code": "Code",
+   "column:resource_type": "Resource Type",
+   "new": "New"
   },
   "cost-corrections-1": {
    "new": "New",
@@ -448,6 +652,18 @@
   "cost-forecasts-2": {
    "field:as_of_date": "As Of Date",
    "field:forecast_final_cost": "Forecast Final Cost"
+  },
+  "countries-1": {
+   "css:.o_searchview_input": "Search...",
+   "row:0": "-"
+  },
+  "countries-2": {
+   "field:phone_code": "Phone Prefix",
+   "css:.o_field_widget[name=state_ids]": "State Name State Code Ajman AJ Abu Dhabi AZ Dubai DU Fujairah FU Ras al-Khaimah RK Sharjah SH Umm al-Quwain UQ"
+  },
+  "country-groups-1": {
+   "column:name": "Name",
+   "row:0": "-"
   },
   "courses-1": {
    "column:name": "Name",
@@ -519,6 +735,35 @@
    "field:yield_pct": "Material used well (%)",
    "tab:plan": "Plan"
   },
+  "dashboard-headings-1": {
+   "column:name": "Name",
+   "row:0": "-"
+  },
+  "dashboard-links-1": {
+   "column:dashboard_id": "Dashboard",
+   "column:create_uid": "Created by",
+   "column:active": "Active"
+  },
+  "dashboard-setup-1": {
+   "column:group_ids": "Access Groups",
+   "column:is_published": "Published",
+   "button:action_open_dashboard": "View"
+  },
+  "data-centre-1": {
+   "css:.jakh-data-filters input": "Find a dataset",
+   "css:.jakh-data-grid button.btn-primary": "Prepare workbook",
+   "css:.jakh-data-grid summary, .jakh-data-grid details": "Workbook guide",
+   "css:.jakh-data-centre button.btn-secondary": "My imports & progress"
+  },
+  "delegations-1": {
+   "css:.o_list_table thead, .o_list_renderer thead": "Away Approves instead From To Status Note",
+   "new": "New"
+  },
+  "delegations-2": {
+   "field:delegate_id": "Approves instead",
+   "field:date_from": "From",
+   "field:note": "Note"
+  },
   "deliveries-1": {
    "column:partner_id": "Contact",
    "column:state": "Status",
@@ -553,6 +798,11 @@
    "column:idle_hours": "Idle hours",
    "column:idle_cause": "Why idle",
    "row:0": "-"
+  },
+  "disciplines-1": {
+   "column:code": "Code",
+   "column:name": "Name",
+   "new": "New"
   },
   "document-alert-days-1": {
    "column:days": "Days before expiry",
@@ -610,6 +860,10 @@
   "dropships-1": {
    "css:.o_searchview": "Dropships",
    "new": "New"
+  },
+  "earned-value-1": {
+   "css:.o_graph_renderer canvas": "",
+   "css:.o_searchview_input": "Search..."
   },
   "emiratisation-check-1": {
    "field:date": "On",
@@ -703,6 +957,12 @@
   },
   "estimating-home-1": {
    "css:.jakh-area-card .jakh-area-title": "Tender register"
+  },
+  "executive-dashboard-1": {
+   "css:.jakh-overview-kpi": "Revised Budget 79.47M AED View contributing records",
+   "css:.jakh-project-filter select": "All available projects Al Qudra School Fit-out Harbour Logistics Warehouse Internal Jumeirah Park Villa Renovation (direct award) Marina Gate Residences G+4 Oasis Mall Retail Fit-out (completed) Palm Crest Villas — 24 villas",
+   "css:.jakh-overview-comparison": "AT A GLANCE Project comparison Revised Budget Actual cost Marina Gate Residences G+4 26.65M 13.76M Palm Crest Villas — 24 villas 26.2M 14.06M Harbour Logistics Warehouse 16.1M 11.85M Al Qudra School Fit-out 6.93M 5.79M Oasis Mall Retail Fit-out (completed) 3.59M 3.97M",
+   "css:.jakh-overview-detail": "THE DETAIL BEHIND THE FIGURES Everything in one place Project Revised Budget AED Actual cost AED Forecast at completion AED Forecast margin AED Open records Marina Gate Residences G+4 26,650,000 13,763,859.01 26,117,000 6,702,835 Project overview Palm Crest Villas — 24 villas 26,201,000 14,059,312.26 25,678,280 6,471,666.4 Project overview Harbour Logistics Warehouse 16,100,000 11,850,202.3 17,227,000 2,658,390 Project overview Al Qudra School Fit-out 6,930,000 5,788,341.75 6,791,400 1,791,607 Project overview Oasis Mall Retail Fit-out (completed) 3,590,000 3,973,730.01 4,052,430 378,311 Project overview Internal 0 0 0 0 Project overview Jumeirah Park Villa Renovation (direct award) 0 0 0 0 Project overview Total 79,471,000 49,435,445.33 79,866,110 18,002,809.4"
   },
   "expense-analysis-1": {
    "css:.o_graph_renderer canvas, .o_graph_renderer, .o_view_nocontent": "Total Stacked",
@@ -803,6 +1063,19 @@
    "column:margin": "Margin",
    "column:margin_percent": "Margin (%)"
   },
+  "form-designer-1": {
+   "css:.jakh-designer select": "Tender studies Project contracts Purchase requests Owner certificates WBS and budgets Drawings and specifications Quality and HSE Sales orders Purchase orders Projects Opportunities Invoices and journal entries",
+   "css:.jakh-designer button.btn-primary": "Open design"
+  },
+  "form-designer-2": {
+   "css:.jd-palette button, .jd-palette li, .jd-palette [draggable]": "Text",
+   "css:.jd-actions > button:nth-of-type(1)": "Save draft",
+   "css:.jd-actions .btn-group button:nth-of-type(3)": "Preview with a record"
+  },
+  "form-drafts-1": {
+   "css:.o_list_table thead": "Implementor AI connection Target Model Expires At Status",
+   "new": "New"
+  },
   "fuel-issues-1": {
    "column:equipment_id": "Machine",
    "column:project_id": "Booked to",
@@ -812,6 +1085,12 @@
    "field:equipment_id": "Machine",
    "field:quantity": "Quantity",
    "button:action_jakh_issue": "Issue fuel"
+  },
+  "general-settings-1": {
+   "css:.o_searchview_input, .o_settings_container input, .o_control_panel input": "Search settings",
+   "css:.settings_tab .tab:nth-child(2), .settings_tab div:nth-child(2)": "General Settings",
+   "css:.o_setting_box": "Invite New Users Invite Pending Invitations: view-as.hr_second view-as.site_project_manager view-as.production_operator fictional.glazing.training-reviewer@example.invalid staff.quality_hse staff.planner staff.storekeeper staff.site_engineer staff.quantity_surveyor staff.project_manager 16 more",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
   },
   "goals-1": {
    "css:.o_searchview_input": "Search...",
@@ -827,6 +1106,21 @@
    "field:rejected_quantity": "Rejected",
    "button:action_complete": "Complete the check",
    "button:action_reject_all": "Reject everything"
+  },
+  "guide-1": {
+   "css:.jakh-doc-heading input": "Search topics, screens, tabs and field labels",
+   "css:.jakh-doc-area": "My work 20",
+   "css:.jakh-doc-related li:nth-child(1)": "Ask the consultant a question When a drawing or specification is not clear."
+  },
+  "health-check-1": {
+   "css:.o_control_panel button:has(span), .o_control_panel_main_buttons button, .o_cp_buttons button": "Start check",
+   "column:state": "Status",
+   "row:0": "-"
+  },
+  "health-check-2": {
+   "field:summary_text": "-",
+   "field:result_ids": "-",
+   "button:action_pdf": "PDF"
   },
   "health-insurance-1": {
    "column:date_end": "Cover until",
@@ -900,6 +1194,9 @@
   "incidents-2": {
    "button:action_start": "Accept / Start",
    "css:.o_notebook .nav-item:nth-child(2) button": "Resolution"
+  },
+  "industries-1": {
+   "column:name": "Name"
   },
   "inspection-plans-1": {
    "field:name": "Name",
@@ -1292,6 +1589,16 @@
    "field:certificate": "Certificate number",
    "field:certificate_ids": "Certificates"
   },
+  "meeting-reminders-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Notification - 15 Minutes",
+   "new": "New"
+  },
+  "meeting-tags-1": {
+   "column:name": "Event Tag"
+  },
+  "mention-roles-1": {
+   "css:.o_list_table thead": "Role Users"
+  },
   "meter-readings-1": {
    "column:equipment_id": "Equipment",
    "column:hours": "Hours on the meter",
@@ -1387,6 +1694,16 @@
    "column:item_ids.equipment_category_id": "Equipment category or type",
    "column:item_ids.charge_type": "Charge",
    "column:item_ids.preferred_source": "Preferred source"
+  },
+  "month-end-history-1": {
+   "column:period": "Period end",
+   "column:actual_movement": "Cost this period",
+   "column:forecast_movement": "Forecast change",
+   "css:.o_control_panel_main_buttons button, .o_cp_buttons button, .o_control_panel .btn-secondary": "Month-end pack"
+  },
+  "month-end-history-2": {
+   "field:actual": "Actual cost",
+   "field:forecast": "Forecast at completion"
   },
   "monthly-provisions-1": {
    "column:kind": "Provision",
@@ -1517,9 +1834,30 @@
    "column:start_date": "Start Date",
    "new": "New"
   },
+  "my-approvals-1": {
+   "css:.jakh-approvals-table tbody tr:nth-child(1) td:nth-child(2)": "EST/2026/00001",
+   "css:.jakh-approvals-table tbody .btn-primary": "Approve",
+   "css:.jakh-approvals-table tbody .btn-outline-secondary": "Return",
+   "css:.jakh-approvals-table tbody .btn-outline-danger": "Reject",
+   "css:.jakh-approvals-body button:nth-of-type(2)": "Submitted by me (0)"
+  },
   "my-attendance-1": {
    "css:.o_calendar_renderer": "Week 52 SUN 20 MON 21 TUE 22 WED 23 THU 24 FRI 25 SAT 26 12am 1am 2am 3am 4am 5am 6am 7am 8am 9am 10am 11am 12pm 1pm 2pm 3pm 4pm 5pm 6pm 7pm 8pm 9pm 10pm 11pm 07:05 AM A - 8h 04:05 PM Overtime Weekdays Daytime - 1h 3m 07:08 AM A - 8h 04:08 PM Overtime Weekdays Daytime - 1h 4m 07:11 AM A - 8h 04:11 PM Overtime Weekdays Daytime - 1h 5m 07:14 AM A - 8h 04:14 PM Overtime Weekdays Daytime - 1h 6m 07:17 AM A - 8h 04:17 PM Overtime Off-days - 1h 7m 07:00 AM A - 0h 08:00 AM Overtime Off-days - 9h 8m",
    "view:list": "List"
+  },
+  "my-calendar-1": {
+   "css:.o_calendar_renderer .fc-event, .o_calendar_renderer": "Week 53 SUN 27 Set Location MON 28 Set Location TUE 29 Set Location WED 30 Set Location THU 31 Set Location FRI 1 Set Location SAT 2 Set Location Approve a standard design 12am 1am 2am 3am 4am 5am 6am 7am 8am 9am 10am 11am 12pm 1pm 2pm 3pm 4pm 5pm 6pm 7pm 8pm 9pm 10pm 11pm",
+   "css:.o_calendar_filter_items": "Ahmed Raza",
+   "new": "New"
+  },
+  "my-calendar-2": {
+   "field:name": "Meeting Subject",
+   "field:partner_ids": "Attendees",
+   "css:.o_field_widget[name=start], .o_field_daterange": "1 Jan, 10:30 PM 11:30 PM",
+   "field:location": "Location"
+  },
+  "my-dashboard-1": {
+   "css:.o_view_nocontent_neutral_face": "Your personal dashboard is empty"
   },
   "my-days-off-1": {
    "css:.o_timeoff_card, .o_timeoff_container, .o_timeoff_dashboard": "30 Legal leave employee Validity 31/12/2027 New Request",
@@ -1566,9 +1904,20 @@
    "column:state": "Status",
    "row:0": "-"
   },
+  "my-reminders-1": {
+   "column:summary": "Summary",
+   "column:date_deadline": "Due Date",
+   "css:.o_data_row:first-child button:nth-of-type(1), .o_data_row:first-child .o_list_button button": "Reschedule",
+   "button:action_done": "Done"
+  },
   "my-sales-activities-1": {
    "css:.o_searchview_input": "Search...",
    "css:.o_control_panel .o_switch_view.o_activity": "Activity"
+  },
+  "my-scheduled-reports-1": {
+   "column:generated_at": "Generated At",
+   "column:report_type": "Report Type",
+   "row:0": "-"
   },
   "my-tasks-1": {
    "css:.o_kanban_group .o_kanban_header": "Inbox 12",
@@ -1587,6 +1936,11 @@
    "column:name": "Description",
    "column:unit_amount": "Time Spent"
   },
+  "my-to-dos-1": {
+   "css:.o_kanban_group:nth-child(1) .o_kanban_header": "Inbox 1",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Welcome Ahmed Raza!",
+   "new": "New"
+  },
   "my-training-1": {
    "column:course_id": "Course",
    "column:due_date": "Due Date",
@@ -1595,6 +1949,12 @@
   "my-training-2": {
    "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a": "Learning material",
    "field:state": "-"
+  },
+  "my-work-1": {
+   "css:.jakh-kpi": "Workers on site (latest diary day) 360 As of today",
+   "css:.jakh-role-tools button:nth-of-type(1), .jakh-role-tools button": "Month",
+   "css:.jakh-gauge": "42.3% Open actions overdue Target 10% · lower is better",
+   "css:.jakh-role-section-reminders .jakh-role-panel": "Reminders 4 Site diaries in preparation 0 Site receipts not yet sent to stores 8 Open snags and defects 11 Overdue quality and HSE actions 2 Resolved cases to verify and close 10 Documents waiting for review 1 Standard designs to approve 1 Units to accept as they are 1 Released batches waiting for site acceptance"
   },
   "non-conformance-1": {
    "field:name": "Name",
@@ -1617,6 +1977,10 @@
    "column:days_limit": "Days Limit",
    "button:action_confirm": "Confirm"
   },
+  "notification-choices-1": {
+   "css:.o-mail-DiscussNotificationSettings button:nth-of-type(1)": "All Messages",
+   "css:.o-mail-DiscussNotificationSettings button.o-selected": "Mentions Only"
+  },
   "offcuts-1": {
    "search:": "Search...",
    "css:.o_action_manager .o_view_controller .o_content": "Product Lot/Serial Number Location Length in stock Reserved Unit ​ ​ ​ ​"
@@ -1634,6 +1998,20 @@
    "field:variation_id": "Variation",
    "field:purchase_line_id": "Purchase Line",
    "button:action_submit": "Submit amendment"
+  },
+  "outside-inbox-1": {
+   "column:kind": "Kind",
+   "column:state": "Status",
+   "row:0": "-"
+  },
+  "outside-matches-1": {
+   "column:source_project_ref": "Source Project Ref",
+   "column:project_id": "Project",
+   "new": "New"
+  },
+  "outside-matches-2": {
+   "field:source_project_ref": "Source Project Ref",
+   "field:wbs_id": "WBS"
   },
   "overhead-allocation-1": {
    "field:description": "-",
@@ -1730,6 +2108,16 @@
    "view:pivot": "Pivot",
    "view:list": "List"
   },
+  "places-in-buildings-1": {
+   "column:kind": "Kind",
+   "column:parent_id": "Parent",
+   "css:.o_control_panel .btn-secondary": "Excel",
+   "new": "New"
+  },
+  "places-of-work-1": {
+   "column:name": "Work Location",
+   "column:address_id": "Work Address"
+  },
   "plan-submissions-1": {
    "field:subject": "-",
    "field:document_revision_id": "Document revision",
@@ -1751,6 +2139,10 @@
    "field:charge_ids": "-",
    "button:action_prepare_actual": "Prepare actual cost"
   },
+  "plant-dashboard-1": {
+   "css:.jakh-overview-kpi": "Worked hours 29 hours View contributing records",
+   "css:.jakh-overview-detail": "THE DETAIL BEHIND THE FIGURES Everything in one place Equipment Worked hours Idle hours Hours recorded Open records Generator 100 kVA/GN-024 29 3 32 Total 29 3 32"
+  },
   "plant-home-1": {
    "css:.jakh-area-card .jakh-area-title": "Register",
    "css:.jakh-area-card li button": "Equipment register and where-is"
@@ -1769,6 +2161,11 @@
   "poor-quality-cost-1": {
    "css:.o_graph_renderer canvas": "",
    "view:pivot": "Pivot",
+   "view:list": "List"
+  },
+  "portfolio-health-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost) .alert, .o_kanban_record:not(.o_kanban_ghost) [class*=attention], .o_kanban_record:nth-child(2)": "Harbour Logistics Warehouse Sandstone Contracting LLC · 30 Dec 2026 · AED Attention required Forecast is 1,127,000.00 AED above budget; CPI 1.00: less value earned than cost spent; SPI 0.82: behind the planned schedule Margin below original plan 1 open exceptions Revised budget 16,100,000.00 AED Actual cost 11,850,202.30 AED Forecast at completion 17,227,000.00 AED Forecast margin 2,658,390.00 AED Open project figures",
+   "css:.o_kanban_record:nth-child(1)": "Al Qudra School Fit-out Sandstone Contracting LLC · 30 Dec 2026 · AED Revised budget 6,930,000.00 AED Actual cost 5,788,341.75 AED Forecast at completion 6,791,400.00 AED Forecast margin 1,791,607.00 AED Open project figures",
    "view:list": "List"
   },
   "price-lists-1": {
@@ -1825,6 +2222,22 @@
    "field:invoice_state": "Invoice State",
    "button:action_open_window": "Open Margins"
   },
+  "productivity-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "Team discussions",
+   "css:.jakh-area-card li button": "Discuss"
+  },
+  "project-audit-1": {
+   "css:.o_searchview_input": "Search...",
+   "column:entry_type": "Entry Type",
+   "css:.o_data_row:first-child button": "Open source"
+  },
+  "project-cash-flow-1": {
+   "field:project_id": "Project",
+   "field:date_from": "From date",
+   "field:opening_cash": "Opening project cash position",
+   "button:action_generate": "Generate cash flow",
+   "field:line_ids": "-"
+  },
   "project-cash-forecasts-1": {
    "column:cash_direction": "Cash Direction",
    "column:expected_date": "Expected Date",
@@ -1836,6 +2249,11 @@
    "field:amount": "Amount",
    "field:source_reference": "Source Reference",
    "button:action_submit": "Submit forecast"
+  },
+  "project-control-dashboard-1": {
+   "css:.jakh-overview-kpi": "Revised budget 80.56M AED View contributing records",
+   "css:.jakh-project-filter select": "All available projects Al Qudra School Fit-out Crescent Tower - measured labour and handover support Crescent Tower — 20-floor glazing walkthrough Harbour Logistics Warehouse Marina Gate Residences G+4 Oasis Mall Retail Fit-out (completed) Palm Crest Villas — 24 villas Silver Palm Boundary Walls and Gates",
+   "css:.jakh-overview-detail": "THE DETAIL BEHIND THE FIGURES Everything in one place Project Revised budget AED Committed AED Actual cost AED Certified revenue AED Open records Marina Gate Residences G+4 26,650,000 6,400,538 13,775,667.01 21,379,227.49 Project overview Palm Crest Villas — 24 villas 26,201,000 6,541,582 14,059,312.26 18,835,765.94 Project overview Harbour Logistics Warehouse 16,100,000 4,441,170 11,850,202.3 14,699,682.63 Project overview Al Qudra School Fit-out 6,930,000 2,713,980 5,788,341.75 8,146,068.89 Project overview Oasis Mall Retail Fit-out (completed) 3,590,000 2,268,480 3,973,730.01 4,430,741.02 Project overview Crescent Tower — 20-floor glazing walkthrough 1,022,000 8,400 8,000 0 Project overview Silver Palm Boundary Walls and Gates 64,000 2,850 1,856 0 Project overview Crescent Tower - measured labour and handover support 1,150 0 275 0 Project overview Total 80,558,150 22,377,000 49,457,384.33 67,491,485.97"
   },
   "project-cost-check-1": {
    "column:kind": "Cost",
@@ -1971,6 +2389,15 @@
    "button:action_view_tasks": "View Tasks",
    "new": "New"
   },
+  "project-warnings-1": {
+   "column:metric": "Metric",
+   "column:observed_value": "Observed Value",
+   "button:action_open_report": "Control report"
+  },
+  "project-warnings-2": {
+   "field:occurrence_count": "Occurrence Count",
+   "css:.o_statusbar_buttons button:nth-of-type(1)": "Recheck and resolve if cleared"
+  },
   "projects-1": {
    "css:.o_kanban_record:not(.o_kanban_ghost)": "Crescent Tower - measured labour and handover support 1 Task",
    "css:.o_kanban_group .o_kanban_header": "To Do 4",
@@ -2051,6 +2478,11 @@
    "view:pivot": "Pivot",
    "view:list": "List"
   },
+  "quality-dashboard-1": {
+   "css:.jakh-overview-kpi:nth-child(3)": "Overdue actions 11 View contributing records",
+   "css:.jakh-project-filter select": "All available projects Al Qudra School Fit-out Crescent Tower — 20-floor glazing walkthrough Harbour Logistics Warehouse Marina Gate Residences G+4 Oasis Mall Retail Fit-out (completed) Palm Crest Villas — 24 villas Silver Palm Boundary Walls and Gates",
+   "css:.jakh-overview-detail": "THE DETAIL BEHIND THE FIGURES Everything in one place Action type Records Open records Inspection 108 Non-conformance 19 Risk Assessment 15 Snag / defect 12 Incident 4 Corrective Action 2 Permit to Work 2 Total 162"
+  },
   "questions-to-engineer-1": {
    "column:court": "Ball in court",
    "column:due_date": "Due Date",
@@ -2109,6 +2541,25 @@
    "field:date_from": "In force from",
    "save": "Save manually"
   },
+  "ready-answers-1": {
+   "column:source": "Shortcut",
+   "column:substitution": "Substitution",
+   "new": "New"
+  },
+  "ready-dashboards-1": {
+   "css:.o_spreadsheet_dashboard_search_panel li, .o_search_panel li, .o_spreadsheet_dashboard_search_panel": "SALES Sales Product FINANCE Invoicing LOGISTICS Warehouse Metrics SERVICES Project Timesheets CONSTRUCTION Procurement Executive portfolio Project control Procurement & stores Commercial & cash Quality & HSE Plant & equipment",
+   "css:.o-btn-date-filter": "Last 90 Days"
+  },
+  "ready-for-real-work-1": {
+   "column:name": "Name",
+   "column:state": "Status",
+   "row:0": "-"
+  },
+  "ready-for-real-work-2": {
+   "field:backup_restore_verified": "Timed database and filestore restore verified",
+   "field:evidence_attachment_ids": "Acceptance evidence",
+   "button:action_mark_ready": "Validate evidence"
+  },
   "receipts-1": {
    "column:partner_id": "Contact",
    "column:origin": "Source Document",
@@ -2126,6 +2577,21 @@
    "css:.o_searchview_input": "Search...",
    "column:kind": "What",
    "column:charge_state": "Charge status"
+  },
+  "recording-consents-1": {
+   "column:participant_name": "Name",
+   "column:decision": "Decision",
+   "column:notice_version_id": "Notice shown"
+  },
+  "recording-events-1": {
+   "column:create_date": "When",
+   "column:actor_id": "By",
+   "column:event_label": "Event"
+  },
+  "recording-notice-1": {
+   "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a": "English",
+   "css:.o_notebook .nav-item:nth-child(2) button, .o_notebook .nav-item:nth-child(2) a": "Arabic",
+   "field:state": "-"
   },
   "recovered-material-1": {
    "column:kind": "What happens",
@@ -2219,6 +2685,22 @@
    "column:product_max_qty": "Max",
    "column:qty_to_order": "To Order",
    "new": "New"
+  },
+  "report-builder-1": {
+   "css:.jd-builder input.form-control": "",
+   "css:.jd-canvas .jd-toolbar label:nth-of-type(2) select": "Tender studies Project contracts Purchase requests Owner certificates WBS and budgets Drawings and specifications Quality and HSE Sales orders Purchase orders Projects Opportunities Invoices and journal entries",
+   "css:.jd-builder input[type=checkbox]": "",
+   "css:.jd-builder .btn-outline-secondary": "Add filter"
+  },
+  "report-list-1": {
+   "css:.o_searchview_input": "Search...",
+   "css:.o_group_header .o_group_name": "Executive and portfolio 5 records",
+   "css:.o_search_panel_category_value:nth-child(2), .o_search_panel": "SUBJECT All Executive and portfolio 5 Project cost and forecast 14 Commercial 11 Cash and finance 5 Procurement 7 Stores 7 Plant, equipment and tools 15 Mobilisation and preliminaries 4 Subcontracts 5 Site, schedule, quality and HSE 14 People and labour 6 Tender and estimating 4 System and governance 10 STATUS Available 91 Not built yet 16"
+  },
+  "reports-home-1": {
+   "css:.jakh-hub-search input": "Search reports",
+   "css:.jakh-hub-topics button:nth-of-type(2)": "Executive and portfolio3",
+   "css:.jakh-hub-open": "Open Executive portfolio"
   },
   "requisition-analysis-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
@@ -2437,6 +2919,17 @@
    "button:action_accept": "Accept progress",
    "button:action_reject": "Reject"
   },
+  "scheduled-reports-1": {
+   "column:report_type": "Report Type",
+   "column:owner_id": "Owner",
+   "column:next_run_on": "Next Run On",
+   "new": "New"
+  },
+  "scheduled-reports-2": {
+   "field:frequency": "Frequency",
+   "button:action_run_now": "Run now",
+   "button:action_pause": "Pause"
+  },
   "school-levels-1": {
    "column:name": "Degree Name",
    "new": "New"
@@ -2452,9 +2945,22 @@
    "field:charge": "Cost borne by",
    "button:action_open_recovery": "Recovered material"
   },
+  "screen-builder-1": {
+   "css:.jd-new-screen": "New screen name",
+   "css:.jd-create-screen": "Create screen"
+  },
   "services-material-1": {
    "css:.o_searchview_facet": "My",
    "new": "New"
+  },
+  "set-up-workbook-1": {
+   "column:name": "Name",
+   "column:state": "Status",
+   "new": "New"
+  },
+  "set-up-workbook-2": {
+   "button:action_download_template": "Download Excel template",
+   "field:upload": "Filled workbook"
   },
   "shared-stock-1": {
    "column:release_id": "Batch that needs it",
@@ -2490,6 +2996,16 @@
    "field:manpower_line_ids": "-",
    "button:action_approve": "Approve",
    "button:action_return": "Return for correction"
+  },
+  "site-notes-1": {
+   "css:.jakh-site-notes select": "Choose the project Al Qudra School Fit-out Construction package — controlled delivery template Crescent Tower - measured labour and handover support Crescent Tower — 20-floor glazing walkthrough Harbour Logistics Warehouse Internal Jumeirah Park Villa Renovation (direct award) Marina Gate Residences G+4 Oasis Mall Retail Fit-out (completed) Palm Crest Villas — 24 villas Silver Palm Boundary Walls and Gates",
+   "css:.jakh-site-record": "Hold to record",
+   "css:.jakh-site-notes textarea": "",
+   "css:.jakh-site-notes button.ms-auto": "Save typed note"
+  },
+  "site-overhead-recovery-1": {
+   "css:.o_pivot thead tr:nth-child(2) th:nth-child(1)": "Fixed charge",
+   "css:.o_pivot tbody tr:nth-child(2) th": "Crescent Tower - measured labour and handover support"
   },
   "site-quality-home-1": {
    "css:.jakh-area-card .jakh-area-title": "Site diaries",
@@ -2538,6 +3054,11 @@
    "field:photo_after_ids": "Photos after the fix",
    "button:action_resolve": "Mark fixed"
   },
+  "sound-and-picture-1": {
+   "css:.o-mail-DeviceSelect-button": "Click to Activate",
+   "css:.o-mail-DiscussCallSettingsClientAction .o-mail-Tabs-content button:not(.dropdown-toggle)": "Test",
+   "css:.o-mail-TabHeader:nth-of-type(2)": "Video"
+  },
   "specifications-1": {
    "field:name": "Name",
    "field:code": "Code",
@@ -2560,6 +3081,10 @@
    "field:jakh_maximum": "Fill the stock up to",
    "tab:components": "Components",
    "tab:operations": "Operations"
+  },
+  "states-1": {
+   "css:.o_searchview_input": "Search...",
+   "column:country_id": "Country"
   },
   "stock-by-location-1": {
    "column:location_id": "Location",
@@ -2654,6 +3179,11 @@
    "column:date_start": "Start",
    "row:0": "-"
   },
+  "stores-dashboard-1": {
+   "css:.jakh-overview-kpi": "Stock lines 63 View contributing records",
+   "css:.jakh-overview-comparison": "AT A GLANCE Stock lines by location Stock lines JSD/Stock 17 JSD/Receiving inspection 11 Production 11 Inventory adjustment 5 JSD/Quarantine 5 Project consumption 4",
+   "css:.jakh-overview-detail input": "Find in this overview"
+  },
   "stores-home-1": {
    "css:.jakh-area-card .jakh-area-title": "Goods waiting for a check",
    "css:.jakh-area-card li button": "Overview"
@@ -2664,6 +3194,9 @@
    "column:strength": "Strength (MPa)",
    "column:reference": "Laboratory report",
    "button:action_record": "Record"
+  },
+  "studio-home-1": {
+   "css:.jd-home button.btn-primary": "Open Form designer"
   },
   "study-versions-1": {
    "column:number": "Number",
@@ -2805,6 +3338,15 @@
    "css:.o_kanban_record:not(.o_kanban_ghost)": "Good candidates for the next project Layla Hassan Sandstone Contracting LLC New Talent 0 Talents",
    "new": "New"
   },
+  "talk-settings-1": {
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
+  },
+  "talks-1": {
+   "css:.o-mail-MessagingMenu-searchRow button.btn-primary": "Chat",
+   "css:.o-mail-MessagingMenu-tabContent .o-mail-MessagingMenuItem, .o-mail-MessagingMenu-tabContent": "Turn on notifications Enable Stay tuned! Enable push notifications to never miss a message. JAKH Assistant 8:04 PM Hello 👋 JAKH ERP messaging helps employees collaborate efficiently. I'm here to help you explore its features. Go ahead - Try sending me an emoji 😊",
+   "css:.o-mail-MessagingMenu-navbar button:nth-of-type(2)": "Channels 1",
+   "css:.o-mail-MessagingMenu-navbar button:nth-of-type(4)": "Notifications"
+  },
   "task-activity-plans-1": {
    "field:name": "Plan Name",
    "column:template_ids.summary": "Summary",
@@ -2872,6 +3414,11 @@
    "css:.o_searchview_input": "Search...",
    "column:survey_id": "Survey",
    "row:0": "-"
+  },
+  "things-to-correct-1": {
+   "css:.o_search_panel_category_value:nth-child(2), .o_search_panel": "EXCEPTION All Budget not broken down by cost type 3 Advance payment guarantee that names no advance 5 Site diary plant not linked to a booked machine 84 Fabricated units: journals behind stock value 2 Fabricated units: losses waiting for Finance 1",
+   "column:kind": "Exception",
+   "button:action_open_record": "Open"
   },
   "time-kinds-1": {
    "css:.o_searchview_input": "Search...",
@@ -2951,10 +3498,31 @@
   "trial-reviews-1": {
    "css:.o_list_table thead": "Name Work Phone Department Job Manager"
   },
+  "unbilled-certificates-1": {
+   "field:project_id": "Project",
+   "field:as_of_date": "As Of Date",
+   "button:action_generate": "Generate report"
+  },
   "units-1": {
    "column:relative_factor": "Contains",
    "column:relative_uom_id": "Reference Unit",
    "new": "New"
+  },
+  "user-details-1": {
+   "css:.o_searchview_input": "Search...",
+   "column:login": "Login",
+   "row:0": "-"
+  },
+  "user-details-2": {
+   "css:.o_statusbar_buttons button:nth-of-type(1)": "Manage JAKH Access",
+   "css:.o_notebook .nav-item:nth-child(2) button, .o_notebook .nav-item:nth-child(2) a": "Preferences",
+   "css:.o_notebook .nav-item:nth-child(4) button, .o_notebook .nav-item:nth-child(4) a": "Security"
+  },
+  "users-and-access-1": {
+   "css:.o_searchview_input": "Search...",
+   "column:jakh_designation": "Designation",
+   "column:jakh_access_preset_id": "Access preset",
+   "column:jakh_project_scope": "Project access"
   },
   "utilisation-report-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Power, air and lighting",
@@ -2977,6 +3545,11 @@
   "variations-3": {
    "field:amount": "Amount",
    "button:action_approve": "Approve commercial impact"
+  },
+  "vat-by-box-1": {
+   "css:.o_pivot tbody tr:nth-child(3) th": "b. Dubai",
+   "css:.o_pivot thead tr:nth-child(2) th:nth-child(1)": "2025-10 to 2025-12",
+   "view:list": "List"
   },
   "vehicle-contract-types-1": {
    "column:name": "Name",
@@ -3089,6 +3662,17 @@
    "field:reception_steps": "-",
    "field:delivery_steps": "-"
   },
+  "warning-rules-1": {
+   "column:metric": "Metric",
+   "column:threshold": "Threshold",
+   "column:owner_id": "Owner",
+   "new": "New"
+  },
+  "warning-rules-2": {
+   "field:comparison": "Comparison",
+   "field:escalation_days": "Escalation Days",
+   "button:action_evaluate": "Evaluate now"
+  },
   "waste-transfers-1": {
    "new": "New",
    "column:state": "Stage",
@@ -3136,6 +3720,11 @@
    "field:quantity": "Quantity",
    "field:reason": "Reason",
    "button:action_submit": "Submit correction"
+  },
+  "work-in-progress-1": {
+   "column:percent_complete": "Complete (cost to cost, %)",
+   "column:earned_revenue": "Revenue earned",
+   "column:over_billing": "Over-billing"
   },
   "work-inspections-1": {
    "field:name": "Name",
@@ -3241,6 +3830,11 @@
   }
  },
  "ar": {
+  "accepted-risks-1": {
+   "column:check_code": "الفحص",
+   "column:accepted_by_id": "قبِله",
+   "column:date_until": "مقبول حتى"
+  },
   "accepted-work-1": {
    "field:purchase_line_id": "بند أمر الشراء",
    "field:service_date": "تاريخ الخدمة",
@@ -3261,6 +3855,15 @@
    "css:.o_pivot table tbody tr:nth-child(2) th": "Apex Facade Systems",
    "css:.o_pivot table tbody tr:nth-child(2) td": "",
    "view:graph": "الرسم البياني"
+  },
+  "access-presets-1": {
+   "column:name": "الاسم",
+   "column:finance_scope": "نطاق المستندات المالية",
+   "column:version": "الإصدار"
+  },
+  "access-presets-2": {
+   "field:scope_default": "نطاق المشاريع الافتراضي",
+   "field:group_ids": "-"
   },
   "activity-plans-1": {
    "column:name": "الاسم",
@@ -3286,12 +3889,35 @@
    "field:amount": "المبلغ",
    "button:action_submit": "التحقق من البيانات"
   },
+  "add-a-user-1": {
+   "field:name": "الاسم الكامل",
+   "field:login": "اسم الدخول",
+   "field:designation": "المسمى الوظيفي",
+   "field:preset_id": "قالب الصلاحيات",
+   "field:project_scope": "الوصول إلى المشاريع",
+   "field:project_ids": "المشاريع المسندة",
+   "button:action_preview": "مراجعة الصلاحيات الفعلية"
+  },
+  "administration-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "الاعتمادات",
+   "css:.jakh-area-card li button": "قواعد الاعتماد"
+  },
   "advance-recovery-1": {
    "column:recovered": "المسترد",
    "column:outstanding": "غير المسترد بعد",
    "column:guarantee_amount": "تغطية الضمان",
    "column:reducible_by": "يمكن تخفيض الضمان بمقدار",
    "column:status": "الحالة"
+  },
+  "ai-connections-1": {
+   "column:user_id": "المستخدم",
+   "column:access": "الوصول",
+   "css:.o_facet_remove": "إزالة"
+  },
+  "ai-reviews-1": {
+   "column:origin_user_id": "الشخص",
+   "column:estimated_cost": "التكلفة التقديرية (دولار أمريكي)",
+   "view:pivot": "محور"
   },
   "all-inspections-1": {
    "css:.o_searchview_input": "بحث...",
@@ -3353,6 +3979,23 @@
    "field:recruiter_id": "موظِّف",
    "button:archive_applicant": "رفض"
   },
+  "approval-history-1": {
+   "column:name": "الاسم",
+   "column:step_id": "الخطوة الحالية",
+   "column:state": "الحالة",
+   "row:0": "-"
+  },
+  "approval-rules-1": {
+   "column:document_model": "المستند",
+   "column:amount_min": "من مبلغ",
+   "column:step_ids": "الخطوات",
+   "new": "جديد"
+  },
+  "approval-rules-2": {
+   "field:document_model": "المستند",
+   "field:amount_min": "من مبلغ",
+   "field:step_ids": "-"
+  },
   "assessments-1": {
    "css:.o_kanban_record:not(.o_kanban_ghost)": "Glazing traceability — fictional induction assessment Fictional glazing training reviewer - ديسمبر ٢٠٢٦ 1 الأسئلة 0س متوسط المدة 1 Registered 1 Completed 100 % نجح اختبار Results بدء الجلسة المباشرة",
    "new": "جديد"
@@ -3362,6 +4005,50 @@
    "field:question_and_page_ids": "-",
    "css:.o_statusbar_buttons button:nth-of-type(1)": "مشاركة",
    "css:.o_statusbar_buttons button:nth-of-type(4)": "اختبار"
+  },
+  "assistant-answers-1": {
+   "column:question_text": "السؤال",
+   "column:audit_status": "التدقيق",
+   "column:audit_note": "ما الخطأ"
+  },
+  "assistant-approvals-1": {
+   "css:.o_facet_remove": "إزالة",
+   "css:.o_list_table thead": "تاريخ السؤال النوع السجل الملخص طلبه المعتمِد الحالة"
+  },
+  "assistant-jobs-1": {
+   "css:.jakh-jobs button.btn-primary": "مهمة جديدة"
+  },
+  "assistant-knows-1": {
+   "css:.o_list_table thead": "النص النطاق يخص المصدر أكدها الحالة",
+   "new": "جديد"
+  },
+  "assistant-log-1": {
+   "column:user_id": "نيابةً عن",
+   "column:tool": "الأداة",
+   "column:proposal_id": "المقترح"
+  },
+  "assistant-may-do-1": {
+   "column:action": "الإجراء",
+   "column:setting": "الإعداد",
+   "column:locked": "مقفل"
+  },
+  "assistant-may-read-1": {
+   "column:source": "المصدر",
+   "css:.o_data_row:nth-child(5) .o_field_boolean_toggle, .o_data_row:nth-child(5) .o_boolean_toggle": "​"
+  },
+  "assistant-nights-1": {
+   "column:events_count": "الأحداث المقروءة",
+   "column:findings_count": "التنبيهات",
+   "column:stop_code": "سبب التوقف"
+  },
+  "assistant-versions-1": {
+   "column:type": "النوع",
+   "column:evaluated_at": "تاريخ التقييم",
+   "column:budget_usd": "الميزانية (دولار)"
+  },
+  "assistant-watches-1": {
+   "css:.jakh-watches textarea": "أبلغني عندما ينخفض هامش الربح المتوقع لمشروع عن 8%",
+   "css:.jakh-watches button.btn-secondary": "تحقّق"
   },
   "attendance-kiosk-1": {
    "css:.o_hr_attendance_kiosk": "قم بمسح شارتك تثبيت",
@@ -3411,6 +4098,12 @@
    "column:author_id": "الكاتب",
    "column:body": "الوصف"
   },
+  "automation-builder-1": {
+   "css:.jd-builder input.form-control": "",
+   "css:.jd-builder h3:nth-of-type(1), .jd-builder h3": "1. متى",
+   "css:.jd-builder .btn-outline-secondary": "إضافة شرط",
+   "css:.jd-builder .btn-primary": "حفظ كمسودة"
+  },
   "badges-1": {
    "css:.o_kanban_record:not(.o_kanban_ghost)": "عمل رائع0/∞ 0 منح، 0 هذا الشهر قمت بعمل مذهل. منح",
    "new": "جديد"
@@ -3438,6 +4131,16 @@
    "field:scheduled_date": "التاريخ المجدول",
    "tab:page_transfers": "التحويلات",
    "button:action_confirm": "تأكيد"
+  },
+  "books-against-projects-1": {
+   "css:.o_facet_remove": "إزالة",
+   "css:.o_list_table thead": "الشهر المشروع المرحّل إلى حساب المشروع التكلفة الفعلية في رقابة المشروع العمالة المحمّلة من الجداول الزمنية الفرق الحالة"
+  },
+  "boq-cost-report-1": {
+   "field:project_id": "المشروع",
+   "field:as_of_date": "حتى تاريخ",
+   "field:location_id": "الموقع",
+   "button:action_generate": "إنشاء التقرير"
   },
   "boq-estimates-1": {
    "column:title": "العنوان",
@@ -3468,6 +4171,13 @@
    "field:line_ids": "-",
    "button:action_submit": "تقديم مراجعة جدول الكميات"
   },
+  "bring-in-opportunities-1": {
+   "field:source_system": "النظام المصدر",
+   "field:upload": "رفع الملف",
+   "css:.modal-footer button:nth-of-type(1), .o_dialog footer button:nth-of-type(1)": "تحقق ومعاينة",
+   "field:reviewed": "راجعت المصدر وأؤكد أنه يحتوي على بيانات حقيقية لعلاقات العملاء، وليس أرصدة مالية توضيحية",
+   "css:.modal-footer button:nth-of-type(2), .o_dialog footer button:nth-of-type(2)": "استيراد بيانات علاقات العملاء المراجَعة"
+  },
   "budget-cost-types-1": {
    "css:.o_group_header": "Al Qudra School Fit-out 12 records 12.000000 6,930,000.00 AED",
    "column:amount": "الموازنة",
@@ -3484,6 +4194,26 @@
    "field:reason": "السبب",
    "button:action_approve": "اعتماد تعديل الميزانية",
    "button:action_reject": "رفض"
+  },
+  "business-audit-1": {
+   "css:.o_searchview_input": "بحث...",
+   "column:event_label": "الحدث",
+   "column:actor_id": "بواسطة",
+   "row:0": "-"
+  },
+  "calendar-settings-1": {
+   "css:.o_setting_box": "تقويم Outlook مزامنة تقويمك مع Outlook",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
+  },
+  "calendars-1": {
+   "column:share_user_ids": "Shared with",
+   "column:calendar_default_privacy": "الظهور",
+   "new": "جديد"
+  },
+  "call-history-1": {
+   "column:start_dt": "التاريخ",
+   "column:jakh_project_id": "المشروع",
+   "column:jakh_recording_expires_on": "تُحذف التسجيلات بعد"
   },
   "camps-1": {
    "column:bed_count": "الأسرّة",
@@ -3531,6 +4261,14 @@
    "button:action_new_subcontract_variation": "تغيير مقاول باطن جديد",
    "button:action_submit_to_client": "تقديم للعميل"
   },
+  "channel-headings-1": {
+   "css:.o_list_table thead": "الاسم القنوات"
+  },
+  "channels-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "#General A place to connect and exchange news with colleagues across the company. Leave",
+   "button:action_unfollow": "Leave",
+   "new": "جديد"
+  },
   "charge-labour-1": {
    "field:project_ids": "المشاريع",
    "field:date_to": "الوقت حتى",
@@ -3541,6 +4279,10 @@
    "css:.o_searchview_input": "بحث...",
    "column:account_type": "النوع",
    "new": "جديد"
+  },
+  "cities-1": {
+   "column:name": "الاسم",
+   "column:state_id": "الولاية"
   },
   "claims-1": {
    "column:awareness_date": "العلم منذ",
@@ -3612,9 +4354,24 @@
   },
   "clip-my-tasks": {},
   "clip-workshop-screen": {},
+  "commercial-dashboard-1": {
+   "css:.jakh-overview-kpi": "الإيراد المستخلص 67.49 مليون AED عرض السجلات المكوّنة للمؤشر",
+   "css:.jakh-overview-comparison": "نظرة سريعة مقارنة المشاريع الإيراد المستخلص الإيراد المفوتر Marina Gate Residences G+4 21.38 مليون 18.14 مليون Palm Crest Villas — 24 villas 18.84 مليون 18.84 مليون Harbour Logistics Warehouse 14.7 مليون 14.7 مليون Al Qudra School Fit-out 8.15 مليون 8.15 مليون Oasis Mall Retail Fit-out (completed) 4.43 مليون 4.43 مليون Crescent Tower - measured labour and handover support 0 0",
+   "css:.jakh-overview-detail": "التفاصيل وراء الأرقام كل التفاصيل في مكان واحد المشروع الإيراد المستخلص AED الإيراد المفوتر AED التكلفة الفعلية AED فتح السجلات Marina Gate Residences G+4 21,379,227.49 18,142,650 13,775,667.01 نظرة عامة على المشروع Palm Crest Villas — 24 villas 18,835,765.94 18,835,765.94 14,059,312.26 نظرة عامة على المشروع Harbour Logistics Warehouse 14,699,682.63 14,699,682.63 11,850,202.3 نظرة عامة على المشروع Al Qudra School Fit-out 8,146,068.89 8,146,068.89 5,788,341.75 نظرة عامة على المشروع Oasis Mall Retail Fit-out (completed) 4,430,741.02 4,430,741.02 3,973,730.01 نظرة عامة على المشروع Crescent Tower - measured labour and handover support 0 0 275 نظرة عامة على المشروع Crescent Tower — 20-floor glazing walkthrough 0 0 8,000 نظرة عامة على المشروع Silver Palm Boundary Walls and Gates 0 0 1,856 نظرة عامة على المشروع الإجمالي 67,491,485.97 64,254,908.48 49,457,384.33"
+  },
   "commercial-home-1": {
    "css:.jakh-area-card .jakh-area-title": "العقود وجداول الكميات المقاسة",
    "css:.jakh-area-card li button": "إصدارات جدول الكميات"
+  },
+  "company-details-1": {
+   "row:0": "-",
+   "new": "جديد"
+  },
+  "company-details-2": {
+   "field:logo": "-",
+   "field:street": "العنوان",
+   "field:vat": "الرقم الضريبي",
+   "field:email": "البريد الإلكتروني"
   },
   "company-holidays-1": {
    "column:name": "الاسم",
@@ -3632,6 +4389,19 @@
    "field:reason": "سبب إمكانية استخدامها",
    "field:condition": "الشروط",
    "field:evidence_ids": "الحسابات والصور"
+  },
+  "contact-tags-1": {
+   "column:name": "الاسم",
+   "new": "جديد"
+  },
+  "contacts-1": {
+   "css:.o_searchview_input": "بحث...",
+   "new": "جديد"
+  },
+  "contacts-2": {
+   "field:name": "-",
+   "field:vat": "الرقم الضريبي",
+   "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a": "جهات الاتصال"
   },
   "contract-admin-home-1": {
    "css:.jakh-area-card .jakh-area-title": "طلبات الاستفسار (RFI)",
@@ -3661,10 +4431,33 @@
    "css:.o_notebook .nav-item:nth-child(2) button": "المعالجة",
    "button:action_resolve": "إتمام المعالجة"
   },
+  "cost-and-forecast-1": {
+   "field:project_id": "المشروع",
+   "field:as_of_date": "حتى تاريخ",
+   "button:action_generate": "إنشاء تقرير القيمة والتكلفة",
+   "field:total_cpi_display": "مؤشر أداء التكلفة للمشروع",
+   "field:line_ids": "-",
+   "button:action_export_xlsx": "تصدير XLSX"
+  },
+  "cost-by-kind-1": {
+   "css:.o_pivot thead tr:nth-child(2) th:nth-child(1)": "مواد",
+   "css:.o_pivot tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
+   "css:.o_pivot_buttons button, .o_cp_buttons button, .o_control_panel button.dropdown-toggle": "قائمة الإجراءات"
+  },
   "cost-by-machine-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Generator 100 kVA/GN-024",
    "css:.o_pivot table tbody tr:nth-child(2) td": "3,150.00 AED",
    "view:list": "القائمة"
+  },
+  "cost-by-supplier-1": {
+   "css:.o_pivot tbody tr:nth-child(2) th": "Amber Dune Building Materials",
+   "css:.o_pivot thead tr:nth-child(2) th:nth-child(1)": "الالتزام المعتمد",
+   "view:list": "القائمة"
+  },
+  "cost-codes-1": {
+   "column:code": "رمز",
+   "column:resource_type": "نوع المورد",
+   "new": "جديد"
   },
   "cost-corrections-1": {
    "new": "جديد",
@@ -3689,6 +4482,18 @@
   "cost-forecasts-2": {
    "field:as_of_date": "حتى تاريخ",
    "field:forecast_final_cost": "التكلفة النهائية المتوقعة"
+  },
+  "countries-1": {
+   "css:.o_searchview_input": "بحث...",
+   "row:0": "-"
+  },
+  "countries-2": {
+   "field:phone_code": "رمز اتصال الدولة",
+   "css:.o_field_widget[name=state_ids]": "اسم الولاية رمز الولاية Ajman AJ Abu Dhabi AZ Dubai DU Fujairah FU Ras al-Khaimah RK Sharjah SH Umm al-Quwain UQ"
+  },
+  "country-groups-1": {
+   "column:name": "الاسم",
+   "row:0": "-"
   },
   "courses-1": {
    "column:name": "الاسم",
@@ -3760,6 +4565,35 @@
    "field:yield_pct": "المواد المستغلة (%)",
    "tab:plan": "الخطة"
   },
+  "dashboard-headings-1": {
+   "column:name": "الاسم",
+   "row:0": "-"
+  },
+  "dashboard-links-1": {
+   "column:dashboard_id": "لوحة البيانات",
+   "column:create_uid": "أنشئ بواسطة",
+   "column:active": "نشط"
+  },
+  "dashboard-setup-1": {
+   "column:group_ids": "Access Groups",
+   "column:is_published": "Published",
+   "button:action_open_dashboard": "عرض"
+  },
+  "data-centre-1": {
+   "css:.jakh-data-filters input": "البحث عن مجموعة بيانات",
+   "css:.jakh-data-grid button.btn-primary": "إعداد الملف",
+   "css:.jakh-data-grid summary, .jakh-data-grid details": "دليل الملف",
+   "css:.jakh-data-centre button.btn-secondary": "عملياتي والتقدم"
+  },
+  "delegations-1": {
+   "css:.o_list_table thead, .o_list_renderer thead": "الغائب يعتمد بدلاً منه من إلى الحالة الملاحظات",
+   "new": "جديد"
+  },
+  "delegations-2": {
+   "field:delegate_id": "يعتمد بدلاً منه",
+   "field:date_from": "من",
+   "field:note": "الملاحظات"
+  },
   "deliveries-1": {
    "column:partner_id": "جهة الاتصال",
    "column:state": "الحالة",
@@ -3794,6 +4628,11 @@
    "column:idle_hours": "ساعات التوقف",
    "column:idle_cause": "سبب التوقف",
    "row:0": "-"
+  },
+  "disciplines-1": {
+   "column:code": "رمز",
+   "column:name": "الاسم",
+   "new": "جديد"
   },
   "document-alert-days-1": {
    "column:days": "الأيام قبل الانتهاء",
@@ -3851,6 +4690,10 @@
   "dropships-1": {
    "css:.o_searchview": "إحالة الشحن",
    "new": "جديد"
+  },
+  "earned-value-1": {
+   "css:.o_graph_renderer canvas": "",
+   "css:.o_searchview_input": "بحث..."
   },
   "emiratisation-check-1": {
    "field:date": "في تاريخ",
@@ -3944,6 +4787,12 @@
   },
   "estimating-home-1": {
    "css:.jakh-area-card .jakh-area-title": "سجل المناقصات"
+  },
+  "executive-dashboard-1": {
+   "css:.jakh-overview-kpi": "الميزانية المعدلة 79.47 مليون AED عرض السجلات المكوّنة للمؤشر",
+   "css:.jakh-project-filter select": "جميع المشاريع المتاحة Al Qudra School Fit-out Harbour Logistics Warehouse Internal Jumeirah Park Villa Renovation (direct award) Marina Gate Residences G+4 Oasis Mall Retail Fit-out (completed) Palm Crest Villas — 24 villas",
+   "css:.jakh-overview-comparison": "نظرة سريعة مقارنة المشاريع الميزانية المعدلة التكلفة الفعلية Marina Gate Residences G+4 26.65 مليون 13.76 مليون Palm Crest Villas — 24 villas 26.2 مليون 14.06 مليون Harbour Logistics Warehouse 16.1 مليون 11.85 مليون Al Qudra School Fit-out 6.93 مليون 5.79 مليون Oasis Mall Retail Fit-out (completed) 3.59 مليون 3.97 مليون",
+   "css:.jakh-overview-detail": "التفاصيل وراء الأرقام كل التفاصيل في مكان واحد المشروع الميزانية المعدلة AED التكلفة الفعلية AED التكلفة المتوقعة عند الإنجاز AED الهامش المتوقع AED فتح السجلات Marina Gate Residences G+4 26,650,000 13,763,859.01 26,117,000 6,702,835 نظرة عامة على المشروع Palm Crest Villas — 24 villas 26,201,000 14,059,312.26 25,678,280 6,471,666.4 نظرة عامة على المشروع Harbour Logistics Warehouse 16,100,000 11,850,202.3 17,227,000 2,658,390 نظرة عامة على المشروع Al Qudra School Fit-out 6,930,000 5,788,341.75 6,791,400 1,791,607 نظرة عامة على المشروع Oasis Mall Retail Fit-out (completed) 3,590,000 3,973,730.01 4,052,430 378,311 نظرة عامة على المشروع Internal 0 0 0 0 نظرة عامة على المشروع Jumeirah Park Villa Renovation (direct award) 0 0 0 0 نظرة عامة على المشروع الإجمالي 79,471,000 49,435,445.33 79,866,110 18,002,809.4"
   },
   "expense-analysis-1": {
    "css:.o_graph_renderer canvas, .o_graph_renderer, .o_view_nocontent": "الإجمالي مكدسة",
@@ -4044,6 +4893,19 @@
    "column:margin": "الهامش",
    "column:margin_percent": "الهامش (%)"
   },
+  "form-designer-1": {
+   "css:.jakh-designer select": "دراسات المناقصات عقود المشاريع طلبات الشراء مستخلصات المالك هيكل تجزئة العمل والموازنات الرسومات والمواصفات الجودة والصحة والسلامة والبيئة أوامر البيع أوامر الشراء المشاريع الفرص الفواتير والقيود اليومية",
+   "css:.jakh-designer button.btn-primary": "فتح التصميم"
+  },
+  "form-designer-2": {
+   "css:.jd-palette button, .jd-palette li, .jd-palette [draggable]": "النص",
+   "css:.jd-actions > button:nth-of-type(1)": "حفظ المسودة",
+   "css:.jd-actions .btn-group button:nth-of-type(3)": "معاينة على سجل"
+  },
+  "form-drafts-1": {
+   "css:.o_list_table thead": "المنفّذ اتصال ذكاء اصطناعي النموذج المستهدف ينتهي في الحالة",
+   "new": "جديد"
+  },
   "fuel-issues-1": {
    "column:equipment_id": "الآلة",
    "column:project_id": "محجوزة لمشروع",
@@ -4053,6 +4915,12 @@
    "field:equipment_id": "الآلة",
    "field:quantity": "الكمية",
    "button:action_jakh_issue": "صرف الوقود"
+  },
+  "general-settings-1": {
+   "css:.o_searchview_input, .o_settings_container input, .o_control_panel input": "ابحث في الإعدادات",
+   "css:.settings_tab .tab:nth-child(2), .settings_tab div:nth-child(2)": "الإعدادات العامة",
+   "css:.o_setting_box": "دعوة مستخدمين جدد دعوة الدعوات المعلقة view-as.hr_second view-as.site_project_manager view-as.production_operator fictional.glazing.training-reviewer@example.invalid staff.quality_hse staff.planner staff.storekeeper staff.site_engineer staff.quantity_surveyor staff.project_manager 16 المزيد",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
   },
   "goals-1": {
    "css:.o_searchview_input": "بحث...",
@@ -4068,6 +4936,21 @@
    "field:rejected_quantity": "مرفوض",
    "button:action_complete": "إكمال الفحص",
    "button:action_reject_all": "رفض الكل"
+  },
+  "guide-1": {
+   "css:.jakh-doc-heading input": "ابحث في الموضوعات والشاشات والتبويبات والحقول",
+   "css:.jakh-doc-area": "عملي 20",
+   "css:.jakh-doc-related li:nth-child(1)": "توجيه سؤال إلى الاستشاري عندما يكون مخطط أو مواصفة غير واضحة."
+  },
+  "health-check-1": {
+   "css:.o_control_panel button:has(span), .o_control_panel_main_buttons button, .o_cp_buttons button": "بدء الفحص",
+   "column:state": "الحالة",
+   "row:0": "-"
+  },
+  "health-check-2": {
+   "field:summary_text": "-",
+   "field:result_ids": "-",
+   "button:action_pdf": "PDF"
   },
   "health-insurance-1": {
    "column:date_end": "التغطية حتى",
@@ -4141,6 +5024,9 @@
   "incidents-2": {
    "button:action_start": "قبول أو بدء",
    "css:.o_notebook .nav-item:nth-child(2) button": "المعالجة"
+  },
+  "industries-1": {
+   "column:name": "الاسم"
   },
   "inspection-plans-1": {
    "field:name": "الاسم",
@@ -4533,6 +5419,16 @@
    "field:certificate": "رقم الشهادة",
    "field:certificate_ids": "المستخلصات"
   },
+  "meeting-reminders-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "إشعار - 15 دقيقة",
+   "new": "جديد"
+  },
+  "meeting-tags-1": {
+   "column:name": "Event Tag"
+  },
+  "mention-roles-1": {
+   "css:.o_list_table thead": "الدور المستخدمون"
+  },
   "meter-readings-1": {
    "column:equipment_id": "المعدة",
    "column:hours": "الساعات على العداد",
@@ -4628,6 +5524,16 @@
    "column:item_ids.equipment_category_id": "فئة المعدات أو نوعها",
    "column:item_ids.charge_type": "نوع الرسوم",
    "column:item_ids.preferred_source": "المصدر المفضل"
+  },
+  "month-end-history-1": {
+   "column:period": "نهاية الفترة",
+   "column:actual_movement": "تكلفة هذه الفترة",
+   "column:forecast_movement": "تغير التوقع",
+   "css:.o_control_panel_main_buttons button, .o_cp_buttons button, .o_control_panel .btn-secondary": "حزمة نهاية الشهر"
+  },
+  "month-end-history-2": {
+   "field:actual": "التكلفة الفعلية",
+   "field:forecast": "التكلفة المتوقعة عند الإنجاز"
   },
   "monthly-provisions-1": {
    "column:kind": "المخصص",
@@ -4758,9 +5664,30 @@
    "column:start_date": "تاريخ البدء",
    "new": "جديد"
   },
+  "my-approvals-1": {
+   "css:.jakh-approvals-table tbody tr:nth-child(1) td:nth-child(2)": "EST/2026/00001",
+   "css:.jakh-approvals-table tbody .btn-primary": "اعتماد",
+   "css:.jakh-approvals-table tbody .btn-outline-secondary": "الإقرار",
+   "css:.jakh-approvals-table tbody .btn-outline-danger": "رفض",
+   "css:.jakh-approvals-body button:nth-of-type(2)": "قدّمتها (0)"
+  },
   "my-attendance-1": {
    "css:.o_calendar_renderer": "52 Week السبت 19 الأحد 20 الاثنين 21 الثلاثاء 22 الأربعاء 23 الخميس 24 الجمعة 25 12 ص 1 ص 2 ص 3 ص 4 ص 5 ص 6 ص 7 ص 8 ص 9 ص 10 ص 11 ص 12 م 1 م 2 م 3 م 4 م 5 م 6 م 7 م 8 م 9 م 10 م 11 م ٠٧:٠٢ ص A - 0h ٠٨:٠٢ ص Overtime Off-days - 9h 2m ٠٧:٠٥ ص A - 8h ٠٤:٠٥ م Overtime Weekdays Daytime - 1h 3m ٠٧:٠٨ ص A - 8h ٠٤:٠٨ م Overtime Weekdays Daytime - 1h 4m ٠٧:١١ ص A - 8h ٠٤:١١ م Overtime Weekdays Daytime - 1h 5m ٠٧:١٤ ص A - 8h ٠٤:١٤ م Overtime Weekdays Daytime - 1h 6m ٠٧:١٧ ص A - 8h ٠٤:١٧ م Overtime Off-days - 1h 7m",
    "view:list": "القائمة"
+  },
+  "my-calendar-1": {
+   "css:.o_calendar_renderer .fc-event, .o_calendar_renderer": "53 Week السبت 26 Set الموقع الأحد 27 Set الموقع الاثنين 28 Set الموقع الثلاثاء 29 Set الموقع الأربعاء 30 Set الموقع الخميس 31 Set الموقع الجمعة 1 Set الموقع Approve a standard design 12 ص 1 ص 2 ص 3 ص 4 ص 5 ص 6 ص 7 ص 8 ص 9 ص 10 ص 11 ص 12 م 1 م 2 م 3 م 4 م 5 م 6 م 7 م 8 م 9 م 10 م 11 م",
+   "css:.o_calendar_filter_items": "Ahmed Raza",
+   "new": "جديد"
+  },
+  "my-calendar-2": {
+   "field:name": "موضوع الاجتماع",
+   "field:partner_ids": "الحاضرين",
+   "css:.o_field_widget[name=start], .o_field_daterange": "١ يناير، ١٠:٣٠ م ١١:٣٠ م",
+   "field:location": "الموقع"
+  },
+  "my-dashboard-1": {
+   "css:.o_view_nocontent_neutral_face": "Your personal dashboard is empty"
   },
   "my-days-off-1": {
    "css:.o_timeoff_card, .o_timeoff_container, .o_timeoff_dashboard": "30 Legal leave employee Validity 31/12/2027 طلب جديد",
@@ -4807,9 +5734,20 @@
    "column:state": "الحالة",
    "row:0": "-"
   },
+  "my-reminders-1": {
+   "column:summary": "الملخص",
+   "column:date_deadline": "تاريخ الاستحقاق",
+   "css:.o_data_row:first-child button:nth-of-type(1), .o_data_row:first-child .o_list_button button": "إعادة جدولة",
+   "button:action_done": "منتهي"
+  },
   "my-sales-activities-1": {
    "css:.o_searchview_input": "بحث...",
    "css:.o_control_panel .o_switch_view.o_activity": "النشاط"
+  },
+  "my-scheduled-reports-1": {
+   "column:generated_at": "وقت الإنشاء",
+   "column:report_type": "نوع التقرير",
+   "row:0": "-"
   },
   "my-tasks-1": {
    "css:.o_kanban_group .o_kanban_header": "Inbox 12",
@@ -4828,6 +5766,11 @@
    "column:name": "الوصف",
    "column:unit_amount": "الوقت المقضي"
   },
+  "my-to-dos-1": {
+   "css:.o_kanban_group:nth-child(1) .o_kanban_header": "Inbox 1",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Welcome Ahmed Raza!",
+   "new": "جديد"
+  },
   "my-training-1": {
    "column:course_id": "الدورة",
    "column:due_date": "تاريخ الاستحقاق",
@@ -4836,6 +5779,12 @@
   "my-training-2": {
    "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a": "مواد التعلم",
    "field:state": "-"
+  },
+  "my-work-1": {
+   "css:.jakh-kpi": "العمال في الموقع (آخر يوم في اليومية) 360 حتى اليوم",
+   "css:.jakh-role-tools button:nth-of-type(1), .jakh-role-tools button": "شهر",
+   "css:.jakh-gauge": "42.3% نسبة الإجراءات المفتوحة المتأخرة المستهدف 10% · الأقل أفضل",
+   "css:.jakh-role-section-reminders .jakh-role-panel": "التذكيرات 4 يوميات موقع قيد الإعداد 0 إيصالات موقع لم تُرسل إلى المخازن بعد 8 الملاحظات والعيوب المفتوحة 11 إجراءات جودة وسلامة متأخرة 2 حالات معالجة بانتظار التحقق والإغلاق 10 مستندات بانتظار المراجعة 1 تصاميم قياسية بانتظار الاعتماد 1 وحدات مطلوب قبولها كما هي 1 دفعات مفرج عنها بانتظار القبول في الموقع"
   },
   "non-conformance-1": {
    "field:name": "الاسم",
@@ -4858,6 +5807,10 @@
    "column:days_limit": "المهلة بالأيام",
    "button:action_confirm": "تأكيد"
   },
+  "notification-choices-1": {
+   "css:.o-mail-DiscussNotificationSettings button:nth-of-type(1)": "كافة الرسائل",
+   "css:.o-mail-DiscussNotificationSettings button.o-selected": "الإشارات فقط"
+  },
   "offcuts-1": {
    "search:": "بحث...",
    "css:.o_action_manager .o_view_controller .o_content": "المنتج رقم الدفعة/الرقم التسلسلي الموقع الطول المتوفر في المخزون محجوز الوحدة ​ ​ ​ ​"
@@ -4875,6 +5828,20 @@
    "field:variation_id": "أمر التغيير",
    "field:purchase_line_id": "بند أمر الشراء",
    "button:action_submit": "تقديم التعديل"
+  },
+  "outside-inbox-1": {
+   "column:kind": "نوع المصدر",
+   "column:state": "الحالة",
+   "row:0": "-"
+  },
+  "outside-matches-1": {
+   "column:source_project_ref": "مرجع المشروع في النظام المصدر",
+   "column:project_id": "المشروع",
+   "new": "جديد"
+  },
+  "outside-matches-2": {
+   "field:source_project_ref": "مرجع المشروع في النظام المصدر",
+   "field:wbs_id": "هيكل تجزئة العمل"
   },
   "overhead-allocation-1": {
    "field:description": "-",
@@ -4971,6 +5938,16 @@
    "view:pivot": "محور",
    "view:list": "القائمة"
   },
+  "places-in-buildings-1": {
+   "column:kind": "نوع المصدر",
+   "column:parent_id": "العنصر الرئيسي",
+   "css:.o_control_panel .btn-secondary": "Excel",
+   "new": "جديد"
+  },
+  "places-of-work-1": {
+   "column:name": "مكان العمل",
+   "column:address_id": "عنوان العمل"
+  },
   "plan-submissions-1": {
    "field:subject": "-",
    "field:document_revision_id": "مراجعة المستند",
@@ -4992,6 +5969,10 @@
    "field:charge_ids": "-",
    "button:action_prepare_actual": "إعداد التكلفة الفعلية"
   },
+  "plant-dashboard-1": {
+   "css:.jakh-overview-kpi": "ساعات العمل 29 ساعة عرض السجلات المكوّنة للمؤشر",
+   "css:.jakh-overview-detail": "التفاصيل وراء الأرقام كل التفاصيل في مكان واحد المعدات ساعات العمل ساعات التوقف الساعات المسجلة فتح السجلات Generator 100 kVA/GN-024 29 3 32 الإجمالي 29 3 32"
+  },
   "plant-home-1": {
    "css:.jakh-area-card .jakh-area-title": "السجلات",
    "css:.jakh-area-card li button": "سجل المعدات وأماكنها"
@@ -5010,6 +5991,11 @@
   "poor-quality-cost-1": {
    "css:.o_graph_renderer canvas": "",
    "view:pivot": "محور",
+   "view:list": "القائمة"
+  },
+  "portfolio-health-1": {
+   "css:.o_kanban_record:not(.o_kanban_ghost) .alert, .o_kanban_record:not(.o_kanban_ghost) [class*=attention], .o_kanban_record:nth-child(2)": "Harbour Logistics Warehouse Sandstone Contracting LLC · ٣٠ ديسمبر ٢٠٢٦ · AED يلزم الانتباه التكلفة المتوقعة أعلى من الميزانية بمقدار 1,127,000.00 AED; مؤشر أداء التكلفة 1.00: قيمة مكتسبة أقل من التكلفة المصروفة; مؤشر أداء الجدول الزمني 0.82: متأخر عن الجدول المخطط الهامش أقل من الخطة الأصلية 1 استثناءات مفتوحة الميزانية المعدلة 16,100,000.00 AED التكلفة الفعلية 11,850,202.30 AED التكلفة المتوقعة عند الإنجاز 17,227,000.00 AED الهامش المتوقع 2,658,390.00 AED فتح أرقام المشروع",
+   "css:.o_kanban_record:nth-child(1)": "Al Qudra School Fit-out Sandstone Contracting LLC · ٣٠ ديسمبر ٢٠٢٦ · AED الميزانية المعدلة 6,930,000.00 AED التكلفة الفعلية 5,788,341.75 AED التكلفة المتوقعة عند الإنجاز 6,791,400.00 AED الهامش المتوقع 1,791,607.00 AED فتح أرقام المشروع",
    "view:list": "القائمة"
   },
   "price-lists-1": {
@@ -5066,6 +6052,22 @@
    "field:invoice_state": "حالة الفاتورة",
    "button:action_open_window": "فتح الهوامش"
   },
+  "productivity-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "المناقشة",
+   "css:.jakh-area-card li button": "المناقشة"
+  },
+  "project-audit-1": {
+   "css:.o_searchview_input": "بحث...",
+   "column:entry_type": "نوع القيد",
+   "css:.o_data_row:first-child button": "فتح مستند المصدر"
+  },
+  "project-cash-flow-1": {
+   "field:project_id": "المشروع",
+   "field:date_from": "من تاريخ",
+   "field:opening_cash": "رصيد النقد الافتتاحي للمشروع",
+   "button:action_generate": "إنشاء التدفق النقدي",
+   "field:line_ids": "-"
+  },
   "project-cash-forecasts-1": {
    "column:cash_direction": "اتجاه التدفق النقدي",
    "column:expected_date": "التاريخ المتوقع",
@@ -5077,6 +6079,11 @@
    "field:amount": "المبلغ",
    "field:source_reference": "مرجع المصدر",
    "button:action_submit": "تقديم التوقع"
+  },
+  "project-control-dashboard-1": {
+   "css:.jakh-overview-kpi": "الميزانية المعدلة 80.56 مليون AED عرض السجلات المكوّنة للمؤشر",
+   "css:.jakh-project-filter select": "جميع المشاريع المتاحة Al Qudra School Fit-out Crescent Tower - measured labour and handover support Crescent Tower — 20-floor glazing walkthrough Harbour Logistics Warehouse Marina Gate Residences G+4 Oasis Mall Retail Fit-out (completed) Palm Crest Villas — 24 villas Silver Palm Boundary Walls and Gates",
+   "css:.jakh-overview-detail": "التفاصيل وراء الأرقام كل التفاصيل في مكان واحد المشروع الميزانية المعدلة AED الملتزم به AED التكلفة الفعلية AED الإيراد المستخلص AED فتح السجلات Marina Gate Residences G+4 26,650,000 6,400,538 13,775,667.01 21,379,227.49 نظرة عامة على المشروع Palm Crest Villas — 24 villas 26,201,000 6,541,582 14,059,312.26 18,835,765.94 نظرة عامة على المشروع Harbour Logistics Warehouse 16,100,000 4,441,170 11,850,202.3 14,699,682.63 نظرة عامة على المشروع Al Qudra School Fit-out 6,930,000 2,713,980 5,788,341.75 8,146,068.89 نظرة عامة على المشروع Oasis Mall Retail Fit-out (completed) 3,590,000 2,268,480 3,973,730.01 4,430,741.02 نظرة عامة على المشروع Crescent Tower — 20-floor glazing walkthrough 1,022,000 8,400 8,000 0 نظرة عامة على المشروع Silver Palm Boundary Walls and Gates 64,000 2,850 1,856 0 نظرة عامة على المشروع Crescent Tower - measured labour and handover support 1,150 0 275 0 نظرة عامة على المشروع الإجمالي 80,558,150 22,377,000 49,457,384.33 67,491,485.97"
   },
   "project-cost-check-1": {
    "column:kind": "التكلفة",
@@ -5212,6 +6219,15 @@
    "button:action_view_tasks": "عرض المهام",
    "new": "جديد"
   },
+  "project-warnings-1": {
+   "column:metric": "المؤشر",
+   "column:observed_value": "القيمة المرصودة",
+   "button:action_open_report": "تقرير الرقابة"
+  },
+  "project-warnings-2": {
+   "field:occurrence_count": "عدد مرات التجاوز",
+   "css:.o_statusbar_buttons button:nth-of-type(1)": "إعادة الفحص والإغلاق عند زوال التجاوز"
+  },
   "projects-1": {
    "css:.o_kanban_record:not(.o_kanban_ghost)": "Crescent Tower - measured labour and handover support مهمة واحدة",
    "css:.o_kanban_group .o_kanban_header": "المهام المراد تنفيذها 4",
@@ -5292,6 +6308,11 @@
    "view:pivot": "محور",
    "view:list": "القائمة"
   },
+  "quality-dashboard-1": {
+   "css:.jakh-overview-kpi:nth-child(3)": "الإجراءات المتأخرة 11 عرض السجلات المكوّنة للمؤشر",
+   "css:.jakh-project-filter select": "جميع المشاريع المتاحة Al Qudra School Fit-out Crescent Tower — 20-floor glazing walkthrough Harbour Logistics Warehouse Marina Gate Residences G+4 Oasis Mall Retail Fit-out (completed) Palm Crest Villas — 24 villas Silver Palm Boundary Walls and Gates",
+   "css:.jakh-overview-detail": "التفاصيل وراء الأرقام كل التفاصيل في مكان واحد نوع الإجراء السجلات فتح السجلات فحص 108 عدم مطابقة 19 تقييم المخاطر 15 ملاحظة / عيب 12 حادث 4 إجراء تصحيحي 2 تصريح عمل 2 الإجمالي 162"
+  },
   "questions-to-engineer-1": {
    "column:court": "لدى من الإجراء",
    "column:due_date": "تاريخ الاستحقاق",
@@ -5350,6 +6371,25 @@
    "field:date_from": "ساري من",
    "save": "الحفظ يدوياً"
   },
+  "ready-answers-1": {
+   "column:source": "اختصار",
+   "column:substitution": "استبدال",
+   "new": "جديد"
+  },
+  "ready-dashboards-1": {
+   "css:.o_spreadsheet_dashboard_search_panel li, .o_search_panel li, .o_spreadsheet_dashboard_search_panel": "المبيعات المبيعات المنتج المالية الفوترة اللوجستيات مقاييس المستودع الخدمات المشروع الجداول الزمنية الإنشاءات المشتريات محفظة المشاريع التنفيذية رقابة المشروع المشتريات والمخازن العقود والتدفقات النقدية الجودة والصحة والسلامة والبيئة الآليات والمعدات",
+   "css:.o-btn-date-filter": "آخر 90 يوم"
+  },
+  "ready-for-real-work-1": {
+   "column:name": "الاسم",
+   "column:state": "الحالة",
+   "row:0": "-"
+  },
+  "ready-for-real-work-2": {
+   "field:backup_restore_verified": "التحقق من استعادة قاعدة البيانات وملفات المرفقات ضمن المدة المقاسة",
+   "field:evidence_attachment_ids": "أدلة القبول",
+   "button:action_mark_ready": "التحقق من الأدلة"
+  },
   "receipts-1": {
    "column:partner_id": "جهة الاتصال",
    "column:origin": "المستند المصدر",
@@ -5367,6 +6407,21 @@
    "css:.o_searchview_input": "بحث...",
    "column:kind": "البيان",
    "column:charge_state": "حالة الرسم"
+  },
+  "recording-consents-1": {
+   "column:participant_name": "الاسم",
+   "column:decision": "القرار",
+   "column:notice_version_id": "الإشعار المعروض"
+  },
+  "recording-events-1": {
+   "column:create_date": "الوقت",
+   "column:actor_id": "بواسطة",
+   "column:event_label": "الحدث"
+  },
+  "recording-notice-1": {
+   "css:.o_notebook .nav-item:nth-child(1) button, .o_notebook .nav-item:nth-child(1) a": "الإنجليزية",
+   "css:.o_notebook .nav-item:nth-child(2) button, .o_notebook .nav-item:nth-child(2) a": "العربية",
+   "field:state": "-"
   },
   "recovered-material-1": {
    "column:kind": "ما يحدث",
@@ -5460,6 +6515,22 @@
    "column:product_max_qty": "القصوى",
    "column:qty_to_order": "بحاجة إلى الطلب",
    "new": "جديد"
+  },
+  "report-builder-1": {
+   "css:.jd-builder input.form-control": "",
+   "css:.jd-canvas .jd-toolbar label:nth-of-type(2) select": "دراسات المناقصات عقود المشاريع طلبات الشراء مستخلصات المالك هيكل تجزئة العمل والموازنات الرسومات والمواصفات الجودة والصحة والسلامة والبيئة أوامر البيع أوامر الشراء المشاريع الفرص الفواتير والقيود اليومية",
+   "css:.jd-builder input[type=checkbox]": "",
+   "css:.jd-builder .btn-outline-secondary": "إضافة عامل تصفية"
+  },
+  "report-list-1": {
+   "css:.o_searchview_input": "بحث...",
+   "css:.o_group_header .o_group_name": "الإدارة التنفيذية والمحفظة 5 records",
+   "css:.o_search_panel_category_value:nth-child(2), .o_search_panel": "الموضوع الكل الإدارة التنفيذية والمحفظة 5 تكلفة المشروع وتوقعاته 14 الشؤون التجارية 11 النقدية والمالية 5 المشتريات 7 المخازن 7 الآليات والمعدات والأدوات 15 التجهيز والأعمال التمهيدية 4 عقود الباطن 5 الموقع والبرنامج الزمني والجودة والصحة والسلامة 14 الأفراد والعمالة 6 المناقصات والتقدير 4 النظام والحوكمة 10 الحالة متاح 91 لم يُنشأ بعد 16"
+  },
+  "reports-home-1": {
+   "css:.jakh-hub-search input": "البحث في التقارير",
+   "css:.jakh-hub-topics button:nth-of-type(2)": "الإدارة التنفيذية والمحفظة3",
+   "css:.jakh-hub-open": "مفتوح محفظة المشاريع التنفيذية"
   },
   "requisition-analysis-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
@@ -5678,6 +6749,17 @@
    "button:action_accept": "قبول التقدم",
    "button:action_reject": "رفض"
   },
+  "scheduled-reports-1": {
+   "column:report_type": "نوع التقرير",
+   "column:owner_id": "المالك",
+   "column:next_run_on": "تاريخ التشغيل التالي",
+   "new": "جديد"
+  },
+  "scheduled-reports-2": {
+   "field:frequency": "التكرار",
+   "button:action_run_now": "تشغيل الآن",
+   "button:action_pause": "إيقاف مؤقت"
+  },
   "school-levels-1": {
    "column:name": "اسم الشهادة",
    "new": "جديد"
@@ -5693,9 +6775,22 @@
    "field:charge": "تتحمل التكلفة",
    "button:action_open_recovery": "المواد المستردة"
   },
+  "screen-builder-1": {
+   "css:.jd-new-screen": "اسم الشاشة الجديدة",
+   "css:.jd-create-screen": "إنشاء شاشة"
+  },
   "services-material-1": {
    "css:.o_searchview_facet": "بحث",
    "new": "جديد"
+  },
+  "set-up-workbook-1": {
+   "column:name": "الاسم",
+   "column:state": "الحالة",
+   "new": "جديد"
+  },
+  "set-up-workbook-2": {
+   "button:action_download_template": "تنزيل قالب إكسل",
+   "field:upload": "الملف المعبأ"
   },
   "shared-stock-1": {
    "column:release_id": "دفعة التصنيع المحتاجة",
@@ -5731,6 +6826,16 @@
    "field:manpower_line_ids": "-",
    "button:action_approve": "اعتماد",
    "button:action_return": "إعادة للتصحيح"
+  },
+  "site-notes-1": {
+   "css:.jakh-site-notes select": "اختر المشروع Al Qudra School Fit-out Construction package — controlled delivery template Crescent Tower - measured labour and handover support Crescent Tower — 20-floor glazing walkthrough Harbour Logistics Warehouse Internal Jumeirah Park Villa Renovation (direct award) Marina Gate Residences G+4 Oasis Mall Retail Fit-out (completed) Palm Crest Villas — 24 villas Silver Palm Boundary Walls and Gates",
+   "css:.jakh-site-record": "اضغط مطولاً للتسجيل",
+   "css:.jakh-site-notes textarea": "",
+   "css:.jakh-site-notes button.ms-auto": "حفظ الملاحظة المكتوبة"
+  },
+  "site-overhead-recovery-1": {
+   "css:.o_pivot thead tr:nth-child(2) th:nth-child(1)": "رسوم ثابتة",
+   "css:.o_pivot tbody tr:nth-child(2) th": "Crescent Tower - measured labour and handover support"
   },
   "site-quality-home-1": {
    "css:.jakh-area-card .jakh-area-title": "يوميات الموقع",
@@ -5779,6 +6884,11 @@
    "field:photo_after_ids": "الصور بعد الإصلاح",
    "button:action_resolve": "تحديد كمُصلح"
   },
+  "sound-and-picture-1": {
+   "css:.o-mail-DeviceSelect-button": "انقر للتفعيل",
+   "css:.o-mail-DiscussCallSettingsClientAction .o-mail-Tabs-content button:not(.dropdown-toggle)": "اختبار",
+   "css:.o-mail-TabHeader:nth-of-type(2)": "فيديو"
+  },
   "specifications-1": {
    "field:name": "الاسم",
    "field:code": "رمز",
@@ -5801,6 +6911,10 @@
    "field:jakh_maximum": "تعبئة المخزون حتى",
    "tab:components": "المكونات",
    "tab:operations": "العمليات"
+  },
+  "states-1": {
+   "css:.o_searchview_input": "بحث...",
+   "column:country_id": "الدولة"
   },
   "stock-by-location-1": {
    "column:location_id": "الموقع",
@@ -5895,6 +7009,11 @@
    "column:date_start": "بدء",
    "row:0": "-"
   },
+  "stores-dashboard-1": {
+   "css:.jakh-overview-kpi": "بنود المخزون 63 عرض السجلات المكوّنة للمؤشر",
+   "css:.jakh-overview-comparison": "نظرة سريعة بنود المخزون حسب الموقع بنود المخزون JSD/Stock 17 JSD/Receiving inspection 11 Production 11 Inventory adjustment 5 JSD/Quarantine 5 Project consumption 4",
+   "css:.jakh-overview-detail input": "ابحث في هذه النظرة العامة"
+  },
   "stores-home-1": {
    "css:.jakh-area-card .jakh-area-title": "بضاعة بانتظار الفحص",
    "css:.jakh-area-card li button": "نظرة عامة"
@@ -5905,6 +7024,9 @@
    "column:strength": "المقاومة (ميغاباسكال)",
    "column:reference": "تقرير المختبر",
    "button:action_record": "تسجيل"
+  },
+  "studio-home-1": {
+   "css:.jd-home button.btn-primary": "فتح مصمم النماذج"
   },
   "study-versions-1": {
    "column:number": "الرقم",
@@ -6046,6 +7168,15 @@
    "css:.o_kanban_record:not(.o_kanban_ghost)": "Good candidates for the next project Layla Hassan Sandstone Contracting LLC New Talent 0 المواهب",
    "new": "جديد"
   },
+  "talk-settings-1": {
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
+  },
+  "talks-1": {
+   "css:.o-mail-MessagingMenu-searchRow button.btn-primary": "الدردشة",
+   "css:.o-mail-MessagingMenu-tabContent .o-mail-MessagingMenuItem, .o-mail-MessagingMenu-tabContent": "تفعيل الإشعارات تمكين تابعنا! قم بتمكين الإشعارات الفورية حتى لا تفوتك أي رسالة. JAKH Assistant This is the start of your conversation",
+   "css:.o-mail-MessagingMenu-navbar button:nth-of-type(2)": "القنوات 1",
+   "css:.o-mail-MessagingMenu-navbar button:nth-of-type(4)": "الإشعارات"
+  },
   "task-activity-plans-1": {
    "field:name": "اسم الخطة",
    "column:template_ids.summary": "الملخص",
@@ -6113,6 +7244,11 @@
    "css:.o_searchview_input": "بحث...",
    "column:survey_id": "استطلاع",
    "row:0": "-"
+  },
+  "things-to-correct-1": {
+   "css:.o_search_panel_category_value:nth-child(2), .o_search_panel": "الاستثناء الكل ميزانية غير مفصّلة حسب نوع التكلفة 3 ضمان دفعة مقدمة لا يحدد دفعته المقدمة 5 آليات في يومية الموقع غير مرتبطة بآلة محجوزة 84 الوحدات المصنّعة: القيود لا تعكس قيمة المخزون الحالية 2 الوحدات المصنّعة: خسائر بانتظار المالية 1",
+   "column:kind": "الاستثناء",
+   "button:action_open_record": "مفتوح"
   },
   "time-kinds-1": {
    "css:.o_searchview_input": "بحث...",
@@ -6192,10 +7328,31 @@
   "trial-reviews-1": {
    "css:.o_list_table thead": "الاسم هاتف العمل القسم الوظيفة المدير"
   },
+  "unbilled-certificates-1": {
+   "field:project_id": "المشروع",
+   "field:as_of_date": "حتى تاريخ",
+   "button:action_generate": "إنشاء التقرير"
+  },
   "units-1": {
    "column:relative_factor": "يحتوي على",
    "column:relative_uom_id": "الوحدة المرجعية",
    "new": "جديد"
+  },
+  "user-details-1": {
+   "css:.o_searchview_input": "بحث...",
+   "column:login": "تسجيل الدخول",
+   "row:0": "-"
+  },
+  "user-details-2": {
+   "css:.o_statusbar_buttons button:nth-of-type(1)": "إدارة صلاحيات JAKH",
+   "css:.o_notebook .nav-item:nth-child(2) button, .o_notebook .nav-item:nth-child(2) a": "التفضيلات",
+   "css:.o_notebook .nav-item:nth-child(4) button, .o_notebook .nav-item:nth-child(4) a": "الأمن"
+  },
+  "users-and-access-1": {
+   "css:.o_searchview_input": "بحث...",
+   "column:jakh_designation": "المسمى الوظيفي",
+   "column:jakh_access_preset_id": "قالب الصلاحيات",
+   "column:jakh_project_scope": "الوصول إلى المشاريع"
   },
   "utilisation-report-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "الطاقة والهواء المضغوط والإنارة",
@@ -6218,6 +7375,11 @@
   "variations-3": {
    "field:amount": "المبلغ",
    "button:action_approve": "اعتماد الأثر التجاري"
+  },
+  "vat-by-box-1": {
+   "css:.o_pivot tbody tr:nth-child(3) th": "ب. دبي",
+   "css:.o_pivot thead tr:nth-child(2) th:nth-child(1)": "2025-10 to 2025-12",
+   "view:list": "القائمة"
   },
   "vehicle-contract-types-1": {
    "column:name": "الاسم",
@@ -6330,6 +7492,17 @@
    "field:reception_steps": "-",
    "field:delivery_steps": "-"
   },
+  "warning-rules-1": {
+   "column:metric": "المؤشر",
+   "column:threshold": "حد التنبيه",
+   "column:owner_id": "المالك",
+   "new": "جديد"
+  },
+  "warning-rules-2": {
+   "field:comparison": "المقارنة",
+   "field:escalation_days": "مهلة التصعيد بالأيام",
+   "button:action_evaluate": "تقييم الآن"
+  },
   "waste-transfers-1": {
    "new": "جديد",
    "column:state": "المرحلة",
@@ -6377,6 +7550,11 @@
    "field:quantity": "الكمية",
    "field:reason": "السبب",
    "button:action_submit": "تقديم التصحيح"
+  },
+  "work-in-progress-1": {
+   "column:percent_complete": "نسبة الإنجاز (تكلفة إلى تكلفة، %)",
+   "column:earned_revenue": "الإيراد المكتسب",
+   "column:over_billing": "الفوترة الزائدة"
   },
   "work-inspections-1": {
    "field:name": "الاسم",
