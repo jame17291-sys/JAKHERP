@@ -7,9 +7,10 @@ with the caller, where they can be translated.
 Two rules carry the weight:
 - The provider works out the totals itself. They are worked out here the same way first and must equal the
   posted ones to the fils, or the document is refused.
-- A minus line (retention, advance recovery, deduction) is refused. The Ministry's guidelines (version 2.1,
-  17.1.1) say not to use one for an advance already invoiced, and how JAKH shows retention waits for the
-  company's accountant.
+- A minus line is never sent. An invoice made from a payment certificate goes out as one line with the amount payable
+  now: the work less retention and the advance recovered (Ministry guidelines version 2.1, 10.4 scenario 5, 17.1.1 and
+  17.2). Retention is invoiced when it is released, and the advance was invoiced when it was asked for. A deduction
+  without VAT, such as delay damages, only lowers what the customer pays, so it stays off the e-invoice.
 """
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
@@ -136,8 +137,39 @@ def _line(line, label, problems):
     return result, category, cents(amount)
 
 
+def _payable(lines, label, problems):
+    """(one line with the amount payable, deductions left out) of a certificate's lines. Each line has a ``role``:
+    work, held (retention or advance recovered) or deduction."""
+    def problem(code, line=None):
+        problems.append((code, text(line.get('description'), 60) if line else ''))
+
+    def vat(line):
+        return line.get('tax_category') or '', dec(line.get('tax_percent')), line.get('exempt_reason') or ''
+    work = [line for line in lines if line.get('role') == 'work']
+    if len(work) != 1:
+        problem('certificate_lines')
+        return [], Decimal(0)
+    payable, left_out = dec(work[0].get('quantity')) * dec(work[0].get('unit_price')), Decimal(0)
+    for line in lines:
+        amount = dec(line.get('quantity')) * dec(line.get('unit_price'))
+        if line.get('role') == 'held':
+            if vat(line) != vat(work[0]):
+                problem('held_vat', line)
+            payable += amount
+        elif line.get('role') == 'deduction':
+            if not line.get('untaxed'):
+                problem('deduction_vat', line)
+            left_out -= amount
+        elif line is not work[0]:
+            problem('minus_line' if amount < 0 else 'certificate_lines', line)
+    if payable <= 0:
+        problem('nothing_payable')
+    return [{**work[0], 'description': label, 'quantity': 1, 'unit_price': payable, 'discount': 0}], left_out
+
+
 def build(document):
-    """(request, problems) of a plain invoice or credit note."""
+    """(request, problems) of a plain invoice or credit note. ``certificate`` names the payment certificate it is for;
+    ``release`` marks a retention release; ``advances`` are the advance invoices that a certificate recovers from."""
     problems = []
 
     def problem(code):
@@ -145,8 +177,6 @@ def build(document):
     credit = document.get('kind') == 'credit_note'
     if not credit and document.get('kind') != 'invoice':
         raise ValueError('Unknown document kind')
-    if document.get('waits_for_method'):
-        problem('certificate_method')
     if not TRN.fullmatch(re.sub(r'[\s-]', '', document.get('seller_vat') or '')):
         problem('seller_trn')
     for key in ('number', 'source_id'):
@@ -155,8 +185,15 @@ def build(document):
     if not isinstance(document.get('issue_date'), date):
         problem('issue_date')
     customer = _customer(document.get('customer') or {}, problems)
-    lines, groups, count = [], {}, 0
-    for count, line in enumerate(document.get('lines') or [], 1):
+    lines, groups, count, plain, left_out = [], {}, 0, document.get('lines') or [], Decimal(0)
+    if document.get('certificate') and plain:
+        plain, left_out = _payable(plain, 'Progress payment under certificate ' + document['certificate'], problems)
+        if any(code in ('certificate_lines', 'nothing_payable', 'minus_line') for code, _label in problems):
+            return None, problems
+    if document.get('release') and any(line.get('untaxed') for line in plain):
+        problem('release_without_vat')
+        return None, problems
+    for count, line in enumerate(plain, 1):
         if found := _line(line, text(line.get('description'), 60) or str(count), problems):
             value, category, amount = found
             lines.append(value)
@@ -168,7 +205,7 @@ def build(document):
     if not problems:
         net = sum(groups.values(), Decimal(0))
         tax = sum((cents(amount * RATES[category] / 100) for category, amount in groups.items()), Decimal(0))
-        posted = [cents(dec(document.get(key))) for key in ('net', 'tax', 'total')]
+        posted = [cents(dec(document.get(key)) + extra) for key, extra in (('net', left_out), ('tax', 0), ('total', left_out))]
         if posted != [net, tax, net + tax]:
             problem('totals')
     request = {'issue_date': str(document.get('issue_date')), 'source_id': document.get('source_id'), 'customer': customer,
@@ -182,6 +219,8 @@ def build(document):
         request['transaction_type_code'] = CONTINUOUS_SUPPLY
     if text(document.get('buyer_reference'), 128):
         request['buyer_reference'] = text(document['buyer_reference'], 128)
+    if text(document.get('contract_reference'), 200):
+        request['contract_reference'] = text(document['contract_reference'], 200)
     if credit:
         request['credit_note_number'] = document.get('number')
         if document.get('reason') not in CREDIT_REASONS:
@@ -201,6 +240,11 @@ def build(document):
         if not isinstance(document.get('due_date'), date):
             problem('due_date')
         request['due_date'] = str(document.get('due_date'))
+        if document.get('advances'):
+            request['preceding_invoices'] = [{'invoice_number': text(row['number'], 64), 'issue_date': str(row['issue_date'])}
+                                             for row in document['advances'][:100]]
+        elif document.get('advance_recovered'):
+            problem('advance_invoice')
     return (None if problems else request), problems
 
 

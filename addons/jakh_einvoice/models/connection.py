@@ -103,8 +103,12 @@ class EinvoiceConnection(models.Model):
         return self.sudo().search([('company_id', '=', company.id)], limit=1)
 
     def _client(self):
-        """The provider's client, or None when the connection is not complete. Server use only."""
+        """The provider's client, or None when the connection is not complete. Server use only.
+
+        Test system only: another system is refused here, and ``Wafeq`` refuses any key but a test key."""
         self.ensure_one()
+        if self.mode != 'test':
+            return None
         managed, key = platform_key()
         if not managed:
             key = self.env['jakh.einvoice.secret'].sudo().search([('company_id', '=', self.company_id.id)]).value

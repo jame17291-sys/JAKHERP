@@ -1,6 +1,6 @@
 {
     'name': 'JAKH E-Invoicing',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'category': 'Construction',
     'summary': 'UAE e-invoices through an accredited provider: checks a posted invoice, sends it once and shows what became of it. '
                'Connects to the provider\'s test system only',

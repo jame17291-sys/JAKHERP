@@ -140,7 +140,7 @@ class EinvoiceSubmission(models.Model):
 
     def _client(self):
         connection = self.env['jakh.einvoice.connection']._of(self.company_id)
-        return connection and connection._client()
+        return self.mode == 'test' and connection and connection._client()
 
     def _send(self):
         self.ensure_one()

@@ -98,6 +98,14 @@ class ProjectContract(models.Model):
             if rec.recovery_percent and rec.tax_ids and not rec.recovery_tax_ids:
                 rec.recovery_tax_ids = rec.tax_ids
 
+    @api.onchange('tax_ids', 'retention_percent')
+    def _onchange_retention_taxes(self):
+        # VAT on retention falls due when it is released, paid or invoiced, not with the work (FTA real estate guide VATGRE1,
+        # 12.3): the retention line follows the gross-work taxes unless finance chose others.
+        for rec in self:
+            if rec.retention_percent and rec.tax_ids and not rec.retention_tax_ids:
+                rec.retention_tax_ids = rec.tax_ids
+
     @api.constrains('retention_percent', 'recovery_percent', 'retention_cap', 'advance_cap', 'sale_order_id')
     def _check_configuration(self):
         for rec in self:
@@ -360,7 +368,8 @@ class PaymentCertificate(models.Model):
         if self.state != 'approved':
             raise UserError(_('Finance must approve the measurement before creating an invoice.'))
         contract = self.contract_id
-        lines = [Command.create({'name': self.env._('%s — certified period gross', self.name), 'quantity': 1, 'price_unit': self.period_gross,
+        # A certificate that goes down makes a credit note, whose price is positive: a negative one cannot be posted.
+        lines = [Command.create({'name': self.env._('%s — certified period gross', self.name), 'quantity': 1, 'price_unit': abs(self.period_gross),
                    'account_id': contract.income_account_id.id, 'tax_ids': [Command.set(contract.tax_ids.ids)]})]
         for label, amount, account, taxes in [
                 (self.env._('Retention control'), self.retention_amount, contract.retention_account_id, contract.retention_tax_ids),
@@ -439,7 +448,7 @@ class AccountMove(models.Model):
             expected_type = 'out_refund' if cert.period_gross < 0 else 'out_invoice'
             if cert.state != 'invoiced' or cert.invoice_id != invoice or invoice.move_type != expected_type or invoice.company_id != cert.company_id or invoice.currency_id != cert.currency_id or invoice.partner_id != contract.partner_id or invoice.journal_id != contract.journal_id or not invoice.invoice_date or invoice.invoice_date < cert.date:
                 raise UserError(_('The draft invoice must retain its approved certificate identity and finance configuration.'))
-            expected = [(contract.income_account_id.id, cert.period_gross, tuple(sorted(contract.tax_ids.ids)))]
+            expected = [(contract.income_account_id.id, abs(cert.period_gross), tuple(sorted(contract.tax_ids.ids)))]
             for value, account, taxes in [(cert.retention_amount, contract.retention_account_id, contract.retention_tax_ids),
                                          (cert.recovery_amount, contract.advance_account_id, contract.recovery_tax_ids),
                                          (cert.other_deductions, contract.deduction_account_id, contract.deduction_tax_ids)]:
