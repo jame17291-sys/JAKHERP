@@ -914,13 +914,11 @@ msgstr "كل مجموعة إعدادات هي إصدار واحد."
 #. module: jakh_assistant
 #: model_terms:ir.actions.act_window,help:jakh_assistant.action_job_versions
 msgid ""
-"Each job type's model, effort, system prompt, tools and playbook are kept in git. Each new combination\n"
-"        becomes a version here the first time it is needed. New jobs go to the newest version that passed its\n"
-"        evaluation cases; a job already running stays on the version it started on."
+"Each version of a job is listed here, with its test result. New jobs use the newest version that passed its\n"
+"        test. A job that has started stays on its version. The first version appears when a job runs for the first time."
 msgstr ""
-"تُحفظ في git إعدادات كل نوع مهمة: النموذج ومستوى الجهد وتعليمات النظام والأدوات ودليل العمل. وكل مجموعة جديدة منها\n"
-"        تصبح إصدارًا هنا في أول مرة تُستخدم فيها. تذهب المهام الجديدة إلى أحدث إصدار اجتاز\n"
-"        حالات التقييم، وتبقى المهمة الجارية على الإصدار الذي بدأت به."
+"يُدرج هنا كل إصدار من المهمة مع نتيجة اختباره. تستخدم المهام الجديدة أحدث إصدار اجتاز اختباره،\n"
+"        وتبقى المهمة التي بدأت على إصدارها. يظهر أول إصدار عند تشغيل مهمة لأول مرة."
 
 #. module: jakh_assistant
 #: model_terms:ir.actions.act_window,help:jakh_assistant.action_answer_audit
@@ -1374,8 +1372,8 @@ msgstr "النموذج"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,help:jakh_assistant.field_jakh_assistant_job_version__config_json
-msgid "Model, effort, system prompt, tools and playbook, as they were in git."
-msgstr ""
+msgid "Everything this version of the job works with, as it was when it was tested."
+msgstr "كل ما يعمل به هذا الإصدار من المهمة، كما كان عند اختباره."
 "النموذج ومستوى الجهد وتعليمات النظام والأدوات ودليل العمل، كما كانت في git."
 
 #. module: jakh_assistant

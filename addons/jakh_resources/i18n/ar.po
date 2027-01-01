@@ -21445,3 +21445,23 @@ msgstr "تقييم توطين القوى العاملة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__wps_snapshot
 msgid "Wps Snapshot"
 msgstr "لقطة حماية الأجور"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_time_rule_view_form_jakh_use
+msgid "The kind of time that is created for the extra hours."
+msgstr "نوع الوقت الذي يُنشأ عن الساعات الزائدة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_time_rule_view_form_jakh_use
+msgid "Count the excess as"
+msgstr "احتساب الزيادة على أنها"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_time_rule_view_form_jakh_use
+msgid "The kind of time that is created for the missing hours."
+msgstr "نوع الوقت الذي يُنشأ عن الساعات الناقصة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_time_rule_view_form_jakh_use
+msgid "Count the missing time as"
+msgstr "احتساب النقص على أنه"

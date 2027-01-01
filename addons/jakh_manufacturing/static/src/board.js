@@ -171,7 +171,7 @@ export class JakhManufacturingOverview extends Component {
     async openRecords(card) { return this.action.doAction(await recordsAction(card)); }
     openBoard() { return this.action.doAction("jakh_manufacturing.action_board"); }
     load(centre) { return Math.min(centre.load, 100); }
-    hours(centre) { return _t("%(planned)s of %(open)s hours today", { planned: centre.planned, open: centre.open }); }
+    hours(centre) { return !centre.open && !centre.planned ? _t("Closed today") : _t("%(planned)s of %(open)s hours today", { planned: centre.planned, open: centre.open }); }
 }
 
 registry.category("actions").add("jakh_planning_board", JakhPlanningBoard);

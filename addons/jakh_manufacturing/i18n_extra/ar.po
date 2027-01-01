@@ -2328,7 +2328,7 @@ msgstr "حجم الدفعة"
 #: model:ir.actions.act_window,name:stock.stock_picking_batch_action
 #: model:ir.ui.menu,name:stock.stock_picking_batch_menu
 msgid "Batch transfers"
-msgstr "التحويلات المجمعة"
+msgstr "عمليات النقل المجمّعة"
 
 #. module: hr_recruitment
 #: model:ir.model.fields.selection,name:hr_recruitment.selection__hr_applicant__schedule_pay__biweekly
@@ -2358,7 +2358,7 @@ msgstr "غاز طبيعي مضغوط"
 #: model:ir.ui.menu,name:calendar.menu_calendar_calendars
 #: model_terms:ir.ui.view,arch_db:calendar.calendar_calendar_view_list
 msgid "Calendars"
-msgstr "التقاويم"
+msgstr "التقويمات"
 
 #. module: hr_holidays
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__can_approve
@@ -2410,7 +2410,7 @@ msgstr "سجل المركبات"
 #: model:ir.actions.act_window,name:account.action_account_cashflow_analysis
 #: model:ir.ui.menu,name:account.menu_action_account_cashflow_analysis
 msgid "Cashflow analysis"
-msgstr "تحليل التدفق النقدي"
+msgstr "تحليل التدفقات النقدية"
 
 #. module: sale_management
 #: model_terms:ir.ui.view,arch_db:sale_management.sale_order_template_view_form
@@ -2993,7 +2993,7 @@ msgstr "وسوم الوظائف"
 #. module: stock
 #: model:ir.ui.menu,name:stock.menu_stock_jobs
 msgid "Jobs"
-msgstr "المهام المجمعة"
+msgstr "المهام"
 
 #. modules: mrp, survey
 #: model:ir.actions.server,name:mrp.action_print_labels
@@ -3732,7 +3732,7 @@ msgstr "الإمارات/المحافظات"
 #. module: stock
 #: model:ir.ui.menu,name:stock.menu_valuation
 msgid "Stock by location"
-msgstr "المخزون حسب الموقع"
+msgstr "المخزون حسب المكان"
 
 #. module: project
 #: model:ir.model.fields,field_description:project.field_project_task__subtask_count
@@ -3892,7 +3892,7 @@ msgstr "إدارة الوقت"
 #: model:ir.actions.act_window,name:hr_holidays_attendance.hr_leave_attendance_report_action
 #: model:ir.ui.menu,name:hr_holidays_attendance.hr_leave_attendance_report
 msgid "Time off ledger"
-msgstr "دفتر الإجازات"
+msgstr "سجل الإجازات"
 
 #. module: hr_holidays
 #: model:ir.actions.act_window,name:hr_holidays.action_hr_leave_employee_report
@@ -4546,15 +4546,6 @@ msgstr ""
 
 #. module: hr_work_entry
 #: model_terms:ir.ui.view,arch_db:hr_work_entry.hr_time_rule_view_form
-msgid ""
-"<span class=\"o_form_label\" invisible=\"threshold_operator == 'less_than'\">Set Excess to <sup class=\"d-print-none text-info p-1 ms-1\" data-tooltip=\"You can define a time type that will be created to count the amount of time in excess.\">?</sup></span>\n"
-"                                <span class=\"o_form_label\" invisible=\"threshold_operator != 'less_than'\">Set Deficit to <sup class=\"d-print-none text-info p-1 ms-1\" data-tooltip=\"You can define a time type that will be created to count the amount of time missing to fullfill the condition.\">?</sup></span>"
-msgstr ""
-"<span class=\"o_form_label\" invisible=\"threshold_operator == 'less_than'\">احتساب الزيادة على <sup class=\"d-print-none text-info p-1 ms-1\" data-tooltip=\"You can define a time type that will be created to count the amount of time in excess.\">?</sup></span>\n"
-"                                <span class=\"o_form_label\" invisible=\"threshold_operator != 'less_than'\">احتساب النقص على <sup class=\"d-print-none text-info p-1 ms-1\" data-tooltip=\"You can define a time type that will be created to count the amount of time missing to fullfill the condition.\">?</sup></span>"
-
-#. module: hr_work_entry
-#: model_terms:ir.ui.view,arch_db:hr_work_entry.hr_time_rule_view_form
 msgid "<span class=\"o_form_label\">Work Days <sup class=\"d-print-none text-info p-1 ms-1\" data-tooltip=\"Define a condition based on the timing of the time entry.\">?</sup></span>"
 msgstr "<span class=\"o_form_label\">أيام العمل <sup class=\"d-print-none text-info p-1 ms-1\" data-tooltip=\"Define a condition based on the timing of the time entry.\">?</sup></span>"
 
@@ -4586,7 +4577,7 @@ msgid ""
 "<span class=\"text-muted\" invisible=\"not leave_compensation_rate or threshold_operator == 'less_than'\">to</span>\n"
 "                    <span class=\"text-muted\" invisible=\"not leave_compensation_rate or threshold_operator != 'less_than'\">from</span>"
 msgstr ""
-"<span class=\"text-muted\" invisible=\"not leave_compensation_rate or threshold_operator == 'less_than'\">to</span>\n"
+"<span class=\"text-muted\" invisible=\"not leave_compensation_rate or threshold_operator == 'less_than'\">إلى</span>\n"
 "                    <span class=\"text-muted\" invisible=\"not leave_compensation_rate or threshold_operator != 'less_than'\">من</span>"
 
 #. module: hr_holidays

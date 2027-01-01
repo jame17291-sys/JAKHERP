@@ -1510,6 +1510,16 @@
    "field:name": "Team Name",
    "field:member_ids": "Team Members"
   },
+  "manufacturing-home-1": {
+   "css:.jakh-shop-figures button": "6 Batches in production",
+   "css:.jakh-shop-centres li:first-child": "Casting bed Next: Cast the kerbs · [WP-KERB] Precast kerb 900 mm Closed today",
+   "css:.jakh-shop-waiting li:first-child button": "1 Fabrication batches to approve",
+   "css:.jakh-shop-panel header .btn-primary": "Planning board"
+  },
+  "manufacturing-home-2": {
+   "css:.jakh-area-card .jakh-area-title": "Requests and releases",
+   "css:.jakh-area-card li button": "Fabrication requests"
+  },
   "material-approvals-1": {
    "field:subject": "-",
    "field:project_id": "Project",
@@ -1552,6 +1562,17 @@
    "field:required_date": "Required Date",
    "field:line_ids": "-",
    "button:action_submit": "Submit for approval"
+  },
+  "material-plan-1": {
+   "column:state": "Status",
+   "column:to_order": "Still to order",
+   "column:short_on": "Missing from",
+   "column:order_by": "Order by",
+   "row:0": "-"
+  },
+  "material-plan-2": {
+   "field:line_ids": "-",
+   "button:action_buy": "Ask a supplier for a price"
   },
   "material-plans-1": {
    "field:net_quantity": "Required for installation",
@@ -1997,7 +2018,7 @@
   },
   "offcuts-1": {
    "search:": "Search...",
-   "css:.o_action_manager .o_view_controller .o_content": "Product Lot/Serial Number Location Length in stock Reserved Unit ​ ​ ​ ​"
+   "css:.o_action_manager .o_view_controller .o_content": "Product Lot/Serial Number Location Length in stock Reserved Unit [WS-OFF] Steel hollow section 50×50×3 offcut (mm) OFF-002 JSD/Stock 1,580.00 0.00 mm [WS-OFF] Steel hollow section 50×50×3 offcut (mm) OFF-001 JSD/Stock 1,580.00 0.00 mm ​ ​"
   },
   "operation-types-1": {
    "column:name": "Operation Type",
@@ -2137,6 +2158,17 @@
    "field:document_revision_id": "Document revision",
    "field:manager_id": "Responsible",
    "field:description": "-"
+  },
+  "planning-board-1": {
+   "css:.jakh-plan-waiting": "Orders without a time 5 Give them all the first free time [WP-BOLLARD] Precast bollard 1.0 m JSD/MO/00027 Operations: 2 · Hours: 8.3 Needed 13 Jan [WP-KERB] Precast kerb 900 mm JSD/MO/00028 Operations: 1 · Hours: 4 Needed 13 Jan [WP-COPING] Precast wall coping 1.0 m JSD/MO/00011 · Silver Palm Boundary Walls and Gates Operations: 1 · Hours: 0.3 [WP-FRAME] Steel gate frame for project JSD/MO/00013 · Silver Palm Boundary Walls and Gates Operations: 2 · Hours: 6.3 [WP-POST] Welded gate post with hinges JSD/MO/00014 · Silver Palm Boundary Walls and Gates Operations: 1 · Hours: 1.7",
+   "css:.jakh-plan-waiting header button": "Give them all the first free time",
+   "css:.jakh-plan-table tbody tr:first-child": "Casting bed No hours left today Closed 8 of 8 h Cast the kerbs [WP-KERB] Precast kerb 900 mm JSD/MO/00018 Late: needed 28 Dec Cast the panel [WP-PANEL] Precast boundary wall panel 3.0 × 2.0 m JSD/MO/00002 · WP-A Cast the bollards [WP-BOLLARD] Precast bollard 1.0 m JSD/MO/00019 Cast the kerbs [WP-KERB] Precast kerb 900 mm JSD/MO/00021 Cast the bollards [WP-BOLLARD] Precast bollard 1.0 m JSD/MO/00022 5.7 of 8 h Cast the bollards continues until Tue 5 Jan, 10:42 Cast the kerbs [WP-KERB] Precast kerb 900 mm JSD/MO/00024 0 of 8 h 6 of 8 h Cast the bollards [WP-BOLLARD] Precast bollard 1.0 m JSD/MO/00025 0 of 8 h",
+   "css:.jakh-plan-tools input": "Find an order, product or project"
+  },
+  "planning-board-2": {
+   "css:.jakh-plan-form input[type=date]": "",
+   "css:.jakh-plan-form select": "Casting bed",
+   "css:.modal-footer .btn-primary": "Move"
   },
   "plant-bookings-1": {
    "column:resource_id": "Resource",
@@ -3817,15 +3849,15 @@
   "workshop-screen-1": {
    "css:.jakh-workshop-centre select": "Casting bed Finishing and crane Saw Welding bay",
    "css:.jakh-workshop-scan input": "Scan or type an order number",
-   "css:.jakh-workshop-row": "Cast the panel Ready [WP-PANEL] Precast boundary wall panel 3.0 × 2.0 m · 2 Units JSD/MO/00002 · Silver Palm Boundary Walls and Gates",
+   "css:.jakh-workshop-row": "Cast the kerbs Ready [WP-KERB] Precast kerb 900 mm · 4 Units JSD/MO/00018 · Silver Palm Boundary Walls and Gates · 4 Jan, 08:00",
    "css:.jakh-workshop-head .btn-outline-danger": "Report a stop"
   },
   "workshop-screen-2": {
-   "css:.jakh-workshop-facts": "Order JSD/MO/00002 Project Silver Palm Boundary Walls and Gates Mark WP-A Drawing WP-101 / R1 Time 0 of 90 minutes",
-   "css:.jakh-workshop-tool select": "None [M-01] Wall panel steel mould 3.0 × 2.0 m · Holds a unit that cures [M-03] Wall panel steel mould 3.0 × 2.0 m, second",
+   "css:.jakh-workshop-facts": "Order JSD/MO/00018 Project Silver Palm Boundary Walls and Gates Time 0 of 12 minutes",
+   "css:.jakh-workshop-tool select": "None [M-02] Kerb battery mould, 10 units · Service is due",
    "css:.jakh-workshop-buttons .btn-success, .jakh-workshop-buttons .btn-warning": "Start",
    "css:.jakh-workshop-buttons .btn-primary": "Finish",
-   "css:.jakh-workshop-material": "[WS-MIX] Precast concrete C40 (bag mix, unit) 4 Units In stock [WS-MESH] Reinforcement mesh A252 sheet 2 Units In stock [WS-INS] Lifting insert 2.5 t 4 Units In stock"
+   "css:.jakh-workshop-material": "[WS-MIX] Precast concrete C40 (bag mix, unit) 1 Units In stock"
   },
   "wps-companies-1": {
    "column:provider": "Provider",
@@ -5358,6 +5390,16 @@
    "field:name": "اسم الفريق",
    "field:member_ids": "أعضاء الفريق"
   },
+  "manufacturing-home-1": {
+   "css:.jakh-shop-figures button": "6 دفعات قيد الإنتاج",
+   "css:.jakh-shop-centres li:first-child": "Casting bed التالي: Cast the kerbs · [WP-KERB] Precast kerb 900 mm مغلق اليوم",
+   "css:.jakh-shop-waiting li:first-child button": "1 دفعات تصنيع بانتظار الاعتماد",
+   "css:.jakh-shop-panel header .btn-primary": "لوحة التخطيط"
+  },
+  "manufacturing-home-2": {
+   "css:.jakh-area-card .jakh-area-title": "الطلبات وأذونات التصنيع",
+   "css:.jakh-area-card li button": "طلبات التصنيع"
+  },
   "material-approvals-1": {
    "field:subject": "-",
    "field:project_id": "المشروع",
@@ -5400,6 +5442,17 @@
    "field:required_date": "تاريخ الحاجة",
    "field:line_ids": "-",
    "button:action_submit": "تقديم للاعتماد"
+  },
+  "material-plan-1": {
+   "column:state": "الحالة",
+   "column:to_order": "المتبقي للطلب",
+   "column:short_on": "ناقص ابتداءً من",
+   "column:order_by": "الطلب قبل",
+   "row:0": "-"
+  },
+  "material-plan-2": {
+   "field:line_ids": "-",
+   "button:action_buy": "طلب سعر من مورد"
   },
   "material-plans-1": {
    "field:net_quantity": "المطلوب للتركيب",
@@ -5845,7 +5898,7 @@
   },
   "offcuts-1": {
    "search:": "بحث...",
-   "css:.o_action_manager .o_view_controller .o_content": "المنتج رقم الدفعة/الرقم التسلسلي الموقع الطول المتوفر في المخزون محجوز الوحدة ​ ​ ​ ​"
+   "css:.o_action_manager .o_view_controller .o_content": "المنتج رقم الدفعة/الرقم التسلسلي الموقع الطول المتوفر في المخزون محجوز الوحدة [WS-OFF] Steel hollow section 50×50×3 offcut (mm) OFF-002 JSD/Stock 1,580.00 0.00 مليمتر [WS-OFF] Steel hollow section 50×50×3 offcut (mm) OFF-001 JSD/Stock 1,580.00 0.00 مليمتر ​ ​"
   },
   "operation-types-1": {
    "column:name": "نوع العملية",
@@ -5985,6 +6038,17 @@
    "field:document_revision_id": "مراجعة المستند",
    "field:manager_id": "المسؤول",
    "field:description": "-"
+  },
+  "planning-board-1": {
+   "css:.jakh-plan-waiting": "أوامر بلا موعد 5 منحها جميعًا أول وقت متاح [WP-BOLLARD] Precast bollard 1.0 m JSD/MO/00027 العمليات: 2 · الساعات: 8.3 مطلوب 13 يناير [WP-KERB] Precast kerb 900 mm JSD/MO/00028 العمليات: 1 · الساعات: 4 مطلوب 13 يناير [WP-COPING] Precast wall coping 1.0 m JSD/MO/00011 · Silver Palm Boundary Walls and Gates العمليات: 1 · الساعات: 0.3 [WP-FRAME] Steel gate frame for project JSD/MO/00013 · Silver Palm Boundary Walls and Gates العمليات: 2 · الساعات: 6.3 [WP-POST] Welded gate post with hinges JSD/MO/00014 · Silver Palm Boundary Walls and Gates العمليات: 1 · الساعات: 1.7",
+   "css:.jakh-plan-waiting header button": "منحها جميعًا أول وقت متاح",
+   "css:.jakh-plan-table tbody tr:first-child": "Casting bed لم تبق ساعات اليوم مغلق 8 من 8 ساعة Cast the kerbs [WP-KERB] Precast kerb 900 mm JSD/MO/00018 متأخر: مطلوب في 28 ديسمبر Cast the panel [WP-PANEL] Precast boundary wall panel 3.0 × 2.0 m JSD/MO/00002 · WP-A Cast the bollards [WP-BOLLARD] Precast bollard 1.0 m JSD/MO/00019 Cast the kerbs [WP-KERB] Precast kerb 900 mm JSD/MO/00021 Cast the bollards [WP-BOLLARD] Precast bollard 1.0 m JSD/MO/00022 5.7 من 8 ساعة Cast the bollards يستمر حتى الثلاثاء 5 يناير, 10:42 Cast the kerbs [WP-KERB] Precast kerb 900 mm JSD/MO/00024 0 من 8 ساعة 6 من 8 ساعة Cast the bollards [WP-BOLLARD] Precast bollard 1.0 m JSD/MO/00025 0 من 8 ساعة",
+   "css:.jakh-plan-tools input": "ابحث عن أمر أو منتج أو مشروع"
+  },
+  "planning-board-2": {
+   "css:.jakh-plan-form input[type=date]": "",
+   "css:.jakh-plan-form select": "Casting bed",
+   "css:.modal-footer .btn-primary": "نقل"
   },
   "plant-bookings-1": {
    "column:resource_id": "المورد",
@@ -7665,15 +7729,15 @@
   "workshop-screen-1": {
    "css:.jakh-workshop-centre select": "Casting bed Finishing and crane Saw Welding bay",
    "css:.jakh-workshop-scan input": "امسح أو اكتب رقم الأمر",
-   "css:.jakh-workshop-row": "Cast the panel جاهز [WP-PANEL] Precast boundary wall panel 3.0 × 2.0 m · 2 الوحدات JSD/MO/00002 · Silver Palm Boundary Walls and Gates",
+   "css:.jakh-workshop-row": "Cast the kerbs جاهز [WP-KERB] Precast kerb 900 mm · 4 الوحدات JSD/MO/00018 · Silver Palm Boundary Walls and Gates · 4 يناير, 08:00",
    "css:.jakh-workshop-head .btn-outline-danger": "الإبلاغ عن توقف"
   },
   "workshop-screen-2": {
-   "css:.jakh-workshop-facts": "الأمر JSD/MO/00002 المشروع Silver Palm Boundary Walls and Gates علامة WP-A المخطط WP-101 / R1 الوقت 0 من 90 دقيقة",
-   "css:.jakh-workshop-tool select": "لا يوجد [M-01] Wall panel steel mould 3.0 × 2.0 m · يحمل وحدة قيد المعالجة [M-03] Wall panel steel mould 3.0 × 2.0 m, second",
+   "css:.jakh-workshop-facts": "الأمر JSD/MO/00018 المشروع Silver Palm Boundary Walls and Gates الوقت 0 من 12 دقيقة",
+   "css:.jakh-workshop-tool select": "لا يوجد [M-02] Kerb battery mould, 10 units · الصيانة مستحقة",
    "css:.jakh-workshop-buttons .btn-success, .jakh-workshop-buttons .btn-warning": "ابدأ",
    "css:.jakh-workshop-buttons .btn-primary": "إنهاء",
-   "css:.jakh-workshop-material": "[WS-MIX] Precast concrete C40 (bag mix, unit) 4 الوحدات في المخزون [WS-MESH] Reinforcement mesh A252 sheet 2 الوحدات في المخزون [WS-INS] Lifting insert 2.5 t 4 الوحدات في المخزون"
+   "css:.jakh-workshop-material": "[WS-MIX] Precast concrete C40 (bag mix, unit) 1 الوحدات في المخزون"
   },
   "wps-companies-1": {
    "column:provider": "المزود",

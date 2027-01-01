@@ -8919,6 +8919,58 @@
 "The removed item that this one replaces.",
 "القطعة المزالة التي تحل هذه محلها."
 ],
+"jakh.material.need.action_buy": [
+"Opens a request for quotation for this product, with the quantity still to order.",
+"يفتح طلب عرض سعر لهذا المنتج بالكمية التي ما زال يجب طلبها."
+],
+"jakh.material.need.action_make": [
+"Opens a new manufacturing order for the quantity still to order.",
+"يفتح أمر تصنيع جديدًا بالكمية التي ما زال يجب طلبها."
+],
+"jakh.material.need.action_open_need": [
+"Opens the project document that needs the material. Ask for it there, so that the budget is checked.",
+"يفتح مستند المشروع الذي يحتاج المادة. اطلبها من هناك لتُراجع الميزانية."
+],
+"jakh.material.need.asked": [
+"Already requested, but no order is confirmed yet.",
+"مطلوب سابقًا، لكن لم يُؤكَّد أي أمر بعد."
+],
+"jakh.material.need.incoming": [
+"On confirmed orders and not yet received or finished.",
+"في أوامر مؤكدة ولم يُستلم أو يُنجز بعد."
+],
+"jakh.material.need.lead_days": [
+"The days the supplier needs to deliver, or the workshop needs to make it.",
+"الأيام التي يحتاجها المورّد للتوريد أو الورشة للتصنيع."
+],
+"jakh.material.need.line.action_open_document": [
+"Opens the order, the batch or the delivery of this line.",
+"يفتح الأمر أو الدفعة أو التوريد الخاص بهذا السطر."
+],
+"jakh.material.need.line_ids": [
+"Every need and every delivery by date, with the quantity left after it.",
+"كل احتياج وكل توريد حسب التاريخ مع الكمية المتبقية بعده."
+],
+"jakh.material.need.minimum": [
+"The quantity that should always stay in the store. It comes from the reordering rule of the product.",
+"الكمية التي يجب أن تبقى دائمًا في المخزن. تأتي من قاعدة إعادة الطلب للمنتج."
+],
+"jakh.material.need.needed": [
+"What open orders, batches and sites still need.",
+"الكمية التي ما زالت الأوامر والدفعات والمواقع المفتوحة تحتاجها."
+],
+"jakh.material.need.on_hand": [
+"In the store now, without goods that are on hold.",
+"الموجود في المخزن الآن دون البضائع المحجوزة للفحص أو الرفض."
+],
+"jakh.material.need.short_on": [
+"The first day on which the store cannot cover the need.",
+"أول يوم لا يغطي فيه المخزون الاحتياج."
+],
+"jakh.material.need.source": [
+"Made in the workshop, or bought from a supplier. It follows from the product and its bill of materials.",
+"يُصنع في الورشة أو يُشترى من مورّد. يُحدَّد من المنتج وقائمة مواده."
+],
 "jakh.material.plan.action_approve": [
 "Approves the plan as the basis of the budget.",
 "يعتمد الخطة أساسًا للميزانية."

@@ -610,11 +610,7 @@
     "العملاء المهتمين"
    ]
   },
-  "who": [
-   "estimator",
-   "director",
-   "tendering_manager"
-  ],
+  "who": [],
   "action": "crm.crm_lead_all_leads",
   "kind": "act_window",
   "model": "crm.lead"
@@ -850,9 +846,7 @@
     "الخطط المتكررة"
    ]
   },
-  "who": [
-   "director"
-  ],
+  "who": [],
   "action": "crm.crm_recurring_plan_action",
   "kind": "act_window",
   "model": "crm.recurring.plan"
@@ -996,15 +990,7 @@
     "الخدمات والمواد"
    ]
   },
-  "who": [
-   "production_manager",
-   "director",
-   "auditor",
-   "cfo",
-   "production_operator",
-   "accountant",
-   "tendering_manager"
-  ],
+  "who": [],
   "action": "sale.action_service_material",
   "kind": "act_window",
   "model": "account.analytic.line"
@@ -1512,11 +1498,9 @@
    ]
   },
   "who": [
-   "site_engineer",
    "estimator",
    "production_manager",
    "commercial_manager",
-   "procurement",
    "quality_hse",
    "inventory_manager",
    "project_accountant",
@@ -1525,8 +1509,6 @@
    "director",
    "hr_manager",
    "planner",
-   "purchase_manager",
-   "technical_engineer",
    "project_manager",
    "auditor",
    "quantity_surveyor",
@@ -2498,26 +2480,6 @@
   "model": "jakh.labour.charge"
  },
  {
-  "menu": "jakh_manufacturing.menu_demands",
-  "path": {
-   "en": [
-    "Projects",
-    "Fabrication requests"
-   ],
-   "ar": [
-    "المشاريع",
-    "طلبات التصنيع"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "director"
-  ],
-  "action": "jakh_manufacturing.action_demands",
-  "kind": "act_window",
-  "model": "jakh.fabrication.demand"
- },
- {
   "menu": "jakh_operations.menu_cost_allocations",
   "path": {
    "en": [
@@ -2538,720 +2500,6 @@
   "action": "jakh_operations.action_cost_allocations",
   "kind": "act_window",
   "model": "jakh.cost.allocation"
- },
- {
-  "menu": "jakh_manufacturing.menu_releases",
-  "path": {
-   "en": [
-    "Projects",
-    "Fabrication releases"
-   ],
-   "ar": [
-    "المشاريع",
-    "أذونات التصنيع"
-   ]
-  },
-  "who": [
-   "site_engineer",
-   "production_manager",
-   "director",
-   "planner",
-   "technical_engineer",
-   "project_manager",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.releases",
-  "kind": "act_window",
-  "model": "jakh.fabrication.release"
- },
- {
-  "menu": "jakh_manufacturing.menu_revisions",
-  "path": {
-   "en": [
-    "Projects",
-    "Revision history"
-   ],
-   "ar": [
-    "المشاريع",
-    "سجل الإصدارات"
-   ]
-  },
-  "who": [
-   "site_engineer",
-   "production_manager",
-   "director",
-   "technical_engineer",
-   "project_manager",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.revisions",
-  "kind": "act_window",
-  "model": "jakh.fabrication.revision"
- },
- {
-  "menu": "jakh_manufacturing.menu_screen",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Workshop screen"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "شاشة الورشة"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "production_operator"
-  ],
-  "action": "jakh_manufacturing.action_screen",
-  "kind": "client",
-  "model": ""
- },
- {
-  "menu": "jakh_manufacturing.menu_designs",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Standard designs"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "التصاميم القياسية"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "director",
-   "technical_engineer"
-  ],
-  "action": "jakh_manufacturing.action_designs",
-  "kind": "act_window",
-  "model": "mrp.bom"
- },
- {
-  "menu": "jakh_manufacturing.menu_cuttings",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Cutting plans"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "خطط القص"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "inventory_manager",
-   "storekeeper",
-   "director",
-   "auditor",
-   "cfo",
-   "production_operator",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_cuttings",
-  "kind": "act_window",
-  "model": "jakh.fabrication.cutting"
- },
- {
-  "menu": "jakh_manufacturing.menu_workshop_checks",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Workshop checks"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "فحوص الورشة"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "quality_hse",
-   "director",
-   "production_operator"
-  ],
-  "action": "jakh_manufacturing.action_workshop_checks",
-  "kind": "act_window",
-  "model": "jakh.quality.check"
- },
- {
-  "menu": "jakh_manufacturing.menu_tools",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Moulds and tools"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "القوالب والأدوات"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "quality_hse",
-   "inventory_manager",
-   "storekeeper",
-   "director",
-   "auditor",
-   "cfo",
-   "production_operator",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_tools",
-  "kind": "act_window",
-  "model": "jakh.fabrication.tool"
- },
- {
-  "menu": "jakh_manufacturing.menu_curing",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Curing"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "المعالجة"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "quality_hse",
-   "director",
-   "planner",
-   "project_manager",
-   "auditor",
-   "cfo",
-   "production_operator",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_curings",
-  "kind": "act_window",
-  "model": "jakh.curing"
- },
- {
-  "menu": "jakh_manufacturing.menu_curing_tests",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Strength tests"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "اختبارات المقاومة"
-   ]
-  },
-  "who": [
-   "site_engineer",
-   "production_manager",
-   "quality_hse",
-   "director",
-   "technical_engineer",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_curing_tests",
-  "kind": "act_window",
-  "model": "jakh.curing.test"
- },
- {
-  "menu": "jakh_manufacturing.menu_curing_plans",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Curing schedules"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "جداول المعالجة"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "quality_hse",
-   "director",
-   "technical_engineer"
-  ],
-  "action": "jakh_manufacturing.action_curing_plans",
-  "kind": "act_window",
-  "model": "jakh.curing.plan"
- },
- {
-  "menu": "jakh_manufacturing.menu_parts",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Sub-assemblies"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "التجميعات الفرعية"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "inventory_manager",
-   "storekeeper",
-   "director",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_parts",
-  "kind": "act_window",
-  "model": "jakh.fabrication.part"
- },
- {
-  "menu": "jakh_manufacturing.menu_reworks",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Rework orders"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "أوامر إعادة العمل"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "quality_hse",
-   "director",
-   "project_manager",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_reworks",
-  "kind": "act_window",
-  "model": "jakh.fabrication.rework"
- },
- {
-  "menu": "jakh_manufacturing.menu_concessions",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Units accepted as they are"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "الوحدات المقبولة كما هي"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "quality_hse",
-   "director",
-   "technical_engineer",
-   "project_manager",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_concessions",
-  "kind": "act_window",
-  "model": "jakh.fabrication.concession"
- },
- {
-  "menu": "jakh_manufacturing.menu_relabels",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "New lot numbers"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "أرقام دفعات جديدة"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "quality_hse",
-   "inventory_manager",
-   "storekeeper",
-   "director",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_relabels",
-  "kind": "act_window",
-  "model": "jakh.fabrication.relabel"
- },
- {
-  "menu": "jakh_manufacturing.menu_reversals",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Reversed production"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "الإنتاج المعكوس"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "project_accountant",
-   "director",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_reversals",
-  "kind": "act_window",
-  "model": "jakh.fabrication.reversal"
- },
- {
-  "menu": "jakh_manufacturing.menu_transfers",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Shared stock"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "المخزون المشترك"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "inventory_manager",
-   "project_accountant",
-   "storekeeper",
-   "director",
-   "project_manager",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_transfers",
-  "kind": "act_window",
-  "model": "jakh.fabrication.transfer"
- },
- {
-  "menu": "jakh_manufacturing.menu_notices",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Supplier recalls"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "استدعاءات الموردين"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "procurement",
-   "quality_hse",
-   "inventory_manager",
-   "director",
-   "purchase_manager",
-   "project_manager",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_notices",
-  "kind": "act_window",
-  "model": "jakh.fabrication.notice"
- },
- {
-  "menu": "jakh_manufacturing.menu_custodies",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Work at subcontractors"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "أعمال لدى مقاولي الباطن"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "procurement",
-   "quality_hse",
-   "inventory_manager",
-   "storekeeper",
-   "director",
-   "purchase_manager",
-   "project_manager",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_custodies",
-  "kind": "act_window",
-  "model": "jakh.fabrication.custody"
- },
- {
-  "menu": "jakh_manufacturing.menu_capacity",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Workshop capacity"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "طاقة الورشة"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "director",
-   "planner"
-  ],
-  "action": "jakh_manufacturing.action_capacity",
-  "kind": "server",
-  "model": "jakh.fabrication.load"
- },
- {
-  "menu": "jakh_manufacturing.menu_first_pass",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "First-time pass rate"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "نسبة النجاح من أول مرة"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "quality_hse",
-   "director"
-  ],
-  "action": "jakh_manufacturing.action_first_pass",
-  "kind": "act_window",
-  "model": "jakh.quality.check"
- },
- {
-  "menu": "jakh_manufacturing.menu_stoppages",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Work centre stoppages"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "توقفات مراكز العمل"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "director",
-   "planner",
-   "auditor",
-   "cfo",
-   "production_operator",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_stoppages",
-  "kind": "act_window",
-  "model": "jakh.fabrication.stoppage"
- },
- {
-  "menu": "jakh_manufacturing.menu_costs",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Fabrication cost check"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "فحص تكلفة التصنيع"
-   ]
-  },
-  "who": [
-   "project_accountant",
-   "director",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_costs",
-  "kind": "act_window",
-  "model": "jakh.fabrication.cost"
- },
- {
-  "menu": "jakh_manufacturing.menu_losses",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Repair and reversal losses"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "خسائر الإصلاح والعكس"
-   ]
-  },
-  "who": [
-   "project_accountant",
-   "director",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_losses",
-  "kind": "act_window",
-  "model": "jakh.fabrication.loss"
- },
- {
-  "menu": "jakh_manufacturing.menu_adjustments",
-  "path": {
-   "en": [
-    "Projects",
-    "Workshop",
-    "Cost corrections"
-   ],
-   "ar": [
-    "المشاريع",
-    "الورشة",
-    "تصحيحات التكلفة"
-   ]
-  },
-  "who": [
-   "project_accountant",
-   "director",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_adjustments",
-  "kind": "act_window",
-  "model": "jakh.fabrication.adjustment"
- },
- {
-  "menu": "jakh_manufacturing.menu_scraps",
-  "path": {
-   "en": [
-    "Projects",
-    "Scrap and waste",
-    "Scrap records"
-   ],
-   "ar": [
-    "المشاريع",
-    "الإتلاف والمخلفات",
-    "سجلات الإتلاف"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "quality_hse",
-   "inventory_manager",
-   "project_accountant",
-   "director",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_scraps",
-  "kind": "act_window",
-  "model": "jakh.fabrication.scrap"
- },
- {
-  "menu": "jakh_manufacturing.menu_offcuts",
-  "path": {
-   "en": [
-    "Projects",
-    "Scrap and waste",
-    "Reusable offcuts"
-   ],
-   "ar": [
-    "المشاريع",
-    "الإتلاف والمخلفات",
-    "بقايا القص القابلة لإعادة الاستخدام"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "inventory_manager",
-   "storekeeper",
-   "director"
-  ],
-  "action": "jakh_manufacturing.action_offcuts",
-  "kind": "server",
-  "model": "stock.quant"
- },
- {
-  "menu": "jakh_manufacturing.menu_waste",
-  "path": {
-   "en": [
-    "Projects",
-    "Scrap and waste",
-    "Waste transfers"
-   ],
-   "ar": [
-    "المشاريع",
-    "الإتلاف والمخلفات",
-    "عمليات نقل المخلفات"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "quality_hse",
-   "inventory_manager",
-   "storekeeper",
-   "director",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
-  "action": "jakh_manufacturing.action_waste",
-  "kind": "act_window",
-  "model": "jakh.fabrication.waste"
  },
  {
   "menu": "jakh_operations.menu_actual_feeds",
@@ -4820,6 +4068,7 @@
    ]
   },
   "who": [
+   "project_accountant",
    "director",
    "cfo",
    "subcontractor_manager",
@@ -4842,6 +4091,7 @@
    ]
   },
   "who": [
+   "project_accountant",
    "director",
    "cfo",
    "subcontractor_manager",
@@ -4866,6 +4116,7 @@
    ]
   },
   "who": [
+   "project_accountant",
    "director",
    "cfo",
    "subcontractor_manager",
@@ -4890,6 +4141,7 @@
    ]
   },
   "who": [
+   "project_accountant",
    "director",
    "cfo",
    "subcontractor_manager",
@@ -4923,6 +4175,1109 @@
   "action": "jakh_operations.action_service_entry_analysis",
   "kind": "act_window",
   "model": "jakh.subcontract.service.entry"
+ },
+ {
+  "menu": "mrp.menu_mrp_root",
+  "path": {
+   "en": [
+    "Manufacturing"
+   ],
+   "ar": [
+    "التصنيع"
+   ]
+  },
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "storekeeper",
+   "director",
+   "planner",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_area_manufacturing",
+  "kind": "client",
+  "model": ""
+ },
+ {
+  "menu": "jakh_manufacturing.menu_demands",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Requests and releases",
+    "Fabrication requests"
+   ],
+   "ar": [
+    "التصنيع",
+    "الطلبات وأذونات التصنيع",
+    "طلبات التصنيع"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "director"
+  ],
+  "action": "jakh_manufacturing.action_demands",
+  "kind": "act_window",
+  "model": "jakh.fabrication.demand"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_releases",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Requests and releases",
+    "Fabrication releases"
+   ],
+   "ar": [
+    "التصنيع",
+    "الطلبات وأذونات التصنيع",
+    "أذونات التصنيع"
+   ]
+  },
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "director",
+   "planner",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.releases",
+  "kind": "act_window",
+  "model": "jakh.fabrication.release"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_revisions",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Requests and releases",
+    "Revision history"
+   ],
+   "ar": [
+    "التصنيع",
+    "الطلبات وأذونات التصنيع",
+    "سجل الإصدارات"
+   ]
+  },
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "director",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.revisions",
+  "kind": "act_window",
+  "model": "jakh.fabrication.revision"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_custodies",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Requests and releases",
+    "Work at subcontractors"
+   ],
+   "ar": [
+    "التصنيع",
+    "الطلبات وأذونات التصنيع",
+    "أعمال لدى مقاولي الباطن"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "purchase_manager",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_custodies",
+  "kind": "act_window",
+  "model": "jakh.fabrication.custody"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_transfers",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Requests and releases",
+    "Shared stock"
+   ],
+   "ar": [
+    "التصنيع",
+    "الطلبات وأذونات التصنيع",
+    "المخزون المشترك"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "project_accountant",
+   "storekeeper",
+   "director",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_transfers",
+  "kind": "act_window",
+  "model": "jakh.fabrication.transfer"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_screen",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Workshop",
+    "Workshop screen"
+   ],
+   "ar": [
+    "التصنيع",
+    "الورشة",
+    "شاشة الورشة"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "production_operator"
+  ],
+  "action": "jakh_manufacturing.action_screen",
+  "kind": "client",
+  "model": ""
+ },
+ {
+  "menu": "mrp.menu_mrp_production_action",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Workshop",
+    "Manufacturing orders"
+   ],
+   "ar": [
+    "التصنيع",
+    "الورشة",
+    "أوامر التصنيع"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "director",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "action": "mrp.mrp_production_action",
+  "kind": "act_window",
+  "model": "mrp.production"
+ },
+ {
+  "menu": "mrp.menu_mrp_workorder_todo",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Workshop",
+    "Work orders"
+   ],
+   "ar": [
+    "التصنيع",
+    "الورشة",
+    "أوامر العمل"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "director",
+   "production_operator"
+  ],
+  "action": "mrp.mrp_workorder_todo",
+  "kind": "act_window",
+  "model": "mrp.workorder"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_parts",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Workshop",
+    "Sub-assemblies"
+   ],
+   "ar": [
+    "التصنيع",
+    "الورشة",
+    "التجميعات الفرعية"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_parts",
+  "kind": "act_window",
+  "model": "jakh.fabrication.part"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_reworks",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Workshop",
+    "Rework orders"
+   ],
+   "ar": [
+    "التصنيع",
+    "الورشة",
+    "أوامر إعادة العمل"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "director",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_reworks",
+  "kind": "act_window",
+  "model": "jakh.fabrication.rework"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_stoppages",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Workshop",
+    "Work centre stoppages"
+   ],
+   "ar": [
+    "التصنيع",
+    "الورشة",
+    "توقفات مراكز العمل"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "director",
+   "planner",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_stoppages",
+  "kind": "act_window",
+  "model": "jakh.fabrication.stoppage"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_reversals",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Workshop",
+    "Reversed production"
+   ],
+   "ar": [
+    "التصنيع",
+    "الورشة",
+    "الإنتاج المعكوس"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_reversals",
+  "kind": "act_window",
+  "model": "jakh.fabrication.reversal"
+ },
+ {
+  "menu": "mrp.menu_mrp_unbuild",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Workshop",
+    "Unbuild orders"
+   ],
+   "ar": [
+    "التصنيع",
+    "الورشة",
+    "أوامر التفكيك"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "production_operator"
+  ],
+  "action": "mrp.mrp_unbuild",
+  "kind": "act_window",
+  "model": "mrp.unbuild"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_board",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Planning",
+    "Planning board"
+   ],
+   "ar": [
+    "التصنيع",
+    "التخطيط",
+    "لوحة التخطيط"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "director",
+   "planner"
+  ],
+  "action": "jakh_manufacturing.action_board",
+  "kind": "client",
+  "model": ""
+ },
+ {
+  "menu": "jakh_manufacturing.menu_material_plan",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Planning",
+    "Material plan"
+   ],
+   "ar": [
+    "التصنيع",
+    "التخطيط",
+    "خطة المواد"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "procurement",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "planner",
+   "purchase_manager"
+  ],
+  "action": "jakh_manufacturing.action_material_plan",
+  "kind": "server",
+  "model": "jakh.material.need"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_capacity",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Planning",
+    "Workshop capacity"
+   ],
+   "ar": [
+    "التصنيع",
+    "التخطيط",
+    "طاقة الورشة"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "director",
+   "planner"
+  ],
+  "action": "jakh_manufacturing.action_capacity",
+  "kind": "server",
+  "model": "jakh.fabrication.load"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_designs",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Designs and materials",
+    "Standard designs"
+   ],
+   "ar": [
+    "التصنيع",
+    "التصاميم والمواد",
+    "التصاميم القياسية"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "director",
+   "technical_engineer"
+  ],
+  "action": "jakh_manufacturing.action_designs",
+  "kind": "act_window",
+  "model": "mrp.bom"
+ },
+ {
+  "menu": "mrp.menu_mrp_bom_form_action",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Designs and materials",
+    "Bills of materials"
+   ],
+   "ar": [
+    "التصنيع",
+    "التصاميم والمواد",
+    "قوائم المواد"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "director",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "action": "mrp.mrp_bom_form_action",
+  "kind": "act_window",
+  "model": "mrp.bom"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_cuttings",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Designs and materials",
+    "Cutting plans"
+   ],
+   "ar": [
+    "التصنيع",
+    "التصاميم والمواد",
+    "خطط القص"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_cuttings",
+  "kind": "act_window",
+  "model": "jakh.fabrication.cutting"
+ },
+ {
+  "menu": "mrp.menu_mrp_product_form",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Designs and materials",
+    "Products"
+   ],
+   "ar": [
+    "التصنيع",
+    "التصاميم والمواد",
+    "المنتجات"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "director",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "action": "mrp.product_template_action",
+  "kind": "act_window",
+  "model": "product.template"
+ },
+ {
+  "menu": "mrp.menu_mrp_traceability",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Designs and materials",
+    "Lots/serial numbers"
+   ],
+   "ar": [
+    "التصنيع",
+    "التصاميم والمواد",
+    "أرقام الدفعات/الأرقام التسلسلية"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "director",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "action": "stock.action_production_lot_form",
+  "kind": "act_window",
+  "model": "stock.lot"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_relabels",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Designs and materials",
+    "New lot numbers"
+   ],
+   "ar": [
+    "التصنيع",
+    "التصاميم والمواد",
+    "أرقام دفعات جديدة"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_relabels",
+  "kind": "act_window",
+  "model": "jakh.fabrication.relabel"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_workshop_checks",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Quality",
+    "Workshop checks"
+   ],
+   "ar": [
+    "التصنيع",
+    "الجودة",
+    "فحوص الورشة"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "director",
+   "production_operator"
+  ],
+  "action": "jakh_manufacturing.action_workshop_checks",
+  "kind": "act_window",
+  "model": "jakh.quality.check"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_concessions",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Quality",
+    "Units accepted as they are"
+   ],
+   "ar": [
+    "التصنيع",
+    "الجودة",
+    "الوحدات المقبولة كما هي"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "director",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_concessions",
+  "kind": "act_window",
+  "model": "jakh.fabrication.concession"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_notices",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Quality",
+    "Supplier recalls"
+   ],
+   "ar": [
+    "التصنيع",
+    "الجودة",
+    "استدعاءات الموردين"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "director",
+   "purchase_manager",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_notices",
+  "kind": "act_window",
+  "model": "jakh.fabrication.notice"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_first_pass",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Quality",
+    "First-time pass rate"
+   ],
+   "ar": [
+    "التصنيع",
+    "الجودة",
+    "نسبة النجاح من أول مرة"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "director"
+  ],
+  "action": "jakh_manufacturing.action_first_pass",
+  "kind": "act_window",
+  "model": "jakh.quality.check"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_curing",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Curing and tools",
+    "Curing"
+   ],
+   "ar": [
+    "التصنيع",
+    "المعالجة والأدوات",
+    "المعالجة"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_curings",
+  "kind": "act_window",
+  "model": "jakh.curing"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_curing_tests",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Curing and tools",
+    "Strength tests"
+   ],
+   "ar": [
+    "التصنيع",
+    "المعالجة والأدوات",
+    "اختبارات المقاومة"
+   ]
+  },
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "technical_engineer",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_curing_tests",
+  "kind": "act_window",
+  "model": "jakh.curing.test"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_curing_plans",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Curing and tools",
+    "Curing schedules"
+   ],
+   "ar": [
+    "التصنيع",
+    "المعالجة والأدوات",
+    "جداول المعالجة"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "director",
+   "technical_engineer"
+  ],
+  "action": "jakh_manufacturing.action_curing_plans",
+  "kind": "act_window",
+  "model": "jakh.curing.plan"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_tools",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Curing and tools",
+    "Moulds and tools"
+   ],
+   "ar": [
+    "التصنيع",
+    "المعالجة والأدوات",
+    "القوالب والأدوات"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_tools",
+  "kind": "act_window",
+  "model": "jakh.fabrication.tool"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_scraps",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Scrap and waste",
+    "Scrap records"
+   ],
+   "ar": [
+    "التصنيع",
+    "الإتلاف والمخلفات",
+    "سجلات الإتلاف"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "inventory_manager",
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_scraps",
+  "kind": "act_window",
+  "model": "jakh.fabrication.scrap"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_offcuts",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Scrap and waste",
+    "Reusable offcuts"
+   ],
+   "ar": [
+    "التصنيع",
+    "الإتلاف والمخلفات",
+    "بقايا القص القابلة لإعادة الاستخدام"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director"
+  ],
+  "action": "jakh_manufacturing.action_offcuts",
+  "kind": "server",
+  "model": "stock.quant"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_waste",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Scrap and waste",
+    "Waste transfers"
+   ],
+   "ar": [
+    "التصنيع",
+    "الإتلاف والمخلفات",
+    "عمليات نقل المخلفات"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "quality_hse",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_waste",
+  "kind": "act_window",
+  "model": "jakh.fabrication.waste"
+ },
+ {
+  "menu": "mrp.menu_mrp_scrap",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Scrap and waste",
+    "Other scrap"
+   ],
+   "ar": [
+    "التصنيع",
+    "الإتلاف والمخلفات",
+    "إتلاف آخر"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "director",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "action": "stock.stock_scrapped_moves_action",
+  "kind": "act_window",
+  "model": "stock.move"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_costs",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Costs",
+    "Fabrication cost check"
+   ],
+   "ar": [
+    "التصنيع",
+    "التكاليف",
+    "فحص تكلفة التصنيع"
+   ]
+  },
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_costs",
+  "kind": "act_window",
+  "model": "jakh.fabrication.cost"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_losses",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Costs",
+    "Repair and reversal losses"
+   ],
+   "ar": [
+    "التصنيع",
+    "التكاليف",
+    "خسائر الإصلاح والعكس"
+   ]
+  },
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_losses",
+  "kind": "act_window",
+  "model": "jakh.fabrication.loss"
+ },
+ {
+  "menu": "jakh_manufacturing.menu_adjustments",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Costs",
+    "Cost corrections"
+   ],
+   "ar": [
+    "التصنيع",
+    "التكاليف",
+    "تصحيحات التكلفة"
+   ]
+  },
+  "who": [
+   "project_accountant",
+   "director",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_manufacturing.action_adjustments",
+  "kind": "act_window",
+  "model": "jakh.fabrication.adjustment"
+ },
+ {
+  "menu": "mrp.menu_mrp_work_order_report",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Reporting",
+    "Work orders"
+   ],
+   "ar": [
+    "التصنيع",
+    "إعداد التقارير",
+    "أوامر العمل"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "director",
+   "production_operator"
+  ],
+  "action": "mrp.mrp_workorder_report",
+  "kind": "act_window",
+  "model": "mrp.workorder"
+ },
+ {
+  "menu": "mrp.menu_mrp_workcenter_productivity_report",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Reporting",
+    "Overall equipment effectiveness"
+   ],
+   "ar": [
+    "التصنيع",
+    "إعداد التقارير",
+    "الفاعلية الشاملة للمعدات"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "production_operator"
+  ],
+  "action": "mrp.mrp_workcenter_productivity_report",
+  "kind": "act_window",
+  "model": "mrp.workcenter.productivity"
+ },
+ {
+  "menu": "mrp.menu_mrp_config",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Configuration",
+    "Settings"
+   ],
+   "ar": [
+    "التصنيع",
+    "التهيئة",
+    "الإعدادات"
+   ]
+  },
+  "who": [],
+  "action": "mrp.action_mrp_configuration",
+  "kind": "act_window",
+  "model": "res.config.settings"
+ },
+ {
+  "menu": "mrp.menu_view_resource_search_mrp",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Configuration",
+    "Work centers"
+   ],
+   "ar": [
+    "التصنيع",
+    "التهيئة",
+    "مراكز العمل"
+   ]
+  },
+  "who": [
+   "production_manager"
+  ],
+  "action": "mrp.mrp_workcenter_action",
+  "kind": "act_window",
+  "model": "mrp.workcenter"
+ },
+ {
+  "menu": "mrp.menu_mrp_routing_action",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Configuration",
+    "Operations"
+   ],
+   "ar": [
+    "التصنيع",
+    "التهيئة",
+    "العمليات"
+   ]
+  },
+  "who": [
+   "production_manager"
+  ],
+  "action": "mrp.mrp_routing_action",
+  "kind": "act_window",
+  "model": "mrp.routing.workcenter"
  },
  {
   "menu": "jakh_core.menu_area_stores",
@@ -5371,16 +5726,13 @@
     "المخازن والمخزون",
     "المخزون",
     "العمليات",
-    "المهام",
-    "عمليات النقل المجمّعة"
+    "المهام المجمعة",
+    "التحويلات المجمعة"
    ]
   },
   "who": [
-   "production_manager",
    "inventory_manager",
-   "storekeeper",
-   "director",
-   "production_operator"
+   "storekeeper"
   ],
   "action": "stock.stock_picking_batch_action",
   "kind": "act_window",
@@ -5668,7 +6020,7 @@
     "المخازن والمخزون",
     "المخزون",
     "إعداد التقارير",
-    "المخزون حسب المكان"
+    "المخزون حسب الموقع"
    ]
   },
   "who": [
@@ -8203,13 +8555,7 @@
     "العناصر التحليلية"
    ]
   },
-  "who": [
-   "project_accountant",
-   "director",
-   "auditor",
-   "cfo",
-   "accountant"
-  ],
+  "who": [],
   "action": "analytic.account_analytic_line_action_entries",
   "kind": "act_window",
   "model": "account.analytic.line"
@@ -8406,7 +8752,7 @@
     "المالية والمحاسبة",
     "إعداد التقارير",
     "الإدارة",
-    "تحليل التدفقات النقدية"
+    "تحليل التدفق النقدي"
    ]
   },
   "who": [
@@ -8743,10 +9089,7 @@
     "طرق التقريب"
    ]
   },
-  "who": [
-   "director",
-   "cfo"
-  ],
+  "who": [],
   "action": "account.rounding_list_action",
   "kind": "act_window",
   "model": "account.cash.rounding"
@@ -8815,10 +9158,7 @@
     "نماذج التوزيع التحليلي"
    ]
   },
-  "who": [
-   "director",
-   "cfo"
-  ],
+  "who": [],
   "action": "analytic.action_analytic_distribution_model",
   "kind": "act_window",
   "model": "account.analytic.distribution.model"
@@ -8839,10 +9179,7 @@
     "الحسابات التحليلية"
    ]
   },
-  "who": [
-   "director",
-   "cfo"
-  ],
+  "who": [],
   "action": "analytic.action_account_analytic_account_form",
   "kind": "act_window",
   "model": "account.analytic.account"
@@ -8863,10 +9200,7 @@
     "الخطط التحليلية"
    ]
   },
-  "who": [
-   "director",
-   "cfo"
-  ],
+  "who": [],
   "action": "analytic.account_analytic_plan_action",
   "kind": "act_window",
   "model": "account.analytic.plan"
@@ -8977,9 +9311,7 @@
    ]
   },
   "who": [
-   "director",
-   "hr_manager",
-   "cfo"
+   "hr_manager"
   ],
   "action": "hr.hr_department_kanban_action",
   "kind": "act_window",
@@ -9950,13 +10282,7 @@
    ]
   },
   "who": [
-   "commercial_manager",
-   "quality_hse",
-   "director",
-   "hr_manager",
-   "purchase_manager",
-   "plant_manager",
-   "cfo"
+   "hr_manager"
   ],
   "action": "hr_holidays.hr_leave_action_action_approve_department",
   "kind": "act_window",
@@ -9979,13 +10305,7 @@
    ]
   },
   "who": [
-   "commercial_manager",
-   "quality_hse",
-   "director",
-   "hr_manager",
-   "purchase_manager",
-   "plant_manager",
-   "cfo"
+   "hr_manager"
   ],
   "action": "hr_holidays.hr_leave_allocation_action_approve_department",
   "kind": "act_window",
@@ -10352,7 +10672,7 @@
     "الأفراد والموارد البشرية",
     "الحضور",
     "إعداد التقارير",
-    "سجل الإجازات"
+    "دفتر الإجازات"
    ]
   },
   "who": [
@@ -12325,7 +12645,7 @@
     "الإنتاجية",
     "التقويم",
     "التهيئة",
-    "التقويمات"
+    "التقاويم"
    ]
   },
   "who": [
@@ -13245,20 +13565,16 @@
    ]
   },
   "who": [
-   "production_manager",
    "commercial_manager",
    "quality_hse",
    "inventory_manager",
    "project_accountant",
    "director",
    "hr_manager",
-   "planner",
-   "document_controller",
    "purchase_manager",
    "project_manager",
    "auditor",
    "cfo",
-   "production_operator",
    "accountant",
    "tendering_manager"
   ],
@@ -14039,264 +14355,5 @@
   "action": "spreadsheet_dashboard.spreadsheet_dashboard_share_action_configuration_share_links",
   "kind": "act_window",
   "model": "spreadsheet.dashboard.share"
- },
- {
-  "menu": "mrp.menu_mrp_production_action",
-  "path": {
-   "en": [
-    "Manufacturing",
-    "Operations",
-    "Manufacturing orders"
-   ],
-   "ar": [
-    "التصنيع",
-    "العمليات",
-    "أوامر التصنيع"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "production_operator"
-  ],
-  "action": "mrp.mrp_production_action",
-  "kind": "act_window",
-  "model": "mrp.production"
- },
- {
-  "menu": "mrp.menu_mrp_workorder_todo",
-  "path": {
-   "en": [
-    "Manufacturing",
-    "Operations",
-    "Work orders"
-   ],
-   "ar": [
-    "التصنيع",
-    "العمليات",
-    "أوامر العمل"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "production_operator"
-  ],
-  "action": "mrp.mrp_workorder_todo",
-  "kind": "act_window",
-  "model": "mrp.workorder"
- },
- {
-  "menu": "mrp.menu_mrp_unbuild",
-  "path": {
-   "en": [
-    "Manufacturing",
-    "Operations",
-    "Unbuild orders"
-   ],
-   "ar": [
-    "التصنيع",
-    "العمليات",
-    "أوامر التفكيك"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "production_operator"
-  ],
-  "action": "mrp.mrp_unbuild",
-  "kind": "act_window",
-  "model": "mrp.unbuild"
- },
- {
-  "menu": "mrp.menu_mrp_scrap",
-  "path": {
-   "en": [
-    "Manufacturing",
-    "Operations",
-    "Scrap"
-   ],
-   "ar": [
-    "التصنيع",
-    "العمليات",
-    "مخلفات التصنيع"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "production_operator"
-  ],
-  "action": "stock.stock_scrapped_moves_action",
-  "kind": "act_window",
-  "model": "stock.move"
- },
- {
-  "menu": "mrp.menu_mrp_product_form",
-  "path": {
-   "en": [
-    "Manufacturing",
-    "Products",
-    "Products"
-   ],
-   "ar": [
-    "التصنيع",
-    "المنتجات",
-    "المنتجات"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "production_operator"
-  ],
-  "action": "mrp.product_template_action",
-  "kind": "act_window",
-  "model": "product.template"
- },
- {
-  "menu": "mrp.menu_mrp_bom_form_action",
-  "path": {
-   "en": [
-    "Manufacturing",
-    "Products",
-    "Bills of materials"
-   ],
-   "ar": [
-    "التصنيع",
-    "المنتجات",
-    "قوائم المواد"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "production_operator"
-  ],
-  "action": "mrp.mrp_bom_form_action",
-  "kind": "act_window",
-  "model": "mrp.bom"
- },
- {
-  "menu": "mrp.menu_mrp_traceability",
-  "path": {
-   "en": [
-    "Manufacturing",
-    "Products",
-    "Lots/serial numbers"
-   ],
-   "ar": [
-    "التصنيع",
-    "المنتجات",
-    "أرقام الدفعات/الأرقام التسلسلية"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "production_operator"
-  ],
-  "action": "stock.action_production_lot_form",
-  "kind": "act_window",
-  "model": "stock.lot"
- },
- {
-  "menu": "mrp.menu_mrp_work_order_report",
-  "path": {
-   "en": [
-    "Manufacturing",
-    "Reporting",
-    "Work orders"
-   ],
-   "ar": [
-    "التصنيع",
-    "إعداد التقارير",
-    "أوامر العمل"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "production_operator"
-  ],
-  "action": "mrp.mrp_workorder_report",
-  "kind": "act_window",
-  "model": "mrp.workorder"
- },
- {
-  "menu": "mrp.menu_mrp_workcenter_productivity_report",
-  "path": {
-   "en": [
-    "Manufacturing",
-    "Reporting",
-    "Overall equipment effectiveness"
-   ],
-   "ar": [
-    "التصنيع",
-    "إعداد التقارير",
-    "الفاعلية الشاملة للمعدات"
-   ]
-  },
-  "who": [
-   "production_manager",
-   "production_operator"
-  ],
-  "action": "mrp.mrp_workcenter_productivity_report",
-  "kind": "act_window",
-  "model": "mrp.workcenter.productivity"
- },
- {
-  "menu": "mrp.menu_mrp_config",
-  "path": {
-   "en": [
-    "Manufacturing",
-    "Configuration",
-    "Settings"
-   ],
-   "ar": [
-    "التصنيع",
-    "التهيئة",
-    "الإعدادات"
-   ]
-  },
-  "who": [],
-  "action": "mrp.action_mrp_configuration",
-  "kind": "act_window",
-  "model": "res.config.settings"
- },
- {
-  "menu": "mrp.menu_view_resource_search_mrp",
-  "path": {
-   "en": [
-    "Manufacturing",
-    "Configuration",
-    "Work centers"
-   ],
-   "ar": [
-    "التصنيع",
-    "التهيئة",
-    "مراكز العمل"
-   ]
-  },
-  "who": [
-   "production_manager"
-  ],
-  "action": "mrp.mrp_workcenter_action",
-  "kind": "act_window",
-  "model": "mrp.workcenter"
- },
- {
-  "menu": "mrp.menu_mrp_routing_action",
-  "path": {
-   "en": [
-    "Manufacturing",
-    "Configuration",
-    "Operations"
-   ],
-   "ar": [
-    "التصنيع",
-    "التهيئة",
-    "العمليات"
-   ]
-  },
-  "who": [
-   "production_manager"
-  ],
-  "action": "mrp.mrp_routing_action",
-  "kind": "act_window",
-  "model": "mrp.routing.workcenter"
  }
 ]

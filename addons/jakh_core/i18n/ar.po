@@ -8640,3 +8640,31 @@ msgstr "إضافة المنتجات وتعديلها"
 #: model:res.groups,name:jakh_core.group_service_recorder
 msgid "Record measured subcontract work"
 msgstr "تسجيل الأعمال المقيسة لمقاولي الباطن"
+
+#. module: board
+#. odoo-javascript
+#: code:addons/board/static/src/board_controller.xml:0
+msgid ""
+"To add your first report into this dashboard, go to any\n"
+"                  menu, switch to list or graph view, and click"
+msgstr "لإضافة أول تقرير إلى لوحة المعلومات هذه، افتح أي قائمة وانتقل إلى عرض القائمة أو الرسم البياني ثم اضغط"
+
+#. module: board
+#. odoo-javascript
+#: code:addons/board/static/src/board_controller.xml:0
+msgid ""
+"You can filter and group data before inserting into the\n"
+"                  dashboard using the search options."
+msgstr "يمكنك تصفية البيانات وتجميعها من خيارات البحث قبل إضافتها إلى لوحة المعلومات."
+
+#. module: board
+#. odoo-javascript
+#: code:addons/board/static/src/board_controller.xml:0
+msgid "Your personal dashboard is empty"
+msgstr "لوحة معلوماتك الشخصية فارغة"
+
+#. module: board
+#. odoo-javascript
+#: code:addons/board/static/src/board_controller.xml:0
+msgid "in the extended search options."
+msgstr "في خيارات البحث الموسعة."

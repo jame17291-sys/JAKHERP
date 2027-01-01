@@ -38,7 +38,7 @@ class AssistantJobVersion(models.Model):
     name = fields.Char(string='Name', compute='_compute_name')
     state = fields.Selection(VERSION_STATES, string='Status', required=True, default='new', readonly=True)
     config_json = fields.Json(string='Configuration', readonly=True,
-                              help='Model, effort, system prompt, tools and playbook, as they were in git.')
+                              help='Everything this version of the job works with, as it was when it was tested.')
     model = fields.Char(readonly=True)
     effort = fields.Char(readonly=True)
     budget_usd = fields.Float(string='Budget (USD)', readonly=True)

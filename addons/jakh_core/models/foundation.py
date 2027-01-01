@@ -333,14 +333,19 @@ class ModuleMenu(models.Model):
         return result
 
     @api.model
+    def _jakh_named_native_menus(self):
+        """The supplied menus whose name JAKH chose itself. An addon adds the ones it names."""
+        return {xmlid for xmlid, *_rest in NATIVE_APPS} | {xmlid for xmlid, _name in RENAMED_NATIVE_MENUS} | {
+            'spreadsheet_dashboard.spreadsheet_dashboard_menu_root'}
+
+    @api.model
     def _jakh_sentence_case_native_menus(self):
         """The engine's menus and the pages they open in sentence case, like JAKH's own (owner, 18 December 2026).
 
         Only the English source name changes; Arabic and other translations are kept as they are. Menus JAKH
-        names itself (its areas, NATIVE_APPS, RENAMED_NATIVE_MENUS, Saved Dashboards) keep their chosen names.
+        names itself keep their chosen names.
         """
-        chosen = {xmlid for xmlid, *_rest in NATIVE_APPS} | {xmlid for xmlid, _name in RENAMED_NATIVE_MENUS}
-        chosen.add('spreadsheet_dashboard.spreadsheet_dashboard_menu_root')
+        chosen = self._jakh_named_native_menus()
         data = self.env['ir.model.data'].sudo().search([('model', '=', 'ir.ui.menu')])
         native = {row.res_id for row in data
                   if not row.module.startswith(('jakh_', '__')) and row.complete_name not in chosen}
