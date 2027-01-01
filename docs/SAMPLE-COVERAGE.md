@@ -94,7 +94,8 @@ accounting rows before and after, and change nothing when they run again:
   closed; the other waits for purchasing, for the presenter and for the guide. A script of its own, because the two above
   run only once on a demonstration.
 - `scripts/demo_planning.py` (1 January 2027): orders on the planning board, some booked and some waiting, and a material
-  plan with a part that is short, one that comes too late and one that is already asked for.
+  plan with a part that is short, one that comes too late and one that is already asked for. Two finished orders for
+  handrail posts left offcuts with their own number in the store.
 - `scripts/demo_corrections.py` (1 January 2027): puts right sample data that did not fit its project or left a screen
   empty: employee records of every sample person, hours with a work package and a cost, machines of the plant register with
   their bookings, guarantees with their advance, and wrong places, snags and texts. It looks for what is wrong, so data that

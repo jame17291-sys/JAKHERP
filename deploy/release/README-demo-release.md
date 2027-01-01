@@ -6,8 +6,8 @@ live on 18 December 2026 (eleventh attempt; the earlier ten rolled back by thems
 release's controller was generated in Cloud Shell for that one commit and is not in Git; this
 tool reads the release's values from the candidate image and a rehearsal record instead.
 
-Nothing here has run on the server yet. Its first use is the first real test: check and rehearse
-change nothing live, so run them first and read what they say.
+It took `213bae50` live on 1 January 2027 (`deploy/CURRENT-RELEASE.md`). Check and rehearse change
+nothing live, so run them first and read what they say.
 
 ## Once, in Cloud Shell
 
