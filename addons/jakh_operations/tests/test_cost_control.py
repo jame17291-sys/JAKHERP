@@ -1,4 +1,8 @@
 """Cost control by WBS line and cost type (30 October 2026); fresh synthetic DB only."""
+import re
+
+from lxml import etree
+
 from odoo import Command, fields
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
@@ -122,3 +126,18 @@ class TestCostControl(TransactionCase):
         order.order_line.jakh_wbs_id = self.wbs
         order.button_confirm()
         self.assertEqual(order.state, 'purchase')
+
+    def test_screens_open_with_the_filters_they_name(self):
+        """An opening filter that its search view does not have is ignored without a message (faults list, no. 10)."""
+        action = self.env.ref('jakh_operations.action_budget_lines')
+        self.assertEqual(action.search_view_id, self.env.ref('jakh_operations.budget_line_search'))
+        owned = self.env['ir.model.data'].search([('model', '=', 'ir.actions.act_window'), ('module', '=like', 'jakh%')])
+        names = {row.res_id: row.complete_name for row in owned}
+        missing = []
+        for row in self.env['ir.actions.act_window'].browse(names).exists():
+            wanted = re.findall(r'search_default_(\w+)', row.context or '')
+            if wanted and row.res_model in self.env:
+                arch = self.env[row.res_model].get_view(row.search_view_id.id, 'search')['arch']
+                known = {node.get('name') for node in etree.fromstring(arch).iter('filter', 'field')}
+                missing += ['%s: %s' % (names[row.id], name) for name in wanted if name not in known]
+        self.assertFalse(missing)

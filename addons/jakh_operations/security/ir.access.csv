@@ -176,6 +176,7 @@ control_report_line_company,Project-control output company restriction,jakh.proj
 control_report_line_owner,Project-control output parent access,jakh.project.control.report.line,,crud,"[('wizard_id', 'access', 'read')]"
 ses_manager,Manager subcontract service entries,jakh.subcontract.service.entry,jakh_core.group_manager,crud,
 ses_pm,Project manager subcontract service entries,jakh.subcontract.service.entry,jakh_core.group_project_manager,cru,
+ses_recorder,Measured subcontract work is recorded,jakh.subcontract.service.entry,jakh_core.group_service_recorder,cru,
 ses_procurement,Procurement subcontract service entries,jakh.subcontract.service.entry,jakh_core.group_procurement,cru,
 ses_finance,Finance subcontract service entries,jakh.subcontract.service.entry,jakh_core.group_finance,crud,
 ses_company,Subcontract service-entry company restriction,jakh.subcontract.service.entry,,crud,"[('company_id', 'in', company_ids)]"
@@ -802,6 +803,8 @@ quality_cost_auditor,Cost of poor quality for auditors,jakh.quality.cost,jakh_co
 quality_cost_scope,Cost of poor quality scope,jakh.quality.cost,,r,"[('company_id', 'in', company_ids), '|', ('project_id', '=', False), ('project_id', 'access', 'read')]"
 purchase_document_accountant,Orders and bills for those who enter bills,purchase.bill.union,account.group_account_invoice,r,
 purchase_order_pm,Project managers read the orders of their projects,purchase.order,jakh_core.group_project_manager,r,"[('jakh_request_id.project_id', 'access', 'read')]"
+purchase_order_recorder,Recorders of subcontract work read the orders of their projects,purchase.order,jakh_core.group_service_recorder,r,"[('jakh_request_id.project_id', 'access', 'read')]"
+purchase_order_line_recorder,Recorders of subcontract work read the order lines of their projects,purchase.order.line,jakh_core.group_service_recorder,r,"[('order_id', 'access', 'read')]"
 purchase_order_line_pm,Project managers read the order lines of their projects,purchase.order.line,jakh_core.group_project_manager,r,"[('order_id', 'access', 'read')]"
 variation_procurement,Procurement reads the approved subcontract variations it adds to orders,jakh.project.variation,jakh_core.group_procurement,r,"[('variation_type', '=', 'subcontract'), ('state', '=', 'approved')]"
 order_closing_procurement,Procurement closes the rest of an order,jakh.order.closing,jakh_core.group_procurement,crud,

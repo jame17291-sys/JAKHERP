@@ -29,6 +29,14 @@ class TestEstimateWorkflow(TransactionCase):
         estimate.with_user(self.manager).action_approve()
         return estimate.with_user(self.manager)
 
+    def test_estimate_analysis_opens_from_its_menu_for_estimators(self):
+        estimate = self._estimate()
+        action = self.env.ref('jakh_estimate.action_open_estimate_analysis').with_user(self.estimator).run()
+        self.assertEqual((action['res_model'], action['domain'][0]), ('jakh.estimate', ('company_id', '=', self.company.id)))
+        self.assertIn(estimate, self.env['jakh.estimate'].with_user(self.estimator).search(action['domain']))
+        with self.assertRaises(AccessError):
+            self.env.ref('jakh_estimate.action_open_estimate_analysis').with_user(self.technical).run()
+
     def test_opportunity_shortcuts_open_only_its_awarded_records(self):
         lead = self.env['crm.lead'].with_user(self.manager).create({'name': 'Linked award', 'type': 'opportunity', 'partner_id': self.partner.id, 'company_id': self.company.id})
         estimate = self._estimate()

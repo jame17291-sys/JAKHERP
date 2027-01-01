@@ -54,6 +54,8 @@ managed_readonly_account_partial_reconcile,managed readonly account partial reco
 managed_readonly_account_full_reconcile,managed readonly account full reconcile,account.full.reconcile,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 managed_readonly_account_journal,managed readonly account journal,account.journal,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 managed_readonly_account_account,managed readonly account account,account.account,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+product_editor_template,Product editors add and change products,product.template,jakh_core.group_product_editor,cru,
+product_editor_product,Product editors add and change product variants,product.product,jakh_core.group_product_editor,cru,
 managed_readonly_product_template,managed readonly product template,product.template,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 managed_readonly_product_product,managed readonly product product,product.product,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 managed_readonly_product_supplierinfo,managed readonly product supplierinfo,product.supplierinfo,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"

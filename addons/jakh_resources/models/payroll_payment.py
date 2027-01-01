@@ -62,6 +62,7 @@ class WPSExclusion(models.Model):
     _description = 'Worker left out of WPS'
     _inherit = ['mail.thread']
     _order = 'date_from desc, id desc'
+    _rec_name = 'employee_id'
 
     employee_id = fields.Many2one('hr.employee', string='Employee', required=True, index=True, tracking=True)
     company_id = fields.Many2one(related='employee_id.company_id', string='Company', store=True, index=True)

@@ -576,7 +576,7 @@ class JakhEstimate(models.Model):
     def action_analysis(self):
         if not self.env.user.has_group(FINANCIAL):
             raise AccessError(_('Estimate amounts are restricted to financial roles.'))
-        action = self.env.ref('jakh_estimate.action_estimate_analysis').read()[0]
+        action = self.env['ir.actions.act_window']._for_xml_id('jakh_estimate.action_estimate_analysis')
         action['name'] = _('Estimate analysis · %s', self.env.company.currency_id.name)
         action['domain'] = [('company_id', '=', self.env.company.id), ('currency_id', '=', self.env.company.currency_id.id)]
         return action

@@ -1,0 +1,1835 @@
+[
+ {
+  "key": "reports-home",
+  "menu": "jakh_core.menu_reports",
+  "article": "reports",
+  "person": "director",
+  "related": [
+   "portfolio-health",
+   "cost-and-forecast",
+   "scheduled-reports"
+  ],
+  "purpose": [
+   "All reports you may open, sorted by subject.",
+   "كل التقارير التي يمكنك فتحها مرتبة حسب الموضوع."
+  ],
+  "when": [
+   "When you have a question about money, time or stock.",
+   "عندما يكون لديك سؤال عن المال أو الوقت أو المخزون."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a report",
+     "اعثر على تقرير"
+    ],
+    "width": 1600,
+    "height": 1000,
+    "steps": [
+     [
+      "css:.jakh-hub-search input",
+      "Type what you want to know, such as cash.",
+      "اكتب ما تريد معرفته، مثل النقد."
+     ],
+     [
+      "css:.jakh-hub-topics button:nth-of-type(2)",
+      "Or press a subject.",
+      "أو اضغط موضوعًا."
+     ],
+     [
+      "css:.jakh-hub-open",
+      "Press {} on the card of the report.",
+      "اضغط {} في بطاقة التقرير."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The construction director of the sample company finds 86 reports here. Others see only those of their work.",
+   "يجد مدير الإنشاءات في شركة العينة 86 تقريرًا هنا. ويرى الآخرون تقارير عملهم فقط."
+  ],
+  "mistakes": [
+   [
+    [
+     "A report is missing",
+     "تقرير غير موجود"
+    ],
+    [
+     "Your designation does not include it. Ask an administrator.",
+     "وظيفتك لا تشمله. اسأل مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "portfolio-health",
+  "menu": "jakh_operations.menu_portfolio_summary",
+  "article": "reports",
+  "person": "project_accountant",
+  "related": [
+   "cost-and-forecast",
+   "project-warnings",
+   "executive-dashboard"
+  ],
+  "purpose": [
+   "One card for each project, red where something is wrong.",
+   "بطاقة لكل مشروع، حمراء حيث توجد مشكلة."
+  ],
+  "when": [
+   "Every Monday morning.",
+   "صباح كل يوم اثنين."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See which project needs you",
+     "شاهد أي مشروع يحتاجك"
+    ],
+    "width": 1700,
+    "height": 1000,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost) .alert, .o_kanban_record:not(.o_kanban_ghost) [class*=attention], .o_kanban_record:nth-child(2)",
+      "The red part says what is wrong.",
+      "يقول الجزء الأحمر ما الخطأ."
+     ],
+     [
+      "css:.o_kanban_record:nth-child(1)",
+      "Compare the forecast with the budget.",
+      "قارن التوقع بالميزانية."
+     ],
+     [
+      "view:list",
+      "Press {} to see all projects under each other.",
+      "اضغط {} لرؤية كل المشاريع تحت بعضها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Harbour Logistics Warehouse is expected to cost AED 17,227,000, that is 1,127,000 more than its budget.",
+   "يُتوقع أن يكلف مستودع هاربر اللوجستي 17,227,000 درهم، أي أكثر من ميزانيته بمقدار 1,127,000."
+  ],
+  "after": [
+   "Open the project figures from the card to see where the money goes.",
+   "افتح أرقام المشروع من البطاقة لترى أين يذهب المال."
+  ],
+  "mistakes": [
+   [
+    [
+     "A cost you just entered is missing",
+     "تكلفة أدخلتها للتو غير موجودة"
+    ],
+    [
+     "The numbers are worked out every hour. Open a project and press Refresh now.",
+     "تُحسب الأرقام كل ساعة. افتح مشروعًا واضغط تحديث الآن."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "cost-and-forecast",
+  "menu": "jakh_operations.menu_project_control_report",
+  "article": "reports",
+  "person": "project_accountant",
+  "related": [
+   "cost-by-kind",
+   "month-end-history",
+   "portfolio-health"
+  ],
+  "purpose": [
+   "Budget, cost and forecast of one project, work package by work package.",
+   "ميزانية مشروع واحد وتكلفته وتوقعه حزمة عمل بعد حزمة."
+  ],
+  "when": [
+   "Before each monthly meeting.",
+   "قبل كل اجتماع شهري."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Make the report",
+     "أعدّ التقرير"
+    ],
+    "fill": [
+     [
+      "field:project_id",
+      "Palm Crest",
+      true
+     ]
+    ],
+    "fillFirst": true,
+    "click": [
+     "button:action_generate"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:project_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:as_of_date",
+      "Choose the last day that counts.",
+      "اختر آخر يوم يُحتسب."
+     ],
+     [
+      "button:action_generate",
+      "Press {}.",
+      "اضغط {}."
+     ],
+     [
+      "field:total_cpi_display",
+      "Below 1 means that the work costs too much.",
+      "أقل من 1 يعني أن العمل يكلف أكثر من اللازم."
+     ],
+     [
+      "field:line_ids",
+      "Each line is one work package.",
+      "كل سطر حزمة عمل واحدة."
+     ],
+     [
+      "button:action_export_xlsx",
+      "Press {} to work on in Excel.",
+      "اضغط {} للعمل في إكسل."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Palm Crest Villas has a cost index of 1.23: for each dirham spent, work worth 1.23 dirhams was done.",
+   "لفلل بالم كريست مؤشر تكلفة 1.23: أي أن كل درهم أُنفق قابله عمل بقيمة 1.23 درهم."
+  ],
+  "mistakes": [
+   [
+    [
+     "It says not enough data",
+     "يقول إن البيانات لا تكفي"
+    ],
+    [
+     "The package has no cost or no progress yet.",
+     "ليس للحزمة تكلفة أو تقدم بعد."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "CVR",
+     "مقارنة التكلفة والقيمة"
+    ],
+    [
+     "Cost value reconciliation: what was spent against what the work is worth.",
+     "ما أُنفق مقابل قيمة العمل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "cost-by-kind",
+  "menu": "jakh_operations.menu_cost_by_type",
+  "article": "reports",
+  "person": "project_accountant",
+  "related": [
+   "cost-and-forecast",
+   "cost-by-supplier"
+  ],
+  "purpose": [
+   "Budget, orders and cost by material, labour, plant and subcontract.",
+   "الميزانية والأوامر والتكلفة حسب المواد والعمالة والمعدات ومقاولي الباطن."
+  ],
+  "when": [
+   "When a project costs too much and you look for the cause.",
+   "عندما يكلف مشروع أكثر من اللازم وتبحث عن السبب."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the table",
+     "اقرأ الجدول"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_pivot thead tr:nth-child(2) th:nth-child(1)",
+      "Each block is one kind of cost.",
+      "كل مجموعة نوع تكلفة واحد."
+     ],
+     [
+      "css:.o_pivot tbody tr:nth-child(2) th",
+      "Press the sign before a project to see its work packages.",
+      "اضغط الإشارة قبل المشروع لرؤية حزم عمله."
+     ],
+     [
+      "css:.o_pivot_buttons button, .o_cp_buttons button, .o_control_panel button.dropdown-toggle",
+      "Press {} to choose other numbers.",
+      "اضغط {} لاختيار أرقام أخرى."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company planned AED 36,440,150 for material in all its projects.",
+   "خططت شركة العينة 36,440,150 درهمًا للمواد في كل مشاريعها."
+  ],
+  "mistakes": [
+   [
+    [
+     "A cost has no kind",
+     "تكلفة بلا نوع"
+    ],
+    [
+     "Choose the kind on the budget line or the bill.",
+     "اختر النوع في سطر الميزانية أو الفاتورة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "boq-cost-report",
+  "menu": "jakh_operations.menu_construction_reports",
+  "article": "reports",
+  "person": "project_accountant",
+  "related": [
+   "cost-and-forecast",
+   "unbilled-certificates"
+  ],
+  "purpose": [
+   "Cost, progress and invoices for each item of the bill of quantities and each building.",
+   "التكلفة والتقدم والفواتير لكل بند في جدول الكميات ولكل مبنى."
+  ],
+  "when": [
+   "When the client or the director asks about one item or one building.",
+   "عندما يسأل العميل أو المدير عن بند أو مبنى."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Make the report",
+     "أعدّ التقرير"
+    ],
+    "fill": [
+     [
+      "field:project_id",
+      "Palm Crest",
+      true
+     ]
+    ],
+    "fillFirst": true,
+    "click": [
+     "button:action_generate"
+    ],
+    "full": true,
+    "height": 1400,
+    "steps": [
+     [
+      "field:project_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:as_of_date",
+      "Choose the last day that counts.",
+      "اختر آخر يوم يُحتسب."
+     ],
+     [
+      "field:location_id",
+      "Choose a building, or leave it empty for all.",
+      "اختر مبنى أو اتركه فارغًا للكل."
+     ],
+     [
+      "button:action_generate",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The report of Palm Crest Villas shows how far the work, the certificates and the invoices have come, side by side.",
+   "يعرض تقرير فلل بالم كريست مدى تقدم العمل والشهادات والفواتير جنبًا إلى جنب."
+  ],
+  "mistakes": [
+   [
+    [
+     "Some cost is not tied to an item",
+     "بعض التكلفة غير مرتبط ببند"
+    ],
+    [
+     "The report shows it apart. Choose the item on the order or the bill.",
+     "يعرضها التقرير منفصلة. اختر البند في الأمر أو الفاتورة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "cost-by-supplier",
+  "menu": "jakh_operations.menu_commitments_by_supplier",
+  "article": "reports",
+  "person": "project_accountant",
+  "related": [
+   "cost-by-kind",
+   "project-audit"
+  ],
+  "purpose": [
+   "What was ordered, received and billed, supplier by supplier.",
+   "ما طُلب واستُلم وصدرت به فواتير لكل مورد."
+  ],
+  "when": [
+   "Before you talk with a supplier about prices.",
+   "قبل أن تتحدث مع مورد عن الأسعار."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the table",
+     "اقرأ الجدول"
+    ],
+    "width": 1600,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_pivot tbody tr:nth-child(2) th",
+      "Each line is one supplier.",
+      "كل سطر مورد واحد."
+     ],
+     [
+      "css:.o_pivot thead tr:nth-child(2) th:nth-child(1)",
+      "The columns follow an order from approval to cost.",
+      "تتبع الأعمدة الأمر من الموافقة إلى التكلفة."
+     ],
+     [
+      "view:list",
+      "Press {} to see the single lines with their documents.",
+      "اضغط {} لرؤية كل سطر مع مستنده."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Emirates Cement Supplies is one of the largest suppliers of the sample company.",
+   "الإمارات لتوريد الأسمنت من أكبر موردي شركة العينة."
+  ],
+  "mistakes": [
+   [
+    [
+     "You added the columns up",
+     "جمعت الأعمدة"
+    ],
+    [
+     "Do not. The same order goes through all of them.",
+     "لا تفعل. فالأمر نفسه يمر بها كلها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "site-overhead-recovery",
+  "menu": "jakh_operations.menu_prelims_recovery",
+  "article": "reports",
+  "person": "project_accountant",
+  "related": [
+   "cost-and-forecast",
+   "cost-by-kind"
+  ],
+  "purpose": [
+   "Whether the client pays enough for the site office, staff, scaffolding and the like.",
+   "هل يدفع العميل ما يكفي لمكتب الموقع والموظفين والسقالات وما شابه."
+  ],
+  "when": [
+   "Each month, and when the project takes longer.",
+   "كل شهر وعندما يطول المشروع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the table",
+     "اقرأ الجدول"
+    ],
+    "width": 1700,
+    "height": 800,
+    "steps": [
+     [
+      "css:.o_pivot thead tr:nth-child(2) th:nth-child(1)",
+      "The blocks show how each part is paid.",
+      "تبيّن المجموعات كيف يُدفع كل جزء."
+     ],
+     [
+      "css:.o_pivot tbody tr:nth-child(2) th",
+      "Each line is one project.",
+      "كل سطر مشروع واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Palm Crest Villas has AED 65,000 in its budget for setting up the site. Nothing was spent yet.",
+   "في ميزانية فلل بالم كريست 65,000 درهم لتجهيز الموقع. ولم يُنفق شيء بعد."
+  ],
+  "mistakes": [
+   [
+    [
+     "A project is missing",
+     "مشروع غير موجود"
+    ],
+    [
+     "Its work packages are not marked as site overhead.",
+     "حزم عمله غير محددة كتكاليف موقع عامة."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "preliminaries",
+     "الأعمال التمهيدية"
+    ],
+    [
+     "Costs of running the site that belong to no single item.",
+     "تكاليف تشغيل الموقع التي لا تخص بندًا واحدًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "month-end-history",
+  "menu": "jakh_operations.menu_cost_snapshots",
+  "article": "reports",
+  "person": "project_accountant",
+  "related": [
+   "cost-and-forecast",
+   "earned-value",
+   "work-in-progress"
+  ],
+  "purpose": [
+   "The numbers of each project at the end of each month, kept as they were.",
+   "أرقام كل مشروع في نهاية كل شهر محفوظة كما كانت."
+  ],
+  "when": [
+   "At the end of each month, and when you ask what changed.",
+   "في نهاية كل شهر وعندما تسأل ما الذي تغيّر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the months",
+     "شاهد الأشهر"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:period",
+      "{} is the last day of the month.",
+      "{} هو آخر يوم في الشهر."
+     ],
+     [
+      "column:actual_movement",
+      "{} is what this month alone cost.",
+      "{} هي ما كلفه هذا الشهر وحده."
+     ],
+     [
+      "column:forecast_movement",
+      "{} shows whether the end cost went up.",
+      "{} يبيّن هل ارتفعت التكلفة النهائية."
+     ],
+     [
+      "css:.o_control_panel_main_buttons button, .o_cp_buttons button, .o_control_panel .btn-secondary",
+      "Press {} for the papers of the monthly meeting.",
+      "اضغط {} لأوراق الاجتماع الشهري."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look at one month",
+     "انظر إلى شهر"
+    ],
+    "domain": [
+     [
+      "project_id.name",
+      "like",
+      "Palm Crest"
+     ]
+    ],
+    "order": "period desc",
+    "full": true,
+    "height": 1400,
+    "steps": [
+     [
+      "field:actual",
+      "Read the cost up to this day.",
+      "اقرأ التكلفة حتى هذا اليوم."
+     ],
+     [
+      "field:forecast",
+      "Read what it will cost in the end.",
+      "اقرأ كم سيكلف في النهاية."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In November 2026 Palm Crest Villas had cost AED 12,448,837.20, and was expected to end at 25,678,280.",
+   "في نوفمبر 2026 كانت فلل بالم كريست قد كلفت 12,448,837.20 درهمًا، ويُتوقع أن تنتهي عند 25,678,280."
+  ],
+  "mistakes": [
+   [
+    [
+     "A month cannot be changed",
+     "لا يمكن تغيير شهر"
+    ],
+    [
+     "It was approved. Corrections show in the next month.",
+     "تم اعتماده. وتظهر التصحيحات في الشهر التالي."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "earned-value",
+  "menu": "jakh_operations.menu_earned_value",
+  "article": "reports",
+  "person": "project_accountant",
+  "related": [
+   "month-end-history",
+   "cost-and-forecast"
+  ],
+  "purpose": [
+   "Three lines over time: work planned, work done and money spent.",
+   "ثلاثة خطوط عبر الوقت: العمل المخطط والمنجز والمال المنفق."
+  ],
+  "when": [
+   "When you want to see at one look whether you are late or too expensive.",
+   "عندما تريد أن ترى بنظرة واحدة هل أنت متأخر أو تكلفتك زائدة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the lines",
+     "اقرأ الخطوط"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas",
+      "Work done below work planned means late. Cost above work done means too expensive.",
+      "المنجز تحت المخطط يعني التأخر. والتكلفة فوق المنجز تعني الغلاء."
+     ],
+     [
+      "css:.o_searchview_input",
+      "Type a project to see it alone.",
+      "اكتب مشروعًا لرؤيته وحده."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company the work done lies a little below the plan, and the cost below both. Slightly late, but cheaper.",
+   "في شركة العينة العمل المنجز أقل قليلًا من المخطط، والتكلفة أقل منهما. متأخر قليلًا لكنه أرخص."
+  ],
+  "mistakes": [
+   [
+    [
+     "The last month is missing",
+     "الشهر الأخير غير موجود"
+    ],
+    [
+     "Its numbers were not approved yet.",
+     "لم تُعتمد أرقامه بعد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "executive-dashboard",
+  "menu": "jakh_operations.menu_dashboard_d1",
+  "article": "reports",
+  "person": "director",
+  "related": [
+   "portfolio-health",
+   "project-control-dashboard"
+  ],
+  "purpose": [
+   "Budget, cost, forecast and margin of all projects on one page.",
+   "ميزانية كل المشاريع وتكلفتها وتوقعها وهامشها في صفحة واحدة."
+  ],
+  "when": [
+   "Before a meeting of the directors.",
+   "قبل اجتماع المديرين."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the page",
+     "اقرأ الصفحة"
+    ],
+    "width": 1600,
+    "height": 1700,
+    "steps": [
+     [
+      "css:.jakh-overview-kpi",
+      "Press a number to see what it is made of.",
+      "اضغط رقمًا لترى مما يتكون."
+     ],
+     [
+      "css:.jakh-project-filter select",
+      "Choose one project here.",
+      "اختر مشروعًا واحدًا هنا."
+     ],
+     [
+      "css:.jakh-overview-comparison",
+      "Here the projects stand side by side.",
+      "هنا المشاريع جنبًا إلى جنب."
+     ],
+     [
+      "css:.jakh-overview-detail",
+      "Here is the same as a table.",
+      "هنا الشيء نفسه كجدول."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The projects of the sample company have budgets of AED 79.47 million and are expected to cost 79.87 million.",
+   "ميزانيات مشاريع شركة العينة 79.47 مليون درهم ويُتوقع أن تكلف 79.87 مليونًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "The total differs from the project dashboard",
+     "يختلف المجموع عن لوحة المشروع"
+    ],
+    [
+     "This page uses numbers that are worked out once an hour. The other one is always up to date.",
+     "تستخدم هذه الصفحة أرقامًا تُحسب مرة في الساعة. أما الأخرى فمحدّثة دائمًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-control-dashboard",
+  "menu": "jakh_operations.menu_dashboard_d2",
+  "article": "reports",
+  "person": "director",
+  "related": [
+   "executive-dashboard",
+   "cost-and-forecast"
+  ],
+  "purpose": [
+   "Budget, orders, cost and certified income for each project.",
+   "الميزانية والأوامر والتكلفة والإيراد المعتمد لكل مشروع."
+  ],
+  "when": [
+   "Every week.",
+   "كل أسبوع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the page",
+     "اقرأ الصفحة"
+    ],
+    "width": 1600,
+    "height": 1700,
+    "steps": [
+     [
+      "css:.jakh-overview-kpi",
+      "Press a number to see what it is made of.",
+      "اضغط رقمًا لترى مما يتكون."
+     ],
+     [
+      "css:.jakh-project-filter select",
+      "Choose one project here.",
+      "اختر مشروعًا واحدًا هنا."
+     ],
+     [
+      "css:.jakh-overview-detail",
+      "Press a line to open the project.",
+      "اضغط سطرًا لفتح المشروع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has spent AED 49.46 million and has certificates for 67.49 million.",
+   "أنفقت شركة العينة 49.46 مليون درهم ولديها شهادات بقيمة 67.49 مليونًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "A project shows zero",
+     "مشروع يظهر صفرًا"
+    ],
+    [
+     "It has no approved budget yet.",
+     "ليس له ميزانية معتمدة بعد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "stores-dashboard",
+  "menu": "jakh_operations.menu_dashboard_d4",
+  "article": "reports",
+  "person": "director",
+  "related": [
+   "executive-dashboard"
+  ],
+  "purpose": [
+   "What is in stock, where it is and what is kept for a project.",
+   "ما في المخزون وأين هو وما المحجوز لمشروع."
+  ],
+  "when": [
+   "Before you order material.",
+   "قبل أن تطلب مواد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the page",
+     "اقرأ الصفحة"
+    ],
+    "width": 1600,
+    "height": 1700,
+    "steps": [
+     [
+      "css:.jakh-overview-kpi",
+      "Press a number to see what it is made of.",
+      "اضغط رقمًا لترى مما يتكون."
+     ],
+     [
+      "css:.jakh-overview-comparison",
+      "Here you see which place holds most.",
+      "هنا ترى أي مكان فيه الأكثر."
+     ],
+     [
+      "css:.jakh-overview-detail input",
+      "Type a material here.",
+      "اكتب هنا مادة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has 21 materials in 15 places.",
+   "لدى شركة العينة 21 مادة في 15 مكانًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "A reserved quantity cannot be used",
+     "لا يمكن استخدام كمية محجوزة"
+    ],
+    [
+     "It waits for another request. Ask the store.",
+     "تنتظر طلبًا آخر. اسأل المخزن."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "commercial-dashboard",
+  "menu": "jakh_operations.menu_dashboard_d5",
+  "article": "reports",
+  "person": "director",
+  "related": [
+   "unbilled-certificates",
+   "project-cash-flow"
+  ],
+  "purpose": [
+   "What was certified, invoiced and spent, project by project.",
+   "ما اعتُمد وصدرت به فواتير وأُنفق لكل مشروع."
+  ],
+  "when": [
+   "Each month, before you plan the cash.",
+   "كل شهر قبل تخطيط النقد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the page",
+     "اقرأ الصفحة"
+    ],
+    "width": 1600,
+    "height": 1700,
+    "steps": [
+     [
+      "css:.jakh-overview-kpi",
+      "Press a number to see what it is made of.",
+      "اضغط رقمًا لترى مما يتكون."
+     ],
+     [
+      "css:.jakh-overview-comparison",
+      "A gap between the two lines means that an invoice is missing.",
+      "الفرق بين الخطين يعني أن فاتورة ناقصة."
+     ],
+     [
+      "css:.jakh-overview-detail",
+      "Press a line to open the project.",
+      "اضغط سطرًا لفتح المشروع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has certificates for AED 67.49 million and invoices for 64.25 million. So 3.24 million still has to be invoiced.",
+   "لدى شركة العينة شهادات بقيمة 67.49 مليون درهم وفواتير بقيمة 64.25 مليونًا. فيبقى 3.24 مليون لإصدار فواتير بها."
+  ],
+  "mistakes": [
+   [
+    [
+     "An invoice is not counted",
+     "فاتورة غير محسوبة"
+    ],
+    [
+     "Only posted invoices count.",
+     "تُحتسب الفواتير المرحّلة فقط."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "quality-dashboard",
+  "menu": "jakh_operations.menu_dashboard_d6",
+  "article": "reports",
+  "person": "director",
+  "related": [
+   "executive-dashboard"
+  ],
+  "purpose": [
+   "How many inspections, faults, risks and incidents there are, and how many are late.",
+   "كم عدد الفحوص والعيوب والمخاطر والحوادث وكم منها متأخر."
+  ],
+  "when": [
+   "Every week, before the safety meeting.",
+   "كل أسبوع قبل اجتماع السلامة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the page",
+     "اقرأ الصفحة"
+    ],
+    "width": 1600,
+    "height": 1700,
+    "steps": [
+     [
+      "css:.jakh-overview-kpi:nth-child(3)",
+      "The red number is what is late. Press it to see the list.",
+      "الرقم الأحمر هو المتأخر. اضغطه لرؤية القائمة."
+     ],
+     [
+      "css:.jakh-project-filter select",
+      "Choose one project here.",
+      "اختر مشروعًا واحدًا هنا."
+     ],
+     [
+      "css:.jakh-overview-detail",
+      "Press a line to see its records.",
+      "اضغط سطرًا لرؤية سجلاته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has 162 records, 26 of them open and 11 late.",
+   "لدى شركة العينة 162 سجلًا، 26 منها مفتوحة و11 متأخرة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A record stays late though the work is done",
+     "سجل يبقى متأخرًا مع أن العمل أُنجز"
+    ],
+    [
+     "Somebody has to check it and close it.",
+     "يجب أن يفحصه شخص ويغلقه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "plant-dashboard",
+  "menu": "jakh_resources.menu_dashboard_d3",
+  "article": "reports",
+  "person": "director",
+  "related": [
+   "executive-dashboard"
+  ],
+  "purpose": [
+   "Hours that machines worked, and hours they stood still.",
+   "ساعات عمل المعدات وساعات توقفها."
+  ],
+  "when": [
+   "Each month, before you hire or send back a machine.",
+   "كل شهر قبل استئجار معدة أو إعادتها."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the page",
+     "اقرأ الصفحة"
+    ],
+    "width": 1600,
+    "height": 1700,
+    "steps": [
+     [
+      "css:.jakh-overview-kpi",
+      "Press a number to see what it is made of.",
+      "اضغط رقمًا لترى مما يتكون."
+     ],
+     [
+      "css:.jakh-overview-detail",
+      "Each line is one machine.",
+      "كل سطر معدة واحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company only the generator has hours entered: 29 at work and 3 standing still.",
+   "في شركة العينة أُدخلت ساعات للمولد فقط: 29 عمل و3 توقف."
+  ],
+  "mistakes": [
+   [
+    [
+     "A machine is missing",
+     "معدة غير موجودة"
+    ],
+    [
+     "Nobody entered hours for it in the time sheets of the machines.",
+     "لم يُدخل أحد ساعاتها في سجلات وقت المعدات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "unbilled-certificates",
+  "menu": "jakh_operations.menu_unbilled_reports",
+  "article": "reports",
+  "person": "project_accountant",
+  "related": [
+   "commercial-dashboard",
+   "project-cash-flow"
+  ],
+  "purpose": [
+   "Certificates the client has approved but for which no invoice was posted.",
+   "شهادات اعتمدها العميل ولم تُرحّل لها فاتورة."
+  ],
+  "when": [
+   "Each month. It is money you can ask for now.",
+   "كل شهر. فهو مال يمكنك طلبه الآن."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Make the report",
+     "أعدّ التقرير"
+    ],
+    "fill": [
+     [
+      "field:project_id",
+      "Marina Gate",
+      true
+     ]
+    ],
+    "fillFirst": true,
+    "click": [
+     "button:action_generate"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:project_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:as_of_date",
+      "Choose the last day that counts.",
+      "اختر آخر يوم يُحتسب."
+     ],
+     [
+      "button:action_generate",
+      "Press {}. Then press a line to open its certificate.",
+      "اضغط {}. ثم اضغط سطرًا لفتح شهادته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company Marina Gate Residences has certificates for more than it has invoices.",
+   "في شركة العينة تزيد شهادات مارينا جيت على فواتيرها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The report is empty",
+     "التقرير فارغ"
+    ],
+    [
+     "All certificates of the project are invoiced. That is good.",
+     "صدرت فواتير لكل شهادات المشروع. وهذا جيد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-cash-flow",
+  "menu": "jakh_operations.menu_cashflow_report",
+  "article": "reports",
+  "person": "project_accountant",
+  "related": [
+   "unbilled-certificates",
+   "commercial-dashboard"
+  ],
+  "purpose": [
+   "The money a project will get and pay, month by month.",
+   "المال الذي سيقبضه المشروع ويدفعه شهرًا بشهر."
+  ],
+  "when": [
+   "Each month, and before you promise a payment.",
+   "كل شهر وقبل أن تعد بدفعة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Make the forecast",
+     "أعدّ التوقع"
+    ],
+    "fill": [
+     [
+      "field:project_id",
+      "Palm Crest",
+      true
+     ]
+    ],
+    "fillFirst": true,
+    "click": [
+     "button:action_generate"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:project_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:date_from",
+      "Choose the first and the last day.",
+      "اختر أول يوم وآخر يوم."
+     ],
+     [
+      "field:opening_cash",
+      "Enter the money the project has now.",
+      "أدخل المال الذي لدى المشروع الآن."
+     ],
+     [
+      "button:action_generate",
+      "Press {}.",
+      "اضغط {}."
+     ],
+     [
+      "field:line_ids",
+      "A number below zero in the last column means that money is missing.",
+      "الرقم الأقل من الصفر في العمود الأخير يعني نقص المال."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "For Palm Crest Villas a payment of the client and payments to suppliers are expected in January 2027.",
+   "لفلل بالم كريست تُتوقع دفعة من العميل ودفعات للموردين في يناير 2027."
+  ],
+  "mistakes": [
+   [
+    [
+     "A month is empty",
+     "شهر فارغ"
+    ],
+    [
+     "No plan of payments was approved for it.",
+     "لم تُعتمد له خطة دفعات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "work-in-progress",
+  "menu": "jakh_operations.menu_wip_schedule",
+  "article": "reports",
+  "person": "project_accountant",
+  "related": [
+   "month-end-history",
+   "commercial-dashboard"
+  ],
+  "purpose": [
+   "Compares for each project the income earned with the invoices sent.",
+   "يقارن لكل مشروع الإيراد المكتسب بالفواتير المرسلة."
+  ],
+  "when": [
+   "At the end of each month, for the books.",
+   "في نهاية كل شهر من أجل الدفاتر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the schedule",
+     "اقرأ الجدول"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:percent_complete",
+      "{} is the cost so far against the whole cost.",
+      "{} هي التكلفة حتى الآن مقابل التكلفة كلها."
+     ],
+     [
+      "column:earned_revenue",
+      "{} is the part of the contract that is earned.",
+      "{} هو الجزء المكتسب من العقد."
+     ],
+     [
+      "column:over_billing",
+      "{} means that you invoiced more than you earned.",
+      "{} تعني أنك فوترت أكثر مما كسبت."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In November 2026 the contracts of the sample company were worth AED 97.79 million, and 53.03 million of it was earned.",
+   "في نوفمبر 2026 بلغت عقود شركة العينة 97.79 مليون درهم واكتُسب منها 53.03 مليونًا."
+  ],
+  "after": [
+   "Open a month and press Prepare WIP adjustment draft. Finance checks the draft and posts it.",
+   "افتح شهرًا واضغط إعداد مسودة تسوية الأعمال تحت التنفيذ. وتراجع المالية المسودة وترحّلها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The percentage is too high",
+     "النسبة عالية جدًا"
+    ],
+    [
+     "The forecast of the end cost is too low. Correct the forecast first.",
+     "توقع التكلفة النهائية منخفض جدًا. صحّح التوقع أولًا."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "WIP",
+     "الأعمال تحت التنفيذ"
+    ],
+    [
+     "Work in progress: work done that is not yet settled by invoices.",
+     "عمل أُنجز ولم تسوّه الفواتير بعد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "vat-by-box",
+  "menu": "jakh_operations.menu_vat_summary",
+  "article": "reports",
+  "person": "project_accountant",
+  "related": [
+   "work-in-progress",
+   "books-against-projects"
+  ],
+  "purpose": [
+   "The tax numbers, sorted as on the form of the tax authority.",
+   "أرقام الضريبة مرتبة كما في نموذج الهيئة الضريبية."
+  ],
+  "when": [
+   "Before you file the tax return.",
+   "قبل تقديم الإقرار الضريبي."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the table",
+     "اقرأ الجدول"
+    ],
+    "width": 1800,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_pivot tbody tr:nth-child(3) th",
+      "Each line is one box of the form.",
+      "كل سطر خانة في النموذج."
+     ],
+     [
+      "css:.o_pivot thead tr:nth-child(2) th:nth-child(1)",
+      "Each block is one period of three months.",
+      "كل مجموعة فترة من ثلاثة أشهر."
+     ],
+     [
+      "view:list",
+      "Press {} to see the single entries.",
+      "اضغط {} لرؤية كل قيد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sales of the sample company stand in the box for Dubai.",
+   "تظهر مبيعات شركة العينة في خانة دبي."
+  ],
+  "mistakes": [
+   [
+    [
+     "Is this the tax return?",
+     "هل هذا هو الإقرار الضريبي؟"
+    ],
+    [
+     "No. It helps you to check it. Let your accountant file the return.",
+     "لا. هو يساعدك على المراجعة. ودع محاسبك يقدم الإقرار."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-audit",
+  "menu": "jakh_operations.menu_control_entries",
+  "article": "reports",
+  "person": "project_accountant",
+  "related": [
+   "cost-by-supplier",
+   "books-against-projects"
+  ],
+  "purpose": [
+   "Every single entry behind the project numbers, with its document.",
+   "كل قيد وراء أرقام المشاريع مع مستنده."
+  ],
+  "when": [
+   "When a number in a report looks wrong.",
+   "عندما يبدو رقم في تقرير خاطئًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find the entry",
+     "اعثر على القيد"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a document, a project or a supplier here.",
+      "اكتب هنا مستندًا أو مشروعًا أو موردًا."
+     ],
+     [
+      "column:entry_type",
+      "{} tells budget, order, cost or income apart.",
+      "{} يميز الميزانية والأمر والتكلفة والإيراد."
+     ],
+     [
+      "css:.o_data_row:first-child button",
+      "Press {} to open the document.",
+      "اضغط {} لفتح المستند."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has about 1,070 entries. Each leads to an order, a bill, a certificate or a plan.",
+   "لدى شركة العينة نحو 1,070 قيدًا. ويقود كل منها إلى أمر أو فاتورة أو شهادة أو خطة."
+  ],
+  "mistakes": [
+   [
+    [
+     "You want to correct an entry",
+     "تريد تصحيح قيد"
+    ],
+    [
+     "Correct the document. The entry cannot be changed.",
+     "صحّح المستند. فلا يمكن تغيير القيد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "books-against-projects",
+  "menu": "jakh_operations.menu_ledger_reconciliation",
+  "article": "reports",
+  "person": "project_accountant",
+  "related": [
+   "project-audit",
+   "things-to-correct"
+  ],
+  "purpose": [
+   "Compares the cost in the books with the cost in the project reports, month by month.",
+   "يقارن التكلفة في الدفاتر بالتكلفة في تقارير المشاريع شهرًا بشهر."
+  ],
+  "when": [
+   "Before you close a month.",
+   "قبل إقفال شهر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Look for differences",
+     "ابحث عن الفروق"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_facet_remove",
+      "The screen shows differences only. Press here to see all months.",
+      "تعرض الشاشة الفروق فقط. اضغط هنا لرؤية كل الأشهر."
+     ],
+     [
+      "css:.o_list_table thead",
+      "A line shows both numbers and the difference.",
+      "يعرض السطر الرقمين والفرق."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company nothing differs, so the list is empty.",
+   "لا فروق في شركة العينة، فالقائمة فارغة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A difference appears",
+     "يظهر فرق"
+    ],
+    [
+     "Most often a bill was posted without a project. Add the project and look again.",
+     "غالبًا رُحّلت فاتورة بلا مشروع. أضف المشروع وانظر من جديد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "things-to-correct",
+  "menu": "jakh_operations.menu_data_quality",
+  "article": "reports",
+  "person": "project_accountant",
+  "related": [
+   "health-check",
+   "books-against-projects"
+  ],
+  "purpose": [
+   "Things that are missing in the records and make reports wrong.",
+   "أشياء ناقصة في السجلات تجعل التقارير خاطئة."
+  ],
+  "when": [
+   "Each month, before the reports are made.",
+   "كل شهر قبل إعداد التقارير."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Work through the list",
+     "أنجز القائمة"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "css:.o_search_panel_category_value:nth-child(2), .o_search_panel",
+      "Choose one kind of problem.",
+      "اختر نوع مشكلة واحدًا."
+     ],
+     [
+      "column:kind",
+      "{} says what is missing.",
+      "{} يقول ما الناقص."
+     ],
+     [
+      "button:action_open_record",
+      "Press {}, correct it and come back.",
+      "اضغط {} وصحّحه ثم عد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company most lines are machines in the site diary that are not tied to a booked machine.",
+   "في شركة العينة معظم الأسطر معدات في يومية الموقع غير مرتبطة بمعدة محجوزة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A line stays after the correction",
+     "يبقى السطر بعد التصحيح"
+    ],
+    [
+     "Reload the page. If it stays, something else is missing in the same record.",
+     "أعد تحميل الصفحة. فإن بقي فهناك شيء آخر ناقص في السجل نفسه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "health-check",
+  "menu": "jakh_health.menu_health",
+  "article": "health-check",
+  "person": "director",
+  "related": [
+   "accepted-risks",
+   "things-to-correct"
+  ],
+  "purpose": [
+   "Looks through the whole ERP for mistakes, risks and unusual things.",
+   "يفحص النظام كله بحثًا عن أخطاء ومخاطر وأمور غير معتادة."
+  ],
+  "when": [
+   "Once a month, and before an audit.",
+   "مرة في الشهر وقبل التدقيق."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Start a check",
+     "ابدأ فحصًا"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "css:.o_control_panel button:has(span), .o_control_panel_main_buttons button, .o_cp_buttons button",
+      "Press {}. It runs in the background.",
+      "اضغط {}. فيعمل في الخلفية."
+     ],
+     [
+      "column:state",
+      "{} shows when it has finished.",
+      "{} تبيّن متى انتهى."
+     ],
+     [
+      "row:0",
+      "Press a row to read the result.",
+      "اضغط سطرًا لقراءة النتيجة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read the result",
+     "اقرأ النتيجة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "done"
+     ]
+    ],
+    "full": true,
+    "height": 2200,
+    "steps": [
+     [
+      "field:summary_text",
+      "Begin with the summary.",
+      "ابدأ بالملخص."
+     ],
+     [
+      "field:result_ids",
+      "Then go through the checks, the red ones first.",
+      "ثم راجع الفحوص، الحمراء أولًا."
+     ],
+     [
+      "button:action_pdf",
+      "Press {} to take the result to a meeting.",
+      "اضغط {} لأخذ النتيجة إلى اجتماع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The construction director of the sample company asked for a check on 30 December 2026. It took one minute.",
+   "طلب مدير الإنشاءات في شركة العينة فحصًا في 30 ديسمبر 2026. واستغرق دقيقة واحدة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A finding is no problem for you",
+     "نتيجة ليست مشكلة لديك"
+    ],
+    [
+     "Accept it with a reason and a last day. Then it stays quiet until that day.",
+     "اقبلها مع سبب وآخر يوم. فتبقى ساكنة حتى ذلك اليوم."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "accepted-risks",
+  "menu": "jakh_health.menu_risks",
+  "article": "health-check",
+  "person": "director",
+  "related": [
+   "health-check"
+  ],
+  "purpose": [
+   "Findings somebody decided to live with, with the reason and the last day.",
+   "نتائج قرر شخص قبولها مع السبب وآخر يوم."
+  ],
+  "when": [
+   "Each quarter, to see whether the reasons still hold.",
+   "كل ربع سنة لترى هل ما زالت الأسباب قائمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what was accepted",
+     "شاهد ما قُبل"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:check_code",
+      "{} is the finding.",
+      "{} هو النتيجة."
+     ],
+     [
+      "column:accepted_by_id",
+      "{} is who decided it.",
+      "{} هو من قرر."
+     ],
+     [
+      "column:date_until",
+      "After this day it shows again.",
+      "بعد هذا اليوم تظهر من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company accepted one finding about rights until 30 March 2027.",
+   "قبلت شركة العينة نتيجة واحدة عن الصلاحيات حتى 30 مارس 2027."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot add one here",
+     "لا يمكنك إضافة واحد هنا"
+    ],
+    [
+     "Accept it from the result of the check.",
+     "اقبلها من نتيجة الفحص."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "scheduled-reports",
+  "menu": "jakh_operations.menu_report_schedules",
+  "article": "reports",
+  "person": "director",
+  "related": [
+   "my-scheduled-reports",
+   "reports-home"
+  ],
+  "purpose": [
+   "Reports the ERP makes for you every day, week or month.",
+   "تقارير يعدّها النظام لك كل يوم أو أسبوع أو شهر."
+  ],
+  "when": [
+   "When you make the same report again and again.",
+   "عندما تعد التقرير نفسه مرارًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the plans",
+     "شاهد الخطط"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:report_type",
+      "{} is what is made.",
+      "{} هو ما يُعد."
+     ],
+     [
+      "column:owner_id",
+      "{} gets it.",
+      "{} يتلقاه."
+     ],
+     [
+      "column:next_run_on",
+      "{} is the next day.",
+      "{} هو اليوم التالي."
+     ],
+     [
+      "new",
+      "Press {} to plan one.",
+      "اضغط {} للتخطيط لواحد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look at one plan",
+     "انظر إلى خطة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Weekly portfolio for the directors"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:frequency",
+      "Choose how often.",
+      "اختر كم مرة."
+     ],
+     [
+      "button:action_run_now",
+      "Press {} to get one at once.",
+      "اضغط {} للحصول على واحد فورًا."
+     ],
+     [
+      "button:action_pause",
+      "Press {} to stop it for a while.",
+      "اضغط {} لإيقافه مؤقتًا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Khalid Al Mansoori gets the executive portfolio every week.",
+   "يتلقى خالد المنصوري محفظة الإدارة التنفيذية كل أسبوع."
+  ],
+  "after": [
+   "The report waits in {menu:jakh_operations.menu_report_inbox}.",
+   "ينتظر التقرير في {menu:jakh_operations.menu_report_inbox}."
+  ],
+  "mistakes": [
+   [
+    [
+     "No report came",
+     "لم يصل تقرير"
+    ],
+    [
+     "Look at the last line in the plan. It says why it failed.",
+     "انظر إلى آخر سطر في الخطة. فهو يقول لماذا فشل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "ready-dashboards",
+  "menu": "spreadsheet_dashboard.spreadsheet_dashboard_menu_root",
+  "article": "reports",
+  "person": "director",
+  "also": [
+   "spreadsheet_dashboard.spreadsheet_dashboard_menu_dashboard"
+  ],
+  "related": [
+   "dashboard-setup",
+   "my-dashboard"
+  ],
+  "purpose": [
+   "Ready pages with charts that you can change like a sheet.",
+   "صفحات جاهزة فيها رسوم يمكن تغييرها كجدول."
+  ],
+  "when": [
+   "When you want to look at one subject over some months.",
+   "عندما تريد النظر إلى موضوع واحد عبر عدة أشهر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Open a dashboard",
+     "افتح لوحة"
+    ],
+    "width": 1700,
+    "height": 1000,
+    "steps": [
+     [
+      "css:.o_spreadsheet_dashboard_search_panel li, .o_search_panel li, .o_spreadsheet_dashboard_search_panel",
+      "Choose a dashboard here.",
+      "اختر لوحة هنا."
+     ],
+     [
+      "css:.o-btn-date-filter",
+      "Press here to choose the months.",
+      "اضغط هنا لاختيار الأشهر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The director of the sample company finds sales, finance, stock and construction here.",
+   "يجد مدير شركة العينة هنا المبيعات والمالية والمخزون والإنشاءات."
+  ],
+  "mistakes": [
+   [
+    [
+     "It says no available dashboard",
+     "يقول لا توجد لوحة متاحة"
+    ],
+    [
+     "Your designation has none. Use the reports of your area.",
+     "ليس لوظيفتك أي لوحة. استخدم تقارير مجالك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "my-dashboard",
+  "menu": "board.menu_board_my_dash",
+  "article": "reports",
+  "person": "site_engineer",
+  "related": [
+   "ready-dashboards",
+   "reports-home"
+  ],
+  "purpose": [
+   "A page of your own, with the lists and charts you look at most.",
+   "صفحة خاصة بك فيها القوائم والرسوم التي تنظر إليها أكثر."
+  ],
+  "when": [
+   "When you open the same lists every morning.",
+   "عندما تفتح القوائم نفسها كل صباح."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Begin your page",
+     "ابدأ صفحتك"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_view_nocontent_neutral_face",
+      "While it is empty, this text says how to fill it.",
+      "ما دامت فارغة يشرح هذا النص كيف تملؤها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Open the snags, choose those that are late, open the search menu and press Add to Dashboard.",
+   "افتح الملاحظات واختر المتأخرة ثم افتح قائمة البحث واضغط إضافة إلى لوحة البيانات."
+  ],
+  "mistakes": [
+   [
+    [
+     "A list is not there after adding it",
+     "قائمة غير موجودة بعد إضافتها"
+    ],
+    [
+     "Reload the page.",
+     "أعد تحميل الصفحة."
+    ]
+   ]
+  ]
+ }
+]

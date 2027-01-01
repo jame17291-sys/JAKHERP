@@ -1,0 +1,2795 @@
+[
+ {
+  "key": "finance-dashboard",
+  "menu": "account.menu_board_journal_1",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "client-invoices",
+   "supplier-bills",
+   "journals"
+  ],
+  "purpose": [
+   "The start page of Finance: one card for each book, with what waits there.",
+   "الصفحة الأولى للمالية: بطاقة لكل دفتر يومية وما ينتظر فيه."
+  ],
+  "when": [
+   "Every morning.",
+   "كل صباح."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the cards",
+     "اقرأ البطاقات"
+    ],
+    "width": 1700,
+    "height": 1000,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost):nth-of-type(1)",
+      "The sales card shows unpaid and late invoices. Press a number to open them.",
+      "تعرض بطاقة المبيعات الفواتير غير المدفوعة والمتأخرة. اضغط رقمًا لفتحها."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost):nth-of-type(2)",
+      "The purchases card shows what you must pay.",
+      "تعرض بطاقة المشتريات ما يجب أن تدفعه."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost):nth-of-type(3)",
+      "The bank card shows the balance in the books.",
+      "تعرض بطاقة البنك الرصيد في الدفاتر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company waits for 17.9 million from nine invoices; three are late. It owes suppliers 5.4 million on 27 bills.",
+   "تنتظر شركة العينة 17.9 مليون من تسع فواتير، ثلاث منها متأخرة. وهي مدينة للموردين بمبلغ 5.4 مليون على 27 فاتورة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The bank balance differs from your bank",
+     "رصيد البنك يختلف عن مصرفك"
+    ],
+    [
+     "Payments are missing in the books, or are not yet on the statement.",
+     "تنقص دفعات في الدفاتر أو لم تظهر بعد في كشف الحساب."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "client-invoices",
+  "menu": "account.menu_action_move_out_invoice_type",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "client-credit-notes",
+   "client-payments",
+   "sales-orders"
+  ],
+  "purpose": [
+   "The invoices that you send to clients.",
+   "الفواتير التي ترسلها إلى العملاء."
+  ],
+  "when": [
+   "When a payment certificate is approved. Its invoice is prepared from the certificate.",
+   "عند اعتماد شهادة دفع. وتُجهز فاتورتها من الشهادة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See who has not paid",
+     "شاهد من لم يدفع"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:invoice_date_due",
+      "{} is the day the money should come.",
+      "{} هو اليوم الذي يجب أن يصل فيه المال."
+     ],
+     [
+      "column:status_in_payment",
+      "{} shows whether it was paid.",
+      "{} تبيّن هل دُفعت."
+     ],
+     [
+      "new",
+      "Press {} only for small jobs without a certificate.",
+      "اضغط {} للأعمال الصغيرة بلا شهادة فقط."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look at an invoice",
+     "انظر إلى فاتورة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "INV/2026/00037"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:partner_id",
+      "{} is who must pay.",
+      "{} هو من يجب أن يدفع."
+     ],
+     [
+      "field:invoice_line_ids",
+      "The lines show the certified work and the recovered advance.",
+      "تبيّن الأسطر العمل المعتمد والدفعة المقدمة المستردة."
+     ],
+     [
+      "button:action_invoice_sent",
+      "Press {} to send it.",
+      "اضغط {} لإرسالها."
+     ],
+     [
+      "css:.o_statusbar_buttons button[name=action_register_payment], .o_statusbar_buttons button[name=action_force_register_payment]",
+      "When the money is in the bank, press {}.",
+      "عند وصول المال إلى البنك اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Invoice INV/2026/00037 charges Al Qudra 949,137.52 for December. 94,913.75 of the advance is taken back, VAT is added, and 896,934.96 is due on 16 February.",
+   "تحمّل الفاتورة INV/2026/00037 القدرة 949,137.52 عن ديسمبر. ويُسترد 94,913.75 من الدفعة المقدمة وتُضاف الضريبة فيستحق 896,934.96 في 16 فبراير."
+  ],
+  "after": [
+   "A posted invoice counts in the accounts and in the project.",
+   "تُحسب الفاتورة المرحّلة في الحسابات وفي المشروع."
+  ],
+  "mistakes": [
+   [
+    [
+     "A posted invoice is wrong",
+     "فاتورة مرحّلة خاطئة"
+    ],
+    [
+     "Do not delete it. Write a credit note and then a new invoice.",
+     "لا تحذفها. اكتب إشعارًا دائنًا ثم فاتورة جديدة."
+    ]
+   ],
+   [
+    [
+     "The invoice has no tax number of the client",
+     "الفاتورة بلا رقم ضريبي للعميل"
+    ],
+    [
+     "Enter it on the page of the client first.",
+     "أدخله في صفحة العميل أولًا."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Posting",
+     "الترحيل"
+    ],
+    [
+     "Writing a document in the books. After that it has a number and counts.",
+     "كتابة مستند في الدفاتر. وبعدها يكون له رقم ويُحسب."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "client-credit-notes",
+  "menu": "account.menu_action_move_out_refund_type",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "client-invoices",
+   "client-payments"
+  ],
+  "purpose": [
+   "Papers that take back an invoice to a client, in whole or in part.",
+   "مستندات تعكس فاتورة عميل كلها أو جزءًا منها."
+  ],
+  "when": [
+   "When an invoice was wrong, or you give money back.",
+   "عندما تكون الفاتورة خاطئة أو عندما ترد مالًا."
+  ],
+  "setup": [
+   [
+    "Start from the invoice: open it, press Corrections and then Credit Note. The link to the invoice is made by itself.",
+    "ابدأ من الفاتورة: افتحها واضغط التصحيحات ثم إشعار دائن. فيُنشأ الربط بالفاتورة تلقائيًا."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the credit notes",
+     "شاهد الإشعارات الدائنة"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:partner_id",
+      "One line is one credit to one client.",
+      "السطر الواحد إشعار لعميل واحد."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط السطر لفتحه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Check it",
+     "راجعه"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "RINV/2026/00001"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:partner_id",
+      "The client is the same as on the invoice.",
+      "العميل هو نفسه في الفاتورة."
+     ],
+     [
+      "field:invoice_line_ids",
+      "The lines take the charge back.",
+      "تعكس الأسطر المبلغ المحمَّل."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A survey of 500 was charged to Crescent Bay by mistake. RINV/2026/00001 takes it back, and the invoice shows as reversed.",
+   "حُمّلت كريسنت باي 500 عن مسح بالخطأ. ويعكسها RINV/2026/00001 وتظهر الفاتورة معكوسة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The invoice still shows as open",
+     "ما زالت الفاتورة مفتوحة"
+    ],
+    [
+     "The credit note is a draft, or it was made without the invoice. Post it and match the two.",
+     "الإشعار مسودة أو أُنشئ بلا الفاتورة. رحّله وطابق الاثنين."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Credit note",
+     "إشعار دائن"
+    ],
+    [
+     "The opposite of an invoice.",
+     "عكس الفاتورة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "client-payments",
+  "menu": "account.menu_action_account_payments_receivable",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "client-invoices",
+   "finance-dashboard"
+  ],
+  "purpose": [
+   "Money that came in from clients.",
+   "المال الوارد من العملاء."
+  ],
+  "when": [
+   "When you want to find a payment. New ones are best entered from the invoice.",
+   "عندما تبحث عن دفعة. والأفضل إدخال الجديدة من الفاتورة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a payment",
+     "اعثر على دفعة"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:date",
+      "{} is the day it reached the bank.",
+      "{} هو يوم وصولها إلى البنك."
+     ],
+     [
+      "column:partner_id",
+      "{} is who paid.",
+      "{} هو من دفع."
+     ],
+     [
+      "column:state",
+      "{} shows whether it is matched with an invoice.",
+      "{} تبيّن هل طوبقت مع فاتورة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "On 28 December three clients paid: Marina Gate 2.7 million, Crescent Bay 2.3 million and Al Qudra 1.5 million.",
+   "في 28 ديسمبر دفع ثلاثة عملاء: مارينا جيت 2.7 مليون وكريسنت باي 2.3 مليون والقدرة 1.5 مليون."
+  ],
+  "mistakes": [
+   [
+    [
+     "A payment is not linked to an invoice",
+     "دفعة غير مرتبطة بفاتورة"
+    ],
+    [
+     "Open the invoice. Under the total the payment is offered; press to add it.",
+     "افتح الفاتورة. تظهر الدفعة تحت المجموع، اضغط لإضافتها."
+    ]
+   ],
+   [
+    [
+     "A client paid less than the invoice",
+     "دفع عميل أقل من الفاتورة"
+    ],
+    [
+     "Enter what came. The rest stays open on the invoice.",
+     "أدخل ما وصل. ويبقى الباقي مفتوحًا في الفاتورة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "client-products",
+  "menu": "account.product_product_menu_sellable",
+  "article": "products",
+  "person": "accountant",
+  "related": [
+   "sales-products",
+   "client-invoices"
+  ],
+  "purpose": [
+   "The works and goods that can stand on an invoice, with their account and tax.",
+   "الأعمال والبضائع التي يمكن أن تظهر في الفاتورة مع حسابها وضريبتها."
+  ],
+  "when": [
+   "When an invoice line goes to a wrong account.",
+   "عندما يذهب سطر فاتورة إلى حساب خاطئ."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find an item",
+     "اعثر على بند"
+    ],
+    "width": 1700,
+    "click": [
+     "view:list"
+    ],
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name here.",
+      "اكتب هنا اسمًا."
+     ],
+     [
+      "row:0",
+      "Press a row to open it. The tab for accounting holds its accounts.",
+      "اضغط السطر لفتحه. ويضم تبويب المحاسبة حساباته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Measured construction work is the item behind nearly all invoices of the sample company.",
+   "الأعمال الإنشائية المقيسة هي البند وراء معظم فواتير شركة العينة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A changed account does not correct old invoices",
+     "تغيير الحساب لا يصحح الفواتير القديمة"
+    ],
+    [
+     "It counts for new lines only. Correct posted ones with an entry.",
+     "يسري على الأسطر الجديدة فقط. صحح المرحّلة بقيد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "supplier-bills",
+  "menu": "account.menu_action_move_in_invoice_type",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "supplier-refunds",
+   "supplier-payments",
+   "purchase-orders"
+  ],
+  "purpose": [
+   "The bills that suppliers send to you.",
+   "الفواتير التي يرسلها إليك الموردون."
+  ],
+  "when": [
+   "On the day a bill arrives.",
+   "يوم وصول الفاتورة."
+  ],
+  "setup": [
+   [
+    "Start from the purchase order when there is one. Then the ERP compares the bill with the goods that came.",
+    "ابدأ من أمر الشراء إن وُجد. وعندها يقارن النظام الفاتورة بالبضاعة المستلمة."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what must be paid",
+     "شاهد ما يجب دفعه"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:invoice_date_due",
+      "Pay the earliest {} first.",
+      "ادفع أقرب {} أولًا."
+     ],
+     [
+      "column:status_in_payment",
+      "{} shows what is open.",
+      "{} تبيّن المفتوح."
+     ],
+     [
+      "new",
+      "Press {} for a bill without an order.",
+      "اضغط {} لفاتورة بلا أمر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Check a bill",
+     "راجع فاتورة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "BILL/2026/12/0012"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:partner_id",
+      "{} is who sent it.",
+      "{} هو من أرسلها."
+     ],
+     [
+      "field:ref",
+      "Enter the number on the supplier's paper.",
+      "أدخل الرقم المكتوب على ورقة المورد."
+     ],
+     [
+      "field:invoice_line_ids",
+      "Compare quantity and price with the paper.",
+      "قارن الكمية والسعر بالورقة."
+     ],
+     [
+      "css:.o_statusbar_buttons button[name=action_register_payment], .o_statusbar_buttons button[name=action_force_register_payment]",
+      "When you pay it, press {}.",
+      "عند دفعها اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Falcon Bay Steel billed 24 steel bars at 165, together 3,960. All were received on order P00062, so the bill matches and is due on 28 January.",
+   "أصدرت فالكون باي ستيل فاتورة بعدد 24 قضيبًا بسعر 165، أي 3,960. واستُلمت كلها على الأمر P00062 فتطابقت الفاتورة وتستحق في 28 يناير."
+  ],
+  "after": [
+   "The cost of a project bill stands on the project as soon as it is posted.",
+   "تظهر تكلفة فاتورة المشروع في المشروع فور ترحيلها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The bill cannot be posted",
+     "لا يمكن ترحيل الفاتورة"
+    ],
+    [
+     "It charges more than was ordered or received. Ask the buyer, or wait for the goods.",
+     "تحمّل أكثر مما طُلب أو استُلم. اسأل المشتري أو انتظر البضاعة."
+    ]
+   ],
+   [
+    [
+     "The ERP warns about a duplicate",
+     "ينبه النظام إلى تكرار"
+    ],
+    [
+     "The same number was entered before. Compare the two papers.",
+     "أُدخل الرقم نفسه من قبل. قارن الورقتين."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "supplier-refunds",
+  "menu": "account.menu_action_move_in_refund_type",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "supplier-bills",
+   "rejected-goods"
+  ],
+  "purpose": [
+   "Papers by which a supplier gives you credit.",
+   "مستندات يمنحك بها المورد رصيدًا."
+  ],
+  "when": [
+   "When goods went back or a bill was too high.",
+   "عندما تُعاد بضاعة أو تكون الفاتورة أعلى من الصحيح."
+  ],
+  "setup": [
+   [
+    "For rejected goods the draft is made from the rejection. For others open the bill, press Corrections and then Credit Note.",
+    "للبضاعة المرفوضة تُنشأ المسودة من سجل الرفض. ولغيرها افتح الفاتورة واضغط التصحيحات ثم إشعار دائن."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the refunds",
+     "شاهد المبالغ المستردة"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:partner_id",
+      "One line is one credit from one supplier.",
+      "السطر الواحد رصيد من مورد واحد."
+     ],
+     [
+      "column:ref",
+      "{} names the returned goods or the bill.",
+      "{} يذكر البضاعة المعادة أو الفاتورة."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط السطر لفتحه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Falcon Bay Steel gave back 990 for the steel of rejection REJ-0001.",
+   "أعادت فالكون باي ستيل 990 عن حديد سجل الرفض REJ-0001."
+  ],
+  "mistakes": [
+   [
+    [
+     "The supplier promises a credit but sends nothing",
+     "يعد المورد برصيد ولا يرسل شيئًا"
+    ],
+    [
+     "Keep the rejection open until the paper is here.",
+     "أبقِ سجل الرفض مفتوحًا حتى تصل الورقة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "supplier-payments",
+  "menu": "account.menu_action_account_payments_payable",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "supplier-bills",
+   "payment-proof"
+  ],
+  "purpose": [
+   "Money that went out to suppliers and subcontractors.",
+   "المال المدفوع للموردين ومقاولي الباطن."
+  ],
+  "when": [
+   "When a supplier asks whether you have paid.",
+   "عندما يسأل مورد هل دفعت."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a payment",
+     "اعثر على دفعة"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:partner_id",
+      "{} is who was paid.",
+      "{} هو من دُفع له."
+     ],
+     [
+      "column:amount_company_currency_signed",
+      "{} is how much.",
+      "{} هو المبلغ."
+     ],
+     [
+      "column:state",
+      "{} shows whether it is done.",
+      "{} تبيّن هل تم."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "On 15 December the sample company paid its subcontractors and suppliers, among them 860,044.50 to Gulf Readymix Concrete.",
+   "في 15 ديسمبر دفعت شركة العينة لمقاولي الباطن والموردين، ومنها 860,044.50 لغلف ريديمكس."
+  ],
+  "after": [
+   "Share the bank paper with the supplier in {menu:jakh_portal.supplier_remittance_menu}.",
+   "شارك ورقة البنك مع المورد في {menu:jakh_portal.supplier_remittance_menu}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The ERP does not move the money",
+     "النظام لا ينقل المال"
+    ],
+    [
+     "It only records the payment. Make the transfer at your bank.",
+     "يسجل الدفعة فقط. نفّذ التحويل في مصرفك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "payment-proof",
+  "menu": "jakh_portal.supplier_remittance_menu",
+  "article": "portal",
+  "person": "accountant",
+  "related": [
+   "supplier-payments",
+   "supplier-bills"
+  ],
+  "purpose": [
+   "Shows a supplier in the portal that their bill was paid, with the bank paper.",
+   "يبيّن للمورد في البوابة أن فاتورته دُفعت، مع ورقة البنك."
+  ],
+  "when": [
+   "After you paid a bill. It saves phone calls.",
+   "بعد دفع فاتورة. فهو يوفر المكالمات."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Share a proof",
+     "شارك دليلًا"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "published"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:invoice_id",
+      "Choose the paid bill.",
+      "اختر الفاتورة المدفوعة."
+     ],
+     [
+      "field:reference",
+      "Enter the number of the transfer.",
+      "أدخل رقم التحويل."
+     ],
+     [
+      "field:proof",
+      "Add the bank paper as a file.",
+      "أضف ورقة البنك كملف."
+     ]
+    ],
+    "tip": [
+     "Save it and press Share payment evidence. After that nobody can change it.",
+     "احفظه واضغط مشاركة إثبات الدفع. وبعد ذلك لا يستطيع أحد تغييره."
+    ]
+   }
+  ],
+  "example": [
+   "Gulf Readymix Concrete can see the proof for its bill CT-SUP-INV-01 of 8,400. The file is an invented example.",
+   "تستطيع غلف ريديمكس رؤية الدليل لفاتورتها CT-SUP-INV-01 بمبلغ 8,400. والملف مثال مخترع."
+  ],
+  "mistakes": [
+   [
+    [
+     "The proof cannot be shared",
+     "لا يمكن مشاركة الدليل"
+    ],
+    [
+     "The bill is not posted or its payment is not matched yet.",
+     "الفاتورة غير مرحّلة أو لم تُطابق دفعتها بعد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "supplier-products",
+  "menu": "account.product_product_menu_purchasable",
+  "article": "products",
+  "person": "accountant",
+  "related": [
+   "client-products",
+   "supplier-bills"
+  ],
+  "purpose": [
+   "The goods and services that can stand on a supplier's bill, with their account and tax.",
+   "البضائع والخدمات التي يمكن أن تظهر في فاتورة المورد مع حسابها وضريبتها."
+  ],
+  "when": [
+   "When a bill line goes to a wrong account.",
+   "عندما يذهب سطر فاتورة إلى حساب خاطئ."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find an item",
+     "اعثر على بند"
+    ],
+    "width": 1700,
+    "click": [
+     "view:list"
+    ],
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name here.",
+      "اكتب هنا اسمًا."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط السطر لفتحه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Ready-mix concrete, reinforcement steel and excavator hire are such items of the sample company.",
+   "الخرسانة الجاهزة وحديد التسليح واستئجار الحفارة من بنود شركة العينة."
+  ],
+  "mistakes": [
+   [
+    [
+     "An item is missing",
+     "بند غير موجود"
+    ],
+    [
+     "The inventory manager adds products.",
+     "مدير المخزون هو من يضيف المنتجات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "journal-entries",
+  "menu": "account.menu_action_move_journal_line_form",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "journal-items",
+   "journals",
+   "lock-dates"
+  ],
+  "purpose": [
+   "All entries in the books. Invoices, payments and stock make theirs by themselves.",
+   "كل القيود في الدفاتر. والفواتير والدفعات والمخزون تنشئ قيودها تلقائيًا."
+  ],
+  "when": [
+   "For things that no other screen records, such as a correction at month end.",
+   "للأشياء التي لا تسجلها شاشة أخرى، مثل تصحيح نهاية الشهر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Look through the entries",
+     "راجع القيود"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:journal_id",
+      "{} tells which book it is in.",
+      "{} يبيّن في أي دفتر هو."
+     ],
+     [
+      "column:ref",
+      "{} names the source.",
+      "{} يذكر المصدر."
+     ],
+     [
+      "new",
+      "Press {} to write an entry.",
+      "اضغط {} لكتابة قيد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Write an entry",
+     "اكتب قيدًا"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:ref",
+      [
+       "Correction of a wrong account",
+       "تصحيح حساب خاطئ"
+      ]
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:ref",
+      "Say why you write it.",
+      "اكتب سبب القيد."
+     ],
+     [
+      "field:date",
+      "Enter the day it counts.",
+      "أدخل اليوم الذي يُحسب فيه."
+     ],
+     [
+      "field:journal_id",
+      "Choose the book.",
+      "اختر الدفتر."
+     ],
+     [
+      "add:line_ids",
+      "Add the lines. Debit and credit must be equal.",
+      "أضف الأسطر. ويجب أن يتساوى المدين والدائن."
+     ],
+     [
+      "button:action_post",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Most entries of the sample company come from the store: each issue of material moves its value to the project.",
+   "تأتي معظم قيود شركة العينة من المخزن: فكل صرف مواد ينقل قيمتها إلى المشروع."
+  ],
+  "mistakes": [
+   [
+    [
+     "The entry cannot be posted",
+     "لا يمكن ترحيل القيد"
+    ],
+    [
+     "The sides differ, or its day is before a lock date.",
+     "الجانبان مختلفان أو يومه قبل تاريخ إقفال."
+    ]
+   ],
+   [
+    [
+     "You corrected an entry of an invoice here",
+     "صححت قيد فاتورة هنا"
+    ],
+    [
+     "Correct the invoice itself, or the two will not agree.",
+     "صحح الفاتورة نفسها وإلا فلن يتطابق الاثنان."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-cost-lines",
+  "menu": "account.menu_action_analytic_lines_tree",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "analytic-report",
+   "analytic-accounts"
+  ],
+  "purpose": [
+   "The costs and income of each project, line by line, as Finance sees them.",
+   "تكاليف كل مشروع وإيراداته سطرًا سطرًا كما تراها المالية."
+  ],
+  "when": [
+   "When a project manager asks what is behind a number.",
+   "عندما يسأل مدير مشروع عما وراء رقم."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find the lines",
+     "اعثر على الأسطر"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type the name of a project here.",
+      "اكتب هنا اسم مشروع."
+     ],
+     [
+      "column:name",
+      "{} says what it was for.",
+      "{} يبيّن الغرض."
+     ],
+     [
+      "column:amount",
+      "Costs are below zero and income above.",
+      "التكاليف تحت الصفر والإيرادات فوقه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Harbour Logistics Warehouse has costs of 11.9 million in these lines.",
+   "لمستودع هاربر تكاليف بمبلغ 11.9 مليون في هذه الأسطر."
+  ],
+  "mistakes": [
+   [
+    [
+     "The sum differs from the project page",
+     "المجموع يختلف عن صفحة المشروع"
+    ],
+    [
+     "The project page shows accepted project costs. Wages that wait for a decision are missing in one of the two.",
+     "تعرض صفحة المشروع التكاليف المقبولة. والأجور التي تنتظر قرارًا تنقص في أحدهما."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "salvage-credits",
+  "menu": "jakh_operations.menu_salvage_credits",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "material-returns",
+   "project-cost-lines"
+  ],
+  "purpose": [
+   "Used material that comes back from a site. Finance decides what it is still worth and gives the project that value back.",
+   "مواد مستعملة عائدة من موقع. تقرر المالية قيمتها الباقية وتعيد هذه القيمة إلى المشروع."
+  ],
+  "when": [
+   "When a return at assessed value waits for you.",
+   "عندما تنتظرك إعادة بقيمة مقدّرة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Decide the value",
+     "قرر القيمة"
+    ],
+    "domain": [
+     [
+      "salvage_status",
+      "=",
+      "to_approve"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:quantity",
+      "{} came back.",
+      "{} هي ما عاد."
+     ],
+     [
+      "css:.o_field_widget[name=salvage_value_percent], .o_field_widget[name*=percent]",
+      "This share of the old cost is proposed.",
+      "هذه النسبة من التكلفة القديمة مقترحة."
+     ],
+     [
+      "css:.o_statusbar_buttons button.btn-primary",
+      "Press {} when the value is fair.",
+      "اضغط {} إذا كانت القيمة عادلة."
+     ],
+     [
+      "css:.o_statusbar_buttons button:nth-of-type(2)",
+      "Press {} when it is not.",
+      "اضغط {} إذا لم تكن كذلك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A handle kit cost 75. It can be used again after cleaning, and half of the value is proposed, 37.50. Omar Farouk assessed it, so Finance decides.",
+   "كلّف طقم مقابض 75. ويمكن استخدامه بعد التنظيف، والمقترح نصف القيمة أي 37.50. وقدّره عمر فاروق فتقرر المالية."
+  ],
+  "after": [
+   "Then the store takes the items back, and the project gets the credit.",
+   "بعدها يستلم المخزن المواد ويحصل المشروع على الرصيد."
+  ],
+  "mistakes": [
+   [
+    [
+     "The store cannot take the items back",
+     "لا يستطيع المخزن استلام المواد"
+    ],
+    [
+     "Finance has not decided yet.",
+     "لم تقرر المالية بعد."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Salvage value",
+     "القيمة المستردة"
+    ],
+    [
+     "What used material is still worth.",
+     "ما زالت المواد المستعملة تساويه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "fixed-assets",
+  "menu": "jakh_resources.menu_fixed_assets",
+  "article": "assets",
+  "person": "accountant",
+  "related": [
+   "maintenance-equipment",
+   "recovery-report"
+  ],
+  "purpose": [
+   "Things you use for years, such as machines and survey instruments, and how their value goes down.",
+   "أشياء تستخدمها سنوات، مثل المعدات وأجهزة المساحة، وكيف تنخفض قيمتها."
+  ],
+  "when": [
+   "When you buy one, and each month for the depreciation.",
+   "عند الشراء، وكل شهر للإهلاك."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the assets",
+     "شاهد الأصول"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:acquisition_value",
+      "{} is what you paid.",
+      "{} هو ما دفعته."
+     ],
+     [
+      "column:book_value",
+      "{} is what it is still worth.",
+      "{} هي ما زال يساويه."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look at the plan",
+     "انظر إلى الخطة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Total station TS-24"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:acquisition_value",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:useful_life_months",
+      "Enter how long you will use it.",
+      "أدخل كم ستستخدمه."
+     ],
+     [
+      "field:line_ids",
+      "The ERP works out the value for each month.",
+      "يحسب النظام القيمة لكل شهر."
+     ],
+     [
+      "button:action_prepare_entries_button",
+      "After the end of a month press {}.",
+      "بعد نهاية الشهر اضغط {}."
+     ],
+     [
+      "button:action_open_disposal",
+      "When you sell it, press {}.",
+      "عند بيعه اضغط {}."
+     ]
+    ],
+    "height": 2700
+   }
+  ],
+  "example": [
+   "The survey instrument TS-24 cost 24,000 and will still be worth 2,400 after 36 months. So it loses 600 each month from January.",
+   "كلّف جهاز المساحة TS-24 24,000 وسيساوي 2,400 بعد 36 شهرًا. فيفقد 600 كل شهر بدءًا من يناير."
+  ],
+  "after": [
+   "The entries are made as drafts. Check and post them in {menu:account.menu_action_move_journal_line_form}.",
+   "تُنشأ القيود كمسودات. راجعها ورحّلها في {menu:account.menu_action_move_journal_line_form}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The plan is wrong",
+     "الخطة خاطئة"
+    ],
+    [
+     "As long as nothing was posted, press Reset to draft and correct it.",
+     "ما دام لم يُرحّل شيء اضغط إعادة إلى مسودة وصححها."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Depreciation",
+     "الإهلاك"
+    ],
+    [
+     "The value a thing loses by use and age.",
+     "القيمة التي يفقدها الشيء بالاستخدام والعمر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "journal-items",
+  "menu": "account.menu_action_account_moves_all",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "journal-entries",
+   "financial-statements"
+  ],
+  "purpose": [
+   "Every single line in the books. Use it to find out what an account is made of.",
+   "كل سطر في الدفاتر. استخدمه لتعرف مما يتكون حساب."
+  ],
+  "when": [
+   "When a balance looks wrong.",
+   "عندما يبدو رصيد خاطئًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Search the lines",
+     "ابحث في الأسطر"
+    ],
+    "width": 2000,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type an account, a partner or a number.",
+      "اكتب حسابًا أو طرفًا أو رقمًا."
+     ],
+     [
+      "column:account_id",
+      "{} is where it was booked.",
+      "{} هو مكان القيد."
+     ],
+     [
+      "column:debit",
+      "{} and {column:credit} are the two sides.",
+      "{} و{column:credit} هما الجانبان."
+     ],
+     [
+      "view:pivot",
+      "Press {} to add them up.",
+      "اضغط {} لجمعها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "To see why the bank shows 32 million, type Main Bank Account and read its lines.",
+   "لتعرف لماذا يُظهر البنك 32 مليونًا اكتب اسم حساب البنك الرئيسي واقرأ أسطره."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot change a line here",
+     "لا يمكنك تغيير سطر هنا"
+    ],
+    [
+     "Open its document and correct it there.",
+     "افتح مستنده وصححه هناك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "audit-trail",
+  "menu": "account.account_audit_trail_menu",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "journal-entries",
+   "lock-dates"
+  ],
+  "purpose": [
+   "Who did what with which financial document, and when.",
+   "من فعل ماذا بأي مستند مالي ومتى."
+  ],
+  "when": [
+   "When something changed and nobody knows why, and for the auditor.",
+   "عندما يتغير شيء ولا يعرف أحد السبب، وللمدقق."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Follow a change",
+     "تابع تغييرًا"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:date",
+      "{} is when it happened.",
+      "{} هو وقت حدوثه."
+     ],
+     [
+      "column:author_id",
+      "{} is who did it.",
+      "{} هو من فعله."
+     ],
+     [
+      "column:body",
+      "{} is what was changed.",
+      "{} هو ما تغير."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The list shows for each entry who made it. The entries of 30 December were made by Sara Haddad and Vikram Shah.",
+   "تبيّن القائمة من أنشأ كل قيد. وقيود 30 ديسمبر أنشأها سارة حداد وفيكرام شاه."
+  ],
+  "mistakes": [
+   [
+    [
+     "You want to delete a line",
+     "تريد حذف سطر"
+    ],
+    [
+     "Nobody can. That is its purpose.",
+     "لا يستطيع أحد ذلك. وهذا هو الغرض منه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "financial-statements",
+  "menu": "jakh_operations.menu_financial_report",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "journal-items",
+   "cash-rules",
+   "lock-dates"
+  ],
+  "purpose": [
+   "Trial balance, balance sheet, profit and loss and other statements, made from the posted entries.",
+   "ميزان المراجعة والميزانية وقائمة الدخل وكشوف أخرى من القيود المرحّلة."
+  ],
+  "when": [
+   "At the end of each month, quarter and year.",
+   "في نهاية كل شهر وربع سنة وسنة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Make a statement",
+     "أنشئ كشفًا"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:report_type",
+      "Choose which statement you want.",
+      "اختر الكشف الذي تريده."
+     ],
+     [
+      "field:date_from",
+      "Enter the first day and the {field:date_to}.",
+      "أدخل أول يوم و{field:date_to}."
+     ],
+     [
+      "button:action_generate",
+      "Press {}.",
+      "اضغط {}."
+     ],
+     [
+      "field:line_ids",
+      "The lines appear here. Press a line to see the entries behind it.",
+      "تظهر الأسطر هنا. اضغط سطرًا لرؤية القيود وراءه."
+     ],
+     [
+      "button:action_export_xlsx",
+      "Press {} for Excel.",
+      "اضغط {} لملف Excel."
+     ],
+     [
+      "button:action_print_pdf",
+      "Press {} for a printed copy.",
+      "اضغط {} لنسخة مطبوعة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A trial balance from 1 January to 31 December 2026 holds all posted entries of the sample company for the year.",
+   "ميزان مراجعة من 1 يناير إلى 31 ديسمبر 2026 يضم كل القيود المرحّلة لشركة العينة في السنة."
+  ],
+  "mistakes": [
+   [
+    [
+     "An invoice is not in the statement",
+     "فاتورة غير موجودة في الكشف"
+    ],
+    [
+     "It is still a draft, or its day is outside the period.",
+     "ما زالت مسودة أو يومها خارج الفترة."
+    ]
+   ],
+   [
+    [
+     "The cash flow statement is not complete",
+     "كشف التدفق النقدي غير مكتمل"
+    ],
+    [
+     "No approved rule sorts the movements. See {menu:jakh_operations.menu_cashflow_policies}.",
+     "لا توجد قاعدة معتمدة تصنف الحركات. انظر {menu:jakh_operations.menu_cashflow_policies}."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Trial balance",
+     "ميزان المراجعة"
+    ],
+    [
+     "A list of all accounts with their sums. Both sides must be equal.",
+     "قائمة بكل الحسابات ومجاميعها. ويجب أن يتساوى الجانبان."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "invoice-analysis",
+  "menu": "account.menu_action_account_invoice_report_all",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "client-invoices",
+   "sales-report"
+  ],
+  "purpose": [
+   "Adds up what you invoiced by month, client or item.",
+   "يجمع ما فوترته حسب الشهر أو العميل أو البند."
+  ],
+  "when": [
+   "Every month.",
+   "كل شهر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the picture",
+     "اقرأ الرسم"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas",
+      "Each bar or point is one month.",
+      "كل عمود أو نقطة شهر واحد."
+     ],
+     [
+      "css:.o_action_manager button.btn-primary.dropdown-toggle",
+      "Press here to choose another number.",
+      "اضغط هنا لاختيار رقم آخر."
+     ],
+     [
+      "view:pivot",
+      "Press {} for the numbers by client.",
+      "اضغط {} للأرقام حسب العميل."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The invoices of the sample company follow the progress of its projects: small in January and largest in November.",
+   "تتبع فواتير شركة العينة تقدم مشاريعها: صغيرة في يناير وأكبر ما تكون في نوفمبر."
+  ],
+  "mistakes": [
+   [
+    [
+     "The sum differs from the money in the bank",
+     "المجموع يختلف عن المال في البنك"
+    ],
+    [
+     "This counts invoices, not payments.",
+     "هذا يحسب الفواتير لا الدفعات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "cashflow-analysis",
+  "menu": "account.menu_action_account_cashflow_analysis",
+  "article": "cash",
+  "person": "accountant",
+  "related": [
+   "project-cash-forecasts",
+   "client-payments",
+   "supplier-payments"
+  ],
+  "purpose": [
+   "Shows the movements on your bank statements over time.",
+   "يعرض حركات كشوف حسابك البنكي عبر الزمن."
+  ],
+  "when": [
+   "Every week, when bank statements are entered.",
+   "كل أسبوع عند إدخال كشوف البنك."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the picture",
+     "اقرأ الرسم"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas",
+      "The line shows how the balance moves.",
+      "يبيّن الخط كيف يتحرك الرصيد."
+     ],
+     [
+      "view:pivot",
+      "Press {} for the numbers.",
+      "اضغط {} للأرقام."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has entered one bank line, 85,000 from Crescent Bay on 30 December. So there is only one point.",
+   "أدخلت شركة العينة سطرًا بنكيًا واحدًا هو 85,000 من كريسنت باي في 30 ديسمبر، فلا تظهر إلا نقطة واحدة."
+  ],
+  "mistakes": [
+   [
+    [
+     "Payments are missing here",
+     "دفعات غير موجودة هنا"
+    ],
+    [
+     "Only lines of bank statements count. Enter or import the statement on the bank card of the dashboard.",
+     "لا تُحسب إلا أسطر كشوف البنك. أدخل الكشف أو استورده من بطاقة البنك في لوحة المالية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "analytic-report",
+  "menu": "account.menu_action_analytic_reporting",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "project-cost-lines",
+   "analytic-accounts"
+  ],
+  "purpose": [
+   "The project lines of Finance with the work package they belong to.",
+   "أسطر المشاريع في المالية مع حزمة الأعمال التي تتبعها."
+  ],
+  "when": [
+   "When you check whether costs stand on the right work package.",
+   "عندما تتحقق من أن التكاليف على حزمة الأعمال الصحيحة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Check the lines",
+     "راجع الأسطر"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "css:.o_searchview_facet",
+      "Only income and costs of this year are shown. Remove a filter to see more.",
+      "تُعرض إيرادات هذه السنة وتكاليفها فقط. أزل مرشحًا لترى المزيد."
+     ],
+     [
+      "column:name",
+      "{} names the source.",
+      "{} يذكر المصدر."
+     ],
+     [
+      "column:jakh_wbs_id",
+      "{} is the work package.",
+      "{} هي حزمة الأعمال."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "On 30 December the sample company booked windows and handle kits from the store on Crescent Tower.",
+   "في 30 ديسمبر سجلت شركة العينة نوافذ وأطقم مقابض من المخزن على برج الهلال."
+  ],
+  "mistakes": [
+   [
+    [
+     "A line has no work package",
+     "سطر بلا حزمة أعمال"
+    ],
+    [
+     "The source document names only the project. Add the work package there next time.",
+     "يذكر المستند المصدر المشروع فقط. أضف حزمة الأعمال هناك في المرة القادمة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "product-margins",
+  "menu": "product_margin.menu_action_product_margin",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "invoice-analysis",
+   "project-margins"
+  ],
+  "purpose": [
+   "Shows for each item what you invoiced, what it cost and what is left.",
+   "يبيّن لكل بند ما فوترته وما كلّفه وما بقي."
+  ],
+  "when": [
+   "When you sell goods, such as precast units from the workshop.",
+   "عندما تبيع بضائع، مثل القطع الجاهزة من الورشة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose the period",
+     "اختر الفترة"
+    ],
+    "steps": [
+     [
+      "field:from_date",
+      "Enter the first day and the {field:to_date}.",
+      "أدخل أول يوم و{field:to_date}."
+     ],
+     [
+      "field:invoice_state",
+      "Choose which invoices count.",
+      "اختر أي الفواتير تُحسب."
+     ],
+     [
+      "button:action_open_window",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "For its projects the sample company uses the project margins instead. There one item stands for all work, so this list says little.",
+   "تستخدم شركة العينة هوامش المشاريع بدلًا من ذلك. فهناك بند واحد يمثل كل الأعمال فلا تفيد هذه القائمة كثيرًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "The margin is 100 percent",
+     "الهامش 100 بالمئة"
+    ],
+    [
+     "The item has no cost on its page.",
+     "ليس للبند تكلفة في صفحته."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "cash-rules",
+  "menu": "jakh_operations.menu_cashflow_policies",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "financial-statements",
+   "wip-rules"
+  ],
+  "purpose": [
+   "The rules that sort cash movements into daily business, investing and financing.",
+   "القواعد التي تصنف حركات النقد إلى تشغيلية واستثمارية وتمويلية."
+  ],
+  "when": [
+   "Once, before the first cash flow statement.",
+   "مرة واحدة قبل أول كشف تدفق نقدي."
+  ],
+  "setup": [
+   [
+    "Your accountant or auditor must decide the rule. The ERP does not propose one.",
+    "يجب أن يقرر محاسبك أو مدققك القاعدة. ولا يقترح النظام أي قاعدة."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Check a rule",
+     "راجع قاعدة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:cash_account_ids",
+      "Choose the bank and cash accounts.",
+      "اختر حسابات البنك والصندوق."
+     ],
+     [
+      "field:basis",
+      "Write who decided it and why.",
+      "اكتب من قرر ذلك ولماذا."
+     ],
+     [
+      "field:line_ids",
+      "For each account choose where its movements belong.",
+      "اختر لكل حساب أين تنتمي حركاته."
+     ],
+     [
+      "button:action_approve",
+      "Press {} when it is complete.",
+      "اضغط {} عند اكتمالها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one rule as a draft. Finance has not approved it, so its cash flow statement is not final.",
+   "لدى شركة العينة قاعدة واحدة كمسودة. ولم تعتمدها المالية فكشف التدفق النقدي ليس نهائيًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "A movement is not sorted",
+     "حركة غير مصنفة"
+    ],
+    [
+     "Its account is not in the rule. Add it to a new rule; an approved one cannot be changed.",
+     "حسابها ليس في القاعدة. أضفه إلى قاعدة جديدة، فالمعتمدة لا تتغير."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "wip-rules",
+  "menu": "jakh_operations.menu_wip_policies",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "cash-rules",
+   "financial-statements",
+   "project-margins"
+  ],
+  "purpose": [
+   "Says which accounts are used at month end for work that was done but not invoiced, or invoiced too early.",
+   "تبيّن الحسابات المستخدمة في نهاية الشهر للعمل المنفذ غير المفوتر أو المفوتر مبكرًا."
+  ],
+  "when": [
+   "Once, before the first month-end entry for projects.",
+   "مرة واحدة قبل أول قيد نهاية شهر للمشاريع."
+  ],
+  "setup": [
+   [
+    "Your accountant must decide the accounts. The ERP makes only drafts from this rule and never posts them by itself.",
+    "يجب أن يقرر محاسبك الحسابات. وينشئ النظام مسودات فقط من هذه القاعدة ولا يرحّلها تلقائيًا أبدًا."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Check the rule",
+     "راجع القاعدة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:under_account_id",
+      "Choose the account for work not invoiced yet.",
+      "اختر حساب العمل غير المفوتر بعد."
+     ],
+     [
+      "field:over_account_id",
+      "Choose the account for money invoiced too early.",
+      "اختر حساب ما فُوتر مبكرًا."
+     ],
+     [
+      "field:counterpart_account_id",
+      "Choose the income account.",
+      "اختر حساب الإيراد."
+     ],
+     [
+      "button:action_approve",
+      "Press {} when Finance agrees.",
+      "اضغط {} عند موافقة المالية."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The rule of the sample company is an example with invented accounts and waits for approval.",
+   "قاعدة شركة العينة مثال بحسابات مخترعة وتنتظر الاعتماد."
+  ],
+  "mistakes": [
+   [
+    [
+     "No month-end entry is prepared",
+     "لا يُجهز أي قيد نهاية شهر"
+    ],
+    [
+     "The rule is not approved, or the project figures of the month are not.",
+     "القاعدة غير معتمدة أو أرقام المشروع للشهر غير معتمدة."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "WIP",
+     "أعمال تحت التنفيذ"
+    ],
+    [
+     "Work in progress: work that is done but not invoiced yet.",
+     "عمل منفذ لم يُفوتر بعد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "finance-settings",
+  "menu": "account.menu_account_config",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "lock-dates",
+   "taxes",
+   "journals"
+  ],
+  "purpose": [
+   "Turns optional parts of Finance on or off for the whole company.",
+   "يفعّل أجزاء اختيارية من المالية أو يوقفها للشركة كلها."
+  ],
+  "when": [
+   "Once, at the start, together with your accountant.",
+   "مرة واحدة عند البداية مع محاسبك."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose what Finance uses",
+     "اختر ما تستخدمه المالية"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_setting_box",
+      "Each box is one option. Its text says what changes.",
+      "كل مربع خيار، ويشرح نصه ما يتغير."
+     ],
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Press {}. The page reloads.",
+      "اضغط {}، فتُحمّل الصفحة من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company works in dirhams with a VAT of 5 percent.",
+   "تعمل شركة العينة بالدرهم وبضريبة قيمة مضافة 5 بالمئة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The currency cannot be changed",
+     "لا يمكن تغيير العملة"
+    ],
+    [
+     "Entries exist already. Choose it before the first entry.",
+     "توجد قيود بالفعل. اختر العملة قبل أول قيد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "lock-dates",
+  "menu": "jakh_core.menu_lock_dates",
+  "article": "accounting",
+  "person": "cfo",
+  "related": [
+   "financial-statements",
+   "journal-entries"
+  ],
+  "purpose": [
+   "Stops changes in months that are finished.",
+   "يمنع التغيير في الأشهر المنتهية."
+  ],
+  "when": [
+   "After each month is checked, and before you send the tax return.",
+   "بعد مراجعة كل شهر وقبل إرسال الإقرار الضريبي."
+  ],
+  "setup": [
+   [
+    "Only a director or the finance head may set the dates.",
+    "لا يحدد التواريخ إلا المدير العام أو رئيس المالية."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Close a month",
+     "أغلق شهرًا"
+    ],
+    "steps": [
+     [
+      "field:sale_lock_date",
+      "Enter the last day for sales in {}.",
+      "أدخل آخر يوم للمبيعات في {}."
+     ],
+     [
+      "field:purchase_lock_date",
+      "Enter the same for purchases in {}.",
+      "أدخل مثله للمشتريات في {}."
+     ],
+     [
+      "field:tax_lock_date",
+      "After the tax return enter its last day in {}.",
+      "بعد الإقرار الضريبي أدخل آخر يوم له في {}."
+     ],
+     [
+      "field:hard_lock_date",
+      "Leave {} empty until the year is audited. It can never be undone.",
+      "اترك {} فارغًا حتى تُدقق السنة. فلا يمكن التراجع عنه أبدًا."
+     ],
+     [
+      "button:action_apply",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has not locked any month yet.",
+   "لم تقفل شركة العينة أي شهر بعد."
+  ],
+  "after": [
+   "A later entry with an older date is moved to the first open day.",
+   "يُنقل أي قيد لاحق بتاريخ أقدم إلى أول يوم مفتوح."
+  ],
+  "mistakes": [
+   [
+    [
+     "A bill of a closed month arrives",
+     "تصل فاتورة من شهر مغلق"
+    ],
+    [
+     "Post it in the open month. The date on the bill stays as it is.",
+     "رحّلها في الشهر المفتوح. ويبقى تاريخ الفاتورة كما هو."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "chart-of-accounts",
+  "menu": "account.menu_action_account_form",
+  "article": "accounting",
+  "person": "cfo",
+  "related": [
+   "journals",
+   "financial-statements"
+  ],
+  "purpose": [
+   "The list of all accounts.",
+   "قائمة كل الحسابات."
+  ],
+  "when": [
+   "At the start with your accountant. Later only when a new account is really needed.",
+   "عند البداية مع محاسبك. ولاحقًا فقط عند الحاجة الحقيقية إلى حساب جديد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find an account",
+     "اعثر على حساب"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a number or a name here.",
+      "اكتب هنا رقمًا أو اسمًا."
+     ],
+     [
+      "column:account_type",
+      "{} decides where it stands in the statements.",
+      "{} يحدد مكانه في الكشوف."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company started from the supplied chart for the Emirates and added a few accounts for its examples.",
+   "بدأت شركة العينة من الدليل الجاهز للإمارات وأضافت بضعة حسابات لأمثلتها."
+  ],
+  "mistakes": [
+   [
+    [
+     "An account cannot be deleted",
+     "لا يمكن حذف حساب"
+    ],
+    [
+     "Entries use it. Switch it off instead.",
+     "تستخدمه قيود. أوقفه بدلًا من ذلك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "taxes",
+  "menu": "account.menu_action_tax_form",
+  "article": "accounting",
+  "person": "cfo",
+  "related": [
+   "tax-cases",
+   "client-invoices"
+  ],
+  "purpose": [
+   "The taxes for invoices and bills, with their percentage and accounts.",
+   "ضرائب الفواتير بنسبها وحساباتها."
+  ],
+  "when": [
+   "Only when the law changes, and with your tax adviser.",
+   "فقط عندما يتغير القانون، ومع مستشارك الضريبي."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the taxes",
+     "شاهد الضرائب"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:name",
+      "{} is what stands on the lines.",
+      "{} هو ما يظهر على الأسطر."
+     ],
+     [
+      "column:type_tax_use",
+      "{} tells whether it is for sales or purchases.",
+      "{} يبيّن هل هي للمبيعات أو للمشتريات."
+     ],
+     [
+      "column:active",
+      "Switch off the taxes you never use.",
+      "أوقف الضرائب التي لا تستخدمها أبدًا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "For sales there is one tax of 5 percent for each emirate, because the return asks for the sales of each.",
+   "للمبيعات ضريبة 5 بالمئة لكل إمارة لأن الإقرار يطلب مبيعات كل منها."
+  ],
+  "mistakes": [
+   [
+    [
+     "A tax has the wrong percentage",
+     "ضريبة بنسبة خاطئة"
+    ],
+    [
+     "Do not change it; old invoices use it. Make a new one and switch the old one off.",
+     "لا تغيرها فالفواتير القديمة تستخدمها. أنشئ واحدة جديدة وأوقف القديمة."
+    ]
+   ],
+   [
+    [
+     "You are not sure which tax is right",
+     "لست متأكدًا من الضريبة الصحيحة"
+    ],
+    [
+     "Ask your tax adviser. This guide does not give tax advice.",
+     "اسأل مستشارك الضريبي. فهذا الدليل لا يقدم نصائح ضريبية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "journals",
+  "menu": "account.menu_action_account_journal_form",
+  "article": "accounting",
+  "person": "cfo",
+  "related": [
+   "finance-dashboard",
+   "chart-of-accounts"
+  ],
+  "purpose": [
+   "The books in which entries are written: sales, purchases, bank and others.",
+   "الدفاتر التي تُكتب فيها القيود: المبيعات والمشتريات والبنك وغيرها."
+  ],
+  "when": [
+   "When you open another bank account.",
+   "عندما تفتح حسابًا بنكيًا آخر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the books",
+     "شاهد الدفاتر"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:type",
+      "{} tells what the book is for.",
+      "{} يبيّن الغرض من الدفتر."
+     ],
+     [
+      "column:code",
+      "{} stands at the start of its numbers.",
+      "{} يظهر في بداية أرقامه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one bank, BNK1, one book for sales and one for purchases. Wages, stock and site costs have their own.",
+   "لدى شركة العينة بنك واحد هو BNK1 ودفتر للمبيعات وآخر للمشتريات. وللأجور والمخزون وتكاليف المواقع دفاترها."
+  ],
+  "mistakes": [
+   [
+    [
+     "There are too many books",
+     "الدفاتر كثيرة جدًا"
+    ],
+    [
+     "Use one book for each bank account and one for each kind of document. Reports can separate the rest.",
+     "استخدم دفترًا لكل حساب بنكي ودفترًا لكل نوع مستند. والتقارير تفصل الباقي."
+    ]
+   ]
+  ],
+  "setup": [
+   [
+    "The finance head reads the books. An administrator adds or changes them.",
+    "يقرأ رئيس المالية الدفاتر. ويضيفها أو يغيرها مدير النظام."
+   ]
+  ]
+ },
+ {
+  "key": "currencies",
+  "menu": "account.menu_action_currency_form",
+  "article": "accounting",
+  "person": "cfo",
+  "related": [
+   "price-lists",
+   "supplier-bills"
+  ],
+  "purpose": [
+   "The currencies you work with and their exchange rates.",
+   "العملات التي تعمل بها وأسعار صرفها."
+  ],
+  "when": [
+   "When you buy or sell in another currency.",
+   "عندما تشتري أو تبيع بعملة أخرى."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Switch a currency on",
+     "فعّل عملة"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:active",
+      "Switch on the currencies you need.",
+      "فعّل العملات التي تحتاجها."
+     ],
+     [
+      "column:rate",
+      "{} is the last rate.",
+      "{} هو آخر سعر."
+     ],
+     [
+      "row:0",
+      "Press a row to enter a new rate with its date.",
+      "اضغط السطر لإدخال سعر جديد بتاريخه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses the dirham and the dollar. Its dollar rate is not set yet and stands at 1, so enter the right one before you use it.",
+   "تستخدم شركة العينة الدرهم والدولار. وسعر الدولار لم يُحدد بعد ويظهر 1، فأدخل السعر الصحيح قبل استخدامه."
+  ],
+  "mistakes": [
+   [
+    [
+     "An invoice uses an old rate",
+     "فاتورة تستخدم سعرًا قديمًا"
+    ],
+    [
+     "The ERP takes the last rate before the invoice date. Enter the rate of that day.",
+     "يأخذ النظام آخر سعر قبل تاريخ الفاتورة. أدخل سعر ذلك اليوم."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "tax-cases",
+  "menu": "account.menu_action_account_fiscal_position_form",
+  "article": "accounting",
+  "person": "cfo",
+  "related": [
+   "taxes",
+   "customers"
+  ],
+  "purpose": [
+   "Cases in which another tax is used, for example for clients abroad.",
+   "حالات تُستخدم فيها ضريبة أخرى، مثل العملاء في الخارج."
+  ],
+  "when": [
+   "When you get the first client of a new kind.",
+   "عندما يأتيك أول عميل من نوع جديد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the cases",
+     "شاهد الحالات"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the case. The ERP chooses it from the address of the client.",
+      "{} هو الحالة. ويختارها النظام من عنوان العميل."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one case for each emirate and one for foreign trade.",
+   "لدى شركة العينة حالة لكل إمارة وواحدة للتجارة الخارجية."
+  ],
+  "mistakes": [
+   [
+    [
+     "A client gets the wrong tax",
+     "يحصل عميل على ضريبة خاطئة"
+    ],
+    [
+     "Look at the country and emirate on the page of the client.",
+     "راجع البلد والإمارة في صفحة العميل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "journal-groups",
+  "menu": "account.menu_action_account_journal_group_list",
+  "article": "accounting",
+  "person": "cfo",
+  "related": [
+   "journals",
+   "financial-statements"
+  ],
+  "purpose": [
+   "Groups of books, for companies that keep their accounts in two ways.",
+   "مجموعات من الدفاتر للشركات التي تمسك حساباتها بطريقتين."
+  ],
+  "when": [
+   "Rarely. Ask your accountant first.",
+   "نادرًا. اسأل محاسبك أولًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the groups",
+     "شاهد المجموعات"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the group.",
+      "{} هو المجموعة."
+     ],
+     [
+      "column:included_journal_ids",
+      "These books belong to it.",
+      "هذه الدفاتر تتبعها."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one group as an example. Its reports do not need it.",
+   "لدى شركة العينة مجموعة واحدة كمثال. ولا تحتاجها تقاريرها."
+  ],
+  "mistakes": [
+   [
+    [
+     "A report shows only part of the entries",
+     "تقرير يعرض جزءًا من القيود فقط"
+    ],
+    [
+     "A group is chosen in the filter. Remove it.",
+     "توجد مجموعة مختارة في المرشح. أزلها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "rounding-methods",
+  "menu": "account.menu_action_rounding_form_view",
+  "article": "accounting",
+  "person": "cfo",
+  "related": [
+   "client-invoices",
+   "finance-settings"
+  ],
+  "purpose": [
+   "Rules for rounding the total of an invoice, for example to 25 fils.",
+   "قواعد لتقريب مجموع الفاتورة، مثلًا إلى 25 فلسًا."
+  ],
+  "when": [
+   "Only when clients pay in cash.",
+   "فقط عندما يدفع العملاء نقدًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Add a method",
+     "أضف طريقة"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Round to 25 fils",
+       "التقريب إلى 25 فلسًا"
+      ]
+     ],
+     [
+      "field:rounding",
+      "0.25"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter a name.",
+      "أدخل اسمًا."
+     ],
+     [
+      "field:rounding",
+      "Enter the smallest amount.",
+      "أدخل أصغر مبلغ."
+     ],
+     [
+      "field:strategy",
+      "Choose how the difference is shown.",
+      "اختر كيف يُعرض الفرق."
+     ],
+     [
+      "field:rounding_method",
+      "Choose up, down or nearest.",
+      "اختر للأعلى أو للأسفل أو للأقرب."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has no such rule, because its clients pay by bank transfer.",
+   "ليس لدى شركة العينة قاعدة كهذه لأن عملاءها يدفعون بالتحويل."
+  ],
+  "mistakes": [
+   [
+    [
+     "The field for the method does not show on invoices",
+     "حقل الطريقة لا يظهر في الفواتير"
+    ],
+    [
+     "Switch the option on in the settings of Finance.",
+     "فعّل الخيار في إعدادات المالية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "payment-terms",
+  "menu": "account.menu_action_payment_term_form",
+  "article": "accounting",
+  "person": "cfo",
+  "related": [
+   "client-invoices",
+   "supplier-bills"
+  ],
+  "purpose": [
+   "The agreements about when an invoice must be paid.",
+   "الاتفاقات على موعد دفع الفاتورة."
+  ],
+  "when": [
+   "When you agree on a new term with a client or supplier.",
+   "عندما تتفق على شرط جديد مع عميل أو مورد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the terms",
+     "شاهد الشروط"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is what you choose on an invoice.",
+      "{} هو ما تختاره في الفاتورة."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look at a term",
+     "انظر إلى شرط"
+    ],
+    "domain": [
+     [
+      "name",
+      "like",
+      "Balance 60 Days"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "{} is printed on the invoice.",
+      "{} يُطبع على الفاتورة."
+     ],
+     [
+      "field:line_ids",
+      "Each line is one part with its days.",
+      "كل سطر جزء مع أيامه."
+     ],
+     [
+      "field:example_preview",
+      "Here you see what would be paid and when.",
+      "هنا ترى ما سيُدفع ومتى."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "With the term shown, 30 percent is due at once and the rest after 60 days.",
+   "في الشرط المعروض يستحق 30 بالمئة فورًا والباقي بعد 60 يومًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "A due date is wrong on one invoice",
+     "موعد خاطئ في فاتورة واحدة"
+    ],
+    [
+     "Change the date on that invoice. Leave the term as it is.",
+     "غيّر التاريخ في تلك الفاتورة واترك الشرط كما هو."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "analytic-rules",
+  "menu": "account.menu_analytic__distribution_model",
+  "article": "accounting",
+  "person": "cfo",
+  "related": [
+   "analytic-accounts",
+   "analytic-plans"
+  ],
+  "purpose": [
+   "Rules that put a project on a line by themselves, for example for one supplier.",
+   "قواعد تضع المشروع على السطر تلقائيًا، مثلًا لمورد واحد."
+  ],
+  "when": [
+   "When the same kind of bill always belongs to the same project or department.",
+   "عندما يتبع نوع الفاتورة نفسه دائمًا المشروع أو القسم نفسه."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Write a rule",
+     "اكتب قاعدة"
+    ],
+    "steps": [
+     [
+      "css:.o_list_view, .o_list_renderer",
+      "Each line is one rule. The first that fits is used.",
+      "كل سطر قاعدة. وتُستخدم أول قاعدة تنطبق."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has no rule. Its costs get their project from the order, the request or the site diary.",
+   "ليس لدى شركة العينة أي قاعدة. وتأخذ تكاليفها المشروع من الأمر أو الطلب أو يومية الموقع."
+  ],
+  "mistakes": [
+   [
+    [
+     "A line gets the wrong project",
+     "يأخذ سطر مشروعًا خاطئًا"
+    ],
+    [
+     "A rule is too wide. Make it narrower, for example by adding the supplier.",
+     "القاعدة واسعة جدًا. ضيّقها، مثلًا بإضافة المورد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "analytic-accounts",
+  "menu": "account.account_analytic_def_account",
+  "article": "accounting",
+  "person": "cfo",
+  "related": [
+   "project-cost-lines",
+   "analytic-plans"
+  ],
+  "purpose": [
+   "One account for each project and department, next to the normal accounts.",
+   "حساب لكل مشروع وقسم إلى جانب الحسابات العادية."
+  ],
+  "when": [
+   "Rarely. The ERP makes one for every new project.",
+   "نادرًا. فالنظام ينشئ واحدًا لكل مشروع جديد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the balances",
+     "شاهد الأرصدة"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:name",
+      "{} is the project or department.",
+      "{} هو المشروع أو القسم."
+     ],
+     [
+      "column:balance",
+      "{} is income less costs.",
+      "{} هو الإيرادات ناقصًا التكاليف."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط السطر لفتحه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Al Qudra School Fit-out stands at minus 5.8 million. These lines hold its costs only.",
+   "يقف تشطيب مدرسة القدرة عند ناقص 5.8 مليون. وهذه الأسطر تضم تكاليفه فقط."
+  ],
+  "mistakes": [
+   [
+    [
+     "A project has two accounts",
+     "لمشروع حسابان"
+    ],
+    [
+     "Somebody made one by hand. Archive the one without lines.",
+     "أنشأ أحد حسابًا يدويًا. أرشف الذي بلا أسطر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "analytic-plans",
+  "menu": "account.account_analytic_plan_menu",
+  "article": "accounting",
+  "person": "cfo",
+  "related": [
+   "analytic-accounts",
+   "analytic-rules"
+  ],
+  "purpose": [
+   "The ways in which you divide costs, such as by project and by department.",
+   "الطرق التي تقسم بها التكاليف، مثل حسب المشروع وحسب القسم."
+  ],
+  "when": [
+   "Once at the start. Two plans are enough for most contractors.",
+   "مرة عند البداية. وخطتان تكفيان معظم المقاولين."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the plans",
+     "شاهد الخطط"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is one way to divide costs.",
+      "{} هي طريقة واحدة لتقسيم التكاليف."
+     ],
+     [
+      "column:default_applicability",
+      "{} says whether every line must use it.",
+      "{} تبيّن هل يجب على كل سطر استخدامها."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company divides by project and by department. Both are optional on a line.",
+   "تقسم شركة العينة حسب المشروع وحسب القسم. وكلاهما اختياري على السطر."
+  ],
+  "mistakes": [
+   [
+    [
+     "Every entry suddenly asks for a department",
+     "كل قيد يطلب فجأة قسمًا"
+    ],
+    [
+     "Somebody made the plan mandatory. Set it back to optional.",
+     "جعل أحد الخطة إلزامية. أعدها إلى اختيارية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "e-invoices-sent",
+  "menu": "jakh_einvoice.menu_submission",
+  "article": "accounting",
+  "person": "accountant",
+  "related": [
+   "client-invoices",
+   "e-invoice-connection"
+  ],
+  "purpose": [
+   "Every invoice that was sent electronically, with the answer. At present only to a test system.",
+   "كل فاتورة أُرسلت إلكترونيًا مع الرد. وحاليًا إلى نظام تجريبي فقط."
+  ],
+  "when": [
+   "After you have sent invoices, until all are taken.",
+   "بعد إرسال الفواتير وحتى قبولها كلها."
+  ],
+  "setup": [
+   [
+    "The company must be connected to a provider first, in {menu:jakh_einvoice.menu_connection}.",
+    "يجب ربط الشركة بمزود أولًا في {menu:jakh_einvoice.menu_connection}."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what became of them",
+     "شاهد ما آل إليه أمرها"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:number",
+      "{} is the invoice.",
+      "{} هو الفاتورة."
+     ],
+     [
+      "column:state",
+      "{} shows whether the provider took it.",
+      "{} تبيّن هل قبلها المزود."
+     ],
+     [
+      "column:explanation",
+      "{} says in plain words what to do.",
+      "{} يقول بكلمات بسيطة ما يجب فعله."
+     ]
+    ],
+    "tip": [
+     "To send one, open a posted customer invoice and press Send to the test system in the part E-invoice.",
+     "لإرسال واحدة افتح فاتورة عميل مرحّلة واضغط إرسال إلى النظام التجريبي في قسم الفاتورة الإلكترونية."
+    ]
+   }
+  ],
+  "example": [
+   "The sample company is not connected to a provider, so the list is empty.",
+   "شركة العينة غير مرتبطة بمزود، فالقائمة فارغة."
+  ],
+  "after": [
+   "While the provider is busy, the ERP tries again by itself. It never sends the same invoice twice.",
+   "ما دام المزود مشغولًا يحاول النظام من نفسه. ولا يرسل الفاتورة نفسها مرتين أبدًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "An invoice was refused",
+     "رُفضت فاتورة"
+    ],
+    [
+     "Read what it means, correct the customer or the invoice and send it again.",
+     "اقرأ المعنى وصحّح بيانات العميل أو الفاتورة وأرسلها من جديد."
+    ]
+   ],
+   [
+    [
+     "Is the invoice now with the tax authority?",
+     "هل وصلت الفاتورة إلى الهيئة الضريبية؟"
+    ],
+    [
+     "No. This is a test system. Nothing reaches a customer or the authority.",
+     "لا. هذا نظام تجريبي. ولا يصل شيء إلى عميل أو إلى الهيئة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "seal-entries",
+  "menu": "account.menu_action_secure_entries",
+  "article": "accounting",
+  "person": "admin",
+  "related": [
+   "lock-dates",
+   "client-invoices"
+  ],
+  "purpose": [
+   "Seals posted entries so that nobody can ever change them, not even an administrator.",
+   "يختم القيود المرحّلة فلا يستطيع أحد تغييرها أبدًا، ولا حتى مدير النظام."
+  ],
+  "when": [
+   "When a law or your auditor asks for it, after a year is closed.",
+   "عندما يطلب ذلك قانون أو مدققك بعد إقفال السنة."
+  ],
+  "setup": [
+   [
+    "The menu appears when the first journal of the company is sealed. Until then most companies lock the dates, and that is enough.",
+    "تظهر القائمة عند ختم أول دفتر يومية في الشركة. وقبل ذلك تقفل معظم الشركات التواريخ وهذا يكفي."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Seal up to a day",
+     "اختم حتى يوم"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:hash_date",
+      "Choose the last day. Everything before it is sealed too.",
+      "اختر آخر يوم. ويُختم كل ما قبله أيضًا."
+     ],
+     [
+      "css:.modal-footer button, .o_dialog footer button",
+      "Ask your auditor first. Then press {}.",
+      "اسأل مدققك أولًا. ثم اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has sealed nothing. It can still correct its entries.",
+   "لم تختم شركة العينة شيئًا. وما زالت تستطيع تصحيح قيودها."
+  ],
+  "after": [
+   "A mistake in a sealed entry is corrected with a new entry, never in the old one.",
+   "يُصحح الخطأ في قيد مختوم بقيد جديد وليس في القديم أبدًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "You want to undo it",
+     "تريد التراجع عنه"
+    ],
+    [
+     "That is not possible. Nobody can, and no program can.",
+     "هذا غير ممكن. لا يستطيع ذلك أي شخص ولا أي برنامج."
+    ]
+   ],
+   [
+    [
+     "A warning appears at the top",
+     "يظهر تحذير في الأعلى"
+    ],
+    [
+     "There are drafts or bank lines before that day. Settle them first.",
+     "هناك مسودات أو أسطر بنكية قبل ذلك اليوم. عالجها أولًا."
+    ]
+   ]
+  ]
+ }
+]

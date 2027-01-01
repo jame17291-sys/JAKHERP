@@ -1,0 +1,779 @@
+[
+ {
+  "key": "my-work",
+  "menu": "jakh_core.menu_construction",
+  "article": "workspace",
+  "person": "site_engineer",
+  "also": [
+   "jakh_core.menu_dashboard"
+  ],
+  "related": [
+   "my-approvals",
+   "my-reminders",
+   "guide"
+  ],
+  "purpose": [
+   "Your first page each morning: the numbers of your job, what waits and where to go.",
+   "صفحتك الأولى كل صباح: أرقام وظيفتك وما ينتظر وإلى أين تذهب."
+  ],
+  "when": [
+   "Every day.",
+   "كل يوم."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read your page",
+     "اقرأ صفحتك"
+    ],
+    "width": 1600,
+    "height": 2400,
+    "steps": [
+     [
+      "css:.jakh-kpi",
+      "Press a number to see what it is made of.",
+      "اضغط رقمًا لترى مما يتكون."
+     ],
+     [
+      "css:.jakh-role-tools button:nth-of-type(1), .jakh-role-tools button",
+      "Choose the time the numbers count for.",
+      "اختر الفترة التي تسري عليها الأرقام."
+     ],
+     [
+      "css:.jakh-gauge",
+      "Red means that something needs you.",
+      "الأحمر يعني أن شيئًا يحتاجك."
+     ],
+     [
+      "css:.jakh-role-section-reminders .jakh-role-panel",
+      "Here is what waits. Press a line to open it.",
+      "هنا ما ينتظر. اضغط سطرًا لفتحه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The site engineer of the sample company sees 360 workers on site, and that 42.3 percent of the open actions are late.",
+   "يرى مهندس الموقع في شركة العينة 360 عاملًا في الموقع، وأن 42.3 بالمئة من الإجراءات المفتوحة متأخرة."
+  ],
+  "after": [
+   "Press Personalise to hide what you do not need or to change the order.",
+   "اضغط تخصيص لإخفاء ما لا تحتاجه أو لتغيير الترتيب."
+  ],
+  "mistakes": [
+   [
+    [
+     "A colleague sees another page",
+     "يرى زميل صفحة أخرى"
+    ],
+    [
+     "The page follows the designation. Each job has its own.",
+     "تتبع الصفحة الوظيفة. ولكل وظيفة صفحتها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "my-approvals",
+  "menu": "jakh_core.menu_activities",
+  "article": "approvals",
+  "person": "director",
+  "related": [
+   "delegations",
+   "approval-rules",
+   "my-work"
+  ],
+  "purpose": [
+   "All documents that wait for your yes or no, from all parts of the ERP.",
+   "كل المستندات التي تنتظر موافقتك أو رفضك من كل أجزاء النظام."
+  ],
+  "when": [
+   "At least once a day. Others cannot go on without you.",
+   "مرة في اليوم على الأقل. فالآخرون لا يستطيعون المتابعة بدونك."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Decide",
+     "قرّر"
+    ],
+    "width": 1700,
+    "height": 1000,
+    "steps": [
+     [
+      "css:.jakh-approvals-table tbody tr:nth-child(1) td:nth-child(2)",
+      "Press the name to read the document first.",
+      "اضغط الاسم لقراءة المستند أولًا."
+     ],
+     [
+      "css:.jakh-approvals-table tbody .btn-primary",
+      "Press {} to say yes.",
+      "اضغط {} للموافقة."
+     ],
+     [
+      "css:.jakh-approvals-table tbody .btn-outline-secondary",
+      "Press {} when something has to be corrected, and say what.",
+      "اضغط {} عندما يجب تصحيح شيء واذكر ما هو."
+     ],
+     [
+      "css:.jakh-approvals-table tbody .btn-outline-danger",
+      "Press {} to say no, with the reason.",
+      "اضغط {} للرفض مع السبب."
+     ],
+     [
+      "css:.jakh-approvals-body button:nth-of-type(2)",
+      "{} shows what you sent yourself.",
+      "يعرض {} ما أرسلته أنت."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Nine documents wait for the construction director, among them the mobilisation MOB-0005 for AED 128,800.",
+   "تنتظر تسعة مستندات مدير الإنشاءات، منها التجهيز MOB-0005 بقيمة 128,800 درهم."
+  ],
+  "after": [
+   "The next person in the chain gets it, or the document is approved.",
+   "ينتقل المستند إلى الشخص التالي أو يُعتمد."
+  ],
+  "mistakes": [
+   [
+    [
+     "A button is pale",
+     "زر باهت"
+    ],
+    [
+     "That document cannot be returned or refused from here. Open it.",
+     "لا يمكن إعادة ذلك المستند أو رفضه من هنا. افتحه."
+    ]
+   ],
+   [
+    [
+     "You cannot approve your own document",
+     "لا يمكنك اعتماد مستندك"
+    ],
+    [
+     "Right. Somebody else has to look at it.",
+     "صحيح. يجب أن ينظر فيه شخص آخر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "my-scheduled-reports",
+  "menu": "jakh_operations.menu_report_inbox",
+  "article": "reports",
+  "person": "director",
+  "related": [
+   "scheduled-reports",
+   "my-work"
+  ],
+  "purpose": [
+   "Reports that were made for you by themselves.",
+   "تقارير أُعدت لك تلقائيًا."
+  ],
+  "when": [
+   "When you get a reminder, or before a meeting.",
+   "عندما يصلك تذكير أو قبل اجتماع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See your reports",
+     "شاهد تقاريرك"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:generated_at",
+      "{} is when it was made.",
+      "{} هو وقت الإعداد."
+     ],
+     [
+      "column:report_type",
+      "{} is which report it is.",
+      "{} هو أي تقرير."
+     ],
+     [
+      "row:0",
+      "Press a row to read it.",
+      "اضغط سطرًا لقراءته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The construction director of the sample company has five, among them the executive portfolio of 30 December 2026.",
+   "لدى مدير الإنشاءات في شركة العينة خمسة، منها محفظة الإدارة التنفيذية بتاريخ 30 ديسمبر 2026."
+  ],
+  "mistakes": [
+   [
+    [
+     "The list is empty",
+     "القائمة فارغة"
+    ],
+    [
+     "Nobody has planned a report for you. See {menu:jakh_operations.menu_report_schedules}.",
+     "لم يخطط أحد تقريرًا لك. انظر {menu:jakh_operations.menu_report_schedules}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-warnings",
+  "menu": "jakh_operations.menu_project_threshold_alerts",
+  "article": "reports",
+  "person": "project_accountant",
+  "related": [
+   "warning-rules",
+   "portfolio-health"
+  ],
+  "purpose": [
+   "Projects where a number has passed its limit.",
+   "مشاريع تجاوز فيها رقم حده."
+  ],
+  "when": [
+   "Every morning.",
+   "كل صباح."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the warnings",
+     "شاهد التحذيرات"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:metric",
+      "{} is the number that is wrong.",
+      "{} هو الرقم غير السليم."
+     ],
+     [
+      "column:observed_value",
+      "{} is what was found, beside the limit.",
+      "{} هي ما وُجد، بجانب الحد."
+     ],
+     [
+      "button:action_open_report",
+      "Press {} to see where it comes from.",
+      "اضغط {} لترى من أين يأتي."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Settle a warning",
+     "عالج تحذيرًا"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "SPI below 0.90"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:occurrence_count",
+      "{} shows how often it came back.",
+      "{} يبيّن كم مرة عاد."
+     ],
+     [
+      "css:.o_statusbar_buttons button:nth-of-type(1)",
+      "When the cause is gone, press {}.",
+      "عندما يزول السبب اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Harbour Logistics Warehouse is late: its time index is 0.82 and the limit is 0.90.",
+   "مستودع هاربر اللوجستي متأخر: مؤشر الوقت 0.82 والحد 0.90."
+  ],
+  "mistakes": [
+   [
+    [
+     "The warning does not close",
+     "لا يُغلق التحذير"
+    ],
+    [
+     "The number is still wrong. Enter the progress or the cost first.",
+     "ما زال الرقم غير سليم. أدخل التقدم أو التكلفة أولًا."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "SPI",
+     "مؤشر أداء الجدول"
+    ],
+    [
+     "Schedule performance index: work done against work planned. 1 means on time.",
+     "العمل المنجز مقابل المخطط. والرقم 1 يعني في الموعد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "my-reminders",
+  "menu": "jakh_core.menu_my_activities",
+  "article": "approvals",
+  "person": "director",
+  "related": [
+   "my-approvals",
+   "my-calendar"
+  ],
+  "purpose": [
+   "Everything you promised to do, on any document, with its last day.",
+   "كل ما عليك فعله في أي مستند مع آخر يوم له."
+  ],
+  "when": [
+   "Every morning.",
+   "كل صباح."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Work through your list",
+     "أنجز قائمتك"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:summary",
+      "{} says what to do.",
+      "{} يقول ما يجب فعله."
+     ],
+     [
+      "column:date_deadline",
+      "Red is late, orange is today.",
+      "الأحمر متأخر والبرتقالي اليوم."
+     ],
+     [
+      "css:.o_data_row:first-child button:nth-of-type(1), .o_data_row:first-child .o_list_button button",
+      "Press {} to move it to another day.",
+      "اضغط {} لنقله إلى يوم آخر."
+     ],
+     [
+      "button:action_done",
+      "Press {} when it is finished.",
+      "اضغط {} عندما يُنجز."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The construction director has to approve MOB-0005 today and the leave of Lina Kassem in nine days.",
+   "على مدير الإنشاءات اعتماد MOB-0005 اليوم وإجازة لينا قاسم خلال تسعة أيام."
+  ],
+  "mistakes": [
+   [
+    [
+     "You pressed Done but the document still waits",
+     "ضغطت تم لكن المستند ما زال ينتظر"
+    ],
+    [
+     "Done only closes the reminder. Approve the document itself.",
+     "زر تم يغلق التذكير فقط. اعتمد المستند نفسه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "delegations",
+  "menu": "jakh_core.menu_approval_delegations",
+  "article": "approvals",
+  "person": "director",
+  "related": [
+   "my-approvals",
+   "approval-rules",
+   "my-days-off"
+  ],
+  "purpose": [
+   "Names a colleague who approves for you while you are away.",
+   "يعيّن زميلًا يوافق بدلًا منك أثناء غيابك."
+  ],
+  "when": [
+   "Before each leave.",
+   "قبل كل إجازة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See who stands in",
+     "شاهد من ينوب"
+    ],
+    "width": 1700,
+    "height": 1100,
+    "steps": [
+     [
+      "css:.o_list_table thead, .o_list_renderer thead",
+      "Each line says who is away, who approves instead, and when.",
+      "كل سطر يقول من الغائب ومن يوافق بدلًا منه ومتى."
+     ],
+     [
+      "new",
+      "Press {} to name somebody.",
+      "اضغط {} لتعيين شخص."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Name your stand-in",
+     "عيّن بديلك"
+    ],
+    "new": true,
+    "full": true,
+    "steps": [
+     [
+      "field:delegate_id",
+      "Choose the colleague.",
+      "اختر الزميل."
+     ],
+     [
+      "field:date_from",
+      "Enter the first and the last day.",
+      "أدخل أول يوم وآخر يوم."
+     ],
+     [
+      "field:note",
+      "Say why, if you like.",
+      "اذكر السبب إن أردت."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Khalid Al Mansoori approves for Sara Haddad from 28 February to 7 March 2027.",
+   "يوافق خالد المنصوري بدلًا من سارة حداد من 28 فبراير إلى 7 مارس 2027."
+  ],
+  "after": [
+   "On these days your documents also wait in the list of your stand-in.",
+   "في هذه الأيام تنتظر مستنداتك أيضًا في قائمة بديلك."
+  ],
+  "mistakes": [
+   [
+    [
+     "The stand-in cannot approve a document",
+     "لا يستطيع البديل اعتماد مستند"
+    ],
+    [
+     "They sent it themselves, or may not see it. Naming somebody gives no rights.",
+     "أرسله البديل بنفسه أو لا يجوز له رؤيته. فالتعيين لا يمنح صلاحيات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "guide",
+  "menu": "jakh_core.menu_guides",
+  "article": "workspace",
+  "person": "site_engineer",
+  "related": [
+   "my-work"
+  ],
+  "purpose": [
+   "This guide. It opens with what matters in your job.",
+   "هذا الدليل. يبدأ بما يهم في وظيفتك."
+  ],
+  "when": [
+   "When you do not know how to go on.",
+   "عندما لا تعرف كيف تتابع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find your answer",
+     "اعثر على جوابك"
+    ],
+    "width": 1600,
+    "height": 1000,
+    "steps": [
+     [
+      "css:.jakh-doc-heading input",
+      "Type a word, such as crane or payslip.",
+      "اكتب كلمة مثل رافعة أو قسيمة راتب."
+     ],
+     [
+      "css:.jakh-doc-area",
+      "Or choose an area of the menu.",
+      "أو اختر مجالًا من القائمة."
+     ],
+     [
+      "css:.jakh-doc-related li:nth-child(1)",
+      "Or open one of the guides for your job.",
+      "أو افتح أحد أدلة وظيفتك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A site engineer finds there how to write the site diary and how to ask for a machine.",
+   "يجد مهندس الموقع هناك كيف يكتب يومية الموقع وكيف يطلب معدة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A page speaks of a screen you do not have",
+     "تتحدث صفحة عن شاشة ليست لديك"
+    ],
+    [
+     "The page says at the top who sees the screen.",
+     "تقول الصفحة في الأعلى من يرى الشاشة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "assistant-jobs",
+  "menu": "jakh_assistant.menu_jobs",
+  "article": "ai",
+  "person": "director",
+  "related": [
+   "assistant-approvals",
+   "assistant-watches",
+   "assistant-may-do"
+  ],
+  "purpose": [
+   "Longer pieces of work that the assistant prepares for you as drafts.",
+   "أعمال أطول يعدّها المساعد لك كمسودات."
+  ],
+  "when": [
+   "When you have to put many papers together, such as a payment application.",
+   "عندما يجب جمع أوراق كثيرة، مثل طلب دفعة."
+  ],
+  "setup": [
+   [
+    "An administrator has to turn on the assistant first.",
+    "يجب أن يفعّل مدير النظام المساعد أولًا."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Begin a job",
+     "ابدأ مهمة"
+    ],
+    "width": 1400,
+    "height": 700,
+    "steps": [
+     [
+      "css:.jakh-jobs button.btn-primary",
+      "Press {}, choose the kind of work and the project.",
+      "اضغط {} واختر نوع العمل والمشروع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "No job was started in the sample company.",
+   "لم تُبدأ أي مهمة في شركة العينة."
+  ],
+  "after": [
+   "The draft waits for you. Read it before you send it on. Nothing is posted or sent by itself.",
+   "تنتظرك المسودة. اقرأها قبل إرسالها. ولا يُرحّل أو يُرسل شيء من نفسه."
+  ],
+  "mistakes": [
+   [
+    [
+     "The job asks you something",
+     "تسألك المهمة شيئًا"
+    ],
+    [
+     "It cannot find the answer in the ERP. Answer in the job, then it goes on.",
+     "لا تجد الجواب في النظام. أجب داخل المهمة فتتابع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "assistant-approvals",
+  "menu": "jakh_assistant.menu_proposals",
+  "article": "ai",
+  "person": "director",
+  "related": [
+   "assistant-jobs",
+   "assistant-may-do",
+   "my-approvals"
+  ],
+  "purpose": [
+   "Changes the assistant wants to make and that need your yes.",
+   "تغييرات يريد المساعد إجراءها وتحتاج إلى موافقتك."
+  ],
+  "when": [
+   "When you get a reminder from the assistant.",
+   "عندما يصلك تذكير من المساعد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what waits",
+     "شاهد ما ينتظر"
+    ],
+    "width": 1600,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_facet_remove",
+      "The screen shows what waits for you. Press here to see all.",
+      "تعرض الشاشة ما ينتظرك. اضغط هنا لرؤية الكل."
+     ],
+     [
+      "css:.o_list_table thead",
+      "Each line is one change. Open it to see before and after.",
+      "كل سطر تغيير واحد. افتحه لترى ما قبل وما بعد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Nothing waits in the sample company.",
+   "لا شيء ينتظر في شركة العينة."
+  ],
+  "mistakes": [
+   [
+    [
+     "You approved by mistake",
+     "وافقت بالخطأ"
+    ],
+    [
+     "Press Undo as long as it is shown.",
+     "اضغط تراجع ما دام ظاهرًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "site-notes",
+  "menu": "jakh_assistant.menu_site_notes",
+  "article": "ai",
+  "person": "director",
+  "related": [
+   "assistant-jobs"
+  ],
+  "purpose": [
+   "Speak or type a note on site. The assistant makes a draft for the diary from it.",
+   "قل أو اكتب ملاحظة في الموقع. فيعدّ المساعد منها مسودة لليومية."
+  ],
+  "when": [
+   "When you walk over the site and have no time to write.",
+   "عندما تتجول في الموقع ولا وقت لديك للكتابة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Leave a note",
+     "اترك ملاحظة"
+    ],
+    "width": 1400,
+    "height": 900,
+    "steps": [
+     [
+      "css:.jakh-site-notes select",
+      "Choose the project.",
+      "اختر المشروع."
+     ],
+     [
+      "css:.jakh-site-record",
+      "Hold {} down while you speak.",
+      "أبقِ {} مضغوطًا أثناء الكلام."
+     ],
+     [
+      "css:.jakh-site-notes textarea",
+      "Or type here.",
+      "أو اكتب هنا."
+     ],
+     [
+      "css:.jakh-site-notes button.ms-auto",
+      "Then press {}.",
+      "ثم اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "You could say: twelve men on the second floor today, the concrete came two hours late.",
+   "يمكنك أن تقول: اثنا عشر رجلًا في الطابق الثاني اليوم، والخرسانة تأخرت ساعتين."
+  ],
+  "after": [
+   "The draft waits for you. Nothing goes into the diary before you agree.",
+   "تنتظرك المسودة. ولا يدخل شيء في اليومية قبل موافقتك."
+  ],
+  "mistakes": [
+   [
+    [
+     "Nothing is recorded",
+     "لا يُسجل شيء"
+    ],
+    [
+     "Allow the browser to use the microphone.",
+     "اسمح للمتصفح باستخدام الميكروفون."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "assistant-watches",
+  "menu": "jakh_assistant.menu_watches",
+  "article": "ai",
+  "person": "director",
+  "related": [
+   "assistant-jobs",
+   "project-warnings"
+  ],
+  "purpose": [
+   "Tell the assistant in your own words what it should look out for.",
+   "قل للمساعد بكلماتك ما الذي ينبغي أن ينتبه إليه."
+  ],
+  "when": [
+   "When something worries you and you do not want to look every day.",
+   "عندما يقلقك شيء ولا تريد أن تنظر كل يوم."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Add a watch",
+     "أضف مراقبة"
+    ],
+    "width": 1400,
+    "height": 700,
+    "steps": [
+     [
+      "css:.jakh-watches textarea",
+      "Write one sentence.",
+      "اكتب جملة واحدة."
+     ],
+     [
+      "css:.jakh-watches button.btn-secondary",
+      "Press {}. It shows how it understood you.",
+      "اضغط {}. فيعرض كيف فهمك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "You could write: tell me when the forecast margin of a project falls below 8 percent.",
+   "يمكنك أن تكتب: أخبرني عندما ينخفض الهامش المتوقع لمشروع عن 8 بالمئة."
+  ],
+  "after": [
+   "When it happens, it stands in your morning list.",
+   "عندما يحدث ذلك يظهر في قائمة صباحك."
+  ],
+  "mistakes": [
+   [
+    [
+     "It did not understand you",
+     "لم يفهمك"
+    ],
+    [
+     "Name the number, the project and the limit.",
+     "اذكر الرقم والمشروع والحد."
+    ]
+   ]
+  ]
+ }
+]

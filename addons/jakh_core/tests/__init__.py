@@ -14,3 +14,6 @@ from . import test_date_format
 from . import test_chatter_history
 from . import test_delete_guard
 from . import test_engine_messages
+from . import test_manual
+from . import test_company_choice
+from . import test_product_editor

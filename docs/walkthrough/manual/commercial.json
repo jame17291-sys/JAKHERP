@@ -1,0 +1,1407 @@
+[
+ {
+  "key": "commercial-home",
+  "menu": "jakh_operations.menu_area_commercial",
+  "article": "workspace",
+  "person": "commercial_manager",
+  "related": [
+   "client-contracts",
+   "payment-certificates",
+   "variations"
+  ],
+  "purpose": [
+   "The front page of the commercial area. It shows cards for the screens you may open.",
+   "الصفحة الأولى للقسم التجاري. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  ],
+  "when": [
+   "When you look for a screen about the client contract or its money.",
+   "عندما تبحث عن شاشة تخص عقد العميل أو ماله."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find your screen",
+     "اعثر على شاشتك"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.jakh-area-card .jakh-area-title",
+      "Press the title of a card to open that screen.",
+      "اضغط عنوان البطاقة لفتح شاشتها."
+     ],
+     [
+      "css:.jakh-area-card li button",
+      "Or press one of the names under it.",
+      "أو اضغط أحد الأسماء تحته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The commercial manager of the sample company works here with contracts, changes, claims and certificates.",
+   "يعمل المدير التجاري في شركة العينة هنا على العقود والتغييرات والمطالبات والمستخلصات."
+  ],
+  "mistakes": [
+   [
+    [
+     "A screen from this guide is missing",
+     "شاشة من هذا الدليل غير موجودة"
+    ],
+    [
+     "Your designation does not include it. Ask an administrator.",
+     "وظيفتك لا تشملها. اسأل مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "client-contracts",
+  "menu": "jakh_operations.menu_project_contracts",
+  "article": "contract",
+  "person": "cfo",
+  "related": [
+   "payment-certificates",
+   "boq-revisions",
+   "client-advances",
+   "final-accounts"
+  ],
+  "purpose": [
+   "The contract with the client: its items and prices, and the rules for payment.",
+   "العقد مع العميل: بنوده وأسعاره وقواعد الدفع."
+  ],
+  "when": [
+   "After the award, before the first certificate.",
+   "بعد الترسية وقبل أول مستخلص."
+  ],
+  "setup": [
+   [
+    "A won tender brings its items. For a direct project you enter them or bring them from Excel.",
+    "المناقصة الفائزة تجلب بنودها. وللمشروع المباشر تدخلها أو تجلبها من إكسل."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the items",
+     "اقرأ البنود"
+    ],
+    "domain": [
+     [
+      "name",
+      "ilike",
+      "Palm Crest"
+     ]
+    ],
+    "full": true,
+    "width": 1700,
+    "steps": [
+     [
+      "field:original_contract_value",
+      "{} is the value on the day of signing.",
+      "{} هي القيمة يوم التوقيع."
+     ],
+     [
+      "field:current_contract_value",
+      "{} includes all approved changes.",
+      "تشمل {} كل التغييرات المعتمدة."
+     ],
+     [
+      "field:line_ids",
+      "Each item has its quantity, its price and its WBS line.",
+      "لكل بند كميته وسعره وسطر هيكل عمله."
+     ],
+     [
+      "button:action_new_boq_revision",
+      "{} changes the items of a running contract.",
+      "يغيّر {} بنود عقد قائم."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Check the payment rules",
+     "راجع قواعد الدفع"
+    ],
+    "domain": [
+     [
+      "name",
+      "ilike",
+      "Palm Crest"
+     ]
+    ],
+    "click": [
+     "css:.o_notebook .nav-item:nth-child(2) button"
+    ],
+    "full": true,
+    "width": 1700,
+    "steps": [
+     [
+      "field:retention_percent",
+      "{} is what the client keeps back from each certificate.",
+      "{} هي ما يحتجزه العميل من كل مستخلص."
+     ],
+     [
+      "field:recovery_percent",
+      "{} pays back the advance.",
+      "تسدد {} الدفعة المقدمة."
+     ],
+     [
+      "tab:jakh_approval_policy",
+      "{} says who checks a certificate, one after the other.",
+      "يبيّن {} من يراجع المستخلص واحدًا بعد الآخر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Palm Crest Villas was signed for AED 31,621,946 and is now worth AED 32,149,946. The client keeps back 10% up to AED 1,581,100, and another 10% of each certificate pays back the advance of AED 3,162,200.",
+   "وُقّع عقد فلل بالم كرست بمبلغ 31,621,946 درهمًا وقيمته الآن 32,149,946 درهمًا. ويحتجز العميل 10% حتى 1,581,100 درهم، وتسدد 10% أخرى من كل مستخلص الدفعة المقدمة وقدرها 3,162,200 درهم."
+  ],
+  "after": [
+   "A director or Finance approves the payment rules. From then on certificates can be made.",
+   "يعتمد المدير العام أو المالية قواعد الدفع، وبعدها يمكن عمل المستخلصات."
+  ],
+  "mistakes": [
+   [
+    [
+     "The contract cannot be activated",
+     "لا يمكن تفعيل العقد"
+    ],
+    [
+     "An account, a journal or a tax is missing. The message names it.",
+     "ينقص حساب أو دفتر يومية أو ضريبة. وتذكره الرسالة."
+    ]
+   ],
+   [
+    [
+     "An item has the wrong quantity",
+     "بند بكمية خاطئة"
+    ],
+    [
+     "An active contract is fixed. Make a BOQ revision.",
+     "العقد النشط ثابت. أنشئ تعديلًا لجدول الكميات."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Advance",
+     "دفعة مقدمة"
+    ],
+    [
+     "Money the client pays before the work, to help you start. You pay it back with your work.",
+     "مال يدفعه العميل قبل العمل لمساعدتك على البدء، وتسدده بعملك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "boq-revisions",
+  "menu": "jakh_operations.menu_boq_revisions",
+  "article": "changes",
+  "person": "quantity_surveyor",
+  "related": [
+   "client-contracts",
+   "variations",
+   "wbs-budgets"
+  ],
+  "purpose": [
+   "Changes the items of a running contract, and the project budget with them.",
+   "يغيّر بنود عقد قائم وميزانية المشروع معها."
+  ],
+  "when": [
+   "When the client agreed to add, change or leave out items.",
+   "عندما يوافق العميل على إضافة بنود أو تغييرها أو حذفها."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Prepare the change",
+     "حضّر التغيير"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "full": true,
+    "width": 1700,
+    "steps": [
+     [
+      "field:contract_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:reason",
+      "Write the {} and name the client's letter.",
+      "اكتب {} واذكر رسالة العميل."
+     ],
+     [
+      "field:line_ids",
+      "Each line adds, changes or leaves out one item.",
+      "كل سطر يضيف بندًا أو يغيّره أو يحذفه."
+     ],
+     [
+      "button:action_submit",
+      "Press {}. A director or Finance approves it.",
+      "اضغط {}، ويعتمده المدير العام أو المالية."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "For Palm Crest Villas a change of the entrance wall is prepared. It is a draft until the new detail is checked, so contract and budget are untouched.",
+   "يُحضّر لفلل بالم كرست تغيير في جدار المدخل. وهو مسودة حتى تُراجع التفاصيل الجديدة، فلم يتغير العقد ولا الميزانية."
+  ],
+  "after": [
+   "The next certificate uses the new items. The old version stays readable.",
+   "يستخدم المستخلص التالي البنود الجديدة، وتبقى النسخة القديمة مقروءة."
+  ],
+  "mistakes": [
+   [
+    [
+     "An item cannot be left out",
+     "لا يمكن حذف بند"
+    ],
+    [
+     "Part of it is certified already. Leave out only the rest.",
+     "اعتُمد جزء منه بالفعل. احذف الباقي فقط."
+    ]
+   ],
+   [
+    [
+     "Approval says the contract has changed",
+     "يقول الاعتماد إن العقد تغيّر"
+    ],
+    [
+     "Another change was approved in between. Reject this one and prepare it again.",
+     "اعتُمد تغيير آخر في الأثناء. ارفض هذا وحضّره من جديد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "change-events",
+  "menu": "jakh_operations.menu_change_events",
+  "article": "changes",
+  "person": "commercial_manager",
+  "related": [
+   "variations",
+   "claims",
+   "boq-revisions"
+  ],
+  "purpose": [
+   "Keeps everything about one change together: what happened, the price, the cost, the time and the client's answer.",
+   "يجمع كل ما يخص تغييرًا واحدًا: ما حدث والسعر والتكلفة والوقت ورد العميل."
+  ],
+  "when": [
+   "The day you hear of a change, even if the price is not known.",
+   "يوم علمك بالتغيير، حتى إن لم يُعرف السعر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the open changes",
+     "اعرف التغييرات المفتوحة"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:title",
+      "{} says what happened.",
+      "يبيّن {} ما حدث."
+     ],
+     [
+      "column:client_value",
+      "{} is what the client would pay.",
+      "{} هو ما سيدفعه العميل."
+     ],
+     [
+      "column:cost_estimate",
+      "{} is what it costs you.",
+      "{} هي ما يكلفك."
+     ],
+     [
+      "new",
+      "Press {} to start one.",
+      "اضغط {} لبدء واحد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Work through it",
+     "نفّذه خطوة بخطوة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "open"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:origin",
+      "{} is the letter, drawing or question it began with.",
+      "{} هي الرسالة أو المخطط أو السؤال الذي بدأ به."
+     ],
+     [
+      "field:scope",
+      "Describe the {}.",
+      "صِف {}."
+     ],
+     [
+      "button:action_new_owner_variation",
+      "{} prices it for the client.",
+      "يسعّره {} للعميل."
+     ],
+     [
+      "button:action_new_subcontract_variation",
+      "{} does the same for a subcontractor.",
+      "يفعل {} الشيء نفسه لمقاول من الباطن."
+     ],
+     [
+      "button:action_submit_to_client",
+      "Press {} when the client has the price.",
+      "اضغط {} عندما يصل السعر إلى العميل."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "At Marina Gate an answer about the lobby ceiling changed its height. The event is open and has no price yet, so a variation must be made before the work starts.",
+   "في مارينا غيت غيّر جواب عن سقف الردهة ارتفاعه. والحدث مفتوح بلا سعر، فيجب عمل أمر تغييري قبل بدء العمل."
+  ],
+  "mistakes": [
+   [
+    [
+     "Work has started without an agreement",
+     "بدأ العمل بلا اتفاق"
+    ],
+    [
+     "Record the event today and send a notice. Late notices can lose you the right to be paid.",
+     "سجّل الحدث اليوم وأرسل إشعارًا. فقد تفقد حق الدفع بسبب التأخر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "variations",
+  "menu": "jakh_operations.menu_variations",
+  "article": "changes",
+  "person": "commercial_manager",
+  "related": [
+   "change-events",
+   "order-changes",
+   "payment-certificates"
+  ],
+  "tasks": [
+   "variation"
+  ],
+  "purpose": [
+   "The price of extra or left out work, for the client or for a subcontractor.",
+   "سعر العمل الإضافي أو المحذوف، للعميل أو لمقاول من الباطن."
+  ],
+  "when": [
+   "When a change has to be priced and agreed.",
+   "عندما يجب تسعير تغيير والاتفاق عليه."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See where each one stands",
+     "اعرف حالة كل منها"
+    ],
+    "width": 2000,
+    "steps": [
+     [
+      "column:variation_type",
+      "{} says whether it is for the client or a subcontractor.",
+      "يبيّن {} هل هو للعميل أم لمقاول من الباطن."
+     ],
+     [
+      "column:amount",
+      "{} is the price.",
+      "{} هو السعر."
+     ],
+     [
+      "column:state",
+      "{} shows the next step.",
+      "يعرض {} الخطوة التالية."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Price a change",
+     "سعّر تغييرًا"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Extra lighting in the car park",
+       "إنارة إضافية في الموقف"
+      ]
+     ],
+     [
+      "field:project_id",
+      "Marina",
+      true
+     ],
+     [
+      "field:quantity",
+      "14"
+     ],
+     [
+      "field:unit_price",
+      "1250"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:variation_type",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:effect",
+      "{} adds work or leaves it out.",
+      "يضيف {} عملًا أو يحذفه."
+     ],
+     [
+      "field:wbs_id",
+      "Choose the part of the project.",
+      "اختر جزء المشروع."
+     ],
+     [
+      "field:unit_price",
+      "Enter quantity and {}.",
+      "أدخل الكمية و{}."
+     ],
+     [
+      "field:basis",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Approve it",
+     "اعتمده"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "priced"
+     ]
+    ],
+    "person": "director",
+    "full": true,
+    "steps": [
+     [
+      "field:amount",
+      "Compare {} with the cost.",
+      "قارن {} بالتكلفة."
+     ],
+     [
+      "button:action_approve",
+      "{} makes it part of the contract value.",
+      "يجعله {} جزءًا من قيمة العقد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Changed MEP work at Al Qudra School is priced at AED 122,000 and waits for approval. Its estimated cost is zero, so the margin looks perfect. Ask for the cost before you approve.",
+   "سُعّر تغيير الأعمال الكهروميكانيكية في مدرسة القدرة بمبلغ 122,000 درهم وينتظر الاعتماد. وتكلفته التقديرية صفر، فيبدو الهامش مثاليًا. اطلب التكلفة قبل الاعتماد."
+  ],
+  "after": [
+   "An approved variation for the client is billed in the next certificate. One for a subcontractor changes the order.",
+   "يُفوتر الأمر التغييري المعتمد للعميل في المستخلص التالي. وما يخص المقاول يغيّر أمره."
+  ],
+  "mistakes": [
+   [
+    [
+     "It cannot be submitted",
+     "لا يمكن إرساله"
+    ],
+    [
+     "The estimated cost is empty. Enter it, so that the margin is known.",
+     "التكلفة التقديرية فارغة. أدخلها ليُعرف الهامش."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Variation",
+     "أمر تغييري"
+    ],
+    [
+     "An agreed change of the work, with its price.",
+     "تغيير متفق عليه في العمل مع سعره."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "claims",
+  "menu": "jakh_operations.menu_claims",
+  "article": "changes",
+  "person": "commercial_manager",
+  "related": [
+   "change-events",
+   "notice-clauses"
+  ],
+  "purpose": [
+   "Keeps your claims for money or time, and counts the days you have left to send them.",
+   "يحفظ مطالباتك بالمال أو الوقت ويعدّ الأيام الباقية لإرسالها."
+  ],
+  "when": [
+   "The day something happens that costs you time or money and is not your fault.",
+   "يوم يحدث ما يكلفك وقتًا أو مالًا وليس بسببك."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Watch the dates",
+     "راقب التواريخ"
+    ],
+    "width": 2000,
+    "steps": [
+     [
+      "column:awareness_date",
+      "The days count from {}.",
+      "تُحسب الأيام من {}."
+     ],
+     [
+      "column:notice_due",
+      "{} is the last day to send the notice.",
+      "{} هو آخر يوم لإرسال الإشعار."
+     ],
+     [
+      "column:detailed_due",
+      "{} is the last day for the full claim.",
+      "{} هو آخر يوم للمطالبة الكاملة."
+     ],
+     [
+      "column:deadline_status",
+      "{} turns red when a date is missed.",
+      "يتحول {} إلى الأحمر عند فوات تاريخ."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Record a claim",
+     "سجّل مطالبة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:awareness_date",
+      "Enter the day you first knew of it.",
+      "أدخل اليوم الذي علمت فيه به أول مرة."
+     ],
+     [
+      "field:notice_date",
+      "Enter the day the notice was really sent.",
+      "أدخل اليوم الذي أُرسل فيه الإشعار فعلًا."
+     ],
+     [
+      "field:eot_claimed_days",
+      "Enter the extra days in {}.",
+      "أدخل الأيام الإضافية في {}."
+     ],
+     [
+      "field:amount_claimed",
+      "Enter the money in {}.",
+      "أدخل المبلغ في {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The entrance of Palm Crest Villas was handed over late. The team knew it on 27 December 2026, so the notice must go out by 24 January 2027. The claim asks for 7 days and AED 18,500.",
+   "سُلّم مدخل فلل بالم كرست متأخرًا. علم الفريق بذلك في 27 ديسمبر 2026، فيجب إرسال الإشعار حتى 24 يناير 2027. وتطلب المطالبة 7 أيام و18,500 درهم."
+  ],
+  "mistakes": [
+   [
+    [
+     "The notice date is over",
+     "فات تاريخ الإشعار"
+    ],
+    [
+     "Send the notice today and ask the commercial manager. The contract decides whether the claim still counts.",
+     "أرسل الإشعار اليوم واسأل المدير التجاري. فالعقد يحدد هل ما زالت المطالبة قائمة."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Extension of time",
+     "تمديد المدة"
+    ],
+    [
+     "Extra days for finishing, without a penalty.",
+     "أيام إضافية للإنهاء بلا غرامة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "payment-certificates",
+  "menu": "jakh_operations.menu_payment_certificates",
+  "article": "contract",
+  "person": "quantity_surveyor",
+  "related": [
+   "client-contracts",
+   "variations",
+   "certificate-register",
+   "client-advances"
+  ],
+  "tasks": [
+   "client-certificate",
+   "invoice-certificate"
+  ],
+  "purpose": [
+   "Measures the work done until now and works out what the client must pay.",
+   "يقيس العمل المنجز حتى الآن ويحسب ما على العميل دفعه."
+  ],
+  "when": [
+   "At the end of every month.",
+   "في نهاية كل شهر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See all certificates",
+     "اعرف كل المستخلصات"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:progress",
+      "{} shows how far each one is, from draft to paid.",
+      "يعرض {} مرحلة كل منها من المسودة إلى المدفوع."
+     ],
+     [
+      "column:review_stage",
+      "{} tells you who must act.",
+      "يخبرك {} من يجب أن يتصرف."
+     ],
+     [
+      "new",
+      "Press {} for a new month.",
+      "اضغط {} لشهر جديد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Measure the work",
+     "قِس العمل"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "submitted"
+     ]
+    ],
+    "full": true,
+    "width": 1700,
+    "steps": [
+     [
+      "field:line_ids",
+      "Enter the total quantity done since the start, not only this month.",
+      "أدخل مجموع الكمية المنجزة منذ البداية، لا هذا الشهر فقط."
+     ],
+     [
+      "field:date",
+      "Enter the day of the measurement in {}.",
+      "أدخل يوم القياس في {}."
+     ]
+    ],
+    "tip": [
+     "The amounts are worked out when the last reviewer approves.",
+     "تُحسب المبالغ عند اعتماد آخر مراجع."
+    ]
+   },
+   {
+    "title": [
+     "Check it one after the other",
+     "راجعه واحدًا بعد الآخر"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "submitted"
+     ]
+    ],
+    "person": "site_engineer",
+    "steps": [
+     [
+      "field:review_stage",
+      "{} names who is next.",
+      "يسمي {} من عليه الدور."
+     ],
+     [
+      "button:action_review_approve",
+      "{} accepts your part.",
+      "يقبل {} جزأك."
+     ],
+     [
+      "button:action_return",
+      "{} sends it back. Write why.",
+      "يعيده {}. اكتب السبب."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read the amounts",
+     "اقرأ المبالغ"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "approved"
+     ]
+    ],
+    "person": "cfo",
+    "scroll": "field:period_gross",
+    "steps": [
+     [
+      "field:period_gross",
+      "{} is worked out from the last certificate.",
+      "تُحسب {} من المستخلص السابق."
+     ],
+     [
+      "field:recovery_amount",
+      "{} pays back the advance.",
+      "يسدد {} الدفعة المقدمة."
+     ],
+     [
+      "field:net_before_tax",
+      "{} is what you may invoice.",
+      "{} هو ما يحق لك فوترته."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Make the invoice",
+     "أنشئ الفاتورة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "approved"
+     ]
+    ],
+    "person": "cfo",
+    "steps": [
+     [
+      "button:action_create_invoice",
+      "After the last approval Finance presses {}.",
+      "بعد آخر اعتماد تضغط المالية {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In December Marina Gate did work worth AED 3,236,577. Ten percent, AED 323,658, pays back the advance. No more is kept back, because the limit is reached. So AED 2,912,920 can be invoiced before tax. The certificate of Palm Crest Villas still waits for the technical check.",
+   "أنجز مارينا غيت في ديسمبر عملًا بقيمة 3,236,577 درهمًا. ويسدد 10% أي 323,658 درهمًا الدفعة المقدمة. ولا يُحتجز المزيد لبلوغ الحد. فيمكن فوترة 2,912,920 درهمًا قبل الضريبة. أما مستخلص فلل بالم كرست فما زال ينتظر المراجعة الفنية."
+  ],
+  "after": [
+   "Finance posts the invoice and records the payment. The next certificate starts from these quantities.",
+   "ترحّل المالية الفاتورة وتسجل الدفعة، ويبدأ المستخلص التالي من هذه الكميات."
+  ],
+  "mistakes": [
+   [
+    [
+     "Somebody entered only the work of this month",
+     "أدخل أحدهم عمل هذا الشهر فقط"
+    ],
+    [
+     "Then the amount becomes far too small or negative. Return it and enter the total since the start.",
+     "عندها يصبح المبلغ صغيرًا جدًا أو سالبًا. أعده وأدخل المجموع منذ البداية."
+    ]
+   ],
+   [
+    [
+     "A quantity is above the contract",
+     "كمية أعلى من العقد"
+    ],
+    [
+     "The certificate names the item. Make a variation for the extra work.",
+     "يسمي المستخلص البند. أنشئ أمرًا تغييريًا للعمل الزائد."
+    ]
+   ],
+   [
+    [
+     "The invoice was wrong",
+     "الفاتورة خاطئة"
+    ],
+    [
+     "Finance credits it fully. Then acknowledge the credit note here and measure again.",
+     "تصدر المالية إشعارًا دائنًا كاملًا، ثم أقرّ به هنا وقِس من جديد."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Interim certificate",
+     "مستخلص جاري"
+    ],
+    [
+     "A bill for the work of one period, before the project is finished.",
+     "فاتورة عمل فترة واحدة قبل انتهاء المشروع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "client-advances",
+  "menu": "jakh_operations.menu_contract_cash_documents",
+  "article": "contract",
+  "person": "project_accountant",
+  "related": [
+   "client-contracts",
+   "advance-recovery",
+   "bank-guarantees"
+  ],
+  "purpose": [
+   "Asks the client for the advance, and at the end for the money that was kept back.",
+   "يطلب من العميل الدفعة المقدمة، وفي النهاية المبلغ المحتجز."
+  ],
+  "when": [
+   "After signing for the advance. After the work is accepted, and again after the defects period, for the kept money.",
+   "بعد التوقيع للدفعة المقدمة. وبعد قبول العمل، ثم بعد فترة العيوب، للمحتجز."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what was asked",
+     "اعرف ما طُلب"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:kind",
+      "{} says whether it is an advance or kept money.",
+      "يبيّن {} هل هي دفعة مقدمة أم محتجز."
+     ],
+     [
+      "column:settled",
+      "{} is on when the money has arrived.",
+      "يكون {} مفعّلًا عند وصول المال."
+     ],
+     [
+      "new",
+      "Press {} to ask for money.",
+      "اضغط {} لطلب مبلغ."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Ask for money",
+     "اطلب مبلغًا"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Release of half the retention",
+       "الإفراج عن نصف المحتجز"
+      ]
+     ],
+     [
+      "field:contract_id",
+      "Al Qudra",
+      true
+     ],
+     [
+      "field:amount",
+      "200000"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:contract_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:kind",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:amount",
+      "Enter the {}. It cannot be more than the contract allows.",
+      "أدخل {}. ولا يتجاوز ما يسمح به العقد."
+     ],
+     [
+      "button:action_submit",
+      "Press {}. After approval the invoice is made here.",
+      "اضغط {}. وبعد الاعتماد تُنشأ الفاتورة هنا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "After the defects period Oasis Retail paid out the kept money of AED 217,200 for the finished mall.",
+   "بعد فترة العيوب أفرج أواسيس ريتيل عن المحتجز وقدره 217,200 درهم عن المول المنتهي."
+  ],
+  "mistakes": [
+   [
+    [
+     "The amount is refused",
+     "رُفض المبلغ"
+    ],
+    [
+     "It is more than the advance in the contract, or more than what the client really holds.",
+     "هو أكثر من الدفعة المقدمة في العقد، أو أكثر مما يحتجزه العميل فعلًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "bank-guarantees",
+  "menu": "jakh_operations.menu_bank_guarantees",
+  "article": "changes",
+  "person": "cfo",
+  "related": [
+   "client-advances",
+   "advance-recovery",
+   "final-accounts"
+  ],
+  "purpose": [
+   "The bank guarantees you gave and received, with the day each one ends.",
+   "الضمانات البنكية التي أصدرتها واستلمتها مع يوم انتهاء كل منها."
+  ],
+  "when": [
+   "When a bank writes one, and every month to see which ends soon.",
+   "عند إصدار البنك ضمانًا، وكل شهر لمعرفة ما ينتهي قريبًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find what ends soon",
+     "اعرف ما ينتهي قريبًا"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:direction",
+      "{} says who gave it.",
+      "يبيّن {} من أصدره."
+     ],
+     [
+      "column:expiry_date",
+      "{} is the last day.",
+      "{} هو آخر يوم."
+     ],
+     [
+      "column:days_to_expiry",
+      "A negative number in {} means that it is over.",
+      "الرقم السالب في {} يعني أنه انتهى."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Enter a guarantee",
+     "أدخل ضمانًا"
+    ],
+    "domain": [
+     [
+      "kind",
+      "=",
+      "performance"
+     ],
+     [
+      "direction",
+      "=",
+      "issued"
+     ]
+    ],
+    "order": "id desc",
+    "full": true,
+    "steps": [
+     [
+      "field:kind",
+      "{} says what it secures.",
+      "يبيّن {} ما يؤمّنه."
+     ],
+     [
+      "field:amount",
+      "Enter {} and dates as on the paper.",
+      "أدخل {} والتواريخ كما في الورقة."
+     ],
+     [
+      "field:responsible_id",
+      "{} gets the reminders.",
+      "يستلم {} التذكيرات."
+     ],
+     [
+      "button:action_release",
+      "Press {} when the paper comes back.",
+      "اضغط {} عند رجوع الورقة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The advance guarantee for Oasis Mall ended in June 2026 and the advance is fully paid back, but it still shows as active. Ask for the paper and release it, so that the bank stops charging.",
+   "انتهى ضمان الدفعة المقدمة لأواسيس مول في يونيو 2026 وسُددت الدفعة كلها، لكنه ما زال ساريًا هنا. اطلب الورقة وحرّر الضمان ليتوقف البنك عن تحصيل الرسوم."
+  ],
+  "mistakes": [
+   [
+    [
+     "A guarantee ended and the work goes on",
+     "انتهى ضمان والعمل مستمر"
+    ],
+    [
+     "Ask the bank for an extension at once. The client may ask the bank for the money.",
+     "اطلب التمديد من البنك فورًا، فقد يطالب العميل البنك بالمبلغ."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Performance bond",
+     "ضمان الأداء"
+    ],
+    [
+     "A promise of the bank to pay the client if you do not finish the work.",
+     "تعهد من البنك بالدفع للعميل إذا لم تنهِ العمل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "final-accounts",
+  "menu": "jakh_operations.menu_project_final_accounts",
+  "article": "contract",
+  "person": "director",
+  "related": [
+   "client-contracts",
+   "client-advances",
+   "payment-certificates"
+  ],
+  "purpose": [
+   "The last settlement of a contract. Closing it also closes the project.",
+   "التسوية النهائية للعقد. وإغلاقها يغلق المشروع أيضًا."
+  ],
+  "when": [
+   "When all work is certified, billed and paid, and the site is clear.",
+   "عندما يُعتمد كل العمل ويُفوتر ويُدفع ويخلو الموقع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Check and close",
+     "راجع ثم أغلق"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "approved"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:certified_gross",
+      "{} must match the value of the finished work.",
+      "يجب أن يطابق {} قيمة العمل المنتهي."
+     ],
+     [
+      "field:recovered_advance",
+      "{} must equal the advance.",
+      "يجب أن تساوي {} الدفعة المقدمة."
+     ],
+     [
+      "field:released_retention",
+      "{} must equal the money that was kept back.",
+      "يجب أن يساوي {} المبلغ المحتجز."
+     ],
+     [
+      "button:action_close",
+      "{} ends the contract and the project.",
+      "ينهي {} العقد والمشروع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Oasis Mall has AED 4,430,741 of certified work. The advance of AED 434,400 is paid back and AED 217,200 was released. The account is approved and can be closed.",
+   "لدى أواسيس مول عمل معتمد بقيمة 4,430,741 درهمًا. وسُددت الدفعة المقدمة 434,400 درهم وأُفرج عن 217,200 درهم. والحساب معتمد ويمكن إغلاقه."
+  ],
+  "after": [
+   "Nothing can be charged to the project any more. All its records stay readable.",
+   "لا يُحمّل شيء على المشروع بعد ذلك، وتبقى كل سجلاته مقروءة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The close button refuses",
+     "يرفض زر الإغلاق"
+    ],
+    [
+     "Something is open: an unpaid invoice, goods on site or a hire. The message lists it.",
+     "شيء ما مفتوح: فاتورة غير مدفوعة أو بضاعة في الموقع أو استئجار. وتذكره الرسالة."
+    ]
+   ],
+   [
+    [
+     "A bill arrives after closing",
+     "وصلت فاتورة بعد الإغلاق"
+    ],
+    [
+     "A director opens the account again with a reason, and closes it after the bill is booked.",
+     "يعيد المدير العام فتح الحساب مع السبب، ويغلقه بعد تسجيل الفاتورة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "certificate-register",
+  "menu": "jakh_operations.menu_certificate_register",
+  "article": "reports",
+  "person": "commercial_manager",
+  "related": [
+   "payment-certificates",
+   "advance-recovery"
+  ],
+  "purpose": [
+   "Adds up the certificates of all contracts by month.",
+   "يجمع مستخلصات كل العقود حسب الشهر."
+  ],
+  "when": [
+   "For the monthly report to management.",
+   "للتقرير الشهري للإدارة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare the contracts",
+     "قارن العقود"
+    ],
+    "width": 1500,
+    "height": 850,
+    "keep": 240,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "Press the plus sign to open a row further.",
+      "اضغط علامة الزائد لفتح السطر أكثر."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "Press a number to see the certificates behind it.",
+      "اضغط رقمًا لرؤية المستخلصات وراءه."
+     ],
+     [
+      "view:graph",
+      "Press {} for a picture.",
+      "اضغط {} لرسم."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has 41 certificates. 39 are invoiced, one is approved and one is being checked.",
+   "لدى شركة العينة 41 مستخلصًا: 39 مفوترة وواحد معتمد وواحد قيد المراجعة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The total is higher than the invoices",
+     "المجموع أعلى من الفواتير"
+    ],
+    [
+     "It shows the value of the work. Invoices are lower by the kept money and the advance.",
+     "يعرض قيمة العمل. والفواتير أقل بمقدار المحتجز والدفعة المقدمة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "advance-recovery",
+  "menu": "jakh_operations.menu_advance_recovery",
+  "article": "reports",
+  "person": "cfo",
+  "related": [
+   "client-advances",
+   "bank-guarantees"
+  ],
+  "purpose": [
+   "Shows how much of each advance is paid back, and whether the bank guarantee still fits.",
+   "يبيّن ما سُدد من كل دفعة مقدمة، وهل ما زال الضمان البنكي مناسبًا."
+  ],
+  "when": [
+   "Every month. A smaller guarantee costs less.",
+   "كل شهر، فالضمان الأصغر أقل تكلفة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare advance and guarantee",
+     "قارن الدفعة بالضمان"
+    ],
+    "width": 2000,
+    "steps": [
+     [
+      "column:recovered",
+      "{} is what your work has paid back.",
+      "{} هو ما سدده عملك."
+     ],
+     [
+      "column:outstanding",
+      "{} is what is left.",
+      "{} هو الباقي."
+     ],
+     [
+      "column:guarantee_amount",
+      "{} is what the bank secures.",
+      "{} هو ما يؤمّنه البنك."
+     ],
+     [
+      "column:reducible_by",
+      "{} is how much the guarantee could be lowered.",
+      "{} هو المقدار الذي يمكن تخفيض الضمان به."
+     ],
+     [
+      "column:status",
+      "{} tells you what to do.",
+      "يخبرك {} بما يجب فعله."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Marina Gate received AED 3,224,400 and has paid back AED 2,137,923. The guarantee is not connected with the advance in the sample, so the page shows them in two rows. Name the advance on the guarantee to see what can be lowered.",
+   "استلم مشروع مارينا غيت 3,224,400 درهم وسدد 2,137,923 درهمًا. والضمان غير مرتبط بالدفعة في العينة، فتظهر الصفحة سطرين. اذكر الدفعة في الضمان لترى ما يمكن تخفيضه."
+  ],
+  "mistakes": [
+   [
+    [
+     "A guarantee stands in a row of its own",
+     "ضمان في سطر مستقل"
+    ],
+    [
+     "It names no advance. Open the guarantee and choose the advance it secures.",
+     "لا يذكر دفعة مقدمة. افتح الضمان واختر الدفعة التي يؤمّنها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "notice-clauses",
+  "menu": "jakh_assistant.menu_notice_clauses",
+  "article": "changes",
+  "person": "director",
+  "related": [
+   "claims",
+   "change-events"
+  ],
+  "purpose": [
+   "The clauses of your contracts that give you only a few days to send a notice.",
+   "بنود عقودك التي تعطيك أيامًا قليلة لإرسال إشعار."
+  ],
+  "when": [
+   "When a new contract is signed. Read it and enter these clauses.",
+   "عند توقيع عقد جديد. اقرأه وأدخل هذه البنود."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Enter and confirm a clause",
+     "أدخل بندًا وأكده"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:clause",
+      "{} is the number in the contract.",
+      "{} هو الرقم في العقد."
+     ],
+     [
+      "column:trigger_event",
+      "{} is what starts the clock.",
+      "{} هو ما يبدأ العد."
+     ],
+     [
+      "column:days_limit",
+      "{} is how long you have.",
+      "{} هي المدة المتاحة."
+     ],
+     [
+      "button:action_confirm",
+      "A director presses {}. Only then does the ERP warn you.",
+      "يضغط المدير العام {}، وعندها فقط يحذرك النظام."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The contract of Palm Crest Villas has two example clauses. The one about claims, 28 days, is confirmed and watched. The one about delays, 14 days, is not confirmed, so nobody is warned.",
+   "لعقد فلل بالم كرست بندان كمثال. بند المطالبات، 28 يومًا، مؤكد ومراقب. وبند التأخير، 14 يومًا، غير مؤكد، فلا يُحذَّر أحد."
+  ],
+  "mistakes": [
+   [
+    [
+     "A clause cannot be confirmed",
+     "لا يمكن تأكيد بند"
+    ],
+    [
+     "The event that starts the clock is empty. Choose it first.",
+     "الحدث الذي يبدأ العد فارغ. اختره أولًا."
+    ]
+   ]
+  ]
+ }
+]

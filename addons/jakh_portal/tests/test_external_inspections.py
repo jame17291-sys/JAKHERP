@@ -1,7 +1,7 @@
 """Receipt and installation portal decisions against actual synthetic stock movements."""
 from odoo import Command, fields
 from odoo.exceptions import UserError, ValidationError
-from odoo.tests import HttpCase, tagged
+from odoo.tests import Form, HttpCase, tagged
 from odoo.tests.common import new_test_user
 from odoo.tools.safe_eval import safe_eval
 from odoo.addons.jakh_operations.tests.test_material_lifecycle import TestMaterialLifecycle
@@ -183,6 +183,28 @@ class TestExternalInspections(TestMaterialLifecycle, HttpCase):
         self.assertFalse(case.material_result)
         assert_construction_pdf(self, case, 'wir', self.quality, 'Work Inspection Request',
                                 'طلب فحص أعمال', 'Concrete cover at least 25 mm', reference='WIR-0012-R1')
+
+    def test_work_inspection_is_written_and_submitted_on_the_screen(self):
+        engineer = new_test_user(self.env, login='inspection.site.engineer', groups='jakh_core.group_technical',
+                                 company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
+        self.project.sudo().message_subscribe(partner_ids=engineer.partner_id.ids)
+        action = self.env.ref('jakh_operations.action_wir')
+        Case = self.env['jakh.assurance.case'].with_user(engineer).with_context(**safe_eval(action.context))
+        with Form(Case, view='jakh_operations.wir_form') as form:
+            form.name = 'WIR-0013'
+            form.project_id = self.project
+            form.wbs_id = self.wbs
+            form.location_id = self.location
+            form.due_date = fields.Date.today()
+            form.inspection_activity = 'Slab reinforcement'
+            form.inspection_itp_id = self.revisions['itp']
+            form.inspection_appointment = fields.Datetime.now()
+            form.description = '<p>Ready for inspection.</p>'
+            with form.inspection_checkpoint_ids.new() as line:
+                line.criterion = 'Concrete cover'
+        case = form.record
+        case.action_submit()
+        self.assertEqual((case.state, case.location_id), ('submitted', self.location))
 
     def test_view_as_inspection_decision_is_marked_in_the_audit(self):
         """A decision recorded while an administrator views as the demonstration Engineer is never presented

@@ -1,7 +1,10 @@
+from lxml import etree
+
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
+from odoo.tools.safe_eval import safe_eval
 
 from .test_subcontract_workflow import TestSubcontractWorkflow
 from ..models.subcontract_cash_workflow import AccountMoveLine as GuardedControlLine
@@ -79,7 +82,7 @@ class TestSubcontractCashWorkflow(TransactionCase):
         certificate.action_submit(); certificate.action_approve()
         return certificate
 
-    def test_subcontract_manager_reviews_subcontract_records_without_changing_them(self):
+    def test_subcontract_manager_records_work_and_only_reads_the_rest(self):
         order = self._order(); agreement = self._agreement(order)
         advance = self._cash_document(agreement, 'advance', 40)
         certificate = self._certificate(agreement, order.order_line)
@@ -97,8 +100,19 @@ class TestSubcontractCashWorkflow(TransactionCase):
             with self.subTest(model=record._name):
                 values = record.with_user(reviewer).read()[0]
                 self.assertEqual(values['id'], record.id)
-                with self.assertRaises(AccessError):
-                    record.with_user(reviewer).check_access('write')
+        for record in (agreement, advance, certificate, order, order.order_line):
+            with self.subTest(model=record._name), self.assertRaises(AccessError):
+                record.with_user(reviewer).check_access('write')
+        # Since 1 January 2027 they record measured work (owner decision); accepting it stays with a director or Finance.
+        with self.assertRaises(UserError):
+            ses.with_user(reviewer).write({'quantity': 1})
+        entry = self.env['jakh.subcontract.service.entry'].with_user(reviewer).create({
+            'name': 'Measured in the second period', 'purchase_line_id': order.order_line.id, 'quantity': 1, 'notes': 'Axis D.'})
+        entry.action_submit()
+        self.assertEqual(entry.state, 'submitted')
+        for decide in (entry.action_approve, entry.action_reject):
+            with self.assertRaises(AccessError):
+                decide()
         self.assertEqual(agreement.with_user(reviewer).certificate_ids, certificate)
         for model in ('jakh.subcontract.amendment', 'jakh.subcontract.service.reversal', 'jakh.project.final.account'):
             with self.subTest(model=model):
@@ -107,6 +121,24 @@ class TestSubcontractCashWorkflow(TransactionCase):
         # Approval, billing and payment stay with finance.
         with self.assertRaises(AccessError):
             advance.with_user(reviewer).action_approve()
+
+    def test_measured_work_offers_only_confirmed_subcontract_lines(self):
+        view = self.env['jakh.subcontract.service.entry'].get_view(view_type='form')
+        field = etree.fromstring(view['arch']).xpath("//field[@name='purchase_line_id']")[0]
+        domain = safe_eval(field.get('domain')) + [('order_id.company_id', '=', self.company.id)]
+        offered = self.env['purchase.order.line'].search(domain)
+        order = self._order()
+        self.assertEqual(self.env['purchase.order.line'].search(domain) - offered, order.order_line)
+        request_line = order.order_line.jakh_request_line_id
+        request_line.flush_recordset()
+        self.env.cr.execute("UPDATE jakh_purchase_request_line SET jakh_acquisition = 'hire' WHERE id = %s", [request_line.id])
+        request_line.invalidate_recordset()
+        self.assertNotIn(order.order_line, self.env['purchase.order.line'].search(domain))
+        goods = self.env['product.product'].create({'name': 'Subcontract test blocks', 'type': 'consu'})
+        self.env.cr.execute("UPDATE jakh_purchase_request_line SET jakh_acquisition = 'purchase' WHERE id = %s", [request_line.id])
+        self.env.cr.execute('UPDATE purchase_order_line SET product_id = %s WHERE id = %s', [goods.id, order.order_line.id])
+        self.env.invalidate_all()
+        self.assertNotIn(order.order_line, self.env['purchase.order.line'].search(domain))
 
     def test_paid_advance_ses_certificate_retention_release_reconciles_native_ap(self):
         order = self._order(); agreement = self._agreement(order)

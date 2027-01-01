@@ -15,7 +15,7 @@
 4. Filter a list before exporting it. Combine project, status and date; clear saved favourites when investigating missing records.
 5. My Work contains approvals, activities and the report inbox. Employee learning and requests are in People & HR. A personal page can be empty while colleagues have records.
 6. Use Sales & tenders for opportunities, quotations and estimating; Projects for delivery and timesheets; People & HR for employee services; Productivity for contacts, team discussions, calendar and personal tasks. A menu location never changes its access or approval rules.
-7. Close an activity with Mark done and a short note on the outcome, or reschedule it. Activities, messages, notes and attachments are kept as history: only an administrator can delete them.
+7. Close an activity with Done and a short note on the outcome, or reschedule it. Activities, messages, notes and attachments are kept as history: only an administrator can delete them.
 
 ### Screens
 

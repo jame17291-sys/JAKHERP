@@ -45,7 +45,7 @@ class WbsBudgetLine(models.Model):
                                  help='For material: the product this quantity budget is for. Stores compare issues with it.')
     uom_id = fields.Many2one('uom.uom', string='Unit')
     quantity = fields.Float(digits=(16, 6), min_display_digits=2)
-    unit_rate = fields.Float(digits=(16, 6), min_display_digits=2, groups='jakh_core.group_financial')
+    unit_rate = fields.Float(digits=(16, 6), min_display_digits=2, groups='jakh_core.group_financial', aggregator=False)
     amount = fields.Monetary(string='Budget', compute='_compute_amount', store=True, readonly=False, precompute=True,
                              groups='jakh_core.group_financial',
                              help='Quantity × rate, or a lump sum when no quantity is given.')
