@@ -32303,3 +32303,63 @@ msgstr "اختر شركة الأمر قبل تنفيذ الإجراء."
 #: model_terms:ir.ui.view,arch_db:jakh_operations.order_closing_form
 msgid "To close"
 msgstr "للإغلاق"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__retention_vat_date
+msgid "Retention VAT can fall due on"
+msgstr "قد تُستحق ضريبة المحتجزات في"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract__retention_vat_date
+msgid ""
+"One year after the oldest certificate whose retention is still held. VAT on "
+"it can fall due then, even if the client has not paid it. Empty when nothing"
+" is held or its VAT was already charged with the work."
+msgstr ""
+"بعد سنة من أقدم شهادة ما زالت محتجزاتها قائمة. قد تُستحق ضريبتها عندئذٍ حتى "
+"لو لم يدفعها العميل. يبقى فارغاً إذا لم توجد محتجزات قائمة أو إذا احتُسبت "
+"ضريبتها مع الأعمال."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__retention_vat_warning
+msgid "Retention VAT warning"
+msgstr "تنبيه ضريبة المحتجزات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate__retention_vat_reminded
+msgid "Retention VAT reminder sent"
+msgstr "أُرسل تذكير ضريبة المحتجزات"
+
+#. module: jakh_operations
+#: model:ir.actions.server,name:jakh_operations.cron_retention_vat_ir_actions_server
+msgid "Construction: retention VAT reminders"
+msgstr "الإنشاءات: تذكيرات ضريبة المحتجزات"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_form_retention_vat
+msgid ""
+"VAT on retention held for a year can fall due, even if the client has not "
+"paid it. The date is under Cash and closeout. Release the retention with a "
+"tax invoice before then, or ask a tax agent which date applies."
+msgstr ""
+"قد تُستحق الضريبة على المحتجزات القائمة منذ سنة حتى لو لم يدفعها العميل. "
+"التاريخ موجود في تبويب «الدفعات والإغلاق». أفرج عن المحتجزات بفاتورة ضريبية قبل "
+"ذلك التاريخ، أو اسأل وكيلاً ضريبياً عن التاريخ المنطبق."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/retention_vat.py:0
+msgid ""
+"Retention from %(names)s is still held. VAT on it can fall due from "
+"%(date)s, even if the client has not paid it. Release it with a tax invoice,"
+" or ask a tax agent for the date that applies."
+msgstr ""
+"ما زالت محتجزات %(names)s قائمة. قد تُستحق ضريبتها اعتباراً من %(date)s حتى "
+"لو لم يدفعها العميل. أفرج عنها بفاتورة ضريبية، أو اسأل وكيلاً ضريبياً عن "
+"التاريخ المنطبق."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/retention_vat.py:0
+msgid "Retention held for a year: VAT can fall due"
+msgstr "محتجزات قائمة منذ سنة: قد تُستحق ضريبتها"

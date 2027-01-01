@@ -1,0 +1,21 @@
+<odoo>
+  <!-- Warning before the VAT on held retention can fall due (1 January 2027). -->
+  <record id="contract_form_retention_vat" model="ir.ui.view"><field name="name">jakh.project.contract.form.retention.vat</field><field name="model">jakh.project.contract</field><field name="inherit_id" ref="contract_cash_navigation"/><field name="arch" type="xml">
+    <xpath expr="//sheet" position="before">
+      <field name="retention_vat_warning" invisible="1" groups="jakh_core.group_financial"/>
+      <div class="alert alert-warning mb-0" role="alert" invisible="not retention_vat_warning" groups="jakh_core.group_financial">
+        <p class="mb-0">VAT on retention held for a year can fall due, even if the client has not paid it. The date is under Cash and closeout. Release the retention with a tax invoice before then, or ask a tax agent which date applies.</p>
+      </div>
+    </xpath>
+    <xpath expr="//field[@name='retention_released']" position="after"><field name="retention_vat_date"/></xpath>
+  </field></record>
+  <record id="cron_retention_vat" model="ir.cron">
+    <field name="name">Construction: retention VAT reminders</field>
+    <field name="model_id" ref="model_jakh_payment_certificate"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_retention_vat()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+    <field name="active" eval="True"/>
+  </record>
+</odoo>

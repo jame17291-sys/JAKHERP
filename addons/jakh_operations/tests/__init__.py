@@ -6,6 +6,7 @@ from . import test_actual_integration
 from . import test_subcontract_workflow
 from . import test_reporting_workflow
 from . import test_closeout_workflow
+from . import test_retention_vat
 from . import test_end_to_end
 from . import test_integration_http
 from . import test_subcontract_cash_workflow
