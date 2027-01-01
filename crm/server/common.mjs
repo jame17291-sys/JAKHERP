@@ -2,7 +2,7 @@
 import { all, insert, settings } from './db.mjs';
 import { DEFAULT_SETTINGS, dubaiDate } from './domain.mjs';
 import { FieldError, HttpError } from './validate.mjs';
-import { LIST_RATE_USD, PACK_CURRENCY, PACK_MAX_USERS, packTerms } from '../public/pricing.js';
+import { PACK_MAX_USERS, PACK_RATES, listRate, packTerms } from '../public/pricing.js';
 
 export function iso(ctx) {
   return new Date(ctx.now).toISOString();
@@ -56,16 +56,16 @@ export function defaults(ctx) {
 const given = value => value !== undefined && value !== null && value !== '';
 
 /**
- * A new deal or customer without a price takes the website's user pack for its users (USD):
+ * A new deal or customer without a price takes the website's user pack for its users, in US dollars or dirhams:
  * the pack's users and per-user rate, so users × price is the pack total. No users yet: the
  * list rate. A price that is given (negotiated, imported or saved) is kept as it is.
  */
 export function withPackPrice(ctx, input) {
   if (given(input.price_cents)) return input;
   const currency = given(input.currency) ? input.currency : defaults(ctx).currency;
-  if (currency !== PACK_CURRENCY) throw new FieldError('price_cents', 'User packs are priced in US dollars. Enter the agreed price per user.');
-  if (!given(input.users)) return { ...input, currency, price_cents: LIST_RATE_USD * 100 };
-  const terms = packTerms(Number(input.users));
+  if (!Object.hasOwn(PACK_RATES, currency)) throw new FieldError('price_cents', 'User packs are priced in US dollars and dirhams. Enter the agreed price per user.');
+  if (!given(input.users)) return { ...input, currency, price_cents: listRate(currency) };
+  const terms = packTerms(Number(input.users), currency);
   if (terms?.contact) throw new FieldError('price_cents', `More than ${PACK_MAX_USERS} users is priced on request. Enter the agreed price per user.`);
   if (!terms) return { ...input, currency };   // not a number of users: validation says so
   return { ...input, currency, users: terms.users, price_cents: terms.price_cents };

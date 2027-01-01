@@ -567,6 +567,105 @@ const MIGRATIONS = [
   );
   CREATE INDEX library_files_document ON library_files(document_id);
   `,
+  `
+  -- The customer portal before the first client (2 January 2027): who may sign for a customer, support
+  -- contacts, a second sign-in step, a history of what people did, milestones, maintenance hours,
+  -- monthly service notes, documents and guides shared with customers, and price changes at renewal.
+  ALTER TABLE portal_users ADD COLUMN main_contact INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE portal_users ADD COLUMN named_contact INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE portal_users ADD COLUMN all_tickets INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE portal_users ADD COLUMN totp_secret TEXT;
+  ALTER TABLE portal_users ADD COLUMN totp_enabled INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE portal_users ADD COLUMN totp_last_step INTEGER;
+  ALTER TABLE portal_users ADD COLUMN recovery_hashes TEXT;
+  -- Until now everyone who was emailed a document became an admin. The first person of each customer stays
+  -- admin and is its main contact; the others are members (an admin or JAKH can raise them again).
+  UPDATE portal_users SET main_contact = 1, all_tickets = 1, role = 'admin'
+    WHERE id IN (SELECT min(id) FROM portal_users WHERE active = 1 GROUP BY company_id);
+  UPDATE portal_users SET role = 'member' WHERE main_contact = 0 AND invited_by IS NULL;
+  UPDATE portal_users SET named_contact = 1 WHERE active = 1
+    AND (SELECT count(*) FROM portal_users earlier WHERE earlier.company_id = portal_users.company_id AND earlier.active = 1 AND earlier.id < portal_users.id) < 3;
+  CREATE TABLE portal_events (
+    id INTEGER PRIMARY KEY,
+    company_id INTEGER NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
+    portal_user_id INTEGER REFERENCES portal_users(id) ON DELETE SET NULL,
+    actor TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    detail TEXT,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX portal_events_company ON portal_events(company_id, id);
+  ALTER TABLE quotes ADD COLUMN sent_terms TEXT;
+  -- A quotation not yet answered no longer refers to an agreement that was never published.
+  UPDATE quotes SET agreement_version = NULL WHERE status = 'sent'
+    AND agreement_version NOT IN (SELECT version FROM legal_documents WHERE key = 'subscription_agreement' AND status = 'published');
+  ALTER TABLE subscriptions ADD COLUMN notice_by TEXT;
+  ALTER TABLE subscriptions ADD COLUMN amc_hours INTEGER;
+  ALTER TABLE subscriptions ADD COLUMN next_price_cents INTEGER;
+  ALTER TABLE subscriptions ADD COLUMN renewal_mailed_for TEXT;
+  CREATE TABLE milestones (
+    id INTEGER PRIMARY KEY,
+    subscription_id INTEGER NOT NULL REFERENCES subscriptions(id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    title_en TEXT NOT NULL,
+    title_ar TEXT,
+    due_date TEXT,
+    status TEXT NOT NULL,
+    ready_at TEXT,
+    accepted_at TEXT,
+    accepted_by TEXT,
+    accepted_ip TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    version INTEGER NOT NULL DEFAULT 1
+  );
+  CREATE INDEX milestones_subscription ON milestones(subscription_id, position);
+  CREATE TABLE service_hours (
+    id INTEGER PRIMARY KEY,
+    subscription_id INTEGER NOT NULL REFERENCES subscriptions(id) ON DELETE CASCADE,
+    date TEXT NOT NULL,
+    minutes INTEGER NOT NULL,
+    description TEXT NOT NULL,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX service_hours_subscription ON service_hours(subscription_id, date);
+  CREATE TABLE service_notes (
+    id INTEGER PRIMARY KEY,
+    subscription_id INTEGER NOT NULL REFERENCES subscriptions(id) ON DELETE CASCADE,
+    month TEXT NOT NULL,
+    availability TEXT,
+    backups TEXT,
+    restore_test TEXT,
+    storage TEXT,
+    hosting_cost TEXT,
+    note TEXT,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    version INTEGER NOT NULL DEFAULT 1,
+    UNIQUE (subscription_id, month)
+  );
+  CREATE TABLE customer_documents (
+    id INTEGER PRIMARY KEY,
+    company_id INTEGER NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    title TEXT NOT NULL,
+    file_id INTEGER NOT NULL UNIQUE REFERENCES files(id) ON DELETE CASCADE,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX customer_documents_company ON customer_documents(company_id);
+  CREATE TABLE portal_guides (
+    id INTEGER PRIMARY KEY,
+    title_en TEXT NOT NULL,
+    title_ar TEXT,
+    url TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    version INTEGER NOT NULL DEFAULT 1
+  );
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

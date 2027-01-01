@@ -7,9 +7,13 @@ import { businessSettings, iso, log, today } from './common.mjs';
 import * as billing from './billing.mjs';
 import * as docs from './documents.mjs';
 import { addDays, CYCLE_MONTHS, periodEnd } from './domain.mjs';
-import { isEmail } from './mailer.mjs';
+import { renewalChanges } from './lifecycle.mjs';
+import { missingNotes } from './service.mjs';
+import { syncMrr } from './mrr.mjs';
+import { alertOwner, isEmail } from './mailer.mjs';
 import { HttpError } from './validate.mjs';
 import * as outbox from './outbox.mjs';
+import { orderAgreement } from './store.mjs';
 import { checkUsage, reportSubscription, reportedSubscriptions } from './usage.mjs';
 import { retentionCleanUp } from './privacy.mjs';
 import { syncDemo } from './demo.mjs';
@@ -20,22 +24,22 @@ const TEXT = {
   en: {
     hello: name => (name ? `Dear ${name},` : 'Hello,'),
     regards: (legal) => `Kind regards,\n${legal}`,
-    invoice: d => [`Invoice ${d.number} from ${d.legal}`, `Please find attached invoice ${d.number} for ${d.amount}, due on ${d.due}. Our bank details are on the invoice.`],
+    invoice: d => [`Invoice ${d.number} from ${d.legal}`, `Please find attached invoice ${d.number} for ${d.amount}, due on ${d.due}. ${d.bank ? 'Our bank details are on the invoice.' : 'If you need our payment details, reply to this email.'}`],
     before: d => [`Reminder: invoice ${d.number} is due on ${d.due}`, `This is a friendly reminder that invoice ${d.number} for ${d.amount} is due on ${d.due}. If you have already paid, thank you, and please ignore this message.`],
     due: d => [`Invoice ${d.number} is due`, `Invoice ${d.number} for ${d.amount} was due on ${d.due}. If you have already paid, thank you; otherwise please arrange the transfer, using the invoice number as the reference.`],
     late_7: d => [`Invoice ${d.number} is overdue`, `Invoice ${d.number} for ${d.amount} was due on ${d.due} and is now ${d.late} days overdue. Please arrange payment, or reply if something is wrong with the invoice.`],
     late_14: d => [`Second reminder: invoice ${d.number} is overdue`, `Invoice ${d.number} for ${d.amount} is ${d.late} days overdue. Please arrange payment this week, or reply to agree a date.`],
-    suspension: d => [`Invoice ${d.number}: notice before suspension`, `Invoice ${d.number} for ${d.amount} is ${d.late} days overdue. Under section 5.3 of the JAKH Subscription Agreement, this is our written notice that the service may be suspended if the invoice is not paid within 10 days of this notice. Your data is not deleted during a suspension. If you have paid, please send us the transfer reference.`],
+    suspension: d => [`Invoice ${d.number}: notice before suspension`, `Invoice ${d.number} for ${d.amount} is ${d.late} days overdue. ${d.agreement ? 'Under section 5.3 of the JAKH Subscription Agreement, this' : 'This'} is our written notice that the service may be suspended if the invoice is not paid within 10 days of this notice. Your data is not deleted during a suspension. If you have paid, please send us the transfer reference.`],
   },
   ar: {
     hello: name => (name ? `مرحباً ${name}،` : 'مرحباً،'),
     regards: (legal) => `مع خالص التحية،\n${legal}`,
-    invoice: d => [`الفاتورة ${d.number} من ${d.legal}`, `مرفق الفاتورة رقم ${d.number} بمبلغ ${d.amount}، وتستحق في ${d.due}. بيانات الحساب المصرفي مذكورة في الفاتورة.`],
+    invoice: d => [`الفاتورة ${d.number} من ${d.legal}`, `مرفق الفاتورة رقم ${d.number} بمبلغ ${d.amount}، وتستحق في ${d.due}. ${d.bank ? 'بيانات الحساب المصرفي مذكورة في الفاتورة.' : 'إذا احتجتم إلى بيانات الدفع فردّوا على هذه الرسالة.'}`],
     before: d => [`تذكير: الفاتورة ${d.number} تستحق في ${d.due}`, `نذكّركم بأن الفاتورة رقم ${d.number} بمبلغ ${d.amount} تستحق في ${d.due}. إذا تم السداد فشكراً لكم، ويرجى تجاهل هذه الرسالة.`],
     due: d => [`الفاتورة ${d.number} مستحقة`, `الفاتورة رقم ${d.number} بمبلغ ${d.amount} كانت مستحقة في ${d.due}. إذا تم السداد فشكراً لكم، وإلا يرجى إجراء التحويل باستخدام رقم الفاتورة مرجعاً.`],
     late_7: d => [`الفاتورة ${d.number} متأخرة`, `الفاتورة رقم ${d.number} بمبلغ ${d.amount} كانت مستحقة في ${d.due} وهي متأخرة الآن ${d.late} يوماً. يرجى ترتيب السداد أو الرد علينا إن كان في الفاتورة ما يستدعي المراجعة.`],
     late_14: d => [`تذكير ثانٍ: الفاتورة ${d.number} متأخرة`, `الفاتورة رقم ${d.number} بمبلغ ${d.amount} متأخرة ${d.late} يوماً. يرجى ترتيب السداد هذا الأسبوع أو الرد لتحديد موعد.`],
-    suspension: d => [`الفاتورة ${d.number}: إشعار قبل إيقاف الخدمة`, `الفاتورة رقم ${d.number} بمبلغ ${d.amount} متأخرة ${d.late} يوماً. وفقاً للبند 5.3 من اتفاقية اشتراك JAKH، يُعد هذا إشعاراً كتابياً بإمكانية إيقاف الخدمة إذا لم تُسدَّد الفاتورة خلال 10 أيام من هذا الإشعار. لا تُحذف بياناتكم أثناء الإيقاف. إذا تم السداد يرجى إرسال مرجع التحويل.`],
+    suspension: d => [`الفاتورة ${d.number}: إشعار قبل إيقاف الخدمة`, `الفاتورة رقم ${d.number} بمبلغ ${d.amount} متأخرة ${d.late} يوماً. ${d.agreement ? 'وفقاً للبند 5.3 من اتفاقية اشتراك JAKH، ' : ''}يُعد هذا إشعاراً كتابياً بإمكانية إيقاف الخدمة إذا لم تُسدَّد الفاتورة خلال 10 أيام من هذا الإشعار. لا تُحذف بياناتكم أثناء الإيقاف. إذا تم السداد يرجى إرسال مرجع التحويل.`],
   },
 };
 
@@ -49,7 +53,7 @@ function message(ctx, kind, invoice, contact) {
   const words = TEXT[invoice.language] || TEXT.en;
   const settings = businessSettings(ctx.db);
   const balance = billing.getInvoice(ctx, invoice.id).balance_cents;
-  const facts = { number: invoice.number, amount: docs.money(kind === 'invoice' ? invoice.amount_cents : balance, invoice.currency), legal: settings.legal_name,
+  const facts = { bank: Boolean(settings.bank_iban), agreement: Boolean(orderAgreement(ctx)), number: invoice.number, amount: docs.money(kind === 'invoice' ? invoice.amount_cents : balance, invoice.currency), legal: settings.legal_name,
     due: docs.docDate(invoice.due_date, docs.WORDS[invoice.language] || docs.WORDS.en), late: invoice.due_date ? days(invoice.due_date, today(ctx)) : 0 };
   const [subject, body] = words[kind](facts);
   return { subject, message: `${words.hello((contact.name || '').split(' ')[0])}\n\n${body}\n\n${words.regards(settings.legal_name)}` };
@@ -81,20 +85,45 @@ export async function runDaily(ctx, deps) {
   }
 }
 
+const companyName = (ctx, sub) => get(ctx.db, 'SELECT name FROM companies WHERE id = ?', sub.company_id)?.name || `Subscription ${sub.id}`;
+const RENEWAL_WARNING_DAYS = 30;
+
+/**
+ * Tells a customer's admins that the term renews by itself, 30 days before the last day to say no; once per
+ * term. Terms under six months are not announced: their reminders would never stop.
+ */
+async function announceRenewals(ctx, day, result, portal) {
+  const notice = Number(businessSettings(ctx.db).notice_days) || 30;
+  for (const sub of all(ctx.db, "SELECT * FROM subscriptions WHERE status = 'active' AND auto_renew = 1 AND non_renewal_at IS NULL AND term_end IS NOT NULL AND term_months >= 6")) {
+    const by = addDays(sub.term_end, -notice);
+    if (sub.renewal_mailed_for === sub.term_end || day < addDays(by, -RENEWAL_WARNING_DAYS) || day > by) continue;
+    const sent = await portal.mail.toAdmins(sub.company_id, 'renewal', renewalFacts(sub, by), { path: '/portal/subscription' });
+    if (sent) {
+      ctx.db.prepare('UPDATE subscriptions SET renewal_mailed_for = ? WHERE id = ?').run(sub.term_end, sub.id);
+      log(ctx, 'system', `The renewal after ${sub.term_end} was announced to the customer, who can say no until ${by}.`, { company_id: sub.company_id, subscription_id: sub.id });
+      result.renewals_announced += 1;
+    } else result.needs_you.push(`${companyName(ctx, sub)}: the term renews after ${sub.term_end}, and nobody there could be told by email. Tell them before ${by}.`);
+  }
+}
+const renewalFacts = (sub, by = '') => language => ({ end: docs.docDate(sub.term_end, docs.WORDS[language]), by: docs.docDate(by, docs.WORDS[language]), months: sub.term_months || 12, users: sub.users,
+  price: docs.money(sub.next_price_cents ?? sub.price_cents, sub.currency) });
+
 /** Auto-renewing terms that have ended move on by one term (the agreement renews them unless notice is given). */
-function renewEndedTerms(ctx, day, result) {
+function renewEndedTerms(ctx, day, result, renewed) {
   for (const sub of all(ctx.db, "SELECT * FROM subscriptions WHERE status = 'active' AND term_end IS NOT NULL AND term_end < ?", day)) {
     if (sub.auto_renew && !sub.non_renewal_at) {
       let termEnd = sub.term_end;
       while (termEnd < day) termEnd = periodEnd(addDays(termEnd, 1), sub.term_months || 12, sub.start_date ? Number(sub.start_date.slice(8, 10)) : undefined);
       transaction(ctx.db, () => {
-        touch(ctx.db, 'subscriptions', sub.id, { term_end: termEnd }, iso(ctx));
-        log(ctx, 'system', `Renewed automatically: the term now ends ${termEnd}.`, { company_id: sub.company_id, subscription_id: sub.id });
+        touch(ctx.db, 'subscriptions', sub.id, renewalChanges(sub, termEnd), iso(ctx));
+        log(ctx, 'system', `Renewed automatically: the term now ends ${termEnd}${sub.next_price_cents !== null ? `, at ${(sub.next_price_cents / 100).toFixed(2)} ${sub.currency} per user` : ''}.`, { company_id: sub.company_id, subscription_id: sub.id });
+        syncMrr(ctx, sub.id, addDays(sub.term_end, 1));
       });
       result.renewed += 1;
+      renewed.push(sub.id);
+      if (sub.amc_hours) result.needs_you.push(`${companyName(ctx, sub)}: a new year started. Check the maintenance hours for it (now ${sub.amc_hours}).`);
     } else {
-      const company = get(ctx.db, 'SELECT name FROM companies WHERE id = ?', sub.company_id)?.name || `Subscription ${sub.id}`;
-      result.needs_you.push(`${company}: the term ended on ${sub.term_end} and it does not renew automatically, so no further invoices are made. Renew it or end the subscription.`);
+      result.needs_you.push(`${companyName(ctx, sub)}: the term ended on ${sub.term_end} and it does not renew automatically, so no further invoices are made. Renew it or end the subscription.`);
     }
   }
 }
@@ -102,11 +131,21 @@ function renewEndedTerms(ctx, day, result) {
 async function dailyRound(ctx, { mailer, renderPdf, portal, env = {}, fetchImpl = fetch }) {
   const settings = businessSettings(ctx.db);
   const day = today(ctx);
-  const result = { day, renewed: 0, invoices_drafted: 0, invoices_sent: 0, reminders: 0, suspension_notices: 0, usage_checked: 0, subscriptions_reported: 0, cleaned: {}, needs_you: [] };
+  const result = { day, renewed: 0, renewals_announced: 0, invoices_drafted: 0, invoices_sent: 0, reminders: 0, suspension_notices: 0, usage_checked: 0, subscriptions_reported: 0, cleaned: {}, needs_you: [] };
   const canEmail = Boolean(mailer && isEmail(settings.business_email));
 
   // 0. Terms that ended: auto-renewing ones renew; the others stop being invoiced (below).
-  renewEndedTerms(ctx, day, result);
+  const renewed = [];
+  renewEndedTerms(ctx, day, result, renewed);
+  if (portal && canEmail) {
+    for (const id of renewed) {
+      const sub = get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id);
+      await portal.mail.toAdmins(sub.company_id, 'renewed', renewalFacts(sub), { path: '/portal/subscription' });
+    }
+    await announceRenewals(ctx, day, result, portal);
+  }
+  // The monthly service note is due within the first five working days of the month.
+  for (const row of missingNotes(ctx)) result.needs_you.push(`${row.name}: the service note for ${row.month} is not written yet. It is due within the first 5 working days of the month.`);
 
   // 1. Next-period invoices for active subscriptions, a few days before the period starts.
   if (settings.auto_invoice !== 'off') {
@@ -122,6 +161,7 @@ async function dailyRound(ctx, { mailer, renderPdf, portal, env = {}, fetchImpl 
         const draft = get(ctx.db, 'SELECT * FROM invoices WHERE id = ?', id);
         const contact = recipient(ctx, draft);
         if (!contact) { result.needs_you.push(`No email contact for subscription ${sub.id}: invoice left as a draft.`); continue; }
+        if (!settings.bank_iban && !env.STRIPE_SECRET_KEY) { result.needs_you.push(`${companyName(ctx, sub)}: the invoice was left as a draft, because Settings has no bank details and the customer could not pay it.`); continue; }
         billing.issueInvoice(ctx, id, { version: draft.version });
         const issued = get(ctx.db, 'SELECT * FROM invoices WHERE id = ?', id);
         try {
@@ -205,12 +245,11 @@ async function dailyRound(ctx, { mailer, renderPdf, portal, env = {}, fetchImpl 
   result.cleaned = retentionCleanUp(ctx);
 
   insert(ctx.db, 'automation_runs', { ran_at: iso(ctx), day, result: JSON.stringify(result) });
-  const alertTo = env.CRM_NOTIFY_TO;
-  const happened = result.renewed + result.invoices_drafted + result.invoices_sent + result.reminders + result.suspension_notices;
-  if (mailer && isEmail(alertTo || '') && (happened || result.needs_you.length)) {
-    const lines = [`Terms renewed automatically: ${result.renewed}`, `Invoices drafted: ${result.invoices_drafted}`, `Invoices issued and emailed: ${result.invoices_sent}`, `Payment reminders: ${result.reminders}`,
+  const happened = result.renewed + result.renewals_announced + result.invoices_drafted + result.invoices_sent + result.reminders + result.suspension_notices;
+  if (happened || result.needs_you.length) {
+    const lines = [`Terms renewed automatically: ${result.renewed}`, `Renewals announced to customers: ${result.renewals_announced}`, `Invoices drafted: ${result.invoices_drafted}`, `Invoices issued and emailed: ${result.invoices_sent}`, `Payment reminders: ${result.reminders}`,
       `Notices before suspension: ${result.suspension_notices}`, `Customer systems counted: ${result.usage_checked}`, `Subscription reports for AI connections: ${result.subscriptions_reported}`, ...(result.needs_you.length ? ['', 'Needs you:', ...result.needs_you.map(item => `- ${item}`)] : [])];
-    await Promise.resolve(mailer({ to: alertTo, subject: `JAKH CRM daily round, ${day}`, text: lines.join('\n'), fromName: 'JAKH CRM' })).catch(() => {});
+    await alertOwner(mailer, env, { subject: `JAKH CRM daily round, ${day}`, text: lines.join('\n') });
   }
   return result;
 }

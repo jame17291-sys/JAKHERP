@@ -4,6 +4,9 @@
 // Shared by the server and the browser. tests/pricing.test.mjs fails if this table or
 // packQuote ever disagrees with the website's.
 export const PACK_CURRENCY = 'USD';
+// Customers can be charged in dirhams: the same packs at the fixed rate of 3.6725 to the dollar, so the
+// $12 user is AED 44.07. The website shows US dollars.
+export const PACK_RATES = Object.freeze({ USD: 1, AED: 3.6725 });
 export const LIST_RATE_USD = 12;
 export const PACK_MAX_USERS = 250;
 
@@ -35,21 +38,25 @@ export function packQuote(users) {
  * customer pays for and may use, so 22 users (cheaper as the 25-user Team pack) are 25 users at $10.
  * { contact: true } above 250 users (priced on request), null for no valid number of users.
  */
-export function packTerms(users) {
+export function packTerms(users, currency = PACK_CURRENCY) {
   const quote = packQuote(users);
   if (!quote || quote.contact) return quote;
   const { pack, total } = quote;
   const seats = pack.price === null ? users : Math.max(users, pack.users);
   if (seats * pack.rate !== total) return null;   // never a figure other than the website's
-  return { pack, users: seats, price_cents: pack.rate * 100, monthly_cents: total * 100 };
+  if (!Object.hasOwn(PACK_RATES, currency)) return null;
+  const price = Math.round(pack.rate * 100 * PACK_RATES[currency]);
+  return { pack, users: seats, price_cents: price, monthly_cents: seats * price };
 }
 
-/** The pack a saved price is, or null: USD, and exactly that pack's users and rate. Older prices are not packs. */
+/** The pack a saved price is, or null: in its currency, exactly that pack's users and rate. Older prices are not packs. */
 export function packOf(users, priceCents, currency) {
-  if (currency !== PACK_CURRENCY) return null;
-  const terms = packTerms(users);
+  const terms = packTerms(users, currency);
   return terms && !terms.contact && terms.users === users && terms.price_cents === priceCents ? terms.pack : null;
 }
+
+/** The list price per user without a number of users yet, in the currency's minor units; null for another currency. */
+export const listRate = currency => (Object.hasOwn(PACK_RATES, currency) ? Math.round(LIST_RATE_USD * 100 * PACK_RATES[currency]) : null);
 
 /** "Team pack" / "باقة الفريق", as on the website. */
 export function packName(pack, language = 'en') {

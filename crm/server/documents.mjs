@@ -137,7 +137,7 @@ function party(labelText, company, contact, words, language) {
 }
 
 function bankBox(head, words, reference) {
-  if (!head.bank_iban && !head.bank_name) return '';
+  if (!head.bank_iban) return '';   // a bank name alone is not enough to pay
   const rows = [[words.bank, head.bank_name], [words.accountName, head.bank_account_name], [words.iban, head.bank_iban], [words.swift, head.bank_swift], [words.reference, reference]];
   return html`<section class="box"><p class="label">${words.payTo}</p><dl class="meta">${rows.filter(([, value]) => value)
     .map(([term, value]) => html`<dt>${term}</dt><dd dir="ltr">${value}</dd>`)}</dl></section>`;
@@ -258,16 +258,16 @@ export function receiptDocument(d, { fonts = 'url' } = {}) {
 // ---- Statement of account -------------------------------------------------------------
 
 export function statementDocument(d, { fonts = 'url' } = {}) {
-  const { head, company, rows, currency, language, today } = d;
+  const { head, company, language, today } = d;
   const words = WORDS[language] || WORDS.en;
   const body = html`
     ${letterhead(head, words, words.statement, [[words.date, docDate(today, words)]])}
     <div class="parties">${party(words.to, company, null, words, language)}</div>
-    <table class="lines"><thead><tr><th>${words.date}</th><th>${words.type}</th><th>${words.number}</th><th class="num">${words.debit}</th><th class="num">${words.credit}</th><th class="num">${words.closing}</th></tr></thead>
+    ${d.sections.map(({ currency, rows }) => html`${d.sections.length > 1 ? html`<p class="label">${currency}</p>` : ''}<table class="lines"><thead><tr><th>${words.date}</th><th>${words.type}</th><th>${words.number}</th><th class="num">${words.debit}</th><th class="num">${words.credit}</th><th class="num">${words.closing}</th></tr></thead>
       <tbody>${rows.map(row => html`<tr><td class="nowrap">${docDate(row.date, words)}</td><td>${words.types[row.type]}</td><td dir="ltr">${row.number}</td>
         <td class="num">${row.debit_cents ? amount(row.debit_cents, currency) : ''}</td><td class="num">${row.credit_cents ? amount(row.credit_cents, currency) : ''}</td>
         <td class="num">${amount(row.balance_cents, currency)}</td></tr>`)}</tbody></table>
-    <section class="totals"><div class="grand"><span>${words.balance}</span>${amount(rows.length ? rows[rows.length - 1].balance_cents : 0, currency)}</div></section>
+    <section class="totals"><div class="grand"><span>${words.balance}</span>${amount(rows.length ? rows[rows.length - 1].balance_cents : 0, currency)}</div></section>`)}
     ${bankBox(head, words, '')}
     ${footer(head)}`;
   return page({ language, title: `${words.statement} · ${company.name}`, body, fonts });

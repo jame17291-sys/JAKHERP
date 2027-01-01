@@ -3,7 +3,7 @@ import {
   addDays, ago, api, centsToInput, confirmDialog, dayChip, dayState, fmtDate, fmtDateTime, fmtLongToday, html, icon, inputToCents, isoToUaeInput,
   money, openForm, plural, raw, replyChip, session, toast, todayUae, uaeInputToIso, workday,
 } from './ui.js';
-import { LIST_RATE_USD, PACK_CURRENCY, PACK_MAX_USERS, USER_PACKS, packName, packOf, packTerms } from './pricing.js';
+import { PACK_CURRENCY, PACK_MAX_USERS, PACK_RATES, USER_PACKS, listRate, packName, packOf, packTerms } from './pricing.js';
 
 const state = { user: null, meta: null, settings: null, version: '', services: {}, team: [] };
 const isAdmin = () => state.user?.role === 'admin';
@@ -21,16 +21,20 @@ const choices = group => Object.entries(state.meta[group]);
 // ---- Software prices: the website's user packs (pricing.js) -----------------------------------------
 // New deals, customers and quotation lines take the pack price for their users. Saved records keep
 // their price; their forms say what the pack would be.
-const packSummary = () => USER_PACKS.map(pack => (pack.price === null ? `${pack.name[0]} ${usd(pack.rate * 100)} per user`
-  : `${pack.name[0]} ${pack.users} users for ${usd(pack.price * 100)}, then ${usd(pack.rate * 100)} per user`)).join(' · ');
+const packSummary = currency => {
+  const price = dollars => money(Math.round(dollars * 100 * PACK_RATES[currency]), currency, { exact: currency !== PACK_CURRENCY });
+  return USER_PACKS.map(pack => (pack.price === null ? `${pack.name[0]} ${price(pack.rate)} per user`
+    : `${pack.name[0]} from ${pack.users} users, ${price(pack.rate)} per user`)).join(' · ');
+};
 function packHint(users, currency, priceCents, auto) {
-  if (currency !== PACK_CURRENCY) return 'User packs are priced in US dollars. Enter the agreed price per user.';
-  const terms = packTerms(users);
-  if (!terms) return `Without users: the list price, ${usd(LIST_RATE_USD * 100)} per user. Packs a month: ${packSummary()}.`;
+  if (!Object.hasOwn(PACK_RATES, currency)) return 'User packs are priced in US dollars and dirhams. Enter the agreed price per user.';
+  const price = cents => money(cents, currency, { exact: currency !== PACK_CURRENCY });
+  const terms = packTerms(users, currency);
+  if (!terms) return `Without users: the list price, ${price(listRate(currency))} per user. Packs a month: ${packSummary(currency)}.`;
   if (terms.contact) return `More than ${PACK_MAX_USERS} users is priced on request. Enter the agreed price per user.`;
   const bigger = terms.users > users ? ` ${users} users cost less as this pack of ${terms.users}${auto ? ', so its users are filled in' : ''}.` : '';
   const saved = !auto && !(terms.users === users && terms.price_cents === priceCents) ? ' The saved price stays unless you change it.' : '';
-  return `${packName(terms.pack)}: ${terms.users} users at ${usd(terms.price_cents)} per user, ${usd(terms.monthly_cents)} a month.${bigger}${saved}`;
+  return `${packName(terms.pack)}: ${terms.users} users at ${price(terms.price_cents)} per user, ${price(terms.monthly_cents)} a month.${bigger}${saved}`;
 }
 const priceField = ({ name = 'price_cents', label = 'Price per user per month', users = null, currency = PACK_CURRENCY, price = null, auto = false, required = true } = {}) =>
   ({ name, label, type: 'money', required, help: packHint(users, currency, price, auto) });
@@ -43,11 +47,11 @@ function packPricing(name, data, form, { auto, users = 'users', price = 'price_c
   const count = data[users] ?? null;
   const code = data[currency] || state.settings.default_currency;
   if (auto && !field.dataset.touched && name !== price) {
-    const terms = code === PACK_CURRENCY ? packTerms(count) : null;
+    const terms = packTerms(count, code);
     if (terms && !terms.contact) {
       form.elements[users].value = terms.users;
       field.value = centsToInput(terms.price_cents);
-    } else field.value = code === PACK_CURRENCY && count === null ? centsToInput(LIST_RATE_USD * 100) : '';
+    } else field.value = count === null ? centsToInput(listRate(code)) : '';
   }
   const help = form.querySelector(`[data-field="${price}"] .help`);
   if (help) help.textContent = packHint(count, code, data[price] ?? null, auto);
@@ -55,10 +59,10 @@ function packPricing(name, data, form, { auto, users = 'users', price = 'price_c
 /** Changing users keeps the saved price per user; the hint says what the pack would be. */
 function usersHint(sub, users) {
   const keep = `The price stays ${money(sub.price_cents, sub.currency, { exact: true })} per user unless you change it with Edit.`;
-  const terms = sub.currency === PACK_CURRENCY ? packTerms(users) : null;
+  const terms = packTerms(users, sub.currency);
   if (!terms) return keep;
   if (terms.contact) return `${keep} More than ${PACK_MAX_USERS} users is priced on request.`;
-  return `${keep} The user pack for ${users}: ${packName(terms.pack)}, ${terms.users} users at ${usd(terms.price_cents)} per user (${usd(terms.monthly_cents)} a month).`;
+  return `${keep} The user pack for ${users}: ${packName(terms.pack)}, ${terms.users} users at ${money(terms.price_cents, sub.currency, { exact: true })} per user (${money(terms.monthly_cents, sub.currency)} a month).`;
 }
 const packLabel = (users, priceCents, currency) => {
   const pack = packOf(users, priceCents, currency);
@@ -525,7 +529,7 @@ async function convertEnquiry() {
       company_id: match?.id || '', company_name: e.company || '', company_size: e.company_size, contact_name: e.name, contact_email: e.email,
       contact_phone: e.phone, contact_role: e.role, deal_title: `${e.company || e.name} — JAKH ERP`, deal_stage: demo ? 'demo' : 'qualified',
       deal_next_step: demo ? 'Confirm the 45-minute demo time' : 'Reply and qualify: users, current system, timeline', deal_next_step_date: workday(1),
-      deal_owner_id: state.user.id, deal_price_cents: state.settings.default_currency === PACK_CURRENCY ? LIST_RATE_USD * 100 : null,
+      deal_owner_id: state.user.id, deal_price_cents: listRate(state.settings.default_currency),
     },
     fields: [
       { section: 'Company', name: 'company_id', label: 'Company', type: 'select', numeric: true, blank: 'Create a new company', options: companies.map(item => [item.id, item.name]), wide: true },
@@ -1427,8 +1431,8 @@ function lineForm(d, line = null) {
         form.elements.frequency.value = template.frequency;
       }
       // A new subscription line is priced as the website's user pack for its quantity (users).
-      if (line || data.template !== 'subscription' || !['template', 'quantity'].includes(name) || form.elements.unit_cents.dataset.touched || d.quote.currency !== PACK_CURRENCY) return;
-      const terms = packTerms(data.quantity);
+      if (line || data.template !== 'subscription' || !['template', 'quantity'].includes(name) || form.elements.unit_cents.dataset.touched) return;
+      const terms = packTerms(data.quantity, d.quote.currency);
       const text = state.meta.lineTemplates.subscription[d.quote.language] || state.meta.lineTemplates.subscription.en;
       const pack = terms && !terms.contact ? terms : null;
       if (pack) form.elements.quantity.value = pack.users;
@@ -1803,7 +1807,7 @@ async function viewSettings() {
           <tbody>${USER_PACKS.map(pack => html`<tr><td>${packName(pack)}</td><td class="num">${pack.price === null ? `Up to ${pack.users}` : pack.users}</td>
             <td class="num">${pack.price === null ? '' : usd(pack.price * 100)}</td><td class="num">${usd(pack.rate * 100)}</td></tr>`)}</tbody></table></div>
         <p class="help">Every app is in every pack. Extra users cost the pack's per-user rate, and the cheaper pack total applies. More than ${PACK_MAX_USERS} users is priced on request: enter the agreed price.
-          Google Cloud hosting is separate and paid to Google. New deals, quotations and customers start from the pack for their users; existing ones keep their saved prices. Packs are in US dollars and change only with the website's offer.</p></div>
+          Google Cloud hosting is separate and paid to Google. New deals, quotations and customers start from the pack for their users; existing ones keep their saved prices. Packs follow the website's US dollar prices; in dirhams they are the same prices at 3.6725 to the dollar.</p></div>
       <div class="wide"><button class="button button-primary" type="submit">Save defaults</button></div>
     </form>
     <form class="card form-grid quote-settings" data-form="quote-settings">
@@ -1928,7 +1932,7 @@ async function newDeal(companyId = null) {
   const { companies } = await api('GET', '/api/options');
   openForm({
     title: 'New deal',
-    values: { company_id: companyId, stage: 'new', source: 'outbound', owner_id: state.user.id, price_cents: state.settings.default_currency === PACK_CURRENCY ? LIST_RATE_USD * 100 : null, currency: state.settings.default_currency, next_step_date: workday(1),
+    values: { company_id: companyId, stage: 'new', source: 'outbound', owner_id: state.user.id, price_cents: listRate(state.settings.default_currency), currency: state.settings.default_currency, next_step_date: workday(1),
       title: companyId ? `${companies.find(item => item.id === companyId)?.name} — JAKH ERP` : '' },
     fields: [
       { name: 'company_id', label: 'Company', type: 'select', numeric: true, blank: 'Create a new company', options: companies.map(item => [item.id, item.name]), wide: true },

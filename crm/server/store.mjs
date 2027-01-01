@@ -5,16 +5,17 @@ import {
   ACTIVITY_KINDS, BILLED_SUBSCRIPTION_STATUSES, BILLING_CYCLES, COMPANY_SIZES, CURRENCIES, CYCLE_MONTHS,
   EMIRATES, ENQUIRY_KINDS, ENQUIRY_STATUSES, IMPLEMENTATION_STAGES, LANGUAGES, LINE_FREQUENCIES, LINE_TEMPLATES,
   LOGGED_ACTIVITY_KINDS, LOST_REASONS, OPEN_ENQUIRY_STATUSES, OPEN_QUOTE_STATUSES, OPEN_STAGES, QUOTE_INTRO, QUOTE_STATUSES, ROLES,
-  SEGMENTS, SOURCE_BY_KIND, SOURCES, STAGE_IDS, SUBSCRIPTION_STATUSES, VAT_TREATMENTS, AUTO_INVOICE, SCOPE_SECTIONS, addDays, monthlyCents, quoteTotals, replyDueAt,
+  SEGMENTS, SOURCE_BY_KIND, SOURCES, STAGE_IDS, SUBSCRIPTION_STATUSES, VAT_TREATMENTS, AUTO_INVOICE, CONTRACT_BASES, SCOPE_SECTIONS, addDays, monthlyCents, quoteTotals, replyDueAt,
   toUsdCents,
 } from './domain.mjs';
 import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
 import { activities, businessSettings, defaults, iso, like, log, need, nextNumber, query, today, withPackPrice } from './common.mjs';
-import { PACK_CURRENCY, USER_PACKS, packName, packOf, packTerms } from '../public/pricing.js';
-import { defaultTaxBp, letterhead, receivables } from './billing.mjs';
+import { USER_PACKS, packName, packOf, packTerms } from '../public/pricing.js';
+import { accountBalances, defaultTaxBp, letterhead, receivables } from './billing.mjs';
+import { customerDocuments, maintenance, milestones, serviceNotes } from './service.mjs';
 import { lifecycle, renewalsAndUsage } from './lifecycle.mjs';
 import { syncMrr } from './mrr.mjs';
-import { AGREEMENT_KEY, AGREEMENT_TITLE, AGREEMENT_V1, fill } from './legal.mjs';
+import { AGREEMENT_KEY, AGREEMENT_TITLE, AGREEMENT_V1, fill, orderTerms } from './legal.mjs';
 
 export { businessSettings };
 
@@ -72,6 +73,7 @@ const SUBSCRIPTION = {
   implementation_stage: ['Implementation', r.choice(IMPLEMENTATION_STAGES, { required: true })],
   go_live_target: ['Go-live target', r.date()],
   system_address: ['System address', r.host()],
+  amc_hours: ['Maintenance hours a year', r.integer(0, 2000)],
   next_step: ['Next step', r.text(2000)],
   next_step_date: ['Next step date', r.date()],
   notes: ['Notes', r.text(20000)],
@@ -110,6 +112,13 @@ const SETTINGS = {
   booking_url: ['Booking page', r.httpsUrl()],
   spam_retention_days: ['Delete spam after (days)', r.integer(7, 3650, { required: true })],
   demo_access_days: ['Demo access for (days)', r.integer(1, 14, { required: true })],
+  support_phone: ['Phone for urgent requests', r.phone()],
+  support_hours_en: ['Support hours (English)', r.text(500)],
+  support_hours_ar: ['Support hours (Arabic)', r.text(500)],
+  support_times_en: ['Answer times (English)', r.text(1000)],
+  support_times_ar: ['Answer times (Arabic)', r.text(1000)],
+  named_contacts: ['Support contacts per customer', r.integer(1, 50, { required: true })],
+  contract_basis: ['Contract of an order', r.choice(CONTRACT_BASES, { required: true })],
 };
 const QUOTE = {
   contact_id: ['Contact', r.id()],
@@ -268,7 +277,7 @@ export function getCompany(ctx, id) {
   const company = need(get(ctx.db, 'SELECT * FROM companies WHERE id = ?', id), 'company');
   return {
     company,
-    contacts: all(ctx.db, `SELECT contacts.*, portal_users.active AS portal_active, portal_users.last_login_at AS portal_last_login, portal_users.invited_at AS portal_invited_at
+    contacts: all(ctx.db, `SELECT contacts.*, portal_users.active AS portal_active, portal_users.role AS portal_role, portal_users.main_contact AS portal_main, portal_users.named_contact AS portal_named, portal_users.totp_enabled AS portal_two_step, portal_users.last_login_at AS portal_last_login, portal_users.invited_at AS portal_invited_at
       FROM contacts LEFT JOIN portal_users ON portal_users.contact_id = contacts.id WHERE contacts.company_id = ? ORDER BY contacts.name COLLATE NOCASE`, id),
     deals: all(ctx.db, 'SELECT id, title, stage, users, price_cents, currency, next_step, next_step_date, expected_close, closed_at, updated_at FROM deals WHERE company_id = ? ORDER BY updated_at DESC', id)
       .map(deal => ({ ...deal, monthly_cents: monthlyCents(deal.users, deal.price_cents) })),
@@ -278,6 +287,8 @@ export function getCompany(ctx, id) {
     payments: all(ctx.db, 'SELECT id, number, date, amount_cents, currency, method FROM payments WHERE company_id = ? ORDER BY date DESC, id DESC', id),
     enquiries: all(ctx.db, `SELECT id, kind, status, received_at, name FROM enquiries WHERE contact_id IN (SELECT id FROM contacts WHERE company_id = ?)
       OR deal_id IN (SELECT id FROM deals WHERE company_id = ?) ORDER BY received_at DESC`, id, id),
+    shared: customerDocuments(ctx, id),
+    balances: accountBalances(ctx, id),
     activities: activities(ctx, 'company_id', id),
   };
 }
@@ -528,6 +539,9 @@ export function getSubscription(ctx, id) {
     deal: subscription.deal_id ? get(ctx.db, 'SELECT id, title, closed_at FROM deals WHERE id = ?', subscription.deal_id) : null,
     invoices: all(ctx.db, 'SELECT * FROM invoices WHERE subscription_id = ? ORDER BY issue_date DESC, id DESC', id),
     lifecycle: lifecycle(ctx, subscription),
+    milestones: milestones(ctx, id),
+    maintenance: maintenance(ctx, subscription),
+    notes: serviceNotes(ctx, id),
     activities: activities(ctx, 'subscription_id', id),
   };
 }
@@ -625,7 +639,9 @@ export function getQuote(ctx, id) {
     letterhead: publicSettings(ctx),
     head: letterhead(ctx.db),
     scope: quote.scope ? JSON.parse(quote.scope) : null,
-    terms: fill(quote.terms, termValues(ctx, quote.agreement_version || currentAgreement(ctx)?.version)),
+    // Once sent, the terms are the text the customer was sent: a later setting never changes them.
+    terms: quote.sent_terms ?? (quote.agreement_version ? fill(quote.terms, termValues(ctx, quote.agreement_version)) : quoteTerms(ctx, quote)),
+    order_agreement: quote.status === 'draft' ? orderAgreement(ctx)?.version ?? null : quote.agreement_version,
     invoices: all(ctx.db, 'SELECT id, number, kind, status, amount_cents, currency FROM invoices WHERE quote_id = ? ORDER BY id', id),
     emails: all(ctx.db, "SELECT id, to_address, subject, status, created_at FROM emails WHERE kind = 'quote' AND record_id = ? ORDER BY id DESC", id),
     agreement: currentAgreement(ctx),
@@ -658,7 +674,7 @@ export function createQuote(ctx, input) {
       intro: QUOTE_INTRO[language], terms: settings[`quote_terms_${language}`] || null, created_at: iso(ctx), updated_at: iso(ctx), version: 1,
     });
     // The deal's users and price as they are; without a deal, one user at the website's pack price.
-    const single = currency === PACK_CURRENCY ? packTerms(1) : null;
+    const single = packTerms(1, currency);
     const lines = [{ template: 'subscription', quantity: deal ? deal.users || 1 : 1, unit_cents: deal ? deal.price_cents : single?.price_cents ?? 0 }];
     if (deal?.implementation_cents) lines.push({ template: 'implementation', quantity: 1, unit_cents: deal.implementation_cents });
     lines.forEach((line, index) => insert(ctx.db, 'quote_lines', {
@@ -764,7 +780,8 @@ export function setQuoteStatus(ctx, id, input) {
     const lines = quoteLines(ctx, id);
     if (status === 'sent' && !lines.length) throw new HttpError(400, 'Add at least one line before sending.');
     const changes = { status };
-    if (status === 'sent' && quote.status === 'draft') Object.assign(changes, { sent_at: iso(ctx), agreement_version: currentAgreement(ctx)?.version ?? null });
+    if (status === 'sent' && quote.status === 'draft') Object.assign(changes, { sent_at: iso(ctx), agreement_version: orderAgreement(ctx)?.version ?? null, sent_terms: quoteTerms(ctx, quote) });
+    if (status === 'draft') Object.assign(changes, { agreement_version: null, sent_terms: null });
     if (['accepted', 'declined'].includes(status)) changes.decided_at = iso(ctx);
     if (status === 'sent' && quote.status !== 'draft') changes.decided_at = null;
     update(ctx.db, 'quotes', id, version, changes, iso(ctx));
@@ -786,7 +803,7 @@ export function duplicateQuote(ctx, id) {
     const settings = businessSettings(ctx.db);
     const { id: _id, number: _number, status: _status, sent_at: _sent, decided_at: _decided, created_at: _created, updated_at: _updated, version: _version,
       agreement_version: _agreement, accepted_name: _name, accepted_title: _title, accepted_ip: _ip, accepted_sha256: _sha, accepted_signature: _signature,
-      accepted_user_agent: _agent, decline_reason: _reason, ...copy } = quote;
+      accepted_user_agent: _agent, decline_reason: _reason, sent_terms: _terms, ...copy } = quote;
     const newId = insert(ctx.db, 'quotes', { ...copy, number: nextQuoteNumber(ctx), status: 'draft', issue_date: today(ctx),
       valid_until: addDays(today(ctx), Number(settings.quote_validity_days) || 30), created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
     for (const line of quoteLines(ctx, id)) {
@@ -953,6 +970,9 @@ export function publicSettings(ctx) {
     reminders_enabled: values.reminders_enabled !== '0',
     inbound_address: values.inbound_address, meeting_link: values.meeting_link, demo_minutes: Number(values.demo_minutes) || 45, booking_url: values.booking_url,
     inbound_configured: /^[0-9a-f]{64}$/.test(values.inbound_key_sha256 || ''), spam_retention_days: Number(values.spam_retention_days) || 90,
+    support_phone: values.support_phone, support_hours_en: values.support_hours_en, support_hours_ar: values.support_hours_ar,
+    support_times_en: values.support_times_en, support_times_ar: values.support_times_ar, named_contacts: Number(values.named_contacts) || 3, contract_basis: values.contract_basis,
+    agreement_published: Boolean(get(ctx.db, "SELECT id FROM legal_documents WHERE key = ? AND status = 'published'", AGREEMENT_KEY)),
     demo_access_days: Number(values.demo_access_days) || 3, demo_access_configured: Boolean(values.demo_access_key),
     last_inbound_at: get(ctx.db, 'SELECT max(received_at) AS at FROM inbound_emails').at,
     intake_configured: /^[0-9a-f]{64}$/.test(values.intake_key_sha256 || ''),
@@ -971,6 +991,19 @@ function ensureAgreement(ctx) {
   if (get(ctx.db, 'SELECT id FROM legal_documents WHERE key = ?', AGREEMENT_KEY)) return null;
   insert(ctx.db, 'legal_documents', { key: AGREEMENT_KEY, version: 1, title: AGREEMENT_TITLE, body: AGREEMENT_V1, status: 'draft', created_at: iso(ctx), updated_at: iso(ctx) });
   return get(ctx.db, 'SELECT * FROM legal_documents WHERE key = ? AND version = 1', AGREEMENT_KEY);
+}
+
+/** The agreement an order refers to: only a published one, and only while orders belong to it (Settings → Agreement). */
+export function orderAgreement(ctx) {
+  if (businessSettings(ctx.db).contract_basis !== 'agreement') return null;
+  return get(ctx.db, "SELECT * FROM legal_documents WHERE key = ? AND status = 'published' ORDER BY version DESC LIMIT 1", AGREEMENT_KEY) || null;
+}
+
+/** A quotation's terms as the customer reads them: without an agreement nobody published, or under the signed proposal. */
+function quoteTerms(ctx, quote) {
+  const agreement = orderAgreement(ctx);
+  const text = orderTerms(quote.terms, { agreement, proposal: businessSettings(ctx.db).contract_basis === 'proposal', language: quote.language });
+  return fill(text, termValues(ctx, agreement?.version));
 }
 
 export function termValues(ctx, agreementVersion) {

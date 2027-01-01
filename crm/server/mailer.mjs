@@ -6,9 +6,9 @@ export function createMailer(env, { fetchImpl = fetch, url = 'https://api.brevo.
   const key = env.BREVO_API_KEY;
   const from = env.CRM_MAIL_FROM || env.CRM_NOTIFY_FROM;
   if (!key || key.length < 32 || /[\u0000-\u001f]/.test(key) || !EMAIL.test(from || '')) return null;
-  return async function send({ to, cc = [], replyTo, fromName, subject, text, html, attachments = [] }) {
+  return async function send({ to, cc = [], replyTo, from: sender, fromName, subject, text, html, attachments = [] }) {
     const body = {
-      sender: { email: from, name: fromName || 'JAKH' }, to: [{ email: to }], subject, textContent: text,
+      sender: { email: EMAIL.test(sender || '') ? sender : from, name: fromName || 'JAKH' }, to: [{ email: to }], subject, textContent: text,
       ...(html ? { htmlContent: html } : {}), ...(replyTo ? { replyTo: { email: replyTo } } : {}),
       ...(cc.length ? { cc: cc.map(email => ({ email })) } : {}),
       ...(attachments.length ? { attachment: attachments.map(file => ({ name: file.name, content: file.content.toString('base64') })) } : {}),
@@ -23,6 +23,31 @@ export function createMailer(env, { fetchImpl = fetch, url = 'https://api.brevo.
     }
     return true;
   };
+}
+
+/**
+ * Tells JAKH that something happened. CRM_ALERT_FROM (an address on the same verified domain) keeps these
+ * alerts apart from other mail of the usual sender, which a mailbox may have learnt to treat as spam.
+ * If the mail service refuses that sender, the alert goes from the usual one: an alert is never lost to it.
+ */
+export async function alertOwner(mailer, env, { subject, text, fromName = 'JAKH CRM' }) {
+  const to = env.CRM_NOTIFY_TO || '';
+  if (!mailer || !isEmail(to)) return false;
+  const message = { to, subject, text, fromName };
+  const own = isEmail(env.CRM_ALERT_FROM || '') ? env.CRM_ALERT_FROM : null;
+  try {
+    if (own) {
+      try {
+        await mailer({ ...message, from: own });
+        return true;
+      } catch { /* the usual sender below */ }
+    }
+    await mailer(message);
+    return true;
+  } catch {
+    console.warn(JSON.stringify({ event: 'crm_owner_alert_failure' }));
+    return false;
+  }
 }
 
 export const isEmail = value => typeof value === 'string' && value.length <= 254 && EMAIL.test(value);

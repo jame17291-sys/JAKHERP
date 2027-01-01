@@ -93,7 +93,9 @@ describe('customer portal', () => {
     const page = await portal.call('GET', `/portal/quotes/${mine.quote}`);
     assert.match(page.text, /Accept and sign/);
     const csrf = await portal.csrf();
-    assert.equal((await portal.call('POST', `/portal/quotes/${mine.quote}/accept`, { csrf, name: 'Portal Person', title: 'Director' })).status, 303);
+    const unticked = await portal.call('POST', `/portal/quotes/${mine.quote}/accept`, { csrf, name: 'Portal Person', title: 'Director' });
+    assert.equal(unticked.status, 400);
+    assert.match(unticked.text, /The order is not accepted yet\. Tick the box/, 'the customer is told why');
     assert.equal((await crm.request('GET', `/api/quotes/${mine.quote}`)).data.quote.status, 'sent', 'without ticking the box nothing is accepted');
     const signature = 'data:image/png;base64,' + Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(20)]).toString('base64');
     const done = await portal.call('POST', `/portal/quotes/${mine.quote}/accept`, { csrf, name: 'Portal Person', title: 'Director', agree: 'yes', signature });
@@ -106,8 +108,9 @@ describe('customer portal', () => {
     const documentPage = (await crm.request('GET', `/api/documents/quote/${mine.quote}`)).data;
     assert.match(documentPage, /Accepted electronically by Portal Person, Director/);
     assert.match(documentPage, /class="sigimg"/);
-    assert.match(mail.at(-1).subject, /accepted/, 'the owner is told');
-    assert.equal(mail.at(-1).to, 'owner-alerts@example.com');
+    await new Promise(resolve => setTimeout(resolve, 20));
+    assert.ok(mail.some(item => item.to === 'owner-alerts@example.com' && /accepted/.test(item.subject)), 'the owner is told');
+    assert.ok(mail.some(item => item.to === 'portal.person@example.com' && /Your signed order/.test(item.subject)), 'and so is the customer');
   });
 
   test('support: a ticket, a reply by email, internal notes stay internal', async () => {
@@ -189,12 +192,19 @@ describe('customer portal', () => {
     const won = await crm.request('POST', `/api/deals/${mine.deal}/won`, { version: deal.version, users: 12 });
     const csrf = await portal.csrf();
     assert.match((await portal.call('GET', '/portal/subscription')).text, /Give notice not to renew/);
-    await portal.call('POST', `/portal/subscription/${won.data.subscriptionId}/request`, { csrf, kind: 'non_renewal', message: 'Moving to another system.' });
+    const path = `/portal/subscription/${won.data.subscriptionId}/notice`;
+    assert.match((await portal.call('GET', path)).text, /What happens when the subscription ends/);
+    await portal.call('POST', `/portal/subscription/${won.data.subscriptionId}/request`, { csrf, kind: 'non_renewal' });
+    assert.equal((await portal.call('POST', path, { csrf })).status, 400, 'nothing happens without the tick');
+    assert.equal((await crm.request('GET', `/api/customers/${won.data.subscriptionId}`)).data.subscription.non_renewal_at, null);
+    await portal.call('POST', path, { csrf, confirm: 'yes', message: 'Moving to another system.' });
+    await portal.call('POST', path, { csrf, confirm: 'yes' });
+    assert.match((await portal.call('GET', '/portal/subscription')).text, /Notice not to renew was given on .* by Portal Person/);
     const sub = (await crm.request('GET', `/api/customers/${won.data.subscriptionId}`)).data.subscription;
     assert.equal(sub.auto_renew, 0);
     assert.ok(sub.non_renewal_at);
     const { tickets } = (await crm.request('GET', '/api/tickets')).data;
-    assert.ok(tickets.some(item => item.category === 'subscription' && item.subject.startsWith('Notice of non-renewal')));
+    assert.equal(tickets.filter(item => item.category === 'subscription' && item.subject.startsWith('Notice of non-renewal')).length, 1, 'one notice, one ticket');
   });
 
   test('a document emailed to a contact carries a sign-in link to it', async () => {

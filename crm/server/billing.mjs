@@ -225,11 +225,13 @@ export function invoiceFromSubscription(ctx, subscriptionId) {
     const start = sub.billed_until ? addDays(sub.billed_until, 1) : sub.start_date || today(ctx);
     const end = periodEnd(start, months, Number((sub.start_date || start).slice(8, 10)));
     const language = get(ctx.db, 'SELECT language FROM contacts WHERE company_id = ? ORDER BY id LIMIT 1', sub.company_id)?.language || 'en';
-    const pack = packOf(sub.users, sub.price_cents, sub.currency);
+    // A price announced for the renewal applies to the periods after the current term.
+    const price = sub.next_price_cents !== null && sub.term_end && start > sub.term_end ? sub.next_price_cents : sub.price_cents;
+    const pack = packOf(sub.users, price, sub.currency);
     const named = pack ? `${packName(pack, language)}: ` : '';
     const description = language === 'ar' ? `${named}اشتراك JAKH ERP، جميع التطبيقات: ${periodText(start, end, 'ar')}` : `${named}JAKH ERP subscription, all apps: ${periodText(start, end, 'en')}`;
     const id = createDraft(ctx, { kind: 'invoice', companyId: sub.company_id, subscriptionId, header: { language, currency: sub.currency, period_start: start, period_end: end },
-      items: [{ description, quantity: sub.users, unit_cents: sub.price_cents * months }] });
+      items: [{ description, quantity: sub.users, unit_cents: price * months }] });
     log(ctx, 'system', `Invoice drafted for ${periodText(start, end, 'en')}.`, { company_id: sub.company_id, subscription_id: subscriptionId });
     return { id };
   });
@@ -448,20 +450,70 @@ export function deletePayment(ctx, id) {
   });
 }
 
+/** Puts what is left of a payment on the customer's open invoices in its currency, oldest first. */
+export function applyPayment(ctx, id) {
+  return transaction(ctx.db, () => {
+    const payment = need(get(ctx.db, 'SELECT * FROM payments WHERE id = ?', id), 'payment');
+    let left = payment.amount_cents - get(ctx.db, 'SELECT coalesce(sum(amount_cents), 0) AS n FROM payment_allocations WHERE payment_id = ?', id).n;
+    if (left <= 0) throw new HttpError(400, 'All of this payment is already applied to invoices.');
+    const applied = [];
+    for (const invoice of all(ctx.db, "SELECT * FROM invoices WHERE company_id = ? AND kind = 'invoice' AND status = 'sent' AND currency = ? ORDER BY due_date, issue_date, id", payment.company_id, payment.currency)) {
+      const cents = Math.min(left, balanceOf(ctx, invoice).balance_cents);
+      if (!cents) continue;
+      insert(ctx.db, 'payment_allocations', { payment_id: id, invoice_id: invoice.id, amount_cents: cents, created_at: iso(ctx) });
+      refresh(ctx, invoice.id);
+      applied.push(invoice.number);
+      left -= cents;
+      if (!left) break;
+    }
+    if (!applied.length) throw new HttpError(400, `There is no open ${payment.currency} invoice to apply it to.`);
+    log(ctx, 'system', `Payment ${payment.number} applied to ${applied.join(', ')}.`, { company_id: payment.company_id });
+    return { id, applied, left_cents: left };
+  });
+}
+
+/**
+ * What a customer owes, per currency, as on the statement: issued invoices less credit notes and every
+ * payment. held_cents is the part of the payments not applied to an invoice; a negative balance is credit.
+ */
+export function accountBalances(ctx, companyId) {
+  const totals = new Map();
+  const add = (currency, key, cents) => {
+    const row = totals.get(currency) || { currency, balance_cents: 0, held_cents: 0 };
+    row[key] += cents;
+    totals.set(currency, row);
+  };
+  for (const row of all(ctx.db, "SELECT currency, kind, sum(amount_cents) AS n FROM invoices WHERE company_id = ? AND kind IN ('invoice', 'credit_note') AND status IN ('sent', 'paid') GROUP BY currency, kind", companyId)) {
+    add(row.currency, 'balance_cents', row.kind === 'invoice' ? row.n : -row.n);
+  }
+  for (const row of all(ctx.db, `SELECT currency, sum(amount_cents) AS n, sum(amount_cents - (SELECT coalesce(sum(a.amount_cents), 0) FROM payment_allocations a WHERE a.payment_id = payments.id)) AS held
+      FROM payments WHERE company_id = ? GROUP BY currency`, companyId)) {
+    add(row.currency, 'balance_cents', -row.n);
+    add(row.currency, 'held_cents', row.held);
+  }
+  return [...totals.values()].sort((a, b) => a.currency.localeCompare(b.currency));
+}
+
 // ---- Statement of account ---------------------------------------------------------------------
 
 export function statement(ctx, companyId, { currency, language } = {}) {
   const company = need(get(ctx.db, 'SELECT id, name, address, trn, emirate FROM companies WHERE id = ?', companyId), 'company');
   const chosen = currency || get(ctx.db, "SELECT currency FROM invoices WHERE company_id = ? AND status != 'draft' GROUP BY currency ORDER BY count(*) DESC LIMIT 1", companyId)?.currency
     || businessSettings(ctx.db).default_currency;
-  const events = [
-    ...all(ctx.db, "SELECT 'invoice' AS type, number, issue_date AS date, issued_at AS at, amount_cents AS debit_cents, 0 AS credit_cents FROM invoices WHERE company_id = ? AND kind = 'invoice' AND status IN ('sent', 'paid') AND currency = ?", companyId, chosen),
-    ...all(ctx.db, "SELECT 'credit_note' AS type, number, issue_date AS date, issued_at AS at, 0 AS debit_cents, amount_cents AS credit_cents FROM invoices WHERE company_id = ? AND kind = 'credit_note' AND status = 'sent' AND currency = ?", companyId, chosen),
-    ...all(ctx.db, "SELECT 'payment' AS type, number, date, created_at AS at, 0 AS debit_cents, amount_cents AS credit_cents FROM payments WHERE company_id = ? AND currency = ?", companyId, chosen),
-  ].sort((a, b) => a.date.localeCompare(b.date) || String(a.at).localeCompare(String(b.at)));
-  let balance = 0;
-  const rows = events.map(row => ({ ...row, balance_cents: (balance += row.debit_cents - row.credit_cents) }));
-  return { company, rows, currency: chosen, head: letterhead(ctx.db), today: today(ctx),
+  const currencies = currency ? [chosen] : [...new Set([chosen, ...all(ctx.db, `SELECT currency FROM invoices WHERE company_id = ? AND kind IN ('invoice', 'credit_note') AND status IN ('sent', 'paid')
+    UNION SELECT currency FROM payments WHERE company_id = ?`, companyId, companyId).map(row => row.currency)])];
+  const rowsOf = code => {
+    const events = [
+      ...all(ctx.db, "SELECT 'invoice' AS type, number, issue_date AS date, issued_at AS at, amount_cents AS debit_cents, 0 AS credit_cents FROM invoices WHERE company_id = ? AND kind = 'invoice' AND status IN ('sent', 'paid') AND currency = ?", companyId, code),
+      ...all(ctx.db, "SELECT 'credit_note' AS type, number, issue_date AS date, issued_at AS at, 0 AS debit_cents, amount_cents AS credit_cents FROM invoices WHERE company_id = ? AND kind = 'credit_note' AND status = 'sent' AND currency = ?", companyId, code),
+      ...all(ctx.db, "SELECT 'payment' AS type, number, date, created_at AS at, 0 AS debit_cents, amount_cents AS credit_cents FROM payments WHERE company_id = ? AND currency = ?", companyId, code),
+    ].sort((a, b) => a.date.localeCompare(b.date) || String(a.at).localeCompare(String(b.at)));
+    let balance = 0;
+    return events.map(row => ({ ...row, balance_cents: (balance += row.debit_cents - row.credit_cents) }));
+  };
+  // One part per currency: amounts in different currencies are never added together.
+  const sections = currencies.map(code => ({ currency: code, rows: rowsOf(code) }));
+  return { company, rows: sections[0].rows, sections, currency: chosen, head: letterhead(ctx.db), today: today(ctx),
     language: language || get(ctx.db, 'SELECT language FROM contacts WHERE company_id = ? ORDER BY id LIMIT 1', companyId)?.language || 'en',
     contacts: all(ctx.db, 'SELECT id, name, email FROM contacts WHERE company_id = ? ORDER BY name COLLATE NOCASE', companyId) };
 }

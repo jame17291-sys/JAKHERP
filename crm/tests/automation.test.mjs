@@ -42,6 +42,11 @@ describe('the daily round', () => {
     await crm.request('PATCH', '/api/settings', { auto_invoice: 'send' });
     const { invoices } = (await crm.request('GET', '/api/invoices?status=draft')).data;
     await crm.request('DELETE', `/api/invoices/${invoices[0].id}`, {});
+    const unpayable = (await crm.request('POST', '/api/automation/run', {})).data;
+    assert.equal(unpayable.invoices_sent, 0, 'without bank details the customer could not pay it, so it stays a draft');
+    assert.ok(unpayable.needs_you.some(item => /no bank details/.test(item)));
+    await crm.request('DELETE', `/api/invoices/${(await crm.request('GET', '/api/invoices?status=draft')).data.invoices[0].id}`, {});
+    await crm.request('PATCH', '/api/settings', { bank_name: 'Synthetic Bank', bank_iban: 'AE00 SYNTHETIC' });
     const result = (await crm.request('POST', '/api/automation/run', {})).data;
     assert.equal(result.invoices_sent, 1);
     const sent = mail.find(item => item.to === 'accounts@round.example');
@@ -66,7 +71,7 @@ describe('the daily round', () => {
     assert.equal((await run('2026-12-24')).reminders, 1, '15 days late');
     const notice = await run('2027-01-09');
     assert.equal(notice.suspension_notices, 1);
-    assert.ok(mail.some(item => /notice before suspension/.test(item.subject) && /section 5\.3/.test(item.text)));
+    assert.ok(mail.some(item => /notice before suspension/.test(item.subject) && /our written notice/.test(item.text) && !/section 5\.3/.test(item.text)), 'no clause of an agreement nobody published');
     assert.ok((await crm.request('GET', `/api/customers/${subId}`)).data.subscription.suspension_notice_at);
     const later = await run('2027-01-19');
     assert.ok(later.needs_you.some(item => /Decide whether to suspend/.test(item)));

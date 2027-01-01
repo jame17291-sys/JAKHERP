@@ -109,9 +109,9 @@ describe('new records start from the pack; saved prices stay', () => {
     row = await dealRecord((await deal({ company: { name: 'Pack Negotiated LLC' }, title: 'Negotiated', users: 22, price_cents: 900 })).data.id);
     assert.deepEqual([row.users, row.price_cents], [22, 900], 'a given price and users are kept as they are');
 
-    const dirham = await deal({ company: { name: 'Pack Dirham LLC' }, title: 'In dirhams', users: 10, currency: 'AED' });
-    assert.equal(dirham.status, 400);
-    assert.match(dirham.data.message, /US dollars/);
+    row = await dealRecord((await deal({ company: { name: 'Pack Dirham LLC' }, title: 'In dirhams', users: 10, currency: 'AED' })).data.id);
+    assert.deepEqual([row.users, row.price_cents, row.currency], [10, 4407, 'AED'], 'the same pack in dirhams, at 3.6725 to the dollar');
+    assert.equal(ops.packOf(25, 3673, 'AED'), ops.USER_PACKS[1], 'and it is still recognised as that pack');
   });
 
   test('a converted enquiry and a new customer take the pack too', async () => {

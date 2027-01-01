@@ -30,6 +30,7 @@ function records(db, email) {
       JOIN tickets ON tickets.id = ticket_messages.ticket_id WHERE ticket_messages.portal_user_id IN (${inList(portalIds)}) ORDER BY ticket_messages.id`, ...portalIds),
     emails_sent_to_them: all(db, 'SELECT id, kind, subject, body, status, created_at FROM emails WHERE to_address = ? COLLATE NOCASE ORDER BY id', email),
     emails_from_them: all(db, 'SELECT id, subject, outcome, received_at FROM inbound_emails WHERE from_address = ? COLLATE NOCASE ORDER BY id', email),
+    portal_history: all(db, `SELECT id, kind, detail, created_at FROM portal_events WHERE portal_user_id IN (${inList(portalIds)}) ORDER BY id`, ...portalIds),
     demo_accounts: all(db, 'SELECT id, name, status, granted_at, expires_at, last_login_at FROM demo_access WHERE email = ? COLLATE NOCASE', email),
   };
 }
@@ -63,7 +64,10 @@ export function erasePerson(ctx, { email, confirm }) {
     for (const row of found.portal_accounts) {
       run(ctx.db, 'DELETE FROM portal_sessions WHERE portal_user_id = ?', row.id);
       run(ctx.db, 'DELETE FROM portal_tokens WHERE portal_user_id = ?', row.id);
-      run(ctx.db, 'UPDATE portal_users SET email = ?, name = ?, active = 0 WHERE id = ?', `erased-${row.id}@erased.invalid`, ERASED, row.id);
+      run(ctx.db, `UPDATE portal_users SET email = ?, name = ?, active = 0, main_contact = 0, named_contact = 0, all_tickets = 0, totp_enabled = 0, totp_secret = NULL, totp_last_step = NULL,
+        recovery_hashes = NULL WHERE id = ?`, `erased-${row.id}@erased.invalid`, ERASED, row.id);
+      run(ctx.db, 'UPDATE portal_events SET actor = ? WHERE portal_user_id = ?', ERASED, row.id);
+      for (const event of all(ctx.db, 'SELECT id, detail FROM portal_events WHERE company_id = ? AND detail IS NOT NULL', row.company_id)) run(ctx.db, 'UPDATE portal_events SET detail = ? WHERE id = ?', scrub(event.detail), event.id);
       run(ctx.db, 'UPDATE ticket_messages SET body = ? WHERE portal_user_id = ?', ERASED, row.id);
     }
     for (const row of found.contacts) {
@@ -72,6 +76,7 @@ export function erasePerson(ctx, { email, confirm }) {
     }
     for (const activity of all(ctx.db, 'SELECT id, body FROM activities WHERE body LIKE ?', `%${address}%`)) run(ctx.db, 'UPDATE activities SET body = ? WHERE id = ?', scrub(activity.body), activity.id);
     run(ctx.db, 'UPDATE emails SET to_address = ?, body = ? WHERE to_address = ? COLLATE NOCASE', 'erased@erased.invalid', ERASED, address);
+    for (const mail of all(ctx.db, 'SELECT id, subject, body FROM emails WHERE body LIKE ?', `%${address}%`)) run(ctx.db, 'UPDATE emails SET subject = ?, body = ? WHERE id = ?', scrub(mail.subject), scrub(mail.body), mail.id);
     run(ctx.db, 'UPDATE inbound_emails SET from_address = ?, subject = ? WHERE from_address = ? COLLATE NOCASE', 'erased@erased.invalid', ERASED, address);
     // The demo ERP removes the account itself 30 days after it ends; the record here goes now.
     run(ctx.db, 'DELETE FROM demo_access WHERE email = ? COLLATE NOCASE', address);

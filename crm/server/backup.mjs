@@ -8,13 +8,14 @@ export const FORMAT = 'jakh-crm-backup';
 // Parents before children, so foreign keys hold during a restore.
 export const TABLES = ['companies', 'contacts', 'deals', 'enquiries', 'quotes', 'quote_lines', 'subscriptions', 'invoices', 'invoice_lines', 'payments',
   'payment_allocations', 'legal_documents', 'emails', 'portal_users', 'tickets', 'ticket_messages', 'files', 'ticket_files', 'library_documents', 'library_files', 'subscription_tasks', 'usage_records',
-  'inbound_emails', 'mrr_events', 'announcements', 'stripe_events', 'privacy_log', 'demo_access', 'activities'];
+  'inbound_emails', 'mrr_events', 'milestones', 'service_hours', 'service_notes', 'customer_documents', 'portal_guides', 'portal_events', 'announcements', 'stripe_events', 'privacy_log', 'demo_access', 'activities'];
 const PRIVATE_SETTINGS = new Set(['intake_key_sha256', 'inbound_key_sha256', 'demo_access_key']);
 
 export function exportAll(db, now) {
   // File contents stay in the database copy; the JSON lists them without their bytes.
   const tables = Object.fromEntries(TABLES.map(table => [table, all(db, table === 'files' ? 'SELECT id, name, type, size, sha256, created_at FROM files ORDER BY id' : `SELECT * FROM ${table} ORDER BY id`)
-    .map(row => (table === 'subscriptions' ? { ...row, usage_key: null } : row))]));   // usage keys are made again after a restore
+    .map(row => (table === 'subscriptions' ? { ...row, usage_key: null }   // usage keys are made again after a restore
+      : table === 'portal_users' ? { ...row, totp_secret: null, totp_enabled: 0, totp_last_step: null, recovery_hashes: null } : row))]));   // and so is a customer's second sign-in step
   return {
     format: FORMAT, schema: SCHEMA_VERSION, exported_at: new Date(now).toISOString(),
     users: all(db, 'SELECT id, email, name, role FROM users ORDER BY id'),

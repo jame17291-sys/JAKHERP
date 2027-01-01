@@ -367,7 +367,8 @@ describe('quotations for the JAKH ERP subscription', () => {
     let d = (await crm.request('GET', `/api/quotes/${id}`)).data;
     assert.match(d.quote.intro, /JAKH ERP/);
     assert.match(d.quote.terms, /اتفاقية اشتراك JAKH/);
-    assert.match(d.terms, /الإصدار 1/, 'the agreement version is filled in');
+    assert.doesNotMatch(d.terms, /اتفاقية اشتراك JAKH/, 'no agreement is published, so the order refers to none');
+    assert.match(d.terms, /\n5\. هذا العرض صالح/, 'and the terms are numbered without a gap');
     assert.equal(d.lines[0].description, 'باقة الفريق: اشتراك JAKH ERP، جميع التطبيقات (لكل مستخدم شهرياً)', '25 users at $10: the Team pack, named in Arabic');
     d = (await crm.request('PATCH', `/api/quotes/${id}`, { version: d.quote.version, language: 'en' })).data;
     assert.equal(d.lines[0].description, 'Team pack: JAKH ERP subscription, all apps (per user, per month)');

@@ -15,7 +15,7 @@ import { ensurePortalUser } from './portal.mjs';
 export const DOCUMENT_TYPES = ['quote', 'invoice', 'receipt', 'statement', 'agreement'];
 
 /** { page(fonts), filename, language, companyId, contacts } for one document. */
-export function documentFor(ctx, type, id) {
+export function documentFor(ctx, type, id, { language = null } = {}) {
   if (type === 'quote') {
     const d = store.getQuote(ctx, id);
     const data = { ...d, totals: quoteTotals(d.quote, d.lines) };
@@ -30,11 +30,12 @@ export function documentFor(ctx, type, id) {
   }
   if (type === 'receipt') {
     const d = billing.getPayment(ctx, id);
+    if (language) d.payment = { ...d.payment, language };
     return { page: fonts => docs.receiptDocument(d, { fonts }), filename: `${d.payment.number}.pdf`, language: d.payment.language, companyId: d.payment.company_id,
       contacts: d.contacts, record: d.payment, title: d.payment.number };
   }
   if (type === 'statement') {
-    const d = billing.statement(ctx, id);
+    const d = billing.statement(ctx, id, language ? { language } : {});
     return { page: fonts => docs.statementDocument(d, { fonts }), filename: `Statement ${d.company.name} ${d.today}.pdf`, language: d.language, companyId: id,
       contacts: d.contacts, record: d.company, title: `Statement ${d.today}` };
   }
@@ -46,9 +47,9 @@ export function documentFor(ctx, type, id) {
   throw new HttpError(404, 'There is no such document.');
 }
 
-export async function pdfFor(ctx, type, id, renderPdf) {
+export async function pdfFor(ctx, type, id, renderPdf, options = {}) {
   if (!renderPdf) throw new HttpError(503, 'PDFs are made by the PDF service on the server, which is not connected here. Use Print instead.');
-  const document = documentFor(ctx, type, id);
+  const document = documentFor(ctx, type, id, options);
   try {
     return { pdf: await renderPdf(document.page('embed')), filename: document.filename };
   } catch {
@@ -96,7 +97,8 @@ export async function sendDocument(ctx, input, { mailer, renderPdf, portal = nul
       throw new HttpError(502, 'The PDF could not be made, so nothing was sent. Try again in a minute.');
     }
   }
-  // A recipient who is a contact of the customer gets a sign-in link to this document in the portal.
+  // A recipient who is a contact of the customer gets a sign-in link to this document in the portal. The link signs
+  // in as that one person, so the copies go as an email of their own, without it.
   let text = message;
   const contact = portal && document.companyId ? get(ctx.db, 'SELECT id FROM contacts WHERE company_id = ? AND email = ?', document.companyId, to) : null;
   if (contact) {
@@ -110,9 +112,20 @@ export async function sendDocument(ctx, input, { mailer, renderPdf, portal = nul
   }
   const row = { kind: type, record_id: id, company_id: document.companyId, to_address: to, cc: cc.join(', ') || null, subject, body: message,
     attachment: attachment?.name || null, user_id: ctx.user?.id ?? null, created_at: iso(ctx) };
+  let copiesFailed = false;
   try {
-    await mailer({ to, cc, replyTo: settings.business_email, fromName: settings.legal_name, subject, text,
-      html: emailHtml(text, attachment ? null : document.page('none')), attachments: attachment ? [attachment] : [] });
+    const envelope = { replyTo: settings.business_email, fromName: settings.legal_name, subject, attachments: attachment ? [attachment] : [] };
+    const body = content => ({ text: content, html: emailHtml(content, attachment ? null : document.page('none')) });
+    const linked = text !== message && cc.length > 0;
+    await mailer({ ...envelope, to, cc: linked ? [] : cc, ...body(text) });
+    if (linked) {
+      const arabic = document.language === 'ar';
+      try {
+        await mailer({ ...envelope, to: cc[0], cc: cc.slice(1), ...body(`${message}\n\n${arabic ? `نسخة من الرسالة المرسلة إلى ${to}.` : `A copy of the email sent to ${to}.`}`) });
+      } catch {
+        copiesFailed = true;
+      }
+    }
   } catch (error) {
     insert(ctx.db, 'emails', { ...row, status: 'failed', error: 'provider-refused' });
     throw error instanceof HttpError ? error : new HttpError(502, 'The mail service did not accept the email. Nothing was sent.');
@@ -121,5 +134,31 @@ export async function sendDocument(ctx, input, { mailer, renderPdf, portal = nul
   log(ctx, 'email', `Sent to ${to}: ${subject}${attachment ? ` (${attachment.name})` : ''}`, { company_id: document.companyId,
     deal_id: type === 'quote' ? document.record.deal_id : null, subscription_id: type === 'invoice' ? document.record.subscription_id : null });
   if (type === 'quote' && document.record.status === 'draft') store.setQuoteStatus(ctx, id, { version: document.record.version, status: 'sent' });
-  return { sent: true, to, attachment: attachment?.name || null };
+  return { sent: true, to, attachment: attachment?.name || null, copies_failed: copiesFailed };
+}
+
+const RECEIPT_TEXT = {
+  en: { hello: name => (name ? `Dear ${name},` : 'Hello,'), regards: 'Kind regards,', text: d => [`Payment receipt ${d.number}`, `Thank you for your payment of ${d.amount}, received on ${d.date}. Your receipt ${d.number} is ${d.attached ? 'attached' : 'below'}.`] },
+  ar: { hello: name => (name ? `مرحباً ${name}،` : 'مرحباً،'), regards: 'مع خالص التحية،', text: d => [`إيصال دفع ${d.number}`, `شكراً لكم على دفعتكم بمبلغ ${d.amount} المستلمة بتاريخ ${d.date}. ${d.attached ? 'مرفق' : 'تجدون أدناه'} الإيصال رقم ${d.number}.`] },
+};
+/**
+ * The receipt by email, as soon as a payment is recorded: to the contact of the invoice it paid, otherwise the
+ * customer's main contact in the portal, otherwise the first contact with an address. Never throws: the payment
+ * is saved whatever happens to the email, and the answer says what happened.
+ */
+export async function emailReceipt(ctx, paymentId, deps) {
+  const payment = get(ctx.db, 'SELECT * FROM payments WHERE id = ?', paymentId);
+  const contact = get(ctx.db, `SELECT contacts.* FROM payment_allocations JOIN invoices ON invoices.id = payment_allocations.invoice_id JOIN contacts ON contacts.id = invoices.contact_id
+      WHERE payment_allocations.payment_id = ? AND contacts.email IS NOT NULL ORDER BY payment_allocations.id LIMIT 1`, paymentId)
+    || get(ctx.db, `SELECT contacts.* FROM contacts JOIN portal_users ON portal_users.contact_id = contacts.id WHERE portal_users.company_id = ? AND portal_users.active = 1 AND portal_users.main_contact = 1`, payment.company_id)
+    || get(ctx.db, 'SELECT * FROM contacts WHERE company_id = ? AND email IS NOT NULL ORDER BY id LIMIT 1', payment.company_id);
+  if (!contact) return { sent: false, reason: 'This customer has no contact with an email address.' };
+  const words = RECEIPT_TEXT[payment.language] || RECEIPT_TEXT.en;
+  const [subject, text] = words.text({ number: payment.number, amount: docs.money(payment.amount_cents, payment.currency), date: docs.docDate(payment.date, docs.WORDS[payment.language] || docs.WORDS.en), attached: Boolean(deps.renderPdf) });
+  try {
+    await sendDocument(ctx, { type: 'receipt', id: paymentId, to: contact.email, subject, message: `${words.hello((contact.name || '').split(' ')[0])}\n\n${text}\n\n${words.regards}\n${businessSettings(ctx.db).legal_name}` }, deps);
+    return { sent: true, to: contact.email };
+  } catch (error) {
+    return { sent: false, reason: error instanceof HttpError ? error.message : 'The email could not be sent.' };
+  }
 }

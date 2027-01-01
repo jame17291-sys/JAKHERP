@@ -10,7 +10,11 @@ import { meta, replyDueAt } from './domain.mjs';
 import { MAX_INTAKE_BYTES, cleanSubmission, spamNote, storeEnquiry } from './intake.mjs';
 import * as billing from './billing.mjs';
 import * as outbox from './outbox.mjs';
-import { INVITE_TEXT, createPortal, ensurePortalUser } from './portal.mjs';
+import { INVITE_TEXT, createPortal, endAccess, ensurePortalUser, recordEvent } from './portal.mjs';
+import { alertOwner } from './mailer.mjs';
+import { log } from './common.mjs';
+import * as documents from './documents.mjs';
+import * as service from './service.mjs';
 import * as automation from './automation.mjs';
 import * as attachments from './files.mjs';
 import * as calendar from './calendar.mjs';
@@ -178,7 +182,7 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   const stripe = createStripe(env, { fetchImpl });
   const portal = createPortal({ db, env, now, mailer, renderPdf, files, stripe,
     helpers: { send, readBody, cookies, clientIp, sameOrigin: portalSameOrigin } });
-  const inbound = createInbound({ db, env, now, mailer, fetchImpl });
+  const inbound = createInbound({ db, env, now, mailer, fetchImpl, portal });
 
   function cookie(value, maxAgeSeconds) {
     return `${cookieName}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}${secure ? '; Secure' : ''}`;
@@ -193,7 +197,8 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     res.setHeader('Set-Cookie', cookie(result.token, Math.floor(auth.SESSION_MAX_MS / 1000)));
     return { user: result.user, csrf: result.csrf };
   }, { open: true });
-  route('GET', '/api/session', ({ session }) => ({ user: session.user, csrf: session.csrf, version: VERSION, meta: { ...meta(), teamRoles: team.ROLE_NAMES, announcementLevels: announcements.LEVELS, libraryAccess: library.LIBRARY_ACCESS },
+  route('GET', '/api/session', ({ session }) => ({ user: session.user, csrf: session.csrf, version: VERSION, meta: { ...meta(), teamRoles: team.ROLE_NAMES, announcementLevels: announcements.LEVELS, libraryAccess: library.LIBRARY_ACCESS,
+    milestoneStatuses: service.MILESTONE_STATUSES, customerDocumentKinds: service.DOCUMENT_KINDS },
     settings: store.publicSettings({ db }), team: team.userOptions(db),
     services: { email: Boolean(mailer), pdf: Boolean(renderPdf), portal: portalOrigin || '/portal/', cards: stripe ? stripe.mode : null } }));
   route('POST', '/api/invite/accept', ({ body }) => team.acceptInvite(db, body, now()), { open: true });
@@ -279,6 +284,49 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   route('POST', '/api/customers/:id/usage/disconnect', ({ ctx, params }) => usage.disconnectUsage(ctx, id(params)));
   route('POST', '/api/customers/:id/usage/check', ({ ctx, params }) => usage.checkUsage(ctx, id(params), fetchImpl));
   route('POST', '/api/customers/:id/usage/report', ({ ctx, params }) => usage.reportSubscription(ctx, id(params), fetchImpl));
+  // What the customer follows in the portal: milestones, maintenance hours, service notes, a new price, documents and guides.
+  const dated = (date, language) => documents.docDate(date, documents.WORDS[language]);
+  route('POST', '/api/customers/:id/milestones/standard', ({ ctx, params, body }) => service.addStandardMilestones(ctx, id(params), body));
+  route('POST', '/api/customers/:id/milestones', ({ ctx, params, body }) => service.addMilestone(ctx, id(params), body));
+  route('PATCH', '/api/customers/milestones/:id', ({ ctx, params, body }) => {
+    const result = service.updateMilestone(ctx, id(params), body);
+    if (result.became === 'ready') {
+      const row = service.milestones(ctx, get(db, 'SELECT subscription_id FROM milestones WHERE id = ?', result.id).subscription_id).find(item => item.id === result.id);
+      portal.mail.toAdmins(result.company_id, 'milestone', language => ({ title: language === 'ar' && row.title_ar ? row.title_ar : row.title_en, by: dated(row.answer_by, language) }), { path: '/portal/project' }).catch(() => {});
+    }
+    return { id: result.id };
+  });
+  route('DELETE', '/api/customers/milestones/:id', ({ ctx, params }) => service.deleteMilestone(ctx, id(params)));
+  route('POST', '/api/customers/:id/hours', ({ ctx, params, body }) => service.addHours(ctx, id(params), body));
+  route('DELETE', '/api/customers/hours/:id', ({ ctx, params }) => service.deleteHours(ctx, id(params)));
+  route('POST', '/api/customers/:id/notes', ({ ctx, params, body }) => {
+    const result = service.saveNote(ctx, id(params), body);
+    const month = language => new Intl.DateTimeFormat(documents.WORDS[language].locale, { month: 'long', year: 'numeric', timeZone: 'UTC', numberingSystem: 'latn' }).format(new Date(`${body.month}-01T00:00:00Z`));
+    if (body.email === true) portal.mail.toAdmins(result.company_id, 'note', language => ({ month: month(language) }), { path: `/portal/service-notes/${result.id}` }).catch(() => {});
+    return { id: result.id };
+  });
+  route('POST', '/api/customers/:id/price', ({ ctx, params, body }) => {
+    const { facts, ...result } = lifecycle.announcePrice(ctx, id(params), body);
+    if (facts) {
+      portal.mail.toAdmins(facts.company_id, 'price', language => ({ from: dated(facts.from, language), by: dated(facts.by, language), price: documents.money(facts.price_cents, facts.currency), now: documents.money(facts.now_cents, facts.currency) }),
+        { path: '/portal/subscription' }).catch(() => {});
+    }
+    return result;
+  });
+  route('POST', '/api/customer-documents', ({ ctx, body }) => {
+    const result = service.shareDocument(ctx, uploads, body);
+    if (body.email === true) portal.mail.toAdmins(result.company_id, 'document', { title: result.title }, { path: '/portal/documents' }).catch(() => {});
+    return { id: result.id };
+  });
+  route('GET', '/api/customer-documents/:id', ({ ctx, params, res }) => {
+    attachments.download(send, res, service.sharedFile(ctx, id(params)));
+    res.done = true;
+  });
+  route('DELETE', '/api/customer-documents/:id', ({ ctx, params }) => service.unshareDocument(ctx, id(params)));
+  route('GET', '/api/announcements/guides', ({ ctx }) => ({ guides: service.guides(ctx) }));
+  route('POST', '/api/announcements/guides', ({ ctx, body }) => service.saveGuide(ctx, null, body));
+  route('PATCH', '/api/announcements/guides/:id', ({ ctx, params, body }) => service.saveGuide(ctx, id(params), body));
+  route('DELETE', '/api/announcements/guides/:id', ({ ctx, params }) => service.deleteGuide(ctx, id(params)));
   route('POST', '/api/import/preview', ({ ctx, body }) => importer.runImport(ctx, { kind: body.kind, csv: body.csv, dryRun: true }), { limit: 3 * 1024 * 1024 });
   route('POST', '/api/import', ({ ctx, body }) => importer.runImport(ctx, { kind: body.kind, csv: body.csv, dryRun: false }), { limit: 3 * 1024 * 1024 });
   route('GET', '/api/import/template/:table.csv', ({ params, res }) => {
@@ -305,40 +353,77 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   route('POST', '/api/quotes/:id/invoice', ({ ctx, params, body }) => billing.invoiceFromQuote(ctx, id(params), body));
   route('POST', '/api/customers/:id/invoice', ({ ctx, params }) => billing.invoiceFromSubscription(ctx, id(params)));
   route('GET', '/api/payments', ({ ctx }) => billing.listPayments(ctx));
-  route('POST', '/api/payments', ({ ctx, body }) => billing.recordPayment(ctx, body));
+  route('POST', '/api/payments', async ({ ctx, body }) => {
+    const result = billing.recordPayment(ctx, body);
+    return body.email_receipt === true ? { ...result, receipt: await outbox.emailReceipt(ctx, result.id, { mailer, renderPdf, portal }) } : result;
+  });
+  route('POST', '/api/payments/:id/apply', ({ ctx, params }) => billing.applyPayment(ctx, id(params)));
   route('GET', '/api/payments/:id', ({ ctx, params }) => billing.getPayment(ctx, id(params)));
   route('DELETE', '/api/payments/:id', ({ ctx, params }) => billing.deletePayment(ctx, id(params)));
   route('GET', '/api/companies/:id/statement', ({ ctx, params, url }) => billing.statement(ctx, id(params), { currency: url.searchParams.get('currency') || undefined }));
   route('POST', '/api/emails', ({ ctx, body }) => outbox.sendDocument(ctx, body, { mailer, renderPdf, portal }));
+  // A customer's people in the portal: access, who may sign, the main contact, and a lost second sign-in step.
   route('POST', '/api/contacts/:id/portal', async ({ ctx, params, body }) => {
     const contact = get(db, 'SELECT * FROM contacts WHERE id = ?', id(params));
     if (!contact) throw new HttpError(404, 'This contact no longer exists.');
+    const account = get(db, 'SELECT * FROM portal_users WHERE contact_id = ?', contact.id);
+    const at = new Date(now()).toISOString();
+    const event = (kind, name) => recordEvent(db, { companyId: account?.company_id ?? contact.company_id, actor: 'JAKH', kind, detail: name, at });
+    const companyName = () => get(db, 'SELECT name FROM companies WHERE id = ?', account.company_id).name;
     if (body.action === 'revoke') {
-      const user = get(db, 'SELECT id FROM portal_users WHERE contact_id = ?', contact.id);
-      if (user) {
-        db.prepare('UPDATE portal_users SET active = 0 WHERE id = ?').run(user.id);
-        db.prepare('DELETE FROM portal_sessions WHERE portal_user_id = ?').run(user.id);
-        db.prepare('DELETE FROM portal_tokens WHERE portal_user_id = ?').run(user.id);
+      if (account) {
+        transaction(db, () => {
+          endAccess(db, account.id);
+          if (account.active) event('removed', account.name);
+        });
+        if (account.active) portal.mail.send(account, 'removed', { company: companyName(), who: '' }).catch(() => {});
       }
-      return { portal: 'revoked' };
+      const main = account && get(db, 'SELECT id FROM portal_users WHERE company_id = ? AND active = 1 AND main_contact = 1', account.company_id);
+      return { portal: 'revoked', needs_main: Boolean(account && !main && get(db, 'SELECT id FROM portal_users WHERE company_id = ? AND active = 1', account.company_id)) };
+    }
+    if (['admin', 'member', 'main', 'reset_two_step'].includes(body.action)) {
+      if (!account?.active) throw new HttpError(400, 'This person has no portal access. Invite them first.');
+      if (body.action === 'member' && account.main_contact) throw new HttpError(400, 'The main contact stays an admin. Make someone else the main contact first.');
+      transaction(db, () => {
+        if (body.action === 'reset_two_step') {
+          db.prepare('UPDATE portal_users SET totp_enabled = 0, totp_secret = NULL, totp_last_step = NULL, recovery_hashes = NULL WHERE id = ?').run(account.id);
+          db.prepare('DELETE FROM portal_sessions WHERE portal_user_id = ?').run(account.id);
+          db.prepare('DELETE FROM portal_tokens WHERE portal_user_id = ?').run(account.id);
+          event('two_step_off', null);
+        } else {
+          if (body.action === 'main') {
+            db.prepare('UPDATE portal_users SET main_contact = 0 WHERE company_id = ?').run(account.company_id);
+            db.prepare("UPDATE portal_users SET main_contact = 1, all_tickets = 1, role = 'admin' WHERE id = ?").run(account.id);
+          } else db.prepare('UPDATE portal_users SET role = ? WHERE id = ?').run(body.action, account.id);
+          event('role', account.name);
+        }
+        log(ctx, 'system', { admin: `${account.name} is now a portal admin: they can accept quotations and give notice.`, member: `${account.name} is now a portal member: they see everything and cannot sign.`,
+          main: `${account.name} is now the main contact in the portal.`, reset_two_step: `Second sign-in step of ${account.name} reset; they are signed out.` }[body.action], { company_id: account.company_id, contact_id: contact.id });
+      });
+      const role = body.action === 'member' ? 'member' : 'admin';
+      if (body.action !== 'reset_two_step' && role !== account.role) portal.mail.send(account, 'role', { who: store.businessSettings(db).legal_name, company: companyName(), role }).catch(() => {});
+      return { portal: body.action };
     }
     if (!mailer) throw new HttpError(503, 'Email is not set up on this server, so the invitation cannot be sent.');
-    const user = ensurePortalUser(db, contact.id, new Date(now()).toISOString());
+    const user = ensurePortalUser(db, contact.id, at);
     if (!user) throw new HttpError(400, 'The contact needs a company and an email address that no other contact uses.');
     const words = INVITE_TEXT[user.language] || INVITE_TEXT.en;
     const company = get(db, 'SELECT name FROM companies WHERE id = ?', user.company_id).name;
     const settings = store.businessSettings(db);
     await mailer({ to: user.email, subject: words.subject, fromName: settings.legal_name, replyTo: settings.business_email || undefined,
       text: words.text(user.name, portal.issueLink(user.id, '/portal/', { days: 7 }), company) });
-    db.prepare('UPDATE portal_users SET invited_at = ? WHERE id = ?').run(new Date(now()).toISOString(), user.id);
-    return { portal: 'invited', email: user.email };
+    db.prepare('UPDATE portal_users SET invited_at = ? WHERE id = ?').run(at, user.id);
+    if (!account?.active) recordEvent(db, { companyId: user.company_id, actor: 'JAKH', kind: 'invited', detail: user.name, at });
+    return { portal: 'invited', email: user.email, role: user.role };
   });
   route('GET', '/api/tickets', ({ ctx, url }) => ({ tickets: tickets.listTickets(ctx, { status: url.searchParams.get('status') || 'open', assignee: url.searchParams.get('assignee') || '' }) }));
   route('GET', '/api/tickets/:id', ({ ctx, params }) => tickets.getTicket(ctx, id(params)));
   route('PATCH', '/api/tickets/:id', ({ ctx, params, body }) => {
-    const before = get(db, 'SELECT assignee_id, number, subject FROM tickets WHERE id = ?', id(params));
+    const before = get(db, 'SELECT assignee_id, number, subject, status FROM tickets WHERE id = ?', id(params));
     const result = tickets.updateTicket(ctx, id(params), body);
-    const after = get(db, 'SELECT assignee_id FROM tickets WHERE id = ?', id(params));
+    const after = get(db, 'SELECT assignee_id, status FROM tickets WHERE id = ?', id(params));
+    // The customer hears when their request ends; closing one that was resolved already needs no second email.
+    if (after.status !== before.status && (after.status === 'resolved' || (after.status === 'closed' && before.status !== 'resolved'))) portal.mail.onRequest(id(params), after.status).catch(() => {});
     if (before && after.assignee_id !== before.assignee_id) team.notifyAssignment(ctx, { mailer, origin }, after.assignee_id, `Ticket ${before.number} assigned to you: ${before.subject}`, `/support/${id(params)}`);
     return result;
   });
@@ -359,18 +444,10 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   route('POST', '/api/library/:id/files', ({ ctx, params, body }) => library.addLibraryVersion(ctx, uploads, id(params), body));
   route('POST', '/api/tickets/:id/reply', async ({ ctx, params, body }) => {
     tickets.addMessage(ctx, id(params), { author: 'staff', body: body.body, internal: body.internal === true, status: body.status || null, files: attachments.acceptFiles(body.files) });
-    const { ticket } = tickets.getTicket(ctx, id(params));
-    if (body.internal !== true && mailer && ticket.raised_by_email) {
-      const arabic = ticket.raised_by_language === 'ar';
-      const link = portal.issueLink(ticket.portal_user_id, `/portal/support/${ticket.id}`, { days: 7 });
-      const settings = store.businessSettings(db);
-      // With a support address (Brevo inbound), replying to this email adds to the ticket: its number is in the subject.
-      const replies = settings.inbound_address && settings.inbound_key_sha256;
-      Promise.resolve(mailer({ to: ticket.raised_by_email, fromName: settings.legal_name, replyTo: (replies ? settings.inbound_address : settings.business_email) || undefined,
-        subject: arabic ? `رد على طلبكم ${ticket.number}` : `Reply on your request ${ticket.number}`,
-        text: `${body.body}\n\n${replies ? (arabic ? 'يمكنكم الرد على هذه الرسالة مباشرة، أو المتابعة عبر' : 'Reply to this email, or follow it at') : (arabic ? 'للرد أو المتابعة' : 'To reply or follow it')}: ${link}` })).catch(() => console.warn(JSON.stringify({ event: 'crm_ticket_mail_failure' })));
-    }
-    return tickets.getTicket(ctx, id(params));
+    const data = tickets.getTicket(ctx, id(params));
+    // Everyone who follows the request gets the answer, each with a link of their own.
+    if (body.internal !== true) portal.mail.onRequest(id(params), 'answer', { body: body.body, files: data.messages.at(-1).files.map(file => file.name).join(', ') }).catch(() => {});
+    return data;
   }, { limit: 24 * 1024 * 1024 });
   route('GET', '/api/documents/:type/:id', ({ ctx, params, res }) => {
     res.raw = { body: outbox.documentFor(ctx, params.type, id(params)).page('url'), type: 'text/html; charset=utf-8',
@@ -449,9 +526,13 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     if (!event) return json(res, 400, { ok: false });
     const ctx = { db, now: now(), user: null };
     const outcome = transaction(db, () => handleEvent(ctx, event));
-    if (outcome?.recorded && mailer && env.CRM_NOTIFY_TO) {
-      Promise.resolve(mailer({ to: env.CRM_NOTIFY_TO, fromName: 'JAKH CRM', subject: `Card payment received for ${outcome.invoice}`,
-        text: `${(outcome.amount / 100).toFixed(2)} ${outcome.currency} was paid by card for invoice ${outcome.invoice}. It is recorded in Billing; Stripe's fee is not deducted there.` })).catch(() => {});
+    if (outcome?.recorded) {
+      // After the answer to Stripe: a slow email must not make it send the event again.
+      setImmediate(async () => {
+        const receipt = await outbox.emailReceipt(ctx, outcome.recorded, { mailer, renderPdf, portal });
+        await alertOwner(mailer, env, { subject: `Card payment received for ${outcome.invoice}`,
+          text: `${(outcome.amount / 100).toFixed(2)} ${outcome.currency} was paid by card for invoice ${outcome.invoice}. It is recorded in Billing; Stripe's fee is not deducted there.\n\n${receipt.sent ? `The receipt was emailed to ${receipt.to}.` : `The receipt was not emailed: ${receipt.reason}`}` });
+      });
     }
     return json(res, 200, { ok: true });
   }

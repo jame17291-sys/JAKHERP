@@ -9,7 +9,7 @@ import { all, get, insert, transaction } from './db.mjs';
 import { iso, log } from './common.mjs';
 import { acceptFiles, MAX_FILES } from './files.mjs';
 import { storeEnquiry } from './intake.mjs';
-import { isEmail } from './mailer.mjs';
+import { alertOwner, isEmail } from './mailer.mjs';
 import * as tickets from './tickets.mjs';
 
 const TICKET_NUMBER = /\b([A-Z0-9]{1,12}-T-\d{4}-\d{4,6})\b/i;
@@ -59,11 +59,9 @@ async function attachmentsOf(item, { fetchImpl, key }) {
   return { files, skipped };
 }
 
-export function createInbound({ db, env = {}, now, mailer = null, fetchImpl = fetch }) {
+export function createInbound({ db, env = {}, now, mailer = null, fetchImpl = fetch, portal = null }) {
   const ctxOf = () => ({ db, now: now(), user: null });
-  const alert = (subject, text) => {
-    if (mailer && isEmail(env.CRM_NOTIFY_TO || '')) Promise.resolve(mailer({ to: env.CRM_NOTIFY_TO, subject, text, fromName: 'JAKH CRM' })).catch(() => {});
-  };
+  const alert = (subject, text) => { alertOwner(mailer, env, { subject, text }); };
 
   async function one(item) {
     const ctx = ctxOf();
@@ -106,6 +104,11 @@ export function createInbound({ db, env = {}, now, mailer = null, fetchImpl = fe
         const created = tickets.createTicket(ctx, { companyId: portalUser.company_id, portalUserId: portalUser.id, subject: subject.slice(0, 160), category: 'question',
           priority: 'normal', body: `${body}${note}`, files });
         record('new_ticket', { ticket_id: created.id, company_id: portalUser.company_id });
+        const contacts = all(db, 'SELECT id FROM portal_users WHERE company_id = ? AND active = 1 AND named_contact = 1', portalUser.company_id);
+        if (contacts.length && !portalUser.named_contact) {
+          tickets.addMessage(ctx, created.id, { author: 'staff', internal: true, body: `${portalUser.name} is not one of this customer's support contacts.` });
+        }
+        if (portal) setImmediate(() => { portal.mail.requestReceived(created.id).catch(() => {}); });
         alert(`Support ${created.number} (by email): ${subject.slice(0, 80)}`, `${portalUser.name} <${from}>:\n\n${body}${note}`);
         return 'new_ticket';
       });

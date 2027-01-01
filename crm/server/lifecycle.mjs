@@ -162,6 +162,34 @@ export function activate(ctx, id, input) {
   });
 }
 
+/** The renewed term, at the price announced for it when there is one. */
+export function renewalChanges(sub, termEnd) {
+  return { term_end: termEnd, ...(sub.next_price_cents !== null ? { price_cents: sub.next_price_cents, next_price_cents: null } : {}) };
+}
+
+/** A new price from the next term, told to the customer before the notice deadline; an empty price withdraws it. */
+export function announcePrice(ctx, id, input) {
+  const version = requireVersion(input);
+  const { price_cents: price } = validate({ price_cents: ['Price per user from the renewal', r.cents({ max: 1_000_000_00 })] }, input);
+  return transaction(ctx.db, () => {
+    const sub = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id), 'customer subscription');
+    const links = { company_id: sub.company_id, subscription_id: id };
+    if (price === null) {
+      update(ctx.db, 'subscriptions', id, version, { next_price_cents: null }, iso(ctx));
+      log(ctx, 'system', 'The price announced for the renewal was withdrawn.', links);
+      return { id, facts: null };
+    }
+    if (sub.status !== 'active' || !sub.term_end || !sub.auto_renew || sub.non_renewal_at) throw new HttpError(400, 'Only an active subscription that renews can get a new price from its renewal.');
+    if (price === sub.price_cents) throw new FieldError('price_cents', 'That is the price now.');
+    const by = addDays(sub.term_end, -Number(businessSettings(ctx.db).notice_days || 30));
+    if (today(ctx) >= by) throw new HttpError(400, `The customer must hear of a new price before ${by}, the last day to give notice for this term. Announce it in the next term.`);
+    update(ctx.db, 'subscriptions', id, version, { next_price_cents: price }, iso(ctx));
+    const from = addDays(sub.term_end, 1);
+    log(ctx, 'system', `New price from ${from}: ${(price / 100).toFixed(2)} ${sub.currency} per user per month (now ${(sub.price_cents / 100).toFixed(2)}). Told to the customer's admins by email.`, links);
+    return { id, facts: { company_id: sub.company_id, from, by, price_cents: price, now_cents: sub.price_cents, currency: sub.currency } };
+  });
+}
+
 export function renew(ctx, id, input) {
   const version = requireVersion(input);
   return transaction(ctx.db, () => {
@@ -169,8 +197,9 @@ export function renew(ctx, id, input) {
     if (!sub.term_end) throw new HttpError(400, 'Activate the subscription first; then it has a term to renew.');
     if (sub.non_renewal_at) throw new HttpError(400, 'Notice of non-renewal was given. Withdraw it first if the customer changed their mind.');
     const next = periodEnd(addDays(sub.term_end, 1), sub.term_months || 12, anchorOf(sub));
-    update(ctx.db, 'subscriptions', id, version, { term_end: next }, iso(ctx));
+    update(ctx.db, 'subscriptions', id, version, renewalChanges(sub, next), iso(ctx));
     log(ctx, 'system', `Renewed: the term now ends ${next}.`, { company_id: sub.company_id, subscription_id: id });
+    syncMrr(ctx, id, addDays(sub.term_end, 1));
     return { id, term_end: next };
   });
 }
@@ -181,8 +210,8 @@ export function setRenewal(ctx, id, input) {
   return transaction(ctx.db, () => {
     const sub = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id), 'customer subscription');
     const changes = {};
-    if (values.give_notice) Object.assign(changes, { non_renewal_at: iso(ctx), auto_renew: 0 });
-    if (values.withdraw_notice) Object.assign(changes, { non_renewal_at: null, auto_renew: 1 });
+    if (values.give_notice) Object.assign(changes, { non_renewal_at: iso(ctx), auto_renew: 0, notice_by: null });
+    if (values.withdraw_notice) Object.assign(changes, { non_renewal_at: null, auto_renew: 1, notice_by: null });
     if (values.auto_renew !== undefined && values.auto_renew !== null) changes.auto_renew = values.auto_renew;
     update(ctx.db, 'subscriptions', id, version, changes, iso(ctx));
     log(ctx, 'system', values.give_notice ? 'Notice of non-renewal recorded.' : values.withdraw_notice ? 'Notice of non-renewal withdrawn.' : changes.auto_renew ? 'Renews automatically.' : 'Does not renew automatically.',

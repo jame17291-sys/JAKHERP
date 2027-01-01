@@ -121,3 +121,26 @@ export const AGREEMENT_V1 = `This Subscription Agreement (the "Agreement") is be
 export function fill(text, values) {
   return String(text || '').replace(/\{([a-z_]+)\}/g, (match, key) => (values[key] === undefined || values[key] === null || values[key] === '' ? match : String(values[key])));
 }
+
+const PROPOSAL_CLAUSE = {
+  en: 'This quotation is an order under the proposal that both parties signed, and the proposal\u2019s terms apply to it. Where they differ, the signed proposal prevails.',
+  ar: 'هذا العرض طلب بموجب المقترح الموقّع من الطرفين، وتسري عليه شروط ذلك المقترح، وفي حال التعارض يسري المقترح الموقّع.',
+};
+/**
+ * The standard terms name the Subscription Agreement in one numbered line. Without a published agreement that
+ * line is left out (or replaced by the signed proposal, when orders belong to it) and the rest is numbered again.
+ */
+export function orderTerms(text, { agreement = null, proposal = false, language = 'en' } = {}) {
+  if (!text || agreement) return text;
+  const lines = text.split('\n');
+  let replaced = false;
+  const kept = lines.flatMap(line => {
+    if (!line.includes('{agreement_version}')) return [line];
+    if (!proposal || replaced) return [];
+    replaced = true;
+    return [`${/^\d+\.\s/.exec(line)?.[0] || ''}${PROPOSAL_CLAUSE[language] || PROPOSAL_CLAUSE.en}`];
+  });
+  if (kept.length === lines.length) return kept.join('\n');
+  let number = 0;
+  return kept.map(line => (/^\d+\.\s/.test(line) ? line.replace(/^\d+/, () => String(number += 1)) : line)).join('\n');
+}

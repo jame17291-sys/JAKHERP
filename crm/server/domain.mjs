@@ -147,7 +147,17 @@ export const DEFAULT_SETTINGS = {
   booking_url: '',
   spam_retention_days: '90',
   demo_access_days: '3',
+  // The customer portal. The hours and answer times are what JAKH's proposal promises (section 8.1).
+  support_phone: '',
+  support_hours_en: 'Monday to Friday, 09:00 to 18:00 UAE time (09:00 to 16:00 in Ramadan), except UAE public holidays.',
+  support_hours_ar: 'من الاثنين إلى الجمعة، من 09:00 إلى 18:00 بتوقيت الإمارات (من 09:00 إلى 16:00 في رمضان)، ما عدا العطل الرسمية في الإمارات.',
+  support_times_en: 'Urgent: first answer within 2 support hours, then an update every 4 support hours.\nHigh: first answer within 4 support hours, then an update every working day.\nNormal: first answer within 1 working day.',
+  support_times_ar: 'عاجلة: أول رد خلال ساعتي دعم، ثم تحديث كل 4 ساعات دعم.\nعالية: أول رد خلال 4 ساعات دعم، ثم تحديث كل يوم عمل.\nعادية: أول رد خلال يوم عمل واحد.',
+  named_contacts: '3',
+  contract_basis: 'agreement',
 };
+/** Which contract a customer's order belongs to. The owner decides with a lawyer. */
+export const CONTRACT_BASES = { agreement: 'The JAKH Subscription Agreement, once it is published', proposal: 'The proposal that both parties sign' };
 export const AUTO_INVOICE = { off: 'Off', draft: 'Draft them for me to check and send', send: 'Issue and email them automatically' };
 
 // Annex A of a quotation: the implementation scope, accepted with the order. Headings in
@@ -195,6 +205,16 @@ const HOLIDAY_DATES = new Set(UAE_HOLIDAYS.flatMap(([first, last]) => {
 export function isUaeWorkingDay(date) {
   const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
   return weekday !== 0 && weekday !== 6 && !HOLIDAY_DATES.has(date);
+}
+
+/** The date `count` UAE working days after `date`. */
+export function addUaeWorkingDays(date, count) {
+  let day = date;
+  for (let left = count; left > 0;) {
+    day = addDays(day, 1);
+    if (isUaeWorkingDay(day)) left -= 1;
+  }
+  return day;
 }
 
 /** `months` later on the same day of the month (the anchor), or the month's last day when it is shorter. */
@@ -248,6 +268,6 @@ export function meta() {
     loggedActivityKinds: LOGGED_ACTIVITY_KINDS, currencies: CURRENCIES,
     quoteStatuses: QUOTE_STATUSES, lineFrequencies: LINE_FREQUENCIES, termMonths: TERM_MONTHS, lineTemplates: LINE_TEMPLATES,
     quoteIntro: QUOTE_INTRO, invoiceKinds: INVOICE_KINDS, paymentMethods: PAYMENT_METHODS, vatTreatments: VAT_TREATMENTS,
-    autoInvoice: AUTO_INVOICE, scopeSections: SCOPE_SECTIONS,
+    autoInvoice: AUTO_INVOICE, scopeSections: SCOPE_SECTIONS, contractBases: CONTRACT_BASES,
   };
 }
