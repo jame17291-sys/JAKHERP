@@ -530,6 +530,27 @@
    "column:location_id": "Location",
    "new": "New"
   },
+  "price-requests-1": {
+   "column:partner_id": "Vendor",
+   "column:date_order": "Order Deadline",
+   "new": "New"
+  },
+  "price-requests-2": {
+   "field:partner_id": "Vendor",
+   "field:order_line": "-",
+   "field:date_planned": "Expected Arrival",
+   "button:action_rfq_send": "Send RFQ",
+   "button:button_confirm": "Confirm Order"
+  },
+  "procurement-dashboard-1": {
+   "css:.jakh-overview-kpi": "Ordered, last 12 months 19.87M AED View contributing records",
+   "css:.jakh-overview-kpi.is-danger": "Late deliveries 7 View contributing records",
+   "css:.jakh-overview-comparison": "AT A GLANCE Suppliers: ordered and still open Ordered, last 12 months Still open Emirates Cement Supplies 7.6M 0 Gulf Readymix Concrete 7.48M 11.4K Titan Piling & Shoring 1.74M 0 Jebel Ali Blocks Factory 981.13K 0 Skyline MEP Contracting 765K 0 Arabian Steel Rebar Trading 646.6K 106K"
+  },
+  "procurement-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "Dashboard",
+   "css:.jakh-area-card li button": "Requests for quotation"
+  },
   "product-attributes-1": {
    "column:name": "Attribute",
    "column:create_variant": "Variant Creation",
@@ -566,6 +587,13 @@
    "column:journal_value": "In the journals",
    "column:difference": "Difference",
    "column:status": "Check"
+  },
+  "project-landed-costs-1": {
+   "field:description": "-",
+   "field:order_ids": "Purchase orders",
+   "field:split_method": "Split",
+   "field:charge_line_ids": "-",
+   "button:action_compute": "Calculate shares"
   },
   "project-margins-1": {
    "css:.o_pivot thead .o_pivot_header_cell_closed": "Al Qudra School Fit-out - Al Qudra Education Trust",
@@ -675,6 +703,46 @@
    "css:.jakh-area-card .jakh-area-title": "Project set-up",
    "css:.jakh-area-card li button": "Mobilisation plans"
   },
+  "purchase-agreements-1": {
+   "field:vendor_id": "Vendor",
+   "field:requisition_type": "Agreement Type",
+   "field:date_start": "Agreement Validity",
+   "field:line_ids": "-",
+   "button:action_confirm": "Confirm"
+  },
+  "purchase-orders-1": {
+   "column:date_planned": "Expected Arrival",
+   "column:origin": "Source",
+   "column:invoice_status": "Billing Status",
+   "css:.o_searchview_dropdown_toggler, .o_searchview": ""
+  },
+  "purchase-orders-2": {
+   "column:order_line.product_qty": "Quantity",
+   "column:order_line.qty_received": "Received",
+   "column:order_line.jakh_closed_quantity": "Closed",
+   "column:order_line.price_unit": "Unit Price"
+  },
+  "purchase-orders-3": {
+   "css:.alert-warning": "Part of this order did not arrive and no delivery is open for it. The project budget holds its money until purchasing closes the rest.",
+   "button:action_jakh_close_rest": "Close the rest"
+  },
+  "purchase-products-1": {
+   "css:.o_searchview": "Purchase",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Communication 0.00 AED COMM"
+  },
+  "purchase-products-2": {
+   "field:seller_ids": "-",
+   "field:description_purchase": "-"
+  },
+  "purchase-report-1": {
+   "css:.o_graph_renderer": "Untaxed Total Cumulative Stacked",
+   "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle": "Untaxed Total",
+   "view:pivot": "Pivot"
+  },
+  "purchase-settings-1": {
+   "css:.o_setting_box": "Purchase Order Approval Request managers to approve orders above a minimum amount",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "Save"
+  },
   "putaway-rules-1": {
    "column:location_in_id": "When product arrives in",
    "column:product_id": "Product",
@@ -771,6 +839,30 @@
    "column:product_max_qty": "Max",
    "column:qty_to_order": "To Order",
    "new": "New"
+  },
+  "requisition-analysis-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "",
+   "view:graph": "Graph"
+  },
+  "requisitions-1": {
+   "field:wbs_id": "WBS",
+   "field:required_date": "Required Date",
+   "field:material_plan_reference": "Material Plan Reference",
+   "field:line_ids": "-",
+   "button:action_submit": "Submit quantities"
+  },
+  "requisitions-2": {
+   "field:supplier_id": "Supplier",
+   "field:cost_ids": "-"
+  },
+  "requisitions-3": {
+   "field:line_ids": "-",
+   "button:action_approve": "Approve budget reservation"
+  },
+  "requisitions-4": {
+   "field:reserved_amount": "Reserved Amount",
+   "button:action_jakh_process_orders": "1 Purchase orders"
   },
   "returns-report-1": {
    "css:.o_searchview": "",
@@ -1022,6 +1114,21 @@
    "field:line_ids": "-",
    "field:conclusion": "Conclusion"
   },
+  "supplier-responses-1": {
+   "column:kind": "Kind",
+   "column:order_id": "Order",
+   "column:state": "Status"
+  },
+  "supplier-responses-2": {
+   "field:comment": "-",
+   "field:review_note": "Reply / requested corrections",
+   "button:action_accept": "Accept review",
+   "button:action_reject": "Request corrections"
+  },
+  "supplier-responses-3": {
+   "field:line_ids": "-",
+   "button:action_apply_quote": "Apply to RFQ"
+  },
   "task-activity-plans-1": {
    "field:name": "Plan Name",
    "column:template_ids.summary": "Summary",
@@ -1084,6 +1191,24 @@
    "column:relative_factor": "Contains",
    "column:relative_uom_id": "Reference Unit",
    "new": "New"
+  },
+  "vendor-prices-1": {
+   "column:partner_id": "Vendor",
+   "column:price": "Unit Price",
+   "column:delay": "Lead Time",
+   "new": "New"
+  },
+  "vendors-1": {
+   "css:.o_searchview": "Vendor Bills",
+   "row:0": "-",
+   "new": "New"
+  },
+  "vendors-2": {
+   "css:.oe_title h1, h1": "",
+   "field:email": "-",
+   "field:vat": "TRN",
+   "tab:contact_addresses": "Contacts",
+   "tab:sales_purchases": "Sales & Purchase"
   },
   "warehouses-1": {
    "column:name": "Warehouse",
@@ -1687,6 +1812,27 @@
    "column:location_id": "الموقع",
    "new": "جديد"
   },
+  "price-requests-1": {
+   "column:partner_id": "المورد",
+   "column:date_order": "الموعد النهائي للطلب",
+   "new": "جديد"
+  },
+  "price-requests-2": {
+   "field:partner_id": "المورد",
+   "field:order_line": "-",
+   "field:date_planned": "الوصول المتوقع",
+   "button:action_rfq_send": "إرسال طلب عرض سعر",
+   "button:button_confirm": "تأكيد الطلب"
+  },
+  "procurement-dashboard-1": {
+   "css:.jakh-overview-kpi": "قيمة الطلبات، آخر 12 شهراً 19.87 مليون AED عرض السجلات المكوّنة للمؤشر",
+   "css:.jakh-overview-kpi.is-danger": "التوريدات المتأخرة 7 عرض السجلات المكوّنة للمؤشر",
+   "css:.jakh-overview-comparison": "نظرة سريعة الموردون: قيمة الطلبات وما لا يزال مفتوحاً قيمة الطلبات، آخر 12 شهراً لا يزال مفتوحاً Emirates Cement Supplies 7.6 مليون 0 Gulf Readymix Concrete 7.48 مليون 11.4 ألف Titan Piling & Shoring 1.74 مليون 0 Jebel Ali Blocks Factory 981.13 ألف 0 Skyline MEP Contracting 765 ألف 0 Arabian Steel Rebar Trading 646.6 ألف 106 ألف"
+  },
+  "procurement-home-1": {
+   "css:.jakh-area-card .jakh-area-title": "لوحة المعلومات",
+   "css:.jakh-area-card li button": "طلبات عروض الأسعار"
+  },
   "product-attributes-1": {
    "column:name": "الخاصية",
    "column:create_variant": "إنشاء المتغيِّر",
@@ -1723,6 +1869,13 @@
    "column:journal_value": "المرحّل في القيود",
    "column:difference": "الفرق",
    "column:status": "الفحص"
+  },
+  "project-landed-costs-1": {
+   "field:description": "-",
+   "field:order_ids": "أوامر الشراء",
+   "field:split_method": "التوزيع",
+   "field:charge_line_ids": "-",
+   "button:action_compute": "احتساب الحصص"
   },
   "project-margins-1": {
    "css:.o_pivot thead .o_pivot_header_cell_closed": "Al Qudra School Fit-out - Al Qudra Education Trust",
@@ -1832,6 +1985,46 @@
    "css:.jakh-area-card .jakh-area-title": "إعداد المشروع",
    "css:.jakh-area-card li button": "خطط التعبئة والحشد"
   },
+  "purchase-agreements-1": {
+   "field:vendor_id": "المورد",
+   "field:requisition_type": "نوع الاتفاقية",
+   "field:date_start": "مدة صلاحية الاتفاقية",
+   "field:line_ids": "-",
+   "button:action_confirm": "تأكيد"
+  },
+  "purchase-orders-1": {
+   "column:date_planned": "الوصول المتوقع",
+   "column:origin": "المصدر",
+   "column:invoice_status": "حالة الفاتورة",
+   "css:.o_searchview_dropdown_toggler, .o_searchview": ""
+  },
+  "purchase-orders-2": {
+   "column:order_line.product_qty": "الكمية",
+   "column:order_line.qty_received": "تم الاستلام",
+   "column:order_line.jakh_closed_quantity": "مقفلة",
+   "column:order_line.price_unit": "سعر الوحدة"
+  },
+  "purchase-orders-3": {
+   "css:.alert-warning": "لم يصل جزء من هذا الأمر ولا يوجد توريد مفتوح له. تبقى قيمته محجوزة في ميزانية المشروع إلى أن تغلق المشتريات المتبقي.",
+   "button:action_jakh_close_rest": "إغلاق المتبقي"
+  },
+  "purchase-products-1": {
+   "css:.o_searchview": "الشراء",
+   "css:.o_kanban_record:not(.o_kanban_ghost)": "Concrete blocks 200 mm (100 pcs) 410.00 AED JSD-MAT2 0 الوحدات On Hand"
+  },
+  "purchase-products-2": {
+   "field:seller_ids": "-",
+   "field:description_purchase": "-"
+  },
+  "purchase-report-1": {
+   "css:.o_graph_renderer": "الإجمالي دون الضريبة التراكمي مكدسة",
+   "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle": "الإجمالي دون الضريبة",
+   "view:pivot": "محور"
+  },
+  "purchase-settings-1": {
+   "css:.o_setting_box": "الموافقة على أمر الشراء اطلب من المدراء الموافقة على المبلغ الأدنى للطلبات أعلاه",
+   "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]": "حفظ"
+  },
   "putaway-rules-1": {
    "column:location_in_id": "عندما يصل المنتج",
    "column:product_id": "المنتج",
@@ -1928,6 +2121,30 @@
    "column:product_max_qty": "القصوى",
    "column:qty_to_order": "بحاجة إلى الطلب",
    "new": "جديد"
+  },
+  "requisition-analysis-1": {
+   "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
+   "css:.o_pivot table tbody tr:nth-child(2) td": "",
+   "view:graph": "الرسم البياني"
+  },
+  "requisitions-1": {
+   "field:wbs_id": "هيكل تجزئة العمل",
+   "field:required_date": "تاريخ الحاجة",
+   "field:material_plan_reference": "مرجع خطة المواد",
+   "field:line_ids": "-",
+   "button:action_submit": "تقديم الكميات"
+  },
+  "requisitions-2": {
+   "field:supplier_id": "المورد",
+   "field:cost_ids": "-"
+  },
+  "requisitions-3": {
+   "field:line_ids": "-",
+   "button:action_approve": "اعتماد حجز الميزانية"
+  },
+  "requisitions-4": {
+   "field:reserved_amount": "المبلغ المحجوز",
+   "button:action_jakh_process_orders": "1 أوامر الشراء"
   },
   "returns-report-1": {
    "css:.o_searchview": "",
@@ -2179,6 +2396,21 @@
    "field:line_ids": "-",
    "field:conclusion": "الخلاصة"
   },
+  "supplier-responses-1": {
+   "column:kind": "النوع",
+   "column:order_id": "أمر الشراء",
+   "column:state": "الحالة"
+  },
+  "supplier-responses-2": {
+   "field:comment": "-",
+   "field:review_note": "الرد / التصحيحات المطلوبة",
+   "button:action_accept": "قبول المراجعة",
+   "button:action_reject": "طلب تصحيحات"
+  },
+  "supplier-responses-3": {
+   "field:line_ids": "-",
+   "button:action_apply_quote": "تطبيق على طلب عرض السعر"
+  },
   "task-activity-plans-1": {
    "field:name": "اسم الخطة",
    "column:template_ids.summary": "الملخص",
@@ -2241,6 +2473,24 @@
    "column:relative_factor": "يحتوي على",
    "column:relative_uom_id": "الوحدة المرجعية",
    "new": "جديد"
+  },
+  "vendor-prices-1": {
+   "column:partner_id": "المورد",
+   "column:price": "سعر الوحدة",
+   "column:delay": "مهلة التسليم",
+   "new": "جديد"
+  },
+  "vendors-1": {
+   "css:.o_searchview": "فواتير المورد",
+   "row:0": "-",
+   "new": "جديد"
+  },
+  "vendors-2": {
+   "css:.oe_title h1, h1": "",
+   "field:email": "-",
+   "field:vat": "الرقم الضريبي",
+   "tab:contact_addresses": "جهات الاتصال",
+   "tab:sales_purchases": "المبيعات والمشتريات"
   },
   "warehouses-1": {
    "column:name": "المستودع",

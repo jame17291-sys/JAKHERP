@@ -95,22 +95,6 @@
   "jakh_portal.menu_project_samples",
   "jakh_portal.menu_correspondence_policy"
  ],
- "Procurement": [
-  "jakh_core.menu_area_procurement",
-  "jakh_operations.menu_procurement_dashboard",
-  "jakh_operations.menu_purchase_requests",
-  "purchase.menu_purchase_rfq",
-  "purchase.menu_purchase_form_action",
-  "purchase_requisition.menu_purchase_requisition_pro_mgt",
-  "purchase.menu_procurement_management_supplier_name",
-  "purchase.menu_procurement_partner_contact_form",
-  "purchase.purchase_report",
-  "purchase.menu_purchase_general_settings",
-  "purchase.menu_product_pricelist_action2_purchase",
-  "jakh_portal.supplier_submission_menu",
-  "jakh_operations.menu_landed_costs",
-  "jakh_operations.menu_requisition_analysis"
- ],
  "Subcontracts": [
   "jakh_operations.menu_area_subcontracts",
   "jakh_operations.menu_subcontract_agreements",
@@ -202,7 +186,6 @@
   "account.menu_action_account_payments_payable",
   "jakh_portal.supplier_remittance_menu",
   "account.product_product_menu_purchasable",
-  "account.menu_account_supplier",
   "account.menu_action_move_journal_line_form",
   "account.menu_action_analytic_lines_tree",
   "account.menu_action_secure_entries",

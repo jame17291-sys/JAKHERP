@@ -1237,7 +1237,8 @@
   "related": [
    "site-receipts",
    "goods-checks",
-   "internal-moves"
+   "internal-moves",
+   "purchase-orders"
   ],
   "tasks": [
    "receive-goods",
@@ -1354,8 +1355,8 @@
      "وصل أقل من المطلوب"
     ],
     [
-     "Enter what arrived. The ERP asks whether the rest will still come. Answer yes to keep it open.",
-     "أدخل ما وصل. يسأل النظام هل سيصل الباقي، فأجب بنعم لإبقائه مفتوحًا."
+     "Enter what arrived. The ERP asks whether the rest will still come. Answer yes to keep it open. If you answer no, purchasing gets a task to close the rest of the order.",
+     "أدخل ما وصل. يسأل النظام هل سيصل الباقي، فأجب بنعم لإبقائه مفتوحًا. وإن أجبت بلا تستلم المشتريات مهمة لإغلاق باقي الأمر."
     ]
    ],
    [

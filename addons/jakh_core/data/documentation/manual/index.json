@@ -2428,6 +2428,466 @@
   }
  },
  {
+  "key": "procurement-home",
+  "file": "procurement",
+  "menus": [
+   "jakh_core.menu_area_procurement"
+  ],
+  "article": "workspace",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "procurement",
+   "project_accountant",
+   "director",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Procurement",
+   "path": [
+    "Procurement"
+   ],
+   "purpose": "The front page of the procurement area. It shows cards for the screens you may open."
+  },
+  "ar": {
+   "title": "المشتريات",
+   "path": [
+    "المشتريات"
+   ],
+   "purpose": "الصفحة الأولى لقسم المشتريات. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  }
+ },
+ {
+  "key": "procurement-dashboard",
+  "file": "procurement",
+  "menus": [
+   "jakh_operations.menu_procurement_dashboard"
+  ],
+  "article": "procurement",
+  "who": [
+   "procurement",
+   "director",
+   "purchase_manager"
+  ],
+  "en": {
+   "title": "Dashboard",
+   "path": [
+    "Procurement",
+    "Dashboard"
+   ],
+   "purpose": "The state of purchasing on one page: what waits, what is late and how much is ordered."
+  },
+  "ar": {
+   "title": "لوحة المعلومات",
+   "path": [
+    "المشتريات",
+    "لوحة المعلومات"
+   ],
+   "purpose": "حالة المشتريات في صفحة واحدة: ما ينتظر وما تأخر وقيمة ما طُلب."
+  }
+ },
+ {
+  "key": "requisitions",
+  "file": "procurement",
+  "menus": [
+   "jakh_operations.menu_purchase_requests"
+  ],
+  "article": "procurement",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "procurement",
+   "director",
+   "purchase_manager",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Project requisitions",
+   "path": [
+    "Procurement",
+    "Project requisitions"
+   ],
+   "purpose": "Asks purchasing to buy something for a project. Approval keeps the money in the budget."
+  },
+  "ar": {
+   "title": "طلبات شراء المشاريع",
+   "path": [
+    "المشتريات",
+    "طلبات شراء المشاريع"
+   ],
+   "purpose": "يطلب من المشتريات شراء شيء لمشروع. والاعتماد يحجز المبلغ في الميزانية."
+  }
+ },
+ {
+  "key": "price-requests",
+  "file": "procurement",
+  "menus": [
+   "purchase.menu_purchase_rfq"
+  ],
+  "article": "procurement",
+  "who": [
+   "procurement",
+   "director",
+   "purchase_manager"
+  ],
+  "en": {
+   "title": "Requests for quotation",
+   "path": [
+    "Procurement",
+    "Purchasing",
+    "Orders",
+    "Requests for quotation"
+   ],
+   "purpose": "Orders that are not placed yet: you ask suppliers for a price."
+  },
+  "ar": {
+   "title": "طلبات عروض الأسعار",
+   "path": [
+    "المشتريات",
+    "الشراء",
+    "الطلبات",
+    "طلبات عروض الأسعار"
+   ],
+   "purpose": "أوامر لم تصدر بعد: تطلب من الموردين سعرًا."
+  }
+ },
+ {
+  "key": "purchase-orders",
+  "file": "procurement",
+  "menus": [
+   "purchase.menu_purchase_form_action"
+  ],
+  "article": "procurement",
+  "who": [
+   "procurement",
+   "director",
+   "purchase_manager"
+  ],
+  "en": {
+   "title": "Purchase orders",
+   "path": [
+    "Procurement",
+    "Purchasing",
+    "Orders",
+    "Purchase orders"
+   ],
+   "purpose": "Everything you ordered, how much of it has arrived and what the supplier may still bill."
+  },
+  "ar": {
+   "title": "أوامر الشراء",
+   "path": [
+    "المشتريات",
+    "الشراء",
+    "الطلبات",
+    "أوامر الشراء"
+   ],
+   "purpose": "كل ما طلبته، وكم وصل منه، وما بقي للمورد أن يفوتره."
+  }
+ },
+ {
+  "key": "purchase-agreements",
+  "file": "procurement",
+  "menus": [
+   "purchase_requisition.menu_purchase_requisition_pro_mgt"
+  ],
+  "article": "procurement",
+  "who": [
+   "procurement",
+   "director",
+   "purchase_manager"
+  ],
+  "en": {
+   "title": "Purchase agreements",
+   "path": [
+    "Procurement",
+    "Purchasing",
+    "Orders",
+    "Purchase agreements"
+   ],
+   "purpose": "Prices agreed with a supplier for some time, so that you need not ask each time."
+  },
+  "ar": {
+   "title": "اتفاقيات الشراء",
+   "path": [
+    "المشتريات",
+    "الشراء",
+    "الطلبات",
+    "اتفاقيات الشراء"
+   ],
+   "purpose": "أسعار متفق عليها مع مورد لمدة، فلا تسأل كل مرة."
+  }
+ },
+ {
+  "key": "vendors",
+  "file": "procurement",
+  "menus": [
+   "purchase.menu_procurement_management_supplier_name",
+   "account.menu_account_supplier"
+  ],
+  "article": "procurement",
+  "who": [
+   "procurement",
+   "director",
+   "purchase_manager"
+  ],
+  "en": {
+   "title": "Vendors",
+   "path": [
+    "Procurement",
+    "Purchasing",
+    "Orders",
+    "Vendors"
+   ],
+   "purpose": "The companies you buy from, with their contacts, tax number and bank account."
+  },
+  "ar": {
+   "title": "الموردين",
+   "path": [
+    "المشتريات",
+    "الشراء",
+    "الطلبات",
+    "الموردين"
+   ],
+   "purpose": "الشركات التي تشتري منها، مع جهات الاتصال والرقم الضريبي والحساب البنكي."
+  }
+ },
+ {
+  "key": "purchase-products",
+  "file": "procurement",
+  "menus": [
+   "purchase.menu_procurement_partner_contact_form"
+  ],
+  "article": "products",
+  "who": [
+   "procurement",
+   "director",
+   "purchase_manager"
+  ],
+  "en": {
+   "title": "Products",
+   "path": [
+    "Procurement",
+    "Purchasing",
+    "Products",
+    "Products"
+   ],
+   "purpose": "The products you can buy, with the last cost and the stock."
+  },
+  "ar": {
+   "title": "المنتجات",
+   "path": [
+    "المشتريات",
+    "الشراء",
+    "المنتجات",
+    "المنتجات"
+   ],
+   "purpose": "المنتجات التي يمكن شراؤها، مع آخر تكلفة والمخزون."
+  }
+ },
+ {
+  "key": "purchase-report",
+  "file": "procurement",
+  "menus": [
+   "purchase.purchase_report"
+  ],
+  "article": "reports",
+  "who": [
+   "procurement",
+   "director",
+   "purchase_manager"
+  ],
+  "en": {
+   "title": "Purchase",
+   "path": [
+    "Procurement",
+    "Purchasing",
+    "Reporting",
+    "Purchase"
+   ],
+   "purpose": "Adds up what you bought, by supplier, product or month."
+  },
+  "ar": {
+   "title": "الشراء",
+   "path": [
+    "المشتريات",
+    "الشراء",
+    "إعداد التقارير",
+    "الشراء"
+   ],
+   "purpose": "يجمع ما اشتريته حسب المورد أو المنتج أو الشهر."
+  }
+ },
+ {
+  "key": "purchase-settings",
+  "file": "procurement",
+  "menus": [
+   "purchase.menu_purchase_general_settings"
+  ],
+  "article": "settings",
+  "who": [],
+  "en": {
+   "title": "Settings",
+   "path": [
+    "Procurement",
+    "Purchasing",
+    "Configuration",
+    "Settings"
+   ],
+   "purpose": "Turns optional parts of purchasing on or off for the whole company."
+  },
+  "ar": {
+   "title": "الإعدادات",
+   "path": [
+    "المشتريات",
+    "الشراء",
+    "التهيئة",
+    "الإعدادات"
+   ],
+   "purpose": "يفعّل أجزاء اختيارية من المشتريات أو يوقفها للشركة كلها."
+  }
+ },
+ {
+  "key": "vendor-prices",
+  "file": "procurement",
+  "menus": [
+   "purchase.menu_product_pricelist_action2_purchase"
+  ],
+  "article": "procurement",
+  "who": [
+   "director",
+   "purchase_manager"
+  ],
+  "en": {
+   "title": "Vendor pricelists",
+   "path": [
+    "Procurement",
+    "Purchasing",
+    "Configuration",
+    "Vendor pricelists"
+   ],
+   "purpose": "The price of each supplier for each product, with the smallest quantity and the delivery time."
+  },
+  "ar": {
+   "title": "قوائم أسعار المورد",
+   "path": [
+    "المشتريات",
+    "الشراء",
+    "التهيئة",
+    "قوائم أسعار المورد"
+   ],
+   "purpose": "سعر كل مورد لكل منتج، مع أقل كمية ومدة التسليم."
+  }
+ },
+ {
+  "key": "supplier-responses",
+  "file": "procurement",
+  "menus": [
+   "jakh_portal.supplier_submission_menu"
+  ],
+  "article": "portal",
+  "who": [
+   "procurement",
+   "director",
+   "purchase_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Supplier responses",
+   "path": [
+    "Procurement",
+    "Supplier responses"
+   ],
+   "purpose": "What suppliers sent through their own page: prices, invoices, dates and messages."
+  },
+  "ar": {
+   "title": "ردود الموردين",
+   "path": [
+    "المشتريات",
+    "ردود الموردين"
+   ],
+   "purpose": "ما أرسله الموردون من صفحتهم: الأسعار والفواتير والمواعيد والرسائل."
+  }
+ },
+ {
+  "key": "project-landed-costs",
+  "file": "procurement",
+  "menus": [
+   "jakh_operations.menu_landed_costs"
+  ],
+  "article": "landed",
+  "who": [
+   "procurement",
+   "project_accountant",
+   "director",
+   "purchase_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Landed costs",
+   "path": [
+    "Procurement",
+    "Landed costs"
+   ],
+   "purpose": "Divides freight, customs and handling over the goods of one or more orders, and over their projects."
+  },
+  "ar": {
+   "title": "التكاليف الإضافية",
+   "path": [
+    "المشتريات",
+    "التكاليف الإضافية"
+   ],
+   "purpose": "يوزع الشحن والجمارك والمناولة على بضاعة أمر أو أكثر وعلى مشاريعها."
+  }
+ },
+ {
+  "key": "requisition-analysis",
+  "file": "procurement",
+  "menus": [
+   "jakh_operations.menu_requisition_analysis"
+  ],
+  "article": "reports",
+  "who": [
+   "procurement",
+   "director",
+   "purchase_manager",
+   "project_manager",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Requisition analysis",
+   "path": [
+    "Procurement",
+    "Analysis",
+    "Requisition analysis"
+   ],
+   "purpose": "Shows how much money each project asked to spend, by month and by stage."
+  },
+  "ar": {
+   "title": "تحليل طلبات الشراء",
+   "path": [
+    "المشتريات",
+    "التحليل",
+    "تحليل طلبات الشراء"
+   ],
+   "purpose": "يبيّن كم طلب كل مشروع أن يصرف حسب الشهر والمرحلة."
+  }
+ },
+ {
   "key": "stores-home",
   "file": "stores",
   "menus": [

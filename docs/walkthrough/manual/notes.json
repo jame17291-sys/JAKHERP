@@ -243,6 +243,10 @@
 "A reference from the source document.",
 "مرجع من المستند الأصلي."
 ],
+"account.analytic.line.so_line": [
+"The sold service that the hours belong to, if a client pays by the hour.",
+"الخدمة المباعة التي تتبعها الساعات إذا كان العميل يدفع بالساعة."
+],
 "account.analytic.line.task_id": [
 "The task the time was spent on.",
 "المهمة التي صُرف عليها الوقت."
@@ -2235,6 +2239,34 @@
 "What is ready, and which hours stay out and why.",
 "ما هو جاهز، والساعات التي تبقى خارجًا وسبب ذلك."
 ],
+"jakh.landed.cost.action_compute": [
+"Divides the cost over the items.",
+"يوزع التكلفة على البنود."
+],
+"jakh.landed.cost.action_post": [
+"Adds the cost to the stock and to the projects.",
+"يضيف التكلفة إلى المخزون والمشاريع."
+],
+"jakh.landed.cost.amount": [
+"The whole cost.",
+"التكلفة كلها."
+],
+"jakh.landed.cost.journal_id": [
+"The journal for the entry.",
+"دفتر اليومية للقيد."
+],
+"jakh.landed.cost.line_ids": [
+"What each item carries.",
+"ما يتحمله كل بند."
+],
+"jakh.landed.cost.order_ids": [
+"The orders whose goods carry the cost.",
+"الأوامر التي تتحمل بضاعتها التكلفة."
+],
+"jakh.landed.cost.split_method": [
+"Divide by value, by quantity or equally.",
+"التوزيع حسب القيمة أو الكمية أو بالتساوي."
+],
 "jakh.material.plan.action_approve": [
 "Approves the plan as the basis of the budget.",
 "يعتمد الخطة أساسًا للميزانية."
@@ -3031,6 +3063,50 @@
 "The store that holds it.",
 "المخزن الذي يحتفظ به."
 ],
+"jakh.purchase.request.action_approve": [
+"Keeps the money in the budget and allows the order.",
+"يحجز المبلغ في الميزانية ويسمح بالأمر."
+],
+"jakh.purchase.request.action_jakh_process_orders": [
+"Opens the order made from this request.",
+"يفتح الأمر الذي أُنشئ من هذا الطلب."
+],
+"jakh.purchase.request.action_release": [
+"Makes the order with the supplier and the prices.",
+"ينشئ الأمر مع المورد والأسعار."
+],
+"jakh.purchase.request.action_submit": [
+"Sends the quantities for approval.",
+"يرسل الكميات للاعتماد."
+],
+"jakh.purchase.request.attachment_ids": [
+"Drawings or other papers for the buyer.",
+"مخططات أو أوراق أخرى للمشتري."
+],
+"jakh.purchase.request.cost_ids": [
+"The price of each item. Only people who may see prices see it.",
+"سعر كل بند. ولا يراه إلا من يحق له رؤية الأسعار."
+],
+"jakh.purchase.request.line_ids": [
+"What is needed, with the quantity.",
+"ما يلزم مع الكمية."
+],
+"jakh.purchase.request.purchase_order_id": [
+"The order made from this request.",
+"أمر الشراء الذي أُنشئ من هذا الطلب."
+],
+"jakh.purchase.request.required_date": [
+"The day the site needs the goods.",
+"اليوم الذي يحتاج فيه الموقع البضاعة."
+],
+"jakh.purchase.request.reserved_amount": [
+"The part of the budget kept for this request.",
+"الجزء المحجوز من الميزانية لهذا الطلب."
+],
+"jakh.purchase.request.supplier_id": [
+"The supplier the buyer chose.",
+"المورد الذي اختاره المشتري."
+],
 "jakh.quality.check.accepted_quantity": [
 "Worked out by the ERP: checked less rejected.",
 "يحسبه النظام: المفحوص ناقص المرفوض."
@@ -3430,6 +3506,74 @@
 "jakh.site.receipt.validated_by": [
 "The storekeeper who took it into stock.",
 "أمين المخزن الذي أدخله إلى المخزون."
+],
+"jakh.supplier.submission.action_accept": [
+"Accepts what the supplier sent.",
+"يقبل ما أرسله المورد."
+],
+"jakh.supplier.submission.action_apply_quote": [
+"Puts the supplier's prices on the price request.",
+"يضع أسعار المورد في طلب السعر."
+],
+"jakh.supplier.submission.action_prepare_bill": [
+"Makes a draft bill for Finance.",
+"ينشئ مسودة فاتورة للمالية."
+],
+"jakh.supplier.submission.action_reject": [
+"Sends it back with your note.",
+"يعيده مع ملاحظتك."
+],
+"jakh.supplier.submission.attachment_ids": [
+"The files the supplier sent.",
+"الملفات التي أرسلها المورد."
+],
+"jakh.supplier.submission.bill_id": [
+"The draft bill made from it.",
+"مسودة الفاتورة المنشأة منه."
+],
+"jakh.supplier.submission.comment": [
+"What the supplier wrote.",
+"ما كتبه المورد."
+],
+"jakh.supplier.submission.invoice_date": [
+"The date on the supplier's invoice.",
+"التاريخ على فاتورة المورد."
+],
+"jakh.supplier.submission.kind": [
+"A price, an invoice, a delivery date or a message.",
+"سعر أو فاتورة أو موعد تسليم أو رسالة."
+],
+"jakh.supplier.submission.line_ids": [
+"The items with the supplier's price or quantity.",
+"البنود مع سعر المورد أو كميته."
+],
+"jakh.supplier.submission.order_id": [
+"The order or price request it answers.",
+"الأمر أو طلب السعر الذي يجيب عنه."
+],
+"jakh.supplier.submission.previous_id": [
+"The earlier answer this one corrects.",
+"الإجابة السابقة التي تصححها هذه."
+],
+"jakh.supplier.submission.reference": [
+"The supplier's own number.",
+"رقم المورد الخاص."
+],
+"jakh.supplier.submission.review_note": [
+"Your answer. The supplier can read it.",
+"ردك، ويستطيع المورد قراءته."
+],
+"jakh.supplier.submission.reviewed_at": [
+"When it was decided.",
+"وقت القرار."
+],
+"jakh.supplier.submission.reviewed_by": [
+"Who decided.",
+"من قرر."
+],
+"jakh.supplier.submission.valid_until": [
+"The last day the price is good.",
+"آخر يوم لصلاحية السعر."
 ],
 "jakh.wbs.action_release": [
 "A director locks the budget and opens the line for costs.",
@@ -4247,6 +4391,14 @@
 "The unit in which weight is shown.",
 "وحدة الوزن المعروضة."
 ],
+"product.supplierinfo.discount": [
+"The discount in percent.",
+"الخصم بالنسبة المئوية."
+],
+"product.supplierinfo.purchase_requisition_id": [
+"The agreement the price comes from.",
+"الاتفاق الذي جاء منه السعر."
+],
 "product.template.action_open_packaging_barcodes": [
 "Opens the barcodes of boxes and pallets.",
 "يفتح باركودات الصناديق والمنصات."
@@ -4603,6 +4755,262 @@
 "Who does the task. It can be several people.",
 "من ينفذ المهمة، وقد يكونون عدة أشخاص."
 ],
+"purchase.order.action_acknowledge": [
+"Records that the supplier confirmed the order.",
+"يسجل أن المورد أكد الأمر."
+],
+"purchase.order.action_create_invoice": [
+"Makes the draft bill for what arrived.",
+"ينشئ مسودة الفاتورة لما وصل."
+],
+"purchase.order.action_jakh_close_rest": [
+"Closes what the supplier will not deliver, with a reason.",
+"يغلق ما لن يسلّمه المورد مع السبب."
+],
+"purchase.order.action_receive": [
+"Opens the receipt of the goods.",
+"يفتح استلام البضاعة."
+],
+"purchase.order.action_rfq_send": [
+"Writes an email to the supplier with the document.",
+"يكتب رسالة إلى المورد ومعها المستند."
+],
+"purchase.order.action_view_picking": [
+"Opens the receipt of the goods.",
+"يفتح استلام البضاعة."
+],
+"purchase.order.button_approve": [
+"Allows an order above the limit of the buyer.",
+"يسمح بأمر أعلى من حد المشتري."
+],
+"purchase.order.button_cancel": [
+"Stops the order. It is possible only before goods arrive.",
+"يلغي الأمر، ولا يمكن ذلك إلا قبل وصول البضاعة."
+],
+"purchase.order.button_confirm": [
+"Places the order. The budget is charged with it.",
+"يصدر الأمر، ويُحمّل على الميزانية."
+],
+"purchase.order.button_draft": [
+"Opens a cancelled order again.",
+"يعيد فتح أمر ملغى."
+],
+"purchase.order.button_lock": [
+"Protects the order against changes.",
+"يحمي الأمر من التغيير."
+],
+"purchase.order.button_reset_date_order": [
+"Sets the date to today and works out the arrival again.",
+"يجعل التاريخ اليوم ويحسب موعد الوصول من جديد."
+],
+"purchase.order.button_unlock": [
+"Allows changes again.",
+"يسمح بالتغيير من جديد."
+],
+"purchase.order.date_approve": [
+"The day the order was placed.",
+"يوم صدور الأمر."
+],
+"purchase.order.date_planned": [
+"The day the goods should arrive.",
+"اليوم المتوقع لوصول البضاعة."
+],
+"purchase.order.date_promised": [
+"The day the supplier promised.",
+"اليوم الذي وعد به المورد."
+],
+"purchase.order.document_tax_mode": [
+"Whether prices include tax.",
+"هل تشمل الأسعار الضريبة."
+],
+"purchase.order.duplicated_order_ids": [
+"Warns you when another order looks the same.",
+"يحذرك عندما يوجد أمر مشابه."
+],
+"purchase.order.effective_date": [
+"The day the goods arrived.",
+"يوم وصول البضاعة."
+],
+"purchase.order.fiscal_position_id": [
+"The tax rules for this supplier.",
+"قواعد الضريبة لهذا المورد."
+],
+"purchase.order.incoterm_location": [
+"The place named with the delivery terms.",
+"المكان المذكور مع شروط التسليم."
+],
+"purchase.order.invoice_status": [
+"Whether the supplier still has something to bill.",
+"هل بقي للمورد ما يفوتره."
+],
+"purchase.order.line.action_add_from_catalog": [
+"Choose products from pictures.",
+"اختر المنتجات من الصور."
+],
+"purchase.order.line.action_product_forecast_report": [
+"Shows what will come and go.",
+"يعرض ما سيدخل وما سيخرج."
+],
+"purchase.order.order_line": [
+"What you order, with quantity and price.",
+"ما تطلبه مع الكمية والسعر."
+],
+"purchase.order.payment_term_id": [
+"When the supplier is paid.",
+"موعد الدفع للمورد."
+],
+"purchase.order.priority": [
+"The star puts the order first.",
+"تضع النجمة الأمر أولًا."
+],
+"purchase.order.purchase.action_report_purchase_order": [
+"Prints the order.",
+"يطبع الأمر."
+],
+"purchase.order.purchase.report_purchase_quotation": [
+"Prints the request for the supplier.",
+"يطبع الطلب للمورد."
+],
+"purchase.order.receipt_reminder_email": [
+"Sends the supplier a reminder before that day.",
+"يرسل للمورد تذكيرًا قبل ذلك اليوم."
+],
+"purchase.order.receipt_status": [
+"How much has arrived: not received, partially or fully.",
+"ما وصل: لا شيء أو جزء أو الكل."
+],
+"purchase.order.reminder_date_before_receipt": [
+"How many days before.",
+"قبل كم يوم."
+],
+"purchase.order.requisition_id": [
+"The price agreement the order uses.",
+"اتفاق السعر الذي يستخدمه الأمر."
+],
+"purchase.report.category_id": [
+"The group of the product.",
+"فئة المنتج."
+],
+"purchase.report.commercial_partner_id": [
+"The company the supplier belongs to.",
+"الشركة التي يتبعها المورد."
+],
+"purchase.report.country_id": [
+"The country of the supplier.",
+"بلد المورد."
+],
+"purchase.report.date_approve": [
+"The day the order was placed.",
+"يوم صدور الأمر."
+],
+"purchase.report.date_order": [
+"The day the order was asked for.",
+"يوم طلب الأمر."
+],
+"purchase.report.days_to_arrival": [
+"Days from order to arrival.",
+"الأيام من الأمر إلى الوصول."
+],
+"purchase.report.effective_date": [
+"The day the goods arrived.",
+"يوم وصول البضاعة."
+],
+"purchase.report.fiscal_position_id": [
+"The tax rules used.",
+"قواعد الضريبة المستخدمة."
+],
+"purchase.report.nbr_lines": [
+"How many order lines there are.",
+"عدد أسطر الأوامر."
+],
+"purchase.report.order_id": [
+"The purchase order.",
+"أمر الشراء."
+],
+"purchase.report.picking_type_id": [
+"The store that receives.",
+"المخزن المستلم."
+],
+"purchase.report.price_average": [
+"The average price.",
+"متوسط السعر."
+],
+"purchase.report.price_total": [
+"The value with tax.",
+"القيمة مع الضريبة."
+],
+"purchase.report.qty_billed": [
+"The quantity the supplier billed.",
+"الكمية التي فوترها المورد."
+],
+"purchase.report.qty_ordered": [
+"The quantity ordered.",
+"الكمية المطلوبة."
+],
+"purchase.report.qty_received": [
+"The quantity that arrived.",
+"الكمية الواصلة."
+],
+"purchase.report.qty_to_be_billed": [
+"The quantity still to be billed.",
+"الكمية الباقية للفوترة."
+],
+"purchase.report.untaxed_total": [
+"The value before tax.",
+"القيمة قبل الضريبة."
+],
+"purchase.report.volume": [
+"The volume.",
+"الحجم."
+],
+"purchase.report.weight": [
+"The weight.",
+"الوزن."
+],
+"purchase.requisition.action_confirm": [
+"Puts the agreement into force.",
+"يجعل الاتفاق نافذًا."
+],
+"purchase.requisition.action_done": [
+"Ends the agreement.",
+"ينهي الاتفاق."
+],
+"purchase.requisition.action_draft": [
+"Opens it for changes again.",
+"يعيد فتحه للتعديل."
+],
+"purchase.requisition.date_end": [
+"The last day of the agreement.",
+"آخر يوم في الاتفاق."
+],
+"purchase.requisition.date_start": [
+"The first day of the agreement.",
+"أول يوم في الاتفاق."
+],
+"purchase.requisition.line_ids": [
+"The products with the agreed quantity and price.",
+"المنتجات مع الكمية والسعر المتفق عليهما."
+],
+"purchase.requisition.picking_type_id": [
+"The store that receives the goods.",
+"المخزن الذي يستلم البضاعة."
+],
+"purchase.requisition.purchase_requisition.action_purchase_requisition_to_so": [
+"Starts an order with the agreed prices.",
+"يبدأ أمرًا بالأسعار المتفق عليها."
+],
+"purchase.requisition.reference": [
+"The number the supplier gave it.",
+"الرقم الذي أعطاه المورد."
+],
+"purchase.requisition.requisition_type": [
+"An agreement on prices, or a list you order again and again.",
+"اتفاق على الأسعار، أو قائمة تطلبها مرارًا."
+],
+"purchase.requisition.vendor_id": [
+"The supplier of the agreement.",
+"مورد الاتفاق."
+],
 "rating.rating.feedback": [
 "What the client wrote.",
 "ما كتبه العميل."
@@ -4783,6 +5191,10 @@
 "How many days ahead the refill looks.",
 "عدد الأيام التي ينظر إليها حساب إعادة التعبئة."
 ],
+"res.config.settings.module_purchase_alternative": [
+"Asks several suppliers for the same goods and compares them.",
+"يطلب من عدة موردين البضاعة نفسها ويقارنهم."
+],
 "res.config.settings.module_stock_barcode_barcodelookup": [
 "Finds product details by barcode on the internet.",
 "يبحث عن بيانات المنتج بالباركود على الإنترنت."
@@ -4794,6 +5206,194 @@
 "res.config.settings.stock_text_confirmation": [
 "Sends the client a message when goods leave.",
 "يرسل للعميل رسالة عند خروج البضاعة."
+],
+"res.partner.bank_ids": [
+"The bank accounts for payments. Check a new one by telephone.",
+"الحسابات البنكية للدفع. تأكد من الجديد هاتفيًا."
+],
+"res.partner.buyer_id": [
+"Who buys from this supplier.",
+"من يشتري من هذا المورد."
+],
+"res.partner.category_id": [
+"Labels to find the company again.",
+"وسوم للعثور على الشركة."
+],
+"res.partner.child_ids": [
+"The people and addresses of the company.",
+"أشخاص الشركة وعناوينها."
+],
+"res.partner.city": [
+"The city.",
+"المدينة."
+],
+"res.partner.city_id": [
+"The city from the list.",
+"المدينة من القائمة."
+],
+"res.partner.comment": [
+"Notes for colleagues. The company does not see them.",
+"ملاحظات للزملاء، ولا تراها الشركة."
+],
+"res.partner.country_id": [
+"The country.",
+"البلد."
+],
+"res.partner.date_localization": [
+"When the place was last looked up.",
+"آخر مرة حُدد فيها الموقع."
+],
+"res.partner.email": [
+"Orders and letters are sent here.",
+"تُرسل الأوامر والرسائل إلى هنا."
+],
+"res.partner.function": [
+"The job of this person.",
+"وظيفة هذا الشخص."
+],
+"res.partner.geo_localize": [
+"Finds the place on the map from the address.",
+"يجد الموقع على الخريطة من العنوان."
+],
+"res.partner.group_on": [
+"The day on which orders to this supplier are collected.",
+"اليوم الذي تُجمع فيه الأوامر لهذا المورد."
+],
+"res.partner.image_1920": [
+"The logo or a photo.",
+"الشعار أو صورة."
+],
+"res.partner.incoterm_location": [
+"The place named with the delivery terms for sales.",
+"المكان المذكور مع شروط التسليم للمبيعات."
+],
+"res.partner.industry_id": [
+"The line of business.",
+"النشاط."
+],
+"res.partner.invoice_template_pdf_report_id": [
+"The layout of the printed invoice.",
+"شكل الفاتورة المطبوعة."
+],
+"res.partner.mail_action_blacklist_remove": [
+"Allows marketing emails to this address again.",
+"يسمح بالرسائل التسويقية لهذا العنوان من جديد."
+],
+"res.partner.open_commercial_entity": [
+"Opens the parent company.",
+"يفتح الشركة الأم."
+],
+"res.partner.parent_id": [
+"The company this person works for.",
+"الشركة التي يعمل فيها هذا الشخص."
+],
+"res.partner.partner_latitude": [
+"The place on the map, north to south.",
+"الموقع على الخريطة من الشمال إلى الجنوب."
+],
+"res.partner.partner_longitude": [
+"The place on the map, east to west.",
+"الموقع على الخريطة من الشرق إلى الغرب."
+],
+"res.partner.phone": [
+"The telephone number.",
+"رقم الهاتف."
+],
+"res.partner.phone_action_blacklist_remove": [
+"Allows marketing messages to this number again.",
+"يسمح بالرسائل التسويقية لهذا الرقم من جديد."
+],
+"res.partner.picking_warn_msg": [
+"A warning shown in the store.",
+"تحذير يظهر في المخزن."
+],
+"res.partner.property_account_payable_id": [
+"The account for what you owe the company.",
+"حساب ما تدين به للشركة."
+],
+"res.partner.property_account_receivable_id": [
+"The account for what the company owes you.",
+"حساب ما تدين به الشركة لك."
+],
+"res.partner.property_inbound_payment_method_line_id": [
+"How this client pays you.",
+"كيف يدفع لك هذا العميل."
+],
+"res.partner.property_outbound_payment_method_line_id": [
+"How you pay this supplier.",
+"كيف تدفع لهذا المورد."
+],
+"res.partner.property_payment_term_id": [
+"When this client pays you.",
+"متى يدفع لك هذا العميل."
+],
+"res.partner.property_supplier_payment_term_id": [
+"When you pay this supplier.",
+"متى تدفع لهذا المورد."
+],
+"res.partner.purchase_incoterm_location": [
+"The place named with the delivery terms for purchases.",
+"المكان المذكور مع شروط التسليم للمشتريات."
+],
+"res.partner.purchase_warn_msg": [
+"A warning shown when somebody orders here.",
+"تحذير يظهر عند الشراء من هنا."
+],
+"res.partner.qr_code_method": [
+"The kind of payment code printed on invoices.",
+"نوع رمز الدفع المطبوع على الفواتير."
+],
+"res.partner.ref": [
+"Your own number for the company.",
+"رقمك الخاص للشركة."
+],
+"res.partner.routing_endpoint": [
+"The address for electronic invoices.",
+"عنوان الفواتير الإلكترونية."
+],
+"res.partner.routing_scheme": [
+"The kind of address for electronic invoices.",
+"نوع العنوان للفواتير الإلكترونية."
+],
+"res.partner.sale_warn_msg": [
+"A warning shown when somebody makes a sales order.",
+"تحذير يظهر عند إنشاء أمر بيع."
+],
+"res.partner.same_vat_partner_id": [
+"Warns you when another company has the same tax number.",
+"يحذرك عندما يكون لشركة أخرى الرقم الضريبي نفسه."
+],
+"res.partner.state_id": [
+"The emirate or region.",
+"الإمارة أو المنطقة."
+],
+"res.partner.street": [
+"Street and building.",
+"الشارع والمبنى."
+],
+"res.partner.street2": [
+"More of the address.",
+"تكملة العنوان."
+],
+"res.partner.type_address_label": [
+"The kind of address, such as office or delivery.",
+"نوع العنوان، مثل المكتب أو التسليم."
+],
+"res.partner.vat": [
+"The tax number. It must stand on bills.",
+"الرقم الضريبي، ويجب أن يظهر في الفواتير."
+],
+"res.partner.vat_label": [
+"The name of the tax number in this country.",
+"اسم الرقم الضريبي في هذا البلد."
+],
+"res.partner.website": [
+"The website.",
+"الموقع الإلكتروني."
+],
+"res.partner.zip": [
+"The postcode.",
+"الرمز البريدي."
 ],
 "res.users.action_jakh_access_setup": [
 "Opens what this person may see and do. Administrators use it.",
