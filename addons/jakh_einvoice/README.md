@@ -6,7 +6,7 @@ connection is opened. Nothing reaches a customer or the Federal Tax Authority, a
 
 ## What it does
 
-1. **Connection** (Accounting → Configuration → E-invoicing connection): one per company, with the taxpayer and grant
+1. **Connection** (Settings & administration → E-invoicing connection): one per company, with the taxpayer and grant
    IDs the provider shows and its test key. Without a connection nothing appears on invoices and nothing is sent.
 2. **Check with the provider** (E-invoice tab of a posted invoice): JAKH checks the invoice, then the test system does.
    Nothing is kept.
