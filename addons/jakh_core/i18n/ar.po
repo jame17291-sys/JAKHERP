@@ -1201,6 +1201,7 @@ msgstr "المبنى"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_project_project__jakh_location_ids
+#: model_terms:ir.ui.view,arch_db:jakh_core.project_setup_form
 msgid "Buildings / Floors / Zones"
 msgstr "المباني / الطوابق / المناطق"
 
@@ -8595,3 +8596,19 @@ msgstr "الوقت"
 #: model:ir.model,name:jakh_core.model_ir_ui_view
 msgid "View"
 msgstr "العرض"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/documentation.py:0
+msgid "This page does not exist."
+msgstr "هذه الصفحة غير موجودة."
+
+#. module: jakh_core
+#: model:res.groups,name:jakh_core.group_product_editor
+msgid "Add and change products"
+msgstr "إضافة المنتجات وتعديلها"
+
+#. module: jakh_core
+#: model:res.groups,name:jakh_core.group_service_recorder
+msgid "Record measured subcontract work"
+msgstr "تسجيل الأعمال المقيسة لمقاولي الباطن"

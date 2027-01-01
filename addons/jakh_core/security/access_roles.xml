@@ -20,6 +20,20 @@
     <field name="privilege_id" ref="privilege_construction"/>
     <field name="implied_ids" eval="[(4, ref('stock.group_stock_user')), (4, ref('project.group_project_user'))]"/>
   </record>
+  <!-- Owner decision, 1 January 2027: the inventory manager adds products. Product groups and units decide accounts and
+       quantities everywhere, so they stay with the administrator, and nobody gains the right to delete a product. -->
+  <record id="group_product_editor" model="res.groups">
+    <field name="name">Add and change products</field>
+    <field name="privilege_id" ref="privilege_construction"/>
+    <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+  </record>
+  <!-- Owner decision, 1 January 2027: the subcontract manager records the work measured with a subcontractor. A director or
+       Finance still accepts it; orders, terms, certificates and payments stay as they are. -->
+  <record id="group_service_recorder" model="res.groups">
+    <field name="name">Record measured subcontract work</field>
+    <field name="privilege_id" ref="privilege_construction"/>
+    <field name="implied_ids" eval="[(4, ref('group_financial')), (4, ref('project.group_project_user'))]"/>
+  </record>
   <!-- Keeps the plant register and sees plant bookings across projects; never labour crews or cost accounts. -->
   <record id="group_plant" model="res.groups">
     <field name="name">Plant and equipment coordination</field>

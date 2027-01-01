@@ -418,7 +418,8 @@ class TestTransfers(TransactionCase):
         Quant = self.env['stock.quant']
 
         def seen(user):
-            action = Quant.with_user(user).action_jakh_returnables_on_site()
+            # As the menu does it: a person who may only read stock must be able to run the action too.
+            action = self.env.ref('jakh_resources.action_returnables_on_site_open').with_user(user).run()
             domain = action['domain'] if isinstance(action['domain'], list) else ast.literal_eval(action['domain'])
             return Quant.with_user(user).search(domain).filtered(lambda quant: quant.location_id == location)
 

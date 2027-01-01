@@ -1,0 +1,2922 @@
+[
+ {
+  "key": "sales-home",
+  "menu": "jakh_core.menu_area_sales",
+  "article": "crm",
+  "person": "tendering_manager",
+  "related": [
+   "my-pipeline",
+   "tender-register",
+   "quotations"
+  ],
+  "purpose": [
+   "The front page of the sales and tenders area. It shows cards for the screens you may open.",
+   "الصفحة الأولى لقسم المبيعات والمناقصات. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  ],
+  "when": [
+   "When you look for a screen and do not know its place in the menu.",
+   "عندما تبحث عن شاشة ولا تعرف مكانها في القائمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find your screen",
+     "اعثر على شاشتك"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.jakh-area-card .jakh-area-title",
+      "Press the title of a card to open that screen.",
+      "اضغط عنوان البطاقة لفتح شاشتها."
+     ],
+     [
+      "css:.jakh-area-card li button",
+      "Or press one of the names under it.",
+      "أو اضغط أحد الأسماء تحته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The tendering manager of the sample company opens the pipeline, the tender register and the quotations from here. A quantity surveyor sees only the estimates.",
+   "يفتح مدير المناقصات في شركة العينة من هنا مسار الفرص وسجل المناقصات وعروض الأسعار. ولا يرى مسّاح الكميات إلا دراسات التكاليف."
+  ],
+  "mistakes": [
+   [
+    [
+     "A screen from this guide is missing",
+     "شاشة من هذا الدليل غير موجودة"
+    ],
+    [
+     "Your designation does not include it. Ask an administrator.",
+     "وظيفتك لا تشملها. اسأل مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "my-pipeline",
+  "menu": "crm.menu_crm_opportunities",
+  "article": "crm",
+  "person": "tendering_manager",
+  "also": [
+   "crm.crm_menu_config"
+  ],
+  "related": [
+   "leads",
+   "tender-register",
+   "sales-forecast"
+  ],
+  "purpose": [
+   "Your chances to win work, as cards on a board. Each card moves to the right until it is won.",
+   "فرصك للفوز بالأعمال كبطاقات على لوحة. وتتحرك كل بطاقة إلى أن تفوز بها."
+  ],
+  "when": [
+   "Every day, when you call, meet or hear from a client.",
+   "كل يوم عندما تتصل بعميل أو تلتقيه أو تسمع منه."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Work with the board",
+     "اعمل على اللوحة"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_kanban_group:nth-child(1) .o_kanban_header",
+      "Each column is one stage, with the value of its cards.",
+      "كل عمود مرحلة مع قيمة بطاقاتها."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Drag a card to the next stage, or press it to open it.",
+      "اسحب بطاقة إلى المرحلة التالية أو اضغطها لفتحها."
+     ],
+     [
+      "css:.o_searchview_facet",
+      "Only your own cards show. Remove this filter to see everybody's.",
+      "تظهر بطاقاتك فقط. أزل هذا المرشح لترى بطاقات الجميع."
+     ],
+     [
+      "new",
+      "Press {} for a new chance.",
+      "اضغط {} لفرصة جديدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Keep one card up to date",
+     "حدّث بطاقة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Desert Star Hotel Refurbishment"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:expected_revenue",
+      "Enter what the work is worth.",
+      "أدخل قيمة العمل."
+     ],
+     [
+      "field:date_deadline",
+      "Enter when you expect the answer.",
+      "أدخل متى تتوقع الرد."
+     ],
+     [
+      "button:action_sale_quotations_new",
+      "Press {} to make an offer.",
+      "اضغط {} لتقديم عرض."
+     ],
+     [
+      "button:action_set_won_rainbowman",
+      "Press {} when you get the work.",
+      "اضغط {} عندما تحصل على العمل."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has 22 million of hotel refurbishment in the stage Qualified and 31 million of townhouses in Proposition. Five won jobs became its projects.",
+   "لدى شركة العينة تجديد فندق بقيمة 22 مليونًا في مرحلة مؤهل ومنازل بقيمة 31 مليونًا في مرحلة العرض. وأصبحت خمسة أعمال رابحة مشاريعها."
+  ],
+  "after": [
+   "For a formal tender, open the same card in {menu:jakh_estimate.menu_tender_register}. It adds deadlines, the bid decision and the bond.",
+   "للمناقصة الرسمية افتح البطاقة نفسها في {menu:jakh_estimate.menu_tender_register}. فهي تضيف المواعيد وقرار المشاركة والضمان."
+  ],
+  "mistakes": [
+   [
+    [
+     "A card stands still for weeks",
+     "بطاقة لا تتحرك منذ أسابيع"
+    ],
+    [
+     "Plan the next call on it, or mark it as lost with the reason.",
+     "خطط للمكالمة التالية عليها أو ضع عليها علامة الخسارة مع السبب."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Opportunity",
+     "فرصة"
+    ],
+    [
+     "A real chance to sell work to a client.",
+     "احتمال حقيقي لبيع عمل لعميل."
+    ]
+   ]
+  ],
+  "clip": {
+   "title": [
+    "Move an opportunity to the next stage",
+    "انقل فرصة إلى المرحلة التالية"
+   ],
+   "height": 820,
+   "steps": [
+    [
+     [
+      "drag",
+      "css:.o_kanban_group:nth-child(1) .o_kanban_record:not(.o_kanban_ghost)",
+      "css:.o_kanban_group:nth-child(2) .o_kanban_header"
+     ]
+    ],
+    [
+     [
+      "wait",
+      "1.5"
+     ]
+    ]
+   ],
+   "captions": [
+    [
+     "Hold the card and drag it to the next column.",
+     "أمسك البطاقة واسحبها إلى العمود التالي."
+    ],
+    [
+     "The stage is saved at once, and the totals at the top change.",
+     "تُحفظ المرحلة فورًا وتتغير المجاميع في الأعلى."
+    ]
+   ]
+  }
+ },
+ {
+  "key": "my-sales-activities",
+  "menu": "crm.crm_lead_menu_my_activities",
+  "article": "crm",
+  "person": "director",
+  "related": [
+   "my-pipeline",
+   "activity-plans"
+  ],
+  "purpose": [
+   "Your chances sorted by what you must do next.",
+   "فرصك مرتبة حسب ما يجب أن تفعله تاليًا."
+  ],
+  "when": [
+   "Every morning.",
+   "كل صباح."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Do what is due",
+     "افعل ما حان وقته"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "The screen opens with your own activities. Search here for others.",
+      "تُفتح الشاشة بأنشطتك. ابحث هنا عن غيرها."
+     ],
+     [
+      "css:.o_control_panel .o_switch_view.o_activity",
+      "Press this button to see them by kind of activity, and to plan a call, an email or a meeting.",
+      "اضغط هذا الزر لرؤيتها حسب نوع النشاط وللتخطيط لمكالمة أو رسالة أو اجتماع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The follow-on façade package of Crescent Tower has a reminder for 2 January. It belongs to the administrator, so the director's own list is empty.",
+   "لحزمة الواجهة اللاحقة في برج الهلال تذكير ليوم 2 يناير. وهو يخص مدير النظام، فقائمة المدير العام نفسه فارغة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The list is empty",
+     "القائمة فارغة"
+    ],
+    [
+     "No reminder is planned for you. Plan one on a card of your pipeline.",
+     "لا تذكير مخططًا لك. خطط لواحد على بطاقة في مسارك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "my-quotations",
+  "menu": "sale_crm.sale_order_menu_quotations_crm",
+  "article": "sales",
+  "person": "tendering_manager",
+  "related": [
+   "quotations",
+   "my-pipeline"
+  ],
+  "purpose": [
+   "The quotations that you wrote.",
+   "عروض الأسعار التي كتبتها."
+  ],
+  "when": [
+   "When you want to see who has not answered yet.",
+   "عندما تريد أن ترى من لم يرد بعد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Follow your offers",
+     "تابع عروضك"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "css:.o_searchview_facet",
+      "Only your own offers show.",
+      "تظهر عروضك فقط."
+     ],
+     [
+      "column:state",
+      "{} shows whether it was sent.",
+      "{} تبيّن هل أُرسل."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط السطر لفتحه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Yousef Hamdan has two open offers to Silver Palm Investments: one sent, over 24,600, and one draft over 14,500.",
+   "لدى يوسف حمدان عرضان مفتوحان لسيلفر بالم: واحد مرسل بمبلغ 24,600 ومسودة بمبلغ 14,500."
+  ],
+  "mistakes": [
+   [
+    [
+     "An offer of a colleague is missing",
+     "عرض زميل غير موجود"
+    ],
+    [
+     "Remove the filter, or open {menu:sale.menu_sale_quotations}.",
+     "أزل المرشح أو افتح {menu:sale.menu_sale_quotations}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "sales-teams-board",
+  "menu": "crm.sales_team_menu_team_pipeline",
+  "article": "crm",
+  "person": "tendering_manager",
+  "related": [
+   "sales-teams",
+   "my-pipeline"
+  ],
+  "purpose": [
+   "One card for each sales team, as a way into its chances.",
+   "بطاقة لكل فريق مبيعات، كمدخل إلى فرصه."
+  ],
+  "when": [
+   "When you lead more than one team.",
+   "عندما تقود أكثر من فريق."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Open a team",
+     "افتح فريقًا"
+    ],
+    "width": 1400,
+    "height": 700,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Press a card to see all chances of the team.",
+      "اضغط بطاقة لرؤية كل فرص الفريق."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one team, named Sales.",
+   "لدى شركة العينة فريق واحد اسمه المبيعات."
+  ],
+  "mistakes": [
+   [
+    [
+     "A team is missing",
+     "فريق غير موجود"
+    ],
+    [
+     "A director adds it in {menu:crm.crm_team_config}.",
+     "يضيفه المدير العام في {menu:crm.crm_team_config}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "sales-customers",
+  "menu": "crm.res_partner_menu_customer",
+  "article": "crm",
+  "person": "tendering_manager",
+  "related": [
+   "customers",
+   "leads"
+  ],
+  "purpose": [
+   "All companies and people you know: clients, suppliers and contacts.",
+   "كل الشركات والأشخاص الذين تعرفهم: العملاء والموردون وجهات الاتصال."
+  ],
+  "when": [
+   "When you need a phone number, or meet a new client.",
+   "عندما تحتاج إلى رقم هاتف أو تلتقي عميلًا جديدًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a company",
+     "اعثر على شركة"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name here.",
+      "اكتب هنا اسمًا."
+     ],
+     [
+      "column:phone",
+      "The {} stands in the list.",
+      "{} موجود في القائمة."
+     ],
+     [
+      "new",
+      "Press {} only when the company is not there yet.",
+      "اضغط {} فقط إذا لم تكن الشركة موجودة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Silver Palm Investments is one record. Its tenders, quotations and project all point to it.",
+   "سيلفر بالم سجل واحد. وتشير إليه كل مناقصاتها وعروضها ومشروعها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The same company stands twice",
+     "الشركة نفسها موجودة مرتين"
+    ],
+    [
+     "Ask an administrator to merge them. Do not delete one by yourself.",
+     "اطلب من مدير النظام دمجهما، ولا تحذف أحدهما بنفسك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "leads",
+  "menu": "crm.crm_menu_leads",
+  "article": "crm",
+  "person": "director",
+  "related": [
+   "my-pipeline",
+   "leads-report"
+  ],
+  "purpose": [
+   "First contacts that nobody has checked yet, such as an email from your website.",
+   "أول تواصل لم يراجعه أحد بعد، مثل رسالة من موقعك."
+  ],
+  "when": [
+   "Every day: decide whether it is a real chance.",
+   "كل يوم: قرر هل هو احتمال حقيقي."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Look through the leads",
+     "راجع العملاء المحتملين"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:name",
+      "{} says what they want.",
+      "{} يبيّن ما يريدون."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط السطر لفتحه."
+     ],
+     [
+      "new",
+      "Press {} after a phone call.",
+      "اضغط {} بعد مكالمة هاتفية."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Make a chance of it",
+     "حوّله إلى فرصة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Steel gates for a warehouse"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "css:.o_statusbar_buttons button.btn-primary, .o_statusbar_buttons button:first-child",
+      "Press {} and choose the customer.",
+      "اضغط {} واختر العميل."
+     ],
+     [
+      "css:.o_statusbar_buttons button:nth-of-type(2)",
+      "Press {} when it is nothing for you.",
+      "اضغط {} إذا لم يكن مناسبًا لك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Two leads wait in the sample company: steel gates for a warehouse, and a precast fence for a school.",
+   "ينتظر في شركة العينة عميلان محتملان: بوابات حديد لمستودع وسور خرساني جاهز لمدرسة."
+  ],
+  "after": [
+   "It becomes a card in {menu:crm.menu_crm_opportunities}.",
+   "يصبح بطاقة في {menu:crm.menu_crm_opportunities}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The same request came twice",
+     "الطلب نفسه وصل مرتين"
+    ],
+    [
+     "When you convert the second, choose to merge it with the first.",
+     "عند تحويل الثاني اختر دمجه مع الأول."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Lead",
+     "عميل محتمل"
+    ],
+    [
+     "A first contact that may become work.",
+     "تواصل أول قد يصبح عملًا."
+    ]
+   ]
+  ],
+  "setup": [
+   [
+    "A salesperson sees only their own records. A director sees all.",
+    "لا يرى البائع إلا سجلاته. ويرى المدير العام الكل."
+   ]
+  ]
+ },
+ {
+  "key": "sales-forecast",
+  "menu": "crm.crm_menu_forecast",
+  "article": "crm",
+  "person": "tendering_manager",
+  "related": [
+   "my-pipeline",
+   "pipeline-report"
+  ],
+  "purpose": [
+   "Shows how much work you can expect in each month.",
+   "يبيّن كم من العمل تتوقع في كل شهر."
+  ],
+  "when": [
+   "Every month, to plan crews and money.",
+   "كل شهر لتخطيط الطواقم والسيولة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the months",
+     "اقرأ الأشهر"
+    ],
+    "width": 1700,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_kanban_group:nth-child(1) .o_kanban_header",
+      "Each column is a month. Its sum is the value times the chance to win.",
+      "كل عمود شهر. ومجموعه هو القيمة مضروبة في احتمال الفوز."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Drag a card to another month when the client is later.",
+      "اسحب البطاقة إلى شهر آخر إذا تأخر العميل."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The pump station is worth 3.15 million with a chance of about 71 percent. It counts with 2.23 million.",
+   "قيمة محطة الضخ 3.15 مليون واحتمال الفوز نحو 71 بالمئة. فتُحسب بمبلغ 2.23 مليون."
+  ],
+  "mistakes": [
+   [
+    [
+     "Cards stand in the column None",
+     "بطاقات في عمود لا شيء"
+    ],
+    [
+     "They have no expected closing date. Enter it on the card.",
+     "ليس لها تاريخ إغلاق متوقع. أدخله في البطاقة."
+    ]
+   ],
+   [
+    [
+     "A card counts as zero",
+     "بطاقة تُحسب صفرًا"
+    ],
+    [
+     "Its chance to win is zero. Correct it on the card.",
+     "احتمال الفوز فيها صفر. صححه في البطاقة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "pipeline-report",
+  "menu": "crm.crm_opportunity_report_menu",
+  "article": "crm",
+  "person": "tendering_manager",
+  "related": [
+   "sales-forecast",
+   "leads-report",
+   "sales-activity-report"
+  ],
+  "purpose": [
+   "Shows the value of all chances by stage and month.",
+   "يبيّن قيمة كل الفرص حسب المرحلة والشهر."
+  ],
+  "when": [
+   "For the monthly sales meeting.",
+   "لاجتماع المبيعات الشهري."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the picture",
+     "اقرأ الرسم"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas",
+      "One bar is one stage.",
+      "العمود الواحد مرحلة واحدة."
+     ],
+     [
+      "view:pivot",
+      "Press {} for the numbers.",
+      "اضغط {} للأرقام."
+     ],
+     [
+      "view:list",
+      "Press {} for the cards themselves.",
+      "اضغط {} للبطاقات نفسها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The bar Won holds about 96 million: the five projects of the sample company. The open stages are small, so new work is needed for next year.",
+   "يضم عمود رابح نحو 96 مليونًا: المشاريع الخمسة لشركة العينة. والمراحل المفتوحة صغيرة، فيلزم عمل جديد للسنة القادمة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The sums are lower than the values of the cards",
+     "المجاميع أقل من قيم البطاقات"
+    ],
+    [
+     "The report multiplies each value with the chance to win. Choose expected revenue at the top to see the full value.",
+     "يضرب التقرير كل قيمة في احتمال الفوز. اختر الإيراد المتوقع في الأعلى لترى القيمة الكاملة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "leads-report",
+  "menu": "crm.crm_opportunity_report_menu_lead",
+  "article": "crm",
+  "person": "director",
+  "related": [
+   "leads",
+   "pipeline-report"
+  ],
+  "purpose": [
+   "Counts the first contacts by month and by where they came from.",
+   "يعدّ التواصل الأول حسب الشهر ومصدره."
+  ],
+  "when": [
+   "When you decide where to spend money on advertising.",
+   "عندما تقرر أين تنفق على الإعلان."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the picture",
+     "اقرأ الرسم"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas",
+      "Each bar or point is one month.",
+      "كل عمود أو نقطة شهر واحد."
+     ],
+     [
+      "view:pivot",
+      "Press {} to group them by source.",
+      "اضغط {} لتجميعها حسب المصدر."
+     ]
+    ],
+    "click": [
+     "css:.o_facet_remove",
+     "css:.o_facet_remove"
+    ]
+   }
+  ],
+  "example": [
+   "All records of the sample company were created in December 2026, so there is one bar. In your company you see how the months differ.",
+   "أُنشئت كل سجلات شركة العينة في ديسمبر 2026 فيظهر عمود واحد. وفي شركتك ترى كيف تختلف الأشهر."
+  ],
+  "mistakes": [
+   [
+    [
+     "Nobody knows where the leads come from",
+     "لا أحد يعرف مصدر العملاء المحتملين"
+    ],
+    [
+     "Fill in the source on the tab Extra Info of each lead.",
+     "املأ المصدر في تبويب معلومات إضافية لكل عميل محتمل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "sales-activity-report",
+  "menu": "crm.crm_activity_report_menu",
+  "article": "crm",
+  "person": "tendering_manager",
+  "related": [
+   "my-sales-activities",
+   "pipeline-report"
+  ],
+  "purpose": [
+   "Shows what was really done: calls, emails and meetings.",
+   "يبيّن ما نُفذ فعلًا: المكالمات والرسائل والاجتماعات."
+  ],
+  "when": [
+   "Every month, to see whether clients are looked after.",
+   "كل شهر لترى هل يُعتنى بالعملاء."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the picture",
+     "اقرأ الرسم"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas",
+      "Each bar or point is one month.",
+      "كل عمود أو نقطة شهر واحد."
+     ],
+     [
+      "css:.o_searchview_input",
+      "Type a name or choose a filter here.",
+      "اكتب هنا اسمًا أو اختر مرشحًا."
+     ],
+     [
+      "view:pivot",
+      "Press {} for the numbers by person.",
+      "اضغط {} للأرقام حسب الشخص."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "All sales work of the sample company was recorded in December 2026, when the sample data was made. So the picture has one month.",
+   "سُجل كل عمل المبيعات في شركة العينة في ديسمبر 2026 عند إنشاء بيانات العينة، فلا يظهر في الرسم إلا شهر واحد."
+  ],
+  "mistakes": [
+   [
+    [
+     "Work was done but is not counted",
+     "نُفذ عمل ولم يُحسب"
+    ],
+    [
+     "Only activities that are marked as done count. Press the check mark on the reminder.",
+     "لا تُحسب إلا الأنشطة التي وُضعت عليها علامة تم. اضغط علامة الإنجاز على التذكير."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "sales-crm-settings",
+  "menu": "crm.crm_config_settings_menu",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "leads",
+   "sales-teams"
+  ],
+  "purpose": [
+   "Turns optional parts of sales work on or off for the whole company.",
+   "يفعّل أجزاء اختيارية من المبيعات أو يوقفها للشركة كلها."
+  ],
+  "when": [
+   "Once, at the start.",
+   "مرة واحدة عند البداية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose what your sales team uses",
+     "اختر ما يستخدمه فريق المبيعات"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_setting_box",
+      "Each box is one option. Its text says what changes.",
+      "كل مربع خيار، ويشرح نصه ما يتغير."
+     ],
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Press {}. The page reloads.",
+      "اضغط {}، فتُحمّل الصفحة من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses leads, so first contacts are checked before they become chances.",
+   "تستخدم شركة العينة العملاء المحتملين، فيُراجع التواصل الأول قبل أن يصبح فرصة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The menu for leads is gone",
+     "اختفت قائمة العملاء المحتملين"
+    ],
+    [
+     "Somebody switched the option off here.",
+     "أوقف أحد الخيار هنا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "sales-teams",
+  "menu": "crm.crm_team_config",
+  "article": "crm",
+  "person": "director",
+  "also": [
+   "sale.sales_team_config"
+  ],
+  "related": [
+   "sales-teams-board",
+   "my-pipeline"
+  ],
+  "purpose": [
+   "The sales teams with their leader and members.",
+   "فرق المبيعات مع قائدها وأعضائها."
+  ],
+  "when": [
+   "When you start, and when somebody joins or leaves.",
+   "عند البداية، وعندما ينضم شخص أو يغادر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the teams",
+     "شاهد الفرق"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the team.",
+      "{} هو الفريق."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Set up a team",
+     "أعدّ فريقًا"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Sales"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter the name.",
+      "أدخل الاسم."
+     ],
+     [
+      "field:user_id",
+      "Choose the leader.",
+      "اختر القائد."
+     ],
+     [
+      "css:.o_field_widget[name=member_ids], .o_field_widget[name=crm_team_member_ids]",
+      "Add the people of the team.",
+      "أضف أعضاء الفريق."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The team Sales has one salesperson, Yousef Hamdan, next to the administrator.",
+   "في فريق المبيعات بائع واحد هو يوسف حمدان إلى جانب مدير النظام."
+  ],
+  "mistakes": [
+   [
+    [
+     "A person is missing from the choice",
+     "شخص غير معروض للاختيار"
+    ],
+    [
+     "The person has no access to sales yet. An administrator gives it.",
+     "ليس للشخص وصول إلى المبيعات بعد. يمنحه مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "sales-activity-types",
+  "menu": "crm.crm_team_menu_config_activity_types",
+  "article": "communication",
+  "person": "director",
+  "related": [
+   "activity-plans",
+   "my-sales-activities"
+  ],
+  "purpose": [
+   "The kinds of reminder for sales, such as a call or a meeting.",
+   "أنواع التذكير للمبيعات، مثل مكالمة أو اجتماع."
+  ],
+  "when": [
+   "When you want another kind, or another number of days.",
+   "عندما تريد نوعًا آخر أو عدد أيام آخر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the kinds",
+     "اعرف الأنواع"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:name",
+      "{} is what people choose.",
+      "{} هو ما يختاره الأشخاص."
+     ],
+     [
+      "column:delay_label",
+      "{} says after how many days it falls due.",
+      "يبيّن {} بعد كم يوم يستحق."
+     ],
+     [
+      "new",
+      "Press {} to add a kind.",
+      "اضغط {} لإضافة نوع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A call falls due after 2 days, an email on the same day.",
+   "تستحق المكالمة بعد يومين والرسالة في اليوم نفسه."
+  ],
+  "mistakes": [
+   [
+    [
+     "The kind shows on other screens too",
+     "يظهر النوع في شاشات أخرى أيضًا"
+    ],
+    [
+     "Kinds without a chosen document are shared by the whole ERP.",
+     "الأنواع بلا مستند محدد مشتركة في النظام كله."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "activity-plans",
+  "menu": "crm.mail_activity_plan_menu_config_lead",
+  "article": "communication",
+  "person": "director",
+  "related": [
+   "sales-activity-types",
+   "my-sales-activities"
+  ],
+  "purpose": [
+   "A ready list of steps that you start on a chance with one press.",
+   "قائمة خطوات جاهزة تبدؤها على الفرصة بضغطة واحدة."
+  ],
+  "when": [
+   "When you follow every new client in the same way.",
+   "عندما تتابع كل عميل جديد بالطريقة نفسها."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the plans",
+     "شاهد الخطط"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "column:name",
+      "{} is what you choose on a card.",
+      "{} هو ما تختاره على البطاقة."
+     ],
+     [
+      "column:steps_count",
+      "{} is the number of reminders it makes.",
+      "{} هو عدد التذكيرات التي تنشئها."
+     ],
+     [
+      "new",
+      "Press {} to write a plan.",
+      "اضغط {} لكتابة خطة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The plan Construction opportunity qualification holds the steps to check a new construction client.",
+   "تضم خطة تأهيل فرصة إنشائية خطوات مراجعة عميل إنشاءات جديد."
+  ],
+  "mistakes": [
+   [
+    [
+     "The plan is not offered on a card",
+     "الخطة غير معروضة على البطاقة"
+    ],
+    [
+     "It has no steps, or it belongs to another company.",
+     "بلا خطوات أو تتبع شركة أخرى."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "recurring-plans",
+  "menu": "crm.crm_recurring_plan_menu_config",
+  "article": "crm",
+  "person": "director",
+  "related": [
+   "my-pipeline"
+  ],
+  "purpose": [
+   "How often an income comes back, for example each month. Use it for maintenance contracts.",
+   "كم مرة يتكرر الدخل، مثل كل شهر. استخدمه لعقود الصيانة."
+  ],
+  "when": [
+   "Only when the supplied plans do not fit.",
+   "فقط عندما لا تناسبك الخطط الموجودة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the plans",
+     "شاهد الخطط"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is what you choose on a card.",
+      "{} هو ما تختاره على البطاقة."
+     ],
+     [
+      "column:number_of_months",
+      "{} tells how many months one period has.",
+      "{} يبيّن كم شهرًا في الفترة الواحدة."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Monthly has 1 month, Yearly 12, and Over 3 years 36.",
+   "للشهرية شهر واحد وللسنوية 12 ولثلاث سنوات 36."
+  ],
+  "mistakes": [
+   [
+    [
+     "You do not see recurring income on the cards",
+     "لا ترى الدخل المتكرر على البطاقات"
+    ],
+    [
+     "The option is off in the settings of sales work.",
+     "الخيار موقوف في إعدادات المبيعات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "sales-stages",
+  "menu": "crm.menu_crm_lead_stage_act",
+  "article": "crm",
+  "person": "director",
+  "related": [
+   "my-pipeline",
+   "lost-reasons"
+  ],
+  "purpose": [
+   "The columns of the board, from first talk to won.",
+   "أعمدة اللوحة من أول حديث إلى الفوز."
+  ],
+  "when": [
+   "Once at the start. Few stages with a clear meaning work best.",
+   "مرة عند البداية. والمراحل القليلة الواضحة أفضل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Order the stages",
+     "رتّب المراحل"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the title of a column.",
+      "{} هو عنوان العمود."
+     ],
+     [
+      "css:.o_data_row:first-child .o_row_handle",
+      "Drag this handle to change the order.",
+      "اسحب هذا المقبض لتغيير الترتيب."
+     ],
+     [
+      "column:is_won",
+      "Exactly the stage that means won has this mark.",
+      "المرحلة التي تعني الفوز فقط لها هذه العلامة."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses New, Qualified, Proposition and Won.",
+   "تستخدم شركة العينة جديد ومؤهل وعرض ورابح."
+  ],
+  "mistakes": [
+   [
+    [
+     "A stage cannot be deleted",
+     "لا يمكن حذف مرحلة"
+    ],
+    [
+     "Cards still stand in it. Move them first.",
+     "ما زالت فيها بطاقات. انقلها أولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "sales-tags",
+  "menu": "crm.menu_crm_lead_categ",
+  "article": "crm",
+  "person": "director",
+  "related": [
+   "my-pipeline",
+   "sales-report"
+  ],
+  "purpose": [
+   "Short coloured words on chances and quotations, to group them.",
+   "كلمات قصيرة ملونة على الفرص وعروض الأسعار لتجميعها."
+  ],
+  "when": [
+   "When you want to see all work of one kind, such as fit-out.",
+   "عندما تريد رؤية كل أعمال نوع واحد، مثل التشطيب."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Add a tag",
+     "أضف وسمًا"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the word.",
+      "{} هي الكلمة."
+     ],
+     [
+      "new",
+      "Press {} and type it.",
+      "اضغط {} واكتبها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has the tag Commercial fit-out.",
+   "لدى شركة العينة الوسم تشطيب تجاري."
+  ],
+  "mistakes": [
+   [
+    [
+     "There are two tags for the same thing",
+     "هناك وسمان للشيء نفسه"
+    ],
+    [
+     "Keep one. Look in the list before you add a new one.",
+     "احتفظ بواحد. وانظر في القائمة قبل إضافة جديد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "lost-reasons",
+  "menu": "crm.menu_crm_lost_reason",
+  "article": "crm",
+  "person": "director",
+  "related": [
+   "my-pipeline",
+   "pipeline-report"
+  ],
+  "purpose": [
+   "The reasons people choose when a chance is lost.",
+   "الأسباب التي يختارها الناس عند خسارة فرصة."
+  ],
+  "when": [
+   "Once at the start, with the reasons of your own business.",
+   "مرة عند البداية، بأسباب عملك أنت."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Add a reason",
+     "أضف سببًا"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the reason.",
+      "{} هو السبب."
+     ],
+     [
+      "new",
+      "Press {} and type it.",
+      "اضغط {} واكتبه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has three: too expensive, no people or skills, and not enough stock.",
+   "لدى شركة العينة ثلاثة: غالٍ جدًا، ولا يوجد أشخاص أو مهارات، ومخزون غير كافٍ."
+  ],
+  "mistakes": [
+   [
+    [
+     "Everybody chooses the same reason",
+     "الجميع يختار السبب نفسه"
+    ],
+    [
+     "The list is too short. Add reasons you can act on, such as late offer.",
+     "القائمة قصيرة جدًا. أضف أسبابًا يمكنك معالجتها، مثل تأخر العرض."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "quotations",
+  "menu": "sale.menu_sale_quotations",
+  "article": "sales",
+  "person": "tendering_manager",
+  "related": [
+   "sales-orders",
+   "quotation-templates",
+   "boq-estimates"
+  ],
+  "purpose": [
+   "Written offers to clients, with quantities and prices.",
+   "عروض مكتوبة للعملاء بالكميات والأسعار."
+  ],
+  "when": [
+   "For small jobs and single works. For a whole project the quotation comes from the approved estimate by itself.",
+   "للأعمال الصغيرة والمفردة. أما المشروع الكامل فيأتي عرضه من دراسة التكاليف المعتمدة تلقائيًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the offers",
+     "شاهد العروض"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:state",
+      "{} shows whether it is a draft, sent or accepted.",
+      "{} تبيّن هل هو مسودة أو مرسل أو مقبول."
+     ],
+     [
+      "column:amount_total",
+      "{} is what the client would pay.",
+      "{} هو ما سيدفعه العميل."
+     ],
+     [
+      "new",
+      "Press {} to write an offer.",
+      "اضغط {} لكتابة عرض."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Write an offer",
+     "اكتب عرضًا"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "S00013"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:partner_id",
+      "Choose the client.",
+      "اختر العميل."
+     ],
+     [
+      "field:validity_date",
+      "Enter the last day of the offer.",
+      "أدخل آخر يوم للعرض."
+     ],
+     [
+      "field:order_line",
+      "Add the work with quantity and price.",
+      "أضف الأعمال مع الكمية والسعر."
+     ],
+     [
+      "css:.o_statusbar_buttons button[name=action_quotation_send] ~ button[name=action_quotation_send]",
+      "Press {} to email it.",
+      "اضغط {} لإرساله بالبريد."
+     ],
+     [
+      "button:action_confirm",
+      "When the client says yes, press {}.",
+      "عندما يوافق العميل اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "S00013 offers Silver Palm Investments the repair of 60 m of boundary wall for 24,600. That is 410 for each metre, valid until 29 January.",
+   "يعرض S00013 على سيلفر بالم إصلاح 60 مترًا من سور بمبلغ 24,600. أي 410 للمتر، وهو سارٍ حتى 29 يناير."
+  ],
+  "after": [
+   "A confirmed offer becomes an order in {menu:sale.menu_sale_order}.",
+   "يصبح العرض المؤكد أمرًا في {menu:sale.menu_sale_order}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The price is wrong for this client",
+     "السعر خاطئ لهذا العميل"
+    ],
+    [
+     "Check the price list on the offer.",
+     "راجع قائمة الأسعار في العرض."
+    ]
+   ],
+   [
+    [
+     "The client accepted after the last day",
+     "قبل العميل بعد آخر يوم"
+    ],
+    [
+     "Enter a new date before you confirm, and check your costs again.",
+     "أدخل تاريخًا جديدًا قبل التأكيد وراجع تكاليفك من جديد."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Quotation",
+     "عرض سعر"
+    ],
+    [
+     "An offer that the client has not accepted yet.",
+     "عرض لم يقبله العميل بعد."
+    ]
+   ]
+  ],
+  "setup": [
+   [
+    "A salesperson sees only their own records. A director sees all.",
+    "لا يرى البائع إلا سجلاته. ويرى المدير العام الكل."
+   ]
+  ]
+ },
+ {
+  "key": "sales-orders",
+  "menu": "sale.menu_sale_order",
+  "article": "sales",
+  "person": "director",
+  "related": [
+   "quotations",
+   "sales-report"
+  ],
+  "purpose": [
+   "Offers that a client accepted.",
+   "العروض التي قبلها العميل."
+  ],
+  "when": [
+   "When you want to deliver or invoice an accepted job.",
+   "عندما تريد تسليم عمل مقبول أو فوترته."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the orders",
+     "شاهد الأوامر"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:partner_id",
+      "One line is one order of one client.",
+      "السطر الواحد أمر لعميل واحد."
+     ],
+     [
+      "column:invoice_status",
+      "{} shows what can be invoiced now.",
+      "{} تبيّن ما يمكن فوترته الآن."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط السطر لفتحه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The five projects of the sample company are orders here, from 4.3 million for the mall to 32.2 million for Marina Gate.",
+   "المشاريع الخمسة لشركة العينة أوامر هنا، من 4.3 مليون للمول إلى 32.2 مليون لمارينا جيت."
+  ],
+  "after": [
+   "Projects are invoiced through payment certificates, not from the order. Small jobs are invoiced here.",
+   "تُفوتر المشاريع عبر شهادات الدفع لا من الأمر. والأعمال الصغيرة تُفوتر هنا."
+  ],
+  "mistakes": [
+   [
+    [
+     "The client wants to change an order",
+     "يريد العميل تغيير أمر"
+    ],
+    [
+     "For a project write a change event. For a small job change the lines, as long as nothing was invoiced.",
+     "للمشروع اكتب حدث تغيير. وللعمل الصغير عدّل الأسطر ما دام لم يُفوتر شيء."
+    ]
+   ]
+  ],
+  "setup": [
+   [
+    "A salesperson sees only their own records. A director sees all.",
+    "لا يرى البائع إلا سجلاته. ويرى المدير العام الكل."
+   ]
+  ]
+ },
+ {
+  "key": "services-material",
+  "menu": "sale.menu_service_material",
+  "article": "sales",
+  "person": "tendering_manager",
+  "related": [
+   "sales-orders",
+   "all-timesheets"
+  ],
+  "purpose": [
+   "Hours, materials and costs that a client pays extra, and that are not invoiced yet.",
+   "ساعات ومواد وتكاليف يدفعها العميل إضافيًا ولم تُفوتر بعد."
+  ],
+  "when": [
+   "When a client agreed to pay for the real hours and material.",
+   "عندما يوافق العميل على دفع الساعات والمواد الفعلية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Enter extra work",
+     "أدخل عملًا إضافيًا"
+    ],
+    "width": 1500,
+    "height": 800,
+    "steps": [
+     [
+      "css:.o_searchview_facet",
+      "Only your own lines of today show. Remove the filters to see more.",
+      "تظهر أسطرك لليوم فقط. أزل المرشحات لترى المزيد."
+     ],
+     [
+      "new",
+      "Press {} to add a line.",
+      "اضغط {} لإضافة سطر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has no work of this kind; its list is empty. Extra work on its projects goes through change events.",
+   "ليس لدى شركة العينة عمل من هذا النوع، فقائمتها فارغة. والعمل الإضافي في مشاريعها يمر عبر أحداث التغيير."
+  ],
+  "mistakes": [
+   [
+    [
+     "A line does not reach the invoice",
+     "سطر لا يصل إلى الفاتورة"
+    ],
+    [
+     "It names no customer order, or its product is not invoiced by cost.",
+     "لا يذكر أمر العميل أو أن منتجه لا يُفوتر حسب التكلفة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "customers",
+  "menu": "sale.res_partner_menu",
+  "article": "sales",
+  "person": "tendering_manager",
+  "related": [
+   "sales-customers",
+   "quotations"
+  ],
+  "purpose": [
+   "The companies that buy from you.",
+   "الشركات التي تشتري منك."
+  ],
+  "when": [
+   "Before the first quotation to a new client.",
+   "قبل أول عرض لعميل جديد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See your clients",
+     "شاهد عملاءك"
+    ],
+    "width": 1700,
+    "click": [
+     "view:list"
+    ],
+    "steps": [
+     [
+      "column:display_name",
+      "Each line is one client.",
+      "كل سطر عميل واحد."
+     ],
+     [
+      "column:phone",
+      "The {} helps you to reach them.",
+      "{} يساعدك على التواصل معهم."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Silver Palm Investments, Marina Gate Holdings and Crescent Bay Developments are clients of the sample company.",
+   "سيلفر بالم ومارينا جيت القابضة وكريسنت باي عملاء شركة العينة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A supplier is not in this list",
+     "مورد غير موجود في هذه القائمة"
+    ],
+    [
+     "This list shows clients only. Suppliers are in {menu:account.menu_account_supplier}.",
+     "تعرض هذه القائمة العملاء فقط. والموردون في {menu:account.menu_account_supplier}."
+    ]
+   ]
+  ],
+  "also": [
+   "account.menu_account_customer"
+  ]
+ },
+ {
+  "key": "sales-products",
+  "menu": "sale.menu_product_template_action",
+  "article": "products",
+  "person": "tendering_manager",
+  "related": [
+   "price-lists",
+   "quotations"
+  ],
+  "purpose": [
+   "The works and goods that you can put on a quotation, with their normal price.",
+   "الأعمال والبضائع التي يمكن وضعها في عرض السعر بسعرها العادي."
+  ],
+  "when": [
+   "When you look for the right item for an offer.",
+   "عندما تبحث عن البند المناسب لعرض."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find an item",
+     "اعثر على بند"
+    ],
+    "width": 1700,
+    "click": [
+     "view:list"
+    ],
+    "steps": [
+     [
+      "css:.o_searchview_input",
+      "Type a name or a number here.",
+      "اكتب هنا اسمًا أو رقمًا."
+     ],
+     [
+      "column:list_price",
+      "{} is the normal price before discounts.",
+      "{} هو السعر العادي قبل الخصم."
+     ],
+     [
+      "row:0",
+      "Press a row to open it.",
+      "اضغط السطر لفتحه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Most offers of the sample company use one item, Measured construction work, and say on the line what it is.",
+   "تستخدم معظم عروض شركة العينة بندًا واحدًا هو أعمال إنشائية مقيسة وتذكر في السطر ما هو."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot change an item",
+     "لا يمكنك تغيير بند"
+    ],
+    [
+     "The inventory manager and the administrator keep the list of products.",
+     "مدير المخزون ومدير النظام هما من يديران قائمة المنتجات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "price-lists",
+  "menu": "sale.menu_product_pricelist_main",
+  "article": "sales",
+  "person": "director",
+  "related": [
+   "sales-products",
+   "quotations"
+  ],
+  "purpose": [
+   "Special prices: another currency, a discount, or a price for a large quantity.",
+   "أسعار خاصة: عملة أخرى أو خصم أو سعر لكمية كبيرة."
+  ],
+  "when": [
+   "When a client gets other prices than everybody else.",
+   "عندما يحصل عميل على أسعار غير الآخرين."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the lists",
+     "شاهد القوائم"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is the list.",
+      "{} هي القائمة."
+     ],
+     [
+      "column:currency_id",
+      "Every list has one {}.",
+      "لكل قائمة {} واحدة."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} لإضافة واحدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look into a list",
+     "انظر داخل قائمة"
+    ],
+    "domain": [
+     [
+      "currency_id.name",
+      "=",
+      "AED"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter a name that says for whom it is.",
+      "أدخل اسمًا يبيّن لمن هي."
+     ],
+     [
+      "field:item_ids",
+      "Add the prices and discounts that differ.",
+      "أضف الأسعار والخصومات المختلفة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The list of the sample company works in dirhams and has no special prices. Every offer uses the price typed on the line.",
+   "قائمة شركة العينة بالدرهم وبلا أسعار خاصة. ويستخدم كل عرض السعر المكتوب في السطر."
+  ],
+  "mistakes": [
+   [
+    [
+     "A new list does not change an old offer",
+     "القائمة الجديدة لا تغير عرضًا قديمًا"
+    ],
+    [
+     "Open the offer, choose the list and press the button that updates the prices.",
+     "افتح العرض واختر القائمة واضغط زر تحديث الأسعار."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "sales-report",
+  "menu": "sale.menu_reporting_sales",
+  "article": "sales",
+  "person": "director",
+  "related": [
+   "sales-by-person",
+   "sales-by-product",
+   "sales-by-customer"
+  ],
+  "purpose": [
+   "Shows what was sold, month by month.",
+   "يبيّن ما بيع شهرًا بعد شهر."
+  ],
+  "when": [
+   "Every month.",
+   "كل شهر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the picture",
+     "اقرأ الرسم"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas",
+      "Each point is one month.",
+      "كل نقطة شهر واحد."
+     ],
+     [
+      "css:.o_action_manager button.btn-primary.dropdown-toggle",
+      "Press here and choose the total instead of the quantity.",
+      "اضغط هنا واختر المجموع بدل الكمية."
+     ],
+     [
+      "view:pivot",
+      "Press {} for the numbers.",
+      "اضغط {} للأرقام."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The high point in January 2026 is the order of Palm Crest Villas. December has only small jobs.",
+   "القمة في يناير 2026 هي أمر بالم كريست. وليس في ديسمبر إلا أعمال صغيرة."
+  ],
+  "mistakes": [
+   [
+    [
+     "An offer is not in the report",
+     "عرض غير موجود في التقرير"
+    ],
+    [
+     "Only accepted orders of the last year count. Change the filters to see more.",
+     "لا تُحسب إلا الأوامر المقبولة في آخر سنة. غيّر المرشحات لترى المزيد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "sales-by-person",
+  "menu": "sale.menu_reporting_salespeople",
+  "article": "sales",
+  "person": "director",
+  "related": [
+   "sales-report",
+   "sales-activity-report"
+  ],
+  "purpose": [
+   "Shows what each salesperson sold.",
+   "يبيّن ما باعه كل بائع."
+  ],
+  "when": [
+   "When you pay a commission or plan the work of the team.",
+   "عندما تدفع عمولة أو تخطط لعمل الفريق."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare the people",
+     "قارن الأشخاص"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas",
+      "Each colour is one person.",
+      "كل لون شخص واحد."
+     ],
+     [
+      "css:.o_action_manager button.btn-primary.dropdown-toggle",
+      "It opens with the quantity. Press here and choose the total to see the money.",
+      "يُفتح بالكمية. اضغط هنا واختر المجموع لرؤية المبالغ."
+     ],
+     [
+      "view:pivot",
+      "Press {} for the numbers.",
+      "اضغط {} للأرقام."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The five projects are in the name of the director, Khalid Al Mansoori, because they came from approved estimates.",
+   "المشاريع الخمسة باسم المدير العام خالد المنصوري لأنها جاءت من دراسات تكلفة معتمدة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A sale counts for the wrong person",
+     "بيعة محسوبة لشخص خاطئ"
+    ],
+    [
+     "Change the salesperson on the order, in the tab Other Info.",
+     "غيّر البائع في الأمر، في تبويب معلومات أخرى."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "sales-by-product",
+  "menu": "sale.menu_reporting_product",
+  "article": "sales",
+  "person": "director",
+  "related": [
+   "sales-report",
+   "sales-products"
+  ],
+  "purpose": [
+   "Shows which works and goods were sold most.",
+   "يبيّن أي الأعمال والبضائع بيعت أكثر."
+  ],
+  "when": [
+   "When you decide what to offer more of.",
+   "عندما تقرر ماذا تعرض أكثر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare the items",
+     "قارن البنود"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas",
+      "The picture shows the items by value or quantity.",
+      "يعرض الرسم البنود حسب القيمة أو الكمية."
+     ],
+     [
+      "view:pivot",
+      "Press {} for the numbers.",
+      "اضغط {} للأرقام."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Almost everything the sample company sells is measured construction work, so look at the estimates for more detail.",
+   "كل ما تبيعه شركة العينة تقريبًا أعمال إنشائية مقيسة، فانظر في دراسات التكاليف لمزيد من التفصيل."
+  ],
+  "mistakes": [
+   [
+    [
+     "One item holds all sales",
+     "بند واحد يضم كل المبيعات"
+    ],
+    [
+     "That is normal for contracting. Use separate items only when you need them in a report.",
+     "هذا طبيعي في المقاولات. استخدم بنودًا منفصلة فقط عندما تحتاجها في تقرير."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "sales-by-customer",
+  "menu": "sale.menu_reporting_customer",
+  "article": "sales",
+  "person": "director",
+  "related": [
+   "sales-report",
+   "customers"
+  ],
+  "purpose": [
+   "Shows how much each client bought.",
+   "يبيّن كم اشترى كل عميل."
+  ],
+  "when": [
+   "When you check how much you depend on one client.",
+   "عندما تراجع مدى اعتمادك على عميل واحد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare the clients",
+     "قارن العملاء"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_graph_renderer canvas",
+      "The picture shows the clients by value or quantity.",
+      "يعرض الرسم العملاء حسب القيمة أو الكمية."
+     ],
+     [
+      "css:.o_action_manager button.btn-primary.dropdown-toggle",
+      "It opens with the quantity. Press here and choose the total to see the money.",
+      "يُفتح بالكمية. اضغط هنا واختر المجموع لرؤية المبالغ."
+     ],
+     [
+      "view:pivot",
+      "Press {} for the numbers.",
+      "اضغط {} للأرقام."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Two clients, Marina Gate Holdings and Crescent Bay Developments, hold two thirds of the sales.",
+   "عميلان هما مارينا جيت القابضة وكريسنت باي لديهما ثلثا المبيعات."
+  ],
+  "mistakes": [
+   [
+    [
+     "A client stands twice",
+     "عميل موجود مرتين"
+    ],
+    [
+     "It has two records. Ask an administrator to merge them.",
+     "له سجلان. اطلب من مدير النظام دمجهما."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "sales-settings",
+  "menu": "sale.menu_sale_general_settings",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "quotations",
+   "quotation-templates",
+   "payment-companies"
+  ],
+  "purpose": [
+   "Turns optional parts of quotations and orders on or off for the whole company.",
+   "يفعّل أجزاء اختيارية من عروض الأسعار والأوامر أو يوقفها للشركة كلها."
+  ],
+  "when": [
+   "Once, at the start.",
+   "مرة واحدة عند البداية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose what your offers use",
+     "اختر ما تستخدمه عروضك"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_setting_box",
+      "Each box is one option. Its text says what changes.",
+      "كل مربع خيار، ويشرح نصه ما يتغير."
+     ],
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Press {}. The page reloads.",
+      "اضغط {}، فتُحمّل الصفحة من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses templates, so its offers start with the right lines.",
+   "تستخدم شركة العينة القوالب، فتبدأ عروضها بالأسطر الصحيحة."
+  ],
+  "mistakes": [
+   [
+    [
+     "A box cannot be switched off",
+     "لا يمكن إيقاف مربع"
+    ],
+    [
+     "Another part of the ERP needs it.",
+     "جزء آخر من النظام يحتاجه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "payment-companies",
+  "menu": "sale.payment_provider_menu",
+  "article": "sales",
+  "person": "admin",
+  "related": [
+   "sales-settings",
+   "quotations"
+  ],
+  "purpose": [
+   "Companies that take card payments from your clients over the internet.",
+   "شركات تستلم مدفوعات البطاقات من عملائك عبر الإنترنت."
+  ],
+  "when": [
+   "Only when clients shall pay online. Most contractors are paid by bank transfer and need nothing here.",
+   "فقط عندما يدفع العملاء عبر الإنترنت. ومعظم المقاولين يُدفع لهم بالتحويل ولا يحتاجون إلى شيء هنا."
+  ],
+  "setup": [
+   [
+    "You need a contract with the payment company first. It gives you the keys.",
+    "تحتاج أولًا إلى عقد مع شركة الدفع. وهي تعطيك المفاتيح."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the companies",
+     "شاهد الشركات"
+    ],
+    "width": 1500,
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Each card is one company. None is switched on at first.",
+      "كل بطاقة شركة واحدة. ولا تكون أي منها مفعّلة في البداية."
+     ],
+     [
+      "css:.o_searchview_input",
+      "Type the name of your company here.",
+      "اكتب هنا اسم شركتك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses none of them. Its clients pay by bank transfer.",
+   "لا تستخدم شركة العينة أيًا منها. ويدفع عملاؤها بالتحويل البنكي."
+  ],
+  "mistakes": [
+   [
+    [
+     "A test payment moved no money",
+     "دفعة تجريبية لم تنقل مالًا"
+    ],
+    [
+     "In test mode nothing is paid. Switch to live only after the payment company agreed.",
+     "في وضع الاختبار لا يُدفع شيء. انتقل إلى الوضع الفعلي فقط بعد موافقة شركة الدفع."
+    ]
+   ],
+   [
+    [
+     "You want to type the keys into a message",
+     "تريد كتابة المفاتيح في رسالة"
+    ],
+    [
+     "Never do that. Enter them only on the card of the company.",
+     "لا تفعل ذلك أبدًا. أدخلها فقط في بطاقة الشركة."
+    ]
+   ]
+  ],
+  "also": [
+   "account_payment.payment_provider_menu"
+  ]
+ },
+ {
+  "key": "quotation-templates",
+  "menu": "sale_management.sale_order_template_menu",
+  "article": "sales",
+  "person": "director",
+  "related": [
+   "quotations",
+   "quotation-pages"
+  ],
+  "purpose": [
+   "Ready offers with the usual lines, texts and conditions.",
+   "عروض جاهزة بالأسطر والنصوص والشروط المعتادة."
+  ],
+  "when": [
+   "When you write the same kind of offer again and again.",
+   "عندما تكتب النوع نفسه من العروض مرارًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the templates",
+     "شاهد القوالب"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is what you choose on an offer.",
+      "{} هو ما تختاره في العرض."
+     ],
+     [
+      "new",
+      "Press {} to write one.",
+      "اضغط {} لكتابة واحد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look into a template",
+     "انظر داخل قالب"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Construction works quotation"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Enter a clear {}.",
+      "أدخل {} واضحًا."
+     ],
+     [
+      "field:sale_order_template_line_ids",
+      "Add the lines that every offer starts with.",
+      "أضف الأسطر التي يبدأ بها كل عرض."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one template, Construction works quotation.",
+   "لدى شركة العينة قالب واحد هو عرض سعر أعمال إنشائية."
+  ],
+  "mistakes": [
+   [
+    [
+     "A change does not reach old offers",
+     "التغيير لا يصل إلى العروض القديمة"
+    ],
+    [
+     "A template is copied when it is chosen. Choose it again on a draft.",
+     "يُنسخ القالب عند اختياره. اختره من جديد في المسودة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "quotation-pages",
+  "menu": "sale_pdf_quote_builder.sale_menu_quotation_document_action",
+  "article": "sales",
+  "person": "director",
+  "related": [
+   "quotation-templates",
+   "quotations"
+  ],
+  "purpose": [
+   "PDF pages that are printed before or after your offers, such as a cover or your conditions.",
+   "صفحات PDF تُطبع قبل عروضك أو بعدها، مثل غلاف أو شروطك."
+  ],
+  "when": [
+   "Once, when your design is ready, and each time it changes.",
+   "مرة عندما يجهز تصميمك، وكلما تغير."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the pages",
+     "شاهد الصفحات"
+    ],
+    "width": 1400,
+    "height": 800,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Press a card to open a page.",
+      "اضغط بطاقة لفتح صفحة."
+     ],
+     [
+      "new",
+      "Press {} to add a PDF file.",
+      "اضغط {} لإضافة ملف PDF."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one cover page, marked as an invented example.",
+   "لدى شركة العينة صفحة غلاف واحدة مكتوب عليها أنها مثال مخترع."
+  ],
+  "mistakes": [
+   [
+    [
+     "The page is not printed",
+     "الصفحة لا تُطبع"
+    ],
+    [
+     "Choose it on the offer, in the tab for the quote builder, or switch on that every offer gets it.",
+     "اخترها في العرض، في تبويب أداة إنشاء عروض الأسعار، أو فعّل إضافتها إلى كل عرض."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "estimating-home",
+  "menu": "jakh_estimate.menu_estimates",
+  "article": "estimate",
+  "person": "estimator",
+  "related": [
+   "tender-register",
+   "boq-estimates",
+   "boq-import"
+  ],
+  "purpose": [
+   "The front page for tenders and prices. It shows cards for the screens you may open.",
+   "الصفحة الأولى للمناقصات والأسعار. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  ],
+  "when": [
+   "When you start to work on a tender.",
+   "عندما تبدأ العمل على مناقصة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find your screen",
+     "اعثر على شاشتك"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.jakh-area-card .jakh-area-title",
+      "Press the title of a card to open that screen.",
+      "اضغط عنوان البطاقة لفتح شاشتها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "An estimator goes from here to the register, reads the client's bill of quantities from Excel and then opens the estimate.",
+   "ينتقل المقدّر من هنا إلى السجل ثم يقرأ جدول كميات العميل من Excel ثم يفتح دراسة التكاليف."
+  ],
+  "mistakes": [
+   [
+    [
+     "The register of tenders is missing",
+     "سجل المناقصات غير موجود"
+    ],
+    [
+     "Your designation sees estimates but not clients. Ask an administrator.",
+     "وظيفتك ترى دراسات التكاليف ولا ترى العملاء. اسأل مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "tender-register",
+  "menu": "jakh_estimate.menu_tender_register",
+  "article": "estimate",
+  "person": "tendering_manager",
+  "related": [
+   "my-pipeline",
+   "tender-questions",
+   "boq-estimates"
+  ],
+  "purpose": [
+   "All tenders with their number, deadline, bid decision and bond.",
+   "كل المناقصات مع رقمها وموعدها وقرار المشاركة والضمان."
+  ],
+  "when": [
+   "On the day an invitation comes, and every morning to see the deadlines.",
+   "يوم وصول الدعوة، وكل صباح لمراجعة المواعيد."
+  ],
+  "setup": [
+   [
+    "A tender is the same record as a card in the pipeline. It appears here once it has a tender number, a deadline or a decision.",
+    "المناقصة هي السجل نفسه كبطاقة في مسار الفرص. وتظهر هنا عندما يكون لها رقم أو موعد أو قرار."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the deadlines",
+     "شاهد المواعيد"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:jakh_submission_deadline",
+      "{} is the last moment to hand in the offer.",
+      "{} هو آخر موعد لتسليم العرض."
+     ],
+     [
+      "column:jakh_tender_status",
+      "{} shows how far it is.",
+      "{} تبيّن إلى أين وصلت."
+     ],
+     [
+      "new",
+      "Press {} when an invitation comes.",
+      "اضغط {} عند وصول دعوة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Decide and follow it",
+     "قرر وتابع"
+    ],
+    "domain": [
+     [
+      "jakh_tender_reference",
+      "=",
+      "EX-RFP-102"
+     ]
+    ],
+    "click": [
+     "css:.o_notebook .nav-item:last-child button, .o_notebook .nav-item:last-child a"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:jakh_tender_reference",
+      "Enter the client's number.",
+      "أدخل رقم العميل."
+     ],
+     [
+      "field:jakh_submission_deadline",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:jakh_estimator_id",
+      "Choose who works out the price.",
+      "اختر من يحسب السعر."
+     ],
+     [
+      "field:jakh_bid_decision",
+      "Write the reasons, then decide whether to make an offer.",
+      "اكتب الأسباب ثم قرر هل تقدم عرضًا."
+     ],
+     [
+      "field:jakh_bond_status",
+      "Here you see whether the bond is missing.",
+      "هنا ترى هل الضمان ناقص."
+     ],
+     [
+      "button:action_jakh_new_estimate",
+      "Press {} to start the price.",
+      "اضغط {} لبدء حساب السعر."
+     ],
+     [
+      "button:action_jakh_tender_submitted",
+      "When the offer is handed in, press {}.",
+      "عند تسليم العرض اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The pump station, EX-RFP-102, is worth 3.15 million and must be handed in on 8 January. The company decided to bid, but the bid bond is still missing.",
+   "قيمة محطة الضخ EX-RFP-102 هي 3.15 مليون ويجب تسليم عرضها في 8 يناير. وقررت الشركة المشاركة لكن ضمان المناقصة ما زال ناقصًا."
+  ],
+  "after": [
+   "When you win, press Tender won. The project comes from handing over the approved estimate.",
+   "عند الفوز اضغط فزنا بالمناقصة. ويأتي المشروع من تسليم دراسة التكاليف المعتمدة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The tender cannot be marked as submitted",
+     "لا يمكن وضع علامة التقديم"
+    ],
+    [
+     "The bid bond is missing, or it ends before your offer does.",
+     "ضمان المناقصة ناقص أو ينتهي قبل عرضك."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Bid bond",
+     "ضمان المناقصة"
+    ],
+    [
+     "A bank promises to pay the client if you win and then step back.",
+     "يتعهد بنك بأن يدفع للعميل إذا فزت ثم انسحبت."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "tender-questions",
+  "menu": "jakh_estimate.menu_tender_clarifications",
+  "article": "estimate",
+  "person": "estimator",
+  "related": [
+   "tender-register",
+   "boq-estimates"
+  ],
+  "purpose": [
+   "The questions about tenders, with the answers of the clients.",
+   "الأسئلة عن المناقصات مع ردود العملاء."
+  ],
+  "when": [
+   "While you price a tender and something is not clear.",
+   "أثناء تسعير مناقصة عندما لا يكون شيء واضحًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Follow the questions",
+     "تابع الأسئلة"
+    ],
+    "width": 2300,
+    "steps": [
+     [
+      "column:lead_id",
+      "{} is the tender.",
+      "{} هي المناقصة."
+     ],
+     [
+      "column:question",
+      "{} is what was asked.",
+      "{} هو ما سُئل."
+     ],
+     [
+      "column:response",
+      "Enter the {} when it comes.",
+      "أدخل {} عند وصوله."
+     ],
+     [
+      "column:state",
+      "{} shows which still wait.",
+      "{} تبيّن ما ينتظر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Question Q-01 on the pump station asks whether the crane rail is part of the tender. It has no answer yet, so the price stays open.",
+   "يسأل السؤال Q-01 عن محطة الضخ هل سكة الرافعة جزء من المناقصة. ولا رد بعد، فيبقى السعر مفتوحًا."
+  ],
+  "after": [
+   "The open questions are counted in {menu:jakh_estimate.menu_tender_register}.",
+   "تُعدّ الأسئلة المفتوحة في {menu:jakh_estimate.menu_tender_register}."
+  ],
+  "mistakes": [
+   [
+    [
+     "The client did not answer in time",
+     "لم يرد العميل في الوقت"
+    ],
+    [
+     "Write in your offer what you assumed.",
+     "اكتب في عرضك ما افترضته."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "boq-import",
+  "menu": "jakh_estimate.menu_boq_intake",
+  "article": "estimate",
+  "person": "estimator",
+  "related": [
+   "boq-estimates",
+   "study-versions"
+  ],
+  "purpose": [
+   "Reads the client's bill of quantities from Excel into an estimate, and lets you check it first.",
+   "يقرأ جدول كميات العميل من Excel إلى دراسة تكلفة ويتيح لك مراجعته أولًا."
+  ],
+  "when": [
+   "When the client sends hundreds of items. Typing them would take days.",
+   "عندما يرسل العميل مئات البنود. فكتابتها تأخذ أيامًا."
+  ],
+  "setup": [
+   [
+    "The estimate must exist and be a draft.",
+    "يجب أن تكون دراسة التكاليف موجودة ومسودة."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Give the files",
+     "أعطِ الملفات"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Pump station items",
+       "بنود محطة الضخ"
+      ]
+     ]
+    ],
+    "height": 2200,
+    "full": true,
+    "steps": [
+     [
+      "button:action_download_template",
+      "Press {} to get an empty file with the right columns.",
+      "اضغط {} للحصول على ملف فارغ بالأعمدة الصحيحة."
+     ],
+     [
+      "field:name",
+      "Give the import a name.",
+      "أعطِ الاستيراد اسمًا."
+     ],
+     [
+      "field:estimate_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:file_ids",
+      "Add the Excel or CSV files here.",
+      "أضف ملفات Excel أو CSV هنا."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Check and add the lines",
+     "راجع الأسطر وأضفها"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "Entrance finishes workbook intake"
+     ]
+    ],
+    "height": 2200,
+    "full": true,
+    "steps": [
+     [
+      "field:error_count",
+      "{} must be zero.",
+      "{} يجب أن يكون صفرًا."
+     ],
+     [
+      "field:confirmed",
+      "Compare the totals with the client's file and tick this.",
+      "قارن المجاميع بملف العميل وضع هذه العلامة."
+     ],
+     [
+      "button:action_review",
+      "Press {}.",
+      "اضغط {}."
+     ],
+     [
+      "button:action_reset",
+      "If something is wrong, press {} and start again.",
+      "إذا كان شيء خاطئًا فاضغط {} وابدأ من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The file for the entrance finishes was read without mistakes. Nobody has approved it yet, so the estimate EST/2026/00009 is still empty.",
+   "قُرئ ملف تشطيبات المدخل بلا أخطاء. ولم يوافق عليه أحد بعد، فما زالت دراسة التكاليف EST/2026/00009 فارغة."
+  ],
+  "after": [
+   "Press Add reviewed rows to BOQ. All lines are added at once, or none.",
+   "اضغط زر إضافة البنود المراجعة إلى جدول الكميات. فتُضاف كل الأسطر معًا أو لا شيء."
+  ],
+  "mistakes": [
+   [
+    [
+     "Lines are refused",
+     "تُرفض أسطر"
+    ],
+    [
+     "The unit, the product or the cost code is not known in the ERP. The preview names the line.",
+     "الوحدة أو المنتج أو رمز التكلفة غير معروف في النظام. وتذكر المعاينة رقم السطر."
+    ]
+   ],
+   [
+    [
+     "A cell with a formula is refused",
+     "تُرفض خلية فيها معادلة"
+    ],
+    [
+     "Copy the sheet and paste only the values.",
+     "انسخ الورقة والصق القيم فقط."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "BOQ",
+     "جدول الكميات"
+    ],
+    [
+     "Bill of quantities: all work of a job as items with quantity and unit.",
+     "كل أعمال المشروع كبنود لها كمية ووحدة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "boq-estimates",
+  "menu": "jakh_estimate.menu_boq_estimates",
+  "article": "estimate",
+  "person": "estimator",
+  "related": [
+   "tender-register",
+   "boq-import",
+   "study-versions"
+  ],
+  "purpose": [
+   "Works out what a job will cost and what you ask for.",
+   "يحسب كم سيكلف العمل وكم ستطلب."
+  ],
+  "when": [
+   "For every tender, after the decision to bid.",
+   "لكل مناقصة بعد قرار المشاركة."
+  ],
+  "setup": [
+   [
+    "Estimators write estimates. Only a director approves them and hands them over.",
+    "يكتب المقدّرون الدراسات. ولا يعتمدها ويسلمها إلا المدير العام."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the estimates",
+     "شاهد الدراسات"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:title",
+      "{} says what is priced.",
+      "{} يبيّن ما يُسعّر."
+     ],
+     [
+      "column:sell_amount",
+      "{} is what you ask for.",
+      "{} هو ما تطلبه."
+     ],
+     [
+      "column:state",
+      "{} shows whether it is a draft, in review, approved or handed over.",
+      "{} تبيّن هل هي مسودة أو قيد المراجعة أو معتمدة أو مسلّمة."
+     ],
+     [
+      "new",
+      "Press {} to start one.",
+      "اضغط {} لبدء واحدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look at an estimate",
+     "انظر إلى دراسة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "EST/2026/00001"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "css:.o_form_sheet .o_group, .o_form_sheet .jakh-estimate-summary",
+      "The totals at the top change with every line.",
+      "تتغير المجاميع في الأعلى مع كل سطر."
+     ],
+     [
+      "field:line_ids",
+      "Each line is one item with quantity, cost and price.",
+      "كل سطر بند بكمية وتكلفة وسعر."
+     ],
+     [
+      "css:.o_notebook .nav-item:last-child button, .o_notebook .nav-item:last-child a",
+      "On {} set overhead and profit.",
+      "في {} حدد المصاريف العامة والربح."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The clinic extension costs 11.6 million. With overhead and profit the price is 13,780,800, so 2,180,800 remain. It waits for the director.",
+   "يكلف توسيع العيادة 11.6 مليون. ومع المصاريف العامة والربح يصبح السعر 13,780,800، فيبقى 2,180,800. وهو ينتظر المدير العام."
+  ],
+  "after": [
+   "After approval a director presses Create quotation & project. The offer, the project and its budget are made from the same numbers.",
+   "بعد الاعتماد يضغط المدير العام زر إنشاء عرض سعر ومشروع. فيُنشأ العرض والمشروع وميزانيته من الأرقام نفسها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The estimate cannot be approved",
+     "لا يمكن اعتماد الدراسة"
+    ],
+    [
+     "A line has no product or no cost code.",
+     "سطر بلا منتج أو بلا رمز تكلفة."
+    ]
+   ],
+   [
+    [
+     "An approved price must change",
+     "يجب تغيير سعر معتمد"
+    ],
+    [
+     "It is locked. Press New revision and change the copy.",
+     "هو مقفل. اضغط مراجعة جديدة وعدّل النسخة."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Margin",
+     "الهامش"
+    ],
+    [
+     "What is left of the price after all costs.",
+     "ما يبقى من السعر بعد كل التكاليف."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "study-versions",
+  "menu": "jakh_estimate.menu_estimate_versions",
+  "article": "estimate",
+  "person": "estimator",
+  "related": [
+   "boq-estimates",
+   "estimate-analysis"
+  ],
+  "purpose": [
+   "Fixed copies of an estimate, so that you can see what changed between two prices.",
+   "نسخ ثابتة من دراسة التكاليف لترى ما تغير بين سعرين."
+  ],
+  "when": [
+   "Before a talk with the client, and when somebody asks why the price changed.",
+   "قبل التفاوض مع العميل، وعندما يسأل أحد لماذا تغير السعر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare versions",
+     "قارن النسخ"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:number",
+      "Each line is one version of one estimate.",
+      "كل سطر نسخة من دراسة واحدة."
+     ],
+     [
+      "column:modified_count",
+      "{} tells how many items changed.",
+      "{} يبيّن كم بندًا تغير."
+     ],
+     [
+      "row:0",
+      "Press a row to read the changes.",
+      "اضغط السطر لقراءة التغييرات."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The estimate of the mall fit-out has two versions. The first added the shopfront and the building services; the second is the approved one with the same price.",
+   "لدراسة تشطيب المول نسختان. أضافت الأولى واجهة المحل والأعمال الكهروميكانيكية، والثانية هي المعتمدة بالسعر نفسه."
+  ],
+  "mistakes": [
+   [
+    [
+     "A version is wrong",
+     "نسخة خاطئة"
+    ],
+    [
+     "Nobody can change or delete a version. Correct the estimate and save a new one.",
+     "لا يستطيع أحد تغيير نسخة أو حذفها. صحح الدراسة واحفظ نسخة جديدة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "estimate-analysis",
+  "menu": "jakh_estimate.menu_estimate_analysis",
+  "article": "estimate",
+  "person": "tendering_manager",
+  "related": [
+   "boq-estimates",
+   "pipeline-report"
+  ],
+  "purpose": [
+   "Compares cost, price and margin of all estimates in the currency of the company.",
+   "يقارن تكلفة كل الدراسات وسعرها وهامشها بعملة الشركة."
+  ],
+  "when": [
+   "Every quarter, and before you decide how low a price may go.",
+   "كل ربع سنة، وقبل أن تقرر إلى أي حد يمكن خفض السعر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare the estimates",
+     "قارن الدراسات"
+    ],
+    "width": 1700,
+    "height": 850,
+    "keep": 240,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "Press the plus sign to open a row further.",
+      "اضغط علامة الزائد لفتح السطر أكثر."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "Press a number to see its estimates.",
+      "اضغط رقمًا لرؤية دراساته."
+     ],
+     [
+      "view:graph",
+      "Press {} for a picture.",
+      "اضغط {} لرسم."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The five jobs the sample company won all have the same margin, 17.35 percent of the price.",
+   "كل الأعمال الخمسة التي فازت بها شركة العينة لها الهامش نفسه، 17.35 بالمئة من السعر."
+  ],
+  "mistakes": [
+   [
+    [
+     "An estimate in another currency is missing",
+     "دراسة بعملة أخرى غير موجودة"
+    ],
+    [
+     "This report counts only the currency of the company.",
+     "يحسب هذا التقرير عملة الشركة فقط."
+    ]
+   ]
+  ]
+ }
+]

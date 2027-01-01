@@ -163,7 +163,7 @@
       <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_cost_type" string="Cost type" context="{'group_by': 'cost_type'}"/><filter name="group_wbs" string="WBS line" context="{'group_by': 'wbs_id'}"/></group>
       <searchpanel><field name="project_id" enable_counters="1"/><field name="cost_type" select="multi" enable_counters="1"/></searchpanel></search></field></record>
   <record id="action_budget_lines" model="ir.actions.act_window"><field name="name">Budget by cost type</field><field name="res_model">jakh.wbs.budget.line</field><field name="view_mode">list,pivot</field>
-    <field name="view_id" ref="budget_line_list_report"/><field name="context">{'search_default_group_project': 1, 'search_default_group_cost_type': 1}</field></record>
+    <field name="view_id" ref="budget_line_list_report"/><field name="search_view_id" ref="budget_line_search"/><field name="context">{'search_default_group_project': 1, 'search_default_group_cost_type': 1}</field></record>
   <menuitem id="menu_cost_by_type" name="Budget vs committed vs actual by cost type" parent="jakh_core.menu_reports_cost" action="action_cost_analysis" sequence="20"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
   <!-- The budget breakdown itself, kept with the WBS budget. -->

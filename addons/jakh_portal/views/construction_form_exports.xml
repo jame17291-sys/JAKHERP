@@ -89,6 +89,11 @@
         <attribute name="invisible">work_request</attribute>
         <attribute name="required">not work_request</attribute>
       </xpath>
+      <xpath expr="//field[@name='location_id']" position="attributes">
+        <attribute name="invisible">0</attribute>
+        <attribute name="required">work_request</attribute>
+        <attribute name="readonly">state != 'draft'</attribute>
+      </xpath>
       <xpath expr="//field[@name='material_installation_id']" position="after">
         <field name="work_request" readonly="state != 'draft' or material_installation_id" force_save="1"/>
         <field name="inspection_activity" required="work_request" readonly="portal_inspection_requested_at or state in ('closed', 'cancelled')"/>

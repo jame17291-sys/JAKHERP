@@ -12,7 +12,7 @@ from odoo import Command
 from odoo.exceptions import UserError
 
 from extend_demo_readiness import require_demo, REVIEW_KEY
-from expand_sales_demo import Coverage, financial_baseline, verify_financial_baseline
+from expand_sales_demo import KEY as EXPANDED_KEY, Coverage, financial_baseline, verify_financial_baseline
 from seed_construction_demo import offline_only
 
 KEY = 'jakh.sales_demo.report_coverage.v1'
@@ -126,9 +126,12 @@ def run(env, *, commit=False):
     with offline_only(), env.cr.savepoint(), patch.object(type(env['mail.thread']), '_notify_thread', return_value={}):
         coverage = Coverage(env, manifest)
         finance_examples(coverage)
-        coverage.plant()
-        coverage.supporting_examples()
-        plant_examples(coverage)
+        if not params.get_str(EXPANDED_KEY):  # the full expansion made these already, with the same serial numbers
+            coverage.plant()
+            coverage.supporting_examples()
+        # The first examples hold this machine since the plant examples joined them; only an older demonstration lacks it.
+        if not env['maintenance.equipment'].sudo().with_context(active_test=False).search_count([('serial_no', '=', 'JSD-PL-EXAMPLE')]):
+            plant_examples(coverage)
         expense_example(coverage)
         integrity = verify_financial_baseline(env, before)
         if set(env['mail.mail'].sudo().search([]).ids) != mail_before:

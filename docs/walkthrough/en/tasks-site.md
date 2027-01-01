@@ -72,7 +72,7 @@ Menu: **Site, quality & HSE > Quality control > Non-conformance reports (NCR)**
 
 <img src="../../../addons/jakh_core/static/documentation/guides/ncr-1-en.webp" alt="Report work that does not meet the specification" width="900">
 
-**What happens next.** The person responsible gets a task. The report closes only after the correction is checked.
+**What happens next.** Quality accepts the report and the person responsible corrects the work. It closes only after another person has checked the correction.
 
 <a id="incident"></a>
 ## Report an accident or near miss
@@ -111,7 +111,7 @@ Menu: **Site, quality & HSE > Health, safety & environment (HSE) > Permits to wo
 
 <img src="../../../addons/jakh_core/static/documentation/guides/permit-1-en.webp" alt="Get a permit to work" width="900">
 
-**What happens next.** The approved permit shows on the project and ends by itself at the end time.
+**What happens next.** Quality or a director starts the permit inside its hours. Work stops at the end time; the record is then closed by hand.
 
 <a id="snag"></a>
 ## Record a snag and close it
