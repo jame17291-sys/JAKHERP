@@ -56,6 +56,7 @@ A line is never removed: its status changes.
 | 48 | Arabic: kinds of time rules | The form for a time rule did not open in Arabic: the supplied program looks for the English words in it. | Putting every screen together in Arabic. | **Fixed** 1 January 2027: `jakh_resources` 20.0.1.54.0, test `test_arabic_screens.py`, which now checks every screen. |
 | 49 | Arabic menus: Fleet & Vehicles | The Arabic name was lost each time the menus were arranged, for example after an update. | Comparing the menus after an update. | **Fixed** 1 January 2027: `jakh_core` 20.0.2.38.0 and `jakh_resources` 20.0.1.54.0, test `test_resources.py`. |
 | 50 | Updating the supplied apps | An update of every app, as a later version of the foundation needs, stopped at manufacturing and purchase: five access lines named a project field that is not known at that moment. Releases so far update only the JAKH apps, so none was affected. | Preparing the databases for the full test. | **Fixed** 1 January 2027: `jakh_manufacturing` 20.0.17.0.0 and `jakh_operations` 20.0.6.38.0 say the same in a form that can wait; same people and same records as before, test `tests/test_access_upgrade.py`. |
+| 51 | Documentation: the contents | An article stood in the area of the first screen that leads to it, so the article about stores was listed under Manufacturing and the one about users under Sales. | Opening every Manufacturing page in both languages. | **Fixed** 1 January 2027: `jakh_core` 20.0.2.38.0, `tests/test_documentation_frontend.mjs`. |
 
 ## Questions for the owner
 

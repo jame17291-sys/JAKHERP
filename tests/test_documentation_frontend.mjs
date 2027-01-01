@@ -28,6 +28,10 @@ assert.deepEqual(contents[0].groups.map(group=>[group.title,group.rows.map(row=>
 assert.equal(contents[1].groups[0].rows[0].kind,'screen','A screen without a page keeps its live reference');
 assert.equal(contents[2].groups[0].rows[0].other,true,'A page outside the workspace can still be read');
 
+const place=(screens,home)=>plain(context.contents({...index,articles:[{key:'stores',title:'Stores',home}],screens:screens.map((area,id)=>({id,title:'S'+id,names:[area,'S'+id],area,article:'stores',has_action:true}))})).find(area=>area.articles.length).title;
+assert.equal(place(['Manufacturing','Stores','Stores']),'Stores','An article stands where most of its screens are');
+assert.equal(place(['Manufacturing','Stores','Stores'],'My work'),'My work','unless it names its area');
+
 const app=new context.Doc();app.props={};app.useIndex(index);
 const keys=()=>plain(app.results.map(row=>row.key));
 app.state.query='standby';assert.deepEqual(keys(),['rates']);

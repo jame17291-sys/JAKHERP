@@ -138,14 +138,16 @@
   "code": "production_manager",
   "en": [
    "Read the new fabrication requests and create the releases.",
-   "Check moulds, tools and capacity before you start a batch.",
+   "Plan the week on the planning board, and order what the material plan shows as missing.",
+   "Check moulds and tools before you start a batch.",
    "Follow curing and the strength tests. Record each result.",
    "Create the cutting plan and send it to the workshop.",
    "Explain every stoppage and every failed unit."
   ],
   "ar": [
    "اقرأ طلبات التصنيع الجديدة وأنشئ الأذونات.",
-   "راجع القوالب والأدوات والطاقة قبل بدء أي دفعة.",
+   "خطّط الأسبوع على لوحة التخطيط، واطلب ما تُظهره خطة المواد ناقصًا.",
+   "راجع القوالب والأدوات قبل بدء أي دفعة.",
    "تابع المعالجة واختبارات المقاومة وسجّل كل نتيجة.",
    "أنشئ خطة القص وأرسلها إلى الورشة.",
    "وضّح سبب كل توقف وكل وحدة لم تنجح."

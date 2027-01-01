@@ -58,6 +58,9 @@ def localized(value, lang):
     return value.get('ar' if (lang or '').startswith('ar') else 'en', value.get('en', ''))
 
 
+# An article stands in the contents where most of its screens are. These four explain something else than the screens that lead to them.
+HOMES = {'access': 'jakh_core.menu_administration', 'reference': 'jakh_core.menu_construction',
+         'project-overview': 'jakh_core.menu_area_projects', 'pdf-estimate-evidence': 'jakh_core.menu_area_sales'}
 LABELS = {
  'title': ('Documentation', 'الوثائق'),
  'subtitle': ('Workflows, screen reference and answers for every area of JAKH ERP.', 'مسارات العمل ومرجع الشاشات والإجابات لكل مجالات نظام JAKH.'),
@@ -300,6 +303,9 @@ class Documentation(models.AbstractModel):
         articles = [dict(row, pictures=[{'src': '/jakh_core/static/documentation/%s-%s.webp' % (item['name'], side), 'phone': item['phone'],
                                          'caption': localized(item['caption'], self.env.lang)} for item in pictures().get(row['key'], [])])
                     for row in self._articles()]
+        named = {row.get('xmlid'): row['name'] for row in menus.values()}
+        for row in articles:
+            row['home'] = named.get(HOMES.get(row['key']), '')
         return {'articles': articles, 'screens': screens, 'pages': self._pages(menus), **self._guides(menus),
                 'labels': {key: self._label(key) for key in LABELS}, 'reviewed_on': handbook()['reviewed_on']}
 

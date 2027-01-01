@@ -168,10 +168,11 @@ The few habits that matter for each role, and the screens where the work happens
 ## Production Manager
 
 1. Read the new fabrication requests and create the releases.
-2. Check moulds, tools and capacity before you start a batch.
-3. Follow curing and the strength tests. Record each result.
-4. Create the cutting plan and send it to the workshop.
-5. Explain every stoppage and every failed unit.
+2. Plan the week on the planning board, and order what the material plan shows as missing.
+3. Check moulds and tools before you start a batch.
+4. Follow curing and the strength tests. Record each result.
+5. Create the cutting plan and send it to the workshop.
+6. Explain every stoppage and every failed unit.
 
 | What you see | Menu | Steps |
 |---|---|---|
