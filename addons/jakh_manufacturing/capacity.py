@@ -37,11 +37,16 @@ class WorkCentre(models.Model):
 
     def _open_and_planned(self, booked, start, end):
         """(open hours, planned hours) of these booked operations between two aware datetimes."""
-        free, planned = self._working_intervals(start, end)[1], 0
+        (every, free), planned = self._working_intervals(start, end), 0
         for op in booked:
-            slot = Intervals([(max(start, localized(op.date_start)), min(end, localized(op.date_finished)), op)])
-            # Overtime, or work still booked inside a stoppage, counts at its full length.
-            planned += sum_intervals(slot & free) or sum_intervals(slot)
+            begin, finish = localized(op.date_start), localized(op.date_finished)
+            slot = Intervals([(max(start, begin), min(end, finish), op)])
+            # Work still booked inside a stoppage keeps its hours. Overtime has no open hour at all and counts at its
+            # full length; a day without open hours that an operation only passes over, a weekend, counts nothing.
+            hours = sum_intervals(slot & free) or sum_intervals(slot & every)
+            if slot and not hours and not ((begin < start or finish > end) and self._working_intervals(begin, finish)[0]):
+                hours = sum_intervals(slot)
+            planned += hours
         return sum_intervals(free), planned
 
 

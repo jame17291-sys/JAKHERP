@@ -18,3 +18,4 @@ from . import test_window_title
 from . import test_manual
 from . import test_company_choice
 from . import test_product_editor
+from . import test_message_safety

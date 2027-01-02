@@ -1,5 +1,5 @@
 """Shifts, stoppages, moved work and the weekly load."""
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from freezegun import freeze_time
 from odoo import Command, fields
 from odoo.exceptions import AccessError
@@ -58,6 +58,22 @@ class TestCapacity(PartCase):
         self.assertFalse(any(rows.mapped('overbooked')))
         self.shifts(self.casting, (6, 14))
         self.assertAlmostEqual(self.load(self.casting)[1].available, 56, 1)
+
+    def test_a_weekend_inside_an_operation_holds_no_hours(self):
+        """Ten hours from Friday to Monday: the closed days between show nothing, overtime on a closed day shows in full."""
+        calendar = self.shifts(self.casting, (8, 16))
+        calendar.attendance_ids.filtered(lambda line: line.dayofweek in ('5', '6')).unlink()
+        cast = self.order.workorder_ids.filtered(lambda op: op.workcenter_id == self.casting)
+        friday = datetime(2030, 1, 4, 10, tzinfo=UTC)     # 14:00 in Dubai
+
+        def planned(start, end, day):
+            cast.with_context(bypass_duration_calculation=True).write({'date_start': start, 'date_finished': end})
+            self.assertEqual((cast.date_start, cast.date_finished), (start, end))
+            begin = datetime(2030, 1, day, tzinfo=UTC) - timedelta(hours=4)
+            return tuple(round(hours, 1) for hours in self.casting._open_and_planned(cast, begin, begin + timedelta(days=1)))
+        across = (friday.replace(tzinfo=None), datetime(2030, 1, 7, 12))
+        self.assertEqual([planned(*across, day) for day in (4, 5, 6, 7)], [(8, 2), (0, 0), (0, 0), (8, 8)])
+        self.assertEqual(planned(datetime(2030, 1, 5, 4), datetime(2030, 1, 5, 9), 5), (0, 5))
 
     def test_breakdown_moves_what_is_left(self):
         """A stopped centre ends its timers and starts nothing. The rest of the work moves, recorded hours do not."""
