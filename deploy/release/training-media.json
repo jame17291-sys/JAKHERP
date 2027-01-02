@@ -1,0 +1,1095 @@
+{
+"packages": {
+"25337a96efc819fd035afe2753f64003a841da0f85187b22ebccebb45bd3ef9b": 763043840
+},
+"files": {
+"lesson-01/ar.vtt": [
+11076,
+"e590af26b24accf93f5297c15fb28884042021244f763e8626388b1f95aeb05d"
+],
+"lesson-01/en.vtt": [
+9341,
+"bfc6070d1aa7538080c5900c7f2a32846c1cc78704e920c8a394f68d7ef56181"
+],
+"lesson-01/poster.jpg": [
+46461,
+"4ba171ce1e44c26246fcf42e0b885715c338b71fda71e0cac18e8eea9d5c1477"
+],
+"lesson-01/video.mp4": [
+30061437,
+"47219114187e9942d6aae36db9ce9341bd5064ccf6d60e7ebb68b5d5595f09c7"
+],
+"lesson-02/ar.vtt": [
+12658,
+"e97872c67933b89caba331d8fc0f0c46075a65a64631bdf47d94b76730093e7c"
+],
+"lesson-02/en.vtt": [
+11184,
+"efbca9521f774c0fb3e6b51b3c838bfcd3d026bef7b387b31a7bb7f1f01b740d"
+],
+"lesson-02/poster.jpg": [
+13994,
+"6aa6a4d094a7c4f2bd10ef1e1109e545d6d4c4eba91730c6a2d07511a93dbbd2"
+],
+"lesson-02/video.mp4": [
+30247314,
+"78f9740b782859d3116a75ba359972f7fd59a7f1e78166a5c94ce80f0a9a2acf"
+],
+"lesson-03/ar.vtt": [
+10577,
+"83187fd2290849ff160d1af982e5c084f1067e5530d3cd62d45a24b94ab5a84d"
+],
+"lesson-03/en.vtt": [
+9252,
+"835822b8c8479eb967be1214b8e947c49938211ebb17f35c91208d42a8bdac6f"
+],
+"lesson-03/poster.jpg": [
+11863,
+"88b8a4018ecc367e85abf9fff8a4bf31d375d1d996ba75ba7629ff1a1c217223"
+],
+"lesson-03/video.mp4": [
+24193007,
+"037d62108e4762c6599befb99a670ca2b745a66d7bd8812962825237bfadb327"
+],
+"lesson-04/ar.vtt": [
+9515,
+"9b9e23c0f2efd0d97c7762e9f651840656d4f12344ce8bd9936200ada8041b7e"
+],
+"lesson-04/en.vtt": [
+8569,
+"7eba75be3d4266dd9aa5666b2ae09629ff716b881580841bdc292350d3832932"
+],
+"lesson-04/poster.jpg": [
+54468,
+"65e174bbde0d4afe0998a587f0af10cb0dde5ddbf56623edc19edc6186cc3549"
+],
+"lesson-04/video.mp4": [
+22410552,
+"c3d2929bf0ddd7e3f105d2d1bb8a16ce0c38ed6315534d6acfa4eb6aa98c9b93"
+],
+"lesson-05/ar.vtt": [
+7965,
+"94c73c9069e51cf52321b7106da734e88d9483f3ff03b10935fe61a55d2c4221"
+],
+"lesson-05/en.vtt": [
+7102,
+"d69f198e53ff9327cef2ce033a9ac30759646b9fc9bdb1f0b6d9f1da0eaaa5b2"
+],
+"lesson-05/poster.jpg": [
+39088,
+"868c00616076ec412e0d52bf830572dbe0946734a24ce66302a0db667d88e486"
+],
+"lesson-05/video.mp4": [
+23113989,
+"2be891128ad7e76a028abcebd07c8c2e98dca0d80ec130e5fe1cff0533be602a"
+],
+"lesson-06/ar.vtt": [
+7496,
+"2f38ffe9d27dfcfe5bb0f25384f8f49b963b45631b8cedb5aca77c5f20aa6ffc"
+],
+"lesson-06/en.vtt": [
+6396,
+"3cb3c4e1165433104dd8798af13e8b86da0986936d6438037ad935f3a99a5f1e"
+],
+"lesson-06/poster.jpg": [
+40150,
+"cc98da2683e381505f9172318f8a6848f3a8c69f84d7d9efdc0cb5fb463ffce4"
+],
+"lesson-06/video.mp4": [
+15882464,
+"f8677ced8cd2e875deffdba8fdf7c84e0c607adb59d3dda49940441b23def33a"
+],
+"lesson-07/ar.vtt": [
+6769,
+"0a2d14b5e86bd68790b42668eafabb1252191afbbd61093583c099630c5f7732"
+],
+"lesson-07/en.vtt": [
+5956,
+"fb70301ccd54b86e92ba21bd7f86a1f375b7c6988f476e911cdbb4da45d4dd9b"
+],
+"lesson-07/poster.jpg": [
+33524,
+"853d2b1fa1beec6ff193361e51069b4530ef31d735605305e38e6e5007490514"
+],
+"lesson-07/video.mp4": [
+19763304,
+"de0ca49cb680b6e5598c2957ce5897289a9bd28c1a060f859c088e44ade777b9"
+],
+"lesson-08/ar.vtt": [
+6038,
+"353f6bc9f2fb7ce67208c5a883680c4f5d0f3d04e29bbe301dc9753ccc5f29e8"
+],
+"lesson-08/en.vtt": [
+5489,
+"0470c4a72ac3bffb7765de16ad49a946b262523b4a1555770674db3d1fc57bf7"
+],
+"lesson-08/poster.jpg": [
+39751,
+"4ecfd850a0ecf2773ef9db79c667599c58dc35600b359fa1700cc0e89c1016a3"
+],
+"lesson-08/video.mp4": [
+16053283,
+"3973256709e24f126d229c4dc5dd38ecc50aaf69a8c43cb903542076020c6e31"
+],
+"lesson-09/ar.vtt": [
+5976,
+"467c55729ebf9e6584ad5f7acdf94b6e7f42341787201c6c2d3b08a1f82d2dcd"
+],
+"lesson-09/en.vtt": [
+5250,
+"ae0885f394c9e4e0401b26aedde26ec1d881cf560970e58700b74a2f3e33f893"
+],
+"lesson-09/poster.jpg": [
+35868,
+"dc28c419fede31d578d82fbdfe78b9f63fef30ab803e5a6beed7b9fb883e5151"
+],
+"lesson-09/video.mp4": [
+16699065,
+"ac7886fd5df871a8b9bd973ac5d52366ddfa861cc734489a5e41dbfed76d8ce9"
+],
+"lesson-10/ar.vtt": [
+5441,
+"7d175b3d54c7dc43386140a93476287872a53e773458ae81a705f5ca431c12ea"
+],
+"lesson-10/en.vtt": [
+4695,
+"a71fbcec80afcd04e6ee928e2ca9358b9e4f096f54fc98582e2bbfc7549f4da8"
+],
+"lesson-10/poster.jpg": [
+32907,
+"594944377005eb436c6f515f20a09206c3fac908849d181c96f43e3839e2f66e"
+],
+"lesson-10/video.mp4": [
+12182606,
+"4aa76a44ef0e33d18602832751e46e419b47c47477e639727f37bf3f0c33e23c"
+],
+"lesson-11/ar.vtt": [
+5259,
+"67472c0304f1f05505032f0a8e7a2edf15f926ab05b701c4071028d31a56ec0b"
+],
+"lesson-11/en.vtt": [
+4539,
+"23d7666ec0c9f4eee27156ab5fcaa3fdb4a310677ed897b29e96bcd8728a705b"
+],
+"lesson-11/poster.jpg": [
+36297,
+"d791642f377484cf7a34ffef12cd54b552f5801889d898d4b30e78229c3d4b69"
+],
+"lesson-11/video.mp4": [
+12679368,
+"ebb0f873e49db0f5f51d46c471fc8979254bb26e4d7717aa03af5dc6ab233d26"
+],
+"lesson-12/ar.vtt": [
+5807,
+"51e7bd128e092ba7bcf0e815d51402196a95c3b148520cf2ae08c5bd23f88e23"
+],
+"lesson-12/en.vtt": [
+4976,
+"638d088cb9a65afd84e8ef80ee959e7211dbeaa638f0d2c2abf07304217a7fd9"
+],
+"lesson-12/poster.jpg": [
+35917,
+"85de1463da8551c8d629d73cf18eed24d2dde3567179acb307aad540ea1dd1af"
+],
+"lesson-12/video.mp4": [
+13870443,
+"d0cf364ff0a1c408511ddabc825457ac629f844beaab17cf5a0989b157a7ab4b"
+],
+"lesson-13/ar.vtt": [
+4848,
+"ea034d48e865d9bd3908e326b9c9714273815c0e83119e63830721dac0feead4"
+],
+"lesson-13/en.vtt": [
+4081,
+"444f794fce87946c9f297a747079c929a65a660fd4c0c2ba9e81b50677966204"
+],
+"lesson-13/poster.jpg": [
+36321,
+"6f77c1cd8308e34b7e8ea773f20a3ea28ba591999112367629b7fe72c0ea4015"
+],
+"lesson-13/video.mp4": [
+9585885,
+"315233eac432d07ff9c131f5058ca281bb3670bb6b590efba7954a7028230f83"
+],
+"lesson-14/ar.vtt": [
+6030,
+"d503ede66385e2417f5280ac75601af810bcff8fbd2d58064f96989d6c083d43"
+],
+"lesson-14/en.vtt": [
+5068,
+"df9c5410c7c120b841c3e47722b9b0be4b58bd3a652c8095b09bffb815728f87"
+],
+"lesson-14/poster.jpg": [
+35694,
+"2f47ce458d2d10cb2237fee49f14160964722c8c672e6b930644f2d3eb2c63c7"
+],
+"lesson-14/video.mp4": [
+9897704,
+"e5041a5a623378cc3300d7c5a37d06300d631a80cc9e6b2397458d626dfe1684"
+],
+"lesson-15/ar.vtt": [
+5847,
+"becd80058267de6d2cfeee9f408b112be69b7048a73e86f977b79d0a9997bf83"
+],
+"lesson-15/en.vtt": [
+5161,
+"540251337de331e05ecaa6bf2de4502a7ea44d172a114a4ac3820dbcacc31718"
+],
+"lesson-15/poster.jpg": [
+34489,
+"3de391a468ac17ce868d6574e12066cc19e6077932b57710ef93c2e2f0ef345d"
+],
+"lesson-15/video.mp4": [
+11616144,
+"023f8198aca3ae3755d459e3f901c77f97f5e3a1400c595de6d1abfc3f3af48f"
+],
+"lesson-16/ar.vtt": [
+4878,
+"d7925d5b6d3a9ef870b5ebbd811f86fd269d0339daa713e2c5020b670c607ed7"
+],
+"lesson-16/en.vtt": [
+4251,
+"ea09dbe87a7f00a505babeac6f1c2ddae63ce597ab9a7eabecaeaa8b9e87eebc"
+],
+"lesson-16/poster.jpg": [
+36761,
+"6832be2fdece8db7271a1d78e98b363e15d98ca47c7fafde7d81086303d7b5a9"
+],
+"lesson-16/video.mp4": [
+11518922,
+"9974c989f09521414d440bcb4032212a330c46b82820104254083c00262b6e84"
+],
+"lesson-17/ar.vtt": [
+5221,
+"d3cd733b08e42893b740cc16f6277e7599d56276e9ad5cdeb8426ffabca53f5a"
+],
+"lesson-17/en.vtt": [
+4638,
+"c75e0c2aa3fa07c49a03fccde6104d63c43dab2ae6e7b5f586ac94895a67fd4d"
+],
+"lesson-17/poster.jpg": [
+38725,
+"3cbdda839e1298e9eba62dfbea8ba5431d8ab883d82fb3095281b102193d64fa"
+],
+"lesson-17/video.mp4": [
+11053636,
+"98faccbb71252acb4b7ea5b67664c10a3eeab3bf9ff398a88a058f59f2b224af"
+],
+"lesson-18/ar.vtt": [
+4264,
+"7ce852c0b9bde344cc1134ddaef726801c59417566b6020a0278a62678357a66"
+],
+"lesson-18/en.vtt": [
+3886,
+"f89c50cbb6c0e58f1666d21adbb44b85aac45e2a263f28ecc8eb63af283e0490"
+],
+"lesson-18/poster.jpg": [
+28918,
+"72d86cccfdbbabeb0c19595aff98411b140a90bb57676771e6b3243f8c2e2279"
+],
+"lesson-18/video.mp4": [
+10562364,
+"9dcf31f8568ca78e671d1d7d7a630a9518d1ec899f16c3b4bf6e6ed82331b204"
+],
+"lesson-19/ar.vtt": [
+4792,
+"1daeeb4d2fe3e2ac65a1edaaae125b6df628a69db4364bb6a0351d9385ce0754"
+],
+"lesson-19/en.vtt": [
+4095,
+"3e3d2e37cf7ae1680fd6373f5ad482291955c033e8ed83c93a600abee35733c7"
+],
+"lesson-19/poster.jpg": [
+31791,
+"f3967ae7629f85577de424b1a59cf67b1cde12cb50986cf2774dc29117ce4b90"
+],
+"lesson-19/video.mp4": [
+8995146,
+"062dfb70ddbb648104ffabd196275a0f329187207ea4aa4c1b4d164dff87c966"
+],
+"lesson-20/ar.vtt": [
+4954,
+"f18e31b212a70ca2c99989b2e261a6602cf97b96a6c0ffd5723019251c03e4ca"
+],
+"lesson-20/en.vtt": [
+4407,
+"86b1f03801ff40495ff698db1b420b227edd367f57db2e1f7a867be4ad04dfcd"
+],
+"lesson-20/poster.jpg": [
+32039,
+"7b4e5f9402017759716e1665dede4c1bdc289fe06099a09b19f1edd1cba21cc0"
+],
+"lesson-20/video.mp4": [
+11717026,
+"23d5562506fcba6f8970c30317d40029e44875c16616e64abfa1ab43fc465b74"
+],
+"lesson-21/ar.vtt": [
+5440,
+"142390650eef327261eaa5a57c9a87d63c17e9a2c3edff8dfe4fe69db2e566f6"
+],
+"lesson-21/en.vtt": [
+4711,
+"561bc501a5eab25f91cab402ccaca7b865551e76f8830ef1ced9d746c42a0d85"
+],
+"lesson-21/poster.jpg": [
+36195,
+"a1907dacb438426026a01bd92462751a7bd465b61fe9b197912a611f79deb6cc"
+],
+"lesson-21/video.mp4": [
+13310469,
+"985cc1165ef3fb146a058355e3e4a9da3b77c7055c55b84dd20d90f99fff8f24"
+],
+"lesson-22/ar.vtt": [
+6286,
+"3aea71ea47e8ea8e3375da5e2e90b58841eda4f4f0fa817bd99d9b4bca2563cd"
+],
+"lesson-22/en.vtt": [
+5600,
+"be78baeb0593eefbd34e9d849a7fdb8bf4913a46293fe95419fc747229ce0160"
+],
+"lesson-22/poster.jpg": [
+35354,
+"c2589019fd539129af0a9f3b5b2f3752ce0653a8423d6f5efa191eaea11d7149"
+],
+"lesson-22/video.mp4": [
+17784318,
+"26876c281610f499e39038f774832d909fe77db084deaa66f684980379c9ad0c"
+],
+"lesson-23/ar.vtt": [
+5274,
+"9f79b6873727837c0d5a3d4274b506c765dd14a2dd1841ba5caa903bba05f1b3"
+],
+"lesson-23/en.vtt": [
+4654,
+"737bddf1cf8e7ac6dd7e08547f834e02d8899a75b263ae5095f1e9ec8a8097ae"
+],
+"lesson-23/poster.jpg": [
+39770,
+"7f50fb9df40eee7a3bffcbabfca473d05534d95ee18190295599ce4cae837f1c"
+],
+"lesson-23/video.mp4": [
+13164764,
+"25d3bbd54a8201241fee83eb5b6f673b3d2136b3657d03cb93545ad9326e1548"
+],
+"lesson-24/ar.vtt": [
+4954,
+"12778d326ab3e3653c18a439b4965695e005c4bfb3dea666baa04e0b57673cba"
+],
+"lesson-24/en.vtt": [
+4266,
+"f69ddf2a0825b7b05d0b257a8d0519c17589448fb11e9e7d4d9ac33366b5181e"
+],
+"lesson-24/poster.jpg": [
+34937,
+"781ff900c554e1e819f74f80dd4f7e64fe5cb9fb3c8075d71706117f8026adf4"
+],
+"lesson-24/video.mp4": [
+9748910,
+"cea65d80dcf7b863e9918d32e62c9a474ec2dce0d6114e009fd8945fbc50e1a6"
+],
+"lesson-25/ar.vtt": [
+4661,
+"946e663ee190973fc1e290555cf487669160286536f03682559e78fb352a2d7c"
+],
+"lesson-25/en.vtt": [
+4105,
+"7b7ed39d66fcd29ca56ca062aa8173b2f058208ab33ff6864fa4f00ef393da75"
+],
+"lesson-25/poster.jpg": [
+37272,
+"3d3308a20c544906b2b7b30a0d81cd7b052566c924adca49b0b765fa40bf1d10"
+],
+"lesson-25/video.mp4": [
+11408415,
+"7e06c11d4dc9f78597bb0442f433f6aba5fd4db51f2f9c253db8dc191a58ca82"
+],
+"lesson-26/ar.vtt": [
+6925,
+"98c3bc15e3c3d88954f3acfb529663e93d8c5af7d7fbabd6542695c5eb411f1f"
+],
+"lesson-26/en.vtt": [
+6368,
+"a03b1c7835b13d5fbf61f028715b138f5fe5b6e5ed8e76462b928733e9654b0c"
+],
+"lesson-26/poster.jpg": [
+36123,
+"dea0be9a4e2cd34b0ed82d197f141ca4dee079301315ff5c9cf1e8c96ee54867"
+],
+"lesson-26/video.mp4": [
+19775853,
+"ff39ed86d46fdc6ffde1f4c8bfada4f23a5edbe0e2fe3189e6cd041fda25bde7"
+],
+"lesson-27/ar.vtt": [
+4363,
+"3d796c2c981a91ce46d9ada4c0a04a70bd6e07ab4164460d0ef77b9108e05fba"
+],
+"lesson-27/en.vtt": [
+3862,
+"d23ed5c8ea11b4c209dacb1a88a2a6b014880a0039080ff2e161148c41cc03d2"
+],
+"lesson-27/poster.jpg": [
+36315,
+"b0d2f3edbaad62a5d7e3decbf93e01892a65e3f12b0252fc8dd97d497e5e6a83"
+],
+"lesson-27/video.mp4": [
+10160091,
+"901f74e25cb10911b2544c338864bbac9bdde9a14a0bcdc746428cddf35194b3"
+],
+"lesson-28/ar.vtt": [
+4511,
+"ddab14d8e27120df2a97b6d5f46c88e3ca94cc8a99345e80a012bf5a23d77067"
+],
+"lesson-28/en.vtt": [
+3736,
+"343819533d97b6f62b946d6aaa72424455e3e758d9823f745c7c927d154b5860"
+],
+"lesson-28/poster.jpg": [
+36207,
+"680dd2c0c3509054788347dd15ca2711b873e5c9b85d173927e67d3b91958712"
+],
+"lesson-28/video.mp4": [
+10516638,
+"725022ce04b666fcff92412af9c7c72914853e519c9a19c8ff53a7c05fd9a4a7"
+],
+"lesson-29/ar.vtt": [
+4893,
+"d0e4dc288714efd7646b05a6f42d3392fbe3ddc91041c4da47eb03d988ecc53c"
+],
+"lesson-29/en.vtt": [
+4557,
+"8aaca1434fee92fdadf6f9676b66ec74b86c604ba8392d087ef99f508ce309b1"
+],
+"lesson-29/poster.jpg": [
+36480,
+"17bacf35596de6c729ab84a5147b60e8bfa8d3527da2d8e158def8f3fa69a1f0"
+],
+"lesson-29/video.mp4": [
+10420255,
+"25cd5740a69f539c6772c41843d8f7c32dd765ee89ee598cc771b59d4cb4ffb7"
+],
+"lesson-30/ar.vtt": [
+4277,
+"79527d8f687281d350d3bcd36ee6ead848245b3a29e4d695c46a2d78ef0dc62b"
+],
+"lesson-30/en.vtt": [
+3900,
+"9d0fe29de1be500b2a5b107b842a20767b8cc95e526f627f2645f0343ba66fcf"
+],
+"lesson-30/poster.jpg": [
+39580,
+"3315394f02a70476f2d2a68bed711bb8e3c75c9fa4d77559f349a60ec99748a7"
+],
+"lesson-30/video.mp4": [
+10708386,
+"4f2644faba588aeadfb34c7ebb3d92d160cffbb65a1311722d79dd4a38be4d52"
+],
+"lesson-31/ar.vtt": [
+4909,
+"b5ceddaf039585ccb2ddfeefacf6919dac98a2a0625eaa81dda481faea42f81b"
+],
+"lesson-31/en.vtt": [
+4342,
+"4c64aae3e76e767882ab7e1b490a845507c8e2cbe420c5a5e0976bb45a59add2"
+],
+"lesson-31/poster.jpg": [
+36282,
+"ebac0b9a95b5a095cfeef2bb77d8576859a404da077a395e4049e3cd21c4f414"
+],
+"lesson-31/video.mp4": [
+10816540,
+"fbfffbffecd8b3d2df9148ef81957dc723b188d7cb7377563a5629b479c0c280"
+],
+"lesson-32/ar.vtt": [
+5245,
+"adb7016f08984f6bb0a9d253de9d53f636fab5f463341efb9cfeb1242407906e"
+],
+"lesson-32/en.vtt": [
+4549,
+"dae74b3798334260e52d7cbe6f653282b5e99d82cccce3351fa05c1af449fb99"
+],
+"lesson-32/poster.jpg": [
+36694,
+"f16efcd28b6c0a40b68708debdc4af3ab9d0aef434dbcb2c07b109d343236351"
+],
+"lesson-32/video.mp4": [
+12840845,
+"16e9113f8fe116149b5e624cf7e821d58cc9255e7c77daa4a226d20c16fdbfa6"
+],
+"lesson-33/ar.vtt": [
+4407,
+"8b98b8c532c681f28e36d6f03045c5e9a5d179975edc672c5e727439359edb69"
+],
+"lesson-33/en.vtt": [
+3887,
+"08a7e70625cd0164dcf11eb8a0103231a59d4bda744f48ff44612f29b6694395"
+],
+"lesson-33/poster.jpg": [
+38500,
+"7a13c4f143e29d62dfc38c19108c948cdfdf0ac20a59321616485fbe2bb511a0"
+],
+"lesson-33/video.mp4": [
+9199597,
+"e05dbf24e295c08907d9b4775439587bdfe549a912c6d5f36cbbaafa29530fd3"
+],
+"lesson-34/ar.vtt": [
+4330,
+"787dc20fb0d795098dc14e75fcac2f1b53751a08c3f9cb9855118db9dd7c2044"
+],
+"lesson-34/en.vtt": [
+3804,
+"694b0cf144ee0634ad3790dd746eb4434602fbd771b85d077fd53c7cd412150d"
+],
+"lesson-34/poster.jpg": [
+39501,
+"1170baf60bd8de69418a90405838c418df9ff26fe1ab7a2086f1941ace07610a"
+],
+"lesson-34/video.mp4": [
+8679408,
+"6f17e8ed8a6854efe9a23ad30f22c9edb5de22bcb117570fe9a6a7973dd73554"
+],
+"lesson-35/ar.vtt": [
+4714,
+"e9c37f9a58ded4ddeb1b830b62ed27c365dcc6b5b288b098f1c8cb7039b43ad4"
+],
+"lesson-35/en.vtt": [
+4283,
+"02ca333fe8b238d34624c4938da43f9469ef03f4cc221352796ff310571fb7f2"
+],
+"lesson-35/poster.jpg": [
+36408,
+"ea8df807b3abfa08012383a342f500eaebf27d8ac2d6eaa435d780c288323541"
+],
+"lesson-35/video.mp4": [
+11135424,
+"9d9f402ccd5907ac01e3553ac0a17d83a6d96d913bf5e54c8c339b09f7a46285"
+],
+"lesson-36/ar.vtt": [
+3911,
+"3ad647aa97bd340ce0c2560c30d00d20818484dc9db1d8cfec5bf1218fba0bc7"
+],
+"lesson-36/en.vtt": [
+3516,
+"ebbefd4514f84f56396ec64c94aaa063e3e71cc459aac03243687728c9c1bae4"
+],
+"lesson-36/poster.jpg": [
+39789,
+"ff252f9bda187ae6117d5dde576a5161ad41d7180698fe6461ff8ee583ef17fa"
+],
+"lesson-36/video.mp4": [
+5329119,
+"3c6976355b72d984f55ba4bf1c7cad478ab85466a8794917f520f4d9021f91f3"
+],
+"lesson-37/ar.vtt": [
+4399,
+"19ae50d965e929d697f94d07b87dc0bf7d640c4b15f02c2c9a8bb34f7a3bc66d"
+],
+"lesson-37/en.vtt": [
+3712,
+"fc3a9fafa1c64ae3fea42396d6cddeb018ec00d9dabc2249e79f2e5f14eaee38"
+],
+"lesson-37/poster.jpg": [
+36451,
+"93c9cd8bc9bc9bcffbf79011c5feb22942d64405a9d3f8da4bcad029e76bd7ae"
+],
+"lesson-37/video.mp4": [
+8669058,
+"8123a061b3ea95f17089fe4d3217cca8bf0d9ec76b53089b7988cdccae366a1a"
+],
+"lesson-38/ar.vtt": [
+4560,
+"243dbb5ae552cea62ab3c04a43384b1ded7a2db3ff9e16beb83594d0fad8da5c"
+],
+"lesson-38/en.vtt": [
+4128,
+"9f19fb2beeac895ae3bcb51a3c801f260111771b888a7191d2c8e976f8ca396c"
+],
+"lesson-38/poster.jpg": [
+38407,
+"a34fb8fdcc3ad119872334b63bc4caaad51c6c33bf93af4de835692d163c9407"
+],
+"lesson-38/video.mp4": [
+7674992,
+"d5b7e74641d64582f95c89b60bb70f4252526f68f1be25b0bd6e4a060095daac"
+],
+"lesson-39/ar.vtt": [
+4248,
+"dbfe07076adb7bb1f622e470a4e74276a2848d4b23e029aa70c20cf974d045bc"
+],
+"lesson-39/en.vtt": [
+3570,
+"a6c17b9139933273a4abbd8f3b67e9879d7bcf257ef6649ae412f226bce360a8"
+],
+"lesson-39/poster.jpg": [
+35276,
+"e52beaab29250a78048284d801feb5d160abbb8ad1ea50ca63471aa052656af6"
+],
+"lesson-39/video.mp4": [
+6391836,
+"9030ac3555e35fe4245ea4364b458bdef54f205985fdd200d59e157dfea3a933"
+],
+"lesson-40/ar.vtt": [
+5198,
+"6a300a629f864eb37bcaabf90a2006e589478daaf0a3a82eda9ddbcb097cc825"
+],
+"lesson-40/en.vtt": [
+4421,
+"729eb50a4e4ea024019069725a6548afe7d29db6aacb7687ee0bcd2a75178962"
+],
+"lesson-40/poster.jpg": [
+29152,
+"773df80251aaad382fa837642c6da4ab98137fcbacba4b53c6b39a45fbf142d3"
+],
+"lesson-40/video.mp4": [
+9176549,
+"9c636f422520e01061180e5680a462daea6cea2537368108528a7d014a93e5a6"
+],
+"lesson-41/ar.vtt": [
+4237,
+"e2cceda54fa5183da365af808d37c1edea28fc54ddf7273389edeb3ce830c416"
+],
+"lesson-41/en.vtt": [
+3574,
+"f3a899064d38b97e0f2e22a480f57d1122493e666104be0a2686dc18a4a6c1d4"
+],
+"lesson-41/poster.jpg": [
+35382,
+"9bfb2e863e55ef9f03a0f46df318eec3dd11fca915790abe4683fa455f91e994"
+],
+"lesson-41/video.mp4": [
+7276094,
+"fdc91badea43c5e1fcf482a6bd84109e434cf0e01d8a57220179d9933320ae07"
+],
+"lesson-42/ar.vtt": [
+4081,
+"b6b11975e517a13f2f437d91143e9d7b86a9fdfb81f088696e5ff1ba8ae9a478"
+],
+"lesson-42/en.vtt": [
+3634,
+"e63540c0c8577e29f83bbc604ac4a4f19bf8d3b004a35ea9a3d5da830dde258c"
+],
+"lesson-42/poster.jpg": [
+36785,
+"885c3448c860541558b3a2c96a8ef5306d8de9e8d45c843051db3e6985c46f81"
+],
+"lesson-42/video.mp4": [
+8194586,
+"22dbc6a0132310358eccc3aaf4035f4a118631a865eee1824094577fd2e750c6"
+],
+"lesson-43/ar.vtt": [
+5035,
+"27c12b7c576ea8408d3f44336422e67186880f04e23d42b1993a3ccba1f452a7"
+],
+"lesson-43/en.vtt": [
+4569,
+"5b724218924f4a374c95a287af2a5d570cf2cac4ff034d12dc364e6e56af28f1"
+],
+"lesson-43/poster.jpg": [
+32516,
+"34cea44a48557ca94a4ece7518c9d46d06b7da1e58a14e91623a10c24e273fff"
+],
+"lesson-43/video.mp4": [
+9338769,
+"e2ee4e39601be38e96f92549f8c577588151ffb7793b873d864b3e8bbda734ee"
+],
+"lesson-44/ar.vtt": [
+4756,
+"0b68ef9a8ad246f16af00f7c372b466300b9c26db42d90f6724c3f745f364b4c"
+],
+"lesson-44/en.vtt": [
+4279,
+"e19561d580704907150b307a832b8805a9fc75d510dc0524e92e17311b5eef59"
+],
+"lesson-44/poster.jpg": [
+32105,
+"b74dbd71affd683441ae56da1c2ded425318792b3e2a2e8432bc878f5571aed1"
+],
+"lesson-44/video.mp4": [
+7604931,
+"42a80fda6d52e26ceaf636c8cfeaced8d0cc01f4c37fc2bbe26605bce66a6f65"
+],
+"lesson-45/ar.vtt": [
+5130,
+"6e76a83809cdddd9606327f370762abcfc8a101f6862aa2239b3362b110f6b83"
+],
+"lesson-45/en.vtt": [
+4539,
+"e10ffa90f0e39b7788d1a0219652887386a5dd17027576de680a682f3140e749"
+],
+"lesson-45/poster.jpg": [
+34473,
+"665c5b19f5dae2e67afb647f49142d2e939e801ca4d7377fd938871aa7c01253"
+],
+"lesson-45/video.mp4": [
+11333126,
+"7d7b519ddf6a4f1ffbd7c5412c2ce28d402318f04d5f6f211e09b1bfe4e14922"
+],
+"lesson-46/ar.vtt": [
+4561,
+"60b09ab97266412c1f1cff232c4c00ce56568403dcd575135fba5f656bdd5a2d"
+],
+"lesson-46/en.vtt": [
+3977,
+"52d16ef122fc57654aba5ec8fb380aa51b485cd35e53b8fe3097cad20610bfe2"
+],
+"lesson-46/poster.jpg": [
+37690,
+"38d46397810e471ffa655cdf8871badadb60bda29d4a92bde899294ae3ee76ab"
+],
+"lesson-46/video.mp4": [
+8614833,
+"85fa88e42608836627e6248264685b0e4ba37b89734bd06cfc07048bef22be4b"
+],
+"lesson-47/ar.vtt": [
+5770,
+"864612c87e813551a724c565b81db74338917dd31577866e8e6c086a0404458b"
+],
+"lesson-47/en.vtt": [
+4892,
+"0bb2e0bf5c5c7c0f1db821df867f3f92c78b7e89790bd59506e65c8267a1d1e3"
+],
+"lesson-47/poster.jpg": [
+32859,
+"5d546e267b3e1773eaa797d2d6ad5a3eef074dbb718e59d7f387641b17d05cd8"
+],
+"lesson-47/video.mp4": [
+9856751,
+"012fe04e539436e2e0ae1dc670910af1efd7da9ea9b3f2d8b103e9dfaa15c299"
+],
+"lesson-48/ar.vtt": [
+5039,
+"49e7cb14a9c7e113b296b5f414c2bc06d76d436a893e08f385eecbecdbdcd12d"
+],
+"lesson-48/en.vtt": [
+4441,
+"21d5fc917eee15015234999b94cebff5ccf01344a7a5c7cdb778d0962da806b5"
+],
+"lesson-48/poster.jpg": [
+31690,
+"096bf45a5feccd6022ebe5bc7a3f788b3780b4d32aef34ff5273a204e9d1ad3b"
+],
+"lesson-48/video.mp4": [
+8311302,
+"1688618a6e7057678d4745d3b2cc5b548abe0c6e7b8028da7fd885c6762ecea5"
+],
+"lesson-49/ar.vtt": [
+5449,
+"6260e83e220d4f079ee301ec6bd08a22b61e7a702a3fc157f0a8ebac16137d69"
+],
+"lesson-49/en.vtt": [
+4771,
+"019a336942770a1a4977987b6421548800ffc0bc57d264ba7a3370b2ceef84b1"
+],
+"lesson-49/poster.jpg": [
+31133,
+"47d791aad19587c3127dbcceaf8fd79f998ae5c5a11d06a3ee02c97fcd0fd828"
+],
+"lesson-49/video.mp4": [
+11250850,
+"4a575bcb5a902841a0808f29d5d578b5063255286f659b01eaef2f163fb3e5d0"
+],
+"lesson-50/ar.vtt": [
+3911,
+"e77dc4cc79dc9e0026b72bb52f4d2ff2e3f3337fc6ebde973fae9a5a93559239"
+],
+"lesson-50/en.vtt": [
+3403,
+"5420d237cd57af4435633b37bd94941e8ad963d7771d006f994803dcdcf97f2a"
+],
+"lesson-50/poster.jpg": [
+33767,
+"d53e80f6317592f8181f05ee865dd7e43531506398a326ceebe5c391b0a185d4"
+],
+"lesson-50/video.mp4": [
+5035250,
+"599e810f812f38250cd49825529faeaf27b0b496c6b23dc9ea40151f8081e2fc"
+],
+"lesson-51/ar.vtt": [
+3990,
+"edc19892ab85e61aeb48bf55f0350ea82a25cccb1151f50512bf88f3e770949e"
+],
+"lesson-51/en.vtt": [
+3540,
+"96bb7ffd935d6abdf52d4a28fd63c2a35ff89abe68af6fdeb2c5242185dbb63f"
+],
+"lesson-51/poster.jpg": [
+37163,
+"10fe0fdaa78288e1e0b716b2f672ae475ed757fb6ef317caa876de2b7274d2c2"
+],
+"lesson-51/video.mp4": [
+6462906,
+"306cac7728b7ca78b88101c5dd10617a5c47c1e3a7c27693ad3bdb3d155de5f5"
+],
+"lesson-52/ar.vtt": [
+3829,
+"6e1aea52b45a2164bcec1f63ca819542d0648705b2ada546264ae64162405ea3"
+],
+"lesson-52/en.vtt": [
+3374,
+"b08c949bf95d76b0e097d331d86cf6113507f22a4ff275e33cca14b0b8e52940"
+],
+"lesson-52/poster.jpg": [
+34746,
+"0f3c818fed7fe7408ce9d592bac509e676cee7b06c60cd80d0ab9ea4ec4828b1"
+],
+"lesson-52/video.mp4": [
+5334357,
+"5615283f2c55566c8fde2768b98b916dd6bb3bbc3e734fe8ec99e3596bf7c21f"
+],
+"lesson-53/ar.vtt": [
+4273,
+"13bff4e71d26504f24f6b142e48eb889c0538bc4654fcc38756025aef8209b86"
+],
+"lesson-53/en.vtt": [
+3718,
+"f98c0d34005148fc113ba0758d0ddd9047cc6effd6826722d25efc9d367af207"
+],
+"lesson-53/poster.jpg": [
+36209,
+"271ac974c75e64122e9c9a8638947ceb3a9c7f9ad488b92ae6140a44ee8919ef"
+],
+"lesson-53/video.mp4": [
+6978543,
+"4a4211c82d7a2847f798b67c2ad565dff1744d9789c2253bc3de57f23a06271b"
+],
+"lesson-54/ar.vtt": [
+4609,
+"ce3e64c866941bcb864e914d381f0dbe40b919203415c62dfa648fc7a219653b"
+],
+"lesson-54/en.vtt": [
+4105,
+"a75865070e456f7387762bbb606b62cc98857240328427355274e0ffb3e7c33c"
+],
+"lesson-54/poster.jpg": [
+30450,
+"359ac5d54e15fbac025040e8ee3ec5daf000c6535bfe6b816965cb5d6e0b4378"
+],
+"lesson-54/video.mp4": [
+7118122,
+"8f780bf01c628005a0e2ae2923fc2052d8367b1cc1aa18214959abb0974daf4b"
+],
+"lesson-55/ar.vtt": [
+3751,
+"89ad59890a9b744104d6df9d5e5da984108368dfddff13c874d529f2b283c0a9"
+],
+"lesson-55/en.vtt": [
+3332,
+"871c8cad02ffa5c66128f5213a7daf2bae3913a07ed7610d3e74d77d5f275176"
+],
+"lesson-55/poster.jpg": [
+30359,
+"b7e1fc9987b51890e4262002220f9ff137efe50687bf695b78e0db9078a21bf8"
+],
+"lesson-55/video.mp4": [
+4846698,
+"35f4d1c4429eefe60772438722a0ff1286c11d0fa59df78548f4875e5c859120"
+],
+"lesson-56/ar.vtt": [
+4351,
+"eafb25cab1dd3b4bc880c0461c0c199a511c7918039a0263b4f583dedc40fb07"
+],
+"lesson-56/en.vtt": [
+3814,
+"266a0cea722a51c3dedc779b40be940d54e8bdc461e4d334d946de0062ee5057"
+],
+"lesson-56/poster.jpg": [
+27890,
+"517315867e5671b9dbaabd19a89d16d1a9cff805980ae3c204838cd5713d9988"
+],
+"lesson-56/video.mp4": [
+6154321,
+"d2829db088d2e3e088b7e044535805898d9510de4dffbbddc44518f154e8ccfd"
+],
+"lesson-57/ar.vtt": [
+3883,
+"405a893ce8c78977e58dc22f0bba2753cfbcc7632fe52d6e8651c6c053df6054"
+],
+"lesson-57/en.vtt": [
+3412,
+"fcd6290285f152c1bca376655b062f303e04f28eb0d2ebca409ff4d495d4a325"
+],
+"lesson-57/poster.jpg": [
+30222,
+"f78eb11765539284c1ef232ad0fec26b801e9937a30eb03f430b3143621aa7c5"
+],
+"lesson-57/video.mp4": [
+4733721,
+"9acd0e633b4e9aa8a37d2375b8c1e93f9536554322fabfd655f9d1b63ee601da"
+],
+"lesson-58/ar.vtt": [
+4582,
+"449fa9fd7848455a738b4ef870df876b94d9885ba4942fb7f0c39043814a5f1a"
+],
+"lesson-58/en.vtt": [
+4076,
+"d934438f27a4f2cf3bcb7bff7babed04f6228e7404a6bbd591d1fa2c67cbb5d9"
+],
+"lesson-58/poster.jpg": [
+26581,
+"f0736d3d5555abde25f971b03801cbe13c234abfd6f753b344d6cb5f4f492511"
+],
+"lesson-58/video.mp4": [
+7080890,
+"e9e4666a5736967cb1cf957104130e03d1868cd1922445805f9be3603d778402"
+],
+"lesson-59/ar.vtt": [
+3738,
+"f795930402f1017ac69ab4a746af1eed8553e95b061fc63432ec67cbc72ec6d0"
+],
+"lesson-59/en.vtt": [
+3361,
+"3f692d6f1c8d18e59c72b70535bc24368bafde755aec01011f169ae2029df2f4"
+],
+"lesson-59/poster.jpg": [
+29773,
+"bcb97be3dfe40d4db6b0a976bbeca5db26da7beb605ea9f652b37586e96d50c6"
+],
+"lesson-59/video.mp4": [
+5890062,
+"7abffdd946b144c895f03a9ebac1ff3e0b8101225e1ac13fd9b438e6b6031f78"
+],
+"lesson-60/ar.vtt": [
+5653,
+"7a1339dc57efc2beb1b8bb105670f73575e45c1abd3a0e517f867bb61e211568"
+],
+"lesson-60/en.vtt": [
+5079,
+"a1445a3489fe10f9728b471e72f826dd45309620019dcd5c95390574b02d73b4"
+],
+"lesson-60/poster.jpg": [
+29327,
+"680bf7a08dd85e228db06835b715e861677b34f98c19a26ceffe5167fa464815"
+],
+"lesson-60/video.mp4": [
+13589888,
+"aa721b0b854681721cd480940813a3a251202899be8ddb9303f515e74a9a6c18"
+],
+"lesson-61/ar.vtt": [
+4828,
+"349ce846c869992172d6c8fc795e13324db6c71a61fa54ae1054736168507172"
+],
+"lesson-61/en.vtt": [
+4340,
+"344ec208a2c45bac92d16f48ebd1a45b9f719ccb47e1081fca41aba9ebf07a85"
+],
+"lesson-61/poster.jpg": [
+35252,
+"91ee2a45bf30ced14e40afda6c344cb53b426d8cb3ad9f8c95df0453b093aa32"
+],
+"lesson-61/video.mp4": [
+6287964,
+"c63033bc0201c2f0b738bebfa1866016e2924e75c6d089fe8f6bb9563c6b09f5"
+],
+"lesson-62/ar.vtt": [
+5695,
+"ce939ba960655952792ea14ddcdf4c4919c6618558fa94d5059dda7fa8c9591b"
+],
+"lesson-62/en.vtt": [
+5018,
+"2fdd94c9b1c92b3fd94463c38ff0db4aa6a7f611c97c126d09c196000ba2bed7"
+],
+"lesson-62/poster.jpg": [
+30181,
+"25f388ff09ba38b8871f6c0077020723a81ef65f928db3425a8ae524b053ab4d"
+],
+"lesson-62/video.mp4": [
+9365585,
+"2a847d0dd4bda6baeb8f9d02c2818a0a2fe815f1ff636d758ffc992f6e68d330"
+],
+"lesson-63/ar.vtt": [
+3659,
+"889b3fb7caaec994c0b5014141787196af40ba1fa29ab36822405ee565f4d61e"
+],
+"lesson-63/en.vtt": [
+3326,
+"046fb7a8463557e74c7049c78b1798e04a591dca14020ea292e83bc2280b8971"
+],
+"lesson-63/poster.jpg": [
+29623,
+"7f986183ccecae7dcaad98d4b900c81de62810b81d97c029d1a05bc5c9cb59f4"
+],
+"lesson-63/video.mp4": [
+6823267,
+"c1c906b3f3ea07fe43c5d0e91a946ce6c220d7205435bd932205d09a3c62cf7e"
+],
+"lesson-64/ar.vtt": [
+3911,
+"34028782c17ec8e208d93778326037f89a97317bde3314a06f98f94050ba3d4f"
+],
+"lesson-64/en.vtt": [
+3437,
+"efaa3afc334f6c1a85ec7852a839815a027952b5aff57279c18fae17c787bb7f"
+],
+"lesson-64/poster.jpg": [
+26283,
+"ae30fcb7f3df83ded1500c45784df3a54d347812ed241513cd90b306957c01c0"
+],
+"lesson-64/video.mp4": [
+6201217,
+"bf9ee8fced95e0ca34030975854fa601571be56eadbf5cbfa61a4c0866d4a9b8"
+],
+"lesson-65/ar.vtt": [
+4340,
+"e4bd693c871810e61340e2966ad8b53a4fda7ca96b5d6e4ca351c5c6e4fd30c0"
+],
+"lesson-65/en.vtt": [
+3952,
+"37da11b1172af1515d46682b7216c7d11ae6df83cad2033dd68cf054bcd01070"
+],
+"lesson-65/poster.jpg": [
+26883,
+"8a86e06a8d84360040631d2ecb1e32f98032f78e55c5a3ca24958cfec38b46e8"
+],
+"lesson-65/video.mp4": [
+7272962,
+"28e97579daeb7fff219f7c9ee9127e4efba1fcb37aa831d5c5f133b61f9419b8"
+],
+"lesson-66/ar.vtt": [
+7157,
+"eb19ad13cc327814ca1c1ae3b1fd6bacac48bca9a3eb9dae650e64fbc2fe271e"
+],
+"lesson-66/en.vtt": [
+6325,
+"fc1812abeb672a7fd942c5df0c5c7148b5bea24961f09dc18ec155ecfee9eb10"
+],
+"lesson-66/poster.jpg": [
+36204,
+"e83510d82869d52cc9572d2d78314e4005db9ecbfa45c35b8e71d0ffbb561647"
+],
+"lesson-66/video.mp4": [
+13756524,
+"53b7762877c7c45d63656b52ed3095219136788c74f98a3a4cba6a1317228aea"
+],
+"lesson-67/ar.vtt": [
+4759,
+"ee946aad07309ec6b1ab84ae2c36b1510147ca2ae878fc42e541046b90759746"
+],
+"lesson-67/en.vtt": [
+4162,
+"bf47677656b65289830eab486b523be9a10f1a96c5a6bcc5eb1818d6192689a4"
+],
+"lesson-67/poster.jpg": [
+36797,
+"2ed53343891a942b3d3e05f89af5a59492225fb2785db367576c51ceed0c7219"
+],
+"lesson-67/video.mp4": [
+9504575,
+"f302314bf7e9922a62bda173a8db82d1b6437b7826965e19770dd72ed3eacb06"
+],
+"lesson-68/ar.vtt": [
+4549,
+"766ae05294067b29b88d07abd03003c64f398e3730b3c3238b71463a5b46f647"
+],
+"lesson-68/en.vtt": [
+3931,
+"453f393d4f710ac4378ba8388fad086a2459b6c21deae6d8c51edaca6f576103"
+],
+"lesson-68/poster.jpg": [
+34986,
+"0927b077544e9ec802dd6d2e090623b446cdf0950ce94896e86115c0660ca6ca"
+],
+"lesson-68/video.mp4": [
+6581734,
+"be04d28ef943ac6828f2c9b7550ef82a4f8a59509a7af30d5123267da93233fc"
+]
+}
+}

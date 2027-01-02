@@ -53,6 +53,21 @@ opens, the tool restores the old ERP, database, filestore and nightly-reset poin
 prints `ROLLED BACK`. On success it prints `COMMITTED`; the old container, database
 (`jakh_before_<run>`) and filestore stay on the server until a clean-up you approve.
 
+## The Training page's lessons
+
+The 68 lessons (video, picture, subtitles) are not in Git and not in the image: they sit on the
+server's media disk, in `jakh-lessons`, beside the library they replace. `training-media.json` lists
+every file with its size and SHA-256. None of these steps needs a maintenance page.
+
+1. **Before the release that brings the new page:** `bash deploy/release/run_training_media.sh send
+   <package>`, then `check`, which must say `READY`. The live page doesn't read that folder yet.
+2. **Release**, and look at the Training page: a lesson plays and its subtitles can be chosen.
+3. **Then the earlier library:** the new page no longer reads it. `old` lists what it still occupies;
+   `remove-old <code>` removes exactly that list for good, after you type REMOVE. It refuses while a
+   lesson is missing or the running ERP has the old page.
+
+New subtitles later go the same way: a package with only the changed files is enough.
+
 ## Free the space again
 
 The release tool deletes nothing. On the day after a release, once the demo has been used and the
