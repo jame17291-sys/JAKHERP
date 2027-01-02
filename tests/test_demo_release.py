@@ -408,6 +408,54 @@ class Files(unittest.TestCase):
             self.assertIn('A different source is already at', result.stderr)
             self.assertNotEqual(result.returncode, 0)
 
+    def test_a_rehearsal_outlives_the_connection_and_is_found_again(self):
+        self.assertIn('"${mode/rehearse/start-rehearsal}"', (RELEASE / 'run_demo_release.sh').read_text())
+        unit = 'jakh-demo-rehearsal-' + RUN
+        arguments = ['start-rehearsal', '--run', RUN, '--image', 'sha256:' + 'a' * 64, '--commit', 'b' * 40]
+
+        def begin(root, states, finishes=True):
+            """The states that systemd reports one after the other; the unit leaves its receipt when it finishes."""
+            states, started, said = list(states), [], []
+
+            def is_active(command, **_options):
+                self.assertEqual(command, ['systemctl', 'is-active', unit])
+                state = states.pop(0)
+                if not states and finishes:
+                    (root / RUN).mkdir(exist_ok=True)
+                    (root / RUN / 'rehearsal.json').write_text('{}')
+                return mock.Mock(stdout=state + '\n')
+            with mock.patch.object(tool, 'ROOT', root), mock.patch.object(tool, 'run', lambda *args, **_: started.append([str(a) for a in args])), \
+                    mock.patch.object(tool.subprocess, 'run', is_active), mock.patch.object(tool.subprocess, 'Popen') as follow, \
+                    mock.patch.object(tool.time, 'sleep'), mock.patch.object(tool, 'log', said.append):
+                try:
+                    tool.main(arguments)
+                    code = 0
+                except SystemExit as error:
+                    code = error.code
+            self.assertEqual(follow.return_value.terminate.call_count, follow.call_count, 'Nothing keeps following')
+            return code, started, ' '.join(said)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            code, started, _said = begin(root, ['inactive', 'activating', 'active', 'inactive'])
+            self.assertEqual((code, len(started)), (0, 1))
+            self.assertEqual(started[0][:3], ['systemd-run', '--unit', unit])
+            self.assertEqual(started[0][started[0].index('rehearse'):], ['rehearse', *arguments[1:]])
+            code, started, said = begin(root, [])
+            self.assertEqual((code, started), (0, []))
+            self.assertIn('rehearsed already', said)
+        with tempfile.TemporaryDirectory() as temporary:
+            code, started, said = begin(Path(temporary), ['active', 'active', 'inactive'])
+            self.assertEqual((code, started), (0, []))
+            self.assertIn('still running', said)
+        with tempfile.TemporaryDirectory() as temporary:
+            code, started, said = begin(Path(temporary), ['inactive', 'active', 'inactive'], finishes=False)
+            self.assertEqual((code, len(started)), (1, 1))
+            self.assertIn('did not finish', said)
+            (Path(temporary) / RUN).mkdir()
+            code, started, said = begin(Path(temporary), ['inactive'], finishes=False)
+            self.assertEqual((code, started), (1, []))
+            self.assertIn('choose the next run number', said)
+
 
 class SharedFolders(unittest.TestCase):
     def test_container_folders_keep_their_mode_under_the_release_umask(self):

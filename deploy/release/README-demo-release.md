@@ -40,7 +40,8 @@ EOF
    the module plan (upgrades and new installs), or `HOLD` and the reason.
 5. **Rehearse (no change to the demo).** `bash deploy/release/run_demo_release.sh rehearse 1`
    upgrades the current golden copy on a copy with no network and keeps the result as the next
-   golden copy. It prints the run name, e.g. `261222-0123abc-r1`.
+   golden copy. It prints the run name, e.g. `261222-0123abc-r1`. It runs on the server by itself:
+   after a lost connection, give the same command again and it follows the one that runs.
 6. **Switch over (a 55-minute window, never 00:00–03:00 Dubai).**
    `bash deploy/release/run_demo_release.sh start <run>`; follow with `status <run>`. When it
    prints `PRIVATE READY`, run `preview <run>` in a second Cloud Shell tab and keep it open; open
