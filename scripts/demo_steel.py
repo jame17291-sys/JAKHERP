@@ -6,8 +6,8 @@ third truck is planned. The other pieces stand at every step between the saw and
 cutting file does not fit the list, one certificate waits for Quality and one heat has none. A second list, for the stairs, waits for the
 person who sends it to the workshop, and a tender for four more canopies is priced from the same steel.
 
-A script of its own: the workshop examples run once, so a demonstration that has them would never get these. It needs those examples
-(demo_workshop.py) first. Every step is the normal action of the person whose job it is. As the platform owner (never superuser),
+A script of its own: the workshop examples run once, so a demonstration that has them would never get these. It uses what those examples
+(demo_workshop.py) hold and makes what is missing, so it also works on a demonstration without them. Every step is the normal action of the person whose job it is. As the platform owner (never superuser),
 demonstration database and company only, offline, no mail. Earlier accounting and project-control rows are compared and must be
 unchanged. Default rolls back. A replay finds the records and changes nothing. verify() is read-only.
 """
@@ -59,16 +59,38 @@ class Steel(Workshop):
         self.warehouse = env['stock.warehouse'].search([('company_id', '=', self.company.id)], limit=1)
         self.store, self.unit = self.warehouse.lot_stock_id, env.ref('uom.product_uom_unit')
         self.records = {}
-        self.material, self.made = self.one('product.product', default_code='WS-RHS'), self.one('product.product', default_code='WP-FRAME')
-        self.saw, self.weld = self.one('mrp.workcenter', code='SAW'), self.one('mrp.workcenter', code='WELD')
-        self.site = self.one('stock.location', name='Project consumption', usage='inventory')
-        self.supplier = self.fixings = self.one('res.partner', name='Falcon Bay Steel Supplies')
         self.hinge = self.dowel = self.insert = env['product.product']
-        self.calliper, self.tape = self.one('jakh.quality.gauge', serial='CAL-0147'), self.one('jakh.quality.gauge', serial='TAP-0032')
+        self.surroundings()
 
-    def one(self, model, **facts):
-        found = self.env[model].search([('company_id', '=', self.company.id), *((name, '=', value) for name, value in facts.items())], limit=1)
-        return found or fail('%s is missing. Add the workshop examples first.' % ', '.join(map(str, facts.values())))
+    def surroundings(self):
+        """What the workshop examples hold already is used. What a demonstration with another history lacks is made here."""
+        env, company = self.env, self.company
+        expense = self.account('500191', 'Workshop material and labour', 'expense_direct_cost')
+        for place, account in ((company.scrap_location_id, self.account('500192', 'Scrap and rejected goods', 'expense')),
+                               (env['product.product'].with_company(company).new({}).property_stock_production,
+                                self.account('121191', 'Workshop work in progress', 'asset_current'))):
+            if place and not place.valuation_account_id:
+                place.valuation_account_id = account
+        self.materials, self.products = (self.found('product.category', {'name': name}, {
+            'property_cost_method': 'average', 'property_valuation': 'real_time', 'property_account_expense_categ_id': expense.id,
+            'property_stock_valuation_account_id': company.account_stock_valuation_id.id}) for name in ('Workshop materials', 'Workshop products'))
+        self.saw, self.weld = (self.found('mrp.workcenter', {'code': code}, {
+            'name': name, 'costs_hour': rate, 'expense_account_id': expense.id, 'company_id': company.id})
+            for code, name, rate in (('SAW', 'Saw', 75), ('WELD', 'Welding bay', 110)))
+        self.site = self.found('stock.location', {'name': 'Project consumption', 'usage': 'inventory', 'company_id': company.id}, {'valuation_account_id': expense.id})
+        self.supplier = self.fixings = self.found('res.partner', {'name': 'Falcon Bay Steel Supplies'}, {'is_company': True, 'supplier_rank': 1})
+        self.client = self.found('res.partner', {'name': 'Harbour Logistics Parks'}, {'is_company': True, 'customer_rank': 1})
+        keeper = self.people['quality_hse'].id
+        self.calliper, self.tape = (self.found('jakh.quality.gauge', {'serial': serial}, {
+            'name': name, 'kept_by': keeper, 'certificate': certificate, 'laboratory': 'Example calibration laboratory',
+            'calibrated_on': self.real_today - timedelta(days=60), 'valid_until': self.real_today + timedelta(days=300)}, 'quality_hse')
+            for name, serial, certificate in (('Digital calliper 300 mm', 'CAL-0147', 'EX-2107'), ('Steel tape 10 m, class I', 'TAP-0032', 'EX-2188')))
+
+    def found(self, model, facts, values, person=None):
+        """The record with these facts, of this company or of none in particular, or a new one."""
+        Model = self.by(person)[model] if person else self.env[model]
+        scope = [('company_id', 'in', (False, self.company.id))] if 'company_id' in Model._fields else []
+        return Model.search(scope + [(name, '=', value) for name, value in facts.items()], order='id', limit=1) or Model.create({**facts, **values})
 
     # ------------------------------------------------------------ the store
 
@@ -77,7 +99,7 @@ class Steel(Workshop):
         kilo, self.stock, sections = self.env.ref('uom.product_uom_kgm'), {}, []
         for section, name, code, price, _kilos, _heat, length, width in STEEL:
             self.stock[section] = self.env['product.product'].create({
-                'name': name, 'default_code': code, 'type': 'consu', 'is_storable': True, 'company_id': self.company.id, 'categ_id': self.material.categ_id.id,
+                'name': name, 'default_code': code, 'type': 'consu', 'is_storable': True, 'company_id': self.company.id, 'categ_id': self.materials.id,
                 'standard_price': price, 'tracking': 'lot', 'uom_id': kilo.id, 'purchase_method': 'receive', 'needs_certificate': True,
                 'taxes_id': [Command.clear()], 'supplier_taxes_id': [Command.clear()]})
             names = ('PL20*320', 'PL12*200', 'PL12*150', 'PL12*135') if section == 'PL' else (section,)
@@ -85,7 +107,9 @@ class Steel(Workshop):
         self.keep('sections', self.by('technical_engineer')['jakh.steel.section'].create(sections))
         with self.on(27):
             for section, _name, _code, price, kilos, heat, _length, _width in STEEL:
-                self.answer(self.order_check(self.buy(self.stock[section], kilos, price, heat)))
+                checks = self.order_check(self.buy(self.stock[section], kilos, price, heat))
+                if checks:  # Only where the demonstration checks what it receives.
+                    self.answer(checks)
         store, heat_of = self.by('storekeeper')['jakh.steel.certificate'], {row[0]: row[5] for row in STEEL}
         found = store.browse()
         for number, day, rows, accepted in (
@@ -109,7 +133,6 @@ class Steel(Workshop):
 
     def project_work(self):
         director = self.by('director')
-        client = self.env['res.partner'].search([('name', '=', 'Harbour Logistics Parks')], limit=1) or self.one('res.partner', name='Creek View Landscaping')
         with self.on(40):
             project = director['project.project'].create({
                 'name': PROJECT, 'company_id': self.company.id, 'user_id': self.people['project_manager'].id, 'privacy_visibility': 'employees',
@@ -123,11 +146,11 @@ class Steel(Workshop):
                                                                for name, code in (('Grid line A', 'GRID-A'), ('Grid line B', 'GRID-B'))])
             sales = self.env['account.journal'].search([('company_id', '=', self.company.id), ('type', '=', 'sale')], limit=1)
             contract = director['jakh.project.contract'].create({
-                'name': PROJECT, 'project_id': project.id, 'partner_id': client.id, 'journal_id': sales.id, 'income_account_id': sales.default_account_id.id,
+                'name': PROJECT, 'project_id': project.id, 'partner_id': self.client.id, 'journal_id': sales.id, 'income_account_id': sales.default_account_id.id,
                 'line_ids': [Command.create({'code': code, 'name': name, 'wbs_id': wbs.id, 'quantity': quantity, 'unit_price': price, 'uom_id': self.unit.id})
                              for code, name, quantity, price in (('S-01', 'Canopy columns', 6, 3400), ('S-02', 'Canopy beams', 7, 2900), ('S-03', 'Purlins', 6, 950))]})
             contract.action_activate()
-        self.project, self.contract, self.wbs, self.places, self.client = project, contract, wbs, places, client
+        self.project, self.contract, self.wbs, self.places = project, contract, wbs, places
         self.keep('project', project)
 
     # ------------------------------------------------------------ the drawing office
@@ -194,7 +217,7 @@ class Steel(Workshop):
         six = ['C1/%d' % number for number in range(1, 7)]
         with self.on(22):
             recipe = self.env['mrp.bom'].browse(self.act('production_manager', mark).action_make_bom()['domain'][0][2])
-            recipe.product_id.categ_id = self.made.categ_id
+            recipe.product_id.categ_id = self.products
             recipe.write({'operation_ids': [Command.create({
                 'name': name, 'workcenter_id': centre.id, 'time_mode': 'manual', 'time_cycle_manual': minutes, 'cost_mode': 'actual', 'sequence': order})
                 for order, (name, centre, minutes) in enumerate((('Cut and drill', self.saw, 25), ('Weld the plates', self.weld, 50)), 1)]})
