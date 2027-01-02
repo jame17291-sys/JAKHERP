@@ -8,7 +8,7 @@ and a screen reference.
 ## Contents and ownership
 
 `addons/jakh_core/data/documentation/handbook.json` is the maintained bilingual
-English/Arabic handbook. Its 49 articles, with 11 more in
+English/Arabic handbook. Its 49 articles, with 14 more in
 `addons/jakh_manufacturing/guide.json` for the workshop, explain purpose, prerequisites and
 workflow, permissions/troubleshooting, terms and calculations. Topics include
 commercial and finance, project execution, plant/custody, people/learning,

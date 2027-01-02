@@ -125,13 +125,13 @@
           <p>Explore the synthetic construction journey and open the demo records your role can access. Changes remain available for your next visit.</p>
           <a href="/jakh/demo" class="btn btn-primary">Open the demo walkthrough</a>
         </section>
-        <h2 id="crm-probability">Opportunity probability</h2>
-        <p>Probability estimates use recorded lead outcomes and configured attributes. They are estimates, not promises. Review the available history and adjust a manual probability when justified.</p>
         <h2>Administration and integrations</h2>
         <p>Use Administration to manage authorized users, company configuration and permissions. Email, SMS, enrichment, external accounts and other integrations require an explicitly approved provider and tested configuration. Do not assume a bundled option is configured or included in your subscription.</p>
         <p>Financial reports use posted records. Operational dashboards show only records you are authorized to access. Review the basis, company, currency and selected period before using a total.</p>
         <h2 id="optional-features">Implementation scope</h2>
         <p>JAKH ERP includes the foundation and connected contracting workflows. An optional module or setting does not prove that its functionality or licensing is included. Review requirements and acceptance evidence before enabling extensions.</p>
+        <h2 id="crm-probability">Opportunity probability</h2>
+        <p>Probability estimates use recorded lead outcomes and configured attributes. They are estimates, not promises. Review the available history and adjust a manual probability when justified.</p>
         <h2 id="licenses">Open-source notices</h2>
         <p>This platform includes open-source components. Their original licenses, copyright notices and source provenance are retained in the distributed source package. Obtain the complete source and notices from your platform owner.</p>
         <a href="/jakh" class="btn btn-primary">Return to JAKH ERP</a>

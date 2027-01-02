@@ -31,6 +31,7 @@ class SampleFaults(unittest.TestCase):
         claims = source[source.index('def expense_claims'):source.index('def claimant')]
         self.assertIn('env = self.claimant(code)', claims)
         self.assertNotIn('self.by(code)', claims)
+        self.assertIn("'Taxi to the consultant', 48.0, 'hr_expense.expense_product_travel_accommodation'", claims)
 
 
 if __name__ == '__main__':

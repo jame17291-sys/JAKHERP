@@ -20,6 +20,34 @@ class TestCompanyChoice(TransactionCase):
             checked += 1
         self.assertTrue(checked)
 
+    def _companies_named(self, domain):
+        named = [leaf[2] for leaf in domain if not isinstance(leaf, str) and leaf[0] in ('company_id', 'company_ids')]
+        return {company for value in named for company in (value if isinstance(value, list) else [value])}
+
+    def test_lines_of_an_unsaved_document_offer_the_person_s_companies_until_theirs_is_known(self):
+        """The page does not tell a new line which company its document has when nobody can change that there, as for
+        the work centre of a repair: the box was empty."""
+        mine, other, checked = self.env.company, self.env['res.company'].create({'name': 'QA other company'}), 0
+        for name in self.env.registry:
+            model = self.env[name]
+            company = model._fields.get('company_id')
+            if model._abstract or not name.startswith('jakh.') or company is None or not company.related:
+                continue
+            described = model.fields_get(attributes=['domain'])
+            for field in (model._fields[key] for key in described):
+                comodel = self.env.get(field.comodel_name) if field.relational else None
+                if comodel is None or not field.check_company or field.company_dependent \
+                        or field.name == model._jakh_company_source():
+                    continue
+                domain = described[field.name]['domain']
+                self.assertTrue(domain.startswith('(company_id and '), (name, field.name, domain))
+                values = {**dict.fromkeys(model._fields, False), 'allowed_company_ids': mine.ids}
+                self.assertIn(mine.id, self._companies_named(safe_eval(domain, values)), (name, field.name))
+                values['company_id'] = other.id
+                self.assertNotIn(mine.id, self._companies_named(safe_eval(domain, values)), (name, field.name))
+                checked += 1
+        self.assertTrue(checked)
+
     def test_other_models_keep_their_own_domain(self):
         self.assertFalse(self.env['res.partner']._jakh_company_source())
         wbs = self.env['jakh.wbs'].fields_get(['parent_id'], ['domain'])['parent_id']['domain']

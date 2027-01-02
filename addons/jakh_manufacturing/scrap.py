@@ -480,8 +480,11 @@ class ScrappedRelease(models.Model):
 
     @api.model
     def action_offcuts(self):
-        """Recovered lengths in stock. Look here before cutting a new bar."""
-        lots = self.search([('state', 'in', ('work', 'released'))]).sudo().remnant_lots
+        """Recovered lengths in stock, from project batches and from ordinary orders. Look here before cutting a new bar."""
+        moves = self.env['stock.move'].sudo().search([
+            ('byproduct_id', '!=', False), ('state', '=', 'done'), ('company_id', 'in', self.env.companies.ids),
+            ('product_id.uom_id', '=', self.env.ref('uom.product_uom_millimeter').id)])
+        lots = moves.move_line_ids.lot_id | self.search([('state', 'in', ('work', 'released'))]).sudo().remnant_lots
         return dict(type='ir.actions.act_window', res_model='stock.quant', name=_('Reusable offcuts'), view_mode='list',
                     views=[(self.env.ref('jakh_manufacturing.offcut_list').id, 'list')], context={'create': False, 'edit': False},
                     domain=[('lot_id', 'in', lots.ids), ('location_id.usage', '=', 'internal'), ('quantity', '>', 0)])

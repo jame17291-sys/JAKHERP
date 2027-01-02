@@ -24,6 +24,10 @@ class ModuleMenu(models.Model):
     _inherit = 'ir.ui.menu'
 
     @api.model
+    def _jakh_named_native_menus(self):
+        return super()._jakh_named_native_menus() | {xmlid for xmlid, *_rest in RESOURCE_MENUS}
+
+    @api.model
     def _jakh_configure_module_menus(self):
         result = super()._jakh_configure_module_menus()
         translated = [code for code, _name in self.env['res.lang'].get_installed() if code != 'en_US']

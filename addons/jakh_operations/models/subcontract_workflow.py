@@ -53,7 +53,7 @@ class PurchaseOrderLine(models.Model):
         # Derive authority from the project link, never from a writable flag. Hire, leases and borrowing are
         # accepted by their days on hire on their hire-in (plan E6), not by service entries.
         from .hire_terms import TIME_BASED
-        return self.filtered(lambda line: line.jakh_request_line_id and line.jakh_request_line_id.jakh_acquisition not in TIME_BASED
+        return self.filtered(lambda line: line.sudo().jakh_request_line_id and line.sudo().jakh_request_line_id.jakh_acquisition not in TIME_BASED
                              and (line.jakh_requires_ses or line.product_id.type == 'service'))
 
     @api.model_create_multi

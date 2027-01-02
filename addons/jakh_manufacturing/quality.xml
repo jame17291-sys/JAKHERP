@@ -17,8 +17,6 @@
     <field name="model">jakh.quality.check</field>
     <field name="inherit_id" ref="jakh_operations.quality_check_form"/>
     <field name="arch" type="xml">
-      <xpath expr="//header/button[@name='action_complete']" position="attributes"><attribute name="groups">jakh_core.group_quality,jakh_core.group_manager,mrp.group_mrp_user</attribute></xpath>
-      <xpath expr="//header/button[@name='action_reject_all']" position="attributes"><attribute name="groups">jakh_core.group_quality,jakh_core.group_manager,mrp.group_mrp_user</attribute></xpath>
       <xpath expr="//sheet/div[hasclass('alert-info')]" position="attributes"><attribute name="invisible">state != 'waiting' or stage == 'operation'</attribute></xpath>
       <xpath expr="//sheet/div[hasclass('alert-info')]" position="after">
         <field name="stage" invisible="1"/>
@@ -85,8 +83,8 @@
     <field name="domain">[('stage', 'in', ('operation', 'finished')), ('state', '=', 'done'), ('first_time', '=', True)]</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No finished checks yet</p><p>Shows how much of the workshop's work passes its first check. Checks after a correction are left out, so a repaired unit does not hide the first result.</p></field>
   </record>
-  <menuitem id="menu_first_pass" name="First-time pass rate" parent="menu_workshop" action="action_first_pass" sequence="35" groups="group_production,jakh_core.group_quality,jakh_core.group_manager"/>
-  <menuitem id="menu_workshop_checks" name="Workshop checks" parent="menu_workshop" action="action_workshop_checks" sequence="5" groups="mrp.group_mrp_user,jakh_core.group_quality,jakh_core.group_manager"/>
+  <menuitem id="menu_first_pass" name="First-time pass rate" parent="menu_quality" action="action_first_pass" sequence="40" groups="group_production,jakh_core.group_quality,jakh_core.group_manager"/>
+  <menuitem id="menu_workshop_checks" name="Workshop checks" parent="menu_quality" action="action_workshop_checks" sequence="10" groups="mrp.group_mrp_user,jakh_core.group_quality,jakh_core.group_manager"/>
 
   <record id="quality_rejection_form_workshop" model="ir.ui.view">
     <field name="name">jakh.quality.rejection.form.workshop</field>
@@ -203,7 +201,7 @@
     <field name="view_mode">list,form</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No unit was accepted with a deviation</p><p>Open a fabrication batch and choose Accept as it is. An engineer decides.</p></field>
   </record>
-  <menuitem id="menu_concessions" name="Units accepted as they are" parent="menu_workshop" action="action_concessions" sequence="21" groups="group_viewer"/>
+  <menuitem id="menu_concessions" name="Units accepted as they are" parent="menu_quality" action="action_concessions" sequence="20" groups="group_viewer"/>
   <record id="release_form_concession" model="ir.ui.view">
     <field name="name">jakh.fabrication.release.form.concession</field>
     <field name="model">jakh.fabrication.release</field>

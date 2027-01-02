@@ -16,11 +16,11 @@ Before you start:
 | 4 to 6 | Commercial Manager | Commercial, Contracts & measured BOQ | One contract with its measured items. Then Payment certificates: approving a certificate, sending the invoice and receiving the money are three separate steps |
 | 6 to 8 | Quality & HSE Officer | Site, quality & HSE, Quality control, Quality checks | Goods have arrived and wait for a check. Nobody can use them yet. Open one check and show the questions and the limits |
 | 8 to 10 | Quality & HSE Officer | Site, quality & HSE, Quality control, Rejected goods | Open the rejection that waits for a decision. It leads to a return, and Finance gets the credit note or the replacement arrives |
-| 10 to 12 | Production Manager | Projects, Fabrication releases | Open WP-A. The drawing, the material, the finished units and their lot numbers are on one page |
-| 12 to 13 | Production Operator | Projects, Workshop, Workshop screen | Large buttons on a tablet or phone: start, pause, answer the check, finish |
-| 13 to 15 | Production Manager | Projects, Workshop, then Curing and Strength tests | A panel cannot leave the mould or be lifted before its test result is recorded. The limits are examples that an engineer would enter |
-| 15 to 16 | Production Manager | Projects, Workshop, Cutting plans | The plan uses the offcuts first and shows how much is wasted. A person sends it to the workshop |
-| 16 to 17 | Quality & HSE Officer | Projects, Workshop, First-time pass rate | How many units pass at the first check. Then Site, quality & HSE, Analysis, Cost of poor quality (as the Construction Director) |
+| 10 to 12 | Production Manager | Manufacturing, Requests and releases, Fabrication releases | Open WP-A. The drawing, the material, the finished units and their lot numbers are on one page |
+| 12 to 13 | Production Operator | Manufacturing, Workshop, Workshop screen | Large buttons on a tablet or phone: start, pause, answer the check, finish |
+| 13 to 15 | Production Manager | Manufacturing, Curing and tools, then Curing and Strength tests | A panel cannot leave the mould or be lifted before its test result is recorded. The limits are examples that an engineer would enter |
+| 15 to 16 | Production Manager | Manufacturing, Planning, Planning board | Each row is a work centre. Drag an operation to another day and the work after it moves too. Then open Material plan, which says what must be bought |
+| 16 to 17 | Quality & HSE Officer | Manufacturing, Quality, First-time pass rate | How many units pass at the first check. Then Site, quality & HSE, Analysis, Cost of poor quality (as the Construction Director) |
 | 17 to 18 | HR Manager | People & HR, Payroll | A month that waits for a second person. The one who prepares the payroll cannot approve it |
 | 18 to 19 | Chief Financial Officer | Reports, Project cost & forecast, Budget vs committed vs actual by cost type | Budget, commitment and actual cost of every project in one table |
 | 19 to 20 | Construction Director | Language button at the top | Change to Arabic. Open My work, Documentation, and show an article with its pictures |

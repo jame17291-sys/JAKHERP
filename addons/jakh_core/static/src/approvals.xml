@@ -12,8 +12,10 @@
           <button type="button" role="tab" class="btn btn-outline-primary" t-att-class="{ active: this.state.tab === 'waiting' }" t-att-aria-selected="this.state.tab === 'waiting' ? 'true' : 'false'" t-on-click="() => this.state.tab = 'waiting'">Waiting for me (<t t-out="this.state.waiting.length"/>)</button>
           <button type="button" role="tab" class="btn btn-outline-primary" t-att-class="{ active: this.state.tab === 'mine' }" t-att-aria-selected="this.state.tab === 'mine' ? 'true' : 'false'" t-on-click="() => this.state.tab = 'mine'">Submitted by me (<t t-out="this.state.mine.length"/>)</button>
         </div>
+        <input t-if="this.all.length" type="search" class="form-control mb-3 jakh-approvals-search" placeholder="Search by document, project or person" aria-label="Search by document, project or person" t-model.proxy="this.state.query"/>
         <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error"/>
         <p t-if="this.state.loading" role="status">Loading approvals…</p>
+        <p t-elif="this.all.length and !this.rows.length" class="text-muted">Nothing here matches your search.</p>
         <t t-elif="!this.rows.length">
           <p t-if="this.state.tab === 'waiting'" class="text-muted">Nothing waits for you. New requests also appear in your activities.</p>
           <p t-else="" class="text-muted">None of your documents is waiting under an approval rule.</p>

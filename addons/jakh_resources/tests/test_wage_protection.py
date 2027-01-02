@@ -125,6 +125,7 @@ class TestWageProtection(PayrollCase):
         self.leave(away, 'unpaid', date(YEAR, 11, 1), date(YEAR, 11, 30), jakh_mohre_submitted_date=date(YEAR, 10, 28),
                    jakh_mohre_document_ids=[Command.link(self.evidence(self.time_off, 'QA MOHRE leave.pdf').id)])
         payroll = self.prepared(3)
+        self.assertEqual((payroll.state, payroll.wps_excluded_count, payroll.wps_short), ('review', 2, False), 'the reviewer sees who will be left out')
         # Without the two workers left out, everything due is transferred: no question at approval.
         self.assertFalse(payroll.with_user(self.approver).action_approve())
         self.assertEqual(payroll.state, 'approved')

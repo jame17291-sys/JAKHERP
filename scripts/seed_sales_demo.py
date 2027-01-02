@@ -418,7 +418,7 @@ class SalesDemo(Demo):
             self._guarantee('performance', contract.partner_id, round(job['estimate'].sell_amount * 0.10, -3), contract=contract,
                             issue=job['start'], expiry=job['start'] + relativedelta(months=job['spec']['months'] + 12))
             self._guarantee('advance', contract.partner_id, contract.advance_cap, contract=contract,
-                            issue=job['start'], expiry=job['start'] + relativedelta(months=job['spec']['months']))
+                            issue=job['start'], expiry=job['start'] + relativedelta(months=job['spec']['months'])).cash_document_id = advance
         self.pay(invoice, job['prefix'] + 'advance_payment', job['start'] + timedelta(days=20))
         # Select the trade, product and cost package together. Budget ranking
         # and creation order are not trade identifiers.

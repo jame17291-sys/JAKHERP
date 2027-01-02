@@ -505,7 +505,7 @@
   ],
   "example": [
    "A mobilisation plan up to AED 250,000 needs the project manager and the director. Above that Finance looks at it too.",
-   "تحتاج خطة التجهيز حتى 250,000 درهم إلى مدير المشروع والمدير. وفوق ذلك تراجعها المالية أيضًا."
+   "تحتاج خطة التعبئة والحشد حتى 250,000 درهم إلى مدير المشروع والمدير. وفوق ذلك تراجعها المالية أيضًا."
   ],
   "after": [
    "From now on such a document stops and waits in {menu:jakh_core.menu_activities}.",
@@ -574,7 +574,7 @@
   ],
   "example": [
    "The mobilisation MOB-0005 for AED 128,800 waits for the construction director.",
-   "ينتظر التجهيز MOB-0005 بقيمة 128,800 درهم مدير الإنشاءات."
+   "ينتظر التعبئة والحشد MOB-0005 بقيمة 128,800 درهم مدير الإنشاءات."
   ],
   "mistakes": [
    [

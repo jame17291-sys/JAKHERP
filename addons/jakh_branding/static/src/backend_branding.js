@@ -22,6 +22,7 @@ import {
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { patch } from "@web/core/utils/patch";
+import { ActionDialog } from "@web/webclient/actions/action_dialog";
 import { UpgradeDialog } from "@web/webclient/settings_form_view/fields/upgrade_dialog";
 import { DocumentationLink } from "@web/views/widgets/documentation_link/documentation_link";
 
@@ -57,12 +58,15 @@ userMenu.add(
 userMenu.remove("mysubscription_user_menu");
 
 // Odoo 20 uses a runtime props schema rather than static defaultProps.
-patch(Dialog, {
-    propsSchema: {
-        ...Dialog.propsSchema,
-        title: t.string().optional("JAKH ERP"),
-    },
-});
+// The window of an action keeps a copy of that schema of its own.
+for (const dialog of [Dialog, ActionDialog]) {
+    patch(dialog, {
+        propsSchema: {
+            ...dialog.propsSchema,
+            title: t.string().optional("JAKH ERP"),
+        },
+    });
+}
 
 patch(ErrorDialog, { title: _t("JAKH ERP Error") });
 patch(ClientErrorDialog, { title: _t("JAKH ERP Client Error") });

@@ -68,7 +68,7 @@
     <field name="search_view_id" ref="relabel_search"/>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No lot was split or joined</p><p>Open a batch and choose Split or join lots before its lots are judged.</p></field>
   </record>
-  <menuitem id="menu_relabels" name="New lot numbers" parent="menu_workshop" action="action_relabels" sequence="22" groups="group_viewer"/>
+  <menuitem id="menu_relabels" name="New lot numbers" parent="mrp.menu_mrp_bom" action="action_relabels" sequence="50" groups="group_viewer"/>
 
   <record id="release_form_relabel" model="ir.ui.view">
     <field name="name">jakh.fabrication.release.form.relabel</field>

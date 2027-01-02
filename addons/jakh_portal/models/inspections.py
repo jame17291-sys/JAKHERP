@@ -21,10 +21,22 @@ class Inspection(models.Model):
     portal_inspection_requested_at = fields.Datetime(readonly=True, copy=False)
     portal_inspection_previous_id = fields.Many2one('jakh.assurance.case', string='Previous inspection', readonly=True, copy=False, ondelete='restrict')
     portal_inspection_response_id = fields.Many2one('jakh.client.response', compute='_compute_inspection_response')
+    # The buttons show only when they can do something (docs/FAULTS.md, no. 26).
+    portal_inspection_final = fields.Boolean(compute='_compute_inspection_response')
+    portal_inspection_resubmit = fields.Boolean(compute='_compute_inspection_response')
 
     def _compute_inspection_response(self):
         for row in self:
             row.portal_inspection_response_id = row.response_ids.filtered(lambda r: r.kind == 'inspection')[:1]
+            row.portal_inspection_final = row.portal_inspection_response_id.decision in ('approved', 'rejected')
+            row.portal_inspection_resubmit = row._portal_inspection_needs_resubmission() and not row._portal_inspection_resubmitted()
+
+    def _portal_inspection_needs_resubmission(self):
+        decision = self.portal_inspection_response_id.decision
+        return decision in ('conditional', 'rejected') or bool(self.work_request and decision == 'approved' and self._uncleared_hold_points())
+
+    def _portal_inspection_resubmitted(self):
+        return bool(self.search_count([('portal_inspection_previous_id', '=', self._origin.id)], limit=1))
 
     def write(self, values):
         if set(values) & {'portal_inspection_requested_at', 'portal_inspection_previous_id', 'portal_inspection_response_id'}:
@@ -112,11 +124,9 @@ class Inspection(models.Model):
         self.ensure_one()
         self.check_access('write')
         lock_records(self)
-        decision = self.portal_inspection_response_id.decision
-        blocked_hold_point = self.work_request and decision == 'approved' and self._uncleared_hold_points()
-        if decision not in ('conditional', 'rejected') and not blocked_hold_point:
+        if not self._portal_inspection_needs_resubmission():
             raise UserError(_('Resubmit after a conditional approval or rejection.'))
-        if self.search_count([('portal_inspection_previous_id', '=', self.id)]):
+        if self._portal_inspection_resubmitted():
             raise UserError(_('A resubmission already exists.'))
         follow = self.copy({'name': self.name + ' / resubmission', 'material_result': False, 'consultant_reference': False,
                             'portal_inspection_file_ids': [Command.clear()], 'resolution': False,

@@ -74,7 +74,7 @@
     <field name="view_mode">list,form</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No mould or tool yet</p><p>Give each mould a number and print its label. The system counts its uses and says when it needs a service.</p></field>
   </record>
-  <menuitem id="menu_tools" name="Moulds and tools" parent="menu_workshop" action="action_tools" sequence="6" groups="group_viewer,mrp.group_mrp_user"/>
+  <menuitem id="menu_tools" name="Moulds and tools" parent="menu_curing_tools" action="action_tools" sequence="40" groups="group_viewer,mrp.group_mrp_user"/>
   <record id="tool_service_form" model="ir.ui.view">
     <field name="name">jakh.fabrication.tool.service.form</field>
     <field name="model">jakh.fabrication.tool.service</field>

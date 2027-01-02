@@ -28,11 +28,11 @@ replacement_quality,Replacement request,jakh.fabrication.replacement,jakh_core.g
 replacement_manager,Replacement decision,jakh.fabrication.replacement,jakh_core.group_manager,cru,
 replacement_scope,Replacement scope,jakh.fabrication.replacement,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
 replacement_readonly,Read-only staff change no replacement,jakh.fabrication.replacement,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
-order_quality,Project production orders for quality,mrp.production,jakh_core.group_quality,r,"[('project_id', 'access', 'read')]"
-order_pm,Project production orders for project managers,mrp.production,jakh_core.group_project_manager,r,"[('project_id', 'access', 'read')]"
-order_finance,Project production orders for finance,mrp.production,jakh_core.group_finance,r,"[('project_id', 'access', 'read')]"
-order_planner,Project production orders for planners,mrp.production,jakh_core.group_planner,r,"[('project_id', 'access', 'read')]"
-order_auditor,Production orders for auditors,mrp.production,jakh_core.group_auditor,r,"[('project_id', 'access', 'read')]"
+order_quality,Project production orders for quality,mrp.production,jakh_core.group_quality,r,"[('project_id', 'any', [('id', 'access', 'read')])]"
+order_pm,Project production orders for project managers,mrp.production,jakh_core.group_project_manager,r,"[('project_id', 'any', [('id', 'access', 'read')])]"
+order_finance,Project production orders for finance,mrp.production,jakh_core.group_finance,r,"[('project_id', 'any', [('id', 'access', 'read')])]"
+order_planner,Project production orders for planners,mrp.production,jakh_core.group_planner,r,"[('project_id', 'any', [('id', 'access', 'read')])]"
+order_auditor,Production orders for auditors,mrp.production,jakh_core.group_auditor,r,"[('project_id', 'any', [('id', 'access', 'read')])]"
 order_link_quality,Linked production orders for quality,mrp.production.group,jakh_core.group_quality,r,
 order_link_pm,Linked production orders for project managers,mrp.production.group,jakh_core.group_project_manager,r,
 order_link_finance,Linked production orders for finance,mrp.production.group,jakh_core.group_finance,r,
@@ -97,6 +97,18 @@ load_manager,Workshop capacity,jakh.fabrication.load,jakh_core.group_manager,r,
 load_planner,Workshop capacity for planning,jakh.fabrication.load,jakh_core.group_planner,r,
 load_production,Workshop capacity in production,jakh.fabrication.load,group_production,r,
 load_scope,Own capacity report,jakh.fabrication.load,,crud,"[('create_uid', '=', user.id), ('company_id', 'in', company_ids)]"
+need_manager,Material plan for manager,jakh.material.need,jakh_core.group_manager,r,
+need_planner,Material plan for planner,jakh.material.need,jakh_core.group_planner,r,
+need_production,Material plan for production,jakh.material.need,group_production,r,
+need_procurement,Material plan for procurement,jakh.material.need,jakh_core.group_procurement,r,
+need_storekeeper,Material plan for storekeeper,jakh.material.need,jakh_core.group_storekeeper,r,
+need_scope,Own material plan,jakh.material.need,,crud,"[('create_uid', '=', user.id), ('company_id', 'in', company_ids)]"
+need_line_manager,Material plan lines for manager,jakh.material.need.line,jakh_core.group_manager,r,
+need_line_planner,Material plan lines for planner,jakh.material.need.line,jakh_core.group_planner,r,
+need_line_production,Material plan lines for production,jakh.material.need.line,group_production,r,
+need_line_procurement,Material plan lines for procurement,jakh.material.need.line,jakh_core.group_procurement,r,
+need_line_storekeeper,Material plan lines for storekeeper,jakh.material.need.line,jakh_core.group_storekeeper,r,
+need_line_scope,Own material plan lines,jakh.material.need.line,,crud,"[('create_uid', '=', user.id)]"
 rework_viewer,Rework status,jakh.fabrication.rework,group_viewer,r,
 rework_quality,Request and inspect rework,jakh.fabrication.rework,jakh_core.group_quality,cru,
 rework_manager,Request and approve rework,jakh.fabrication.rework,jakh_core.group_manager,cru,

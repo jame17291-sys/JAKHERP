@@ -129,12 +129,12 @@ msgstr "لا يمكن حذف أحداث سجل التدقيق."
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_form
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_list
 msgid "Budget"
-msgstr "الموازنة"
+msgstr "الميزانية"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__budget_amount
 msgid "Budget Amount"
-msgstr "مبلغ الموازنة"
+msgstr "مبلغ الميزانية"
 
 #. module: jakh_core
 #: model:ir.model.constraint,message:jakh_core.constraint_jakh_wbs_budget_nonnegative
@@ -367,6 +367,7 @@ msgstr "التفاصيل"
 #: model:ir.model.fields,field_description:jakh_core.field_res_groups__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_res_lang__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_res_users__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_ir_actions_act_window__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -492,6 +493,7 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:jakh_core.field_res_groups__id
 #: model:ir.model.fields,field_description:jakh_core.field_res_lang__id
 #: model:ir.model.fields,field_description:jakh_core.field_res_users__id
+#: model:ir.model.fields,field_description:jakh_core.field_ir_actions_act_window__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -1347,7 +1349,7 @@ msgid ""
 "revised contract value. CPI/SPI use earned value, not billing. Each company "
 "and currency remains separate."
 msgstr ""
-"يُرجّح الإنجاز الفعلي بالموازنة الأصلية لبنود هيكل العمل؛ ويُعرض «غير محدد» "
+"يُرجّح الإنجاز الفعلي بالميزانية الأصلية لبنود هيكل العمل؛ ويُعرض «غير محدد» "
 "عند غياب بيانات إنجاز معتمدة. الإنجاز المالي هو إجمالي المستخلصات المعتمدة "
 "مقسوماً على قيمة العقد المعدّلة. يُحسب مؤشرا أداء التكلفة والجدول بالقيمة "
 "المكتسبة، وليس بالفوترة. تُعرض كل شركة وعملتها بصورة مستقلة."
@@ -1440,7 +1442,7 @@ msgid ""
 "The legal entity currency cannot change after a construction budget is "
 "released or project-control facts exist."
 msgstr ""
-"لا يمكن تغيير عملة الكيان القانوني بعد إصدار موازنة إنشائية أو تسجيل وقائع "
+"لا يمكن تغيير عملة الكيان القانوني بعد إصدار ميزانية إنشائية أو تسجيل وقائع "
 "رقابة المشروع."
 
 #. module: jakh_core
@@ -1753,7 +1755,7 @@ msgid ""
 "stages. Final finance approval remains separate; native Project "
 "Administrator rights are included."
 msgstr ""
-"يُعد طلبات المشروع والقياسات والتوقعات ومراجعات الموازنة والأوامر التغييرية."
+"يُعد طلبات المشروع والقياسات والتوقعات ومراجعات الميزانية والأوامر التغييرية."
 " يراجع طلبات الشراء واحتياجات الموقع ومراحل المستخلصات التجارية. يظل "
 "الاعتماد المالي النهائي منفصلاً؛ ويشمل صلاحيات إدارة المشاريع في النظام."
 
@@ -1842,7 +1844,7 @@ msgid ""
 "variations or financial posting."
 msgstr ""
 "يُعد معلومات تقدم المشروع والتوقعات ويقرأ تقارير رقابة المشروع بالقيم "
-"المالية. لا يعتمد الموازنات أو التوقعات أو الأوامر التغييرية ولا ينفّذ "
+"المالية. لا يعتمد الميزانيات أو التوقعات أو الأوامر التغييرية ولا ينفّذ "
 "الترحيل المالي."
 
 #. module: jakh_core
@@ -3434,6 +3436,7 @@ msgstr "تمت المعاينة"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__record_ids
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_event__record_name
 msgid "Record"
 msgstr "السجل"
 
@@ -4613,6 +4616,18 @@ msgstr "تذكير: الخطوة «%(step)s» بانتظار %(people)s منذ %
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/approvals.py:0
+msgid "The value changed after it was submitted, so it is approved under “%(rule)s” now: %(route)s. Approvals given before the change do not count."
+msgstr "تغيّرت القيمة بعد التقديم، لذلك يُعتمد الآن وفق «%(rule)s»: %(route)s. ولا تُحتسب الاعتمادات التي سبقت التغيير."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "The value changed after it was submitted, and no approval rule covers the new value. Whoever may approve this document can approve it."
+msgstr "تغيّرت القيمة بعد التقديم، ولا توجد قاعدة اعتماد تشمل القيمة الجديدة. يمكن لمن يملك صلاحية اعتماد هذا المستند اعتماده."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
 msgid "Submitted for approval under “%(rule)s”: %(route)s."
 msgstr "قُدّم للاعتماد وفق «%(rule)s»: %(route)s."
 
@@ -5251,7 +5266,9 @@ msgid "Next step"
 msgstr "الخطوة التالية"
 
 #. module: jakh_core
+#. odoo-python
 #. odoo-javascript
+#: code:addons/jakh_core/models/project_language.py:0
 #: code:addons/jakh_core/static/src/journey.js:0
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__plan_status__later
 msgid "Later"
@@ -5412,7 +5429,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
 msgid "Compare with the budget"
-msgstr "قارن بالموازنة"
+msgstr "قارن بالميزانية"
 
 #. module: jakh_core
 #. odoo-javascript
@@ -5435,7 +5452,7 @@ msgid ""
 "Record each instruction, RFI answer or drawing revision as a change event, "
 "with its contract basis and time."
 msgstr ""
-"سجّل كل تعليمات أو رد على استفسار أو تعديل مخطط كحدث تغيير، مع أساسه "
+"سجّل كل تعليمات أو رد على طلب استيضاح أو تعديل مخطط كحدث تغيير، مع أساسه "
 "التعاقدي والمدة."
 
 #. module: jakh_core
@@ -5445,7 +5462,7 @@ msgid ""
 "Price each change for the client and the subcontractors and approve it; "
 "approval moves the budget and the revenue."
 msgstr ""
-"سعّر كل تغيير للعميل ولمقاولي الباطن واعتمده؛ يحرّك الاعتماد الموازنة "
+"سعّر كل تغيير للعميل ولمقاولي الباطن واعتمده؛ يحرّك الاعتماد الميزانية "
 "والإيراد."
 
 #. module: jakh_core
@@ -5539,7 +5556,7 @@ msgid ""
 "Only directors change budget lines; project managers and buyers may link "
 "their products."
 msgstr ""
-"يغيّر المديرون فقط بنود الموازنة؛ ويجوز لمديري المشاريع والمشترين ربط "
+"يغيّر المديرون فقط بنود الميزانية؛ ويجوز لمديري المشاريع والمشترين ربط "
 "منتجاتها."
 
 #. module: jakh_core
@@ -5916,7 +5933,7 @@ msgstr "دمج"
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__mobilisation
 msgid "Mobilisation and preliminaries"
-msgstr "التجهيز والأعمال التمهيدية"
+msgstr "التعبئة والحشد والأعمال التمهيدية"
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__frequency__monthly
@@ -6615,7 +6632,7 @@ msgstr "٣. المراجعة والاستيراد"
 #. module: jakh_core
 #: model:ir.model.constraint,message:jakh_core.constraint_jakh_wbs_budget_line_amount_nonnegative
 msgid "A budget line cannot be negative."
-msgstr "لا يجوز أن يكون بند الموازنة سالباً."
+msgstr "لا يجوز أن يكون بند الميزانية سالباً."
 
 #. module: jakh_core
 #: model:ir.model,name:jakh_core.model_res_groups
@@ -7804,7 +7821,7 @@ msgid ""
 "progress is certified gross divided by revised contract value. CPI/SPI use "
 "earned value, not billing. Each company and currency remains separate."
 msgstr ""
-"يُرجّح الإنجاز الفعلي بالموازنة الأصلية لبنود هيكل العمل؛ ويُعرض «البيانات "
+"يُرجّح الإنجاز الفعلي بالميزانية الأصلية لبنود هيكل العمل؛ ويُعرض «البيانات "
 "غير كافية» للمشروع الذي ينقصه إنجاز معتمد على أي بند ممول في هيكل تجزئة العمل. "
 "الإنجاز المالي هو إجمالي المستخلصات المعتمدة مقسوماً على قيمة العقد "
 "المعدّلة. يُحسب مؤشرا أداء التكلفة والجدول بالقيمة المكتسبة، وليس بالفوترة. "
@@ -8081,13 +8098,13 @@ msgstr "تواصل مع المسؤول لطلب الصلاحية إذا لزم �
 #. odoo-python
 #: code:addons/jakh_core/models/engine_messages.py:0
 msgid ""
-"Uh-oh! Looks like you have stumbled upon some top-secret records.\n"
+"You do not have access to this.\n"
 "\n"
-"Sorry, %(user)s doesn't have '%(operation)s' access to:"
+"%(user)s has no '%(operation)s' right for:"
 msgstr ""
 "لا يمكنك الوصول إلى هذه السجلات.\n"
 "\n"
-"عذرًا، لا يملك %(user)s صلاحية '%(operation)s' على:"
+"لا يملك %(user)s صلاحية '%(operation)s' على:"
 
 #. module: jakh_core
 #. odoo-python
@@ -8098,35 +8115,35 @@ msgstr "- %(description)s (%(model)s)"
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/engine_messages.py:0
-msgid "If you really, really need access, perhaps you can win over your friendly administrator with a batch of freshly baked cookies."
-msgstr "إذا كنت تحتاج إلى هذه الصلاحية فعلًا، فتواصل مع مسؤول النظام."
+msgid "If your work needs it, ask the administrator who set up your access. Say what you wanted to do, and send a picture of this message."
+msgstr "إذا كان عملك يحتاج إليها، فاطلبها من المسؤول الذي أعدّ صلاحياتك. اذكر له ما أردت فعله، وأرسل إليه صورة هذه الرسالة."
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/engine_messages.py:0
-msgid "Note: this might be a multi-company issue. Switching company may help."
-msgstr "ملاحظة: قد يتعلق هذا بتعدد الشركات. قد يساعد التبديل إلى شركة أخرى."
+msgid "It may belong to another of your companies. Try again after you choose that company at the top of the screen."
+msgstr "قد يتبع هذا السجل شركة أخرى من شركاتك. اختر تلك الشركة أعلى الشاشة ثم أعد المحاولة."
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/engine_messages.py:0
-msgid "This seems to be a multi-company issue, you might be able to access the record by switching to the company: %s."
-msgstr "يبدو أن هذا يتعلق بتعدد الشركات، وقد تتمكن من الوصول إلى السجل بالتبديل إلى الشركة: %s."
+msgid "It belongs to another of your companies. Choose this company at the top of the screen and try again: %s."
+msgstr "يتبع هذا السجل شركة أخرى من شركاتك. اختر هذه الشركة أعلى الشاشة ثم أعد المحاولة: %s."
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/engine_messages.py:0
-msgid "This seems to be a multi-company issue, but you do not have access to the proper company to access the record anyhow."
-msgstr "يبدو أن هذا يتعلق بتعدد الشركات، لكنك لا تملك صلاحية الوصول إلى الشركة الصحيحة للوصول إلى السجل."
+msgid "It belongs to a company that you do not work for in this system."
+msgstr "يتبع هذا السجل شركة لا تعمل فيها في هذا النظام."
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/engine_messages.py:0
 msgid ""
-"Blame the following accesses:\n"
+"Access rules that refused it, for the administrator:\n"
 "%s"
 msgstr ""
-"صلاحيات الوصول المعنية:\n"
+"قواعد الوصول التي رفضته، للمسؤول:\n"
 "%s"
 
 #. module: jakh_core
@@ -8553,6 +8570,7 @@ msgstr "؟ يرى مقدّم الطلب السبب الذي تكتبه."
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
 msgid "By"
 msgstr "بواسطة"
 
@@ -8563,11 +8581,13 @@ msgstr "الحدث"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
 msgid "Event code"
 msgstr "رمز الحدث"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
 msgid "Model"
 msgstr "النموذج"
 
@@ -8579,6 +8599,7 @@ msgstr "سبب الرفض"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
 msgid "Record number"
 msgstr "رقم السجل"
 
@@ -8589,6 +8610,7 @@ msgstr "نوع السجل"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
 msgid "When"
 msgstr "الوقت"
 
@@ -8596,6 +8618,30 @@ msgstr "الوقت"
 #: model:ir.model,name:jakh_core.model_ir_ui_view
 msgid "View"
 msgstr "العرض"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/project_language.py:0
+msgid "Inbox"
+msgstr "صندوق الوارد"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/project_language.py:0
+msgid "Today"
+msgstr "اليوم"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/project_language.py:0
+msgid "This Week"
+msgstr "هذا الأسبوع"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/project_language.py:0
+msgid "This Month"
+msgstr "هذا الشهر"
 
 #. module: jakh_core
 #. odoo-python
@@ -8612,3 +8658,65 @@ msgstr "إضافة المنتجات وتعديلها"
 #: model:res.groups,name:jakh_core.group_service_recorder
 msgid "Record measured subcontract work"
 msgstr "تسجيل الأعمال المقيسة لمقاولي الباطن"
+
+#. module: board
+#. odoo-javascript
+#: code:addons/board/static/src/board_controller.xml:0
+msgid ""
+"To add your first report into this dashboard, go to any\n"
+"                  menu, switch to list or graph view, and click"
+msgstr "لإضافة أول تقرير إلى لوحة المعلومات هذه، افتح أي قائمة وانتقل إلى عرض القائمة أو الرسم البياني ثم اضغط"
+
+#. module: board
+#. odoo-javascript
+#: code:addons/board/static/src/board_controller.xml:0
+msgid ""
+"You can filter and group data before inserting into the\n"
+"                  dashboard using the search options."
+msgstr "يمكنك تصفية البيانات وتجميعها من خيارات البحث قبل إضافتها إلى لوحة المعلومات."
+
+#. module: board
+#. odoo-javascript
+#: code:addons/board/static/src/board_controller.xml:0
+msgid "Your personal dashboard is empty"
+msgstr "لوحة معلوماتك الشخصية فارغة"
+
+#. module: board
+#. odoo-javascript
+#: code:addons/board/static/src/board_controller.xml:0
+msgid "in the extended search options."
+msgstr "في خيارات البحث الموسعة."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Search by document, project or person"
+msgstr "ابحث بالمستند أو المشروع أو الشخص"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Nothing here matches your search."
+msgstr "لا يوجد هنا ما يطابق بحثك."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_event__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
+msgid "Stored entry"
+msgstr "القيد المخزن"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_event__story
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
+msgid "What was recorded"
+msgstr "ما سُجل"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/foundation.py:0
+msgid "nothing"
+msgstr "لا شيء"

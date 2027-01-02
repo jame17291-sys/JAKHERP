@@ -111,11 +111,15 @@ class TestOperationChecks(QualityCase):
         casting.with_user(self.worker).button_start()
         action = casting.with_user(self.worker).action_quality_check()
         check = self.Check.with_user(self.worker).browse(action['res_id'])
+        self.assertTrue(check.may_decide)
         with Form(check) as form:
             form.evidence_ids
         check.action_complete()
         casting.with_user(self.worker).button_finish()
         self.assertEqual(check.checked_by, self.worker)
+        check.point_id.sudo().operator_checks = False
+        self.assertEqual((check.with_user(self.production).may_decide, check.with_user(self.quality).may_decide), (False, True),
+                         'who may not decide sees no buttons for it')
 
     def test_operators_see_operation_checks_only(self):
         order = self.ordinary()

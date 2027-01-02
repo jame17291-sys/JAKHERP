@@ -38,7 +38,7 @@ export class JakhRejectDialog extends Component {
 export class JakhApprovals extends Component {
     static template = "jakh_core.Approvals";
     props = useProps(standardActionServiceProps);
-    state = proxy({ tab: "waiting", waiting: [], mine: [], loading: true, error: "", selected: {}, busy: false, messages: {} });
+    state = proxy({ tab: "waiting", waiting: [], mine: [], loading: true, error: "", selected: {}, busy: false, messages: {}, query: "" });
 
     setup() {
         this.orm = useService("orm");
@@ -65,14 +65,25 @@ export class JakhApprovals extends Component {
         }
     }
 
-    get rows() { return this.state.tab === "waiting" ? this.state.waiting : this.state.mine; }
-    get selectedRows() { return this.state.waiting.filter((row) => this.state.selected[this.key(row)]); }
-    get allSelected() { return this.state.waiting.length > 0 && this.selectedRows.length === this.state.waiting.length; }
+    get all() { return this.state.tab === "waiting" ? this.state.waiting : this.state.mine; }
+    /** Every word typed must be in the document, its type, project, step or person. */
+    matching(rows) {
+        const words = this.state.query.toLowerCase().split(/\s+/).filter(Boolean);
+        if (!words.length) return rows;
+        return rows.filter((row) => {
+            const text = [row.name, row.type, row.project, row.step, row.rule, row.submitted_by, row.waiting_for].join(" ").toLowerCase();
+            return words.every((word) => text.includes(word));
+        });
+    }
+    get rows() { return this.matching(this.all); }
+    // Only rows that can be seen are approved together.
+    get selectedRows() { return this.matching(this.state.waiting).filter((row) => this.state.selected[this.key(row)]); }
+    get allSelected() { return this.rows.length > 0 && this.selectedRows.length === this.rows.length; }
 
     toggle(row) { this.state.selected[this.key(row)] = !this.state.selected[this.key(row)]; }
     toggleAll() {
         const value = !this.allSelected;
-        for (const row of this.state.waiting) this.state.selected[this.key(row)] = value;
+        for (const row of this.rows) this.state.selected[this.key(row)] = value;
     }
 
     formatAmount(row) {

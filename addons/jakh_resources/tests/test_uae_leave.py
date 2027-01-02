@@ -83,6 +83,17 @@ class TestUaeLeave(TransactionCase):
                     self.assertEqual(button.get('t-if'),
                                      'record.attachment_is_visible.raw_value and record.supported_attachment_ids_count.raw_value > 0')
 
+    def test_replaced_kinds_leave_the_choices_only_while_nobody_used_them(self):
+        Kinds = self.env['hr.work.entry.type']
+        legal = self.env.ref('hr_work_entry.uae_work_entry_type_legal_leave')
+        sick = self.env.ref('hr_work_entry.uae_work_entry_type_sick_leave')
+        (legal | sick).time_off_selectable = True
+        self.env['hr.leave.accrual.plan'].create({'name': 'QA older plan', 'work_entry_type_id': legal.id})
+        for model in ('hr.leave', 'hr.leave.allocation'):
+            self.assertFalse(self.env[model].with_context(active_test=False).search_count([('work_entry_type_id', '=', sick.id)]), 'free kind')
+        Kinds._jakh_hide_replaced_kinds()
+        self.assertEqual((legal.time_off_selectable, sick.time_off_selectable), (True, False))
+
     def test_types_rules_and_arabic(self):
         po = {}
         with open(get_module_path('jakh_resources') + '/i18n/ar.po', 'rb') as stream:

@@ -46,6 +46,8 @@
 .jakh-project-warning { color: #9d2635; font-weight: 600; }
 .jakh-project-notice, .jakh-project-message { padding: 20px; border-radius: 12px; background: #fff7e8; margin-bottom: 20px; }
 .jakh-project-source-links button span { margin-inline-start: 10px; color: #387160; font-weight: 650; }
+// A filled button under the pointer keeps its own text colour: green words on green could not be read.
+.jakh-project-source-links button:is(:hover, :focus, :active) span { color: inherit; }
 .jakh-project-wip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; margin-block: 20px; div { display: flex; flex-direction: column; gap: 6px; } strong { font-size: 20px; } }
 @media (max-width: 1000px) { .jakh-project-journey { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 650px) { .jakh-project-cards { grid-template-columns: 1fr; } .jakh-project-header { flex-direction: column; } .jakh-project-journey, .jakh-project-wip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

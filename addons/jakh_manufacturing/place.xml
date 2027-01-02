@@ -1,0 +1,5 @@
+<odoo>
+  <!-- Last: every section exists, so the standard production menus can join them. -->
+  <function model="ir.ui.menu" name="_jakh_configure_module_menus"/>
+  <function model="ir.actions.act_window" name="_jakh_drop_missing_filters"/>
+</odoo>

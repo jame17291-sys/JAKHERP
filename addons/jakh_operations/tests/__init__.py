@@ -68,3 +68,7 @@ from . import test_receiving_quality
 from . import test_bill_matching
 from . import test_field_access
 from . import test_order_closing
+from . import test_saved_dashboards
+from . import test_money_controls
+from . import test_start_on_screen
+from . import test_filming_faults

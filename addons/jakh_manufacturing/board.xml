@@ -1,0 +1,4 @@
+<odoo>
+  <record id="action_board" model="ir.actions.client"><field name="name">Planning board</field><field name="tag">jakh_planning_board</field><field name="path">planning-board</field></record>
+  <menuitem id="menu_board" name="Planning board" parent="mrp.mrp_planning_menu_root" action="action_board" sequence="10" groups="jakh_core.group_manager,jakh_core.group_planner,group_production"/>
+</odoo>

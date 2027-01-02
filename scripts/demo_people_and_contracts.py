@@ -507,13 +507,13 @@ class Examples(Workshop):
         """Two claims that wait for a decision. The yearly history has them already; a copy without it gets these."""
         if self.env['hr.expense'].sudo().search_count([('company_id', '=', self.company.id), ('state', '=', 'submitted')]):
             return
-        product = self.env['product.product'].search([('can_be_expensed', '=', True), ('standard_price', '=', 0)], limit=1)
         rows = self.env['hr.expense']
-        for code, name, amount in (('site_engineer', 'Taxi to the consultant', 48.0), ('planner', 'Printing of the programme', 35.0)):
+        for code, name, amount, kind in (('site_engineer', 'Taxi to the consultant', 48.0, 'hr_expense.expense_product_travel_accommodation'),
+                                         ('planner', 'Printing of the programme', 35.0, 'hr_expense.product_product_no_cost')):
             env = self.claimant(code)
             if not env:
                 continue  # only a person with an employee record can claim an expense
-            row = env['hr.expense'].create({'name': name, 'employee_id': env.user.employee_id.id, 'product_id': product.id, 'total_amount_currency': amount,
+            row = env['hr.expense'].create({'name': name, 'employee_id': env.user.employee_id.id, 'product_id': self.env.ref(kind).id, 'total_amount_currency': amount,
                                             'date': self.real_today, 'company_id': self.company.id})
             with patch.object(type(self.env['hr.expense']), '_send_submitted_expenses_mail', lambda claims: None):
                 row.action_submit()

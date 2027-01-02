@@ -1,0 +1,85 @@
+<odoo>
+  <record id="need_list" model="ir.ui.view">
+    <field name="name">jakh.material.need.list</field>
+    <field name="model">jakh.material.need</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0" decoration-danger="state == 'short'" decoration-warning="state == 'late'" decoration-info="state == 'asked'">
+        <field name="product_id"/>
+        <field name="state" widget="badge" decoration-danger="state == 'short'" decoration-warning="state == 'late'" decoration-info="state == 'asked'" decoration-success="state == 'ok'"/>
+        <field name="to_order" width="110px"/><field name="uom_id" width="80px"/>
+        <field name="short_on"/><field name="order_by" decoration-bf="overdue"/><field name="overdue" optional="hide"/><field name="source"/>
+        <field name="on_hand"/><field name="needed"/><field name="incoming"/><field name="minimum" optional="hide"/><field name="asked" optional="hide"/>
+        <field name="short" optional="hide"/><field name="unapproved" optional="hide"/><field name="lead_days" optional="hide"/><field name="category_id" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="need_form" model="ir.ui.view">
+    <field name="name">jakh.material.need.form</field>
+    <field name="model">jakh.material.need</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0" duplicate="0">
+        <header>
+          <button name="action_open_need" type="object" string="Ask for it on the project document" class="btn-primary" invisible="advice != 'project'"/>
+          <button name="action_make" type="object" string="Make what is missing" class="btn-primary" invisible="advice != 'make'"
+                  groups="jakh_core.group_manager,jakh_manufacturing.group_production"/>
+          <button name="action_buy" type="object" string="Ask a supplier for a price" class="btn-primary" invisible="advice != 'buy'"
+                  groups="jakh_core.group_manager,jakh_core.group_procurement"/>
+          <field name="state" widget="statusbar" statusbar_visible="short,asked,ok"/>
+        </header>
+        <sheet>
+          <div class="oe_title"><h1><field name="product_id"/></h1></div>
+          <div class="alert alert-danger" role="status" invisible="state != 'short' or not overdue">It should have been ordered before today. Ask for a faster delivery or move the work.</div>
+          <div class="alert alert-warning" role="status" invisible="state != 'late'">Enough is coming, but after the day it is needed. Ask for an earlier delivery or move the work.</div>
+          <div class="alert alert-info" role="status" invisible="advice != 'project'">A project needs this first. Ask for it on the document of that project, so its budget is checked.</div>
+          <field name="advice" invisible="1"/><field name="overdue" invisible="1"/>
+          <group>
+            <group string="What is missing">
+              <field name="to_order"/><field name="uom_id" options="{'no_open': True}"/><field name="short"/><field name="short_on" invisible="not short_on"/>
+              <field name="order_by" invisible="not order_by"/><field name="source"/><field name="lead_days"/>
+            </group>
+            <group string="How it was worked out">
+              <field name="on_hand"/><field name="incoming"/><field name="needed"/><field name="minimum"/><field name="asked"/><field name="unapproved"/>
+            </group>
+          </group>
+          <field name="line_ids" nolabel="1">
+            <list create="0" edit="0" delete="0" no_open="1" decoration-danger="short" decoration-muted="not firm">
+              <field name="date"/><field name="kind"/><field name="document"/><field name="project_id"/><field name="quantity"/><field name="balance"/>
+              <field name="firm" column_invisible="1"/><field name="short" column_invisible="1"/><field name="res_id" column_invisible="1"/>
+              <button name="action_open_document" type="object" string="Open" class="btn-link" invisible="not res_id"/>
+            </list>
+          </field>
+          <p class="text-muted">Grey lines wait for an approval or an order. They do not change what is left.</p>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="need_search" model="ir.ui.view">
+    <field name="name">jakh.material.need.search</field>
+    <field name="model">jakh.material.need</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="product_id"/><field name="category_id"/><field name="line_ids" string="Document" filter_domain="[('line_ids.document', 'ilike', self)]"/>
+        <field name="line_ids" string="Project" filter_domain="[('line_ids.project_id', 'ilike', self)]"/>
+        <filter name="act" string="Needs a step" domain="[('state', 'in', ('short', 'late'))]"/>
+        <filter name="asked" string="Asked for, not ordered yet" domain="[('state', '=', 'asked')]"/>
+        <filter name="unapproved" string="Needed after approval" domain="[('unapproved', '&gt;', 0)]"/>
+        <filter name="overdue" string="Too late to order in time" domain="[('overdue', '=', True)]"/>
+        <separator/>
+        <filter name="make" string="Make" domain="[('source', '=', 'make')]"/>
+        <filter name="buy" string="Buy" domain="[('source', '=', 'buy')]"/>
+        <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+        <filter name="by_source" string="Make or buy" context="{'group_by': 'source'}"/>
+        <filter name="by_category" string="Category" context="{'group_by': 'category_id'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_material_plan" model="ir.actions.server">
+    <field name="name">Material plan</field>
+    <field name="model_id" ref="model_jakh_material_need"/>
+    <field name="state">code</field>
+    <field name="code">action = model.action_open()</field>
+    <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_manager'), ref('jakh_core.group_planner'), ref('jakh_core.group_procurement'), ref('jakh_core.group_storekeeper'), ref('group_production')])]"/>
+  </record>
+  <menuitem id="menu_material_plan" name="Material plan" parent="mrp.mrp_planning_menu_root" action="action_material_plan" sequence="20"
+            groups="jakh_core.group_manager,jakh_core.group_planner,jakh_core.group_procurement,jakh_core.group_storekeeper,group_production"/>
+</odoo>

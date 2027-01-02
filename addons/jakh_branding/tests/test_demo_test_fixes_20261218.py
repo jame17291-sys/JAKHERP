@@ -99,10 +99,25 @@ class TestDemoTestFixes20261218(TransactionCase):
         invoice.action_post()
         due = invoice.invoice_date_due
         self.env.cr.execute("SELECT max(invoice_date) FROM account_move WHERE company_id = %s AND state = 'posted' "
-                            "AND move_type IN ('out_invoice', 'in_invoice')", [self.company.id])
+                            "AND move_type = 'out_invoice'", [self.company.id])
         latest = self.env.cr.fetchone()[0]
         result = self.F.due_dates(self.env, self.company, today)
         weeks = max((today - latest).days, 0) // 7 * 7
-        self.assertEqual(result['days'], weeks)
+        self.assertEqual(result['out_invoice']['days'], weeks)
         self.assertEqual(invoice.invoice_date_due, due + datetime.timedelta(days=weeks))
         self.assertEqual((invoice.invoice_date, invoice.state, invoice.amount_total), (written, 'posted', 1000))
+
+    def test_old_services_come_back_to_these_weeks_and_people_get_contact_details(self):
+        today = fields.Date.context_today(self.env['account.move'])
+        old = datetime.datetime.combine(today - datetime.timedelta(days=80), datetime.time(6))
+        request = self.env['maintenance.request'].create({'name': 'Synthetic 250-hour service', 'schedule_date': old,
+                                                          'company_id': self.company.id})
+        person = self.env['hr.employee'].create({'name': 'Synthetic O\'Neil Person', 'company_id': self.company.id,
+                                                 'work_email': False, 'work_phone': False})
+        self.assertIn(request.id, self.F.services(self.env, self.company, today))
+        self.assertTrue(today <= request.schedule_date.date() <= today + datetime.timedelta(days=30))
+        self.assertIn(request.id, self.env['jakh.demo.calendar']._registered()['maintenance.request']['ids'])
+        self.assertNotIn(request.id, self.F.services(self.env, self.company, today), 'a current request stays')
+        self.F.contact_details(self.env, self.company)
+        self.assertEqual(person.work_email, 'synthetic.oneil.person@example.com')
+        self.assertTrue(person.work_phone)

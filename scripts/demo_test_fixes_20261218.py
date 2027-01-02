@@ -24,14 +24,20 @@ modules; this phase changes the demonstration data, with what the owner decided 
   older ones age as before (finding 20). Posted accounting dates, numbers and amounts never move.
 - findings 34, 35, 45: UAE taxes read "VAT 5% (Dubai)"; internal users without a time zone get Dubai time;
   the journals "Fictional labour cost walkthrough" and "Fictional WIP policy review" get plain names.
+- sample records the tests of 17 and 18 December found wrong (added 2 January 2027, when this phase joined the release):
+  a site receipt names the supplier of its order; open machine services are due around today; site defects and site
+  risks belong to the site engineer and the project manager instead of one person for all; every employee has a
+  sample work phone and email; the standard "Welcome" to-do cards are archived.
 - finding 11: contracts with advance recovery and no recovery taxes take their contract's taxes, so new
   certificates charge VAT on the amount after recovery. Posted invoices keep what they say.
 
 As the platform owner (never superuser), demonstration database and sales-demo company only, offline, no
 mail. Accounting facts are compared before and after: only the due dates of open invoices and bills may
-change. Default rolls back. Recorded in jakh.sales_demo.demo_test_fixes_20261218.v1; a replay changes nothing.
+change. deploy/release/demo_release.py runs it last, and refuses any change to an account but its ACCOUNT_CHANGES. Default rolls back. Recorded in jakh.sales_demo.demo_test_fixes_20261218.v1; a replay changes nothing.
 """
+import datetime
 import json
+import re
 from unittest.mock import patch
 
 from odoo import Command, fields
@@ -155,17 +161,17 @@ def recovery_taxes(env, company):
 
 def people(env, company):
     """The admin opens the demo company (finding 47); internal users without a time zone get Dubai's (finding 35)."""
-    admins = (env.user | env.ref('base.user_admin')).filtered(lambda user: company in user.company_ids and user.company_id != company)
+    admins = env.ref('base.user_admin').filtered(lambda user: company in user.company_ids and user.company_id != company)
     admins.sudo().write({'company_id': company.id})
     zoneless = env['res.users'].sudo().search([('share', '=', False), ('tz', '=', False), ('company_ids', 'in', company.ids)])
     zoneless.write({'tz': DUBAI})
     return {'default_company': admins.ids, 'time_zone': len(zoneless)}
 
 
-def open_items(env, company):
-    """The posted invoices and bills not yet paid, and their unreconciled receivable or payable lines."""
+def open_items(env, company, kind):
+    """The posted invoices or bills not yet paid, and their unreconciled receivable or payable lines."""
     moves = env['account.move'].sudo().search([('company_id', '=', company.id), ('state', '=', 'posted'),
-                                               ('move_type', 'in', ['out_invoice', 'in_invoice']),
+                                               ('move_type', '=', kind),
                                                ('payment_state', 'in', ['not_paid', 'partial'])])
     lines = moves.line_ids.filtered(lambda line: line.account_type in ('asset_receivable', 'liability_payable')
                                     and not line.reconciled and line.date_maturity)
@@ -174,23 +180,97 @@ def open_items(env, company):
 
 def due_dates(env, company, today=None):
     """Open invoices and bills fall due the whole weeks from the latest invoice date to today later (decision 7).
+    Invoices and bills each count from their own latest: bills written since did not make the invoices current.
     Written in SQL like the demonstration calendar, so nothing is tracked or recomputed."""
     today = today or fields.Date.context_today(env['account.move'])
-    env.cr.execute(SQL("SELECT max(invoice_date) FROM account_move WHERE company_id = %s AND state = 'posted' "
-                       "AND move_type IN ('out_invoice', 'in_invoice')", company.id))
-    latest = env.cr.fetchone()[0]
-    if not latest:
-        return {'days': 0, 'moves': 0, 'lines': 0}
-    days = max((today - latest).days, 0) // 7 * 7
-    moves, lines = open_items(env, company)
-    if days and moves:
-        env.flush_all()
-        env.cr.execute(SQL('UPDATE account_move SET invoice_date_due = invoice_date_due + %s WHERE id = ANY(%s) '
-                           'AND invoice_date_due IS NOT NULL', days, moves.ids))
-        if lines:
+    moved = {}
+    env.flush_all()
+    for kind in ('out_invoice', 'in_invoice'):
+        env.cr.execute(SQL("SELECT max(invoice_date) FROM account_move WHERE company_id = %s AND state = 'posted' "
+                           "AND move_type = %s", company.id, kind))
+        latest = env.cr.fetchone()[0]
+        days = max((today - latest).days, 0) // 7 * 7 if latest else 0
+        moves, lines = open_items(env, company, kind)
+        if days and moves:
+            env.cr.execute(SQL('UPDATE account_move SET invoice_date_due = invoice_date_due + %s WHERE id = ANY(%s) '
+                               'AND invoice_date_due IS NOT NULL', days, moves.ids))
             env.cr.execute(SQL('UPDATE account_move_line SET date_maturity = date_maturity + %s WHERE id = ANY(%s)', days, lines.ids))
-        env.invalidate_all()
-    return {'days': days, 'latest_invoice_date': str(latest), 'moves': len(moves) if days else 0, 'lines': len(lines) if days else 0}
+        moved[kind] = {'days': days, 'moves': len(moves) if days else 0}
+    env.invalidate_all()
+    return moved
+
+
+def site_receipts(env, company):
+    """A site receipt keeps the supplier's name of its day. The sample supplier was renamed later, and its orders with it."""
+    renamed = []
+    for receipt in env['jakh.site.receipt'].sudo().search([('company_id', '=', company.id), ('picking_id.partner_id', '!=', False)]):
+        name = receipt.picking_id.partner_id.commercial_partner_id.name
+        if receipt.supplier_name and receipt.supplier_name != name:
+            env.cr.execute(SQL('UPDATE jakh_site_receipt SET supplier_name = %s WHERE id = %s', name, receipt.id))
+            renamed.append(receipt.id)
+    env.invalidate_all()
+    return renamed
+
+
+def services(env, company, today=None):
+    """Open requests of the workshop are about today: new ones due over the next four weeks, work in progress reported
+    in the last week. The nightly calendar keeps them there."""
+    today = today or fields.Date.context_today(env['maintenance.request'])
+    requests = env['maintenance.request'].sudo().search([
+        ('company_id', '=', company.id), ('state', 'not in', ['done', 'cancelled']), ('schedule_date', '!=', False)], order='id')
+    first = env.ref('maintenance.stage_0', raise_if_not_found=False)
+    changed = []
+    for index, request in enumerate(requests):
+        if request.schedule_date.date() >= today - datetime.timedelta(days=14):
+            continue
+        new = request.stage_id == first
+        day = today + datetime.timedelta(days=1 + index * 5 % 28 if new else -1 - index % 3)
+        moment = datetime.datetime.combine(day, request.schedule_date.time())
+        length = request.schedule_end and request.schedule_end - request.schedule_date
+        env.cr.execute(SQL('UPDATE maintenance_request SET schedule_date = %s, schedule_end = %s, jakh_reported_on = %s WHERE id = %s',
+                           moment, moment + length if length else None, today - datetime.timedelta(days=1 + index % 6), request.id))
+        changed.append(request.id)
+    env.invalidate_all()
+    if changed:
+        env['jakh.demo.calendar'].sudo()._register_records(requests.browse(changed), ['schedule_date', 'schedule_end', 'jakh_reported_on'])
+    return changed
+
+
+def owners_of_cases(env, company):
+    """Open and closed site matters had one owner for everything: defects go to the site engineer, risks and permits to
+    the project manager, quality keeps the rest."""
+    Users = env['res.users'].sudo()
+    moved = {}
+    for login, kinds in (('staff.site_engineer', ['snag']), ('staff.project_manager', ['risk', 'permit'])):
+        user = Users.search([('login', '=', login), ('company_ids', 'in', company.ids)], limit=1)
+        cases = env['jakh.assurance.case'].sudo().search([('company_id', '=', company.id), ('kind', 'in', kinds)])
+        if user and cases and len(cases.responsible_id) == 1 and cases.responsible_id != user:
+            env.cr.execute(SQL('UPDATE jakh_assurance_case SET responsible_id = %s WHERE id = ANY(%s)', user.id, cases.ids))
+            moved[login] = len(cases)
+    env.invalidate_all()
+    return moved
+
+
+def contact_details(env, company):
+    """A sample work email (example.com never delivers) and a phone number of the style the sample companies have."""
+    filled = 0
+    for employee in env['hr.employee'].sudo().search([('company_id', '=', company.id)], order='id'):
+        values = {}
+        if not employee.work_email:
+            values['work_email'] = '%s@example.com' % '.'.join(re.sub(r'[^a-z ]', '', employee.name.lower()).split())
+        if not employee.work_phone:
+            values['work_phone'] = '+971 4 000 %04d' % (2000 + employee.id % 8000)
+        if values:
+            employee.write(values)
+            filled += 1
+    return filled
+
+
+def welcome_cards(env):
+    """The engine's own "Welcome ...!" card in everybody's to-do list."""
+    cards = env['project.task'].sudo().search([('project_id', '=', False), ('name', '=like', 'Welcome %!')])
+    cards.write({'active': False})
+    return len(cards)
 
 
 DUE_COLUMNS = {'account_move': {'invoice_date_due'}, 'account_move_line': {'date_maturity'}}
@@ -216,6 +296,7 @@ def run(env, *, commit=False, today=None):
     if prior:
         return dict(json.loads(prior), already_present=True)
     company = env['res.company'].browse(manifest['company_id'])
+    env['jakh.demo.calendar'].sudo()._keep_current()  # the dates written below count from the calendar's own day
     env.flush_all()
     before = financial_baseline(env)
     mail_before = set(env['mail.mail'].sudo().search([]).ids)
@@ -228,7 +309,12 @@ def run(env, *, commit=False, today=None):
                   'leftovers_archived': archive_leftovers(env),
                   'journals_renamed': journals(env, company),
                   'people': people(env, company),
-                  'due_dates': due_dates(env, company, today)}
+                  'due_dates': due_dates(env, company, today),
+                  'site_receipts': site_receipts(env, company),
+                  'services': services(env, company, today),
+                  'case_owners': owners_of_cases(env, company),
+                  'contact_details': contact_details(env, company),
+                  'welcome_cards': welcome_cards(env)}
         env.flush_all()
         changed = facts_changed(before, financial_baseline(env))
         if changed:

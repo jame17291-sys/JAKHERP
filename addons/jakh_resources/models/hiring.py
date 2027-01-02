@@ -51,6 +51,18 @@ class ActivityPlan(models.Model):
 class Applicant(models.Model):
     _inherit = 'hr.applicant'
 
+    @api.model
+    def _get_view(self, view_id=None, view_type='form', **options):
+        """The list of applications says for which position and how far each one is. The comparison with the skills of a
+        position stays one click away: the skills app comes with its own columns, which this app does not require."""
+        arch, view = super()._get_view(view_id, view_type, **options)
+        if view_type == 'list':
+            for name, shown in (('job_id', 'show'), ('stage_id', 'show'), ('matching_score', 'hide'), ('matching_skill_ids', 'hide'),
+                                ('missing_skill_ids', 'hide')):
+                for node in arch.xpath("/list/field[@name='%s']" % name):
+                    node.set('optional', shown)
+        return arch, view
+
     def create_employee_from_applicant(self):
         action = super().create_employee_from_applicant()
         self.employee_id._jakh_start_onboarding()

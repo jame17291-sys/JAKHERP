@@ -46,8 +46,9 @@ def _materials(lines):
     # Never let a substituted service product on a bill bypass material control. Hire, leases and borrowing are
     # checked against their days on hire instead (plan E6).
     from .hire_terms import TIME_BASED
-    return lines.filtered(lambda line: line.jakh_request_line_id and not line._jakh_service_lines()
-                          and line.jakh_request_line_id.jakh_acquisition not in TIME_BASED)
+    # The requisition is read as the system: a payables clerk types the bill of a project's order and may not open requisitions.
+    return lines.filtered(lambda line: line.sudo().jakh_request_line_id and not line._jakh_service_lines()
+                          and line.sudo().jakh_request_line_id.jakh_acquisition not in TIME_BASED)
 
 
 def _material_bill(moves):
@@ -263,7 +264,11 @@ class MaterialBillLine(models.Model):
 
     def write(self, values):
         scoped = self.filtered(lambda line: _materials(line.purchase_line_id) or _material_bill(line.move_id))
-        if scoped and self.env.context.get('_jakh_material_bill_post') is not _BILL_POST:
+        # Flags the accounting engine keeps in memory while it works out a bill (nothing is stored) need no lock. The lock
+        # empties the memory of the bill, and with it the totals being saved: until January 2027 changing a quantity on the
+        # draft bill of a project's order with VAT ended in "Oops".
+        stored = any(name not in self._fields or self._fields[name].store for name in values)
+        if scoped and stored and self.env.context.get('_jakh_material_bill_post') is not _BILL_POST:
             lock_records(scoped.move_id, touch=True); lock_records(_materials(scoped.purchase_line_id), budget=True, touch=True)
         if 'purchase_line_id' in values and self.filtered(lambda line: _materials(line.purchase_line_id)
                                                         and line.purchase_line_id.id != values['purchase_line_id']):

@@ -40,6 +40,7 @@
         <sheet>
           <div class="alert alert-danger" role="alert" invisible="due_state != 'late'">The settlement is due within 14 days of the contract end, and that day has passed.</div>
           <div class="alert alert-info" role="status" invisible="state != 'draft'">The monthly payroll pays the salary up to the contract end. The settlement pays the gratuity, unused annual leave and notice not worked, less approved recoveries within half of what it pays. Set the contract's end date first.</div>
+          <div class="alert alert-warning" role="status" invisible="not other_leave or state not in ('draft', 'review', 'approved')">Not paid by this settlement: <field name="other_leave" class="d-inline" nolabel="1"/>. Only days kept as UAE annual leave are paid. If these days are annual leave, allocate them under that type first, then calculate again.</div>
           <group>
             <group>
               <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>

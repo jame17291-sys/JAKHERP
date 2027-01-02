@@ -6,9 +6,10 @@
     <field name="model">hr.employee</field>
     <field name="inherit_id" ref="hr.view_employee_form"/>
     <field name="arch" type="xml">
-      <field name="permit_no" position="after">
+      <!-- After the line of the work permit, not inside it: there the box had no label. -->
+      <xpath expr="//field[@name='permit_no']/.." position="after">
         <field name="jakh_emiratisation_skill" groups="hr.group_hr_user"/>
-      </field>
+      </xpath>
     </field>
   </record>
 

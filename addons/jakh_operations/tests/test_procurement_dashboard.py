@@ -35,6 +35,18 @@ class TestProcurementDashboard(TransactionCase):
         return self.env['spreadsheet.dashboard'].with_user(user).with_context(
             allowed_company_ids=self.company.ids).get_jakh_construction_overview(self.dashboard.id)
 
+    def test_more_than_ordered_is_not_more_than_on_time(self):
+        order = self.env['purchase.order'].create({'partner_id': self.vendor.id, 'order_line': [
+            Command.create({'product_id': self.product.id, 'product_qty': 10, 'price_unit': 25})]})
+        order.button_confirm()
+        order.order_line.date_planned = fields.Datetime.now() + timedelta(days=3)
+        move = order.picking_ids.move_ids
+        move.write({'quantity': 11, 'picked': True})
+        order.picking_ids.button_validate()
+        self.late.button_cancel()
+        self.vendor.invalidate_recordset(['on_time_rate'])
+        self.assertEqual(self.vendor.on_time_rate, 100)
+
     def test_records_menu_and_hub_entry(self):
         groups = {self.env.ref('jakh_core.group_manager'), self.env.ref('jakh_core.group_procurement')}
         menu = self.env.ref('jakh_operations.menu_procurement_dashboard')

@@ -62,7 +62,7 @@
     <field name="context">{'search_default_open': 1}</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No loss is waiting</p><p>The cost of a repair or of reversed production appears here for a decision.</p></field>
   </record>
-  <menuitem id="menu_losses" name="Repair and reversal losses" parent="menu_workshop" action="action_losses" sequence="55" groups="jakh_core.group_finance,jakh_core.group_auditor"/>
+  <menuitem id="menu_losses" name="Repair and reversal losses" parent="menu_cost_section" action="action_losses" sequence="20" groups="jakh_core.group_finance,jakh_core.group_auditor"/>
 
   <record id="settings_fabrication" model="ir.ui.view">
     <field name="name">res.config.settings.jakh.fabrication</field>
@@ -143,5 +143,5 @@
     <field name="search_view_id" ref="reversal_search"/>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No production was reversed</p><p>Open a batch and choose "Reverse production" on its Production and cost page.</p></field>
   </record>
-  <menuitem id="menu_reversals" name="Reversed production" parent="menu_workshop" action="action_reversals" sequence="25" groups="group_viewer"/>
+  <menuitem id="menu_reversals" name="Reversed production" parent="menu_workshop" action="action_reversals" sequence="50" groups="group_viewer"/>
 </odoo>

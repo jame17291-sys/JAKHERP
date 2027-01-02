@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import sys
 import unittest
+from unittest.mock import patch
 
 PACKAGE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PACKAGE / 'scripts'))
@@ -48,9 +49,17 @@ class UaeCalendar(unittest.TestCase):
                          [date(2026, 3, 18), date(2026, 3, 23), date(2026, 3, 24)])
 
     def test_days_outside_the_reviewed_list_are_refused(self):
-        for day in (calendar.COVERED_FROM - timedelta(days=1), calendar.COVERED_UNTIL + timedelta(days=1)):
-            with self.subTest(day=day), self.assertRaisesRegex(ValueError, 'official MoHRE dates'):
-                calendar.is_working_day(day)
+        after = calendar.COVERED_UNTIL + timedelta(days=1)
+        with patch.object(calendar, 'today', lambda: after):
+            for day in (calendar.COVERED_FROM - timedelta(days=1), after, after + timedelta(days=90)):
+                with self.subTest(day=day), self.assertRaisesRegex(ValueError, 'official MoHRE dates'):
+                    calendar.is_working_day(day)
+
+    def test_days_to_come_may_lie_after_the_last_announcement(self):
+        """1 January 2027: the plans of a new sample company reach 60 days ahead, past the end of the list."""
+        with patch.object(calendar, 'today', lambda: calendar.COVERED_UNTIL):
+            ahead = [calendar.COVERED_UNTIL + timedelta(days=n) for n in range(1, 8)]
+            self.assertEqual([calendar.is_working_day(day) for day in ahead], [day.weekday() < 5 for day in ahead])
 
     def test_seeds_use_only_the_uae_calendar(self):
         for name in ('seed_sales_demo.py', 'seed_sales_demo_resources.py', 'seed_sales_demo_field.py', 'uae_calendar.py'):

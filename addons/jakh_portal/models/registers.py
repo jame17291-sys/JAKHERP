@@ -22,7 +22,7 @@ from datetime import datetime, time, timedelta
 from odoo import _, api, fields, models, tools
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.addons.jakh_assurance.models.documents import claim_photos
-from odoo.addons.jakh_core.workflow import has_server_defaults
+from odoo.addons.jakh_core.workflow import has_server_defaults, local_moment
 from odoo.addons.jakh_operations.models.procurement import form_action, lock_records, require_role
 
 from .parties import CONSULTANT_ROLES, OWNER_ROLES
@@ -84,7 +84,7 @@ class PortalItem(models.AbstractModel):
         for row in self:
             event = Event.search([('operation', '=', 'portal.first_opened'), ('resource_model', '=', row._name),
                                   ('resource_id', '=', row.id)], order='id', limit=1) if isinstance(row.id, int) else Event
-            row.first_opened = '%s · %s' % (event.actor_id.name, fields.Datetime.to_string(event.create_date)) if event else False
+            row.first_opened = '%s · %s' % (event.actor_id.name, local_moment(row.company_id, event.create_date)) if event else False
 
     @api.model
     def _search_overdue(self, operator, value):

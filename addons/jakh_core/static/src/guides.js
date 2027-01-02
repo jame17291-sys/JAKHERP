@@ -47,8 +47,11 @@ export function documentationContents(index) {
         if (title) area(title).guides.push({ kind: "guide", key: guide.key, title: guide.title, note: guide.when, area: title, group: "", mine: guide.mine });
     }
     for (const article of index.articles || []) {
-        const home = (index.screens || []).find((row) => row.article === article.key && row.has_action);
-        const title = home?.area || (index.pages || []).find((row) => row.article === article.key)?.path[0] || index.screens?.[0]?.area || "";
+        // The area where most of its screens are: the store article also explains one screen of Manufacturing.
+        const homes = new Map();
+        for (const row of index.screens || []) if (row.article === article.key && row.has_action) homes.set(row.area, (homes.get(row.area) || 0) + 1);
+        const home = [...homes].reduce((best, one) => one[1] > (best?.[1] || 0) ? one : best, null);
+        const title = article.home || home?.[0] || (index.pages || []).find((row) => row.article === article.key)?.path[0] || index.screens?.[0]?.area || "";
         area(title).articles.push({ kind: "article", key: article.key, title: article.title, note: article.purpose, area: title, group: "" });
     }
     return [...areas.values()].map((row) => {

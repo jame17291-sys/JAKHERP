@@ -3,7 +3,7 @@
 Arabic screens showed the engine's refusals in English ("Uh-oh! Looks like you have stumbled upon some top-secret
 records", "Sorry, you are not allowed to access this document", the multi-company notes): its catalogue has no Arabic
 for them. jakh_core words them from its own catalogue; the checks themselves are the engine's and are unchanged.
-English keeps the engine's text, without the note that names the vendor.
+In English the joking sentences say plainly what is refused and whom to ask (1 January 2027).
 """
 import re
 
@@ -13,7 +13,8 @@ from odoo.tests import TransactionCase, new_test_user, tagged
 
 ARABIC = re.compile('[؀-ۿ]')
 ENGLISH_SENTENCES = ('Uh-oh!', 'top-secret', 'freshly baked cookies', 'You are not allowed to', 'Sorry, you are not allowed',
-                     'multi-company issue', 'No group currently allows', 'Contact your administrator', 'Blame the following')
+                     'multi-company issue', 'No group currently allows', 'Contact your administrator', 'Blame the following',
+                     'You do not have access', 'ask the administrator')
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -57,8 +58,11 @@ class TestEngineMessages(TransactionCase):
         arabic = self.refusal('ar_001', call)
         self.assertArabicOnly(arabic)
         english = self.refusal('en_US', call)
-        self.assertNotIn('Odoo', english)
-        self.assertIn("top-secret records", english, 'English keeps the engine text')
+        for joke in ('Odoo', 'Uh-oh', 'top-secret', 'cookies', 'real life', 'Blame'):
+            self.assertNotIn(joke, english)
+        self.assertIn('You do not have access to this.', english)
+        self.assertIn(self.users['en_US'].name, english)
+        self.assertIn('ask the administrator', english, 'the message says whom to ask')
 
     def test_attachment_refusal_reads_in_arabic(self):
         call = lambda user: self.attachment.with_user(user).with_context(lang=user.lang).read(['name'])

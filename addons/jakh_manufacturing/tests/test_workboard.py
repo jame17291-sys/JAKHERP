@@ -94,7 +94,7 @@ class TestWorkboard(WorkboardCase):
         arabic = self.language == 'ar_001'
         index = self.env['jakh.documentation'].with_user(maker).with_context(lang=self.language).get_index()
         articles = {row['key']: row for row in index['articles']}
-        for key in ('fabrication', 'fabrication-lots', 'fabrication-losses', 'fabrication-cost', 'fabrication-capacity',
+        for key in ('manufacturing', 'planning-board', 'material-plan', 'fabrication', 'fabrication-lots', 'fabrication-losses', 'fabrication-cost', 'fabrication-capacity',
                     'workshop-methods', 'workshop-quality', 'workshop-tools', 'workshop-curing', 'workshop-screen', 'workshop-cutting'):
             for part in ('title', 'purpose', 'steps', 'checks', 'terms'):
                 text = articles[key][part]
@@ -103,7 +103,8 @@ class TestWorkboard(WorkboardCase):
             self.assertGreaterEqual(len(articles[key]['steps']), 5, key)
             self.assertTrue(articles[key]['pictures'], key)
         screens = {row['article'] for row in index['screens']}
-        self.assertLessEqual({'fabrication', 'fabrication-lots', 'fabrication-losses', 'fabrication-capacity'}, screens)
+        self.assertLessEqual({'fabrication', 'fabrication-lots', 'fabrication-losses', 'fabrication-capacity', 'manufacturing', 'planning-board',
+                              'material-plan'}, screens)
         self.assertNotIn('fabrication-cost', screens)  # Costs stay with Finance and audit.
 
         # A report and a shortcut carry the name of the menu they open, in the reader's language.

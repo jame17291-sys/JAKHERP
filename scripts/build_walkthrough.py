@@ -30,8 +30,8 @@ CHAPTERS = (
     ('purchasing', 'Purchasing, stores and receiving quality', 'المشتريات والمخازن وجودة الاستلام', (
         'procurement', 'stores', 'receiving-quality', 'project-stock', 'landed', 'subcontracts', 'material-traceability')),
     ('workshop', 'Fabrication and the workshop', 'التصنيع والورشة', (
-        'workshop-methods', 'fabrication', 'workshop-screen', 'workshop-cutting', 'workshop-tools', 'workshop-curing', 'workshop-quality',
-        'fabrication-lots', 'fabrication-losses', 'fabrication-cost', 'fabrication-capacity')),
+        'manufacturing', 'workshop-methods', 'fabrication', 'planning-board', 'material-plan', 'fabrication-capacity', 'workshop-screen',
+        'workshop-cutting', 'workshop-tools', 'workshop-curing', 'workshop-quality', 'fabrication-lots', 'fabrication-losses', 'fabrication-cost')),
     ('site', 'Site, quality, plant and equipment', 'الموقع والجودة والمعدات', (
         'quality', 'plant', 'plant-charges', 'custody', 'hire', 'maintenance')),
     ('people', 'People, payroll and time', 'الأفراد والرواتب والوقت', ('people', 'people-care', 'payroll', 'labour', 'expenses', 'training')),

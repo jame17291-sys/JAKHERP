@@ -66,8 +66,12 @@ The same articles are inside the application: open **Documentation** in the side
 
 ## 6. [Fabrication and the workshop](06-workshop.md)
 
+- [Manufacturing: the first page and its sections](06-workshop.md#manufacturing)
 - [Three ways to produce](06-workshop.md#workshop-methods)
 - [Fabrication, from request to site](06-workshop.md#fabrication)
+- [Planning board](06-workshop.md#planning-board)
+- [Material plan: what is missing and when to order it](06-workshop.md#material-plan)
+- [Workshop capacity and stoppages](06-workshop.md#fabrication-capacity)
 - [Workshop screen and printed labels](06-workshop.md#workshop-screen)
 - [Cutting plans](06-workshop.md#workshop-cutting)
 - [Moulds, tools and their services](06-workshop.md#workshop-tools)
@@ -76,7 +80,6 @@ The same articles are inside the application: open **Documentation** in the side
 - [Lot numbers, sharing, recalls and subcontractors](06-workshop.md#fabrication-lots)
 - [Rework, reversal, scrap and waste](06-workshop.md#fabrication-losses)
 - [Fabrication cost check](06-workshop.md#fabrication-cost)
-- [Workshop capacity and stoppages](06-workshop.md#fabrication-capacity)
 
 ## 7. [Site, quality, plant and equipment](07-site.md)
 

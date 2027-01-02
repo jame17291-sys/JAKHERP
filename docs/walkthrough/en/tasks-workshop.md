@@ -3,6 +3,8 @@
 [All chapters](README.md)
 
 - [Send a batch to the workshop](#release-batch)
+- [Plan the week of the workshop](#plan-week)
+- [Order the material the workshop will miss](#order-missing-material)
 - [Work from the workshop screen](#workshop-work)
 - [Inspect finished units and release them](#inspect-batch)
 - [Decide about a failed unit](#failed-unit)
@@ -19,7 +21,7 @@
 
 When: When the drawing is approved and the site needs the units.  
 For: Production Manager, Technical Engineer, Construction Director  
-Menu: **Projects > Fabrication releases**
+Menu: **Manufacturing > Requests and releases > Fabrication releases**
 
 1. Make a new release and choose the **Fabrication request**. Project and quantity come with it.
 2. Choose the **Trade** and enter the **Section, mix, finish or system**.
@@ -42,12 +44,62 @@ Menu: **Projects > Fabrication releases**
 - **The drawing is not in the list.** It is not approved, or it was replaced by a newer one. Ask the technical office.
 - **Something changed after approval.** Press Request change on the batch. Do not start a second batch.
 
+<a id="plan-week"></a>
+## Plan the week of the workshop
+
+When: Every week, and again when a machine stops or an order changes.  
+For: Production Manager, Construction Director  
+Menu: **Manufacturing > Planning > Planning board**
+
+1. Start with the orders without a time. The date each one is needed is on its card.
+2. Press **Give them all the first free time** to plan them all, or press one card to plan only that order.
+3. Each row is a work centre and each column a day. The bar shows how many of its hours are used.
+
+<img src="../../../addons/jakh_core/static/documentation/guides/plan-week-1-en.webp" alt="Plan the week of the workshop" width="900">
+
+4. Drag an operation to another day, or press it and choose the day here.
+5. Choose another work centre if this one is full or stopped.
+6. Press **Move**. The later operations of the order move along when they have to.
+
+<img src="../../../addons/jakh_core/static/documentation/guides/plan-week-2-en.webp" alt="Plan the week of the workshop" width="900">
+
+**What happens next.** The workshop screen shows the work in the new order. Orders that end after the day they are needed are marked as late.
+
+### If something is different
+
+- **A work centre broke down.** Enter the stoppage on the work centre. The board then says which operations lost their time and offers a new time for them.
+- **The operation cannot be moved.** Work that has started stays where it is until the workshop finishes it.
+
+<a id="order-missing-material"></a>
+## Order the material the workshop will miss
+
+When: After you plan the week, and whenever a delivery is late.  
+For: Production Manager, Procurement Officer, Storekeeper  
+Menu: **Manufacturing > Planning > Material plan**
+
+1. Open a product that is missing. Red is missing and orange comes too late.
+2. **Still to order** is the quantity nobody has ordered yet. **Order by** is the last day to order it.
+
+<img src="../../../addons/jakh_core/static/documentation/guides/order-missing-material-1-en.webp" alt="Order the material the workshop will miss" width="900">
+
+3. Check how it was worked out: every need and every delivery by date, and what is left after each.
+4. Press **Ask a supplier for a price**. A request for quotation opens with the supplier, the quantity and the day filled in.
+
+<img src="../../../addons/jakh_core/static/documentation/guides/order-missing-material-2-en.webp" alt="Order the material the workshop will miss" width="900">
+
+**What happens next.** The product leaves the list of missing material once the order is confirmed.
+
+### If something is different
+
+- **The material is for one project.** The button opens the document of that project. Ask for the material there, so the budget of the project is checked first.
+- **The workshop makes it itself.** The production manager sees a button that starts a manufacturing order for the missing quantity.
+
 <a id="workshop-work"></a>
 ## Work from the workshop screen
 
 When: At the machine, with a phone, a tablet or a computer.  
 For: Production Operator, Production Manager  
-Menu: **Projects > Workshop > Workshop screen**
+Menu: **Manufacturing > Workshop > Workshop screen**
 
 1. Choose your work centre, or scan its label.
 2. Press the job at the top.
@@ -72,7 +124,7 @@ Menu: **Projects > Workshop > Workshop screen**
 
 When: When the workshop has finished units.  
 For: Quality & HSE Officer  
-Menu: **Projects > Workshop > Workshop checks**
+Menu: **Manufacturing > Quality > Workshop checks**
 
 1. Open the check and answer each question. Enter the measured values.
 2. Enter in **Rejected** how many units failed.
@@ -96,7 +148,7 @@ Menu: **Projects > Workshop > Workshop checks**
 
 When: When a unit did not pass its check.  
 For: Quality & HSE Officer, Production Manager, Technical Engineer  
-Menu: **Projects > Workshop > Units accepted as they are**
+Menu: **Manufacturing > Quality > Units accepted as they are**
 
 1. If the unit can be used as it is, make a new record. Choose the **Fabrication release** and the **Output lot**.
 2. Write **What is different from the drawing**.
@@ -118,7 +170,7 @@ Menu: **Projects > Workshop > Units accepted as they are**
 
 When: Every morning after casting.  
 For: Production Manager, Quality & HSE Officer  
-Menu: **Projects > Workshop > Curing**
+Menu: **Manufacturing > Curing and tools > Curing**
 
 1. Find today's test. Enter the result in **Strength (MPa)** and the **Laboratory report**.
 2. Press **Record**.
@@ -142,7 +194,7 @@ Menu: **Projects > Workshop > Curing**
 
 When: Before bars or sheets are cut.  
 For: Production Manager, Production Operator  
-Menu: **Projects > Workshop > Cutting plans**
+Menu: **Manufacturing > Designs and materials > Cutting plans**
 
 1. Make a new plan and give it a name.
 2. Choose the **Material** and say if it is bars or sheets in **Bars and profiles**.
@@ -168,7 +220,7 @@ Menu: **Projects > Workshop > Cutting plans**
 
 When: When a tool is new, damaged or due for service.  
 For: Production Manager  
-Menu: **Projects > Workshop > Moulds and tools**
+Menu: **Manufacturing > Curing and tools > Moulds and tools**
 
 1. Make a new tool. Enter its name and the **Number**.
 2. Choose the **Type** and where it is used in **Work centre**.
@@ -190,7 +242,7 @@ Menu: **Projects > Workshop > Moulds and tools**
 
 When: For galvanising, painting or other work outside.  
 For: Storekeeper, Production Manager  
-Menu: **Projects > Workshop > Work at subcontractors**
+Menu: **Manufacturing > Requests and releases > Work at subcontractors**
 
 1. Open the batch and press **Send to a subcontractor**.
 
@@ -215,7 +267,7 @@ Menu: **Projects > Workshop > Work at subcontractors**
 
 When: When a supplier says that a lot is bad.  
 For: Quality & HSE Officer  
-Menu: **Projects > Workshop > Supplier recalls**
+Menu: **Manufacturing > Quality > Supplier recalls**
 
 1. Make a new recall and choose the **Supplier**.
 2. Enter the number of **Supplier's notice** and **What is wrong**.
@@ -235,7 +287,7 @@ Menu: **Projects > Workshop > Supplier recalls**
 
 When: When a waste company collects scrap.  
 For: Storekeeper  
-Menu: **Projects > Scrap and waste > Waste transfers**
+Menu: **Manufacturing > Scrap and waste > Waste transfers**
 
 1. Make a new transfer. Choose the **Waste type** and **Where it goes**.
 2. Enter the **Net weight (kg)** from the weighbridge.
@@ -252,7 +304,7 @@ Menu: **Projects > Scrap and waste > Waste transfers**
 
 When: When units from the workshop are fixed on site.  
 For: Project Manager  
-Menu: **Projects > Fabrication releases**
+Menu: **Manufacturing > Requests and releases > Fabrication releases**
 
 1. Open the batch and press **Record installation** for each location.
 2. After the site inspection, enter its number in **Site inspection reference**.

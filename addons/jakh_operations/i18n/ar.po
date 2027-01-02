@@ -4210,6 +4210,12 @@ msgstr "يجب أن يتبع بند القياس هذا العقد."
 
 #. module: jakh_operations
 #. odoo-python
+#: code:addons/jakh_operations/models/procurement.py:0
+msgid "Budget of %(wbs)s: %(budget)s. Already committed, with subcontracts and direct orders: %(committed)s. This requisition: %(amount)s."
+msgstr "ميزانية %(wbs)s: %(budget)s. الملتزم به حتى الآن، مع عقود الباطن والأوامر المباشرة: %(committed)s. هذا الطلب: %(amount)s."
+
+#. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/services.py:0
 msgid "The requested commitment exceeds the released WBS budget."
 msgstr "يتجاوز الالتزام المطلوب ميزانية هيكل تجزئة العمل المعتمدة."
@@ -10820,7 +10826,7 @@ msgid ""
 "separate financial correction."
 msgstr ""
 "تحافظ المراجعة على العقد وجدول الكميات الأصليين. ينشئ الاعتماد أوامر تغيير "
-"المالك وتعديلات موازنة هيكل تجزئة العمل في المشروع نفسه. احذف النطاق الأصلي "
+"المالك وتعديلات ميزانية هيكل تجزئة العمل في المشروع نفسه. احذف النطاق الأصلي "
 "غير المنفّذ فقط؛ وتتطلب الأعمال المعتمدة سابقاً تصحيحاً مالياً مستقلاً."
 
 #. module: jakh_operations
@@ -10865,7 +10871,7 @@ msgstr ""
 #: code:addons/jakh_operations/models/boq_location_budget.py:0
 msgid ""
 "Add building quantities, budget amounts and a documented allocation basis."
-msgstr "أضف كميات المباني ومبالغ الموازنة وأساس توزيع موثقاً."
+msgstr "أضف كميات المباني ومبالغ الميزانية وأساس توزيع موثقاً."
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__age_days
@@ -10902,15 +10908,15 @@ msgid ""
 "quantities and unused WBS budget remain explicitly unallocated. A "
 "replacement preserves previous approved plans for historical reporting."
 msgstr ""
-"وزّع كميات جدول الكميات الأصلية وموازنة هيكل تجزئة العمل الأصلية على مبانٍ "
+"وزّع كميات جدول الكميات الأصلية وميزانية هيكل تجزئة العمل الأصلية على مبانٍ "
 "أو طوابق فعلية. لا يغيّر الاعتماد أساس العقد أو هيكل تجزئة العمل. تبقى "
-"الكميات الجزئية والموازنة غير المستخدمة من هيكل تجزئة العمل غير موزعة "
+"الكميات الجزئية والميزانية غير المستخدمة من هيكل تجزئة العمل غير موزعة "
 "صراحةً. تحتفظ الخطة البديلة بالخطط المعتمدة السابقة للتقارير التاريخية."
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget__allocated_budget
 msgid "Allocated Budget"
-msgstr "الموازنة الموزعة"
+msgstr "الميزانية الموزعة"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget__allocated_quantity
@@ -10920,7 +10926,7 @@ msgstr "الكمية الموزعة"
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.boq_location_budget_form
 msgid "Allocated budget"
-msgstr "الموازنة الموزعة"
+msgstr "الميزانية الموزعة"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.boq_location_budget_form
@@ -10949,7 +10955,7 @@ msgstr "حالة التوزيع"
 #. odoo-python
 #: code:addons/jakh_operations/models/boq_location_budget.py:0
 msgid "Allocation quantities and budgets must be finite and non-negative."
-msgstr "يجب أن تكون كميات وموازنات التوزيع أرقاماً صالحة وغير سالبة."
+msgstr "يجب أن تكون كميات وميزانيات التوزيع أرقاماً صالحة وغير سالبة."
 
 #. module: jakh_operations
 #. odoo-python
@@ -10957,7 +10963,7 @@ msgstr "يجب أن تكون كميات وموازنات التوزيع أرقا
 msgid ""
 "Allocation quantities must be positive and budgets non-negative finite "
 "amounts."
-msgstr "يجب أن تكون كميات التوزيع موجبة ومبالغ الموازنة صالحة وغير سالبة."
+msgstr "يجب أن تكون كميات التوزيع موجبة ومبالغ الميزانية صالحة وغير سالبة."
 
 #. module: jakh_operations
 #. odoo-python
@@ -11071,7 +11077,7 @@ msgstr "اعتماد الإرجاع"
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.boq_revision_form
 msgid "Approve scope and budget"
-msgstr "اعتماد النطاق والموازنة"
+msgstr "اعتماد النطاق والميزانية"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.integration_binding_form
@@ -11143,7 +11149,7 @@ msgid ""
 "Approved building allocations exceed their frozen WBS budget. Review source "
 "allocation evidence."
 msgstr ""
-"تجاوزت توزيعات المباني المعتمدة موازنة هيكل تجزئة العمل الثابتة. راجع أدلة "
+"تجاوزت توزيعات المباني المعتمدة ميزانية هيكل تجزئة العمل الثابتة. راجع أدلة "
 "التوزيع المصدرية."
 
 #. module: jakh_operations
@@ -11254,7 +11260,7 @@ msgstr "يغطي المخزون المتاح هذا الطلب. لا يلزم ط
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__original_budget_total
 msgid "Award cost budget"
-msgstr "موازنة التكلفة عند الترسية"
+msgstr "ميزانية التكلفة عند الترسية"
 
 #. module: jakh_operations
 #. odoo-python
@@ -11388,17 +11394,17 @@ msgstr "حذف نطاق من جدول الكميات"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget_line__budget_amount
 msgid "Budget Amount"
-msgstr "مبلغ الموازنة"
+msgstr "مبلغ الميزانية"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_boq_revision_line__budget_delta
 msgid "Budget Delta"
-msgstr "التغيّر في الموازنة"
+msgstr "التغيّر في الميزانية"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_boq_revision__budget_revision_ids
 msgid "Budget Revision"
-msgstr "تعديل الموازنة"
+msgstr "تعديل الميزانية"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_construction_report_line__building_id
@@ -11432,7 +11438,7 @@ msgstr "التوزيع على المباني"
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.contract_boq_location_budget_access
 msgid "Building budgets"
-msgstr "موازنات المباني"
+msgstr "ميزانيات المباني"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_form
@@ -11525,7 +11531,7 @@ msgstr "المراجعة التجارية"
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_threshold_policy__metric__commitment_percent
 msgid "Commitments / revised budget (%)"
-msgstr "الالتزامات / الموازنة المعدّلة (%)"
+msgstr "الالتزامات / الميزانية المعدّلة (%)"
 
 #. module: jakh_operations
 #. odoo-python
@@ -11552,8 +11558,8 @@ msgstr ""
 "تظهر كل واقعة لبند جدول الكميات أو الموقع مرة واحدة؛ وتبقى البيانات "
 "التاريخية الخاصة بهيكل تجزئة العمل فقط غير موزعة. تبقى توقعات هيكل تجزئة "
 "العمل ضمن ملخص المشروع ولا تُقسّم على المباني دون دليل. يعتمد الإنجاز الفعلي"
-" على أحدث نسبة إنجاز مقبولة من الجدول، مرجّحة بالموازنة الأصلية لهيكل العمل؛"
-" ويكون غير محدد إذا غابت حالة بند ذي موازنة. الإنجاز المالي هو إجمالي "
+" على أحدث نسبة إنجاز مقبولة من الجدول، مرجّحة بالميزانية الأصلية لهيكل العمل؛"
+" ويكون غير محدد إذا غابت حالة بند ذي ميزانية. الإنجاز المالي هو إجمالي "
 "المستخلصات المعتمدة مقسوماً على قيمة العقد المعدّلة؛ والفوترة هي الإجمالي "
 "المُرحّل مقسوماً على القيمة نفسها. قد تكون القيم سالبة أو تتجاوز 100% بعد "
 "التعديلات المضبوطة. المقبوضات المطابقة هي مبالغ مدفوعات أو كشوف بنك مُرحّلة "
@@ -11929,7 +11935,7 @@ msgstr "نسبة الإنجاز المالي"
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_threshold_policy__metric__forecast_overrun_percent
 msgid "Forecast cost over revised budget (%)"
-msgstr "تجاوز التكلفة المتوقعة للموازنة المعدّلة (%)"
+msgstr "تجاوز التكلفة المتوقعة للميزانية المعدّلة (%)"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_threshold_policy__metric__forecast_margin_percent
@@ -12114,7 +12120,7 @@ msgstr "سبب الإعادة الأخير"
 msgid ""
 "Latest approved building allocations cannot exceed the original WBS budget."
 msgstr ""
-"لا يمكن أن يتجاوز مجموع أحدث توزيعات المباني المعتمدة موازنة هيكل تجزئة "
+"لا يمكن أن يتجاوز مجموع أحدث توزيعات المباني المعتمدة ميزانية هيكل تجزئة "
 "العمل الأصلية."
 
 #. module: jakh_operations
@@ -12753,7 +12759,7 @@ msgstr ""
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.boq_revision_form
 msgid "Published budget amendments"
-msgstr "تعديلات الموازنة المنشورة"
+msgstr "تعديلات الميزانية المنشورة"
 
 #. module: jakh_operations
 #. odoo-python
@@ -13065,12 +13071,12 @@ msgstr "وقت المراجعة"
 #. module: jakh_operations
 #: model:ir.model,name:jakh_operations.model_jakh_boq_location_budget
 msgid "Reviewed BOQ building budget allocation"
-msgstr "توزيع موازنة بند جدول الكميات على المباني بعد المراجعة"
+msgstr "توزيع ميزانية بند جدول الكميات على المباني بعد المراجعة"
 
 #. module: jakh_operations
 #: model:ir.model,name:jakh_operations.model_jakh_boq_location_budget_line
 msgid "Reviewed BOQ building quantity and budget"
-msgstr "كمية وموازنة بند جدول الكميات للمبنى بعد المراجعة"
+msgstr "كمية وميزانية بند جدول الكميات للمبنى بعد المراجعة"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__location_budget_ids
@@ -13357,7 +13363,7 @@ msgstr "لا يمكن تعديل أدلة مراجعة جدول الكميات �
 #. odoo-python
 #: code:addons/jakh_operations/models/boq_location_budget.py:0
 msgid "Submitted allocation quantities and budgets are immutable."
-msgstr "كميات وموازنات التوزيع المقدّم للاعتماد ثابتة."
+msgstr "كميات وميزانيات التوزيع المقدّم للاعتماد ثابتة."
 
 #. module: jakh_operations
 #. odoo-python
@@ -13552,7 +13558,7 @@ msgstr "الكمية غير الموزعة"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget__unallocated_wbs_budget
 msgid "Unallocated WBS budget at approval"
-msgstr "موازنة هيكل تجزئة العمل غير الموزعة وقت الاعتماد"
+msgstr "ميزانية هيكل تجزئة العمل غير الموزعة وقت الاعتماد"
 
 #. module: jakh_operations
 #. odoo-python
@@ -13780,7 +13786,7 @@ msgid ""
 "A dated building allocation cannot exceed the original WBS budget at any "
 "reporting date."
 msgstr ""
-"لا يجوز أن يتجاوز التوزيع المؤرّخ على المباني موازنة هيكل تجزئة العمل "
+"لا يجوز أن يتجاوز التوزيع المؤرّخ على المباني ميزانية هيكل تجزئة العمل "
 "الأصلية في أي تاريخ للتقرير."
 
 #. module: jakh_operations
@@ -18076,6 +18082,7 @@ msgstr "المطالبات"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_stock_release__name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__name
 msgid "Number"
 msgstr "الرقم"
 
@@ -20032,7 +20039,7 @@ msgstr "بلا منتج بعد"
 #. module: jakh_operations
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_material_use
 msgid "No material budget lines yet"
-msgstr "لا توجد بنود موازنة مواد بعد"
+msgstr "لا توجد بنود ميزانية مواد بعد"
 
 #. module: jakh_operations
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_material_use
@@ -20041,7 +20048,7 @@ msgid ""
 "line its product here to compare the budgeted quantity with what stores "
 "issued to that WBS line, net of returns."
 msgstr ""
-"تأتي بنود موازنة المواد من موارد التقدير المعتمد. اربط البند بمنتجه هنا "
+"تأتي بنود ميزانية المواد من موارد التقدير المعتمد. اربط البند بمنتجه هنا "
 "لمقارنة الكمية الموازَنة بما صرفته المخازن لبند هيكل تجزئة العمل، بعد خصم "
 "المرتجعات."
 
@@ -20270,7 +20277,7 @@ msgid ""
 "Where products of this category are reported in project budgets. Empty: the "
 "parent category's, or material for goods and subcontract for services."
 msgstr ""
-"مكان إظهار منتجات هذه الفئة في موازنات المشاريع. إن تُرك فارغاً: نوع الفئة "
+"مكان إظهار منتجات هذه الفئة في ميزانيات المشاريع. إن تُرك فارغاً: نوع الفئة "
 "الأم، أو مواد للسلع ومقاولة من الباطن للخدمات."
 
 #. module: jakh_operations
@@ -20323,7 +20330,7 @@ msgid ""
 "machine's category, such as preliminaries for site cabins. Empty: labour for"
 " labour, equipment for plant."
 msgstr ""
-"مكان إظهار هذه التكلفة في الموازنة. تأخذه حجوزات الآليات من فئة الآلة، مثل "
+"مكان إظهار هذه التكلفة في الميزانية. تأخذه حجوزات الآليات من فئة الآلة، مثل "
 "الأعمال التمهيدية لكبائن الموقع. إن تُرك فارغاً: عمالة للعمالة ومعدات "
 "للآليات."
 
@@ -24740,7 +24747,7 @@ msgid ""
 "the rates of measured work, or spread over the BOQ on older projects, show "
 "their cost only. The figures add up to the cost report (CVR)."
 msgstr ""
-"الأعمال التمهيدية الثابتة والمرتبطة بالمدة وأعمال الإزالة: موازنتها وتكلفتها"
+"الأعمال التمهيدية الثابتة والمرتبطة بالمدة وأعمال الإزالة: ميزانيتها وتكلفتها"
 " مقابل ما استُخلص للعميل وما فُوتر له عنها. ما سُعّر منها بنوداً للعميل "
 "يُستخلص مقابل تكلفته، وما سُعّر ضمن أسعار الأعمال المقاسة أو وُزّع على جدول "
 "الكميات في المشاريع الأقدم تظهر تكلفته فقط. وتتطابق الأرقام مع تقرير التكلفة"
@@ -25103,7 +25110,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/jakh_operations/models/prelims_recovery.py:0
 msgid "There are no preliminaries costs or budgets to export."
-msgstr "لا توجد تكاليف أو موازنات للأعمال التمهيدية لتصديرها."
+msgstr "لا توجد تكاليف أو ميزانيات للأعمال التمهيدية لتصديرها."
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_form_advance
@@ -27874,7 +27881,7 @@ msgstr "تكلفة المشروع وتوقعاته"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget__original_wbs_budget
 msgid "Original WBS budget"
-msgstr "موازنة هيكل تجزئة العمل الأصلية"
+msgstr "ميزانية هيكل تجزئة العمل الأصلية"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_integration_binding__source_wbs_ref
@@ -28349,7 +28356,7 @@ msgid ""
 "Shares of the revised contract value. Physical progress is weighted by "
 "original WBS budget; cash collected counts tax-inclusive matched receipts."
 msgstr ""
-"نسب من قيمة العقد المعدّلة. يُرجّح الإنجاز الفعلي بالموازنة الأصلية لبنود "
+"نسب من قيمة العقد المعدّلة. يُرجّح الإنجاز الفعلي بالميزانية الأصلية لبنود "
 "هيكل العمل؛ ويحتسب النقد المحصّل المقبوضات المطابقة الشاملة للضريبة."
 
 #. module: jakh_operations
@@ -32363,3 +32370,105 @@ msgstr ""
 #: code:addons/jakh_operations/models/retention_vat.py:0
 msgid "Retention held for a year: VAT can fall due"
 msgstr "محتجزات قائمة منذ سنة: قد تُستحق ضريبتها"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__unbudgeted_projects
+msgid "Projects without a line for overhead"
+msgstr "مشاريع بلا سطر للمصاريف العامة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation_line__wbs_unbudgeted
+msgid "No budget for overhead"
+msgstr "لا ميزانية للمصاريف العامة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_allocation_line__wbs_unbudgeted
+msgid "The WBS line has no budget for overhead or preliminaries: the cost lands on a line of work."
+msgstr "بند هيكل تجزئة العمل بلا ميزانية للمصاريف العامة أو الأعمال التمهيدية، فتُحمّل التكلفة على سطر من أعمال المشروع."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_search
+msgid "Draft or active"
+msgstr "مسودة أو سارية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_form
+msgid "These projects have no WBS line budgeted for overhead or preliminaries, so the cost would land on a line of work:"
+msgstr "ليس لهذه المشاريع بند في هيكل تجزئة العمل بميزانية للمصاريف العامة أو الأعمال التمهيدية، فستُحمّل التكلفة على سطر من أعمال المشروع:"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_form
+msgid ". Choose another line below, or add a line for overhead to the project first."
+msgstr ". اختر سطرًا آخر أدناه، أو أضف أولًا سطرًا للمصاريف العامة إلى المشروع."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
+msgid "Reference, project, WBS line or supplier"
+msgstr "المرجع أو المشروع أو بند هيكل تجزئة العمل أو المورد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/commercial.py:0
+#, python-format
+msgid "%(item)s: %(measured)s measured to date, %(limit)s in the contract."
+msgstr "%(item)s: المقيس حتى تاريخه %(measured)s، وفي العقد %(limit)s."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/commercial.py:0
+msgid "Correct the quantity, or get the contract quantity or the variation approved first."
+msgstr "صحّح الكمية، أو احصل أولًا على اعتماد كمية العقد أو أمر التغيير."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/home_vat.py:0
+msgid "UAE supplier not registered for VAT"
+msgstr "مورد في الإمارات غير مسجل في ضريبة القيمة المضافة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_account_fiscal_position__jakh_unregistered
+msgid "For suppliers not registered for VAT"
+msgstr "للموردين غير المسجلين في ضريبة القيمة المضافة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_res_partner__jakh_not_vat_registered
+#: model:ir.model.fields,field_description:jakh_operations.field_res_users__jakh_not_vat_registered
+msgid "Not registered for VAT"
+msgstr "غير مسجل في ضريبة القيمة المضافة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_res_partner__jakh_not_vat_registered
+#: model:ir.model.fields,help:jakh_operations.field_res_users__jakh_not_vat_registered
+msgid ""
+"Tick it for a supplier in the UAE without a tax registration number. Their "
+"orders and bills then take no VAT, because there is none to claim back."
+msgstr ""
+"ضع العلامة لمورد في الإمارات ليس لديه رقم تسجيل ضريبي. لا تُحتسب عندئذٍ ضريبة على "
+"أوامر شرائه وفواتيره لعدم وجود ضريبة تُسترد."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_account_bank_statement_line__jakh_trn_missing
+#: model:ir.model.fields,field_description:jakh_operations.field_account_move__jakh_trn_missing
+msgid "VAT claimed without a TRN"
+msgstr "ضريبة مطلوب استردادها دون رقم تسجيل ضريبي"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.account_move_trn_missing
+msgid ""
+"This bill claims VAT back, but the supplier has no tax registration number "
+"(TRN). Take the number from their tax invoice and enter it on the supplier. "
+"If they are not registered for VAT, tick \"Not registered for VAT\" on the "
+"supplier and take the VAT off this bill."
+msgstr ""
+"تطلب هذه الفاتورة استرداد الضريبة، لكن ليس للمورد رقم تسجيل ضريبي (TRN). خذ الرقم من "
+"فاتورته الضريبية وأدخله في بيانات المورد. وإذا لم يكن مسجلاً في الضريبة، فضع علامة "
+"«غير مسجل في ضريبة القيمة المضافة» في بيانات المورد وأزل الضريبة من هذه الفاتورة."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.financial_report_form
+msgid ""
+"Choose the statement and the dates, then press Generate from posted ledger. "
+"The figures come from posted entries only."
+msgstr ""
+"اختر القائمة والتواريخ، ثم اضغط «إنشاء من دفتر الأستاذ المرحّل». تأتي الأرقام من "
+"القيود المرحّلة فقط."

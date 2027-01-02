@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="jakh_manufacturing.PlanningBoard">
+    <main class="jakh-plan jakh-scroll-root o_action" tabindex="-1">
+      <header class="jakh-plan-head">
+        <div><h1>Planning board</h1>
+          <p t-if="this.state.data.can_plan">Drag an operation to another day or work centre. What follows it moves along. You can also press it and choose the day.</p>
+          <p t-else="">You can read the plan. Production managers and directors change it.</p></div>
+        <div class="jakh-plan-tools">
+          <input type="search" class="form-control" placeholder="Find an order, product or project" aria-label="Find an order, product or project" t-model.proxy="this.state.query"/>
+          <div class="btn-group" role="group" aria-label="Days shown">
+            <button type="button" t-att-class="'btn ' + (this.state.days === 7 ? 'btn-primary' : 'btn-outline-primary')" t-att-aria-pressed="this.state.days === 7" t-on-click="() => this.length(7)">1 week</button>
+            <button type="button" t-att-class="'btn ' + (this.state.days === 14 ? 'btn-primary' : 'btn-outline-primary')" t-att-aria-pressed="this.state.days === 14" t-on-click="() => this.length(14)">2 weeks</button>
+          </div>
+          <div class="btn-group" role="group" aria-label="Move through the days">
+            <button type="button" class="btn btn-outline-primary" t-att-disabled="this.state.busy" t-on-click="() => this.step(-1)">Earlier</button>
+            <button type="button" class="btn btn-outline-primary" t-att-disabled="this.state.busy" t-on-click="() => this.today()">Today</button>
+            <button type="button" class="btn btn-outline-primary" t-att-disabled="this.state.busy" t-on-click="() => this.step(1)">Later</button>
+          </div>
+        </div>
+      </header>
+      <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error"/>
+      <div t-if="this.state.message and !this.state.error" class="alert alert-success" role="status" t-out="this.state.message"/>
+      <div t-if="this.state.data.moved" class="alert alert-warning jakh-plan-lost" role="status">
+        <span>Planned operations that lost their time to a stoppage or an overlap: <strong t-out="this.state.data.moved"/></span>
+        <button t-if="this.state.data.can_plan" type="button" class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.moveLost()">Find a new time for them</button>
+      </div>
+      <p t-if="this.state.loading" class="text-muted" role="status">Loading the plan…</p>
+      <t t-else="">
+        <section class="jakh-plan-waiting" aria-labelledby="jakh-plan-waiting">
+          <header><h2 id="jakh-plan-waiting">Orders without a time <small t-out="this.waiting.length"/></h2>
+            <button t-if="this.state.data.can_plan and this.waiting.length > 1" type="button" class="btn btn-outline-primary" t-att-disabled="this.state.busy" t-on-click="() => this.planWaiting()">Give them all the first free time</button></header>
+          <p t-if="!this.waiting.length" class="text-muted m-0">Every open order has a time.</p>
+          <ul t-else="">
+            <li t-foreach="this.waiting" t-as="row" t-key="row.order_id">
+              <button type="button" class="jakh-plan-job" t-att-draggable="row.movable ? 'true' : 'false'" t-on-dragstart="(ev) => this.startDrag(ev, 'order', row)" t-on-dragend="() => this.endDrag()" t-on-click="() => this.details('order', row)">
+                <strong t-out="row.product"/><span><bdi class="jakh-plan-number" t-out="row.order"/><t t-if="row.project"> · <t t-out="row.project"/></t></span>
+                <span>Operations: <t t-out="row.operations"/> · Hours: <t t-out="row.hours"/></span>
+                <em t-if="row.needed" t-att-class="row.late ? 'jakh-plan-late' : ''"><t t-if="row.late">Late: needed </t><t t-else="">Needed </t><t t-out="row.needed"/></em>
+              </button>
+            </li>
+          </ul>
+        </section>
+        <div class="table-responsive jakh-plan-frame">
+          <table t-att-class="'jakh-plan-table jakh-plan-days-' + this.state.data.days.length">
+            <thead><tr><th scope="col">Work centre</th>
+              <th t-foreach="this.state.data.days" t-as="day" t-key="day.date" scope="col" t-att-class="day.date === this.state.data.today ? 'jakh-plan-today' : ''"><t t-out="day.name"/><small t-if="day.date === this.state.data.today"> Today</small></th></tr></thead>
+            <tbody>
+              <tr t-foreach="this.state.data.centres" t-as="centre" t-key="centre.id">
+                <th scope="row"><t t-out="centre.name"/><small t-if="centre.stopped" class="jakh-plan-stopped" t-out="centre.stopped"/></th>
+                <td t-foreach="centre.cells" t-as="cell" t-key="cell_index"
+                    t-att-class="(cell.past ? 'jakh-plan-past ' : !cell.open and !cell.planned ? 'jakh-plan-closed ' : '') + (this.state.over === centre.id + ':' + cell_index ? 'jakh-plan-over' : '')"
+                    t-on-dragover="(ev) => this.dragOver(ev, centre, cell_index)" t-on-drop="(ev) => this.drop(ev, centre, cell_index)">
+                  <div t-if="!cell.past" t-att-class="'jakh-plan-load' + (cell.over ? ' jakh-plan-full' : '')">
+                    <small><t t-if="cell.open or cell.planned" t-out="this.hours(cell)"/><t t-elif="cell.today">No hours left today</t><t t-else="">Closed</t></small>
+                    <span t-if="cell.open" aria-hidden="true"><i t-att-style="'width:' + this.load_of(cell) + '%'"/></span>
+                  </div>
+                  <button t-foreach="this.jobs(centre, cell_index)" t-as="job" t-key="job.id" type="button" t-att-disabled="!job.named"
+                          t-att-class="'jakh-plan-job' + (job.running ? ' jakh-plan-running' : '') + (!job.named ? ' jakh-plan-other' : '') + (job.clash ? ' jakh-plan-clash' : '')"
+                          t-att-draggable="job.movable ? 'true' : 'false'" t-on-dragstart="(ev) => this.startDrag(ev, 'operation', job)" t-on-dragend="() => this.endDrag()" t-on-click="() => this.details('operation', job)">
+                    <strong t-out="job.name"/>
+                    <t t-if="job.named and cell_index === job.from"><span t-out="job.product"/><span><bdi class="jakh-plan-number" t-out="job.order"/><t t-if="job.mark"> · <t t-out="job.mark"/></t></span></t>
+                    <span t-elif="job.named">continues until <t t-out="job.ends"/></span>
+                    <em t-if="job.running" class="jakh-plan-now">Running</em>
+                    <em t-if="job.clash" class="jakh-plan-late">Needs a new time</em>
+                    <em t-elif="job.late" class="jakh-plan-late">Late: needed <t t-out="job.needed"/></em>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p t-if="!this.state.data.centres.length" class="text-muted">No work centre is set up yet. Add one under Manufacturing, Configuration, Work centers.</p>
+      </t>
+    </main>
+  </t>
+
+  <t t-name="jakh_manufacturing.PlanDialog">
+    <Dialog title="this.row.name || this.row.product" size="'md'">
+      <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error"/>
+      <dl class="jakh-plan-facts">
+        <div><dt>Order</dt><dd t-out="this.row.order"/></div>
+        <div><dt>Product</dt><dd><t t-out="this.row.quantity"/> <t t-out="this.row.uom"/> · <t t-out="this.row.product"/></dd></div>
+        <div t-if="this.row.project"><dt>Project</dt><dd t-out="this.row.project"/></div>
+        <div t-if="this.row.mark"><dt>Mark</dt><dd t-out="this.row.mark"/></div>
+        <div t-if="this.row.starts"><dt>Planned</dt><dd><t t-out="this.row.starts"/> – <t t-out="this.row.ends"/></dd></div>
+        <div><dt>Hours left</dt><dd t-out="this.row.hours"/></div>
+        <div t-if="this.row.needed"><dt>Needed</dt><dd t-out="this.row.needed"/></div>
+      </dl>
+      <div t-if="this.row.movable" class="jakh-plan-form">
+        <label><t t-if="this.props.kind === 'order'">Plan from</t><t t-else="">Move to</t><input type="date" class="form-control" t-att-min="this.props.today" t-model.proxy="this.state.day"/></label>
+        <label t-if="this.props.kind !== 'order'">Work centre
+          <select class="form-select" t-model.proxy="this.state.centre"><option t-foreach="this.row.centres" t-as="centre" t-key="centre.id" t-att-value="centre.id" t-out="centre.name"/></select>
+        </label>
+        <p class="text-muted">The first free time from that day is used. Later operations of the order move along when they have to.</p>
+      </div>
+      <t t-set-slot="footer">
+        <button t-if="this.row.movable" type="button" class="btn btn-primary" t-att-disabled="this.state.busy or !this.state.day" t-on-click="() => this.save()"><t t-if="this.props.kind === 'order'">Plan the order</t><t t-else="">Move</t></button>
+        <button type="button" class="btn btn-secondary" t-on-click="() => this.open()">Open the order</button>
+        <button t-if="this.row.movable and this.props.kind !== 'order'" type="button" class="btn btn-link" t-att-disabled="this.state.busy" t-on-click="() => this.takeOff()">Take the order off the plan</button>
+      </t>
+    </Dialog>
+  </t>
+
+  <t t-name="jakh_manufacturing.Overview">
+    <section class="jakh-shop" aria-label="The workshop now">
+      <p t-if="this.state.error" class="text-danger" role="alert" t-out="this.state.error"/>
+      <div t-if="this.state.data.figures.length" class="jakh-shop-figures">
+        <button t-foreach="this.state.data.figures" t-as="card" t-key="card.label" type="button" t-on-click="() => this.openRecords(card)"><strong t-out="card.count"/><span t-out="card.label"/></button>
+      </div>
+      <div class="jakh-shop-columns">
+        <div t-if="this.state.data.centres" class="jakh-shop-panel">
+          <header><h2>Work centres now</h2><button type="button" class="btn btn-primary" t-on-click="() => this.openBoard()">Planning board</button></header>
+          <p t-if="!this.state.data.centres.length" class="text-muted m-0">No work centre is set up yet. Add one under Configuration, Work centers.</p>
+          <ul class="jakh-shop-centres">
+            <li t-foreach="this.state.data.centres" t-as="centre" t-key="centre.id">
+              <strong t-out="centre.name"/>
+              <span t-if="centre.stopped" class="jakh-plan-stopped" t-out="centre.stopped"/>
+              <span t-elif="centre.now">Running: <t t-out="centre.now"/><t t-if="centre.more"> (+<t t-out="centre.more"/>)</t></span>
+              <span t-elif="centre.next">Next: <t t-out="centre.next"/></span>
+              <span t-else="" class="text-muted">Nothing ready to start</span>
+              <span t-att-class="'jakh-plan-load' + (centre.load > 100 ? ' jakh-plan-full' : '')"><small t-out="this.hours(centre)"/><span aria-hidden="true"><i t-att-style="'width:' + this.load(centre) + '%'"/></span></span>
+            </li>
+          </ul>
+        </div>
+        <div t-if="this.state.data.waiting.length" class="jakh-shop-panel">
+          <header><h2>Waiting for a decision or a step</h2></header>
+          <ul class="jakh-shop-waiting"><li t-foreach="this.state.data.waiting" t-as="card" t-key="card.label"><button type="button" t-on-click="() => this.openRecords(card)"><strong t-out="card.count"/><span t-out="card.label"/></button></li></ul>
+        </div>
+      </div>
+      <h2 class="jakh-shop-more">All screens</h2>
+    </section>
+  </t>
+</templates>

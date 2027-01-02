@@ -10,6 +10,7 @@ it per request and per machine.
 """
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.addons.jakh_operations.models.procurement import refuse_read_only
 
 COST_READERS = 'maintenance.group_equipment_manager,jakh_core.group_financial'
 STORES = 'stock.group_stock_user'
@@ -124,6 +125,27 @@ class MaintenanceRequest(models.Model):
     jakh_currency_id = fields.Many2one(related='company_id.currency_id', string='Currency')
     jakh_parts_cost = fields.Monetary(string='Parts cost', compute='_compute_jakh_parts_cost', currency_field='jakh_currency_id',
                                       compute_sudo=True, groups=COST_READERS)
+
+    def write(self, values):
+        """Stores read requests, and on them record only what they take back and where parts come from. The form saves both
+        through the request, which stores may not edit: until January 2027 typing "Return now" ended in an access error."""
+        stores = {'jakh_part_ids', 'jakh_parts_location_id'}
+        if (self.env.su or not values or set(values) - stores or not self.env.user.has_group(STORES)
+                or len(self._filtered_access('write')) == len(self)):
+            return super().write(values)
+        self.check_access('read')
+        refuse_read_only(self.env)
+        returns = {'return_quantity', 'return_lot_id'}
+        for command in values.get('jakh_part_ids') or []:
+            if command[0] == Command.LINK:
+                continue
+            part = self.env['jakh.maintenance.part'].browse(command[1])
+            if command[0] != Command.UPDATE or set(command[2]) - returns or part.request_id not in self:
+                raise AccessError(self.env._('Stores record the quantity they take back. The workshop lists the parts it needs.'))
+            part.write(command[2])  # with their own right to the part
+        if 'jakh_parts_location_id' in values:
+            super(MaintenanceRequest, self.sudo()).write({'jakh_parts_location_id': values['jakh_parts_location_id']})
+        return True
 
     @api.depends('jakh_part_ids.remaining_quantity')
     def _compute_jakh_parts_to_issue(self):

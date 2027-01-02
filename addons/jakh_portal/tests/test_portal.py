@@ -1,4 +1,5 @@
 """Owner (client) and subcontractor portals: memberships, real certificate figures, responses; synthetic DB only."""
+from odoo import Command
 from odoo.exceptions import AccessError
 from odoo.http.stream import content_disposition
 from odoo.tests import tagged
@@ -187,6 +188,30 @@ class TestJakhPortals(PortalCase):
         with self.assertRaises(AccessError):
             self.env['jakh.subcontract.application'].with_user(self.manager).create({
                 'agreement_id': agreement.id, 'period_start': '2026-10-01', 'period_end': '2026-10-31'})
+
+    def test_everyone_asked_to_review_an_application_can_accept_it(self):
+        """The quantity surveyor, the commercial side and the project manager review applications. Until January 2027 only a
+        director could accept one: the service entries were written with the reviewer's own rights."""
+        order = self._order()
+        agreement = self._agreement(order)
+        for number, group in enumerate(('group_commercial', 'group_project_manager'), 1):
+            with self.subTest(group=group):
+                reviewer = self.user('portal.reviewer.%s' % number, 'jakh_core.' + group)
+                self.project.sudo().message_subscribe(partner_ids=reviewer.partner_id.ids)
+                application = self.env['jakh.subcontract.application'].sudo().create({
+                    'agreement_id': agreement.id, 'period_start': '2026-0%s-01' % number, 'period_end': '2026-0%s-28' % number,
+                    'line_ids': [Command.create({'purchase_line_id': order.order_line.id, 'claimed_quantity': 2})]})
+                action = application.with_user(reviewer).action_accept()
+                entry = application.sudo().service_entry_ids
+                if group == 'group_project_manager':
+                    self.assertEqual(self.env['jakh.subcontract.service.entry'].with_user(reviewer).search(action['domain']), entry)
+                else:
+                    # They do not read service entries: a message, not a list that refuses them.
+                    self.assertEqual(action['tag'], 'display_notification')
+                self.assertEqual((application.state, entry.state, entry.quantity, entry.create_uid), ('accepted', 'draft', 2, reviewer))
+        stranger = self.user('portal.reviewer.none', 'jakh_core.group_storekeeper')
+        with self.assertRaises(AccessError):
+            application.with_user(stranger).action_accept()
 
     def test_viewer_subcontractor_reads_but_cannot_apply_and_file_errors_are_explained(self):
         """Give portal access tells staff a viewer "reads only": a viewer-level subcontractor contact sees the

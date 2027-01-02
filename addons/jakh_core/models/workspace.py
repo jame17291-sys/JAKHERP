@@ -26,7 +26,7 @@ AREA_ROOTS = (
     'jakh_core.menu_area_sales', 'jakh_core.menu_area_people', 'jakh_core.menu_area_productivity',
     'jakh_core.menu_area_projects', 'jakh_core.menu_area_procurement', 'jakh_core.menu_area_stores', 'jakh_core.menu_reports', 'jakh_core.menu_administration', 'jakh_core.menu_assurance', 'jakh_estimate.menu_estimates',
     'jakh_operations.menu_area_commercial', 'jakh_operations.menu_area_subcontracts', 'jakh_operations.menu_area_plant',
-    'jakh_designer.menu_area_studio', 'jakh_portal.menu_area_contract_administration',
+    'jakh_designer.menu_area_studio', 'jakh_portal.menu_area_contract_administration', 'mrp.menu_mrp_root',
 )
 REPORTS = 'jakh_core.menu_reports'
 # Each area's Analysis sub-menu (31 October 2026): pivots and graphs over that area's documents.
@@ -121,7 +121,7 @@ _STORES = ('stock.menu_stock_root', 'jakh_operations.menu_site_receipts', 'jakh_
            'jakh_operations.menu_project_stock', 'jakh_operations.menu_project_stock_releases',
            'jakh_operations.menu_quality_checks_stores', 'jakh_operations.menu_quality_rejections_stores', 'jakh_operations.menu_quality_recoveries', STORES_ANALYSIS)
 
-# Projects > Workshop (jakh_manufacturing, 29 December 2026): the production manager keeps the whole menu. Inspectors reach what
+# Manufacturing (jakh_manufacturing, 29 December 2026): the production manager keeps the whole area. Inspectors reach what
 # they check and decide, the technical office the designs and the limits, stores what moves, and planners the load.
 _WORKSHOP = 'jakh_manufacturing.menu_'
 WORKSHOP_MENUS = {code: tuple(_WORKSHOP + name for name in names.split()) for code, names in {
@@ -129,12 +129,15 @@ WORKSHOP_MENUS = {code: tuple(_WORKSHOP + name for name in names.split()) for co
     'technical_engineer': 'designs releases revisions concessions curing_plans curing_tests',
     'project_manager': 'releases revisions concessions reworks transfers notices curing custodies',
     'site_engineer': 'releases revisions curing_tests',
-    'planner': 'releases capacity curing stoppages',
-    'storekeeper': 'offcuts custodies transfers relabels parts tools cuttings waste',
-    'inventory_manager': 'offcuts custodies transfers relabels parts tools cuttings waste scraps notices',
-    'procurement': 'custodies notices', 'purchase_manager': 'custodies notices',
+    'planner': 'releases board material_plan capacity curing stoppages',
+    'storekeeper': 'material_plan offcuts custodies transfers relabels parts tools cuttings waste',
+    'inventory_manager': 'material_plan offcuts custodies transfers relabels parts tools cuttings waste scraps notices',
+    'procurement': 'material_plan custodies notices', 'purchase_manager': 'material_plan custodies notices',
     'project_accountant': 'costs losses adjustments reversals transfers scraps',
 }.items()}
+
+WORKSHOP_SECTIONS = tuple(_WORKSHOP + name for name in (
+    'orders workshop quality curing_tools scrap cost_section board material_plan capacity designs cuttings relabels').split())
 
 # A relocated register keeps the visible scope of an existing workspace. Resolve
 # successors at menu-load time so customer selections are neither rewritten nor
@@ -147,6 +150,9 @@ WORKFLOW_MENU_SUCCESSORS = {
         'jakh_portal.supplier_submission_menu', 'jakh_portal.supplier_remittance_menu'),
     # A user selecting All submittals also needs the controlled files it sends.
     'jakh_portal.menu_submittals': ('jakh_assurance.menu_documents',),
+    # Fabrication left Projects for its own area (1 January 2027): its sections, without the standard production screens.
+    'jakh_core.menu_area_projects': WORKSHOP_SECTIONS,
+    'jakh_manufacturing.menu_workshop': WORKSHOP_SECTIONS,
 }
 
 
@@ -194,13 +200,13 @@ DEFAULT_WORKSPACES = {
                         'jakh_operations.menu_project_contracts',
                         'jakh_operations.menu_variations', 'jakh_operations.menu_change_events', 'jakh_operations.menu_claims',
                         'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_purchase_requests',
-                        'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_use',
-                        'jakh_operations.menu_material_plans',
+                        'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns',
+                        'jakh_operations.menu_material_use', 'jakh_operations.menu_material_plans',
                         'jakh_operations.menu_project_stock', 'jakh_operations.menu_project_stock_releases',
                         'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', 'jakh_operations.menu_actual_feeds',
                         'jakh_resources.menu_labour_charge', WHERE_IS, 'jakh_operations.menu_site_resources', RATE_CARDS,
                         HIRE_CHARGES, DIARY_PLANT_HOURS, TRANSFERS, RETURNABLES_ON_SITE, WRITE_OFFS, EQUIPMENT_REQUESTS, REPAIR_REQUESTS, HIRE_INS,
-                        'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_core.menu_assurance',
+                        'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_portal.menu_applications', 'jakh_core.menu_assurance',
                         PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS, PROCUREMENT_ANALYSIS, STORES_ANALYSIS, PLANT_ANALYSIS,
                         SUBCONTRACTS_ANALYSIS, 'jakh_portal.menu_client_responses', 'jakh_portal.menu_project_parties',
                         NOTICE_CLAUSES) + _CONTRACT_ADMIN + (REPORTS,),
@@ -217,6 +223,8 @@ DEFAULT_WORKSPACES = {
                            'jakh_operations.menu_cost_allocations',
                            'jakh_operations.menu_landed_costs', 'jakh_operations.menu_variations', PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS,
                            'jakh_operations.menu_contract_cash_documents', 'jakh_operations.menu_subcontract_agreements',
+                           # Payment terms, certificates, advances and retention, and corrections (owner, 1 January 2027).
+                           'jakh_operations.menu_subcontract_finance', 'jakh_operations.menu_service_reversals',
                            SITE_ANALYSIS, REPORTS) + _PAY,
     'ap_clerk': ('account.menu_finance',),
     'ar_clerk': ('account.menu_finance',),
@@ -455,6 +463,13 @@ class Menu(models.Model):
             keep = workspace | _menus(self.env, ESSENTIAL_MENUS)
             keep_ids = set(Menu.search([('id', 'child_of', keep.ids)]).ids) | set(Menu.search([('id', 'parent_of', keep.ids)]).ids)
             hidden.update(set(Menu.search([]).ids) - keep_ids)
+        visible = self._visible_menu_ids()
+        for menu in self._jakh_refused_menus():
+            # With it goes each folder that shows nothing else.
+            while menu and menu.id not in hidden:
+                hidden.add(menu.id)
+                folder = menu.parent_id
+                menu = folder if folder and not folder.action and not (set(folder.child_id.ids) & visible) - hidden else folder.browse()
         # An area's landing action is always allowed, so its root would show with no
         # section the user can open. Hide such an area.
         allowed = set(self._visible_menu_ids())
@@ -470,6 +485,18 @@ class Menu(models.Model):
             if self.env['jakh.report.catalogue']._jakh_has_entries(allowed - hidden):
                 hidden.discard(reports.id)
         return sorted(hidden)
+
+    @api.model
+    def _jakh_refused_menus(self):
+        """Menus that open through a server action which refuses this person. The engine shows them to whoever may read the
+        records and refuses on the click: an accountant met "You don't have enough access rights" on Physical inventory and
+        Stock by location (January 2027). The same test as ir.actions.server._can_execute_action_on_records."""
+        menus = self.sudo().with_context({}).browse(self._visible_menu_ids()).filtered(
+            lambda menu: menu.action and menu.action._name == 'ir.actions.server')
+        groups = self.env.user.all_group_ids
+        return menus.filtered(lambda menu: not (
+            menu.action.group_ids & groups if menu.action.group_ids
+            else menu.action.model_name in self.env and self.env[menu.action.model_name].has_access('write')))
 
 
 class EmbeddedActions(models.Model):

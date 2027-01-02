@@ -275,7 +275,7 @@ class PayrollPayment(models.Model):
         return wage_protection.transfer_check(lines, settings.minimum_paid_percent), left_out
 
     @api.depends('line_ids.net', 'line_ids.payment_state', 'line_ids.paid_amount', 'line_ids.wps_exclusion',
-                 'company_id')
+                 'company_id', 'state')
     def _compute_wps_transfer(self):
         for payroll in self:
             if not payroll.line_ids or not payroll.company_id:
@@ -283,7 +283,9 @@ class PayrollPayment(models.Model):
                                 'wps_minimum_percent': 0, 'wps_short': False, 'wps_short_worker_count': 0,
                                 'wps_excluded_count': 0})
                 continue
-            check, left_out = payroll._wps_transfer_check()
+            # Until the approval records who is left out, show who will be.
+            exclusions = payroll._wps_exclusions() if payroll.state in ('draft', 'review') and payroll.month else None
+            check, left_out = payroll._wps_transfer_check(exclusions)
             payroll.update({'wps_due_total': float(check.due), 'wps_transfer_total': float(check.transfer),
                             'wps_transfer_percent': float(check.percent), 'wps_minimum_percent': float(check.minimum),
                             'wps_short': check.short, 'wps_short_worker_count': len(check.short_keys),

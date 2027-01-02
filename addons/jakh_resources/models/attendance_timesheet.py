@@ -46,6 +46,13 @@ class AttendanceTimesheet(models.Model):
     jakh_timesheet_id = fields.Many2one('account.analytic.line', string='Timesheet line', readonly=True, copy=False,
                                         index='btree_not_null', ondelete='set null', groups=OFFICERS)
 
+    @api.onchange('employee_id')
+    def _onchange_employee_jakh_wbs(self):
+        """An attendance typed by hand starts from the person's site work package, as one from the clock does. The form sent
+        its empty box along, so those hours had no package and were left out of the booking in silence (January 2027)."""
+        for attendance in self:
+            attendance.jakh_wbs_id = attendance.employee_id.jakh_site_wbs_id
+
     @api.model_create_multi
     def create(self, vals_list):
         attendances = super().create(vals_list)

@@ -94,7 +94,8 @@
   "topic": "quality",
   "roles": [
    "site_engineer",
-   "quality_hse"
+   "quality_hse",
+   "project_manager"
   ],
   "menu": "jakh_operations.menu_wir",
   "title": [
@@ -163,7 +164,8 @@
   "topic": "quality",
   "roles": [
    "quality_hse",
-   "site_engineer"
+   "site_engineer",
+   "project_manager"
   ],
   "menu": "jakh_assurance.menu_ncrs",
   "title": [
@@ -225,7 +227,8 @@
   "topic": "quality",
   "roles": [
    "quality_hse",
-   "site_engineer"
+   "site_engineer",
+   "project_manager"
   ],
   "menu": "jakh_assurance.menu_incidents",
   "title": [
@@ -294,7 +297,8 @@
   "topic": "quality",
   "roles": [
    "quality_hse",
-   "site_engineer"
+   "site_engineer",
+   "project_manager"
   ],
   "menu": "jakh_assurance.menu_permits",
   "title": [
@@ -351,7 +355,8 @@
   "topic": "quality",
   "roles": [
    "site_engineer",
-   "quality_hse"
+   "quality_hse",
+   "project_manager"
   ],
   "menu": "jakh_assurance.menu_snags",
   "title": [

@@ -167,7 +167,7 @@ class TestSetupChecklist(TransactionCase):
                 self.assertFalse(form.xpath("//field[@name='path' and @widget='radio' and not(ancestor::group[@invisible])]"))
                 titles = [node.text for node in form.xpath("//h2[contains(@class, 'jakh-setup-step-title')]")]
                 if lang == 'ar_001':
-                    self.assertEqual(titles, ['المشروع', 'جدول الكميات', 'الموازنة', 'الفريق', 'المراجعة والتفعيل', 'التعبئة والحشد'])
+                    self.assertEqual(titles, ['المشروع', 'جدول الكميات', 'الميزانية', 'الفريق', 'المراجعة والتفعيل', 'التعبئة والحشد'])
                     self.assertIn('إعادة تطبيق الفريق', reapply.get('string'))
                     self.assertNotIn('Odoo', arch)
                 else:

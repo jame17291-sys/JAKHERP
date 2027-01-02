@@ -3,6 +3,7 @@ and the light employee review. Synthetic company, applicant, plans and employees
 from datetime import timedelta
 
 from dateutil.relativedelta import relativedelta
+from lxml import etree
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -38,6 +39,15 @@ class TestHiring(PayrollCase):
         employee = self.employee('HR-23 ' + name, wps=False)
         employee.version_id.write({'contract_date_start': start, 'date_version': start, 'jakh_probation_months': months})
         return employee
+
+    def test_list_of_applications_shows_position_and_stage(self):
+        arch = etree.fromstring(self.env['hr.applicant'].with_user(self.recruiter).get_view(view_type='list')['arch'])
+        shown = {node.get('name'): node.get('optional') for node in arch.findall('field')}
+        self.assertEqual((shown['job_id'], shown['stage_id']), ('show', 'show'))
+        self.assertNotIn('show', [shown.get(name, 'hide') for name in ('matching_score', 'matching_skill_ids', 'missing_skill_ids')])
+
+    def test_company_holidays_open_without_a_year(self):
+        self.assertNotIn('search_default', self.env.ref('hr_holidays.open_view_public_holiday').context)
 
     def test_hiring_an_applicant_starts_the_onboarding_plans_of_its_company_and_department(self):
         today = fields.Date.context_today(self.env['hr.employee'])

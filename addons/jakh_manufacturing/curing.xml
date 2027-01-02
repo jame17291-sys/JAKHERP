@@ -146,7 +146,7 @@
     <field name="context">{'search_default_waiting': 1}</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No strength test is waiting</p><p>The curing schedule of each unit says which tests it needs.</p></field>
   </record>
-  <menuitem id="menu_curing" name="Curing" parent="menu_workshop" action="action_curings" sequence="7" groups="group_viewer,mrp.group_mrp_user"/>
-  <menuitem id="menu_curing_tests" name="Strength tests" parent="menu_workshop" action="action_curing_tests" sequence="8" groups="group_viewer"/>
-  <menuitem id="menu_curing_plans" name="Curing schedules" parent="menu_workshop" action="action_curing_plans" sequence="9" groups="jakh_core.group_technical,jakh_core.group_manager,jakh_core.group_quality,group_production"/>
+  <menuitem id="menu_curing" name="Curing" parent="menu_curing_tools" action="action_curings" sequence="10" groups="group_viewer,mrp.group_mrp_user"/>
+  <menuitem id="menu_curing_tests" name="Strength tests" parent="menu_curing_tools" action="action_curing_tests" sequence="20" groups="group_viewer"/>
+  <menuitem id="menu_curing_plans" name="Curing schedules" parent="menu_curing_tools" action="action_curing_plans" sequence="30" groups="jakh_core.group_technical,jakh_core.group_manager,jakh_core.group_quality,group_production"/>
 </odoo>

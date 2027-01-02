@@ -39,7 +39,8 @@ class LandedCost(models.Model):
     order_ids = fields.Many2many('purchase.order', string='Purchase orders', check_company=True,
                                  domain="[('state', '=', 'purchase'), ('company_id', '=', company_id)]")
     split_method = fields.Selection(SPLITS, string='Split', required=True, default='by_value')
-    journal_id = fields.Many2one('account.journal', check_company=True, domain="[('type', '=', 'general')]", groups=FINANCIAL)
+    journal_id = fields.Many2one('account.journal', check_company=True, domain="[('type', '=', 'general')]", groups=FINANCIAL,
+                                 default=lambda self: self.env.company.sudo().account_stock_journal_id.filtered(lambda row: row.type == 'general'))
     line_ids = fields.One2many('jakh.landed.cost.line', 'landed_cost_id', string='Allocation', readonly=True)
     state = fields.Selection([('draft', 'Draft'), ('done', 'Posted'), ('cancelled', 'Cancelled')], default='draft', required=True,
                              readonly=True, tracking=True, string='Status')

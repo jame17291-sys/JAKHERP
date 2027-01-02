@@ -31,8 +31,8 @@ const STATUS = /(^|_)(state|status|stage)(_id)?$/;
 
 /**
  * Beside a side panel: the columns as the person may choose them. Kept (jakhKeep): the record's name (the first column
- * shown), its main status (the first status column) and its first and last money columns (the amount and the net or
- * variance). Every other column the view does not already mark optional becomes choosable, shown by default
+ * shown), its main status (the first status column), its first and last money columns (the amount and the net or
+ * variance), and a column the view marks with the class jakh-keep-column (Min and Max of a replenishment rule). Every other column the view does not already mark optional becomes choosable, shown by default
  * (jakhChoosable); money columns between the first and the last are hidden last (jakhLast). New objects; the view
  * itself is unchanged.
  */
@@ -41,7 +41,7 @@ export function choosableColumns(columns, fields = {}, hidden = () => false) {
     const money = shown.filter((column) => fields[column.name]?.type === "monetary");
     const status = shown.find((column) => STATUS.test(column.name));
     const kept = new Set([shown[0], money[0], money.at(-1), status,
-        ...shown.filter((column) => column.widget === "handle")].filter(Boolean));
+        ...shown.filter((column) => column.widget === "handle" || /\bjakh-keep-column\b/.test(column.className || ""))].filter(Boolean));
     return columns.map((column) => {
         if (!shown.includes(column)) {
             return column;

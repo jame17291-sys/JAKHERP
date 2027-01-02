@@ -299,6 +299,13 @@ class Claim(models.Model):
         for values in values_list:
             if values.get('name', _('New')) in (_('New'), 'New', False):
                 values['name'] = self.env['ir.sequence'].next_by_code('jakh.claim') or _('New')
+            # The dates typed before the first save count like those typed after it (write below). The form sends the
+            # starting status along, so a draft is not a choice.
+            if values.get('state', 'draft') == 'draft':
+                if values.get('detailed_date'):
+                    values['state'] = 'submitted'
+                elif values.get('notice_date'):
+                    values['state'] = 'notified'
         return super().create(values_list)
 
     def write(self, values):

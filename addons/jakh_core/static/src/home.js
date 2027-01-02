@@ -121,6 +121,9 @@ export class JakhArea extends Component {
         });
     }
 
+    /** What an area shows above its sections: a module registers a component under the area's menu (1 January 2027). */
+    get overview() { return registry.category("jakh_area_overviews").get(this.props.action?.params?.menu_xmlid, null); }
+
     get areaMenu() {
         const xmlid = this.props.action?.params?.menu_xmlid;
         return this.menu.getAll().find((menu) => menu.xmlid === xmlid);

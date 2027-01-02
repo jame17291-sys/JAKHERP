@@ -459,6 +459,10 @@ class TestJakhResources(TransactionCase):
         for xmlid, name in expected.items():
             with self.subTest(menu=xmlid):
                 self.assertEqual(self.env.ref(xmlid).with_context(lang='ar_001').name, name)
+        self.env['ir.ui.menu']._jakh_configure_module_menus()  # every addon that places menus runs it again
+        for xmlid, name in expected.items():
+            with self.subTest(menu=xmlid, again=True):
+                self.assertEqual(self.env.ref(xmlid).with_context(lang='ar_001').name, name)
         plant = self.preset('plant_manager').with_context(lang='ar_001')
         self.assertEqual(plant.name, 'مدير الآليات والمعدات')
         field = self.env['ir.model.fields']._get('account.analytic.line', 'jakh_wbs_id')

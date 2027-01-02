@@ -46,13 +46,13 @@ RECORD_WORDS = {
     'en': {'project': 'projects', 'contract': 'contracts', 'partner': 'customers and suppliers',
            'cost_line': 'budget lines', 'boq_item': 'BOQ items', 'document': 'documents'},
     'ar': {'project': 'المشاريع', 'contract': 'العقود', 'partner': 'العملاء والموردين',
-           'cost_line': 'بنود الموازنة', 'boq_item': 'بنود جدول الكميات', 'document': 'المستندات'},
+           'cost_line': 'بنود الميزانية', 'boq_item': 'بنود جدول الكميات', 'document': 'المستندات'},
 }
 REPORT_WORDS = {
     'en': {'budget_vs_actual': 'budget against actual', 'cost_to_complete': 'cost to complete',
            'boq_progress': 'BOQ progress', 'cash_forecast': 'cash forecast', 'aged_receivables': 'aged receivables',
            'aged_payables': 'aged payables'},
-    'ar': {'budget_vs_actual': 'الموازنة مقابل الفعلي', 'cost_to_complete': 'التكلفة حتى الإنجاز',
+    'ar': {'budget_vs_actual': 'الميزانية مقابل الفعلي', 'cost_to_complete': 'التكلفة حتى الإنجاز',
            'boq_progress': 'تقدم جدول الكميات', 'cash_forecast': 'توقعات النقد', 'aged_receivables': 'أعمار الذمم المدينة',
            'aged_payables': 'أعمار الذمم الدائنة'},
 }

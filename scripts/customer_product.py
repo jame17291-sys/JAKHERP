@@ -154,6 +154,7 @@ DEMO_PARAMETERS = (
     'jakh.sales_demo.portal_walkthrough.v1', 'jakh.sales_demo.presentation_examples.v1',
     'jakh.sales_demo.supporting_examples.v1', 'jakh.sales_demo.finance_examples.v1', 'jakh.sales_demo.operational_examples.v1', 'jakh.sales_demo.review_examples.v1',
     'jakh.sales_demo.workshop.v1', 'jakh.sales_demo.people_contracts.v1', 'jakh.sales_demo.order_closing.v1',
+    'jakh.sales_demo.planning.v1', 'jakh.sales_demo.corrections.v1',
 )
 
 

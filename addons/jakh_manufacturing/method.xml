@@ -57,7 +57,7 @@
     <field name="context">{'default_jakh_method': 'order'}</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No standard product yet</p><p>Add the products that the workshop makes to order or keeps in stock. The technical office approves each design once.</p></field>
   </record>
-  <menuitem id="menu_designs" name="Standard designs" parent="menu_workshop" action="action_designs" sequence="3" groups="group_production,jakh_core.group_technical,jakh_core.group_manager"/>
+  <menuitem id="menu_designs" name="Standard designs" parent="mrp.menu_mrp_bom" action="action_designs" sequence="5" groups="group_production,jakh_core.group_technical,jakh_core.group_manager"/>
   <record id="production_form_method" model="ir.ui.view">
     <field name="name">mrp.production.form.method</field>
     <field name="model">mrp.production</field>
