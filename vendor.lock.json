@@ -11,7 +11,15 @@
     "provenance": "Attached archive independently matched byte size and SHA-256 of the full official HTTPS source download before execution.",
     "license": "LGPL-3.0",
     "minimumPython": "3.12",
-    "minimumPostgresql": "16"
+    "minimumPostgresql": "16",
+    "corrections": [
+      {
+        "path": "odoo/tools/mail.py",
+        "replaces": "a725bc246425b8b48b6286336372a755c6289000bd495b5d822516a184a55b57",
+        "sha256": "f917cdbc27c67c9fc238582bc5b27ebe70376695a331963b33ea751e6ee11191",
+        "reason": "CVE-2026-130029 (advisory ODOO-SA-2026-11-23): a message could choose how its own text is read again after it was cleaned. The file is taken unchanged from the official build 20.0.post20270102 (archive SHA-256 d2a9521a09cfe455833d639721239f750a4c663fb41509c78edcad9227c94729). It goes when the engine moves to a build that has it."
+      }
+    ]
   },
   "postgresql": {
     "version": "16.15",

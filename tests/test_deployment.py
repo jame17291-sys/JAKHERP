@@ -1,4 +1,5 @@
 """Synthetic deployment safety tests; never connect to or modify customer databases."""
+import hashlib
 import importlib.util
 import io
 import json
@@ -19,6 +20,7 @@ sys.path.insert(0, str(PACKAGE / 'scripts'))
 from prepare_source import extract_verified, sha256, validate_members
 from runtime_config import config_text, identifier, secret_file, write_private
 import native_staging
+import prepare_source
 
 
 class DeploymentTests(unittest.TestCase):
@@ -145,6 +147,22 @@ class DeploymentTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 extract_verified(archive, target, spec)
             self.assertEqual((root / 'file').read_bytes(), b'xxx')
+
+    def test_an_official_correction_replaces_exactly_the_file_it_names(self):
+        digest = lambda content: hashlib.sha256(content).hexdigest()
+        with tempfile.TemporaryDirectory() as temporary, patch.object(prepare_source, 'CORRECTIONS', Path(temporary) / 'fixes'):
+            archive, spec = self.archive(temporary, [self.member('vendor', tarfile.DIRTYPE), self.member('vendor/file', size=3)])
+            (Path(temporary) / 'fixes').mkdir()
+            (Path(temporary) / 'fixes/file').write_bytes(b'new')
+            entry = {'path': 'file', 'replaces': digest(b'xxx'), 'sha256': digest(b'new')}
+            root = extract_verified(archive, Path(temporary) / 'good', dict(spec, corrections=[entry]))
+            self.assertEqual((root / 'file').read_bytes(), b'new')
+            for number, change in enumerate(({'replaces': '0' * 64}, {'sha256': '0' * 64}, {'path': '../file'})):
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    extract_verified(archive, Path(temporary) / str(number), dict(spec, corrections=[{**entry, **change}]))
+        for entry in json.loads((PACKAGE / 'vendor.lock.json').read_text())['odoo']['corrections']:
+            self.assertEqual(sha256(PACKAGE / 'deploy/engine-corrections' / entry['path']), entry['sha256'])
+        self.assertIn('COPY deploy/engine-corrections ./deploy/engine-corrections', (PACKAGE / 'deploy/Dockerfile').read_text())
 
     def test_hash_size_bad_archive_and_symlink_fail_before_destination_creation(self):
         with tempfile.TemporaryDirectory() as temporary:

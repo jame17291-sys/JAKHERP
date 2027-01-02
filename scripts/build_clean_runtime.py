@@ -46,6 +46,7 @@ def build_clean_runtime(archive, destination, *, profile_path=None, custom_addon
             raise ValueError('Excluded optional app code reached the final runtime')
         receipt = {
             'schema': 1, 'vendorVersion': spec['version'], 'vendorArchiveSha256': spec['sha256'],
+            'vendorCorrections': {entry['path']: entry['sha256'] for entry in spec.get('corrections', [])},
             'profileSha256': hashlib.sha256(profile_bytes).hexdigest(),
             'includedModules': sorted(included), 'omittedModuleCount': len(manifest['omittedModules']),
             'excludedOptionalModules': profile['excludedOptionalModules'],
