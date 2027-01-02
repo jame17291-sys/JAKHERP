@@ -1,0 +1,1471 @@
+[
+ {
+  "key": "steel-parts-lists",
+  "menu": "jakh_steel.menu_lists",
+  "article": "steel-lists",
+  "person": "technical_engineer",
+  "related": [
+   "steel-assemblies",
+   "steel-machine-files",
+   "steel-sections",
+   "steel-progress"
+  ],
+  "purpose": [
+   "Brings every steel piece of a project in from the file of the drawing office, so that nobody types marks, sections and lengths.",
+   "تُدخل كل قطع الفولاذ في المشروع من ملف مكتب الرسم، فلا يكتب أحد العلامات والمقاطع والأطوال."
+  ],
+  "when": [
+   "When the drawings of a steel structure are ready for the workshop, and each time they change.",
+   "عندما تصبح رسومات الهيكل الفولاذي جاهزة للورشة، وعند كل تغيير فيها."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a list or start a new one",
+     "اعثر على قائمة أو ابدأ قائمة جديدة"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} to bring in a file.",
+      "اضغط {} لإدخال ملف."
+     ],
+     [
+      "column:progress",
+      "{} shows how much of the weight the workshop has made.",
+      "تبيّن {} ما صنعته الورشة من الوزن."
+     ],
+     [
+      "column:state",
+      "{} says whether the list is a draft or in the workshop.",
+      "تبيّن {} هل القائمة مسودة أو في الورشة."
+     ],
+     [
+      "row:0",
+      "Press a row to open its list.",
+      "اضغط سطرًا لفتح قائمته."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Choose the file",
+     "اختر الملف"
+    ],
+    "new": true,
+    "steps": [
+     [
+      "field:title",
+      "Say in {} which part of the building this is.",
+      "اكتب في {} أي جزء من المبنى هذا."
+     ],
+     [
+      "field:project_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:replaces_id",
+      "For a new revision, choose in {} the list that it takes the place of.",
+      "عند مراجعة جديدة اختر في {} القائمة التي تحل هذه محلها."
+     ],
+     [
+      "field:source",
+      "Choose the {}: IFC, Excel or CSV. Then save the list.",
+      "اختر {}: IFC أو Excel أو CSV. ثم احفظ القائمة."
+     ]
+    ],
+    "tip": [
+     "After you save, press {button:action_read_file}. An IFC file from Tekla or another drawing program gives the list and the 3D picture together.",
+     "بعد الحفظ اضغط {button:action_read_file}. يعطيك ملف IFC من Tekla أو من برنامج رسم آخر القائمة والصورة ثلاثية الأبعاد معًا."
+    ]
+   },
+   {
+    "title": [
+     "Check it and send it to the workshop",
+     "راجعها وأرسلها إلى الورشة"
+    ],
+    "domain": [
+     [
+      "title",
+      "=",
+      "Stairs and handrail"
+     ]
+    ],
+    "steps": [
+     [
+      "field:total_weight",
+      "Compare the {} with the total of the drawing program.",
+      "قارن {} بالوزن الكلي في برنامج الرسم."
+     ],
+     [
+      "field:assembly_count",
+      "Compare {} with the drawings too.",
+      "قارن {} بالرسومات أيضًا."
+     ],
+     [
+      "field:read_by",
+      "The person in {} cannot send the list. Somebody else checks it.",
+      "من يظهر في {} لا يستطيع إرسال القائمة، بل يراجعها شخص آخر."
+     ],
+     [
+      "field:mark_ids",
+      "Look through the marks and how many pieces each one has.",
+      "تصفّح العلامات وعدد قطع كل منها."
+     ]
+    ],
+    "tip": [
+     "A manager or another engineer presses {button:action_issue}. Each piece then has its own record and label.",
+     "يضغط المدير أو مهندس آخر {button:action_issue}، فيصبح لكل قطعة سجلها وملصقها."
+    ]
+   },
+   {
+    "title": [
+     "Add the files for the machines",
+     "أضف ملفات الآلات"
+    ],
+    "domain": [
+     [
+      "title",
+      "=",
+      "Canopy steelwork"
+     ]
+    ],
+    "click": [
+     "tab:machines"
+    ],
+    "steps": [
+     [
+      "field:misfit_count",
+      "{} are never handed out. Ask the drawing office for new ones.",
+      "{} لا تُسلَّم أبدًا. اطلب ملفات جديدة من مكتب الرسم."
+     ],
+     [
+      "button:action_cutting_plans",
+      "Press {} to divide the bars and plates in the store.",
+      "اضغط {} لتقسيم القضبان والألواح في المخزن."
+     ],
+     [
+      "button:action_take_files",
+      "Press {} to take the files that fit.",
+      "اضغط {} لأخذ الملفات المطابقة."
+     ],
+     [
+      "button:action_new_revision",
+      "Press {} when the drawings change.",
+      "اضغط {} عند تغيّر الرسومات."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The engineer of the sample company reads the model of a canopy. It gives 4 marks, 19 pieces and 3,829 kg. The director compares the weight and sends the list to the workshop.",
+   "يقرأ مهندس شركة العينة نموذج مظلة، فيعطي 4 علامات و19 قطعة ووزن 3,829 كغ. يقارن المدير الوزن ثم يرسل القائمة إلى الورشة."
+  ],
+  "after": [
+   "The workshop scans the pieces, the trucks are planned from them, and the 3D picture shows how far the structure is.",
+   "تمسح الورشة القطع، وتُخطط الشاحنات منها، وتعرض الصورة ثلاثية الأبعاد ما وصل إليه الهيكل."
+  ],
+  "mistakes": [
+   [
+    [
+     "The file is not read",
+     "لم يُقرأ الملف"
+    ],
+    [
+     "The message names the row. A quantity of 0, a missing length or a mark that is used twice stops the reading. Correct the file and read it again.",
+     "تذكر الرسالة رقم الصف. الكمية 0 أو الطول الناقص أو العلامة المكررة توقف القراءة. صحّح الملف واقرأه مرة أخرى."
+    ]
+   ],
+   [
+    [
+     "A yellow note names sections without a weight",
+     "ملاحظة صفراء تذكر مقاطع بلا وزن"
+    ],
+    [
+     "Enter their weight under {menu:jakh_steel.menu_sections}, then read the file again.",
+     "أدخل وزنها في {menu:jakh_steel.menu_sections} ثم اقرأ الملف مرة أخرى."
+    ]
+   ],
+   [
+    [
+     "The list cannot be sent to the workshop",
+     "لا يمكن إرسال القائمة إلى الورشة"
+    ],
+    [
+     "Whoever read the file cannot send it. Ask a second person.",
+     "من قرأ الملف لا يستطيع إرساله. اطلب ذلك من شخص ثانٍ."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Assembly mark",
+     "علامة التجميعة"
+    ],
+    [
+     "The number that the drawing gives to one kind of finished piece, such as B1. Four pieces with the mark B1 are all the same.",
+     "الرقم الذي يعطيه المخطط لنوع واحد من القطع المنتهية، مثل B1. أربع قطع بالعلامة B1 متماثلة كلها."
+    ]
+   ],
+   [
+    [
+     "Revision",
+     "المراجعة"
+    ],
+    [
+     "A newer list for the same steel. Pieces that did not change keep their progress. The others wait for a decision.",
+     "قائمة أحدث للفولاذ نفسه. تحتفظ القطع التي لم تتغير بتقدمها، وتنتظر بقية القطع قرارًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "steel-assemblies",
+  "menu": "jakh_steel.menu_marks",
+  "article": "steel-lists",
+  "person": "technical_engineer",
+  "related": [
+   "steel-parts-lists",
+   "steel-piece-register",
+   "releases",
+   "mrp-boms"
+  ],
+  "purpose": [
+   "Shows each kind of finished piece: the parts it is made of, its weight and the batch that makes it.",
+   "تعرض كل نوع من القطع المنتهية: أجزاءها ووزنها والدفعة التي تصنعها."
+  ],
+  "when": [
+   "When you prepare the workshop's work for one kind of piece, or look up what it is made of.",
+   "عند تجهيز عمل الورشة لنوع واحد من القطع، أو لمعرفة مما تتكون."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find an assembly",
+     "اعثر على تجميعة"
+    ],
+    "steps": [
+     [
+      "search:",
+      "Type a mark or a project to find an assembly.",
+      "اكتب علامة أو مشروعًا للعثور على تجميعة."
+     ],
+     [
+      "column:weight",
+      "{} is for one piece with all its plates.",
+      "{} لقطعة واحدة مع كل صفائحها."
+     ],
+     [
+      "column:release_id",
+      "{} names the batch that makes it. An empty field means that none is chosen.",
+      "يذكر {} الدفعة التي تصنعها. الحقل الفارغ يعني أنه لم تُختر دفعة."
+     ],
+     [
+      "row:0",
+      "Press a row to open the assembly.",
+      "اضغط سطرًا لفتح التجميعة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "See its parts and tie it to a batch",
+     "اطّلع على أجزائها واربطها بدفعة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "C1"
+     ],
+     [
+      "title",
+      "=",
+      "Column"
+     ]
+    ],
+    "steps": [
+     [
+      "field:release_id",
+      "Choose the {}. The operator then sees its drawing and machine files at the machine.",
+      "اختر {}. يرى العامل عندئذ المخطط وملفات الآلة عند الآلة."
+     ],
+     [
+      "field:quantity",
+      "{} is how many of this kind the project needs.",
+      "{} هي العدد المطلوب من هذا النوع للمشروع."
+     ],
+     [
+      "field:part_ids",
+      "Each line is one part: its section, steel grade, length and how many one piece needs.",
+      "كل سطر جزء واحد: مقطعه ورتبته وطوله وكم تحتاج القطعة الواحدة منه."
+     ]
+    ],
+    "tip": [
+     "A production manager can press {button:action_make_bom} to fill in the product and its materials from these parts.",
+     "يمكن لمدير الإنتاج الضغط على {button:action_make_bom} لتعبئة المنتج ومواده من هذه الأجزاء."
+    ]
+   }
+  ],
+  "example": [
+   "Mark C1 of the sample canopy is a column of 277 kg: one HEB200 and two plates. Six of them are needed, and the batch C1 makes them all.",
+   "العلامة C1 في مظلة العينة عمود وزنه 277 كغ: مقطع HEB200 وصفيحتان. المطلوب ستة أعمدة، وتصنعها كلها الدفعة C1."
+  ],
+  "after": [
+   "The pieces of this assembly follow the batch: its drawing, its lots and the decisions of quality.",
+   "تتبع قطع هذه التجميعة الدفعة: مخططها ودفعاتها المنتهية وقرارات الجودة."
+  ],
+  "mistakes": [
+   [
+    [
+     "No bill of materials can be made",
+     "لا يمكن إنشاء قائمة المواد"
+    ],
+    [
+     "Every section of the assembly needs its bar or plate in the store. Choose it under {menu:jakh_steel.menu_sections}.",
+     "يحتاج كل مقطع في التجميعة إلى قضيبه أو لوحه في المخزن. اختره في {menu:jakh_steel.menu_sections}."
+    ]
+   ],
+   [
+    [
+     "A length is wrong",
+     "أحد الأطوال خاطئ"
+    ],
+    [
+     "Assemblies come from the file and are not changed here. Correct the drawing and read a new revision.",
+     "تأتي التجميعات من الملف ولا تُغيَّر هنا. صحّح المخطط واقرأ مراجعة جديدة."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Assembly mark",
+     "علامة التجميعة"
+    ],
+    [
+     "The number that the drawing gives to one kind of finished piece, such as B1. Four pieces with the mark B1 are all the same.",
+     "الرقم الذي يعطيه المخطط لنوع واحد من القطع المنتهية، مثل B1. أربع قطع بالعلامة B1 متماثلة كلها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "steel-piece-register",
+  "menu": "jakh_steel.menu_pieces",
+  "article": "steel-pieces",
+  "person": "quality_hse",
+  "related": [
+   "steel-scan",
+   "steel-trucks",
+   "steel-progress",
+   "steel-assemblies"
+  ],
+  "purpose": [
+   "One record for each physical piece, from the saw to its place in the building.",
+   "سجل واحد لكل قطعة فعلية، من المنشار إلى مكانها في المبنى."
+  ],
+  "when": [
+   "To print labels, to pass pieces after a check, and to decide about a damaged or changed piece.",
+   "لطباعة الملصقات، ولإجازة القطع بعد الفحص، وللبت في قطعة تالفة أو تغيّر مخططها."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find pieces",
+     "اعثر على القطع"
+    ],
+    "steps": [
+     [
+      "search:",
+      "Type a piece such as B1/3, or choose a filter.",
+      "اكتب قطعة مثل B1/3 أو اختر مرشحًا."
+     ],
+     [
+      "column:stage",
+      "{} is the last step that somebody recorded.",
+      "{} هي آخر خطوة سجلها أحد."
+     ],
+     [
+      "column:problem",
+      "{} says why a piece is on hold.",
+      "يبيّن {} سبب إيقاف القطعة."
+     ],
+     [
+      "row:0",
+      "Press a row to open the piece. Tick several rows to print their labels or to pass them together.",
+      "اضغط سطرًا لفتح القطعة. حدد عدة أسطر لطباعة ملصقاتها أو لإجازتها معًا."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Pass a piece",
+     "أجز قطعة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "B2/3"
+     ],
+     [
+      "stage",
+      "=",
+      "finished"
+     ]
+    ],
+    "steps": [
+     [
+      "button:action_pass",
+      "Press {} when the piece is right. Somebody who worked on it cannot do this.",
+      "اضغط {} عندما تكون القطعة سليمة. من عمل عليها لا يستطيع ذلك."
+     ],
+     [
+      "button:action_back",
+      "Press {} after a wrong scan. The history keeps both steps.",
+      "اضغط {} بعد مسح خاطئ. يحتفظ السجل بالخطوتين."
+     ],
+     [
+      "button:action_print_labels",
+      "Press {} when a label is lost.",
+      "اضغط {} عند فقدان الملصق."
+     ],
+     [
+      "field:step_ids",
+      "Every step is kept with the person and the time.",
+      "تُحفظ كل خطوة مع اسم الشخص والوقت."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look at a damaged piece",
+     "اطّلع على قطعة تالفة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "C1/6"
+     ],
+     [
+      "state",
+      "=",
+      "hold"
+     ]
+    ],
+    "steps": [
+     [
+      "field:problem",
+      "Read what the site reported.",
+      "اقرأ ما أبلغ عنه الموقع."
+     ],
+     [
+      "button:action_return",
+      "Press {} when it comes back for repair. It then passes quality again.",
+      "اضغط {} عند عودتها للإصلاح، ثم تمر بالجودة من جديد."
+     ]
+    ],
+    "tip": [
+     "The office can also press {button:action_keep} or {button:action_drop}. A dropped piece is replaced by a new one.",
+     "يمكن للمكتب أيضًا الضغط على {button:action_keep} أو {button:action_drop}. تحل قطعة جديدة محل القطعة التي أُسقطت."
+    ]
+   }
+  ],
+  "example": [
+   "Beam B2/3 is painted. The quality officer measures it and passes it. The stores can now put it on a truck.",
+   "الكمرة B2/3 مطلية. يقيسها مسؤول الجودة ويجيزها، فيمكن للمخزن الآن وضعها على شاحنة."
+  ],
+  "after": [
+   "Passed pieces can go on a truck loading list.",
+   "يمكن إدراج القطع المجازة في قائمة تحميل شاحنة."
+  ],
+  "mistakes": [
+   [
+    [
+     "Quality passed is refused",
+     "رُفضت إجازة الجودة"
+    ],
+    [
+     "When a batch makes the piece, choose its finished lot first and decide on that lot in the batch.",
+     "عندما تصنع دفعةٌ القطعة، اختر أولًا دفعتها المنتهية واتخذ القرار بشأنها في إذن التصنيع."
+    ]
+   ],
+   [
+    [
+     "A piece cannot move on",
+     "لا يمكن متابعة القطعة"
+    ],
+    [
+     "It is on hold or its drawing changed. The office decides first.",
+     "القطعة موقوفة أو تغيّر مخططها. يقرر المكتب أولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "steel-scan",
+  "menu": "jakh_steel.menu_scan",
+  "article": "steel-pieces",
+  "person": "storekeeper",
+  "related": [
+   "steel-piece-register",
+   "steel-trucks",
+   "workshop-screen"
+  ],
+  "purpose": [
+   "Records a step by scanning the label of a piece: at the machines, at the truck and at the site.",
+   "تسجل الخطوات بمسح ملصق القطعة: عند الآلات وعند الشاحنة وفي الموقع."
+  ],
+  "when": [
+   "Each time a step is finished, a truck is loaded, or a truck arrives at the site.",
+   "كلما انتهت خطوة، أو حُمّلت شاحنة، أو وصلت شاحنة إلى الموقع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Load a truck",
+     "حمّل شاحنة"
+    ],
+    "click": [
+     "css:.jakh-workshop-choices button:first-child"
+    ],
+    "steps": [
+     [
+      "css:.jakh-workshop-choices button.active",
+      "Press what you are doing: {}. The screen shows only what your job includes.",
+      "اضغط ما تقوم به: {}. لا تعرض الشاشة إلا ما يشمله عملك."
+     ],
+     [
+      "css:.jakh-workshop-card select",
+      "Choose the truck loading list here, or scan its label.",
+      "اختر قائمة التحميل هنا أو امسح ملصقها."
+     ],
+     [
+      "css:.jakh-workshop-scan input",
+      "Scan the label of each piece, or type its number, for example B1/3, and press Enter.",
+      "امسح ملصق كل قطعة، أو اكتب رقمها مثل B1/3 واضغط Enter."
+     ]
+    ],
+    "tip": [
+     "A phone with a camera also shows the button Use the camera.",
+     "يعرض الهاتف المزود بكاميرا زرًا لاستخدام الكاميرا أيضًا."
+    ]
+   },
+   {
+    "title": [
+     "Record a step in the workshop",
+     "سجّل خطوة في الورشة"
+    ],
+    "person": "production_operator",
+    "click": [
+     "css:.jakh-workshop-card .jakh-workshop-choices button:first-child"
+    ],
+    "steps": [
+     [
+      "css:.jakh-workshop-card .jakh-workshop-choices button.active",
+      "Press the step that is finished, for example {}.",
+      "اضغط الخطوة المنتهية، مثل {}."
+     ],
+     [
+      "css:.jakh-workshop-scan input",
+      "Then scan every piece that reached it.",
+      "ثم امسح كل قطعة وصلت إليها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The storekeeper of the sample company chooses the truck for Creekside Storage Canopy and scans the beams B1/3 and B2/2 as the crane lifts them.",
+   "يختار أمين المخزن في شركة العينة شاحنة مشروع Creekside Storage Canopy ويمسح الكمرتين B1/3 وB2/2 عند رفعهما بالرافعة."
+  ],
+  "after": [
+   "The piece, its truck and the 3D picture change at once.",
+   "تتغير القطعة وشاحنتها والصورة ثلاثية الأبعاد فورًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "The label is not known",
+     "الملصق غير معروف"
+    ],
+    [
+     "It belongs to something else, or to a piece of an old list. Type the number that is painted on the steel.",
+     "الملصق لشيء آخر أو لقطعة من قائمة قديمة. اكتب الرقم المطلي على الفولاذ."
+    ]
+   ],
+   [
+    [
+     "The piece cannot be loaded",
+     "لا يمكن تحميل القطعة"
+    ],
+    [
+     "Only pieces that passed quality go on a truck, and only as much as the truck may carry.",
+     "لا تُحمَّل إلا القطع التي اجتازت الجودة، وضمن حمولة الشاحنة المسموحة فقط."
+    ]
+   ],
+   [
+    [
+     "A piece arrives damaged",
+     "وصلت قطعة تالفة"
+    ],
+    [
+     "Tick the box for a damaged piece before you scan it, and say what is wrong. The piece is then on hold.",
+     "حدد خانة القطعة التالفة قبل مسحها واكتب ما بها، فتُوقف القطعة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "steel-machine-files",
+  "menu": "jakh_steel.menu_machine_files",
+  "article": "steel-lists",
+  "person": "technical_engineer",
+  "related": [
+   "steel-parts-lists",
+   "workshop-screen",
+   "cutting-plans"
+  ],
+  "purpose": [
+   "Holds the cutting files of the drawing office and says which of them fit the newest parts list.",
+   "تحفظ ملفات القص الواردة من مكتب الرسم وتبيّن أيها يطابق أحدث قائمة قطع."
+  ],
+  "when": [
+   "Before steel is cut on a machine that reads files, and after every new revision.",
+   "قبل قص الفولاذ على آلة تقرأ الملفات، وبعد كل مراجعة جديدة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See which files fit",
+     "اعرف أي الملفات مطابقة"
+    ],
+    "steps": [
+     [
+      "column:problem",
+      "An empty line under {} means that the file fits.",
+      "السطر الفارغ تحت {} يعني أن الملف مطابق."
+     ],
+     [
+      "column:needed",
+      "{} is how many of this part the whole list needs.",
+      "{} هو عدد ما تحتاجه القائمة كلها من هذا الجزء."
+     ],
+     [
+      "column:taken_on",
+      "{} shows that a machine has the file already.",
+      "يبيّن {} أن آلةً أخذت الملف من قبل."
+     ],
+     [
+      "row:0",
+      "Press a row to open the file's record.",
+      "اضغط سطرًا لفتح سجل الملف."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Take a file to the machine",
+     "خذ ملفًا إلى الآلة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "b1"
+     ]
+    ],
+    "steps": [
+     [
+      "button:action_take",
+      "Press {} and save the file for the saw or drilling line.",
+      "اضغط {} واحفظ الملف للمنشار أو خط الثقب."
+     ],
+     [
+      "field:length_mm",
+      "Compare the {} with the drawing if you are in doubt.",
+      "قارن {} بالمخطط عند الشك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The file of purlin t1 says 5,850 mm, but the list says 5,900 mm. The ERP refuses it, so nobody cuts purlins that are too short.",
+   "يذكر ملف المدّادة t1 طول 5,850 مم وتذكر القائمة 5,900 مم. يرفضه النظام، فلا يقص أحد مدّادات أقصر من المطلوب."
+  ],
+  "after": [
+   "Operators also find these files on the workshop screen, beside the drawing of the job.",
+   "يجد العمال هذه الملفات أيضًا على شاشة الورشة بجانب مخطط العمل."
+  ],
+  "mistakes": [
+   [
+    [
+     "The file cannot be downloaded",
+     "لا يمكن تنزيل الملف"
+    ],
+    [
+     "It does not fit the list, or a newer list took its place. Ask the drawing office for a file of the newest drawings.",
+     "الملف لا يطابق القائمة أو حلت محلها قائمة أحدث. اطلب من مكتب الرسم ملفًا من أحدث الرسومات."
+    ]
+   ],
+   [
+    [
+     "A file is missing",
+     "أحد الملفات ناقص"
+    ],
+    [
+     "Files are added on the parts list, on the tab for machine files. See {menu:jakh_steel.menu_lists}.",
+     "تُضاف الملفات في قائمة القطع، في تبويب ملفات الآلات. انظر {menu:jakh_steel.menu_lists}."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "DSTV file (.nc or .nc1)",
+     "ملف DSTV (.nc أو .nc1)"
+    ],
+    [
+     "The form in which most drawing programs write cuts and holes for steel machines.",
+     "الصيغة التي تكتب بها معظم برامج الرسم القصّات والثقوب لآلات الفولاذ."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "steel-trucks",
+  "menu": "jakh_steel.menu_loads",
+  "article": "steel-pieces",
+  "person": "storekeeper",
+  "related": [
+   "steel-scan",
+   "steel-piece-register",
+   "steel-progress"
+  ],
+  "purpose": [
+   "Says which piece left on which truck, and whether it arrived.",
+   "تبيّن أي قطعة غادرت على أي شاحنة وهل وصلت."
+  ],
+  "when": [
+   "When you plan a delivery to the site, load it and receive it.",
+   "عند تخطيط توريد إلى الموقع وتحميله واستلامه."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a truck or plan a new one",
+     "اعثر على شاحنة أو خطط شاحنة جديدة"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} to plan a truck.",
+      "اضغط {} لتخطيط شاحنة."
+     ],
+     [
+      "column:problem_count",
+      "{} pieces wait for a decision of the office.",
+      "القطع تحت {} تنتظر قرار المكتب."
+     ],
+     [
+      "column:state",
+      "{} says whether the truck is planned, loading, on the road or there.",
+      "تبيّن {} هل الشاحنة مخططة أو قيد التحميل أو في الطريق أو وصلت."
+     ],
+     [
+      "row:0",
+      "Press a row to open the list of a truck.",
+      "اضغط سطرًا لفتح قائمة شاحنة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Plan the truck",
+     "خطط الشاحنة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ],
+     [
+      "truck",
+      "=",
+      "DXB 41872"
+     ]
+    ],
+    "steps": [
+     [
+      "field:planned_on",
+      "Choose the day in {}.",
+      "اختر اليوم في {}."
+     ],
+     [
+      "field:limit_kg",
+      "Enter the limit in {}. A piece that is too heavy is then refused.",
+      "أدخل الحد في {}، فتُرفض القطعة التي تتجاوز الحمولة."
+     ],
+     [
+      "button:action_add_ready",
+      "Press {} to fill the truck with passed pieces, oldest first.",
+      "اضغط {} لملء الشاحنة بالقطع المجازة، الأقدم أولًا."
+     ],
+     [
+      "button:action_scan",
+      "Press {} and scan each piece as it goes up.",
+      "اضغط {} وامسح كل قطعة عند رفعها."
+     ]
+    ],
+    "tip": [
+     "Press {button:action_leave} when loading is finished. Pieces that were not scanned stay free for the next truck.",
+     "اضغط {button:action_leave} عند انتهاء التحميل. تبقى القطع التي لم تُمسح متاحة للشاحنة التالية."
+    ]
+   },
+   {
+    "title": [
+     "See what arrived",
+     "اعرف ما وصل"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "arrived"
+     ],
+     [
+      "problem_count",
+      ">",
+      0
+     ]
+    ],
+    "steps": [
+     [
+      "field:arrived_count",
+      "{} counts the pieces that the site scanned.",
+      "يعدّ حقل {} القطع التي مسحها الموقع."
+     ],
+     [
+      "field:problem_count",
+      "{}: these pieces are on hold.",
+      "{}: هذه القطع موقوفة."
+     ],
+     [
+      "field:line_ids",
+      "Each line shows when a piece was loaded and received, and in which state.",
+      "يبيّن كل سطر وقت تحميل القطعة واستلامها وحالتها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Six columns of the sample canopy, 1,664 kg, went on one truck. Five arrived in good order. The sixth had a bent base plate and is on hold.",
+   "غادرت ستة أعمدة من مظلة العينة، وزنها 1,664 كغ، على شاحنة واحدة. وصلت خمسة سليمة، أما السادس فصفيحة قاعدته منحنية وهو موقوف."
+  ],
+  "after": [
+   "The site marks the pieces as erected, and the 3D picture shows them in their last colour.",
+   "يسجل الموقع تركيب القطع، فتظهر في الصورة ثلاثية الأبعاد بلونها الأخير."
+  ],
+  "mistakes": [
+   [
+    [
+     "A piece cannot be added",
+     "لا يمكن إضافة قطعة"
+    ],
+    [
+     "It has not passed quality, belongs to another project or is on another truck.",
+     "لم تجتز الجودة أو تخص مشروعًا آخر أو هي على شاحنة أخرى."
+    ]
+   ],
+   [
+    [
+     "The stock did not change",
+     "لم يتغير المخزون"
+    ],
+    [
+     "A loading list moves no stock. Issue the finished units to the site from the batch as well.",
+     "لا تحرّك قائمة التحميل المخزون. أصدر الوحدات المنتهية إلى الموقع من إذن التصنيع أيضًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "steel-progress",
+  "menu": "jakh_steel.menu_model",
+  "article": "steel-pieces",
+  "person": "project_manager",
+  "related": [
+   "steel-piece-register",
+   "steel-trucks",
+   "steel-parts-lists"
+  ],
+  "purpose": [
+   "Shows the steel of a project in 3D, each piece in the colour of its stage.",
+   "تعرض فولاذ المشروع بثلاثة أبعاد، وكل قطعة بلون مرحلتها."
+  ],
+  "when": [
+   "To see at a glance what is made, delivered and erected, and to show it to the client.",
+   "لترى بنظرة واحدة ما صُنع وسُلّم ورُكّب، ولتعرضه على العميل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the picture",
+     "اقرأ الصورة"
+    ],
+    "height": 1000,
+    "steps": [
+     [
+      "css:.jakh-steel-model header label:first-of-type select",
+      "Choose the project here.",
+      "اختر المشروع هنا."
+     ],
+     [
+      "css:.jakh-steel-view canvas",
+      "Drag to turn the structure. Press a piece to see its number, weight and stage.",
+      "اسحب لتدوير الهيكل. اضغط قطعة لترى رقمها ووزنها ومرحلتها."
+     ],
+     [
+      "css:.jakh-steel-tools button:first-child",
+      "Press {} to bring the whole structure back into view.",
+      "اضغط {} لإظهار الهيكل كله من جديد."
+     ],
+     [
+      "css:.jakh-steel-legend tbody tr:first-child label",
+      "Each colour is a stage. Clear the tick to hide its pieces.",
+      "كل لون مرحلة. أزل العلامة لإخفاء قطعها."
+     ],
+     [
+      "css:.jakh-steel-legend tbody button",
+      "Press a number to open the list of those pieces.",
+      "اضغط رقمًا لفتح قائمة تلك القطع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample canopy four columns are erected, three beams are on the road and two purlins are still to be made. The picture shows each group in its own colour.",
+   "في مظلة العينة أربعة أعمدة مركّبة وثلاث كمرات في الطريق ومدّادتان لم تُصنعا بعد. تعرض الصورة كل مجموعة بلونها."
+  ],
+  "after": [
+   "Nothing changes here. The colours follow what people scan.",
+   "لا يتغير شيء من هنا. تتبع الألوان ما يمسحه الأشخاص."
+  ],
+  "mistakes": [
+   [
+    [
+     "The project is not in the list",
+     "المشروع غير موجود في القائمة"
+    ],
+    [
+     "Its parts list has no 3D model or is not in the workshop yet. An IFC file brings both.",
+     "لا تحتوي قائمة قطعه على نموذج ثلاثي الأبعاد أو لم تصل إلى الورشة بعد. يجلب ملف IFC الاثنين معًا."
+    ]
+   ],
+   [
+    [
+     "Holes and bevels are missing",
+     "الثقوب والشطفات غير ظاهرة"
+    ],
+    [
+     "The shapes are for following progress. Make steel from the approved drawing only.",
+     "الأشكال لمتابعة التقدم فقط. اصنع الفولاذ من المخطط المعتمد وحده."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mill-certificates",
+  "menu": "jakh_steel.menu_certificates",
+  "article": "steel-certificates",
+  "person": "quality_hse",
+  "related": [
+   "steel-sections",
+   "releases",
+   "lot-numbers"
+  ],
+  "purpose": [
+   "Keeps the steel maker's test record of every heat with the lots of steel it covers.",
+   "تحفظ سجل اختبار صانع الفولاذ لكل صبة مع دفعات الفولاذ التي تغطيها."
+  ],
+  "when": [
+   "When steel arrives with its certificate, and when the client asks for the papers of a finished piece.",
+   "عند وصول الفولاذ مع شهادته، وعندما يطلب العميل أوراق قطعة منتهية."
+  ],
+  "setup": [
+   [
+    "On each steel material whose papers the client asks for, switch on the mark that it needs a mill certificate. See {menu:stock.menu_product_variant_config_stock}.",
+    "في كل مادة فولاذ يطلب العميل أوراقها فعّل علامة الحاجة إلى شهادة مصنع. انظر {menu:stock.menu_product_variant_config_stock}."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a certificate",
+     "اعثر على شهادة"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} to add a certificate.",
+      "اضغط {} لإضافة شهادة."
+     ],
+     [
+      "search:",
+      "Type a certificate or heat number.",
+      "اكتب رقم شهادة أو رقم صبة."
+     ],
+     [
+      "column:state",
+      "{} shows what quality still has to check.",
+      "تبيّن {} ما على الجودة فحصه بعد."
+     ],
+     [
+      "row:0",
+      "Press a row to open the certificate.",
+      "اضغط سطرًا لفتح الشهادة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Check a certificate",
+     "افحص شهادة"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "MC-24140"
+     ]
+    ],
+    "steps": [
+     [
+      "field:heats",
+      "Compare the {} with the stamp on the steel.",
+      "قارن {} بالختم على الفولاذ."
+     ],
+     [
+      "field:lot_ids",
+      "See which lots in the store it covers.",
+      "اطّلع على الدفعات التي تغطيها في المخزن."
+     ],
+     [
+      "button:action_find_lots",
+      "Press {} when a lot is missing.",
+      "اضغط {} عند نقص دفعة."
+     ],
+     [
+      "button:action_accept",
+      "Press {} when grade and results are right.",
+      "اضغط {} عندما تكون الرتبة والنتائج صحيحة."
+     ],
+     [
+      "button:action_refuse",
+      "Press {} when they are not.",
+      "اضغط {} عندما لا تكون كذلك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Certificate MC-24118 covers the heat of the columns and the heat of the plates. When the client asks for the papers of column C1/1, the batch gives them in one PDF.",
+   "تغطي الشهادة MC-24118 صبة الأعمدة وصبة الصفائح. عندما يطلب العميل أوراق العمود C1/1 يعطيها إذن التصنيع في ملف PDF واحد."
+  ],
+  "after": [
+   "On the fabrication release, one button makes a PDF with the list of heats and every certificate.",
+   "في إذن التصنيع زر واحد ينشئ ملف PDF فيه قائمة الصبات وكل الشهادات."
+  ],
+  "mistakes": [
+   [
+    [
+     "Quality cannot pass a finished lot",
+     "لا تستطيع الجودة إجازة دفعة منتهية"
+    ],
+    [
+     "One of its heats has no accepted certificate. The message names the heat.",
+     "إحدى صباتها بلا شهادة مقبولة. تذكر الرسالة رقم الصبة."
+    ]
+   ],
+   [
+    [
+     "No lot is found",
+     "لم يُعثر على دفعة"
+    ],
+    [
+     "The product must be marked as needing a certificate, and the lot number must be the heat number.",
+     "يجب أن يكون المنتج محددًا بأنه يحتاج إلى شهادة، وأن يكون رقم الدفعة هو رقم الصبة."
+    ]
+   ],
+   [
+    [
+     "The file is refused",
+     "رُفض الملف"
+    ],
+    [
+     "It is damaged or has a password. Ask the supplier for a plain PDF, or take a photo.",
+     "الملف تالف أو محمي بكلمة مرور. اطلب من المورد ملف PDF عاديًا أو التقط صورة."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Heat",
+     "الصبة"
+    ],
+    [
+     "Steel that was melted together. Its number is stamped on the bars and plates.",
+     "فولاذ صُهر معًا. يُختم رقمها على القضبان والألواح."
+    ]
+   ],
+   [
+    [
+     "Type 3.1",
+     "النوع 3.1"
+    ],
+    [
+     "A certificate with test results, signed by the maker's own inspector (EN 10204).",
+     "شهادة بنتائج الاختبار يوقعها مفتش المصنع نفسه (EN 10204)."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "steel-sections",
+  "menu": "jakh_steel.menu_sections",
+  "article": "steel-lists",
+  "person": "technical_engineer",
+  "related": [
+   "steel-parts-lists",
+   "cutting-plans",
+   "mill-certificates"
+  ],
+  "purpose": [
+   "The sections your company uses, their weight and the bar or plate in the store that each is cut from.",
+   "المقاطع التي تستخدمها شركتك وأوزانها والقضيب أو اللوح الذي يُقص منه كل مقطع."
+  ],
+  "when": [
+   "Before the first cutting plan of a new section, and when a list names a section without a weight.",
+   "قبل أول خطة قص لمقطع جديد، وعندما تذكر قائمةٌ مقطعًا بلا وزن."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Tie a section to the store",
+     "اربط المقطع بالمخزن"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} to add a section.",
+      "اضغط {} لإضافة مقطع."
+     ],
+     [
+      "column:name",
+      "Write the {} as the drawings do, such as IPE300 or PL12*200.",
+      "اكتب {} كما في الرسومات، مثل IPE300 أو PL12*200."
+     ],
+     [
+      "column:metre_weight",
+      "{} is worked out from the size. Compare it with your supplier's table.",
+      "يُحسب {} من المقاس. قارنه بجدول المورد."
+     ],
+     [
+      "column:product_id",
+      "Choose the {} that it is cut from.",
+      "اختر {} التي يُقص منها."
+     ],
+     [
+      "column:stock_length_mm",
+      "Enter the {} that you buy.",
+      "أدخل {} الذي تشتريه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "IPE300 weighs 42.2 kg for one metre and is cut from bars of 12 m. Two bars give the four main beams of the sample canopy.",
+   "يزن IPE300 مقدار 42.2 كغ للمتر ويُقص من قضبان طولها 12 م. يكفي قضيبان للكمرات الرئيسية الأربع في مظلة العينة."
+  ],
+  "after": [
+   "Parts lists, cutting plans, bills of materials and tender prices all use these weights.",
+   "تستخدم قوائم القطع وخطط القص وقوائم المواد وأسعار المناقصات هذه الأوزان."
+  ],
+  "mistakes": [
+   [
+    [
+     "The weight is 0",
+     "الوزن 0"
+    ],
+    [
+     "The ERP does not know this section. Enter its weight for one metre yourself.",
+     "لا يعرف النظام هذا المقطع. أدخل وزن المتر منه بنفسك."
+    ]
+   ],
+   [
+    [
+     "Make cutting plans leaves a section out",
+     "خطط القص لا تشمل أحد المقاطع"
+    ],
+    [
+     "No stock material is chosen for it. Choose one and press the button again.",
+     "لم تُختر له مادة مخزون. اختر واحدة واضغط الزر مرة أخرى."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "steel-takeoffs",
+  "menu": "jakh_steel.menu_takeoffs",
+  "article": "steel-estimating",
+  "person": "tendering_manager",
+  "related": [
+   "steel-prices",
+   "boq-estimates",
+   "steel-sections"
+  ],
+  "purpose": [
+   "Prices the steel of one BOQ line from its sections, lengths and quantities.",
+   "تسعّر فولاذ بند واحد من جدول الكميات من مقاطعه وأطواله وكمياته."
+  ],
+  "when": [
+   "When you price a tender that contains structural steel.",
+   "عند تسعير مناقصة فيها فولاذ إنشائي."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a takeoff or start a new one",
+     "اعثر على حصر أو ابدأ حصرًا جديدًا"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} to price the steel of a BOQ line.",
+      "اضغط {} لتسعير فولاذ أحد البنود."
+     ],
+     [
+      "column:weight",
+      "{} is the whole weight, small parts included.",
+      "{} هو الوزن الكلي مع القطع الصغيرة."
+     ],
+     [
+      "column:tonne_cost",
+      "Compare {} with other tenders.",
+      "قارن {} بمناقصات أخرى."
+     ],
+     [
+      "row:0",
+      "Press a row to open the takeoff.",
+      "اضغط سطرًا لفتح الحصر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "From the file to the price",
+     "من الملف إلى السعر"
+    ],
+    "domain": [
+     [
+      "source_name",
+      "=",
+      "four-canopies.csv"
+     ]
+    ],
+    "steps": [
+     [
+      "field:line_id",
+      "Choose the {} that this steel belongs to.",
+      "اختر {} الذي يخصه هذا الفولاذ."
+     ],
+     [
+      "field:source",
+      "Choose a {} and press {button:action_read_file}, or type the rows yourself.",
+      "اختر {} واضغط {button:action_read_file}، أو اكتب الأسطر بنفسك."
+     ],
+     [
+      "field:allowance_percent",
+      "Add a share for {} when the rows hold only the main members.",
+      "أضف نسبة {} عندما تحتوي الأسطر على العناصر الرئيسية فقط."
+     ],
+     [
+      "field:cost",
+      "Check the {} and the cost of one tonne.",
+      "راجع {} وتكلفة الطن الواحد."
+     ],
+     [
+      "button:action_price",
+      "Press {}. The study then calculates with it.",
+      "اضغط {}، فتحسب الدراسة على أساسها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company prices four canopies like the one it builds now: 15.9 tonnes with 4 % for small parts, AED 108,264 in all.",
+   "تسعّر شركة العينة أربع مظلات مثل التي تبنيها الآن: 15.9 طنًا مع 4 % للقطع الصغيرة، بمجموع 108,264 درهمًا."
+  ],
+  "after": [
+   "The cost stands in the BOQ line as material, hours, paint, transport and erection. Resources that you typed there by hand stay.",
+   "تظهر التكلفة في بند جدول الكميات موزعة على المواد والساعات والطلاء والنقل والتركيب. وتبقى الموارد التي كتبتها هناك بيدك."
+  ],
+  "mistakes": [
+   [
+    [
+     "A section has no price or weight",
+     "مقطع بلا سعر أو وزن"
+    ],
+    [
+     "The red line names it. Add a price under {menu:jakh_steel.menu_prices}, or type the weight of one piece in its row.",
+     "يذكره السطر الأحمر. أضف سعرًا في {menu:jakh_steel.menu_prices} أو اكتب وزن القطعة في سطرها."
+    ]
+   ],
+   [
+    [
+     "The takeoff cannot be changed",
+     "لا يمكن تغيير الحصر"
+    ],
+    [
+     "The tender study was submitted. Make a new version of the study.",
+     "قُدّمت دراسة المناقصة. أنشئ نسخة جديدة منها."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Takeoff",
+     "الحصر"
+    ],
+    [
+     "The list of all steel in a drawing, with quantities and weight, made to work out a price.",
+     "قائمة بكل الفولاذ في المخطط بكمياته وأوزانه، تُعد لحساب السعر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "steel-prices",
+  "menu": "jakh_steel.menu_prices",
+  "article": "steel-estimating",
+  "person": "tendering_manager",
+  "related": [
+   "steel-takeoffs",
+   "boq-estimates"
+  ],
+  "purpose": [
+   "Your company's own prices for steel work: material, waste, hours, paint, transport and erection.",
+   "أسعار شركتك لأعمال الفولاذ: المادة والهدر والساعات والطلاء والنقل والتركيب."
+  ],
+  "when": [
+   "Before the first steel tender, and whenever the steel price changes.",
+   "قبل أول مناقصة فولاذ، وكلما تغيّر سعر الفولاذ."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the prices",
+     "اقرأ الأسعار"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {} to add a price.",
+      "اضغط {} لإضافة سعر."
+     ],
+     [
+      "column:profile",
+      "{} says which steel it is for. An empty field means every section.",
+      "تبيّن {} لأي فولاذ هذا السعر. الحقل الفارغ يعني كل المقاطع."
+     ],
+     [
+      "column:steel_price",
+      "Keep {} up to date.",
+      "حدّث {} باستمرار."
+     ],
+     [
+      "row:0",
+      "Press a row to open a price.",
+      "اضغط سطرًا لفتح سعر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Enter a price",
+     "أدخل سعرًا"
+    ],
+    "domain": [
+     [
+      "profile",
+      "=",
+      "SHS"
+     ]
+    ],
+    "steps": [
+     [
+      "field:profile",
+      "Enter in {} one section, a family such as SHS, or nothing.",
+      "أدخل في {} مقطعًا واحدًا أو عائلة مثل SHS، أو اتركه فارغًا."
+     ],
+     [
+      "field:steel_price",
+      "Enter your price in {}.",
+      "أدخل سعركم في {}."
+     ],
+     [
+      "field:waste_percent",
+      "Add the {} of your cutting.",
+      "أضف نسبة {} في القص لديكم."
+     ],
+     [
+      "field:hours",
+      "Enter the {}, from your own past jobs.",
+      "أدخل {} من أعمالكم السابقة."
+     ],
+     [
+      "field:erection_price",
+      "Enter the last cost: {}.",
+      "أدخل آخر تكلفة: {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one price for beams and columns, one for hollow sections and one for plates. All three are example prices.",
+   "لدى شركة العينة سعر للكمرات والأعمدة وسعر للمقاطع المجوفة وسعر للصفائح. والأسعار الثلاثة أمثلة فقط."
+  ],
+  "after": [
+   "New takeoffs use the price at once.",
+   "تستخدم عمليات الحصر الجديدة السعر فورًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "The wrong price is used",
+     "استُخدم سعر غير مناسب"
+    ],
+    [
+     "The closest price wins: one section before its family, and a family before every section.",
+     "يُستخدم السعر الأقرب: المقطع قبل عائلته، والعائلة قبل سعر كل المقاطع."
+    ]
+   ],
+   [
+    [
+     "An old tender did not change",
+     "لم تتغير مناقصة قديمة"
+    ],
+    [
+     "A new price counts when you press the button on the takeoff again.",
+     "يُحسب السعر الجديد عند الضغط على زر الحصر مرة أخرى."
+    ]
+   ]
+  ]
+ }
+]

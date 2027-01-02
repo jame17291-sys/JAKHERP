@@ -54,7 +54,8 @@ def tasks():
 
 
 def articles():
-    rows = load(ROOT / 'addons/jakh_core/data/documentation/handbook.json')['articles'] + load(ROOT / 'addons/jakh_manufacturing/guide.json')
+    rows = load(ROOT / 'addons/jakh_core/data/documentation/handbook.json')['articles'] + [
+        row for module in ('jakh_manufacturing', 'jakh_steel') for row in load(ROOT / 'addons' / module / 'guide.json')]
     return {row['key'] for row in rows}
 
 

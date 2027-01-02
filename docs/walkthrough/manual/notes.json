@@ -6875,6 +6875,14 @@
 "Approves the batch and opens its manufacturing order. Another person than the one who submitted.",
 "يعتمد الدفعة ويفتح أمر تصنيعها. ويجب أن يكون غير من أرسلها."
 ],
+"jakh.fabrication.release.action_certificate_pack": [
+"Makes one PDF for the client: the list of heats and lots, then every certificate.",
+"ينشئ ملف PDF واحدًا للعميل: قائمة الصبات والدفعات ثم كل الشهادات."
+],
+"jakh.fabrication.release.action_certificates": [
+"Opens the mill certificates of the steel in this batch.",
+"يفتح شهادات المصنع للفولاذ في هذه الدفعة."
+],
 "jakh.fabrication.release.action_check": [
 "Confirms that the exact component lots were inspected. Work can start after this.",
 "يؤكد فحص دفعات المكونات نفسها، وبعده يمكن بدء العمل."
@@ -7030,6 +7038,10 @@
 "jakh.fabrication.release.cast_at": [
 "When the units were cast.",
 "وقت صب الوحدات."
+],
+"jakh.fabrication.release.certificate_missing": [
+"Heats in this batch that need a mill certificate and have none that is accepted. Quality cannot pass their lots.",
+"صبات في هذه الدفعة تحتاج إلى شهادة مصنع ولا توجد لها شهادة مقبولة. لا تستطيع الجودة إجازة دفعاتها."
 ],
 "jakh.fabrication.release.change_reason": [
 "Why the drawing or recipe must change after approval.",
@@ -12494,6 +12506,482 @@
 "jakh.site.resource.source_reference": [
 "Your own number for it.",
 "رقمك الخاص لها."
+],
+"jakh.steel.certificate.action_accept": [
+"Quality confirms it. Lots made from this steel can then be passed.",
+"تؤكدها الجودة، فيمكن إجازة الدفعات المصنوعة من هذا الفولاذ."
+],
+"jakh.steel.certificate.action_find_lots": [
+"Ties the lots whose number is one of the heat numbers.",
+"يربط الدفعات التي يطابق رقمها أحد أرقام الصبات."
+],
+"jakh.steel.certificate.action_reopen": [
+"Takes the decision back, so that the certificate can be corrected.",
+"يتراجع عن القرار حتى يمكن تصحيح الشهادة."
+],
+"jakh.steel.certificate.checked_on": [
+"When quality accepted or refused it.",
+"وقت قبول الجودة لها أو رفضها."
+],
+"jakh.steel.certificate.file": [
+"The certificate itself. A clear photo is enough.",
+"الشهادة نفسها. تكفي صورة واضحة."
+],
+"jakh.steel.certificate.grade": [
+"The steel grade that the certificate proves.",
+"رتبة الفولاذ التي تثبتها الشهادة."
+],
+"jakh.steel.certificate.issued_on": [
+"The date on the certificate.",
+"التاريخ المذكور على الشهادة."
+],
+"jakh.steel.certificate.kind": [
+"Who signed the certificate, by EN 10204.",
+"من وقّع الشهادة وفق EN 10204."
+],
+"jakh.steel.certificate.lot_ids": [
+"The lots of steel in your store that this certificate covers.",
+"دفعات الفولاذ في مخزنكم التي تغطيها هذه الشهادة."
+],
+"jakh.steel.certificate.mill": [
+"The company that made the steel, as the certificate names it.",
+"الشركة التي صنعت الفولاذ كما تذكرها الشهادة."
+],
+"jakh.steel.certificate.remark": [
+"Anything that quality wants to keep with it.",
+"ما تريد الجودة حفظه معها."
+],
+"jakh.steel.certificate.supplier_id": [
+"Who sold the steel to you.",
+"من باعكم الفولاذ."
+],
+"jakh.steel.list.action_add_machine_files": [
+"Reads the cutting files and compares each with its part.",
+"يقرأ ملفات القص ويقارن كلًا منها بجزئه."
+],
+"jakh.steel.list.action_changed": [
+"Opens the pieces whose drawing changed after work had begun.",
+"يفتح القطع التي تغيّر مخططها بعد بدء العمل."
+],
+"jakh.steel.list.action_cutting_plans": [
+"Makes one cutting plan for each section that has a stock material.",
+"ينشئ خطة قص لكل مقطع له مادة مخزون."
+],
+"jakh.steel.list.action_issue": [
+"A second person checks the list and gives it to the workshop. Each piece then gets its own record.",
+"يراجع شخص ثانٍ القائمة ويسلّمها إلى الورشة، فيصبح لكل قطعة سجلها."
+],
+"jakh.steel.list.action_new_revision": [
+"Starts a list that takes the place of this one. Unchanged pieces keep their progress.",
+"يبدأ قائمة تحل محل هذه. تحتفظ القطع التي لم تتغير بتقدمها."
+],
+"jakh.steel.list.action_read_file": [
+"Fills the list from the file. What was read before is replaced.",
+"يملأ القائمة من الملف ويستبدل ما قُرئ من قبل."
+],
+"jakh.steel.list.action_read_model": [
+"Adds the 3D picture from a separate model file. The list itself stays.",
+"يضيف الصورة ثلاثية الأبعاد من ملف نموذج منفصل. وتبقى القائمة كما هي."
+],
+"jakh.steel.list.action_scan": [
+"Opens the screen that records steps by scanning labels.",
+"يفتح شاشة تسجيل الخطوات بمسح الملصقات."
+],
+"jakh.steel.list.action_take_files": [
+"Downloads every machine file that fits the list.",
+"ينزّل كل ملفات الآلات المطابقة للقائمة."
+],
+"jakh.steel.list.assembly_count": [
+"How many finished pieces go to the site.",
+"عدد القطع المنتهية التي تذهب إلى الموقع."
+],
+"jakh.steel.list.changed_count": [
+"Pieces whose drawing changed after work had begun. The office uses or drops each one.",
+"قطع تغيّر مخططها بعد بدء العمل. يقرر المكتب استخدام كل منها أو إسقاطها."
+],
+"jakh.steel.list.file_count": [
+"How many machine files this list has.",
+"عدد ملفات الآلات في هذه القائمة."
+],
+"jakh.steel.list.issued_by": [
+"Who checked the list and sent it to the workshop.",
+"من راجع القائمة وأرسلها إلى الورشة."
+],
+"jakh.steel.list.issued_on": [
+"When the list went to the workshop.",
+"وقت إرسال القائمة إلى الورشة."
+],
+"jakh.steel.list.machine_upload": [
+"Cutting files of the same export, one at a time or together in a zip.",
+"ملفات القص من التصدير نفسه، واحدًا واحدًا أو معًا في ملف zip."
+],
+"jakh.steel.list.mark_count": [
+"How many different marks the list holds.",
+"عدد العلامات المختلفة في القائمة."
+],
+"jakh.steel.list.mark_ids": [
+"Every kind of piece in the list, with its weight and the batch that makes it.",
+"كل أنواع القطع في القائمة مع وزنها والدفعة التي تصنعها."
+],
+"jakh.steel.list.misfit_count": [
+"Machine files whose length, section or grade differs from the list.",
+"ملفات آلات يختلف طولها أو مقطعها أو رتبتها عن القائمة."
+],
+"jakh.steel.list.notes": [
+"What the ERP noticed while it read the file. Read it before the list goes to the workshop.",
+"ما لاحظه النظام عند قراءة الملف. اقرأه قبل إرسال القائمة إلى الورشة."
+],
+"jakh.steel.list.progress": [
+"The share of the weight that is assembled or further.",
+"حصة الوزن التي جُمّعت أو تجاوزت ذلك."
+],
+"jakh.steel.list.read_by": [
+"Who read the file. This person cannot send the list to the workshop.",
+"من قرأ الملف. لا يستطيع هذا الشخص إرسال القائمة إلى الورشة."
+],
+"jakh.steel.list.revision": [
+"The revision of the drawings, as the drawing office writes it.",
+"مراجعة الرسومات كما يكتبها مكتب الرسم."
+],
+"jakh.steel.list.source": [
+"The export of the drawing program: IFC, Excel or CSV.",
+"الملف المُصدَّر من برنامج الرسم: IFC أو Excel أو CSV."
+],
+"jakh.steel.list.title": [
+"Which part of the structure this list holds.",
+"أي جزء من الهيكل تشمله هذه القائمة."
+],
+"jakh.steel.list.total_surface": [
+"The surface of all pieces, for paint or galvanising.",
+"المساحة السطحية لكل القطع، للطلاء أو الجلفنة."
+],
+"jakh.steel.list.total_weight": [
+"The weight of all pieces together.",
+"وزن كل القطع معًا."
+],
+"jakh.steel.list.unweighed": [
+"Parts whose section has no weight yet. The list waits until each has one.",
+"أجزاء لا وزن لمقطعها بعد. تنتظر القائمة حتى يصبح لكل منها وزن."
+],
+"jakh.steel.list.without_file": [
+"Parts that no machine file was added for.",
+"أجزاء لم يُضف لها ملف آلة."
+],
+"jakh.steel.load.action_add_ready": [
+"Adds passed pieces of the project, oldest first, as far as the truck can carry them.",
+"يضيف قطع المشروع المجازة، الأقدم أولًا، ضمن حمولة الشاحنة."
+],
+"jakh.steel.load.action_leave": [
+"Closes loading. Pieces that were not scanned are free for the next truck.",
+"ينهي التحميل. تصبح القطع التي لم تُمسح متاحة للشاحنة التالية."
+],
+"jakh.steel.load.action_scan": [
+"Opens the scan screen with this truck chosen.",
+"يفتح شاشة المسح مع اختيار هذه الشاحنة."
+],
+"jakh.steel.load.arrived_count": [
+"How many pieces the site scanned.",
+"عدد القطع التي مسحها الموقع."
+],
+"jakh.steel.load.arrived_on": [
+"When the site finished receiving the truck.",
+"وقت انتهاء الموقع من استلام الشاحنة."
+],
+"jakh.steel.load.driver": [
+"Who drives the truck.",
+"من يقود الشاحنة."
+],
+"jakh.steel.load.jakh_steel.print_load": [
+"Prints the list with a code to scan, for the driver and the site.",
+"يطبع القائمة مع رمز للمسح، للسائق وللموقع."
+],
+"jakh.steel.load.left_on": [
+"When the truck left the workshop.",
+"وقت مغادرة الشاحنة للورشة."
+],
+"jakh.steel.load.line_ids": [
+"The pieces of this truck, when each was loaded and received, and in which state.",
+"قطع هذه الشاحنة ووقت تحميل كل منها واستلامها وحالتها."
+],
+"jakh.steel.load.loaded_count": [
+"How many pieces were scanned onto the truck.",
+"عدد القطع التي مُسحت عند التحميل."
+],
+"jakh.steel.load.loaded_kg": [
+"The weight that was scanned onto the truck.",
+"الوزن الذي مُسح عند التحميل."
+],
+"jakh.steel.load.planned_kg": [
+"The weight of every piece on the list.",
+"وزن كل القطع في القائمة."
+],
+"jakh.steel.load.planned_on": [
+"The day on which the truck goes to the site.",
+"يوم ذهاب الشاحنة إلى الموقع."
+],
+"jakh.steel.load.problem_count": [
+"Pieces that did not arrive or arrived damaged. They are on hold.",
+"قطع لم تصل أو وصلت تالفة، وهي موقوفة."
+],
+"jakh.steel.load.truck": [
+"The number plate. The truck cannot leave without it.",
+"رقم لوحة الشاحنة. لا يمكن أن تغادر من دونه."
+],
+"jakh.steel.machine.file.action_take": [
+"Downloads the file and records who took it. A file that does not fit is refused.",
+"ينزّل الملف ويسجل من أخذه. يُرفض الملف غير المطابق."
+],
+"jakh.steel.machine.file.filename": [
+"The name of the file as it came from the drawing office.",
+"اسم الملف كما جاء من مكتب الرسم."
+],
+"jakh.steel.machine.file.grade": [
+"The steel grade named in the file.",
+"رتبة الفولاذ المذكورة في الملف."
+],
+"jakh.steel.machine.file.holes": [
+"How many holes the file drills.",
+"عدد الثقوب التي ينفذها الملف."
+],
+"jakh.steel.machine.file.length_mm": [
+"The length that the machine will cut.",
+"الطول الذي ستقصه الآلة."
+],
+"jakh.steel.machine.file.list_id": [
+"The parts list that the file was compared with.",
+"قائمة القطع التي قورن بها الملف."
+],
+"jakh.steel.machine.file.needed": [
+"How many of this part the whole list needs.",
+"عدد ما تحتاجه القائمة كلها من هذا الجزء."
+],
+"jakh.steel.machine.file.problem": [
+"What differs from the parts list. Empty: the file fits.",
+"ما يختلف عن قائمة القطع. فارغ: الملف مطابق."
+],
+"jakh.steel.machine.file.profile": [
+"The section that the file was written for.",
+"المقطع الذي كُتب الملف له."
+],
+"jakh.steel.machine.file.taken_by": [
+"Who last downloaded the file for a machine.",
+"آخر من نزّل الملف لآلة."
+],
+"jakh.steel.machine.file.taken_on": [
+"When the file was last downloaded.",
+"وقت آخر تنزيل للملف."
+],
+"jakh.steel.mark.action_make_bom": [
+"Creates the product and its bill of materials from the parts and their stock material.",
+"ينشئ المنتج وقائمة مواده من الأجزاء ومواد مخزونها."
+],
+"jakh.steel.mark.list_id": [
+"The parts list that this assembly came with.",
+"قائمة القطع التي جاءت معها هذه التجميعة."
+],
+"jakh.steel.mark.part_ids": [
+"The sections and plates that one piece is made of.",
+"المقاطع والصفائح التي تتكون منها القطعة الواحدة."
+],
+"jakh.steel.mark.phase": [
+"The part of the erection that it belongs to.",
+"مرحلة التركيب التي تنتمي إليها."
+],
+"jakh.steel.mark.piece_ids": [
+"Every physical piece of this kind and how far it is.",
+"كل القطع الفعلية من هذا النوع وما وصلت إليه."
+],
+"jakh.steel.mark.surface": [
+"The surface of one piece, for paint or galvanising.",
+"المساحة السطحية لقطعة واحدة، للطلاء أو الجلفنة."
+],
+"jakh.steel.mark.title": [
+"What the piece is, such as a column or a beam.",
+"ما هي القطعة، مثل عمود أو كمرة."
+],
+"jakh.steel.mark.weight": [
+"The weight of one finished piece with all its parts.",
+"وزن قطعة منتهية واحدة بكل أجزائها."
+],
+"jakh.steel.piece.action_back": [
+"Takes the last step back after a wrong scan. The history keeps both.",
+"يتراجع عن آخر خطوة بعد مسح خاطئ. ويحتفظ السجل بالاثنتين."
+],
+"jakh.steel.piece.action_cut": [
+"Records that all parts of the piece are cut.",
+"يسجل أن كل أجزاء القطعة قُصّت."
+],
+"jakh.steel.piece.action_drop": [
+"The piece is not used. A new one is made when the list needs it.",
+"لا تُستخدم القطعة. تُصنع قطعة جديدة إذا احتاجتها القائمة."
+],
+"jakh.steel.piece.action_erected": [
+"Records that the piece stands in the building.",
+"يسجل أن القطعة رُكّبت في المبنى."
+],
+"jakh.steel.piece.action_finished": [
+"Records that the piece is painted or galvanised.",
+"يسجل أن القطعة طُليت أو جُلفنت."
+],
+"jakh.steel.piece.action_keep": [
+"The office uses the piece as it is, or after a repair.",
+"يستخدم المكتب القطعة كما هي أو بعد الإصلاح."
+],
+"jakh.steel.piece.action_made": [
+"Records that the piece is assembled and welded.",
+"يسجل أن القطعة جُمّعت ولُحمت."
+],
+"jakh.steel.piece.action_pass": [
+"Quality passes the piece. It can then go on a truck.",
+"تجيز الجودة القطعة، فيمكن وضعها على شاحنة."
+],
+"jakh.steel.piece.action_print_labels": [
+"Prints the label with the number of the piece and a code to scan.",
+"يطبع الملصق وعليه رقم القطعة ورمز للمسح."
+],
+"jakh.steel.piece.action_return": [
+"The piece came back from a truck or the site for repair.",
+"عادت القطعة من شاحنة أو من الموقع للإصلاح."
+],
+"jakh.steel.piece.list_id": [
+"The parts list that this piece belongs to now.",
+"قائمة القطع التي تنتمي إليها القطعة الآن."
+],
+"jakh.steel.piece.load_line_ids": [
+"The trucks that carried this piece, and how it arrived.",
+"الشاحنات التي نقلت هذه القطعة وكيف وصلت."
+],
+"jakh.steel.piece.mark_id": [
+"The kind of piece, with its parts.",
+"نوع القطعة مع أجزائها."
+],
+"jakh.steel.piece.phase": [
+"The part of the erection that it belongs to.",
+"مرحلة التركيب التي تنتمي إليها."
+],
+"jakh.steel.piece.problem": [
+"Why the piece is on hold: what is damaged, or the truck that it is missing from.",
+"سبب إيقاف القطعة: ما الذي تلف، أو الشاحنة التي فُقدت منها."
+],
+"jakh.steel.piece.stage": [
+"The last step that was recorded for this piece.",
+"آخر خطوة سُجلت لهذه القطعة."
+],
+"jakh.steel.piece.stage_on": [
+"When the last step was recorded.",
+"وقت تسجيل آخر خطوة."
+],
+"jakh.steel.piece.step_ids": [
+"Every step with who recorded it and when.",
+"كل الخطوات مع من سجلها ومتى."
+],
+"jakh.steel.piece.weight": [
+"The weight of this piece. Trucks are planned with it.",
+"وزن هذه القطعة، وعليه تُخطط الشاحنات."
+],
+"jakh.steel.price.erection_price": [
+"Crane and crew to erect one tonne.",
+"الرافعة وفريق التركيب للطن الواحد."
+],
+"jakh.steel.price.hour_cost": [
+"What one hour in the workshop costs you.",
+"ما تكلفكم ساعة عمل في الورشة."
+],
+"jakh.steel.price.hours": [
+"Hours to cut, drill, weld and finish one tonne.",
+"ساعات القص والثقب واللحام والإنهاء للطن الواحد."
+],
+"jakh.steel.price.paint_price": [
+"Paint or galvanising for one square metre.",
+"الطلاء أو الجلفنة للمتر المربع الواحد."
+],
+"jakh.steel.price.steel_price": [
+"What you pay for one tonne of this steel.",
+"ما تدفعونه مقابل طن من هذا الفولاذ."
+],
+"jakh.steel.price.transport_price": [
+"Transport to the site for one tonne.",
+"النقل إلى الموقع للطن الواحد."
+],
+"jakh.steel.price.waste_percent": [
+"The share of steel that is lost in cutting.",
+"نسبة الفولاذ التي تُفقد في القص."
+],
+"jakh.steel.price.weight_from": [
+"The lightest section, for one metre, that this price is for.",
+"أخف مقطع للمتر الواحد يشمله هذا السعر."
+],
+"jakh.steel.section.kind": [
+"Whether it is cut from bars or from plates.",
+"هل يُقص من القضبان أم من الألواح."
+],
+"jakh.steel.section.metre_surface": [
+"The surface of one metre, for paint or galvanising.",
+"المساحة السطحية للمتر الواحد، للطلاء أو الجلفنة."
+],
+"jakh.steel.section.metre_weight": [
+"The weight of one metre, worked out from the size of the section.",
+"وزن المتر الواحد محسوبًا من مقاس المقطع."
+],
+"jakh.steel.section.own_surface": [
+"Enter it only when the calculated surface does not suit you.",
+"أدخلها فقط إذا لم تناسبكم المساحة المحسوبة."
+],
+"jakh.steel.section.stock_length_mm": [
+"The length of the bars or plates that you buy. Cutting plans start from it.",
+"طول القضبان أو الألواح التي تشترونها. تبدأ منه خطط القص."
+],
+"jakh.steel.section.stock_width_mm": [
+"The width of the plates that you buy. Only for plates.",
+"عرض الألواح التي تشترونها. للألواح فقط."
+],
+"jakh.steel.takeoff.action_price": [
+"Puts the cost into the BOQ line. What you typed there by hand stays.",
+"يضع التكلفة في البند. ويبقى ما كتبته هناك بيدك."
+],
+"jakh.steel.takeoff.action_read_file": [
+"Fills the rows from the file. Equal parts become one row.",
+"يملأ الأسطر من الملف. تصبح الأجزاء المتماثلة سطرًا واحدًا."
+],
+"jakh.steel.takeoff.cost": [
+"What this steel costs you, before overhead and profit.",
+"ما يكلفكم هذا الفولاذ قبل المصاريف العامة والربح."
+],
+"jakh.steel.takeoff.estimate_id": [
+"The tender study that this steel belongs to.",
+"دراسة المناقصة التي يخصها هذا الفولاذ."
+],
+"jakh.steel.takeoff.hours": [
+"Workshop hours, from the hours for one tonne in your prices.",
+"ساعات الورشة محسوبة من ساعات الطن الواحد في أسعاركم."
+],
+"jakh.steel.takeoff.line_id": [
+"The BOQ line that receives the cost.",
+"البند الذي توضع فيه التكلفة."
+],
+"jakh.steel.takeoff.row_ids": [
+"The steel itself: one row for each section and length.",
+"الفولاذ نفسه: سطر لكل مقطع وطول."
+],
+"jakh.steel.takeoff.source": [
+"A list or model of the tender drawings. Marks are not needed.",
+"قائمة أو نموذج من رسومات المناقصة. لا حاجة إلى علامات."
+],
+"jakh.steel.takeoff.surface": [
+"The whole surface to paint or galvanise.",
+"كامل المساحة المطلوب طلاؤها أو جلفنتها."
+],
+"jakh.steel.takeoff.tonne_cost": [
+"The cost divided by the weight, to compare tenders.",
+"التكلفة مقسومة على الوزن، للمقارنة بين المناقصات."
+],
+"jakh.steel.takeoff.unpriced": [
+"Sections that have no price or no weight yet. They stop the calculation.",
+"مقاطع لا سعر لها أو لا وزن بعد. وهي توقف الحساب."
+],
+"jakh.steel.takeoff.weight": [
+"The whole weight, with the share for small parts.",
+"الوزن الكلي مع نسبة القطع الصغيرة."
 ],
 "jakh.subcontract.amendment.action_approve": [
 "A director or Finance changes the order.",

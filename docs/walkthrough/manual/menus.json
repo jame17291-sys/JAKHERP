@@ -1431,6 +1431,62 @@
   "model": "jakh.estimate"
  },
  {
+  "menu": "jakh_steel.menu_takeoffs",
+  "path": {
+   "en": [
+    "Sales & tenders",
+    "Tender & estimating",
+    "Steel takeoffs"
+   ],
+   "ar": [
+    "المبيعات والمناقصات",
+    "المناقصات والتقدير",
+    "حصر الفولاذ"
+   ]
+  },
+  "who": [
+   "estimator",
+   "commercial_manager",
+   "director",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "action": "jakh_steel.action_takeoffs",
+  "kind": "act_window",
+  "model": "jakh.steel.takeoff"
+ },
+ {
+  "menu": "jakh_steel.menu_prices",
+  "path": {
+   "en": [
+    "Sales & tenders",
+    "Tender & estimating",
+    "Steel prices"
+   ],
+   "ar": [
+    "المبيعات والمناقصات",
+    "المناقصات والتقدير",
+    "أسعار الفولاذ"
+   ]
+  },
+  "who": [
+   "estimator",
+   "commercial_manager",
+   "director",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "action": "jakh_steel.action_prices",
+  "kind": "act_window",
+  "model": "jakh.steel.price"
+ },
+ {
   "menu": "jakh_estimate.menu_estimate_versions",
   "path": {
    "en": [
@@ -4776,6 +4832,266 @@
   "action": "jakh_manufacturing.action_relabels",
   "kind": "act_window",
   "model": "jakh.fabrication.relabel"
+ },
+ {
+  "menu": "jakh_steel.menu_scan",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Steelwork",
+    "Scan steel"
+   ],
+   "ar": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "مسح الفولاذ"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "project_manager",
+   "production_operator"
+  ],
+  "action": "jakh_steel.action_scan",
+  "kind": "client",
+  "model": ""
+ },
+ {
+  "menu": "jakh_steel.menu_lists",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Steelwork",
+    "Parts lists"
+   ],
+   "ar": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "قوائم القطع"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "director",
+   "planner",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "action": "jakh_steel.action_lists",
+  "kind": "act_window",
+  "model": "jakh.steel.list"
+ },
+ {
+  "menu": "jakh_steel.menu_marks",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Steelwork",
+    "Assemblies"
+   ],
+   "ar": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "التجميعات"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "director",
+   "technical_engineer",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "action": "jakh_steel.action_marks",
+  "kind": "act_window",
+  "model": "jakh.steel.mark"
+ },
+ {
+  "menu": "jakh_steel.menu_pieces",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Steelwork",
+    "Pieces"
+   ],
+   "ar": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "القطع"
+   ]
+  },
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "planner",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "action": "jakh_steel.action_pieces",
+  "kind": "act_window",
+  "model": "jakh.steel.piece"
+ },
+ {
+  "menu": "jakh_steel.menu_machine_files",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Steelwork",
+    "Machine files"
+   ],
+   "ar": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "ملفات الآلات"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "director",
+   "technical_engineer",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "action": "jakh_steel.action_machine_files",
+  "kind": "act_window",
+  "model": "jakh.steel.machine.file"
+ },
+ {
+  "menu": "jakh_steel.menu_loads",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Steelwork",
+    "Truck loading lists"
+   ],
+   "ar": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "قوائم تحميل الشاحنات"
+   ]
+  },
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_steel.action_loads",
+  "kind": "act_window",
+  "model": "jakh.steel.load"
+ },
+ {
+  "menu": "jakh_steel.menu_model",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Steelwork",
+    "3D progress"
+   ],
+   "ar": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "التقدم ثلاثي الأبعاد"
+   ]
+  },
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "planner",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "action": "jakh_steel.action_model",
+  "kind": "client",
+  "model": ""
+ },
+ {
+  "menu": "jakh_steel.menu_certificates",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Steelwork",
+    "Mill certificates"
+   ],
+   "ar": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "شهادات المصنع"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "purchase_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_steel.action_certificates",
+  "kind": "act_window",
+  "model": "jakh.steel.certificate"
+ },
+ {
+  "menu": "jakh_steel.menu_sections",
+  "path": {
+   "en": [
+    "Manufacturing",
+    "Steelwork",
+    "Steel sections"
+   ],
+   "ar": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "مقاطع الفولاذ"
+   ]
+  },
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "director",
+   "technical_engineer",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "action": "jakh_steel.action_sections",
+  "kind": "act_window",
+  "model": "jakh.steel.section"
  },
  {
   "menu": "jakh_manufacturing.menu_workshop_checks",
