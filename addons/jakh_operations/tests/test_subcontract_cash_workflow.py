@@ -176,6 +176,17 @@ class TestSubcontractCashWorkflow(TransactionCase):
             second.save().action_create_payments()
         self.assertEqual(self.env['account.payment'].search_count([('partner_id', '=', self.vendor.id)]), 2)
 
+    def test_a_paid_bill_can_show_that_the_bank_has_not_confirmed_it(self):
+        bill = self._plain_bill()
+        self._register(bill).action_create_payments()
+        payment = bill.matched_payment_ids
+        self.assertEqual((bill.payment_state, bill.status_in_payment, bill.jakh_waits_for_bank), ('paid', 'paid', False))
+        self.company.jakh_bill_waits_for_bank = True
+        self.assertEqual(bill.jakh_waits_for_bank, bool(payment.outstanding_account_id) and not payment.is_matched)
+        entries = bill.line_ids.mapped('balance')
+        self.assertEqual(bill.status_in_payment, 'in_payment' if bill.jakh_waits_for_bank else 'paid')
+        self.assertEqual((bill.payment_state, bill.line_ids.mapped('balance')), ('paid', entries), 'only for show')
+
     def test_one_window_pays_several_bills_once(self):
         bills = self._plain_bill(100) | self._plain_bill(250)
         together, alone = self._register(bills, group_payment=True), self._register(bills[1])

@@ -6851,3 +6851,8 @@ msgstr "أُنشئت إدخالات خدمة كمسودات: %s. يراجعها 
 #, python-format
 msgid "Every hold point must have passed first: %(points)s."
 msgstr "يجب أن تجتاز كل نقاط التوقف أولًا: %(points)s."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__can_answer
+msgid "May record and register"
+msgstr "يجوز له التسجيل والتقييد"

@@ -75,6 +75,34 @@ class Payroll(models.Model):
         if not self.env.user.has_group('hr.group_hr_manager'):
             raise AccessError(self.env._(_lt('HR Manager access is required.')))
 
+    def _second_hr_managers(self):
+        """HR Managers of the company who did not prepare this payroll."""
+        self.ensure_one()
+        return self.env.ref('hr.group_hr_manager').sudo().all_user_ids.filtered(
+            lambda user: user.active and not user.share and self.company_id in user.company_ids and user != self.prepared_by_id)
+
+    def _approver(self):
+        """The payroll for the person who may approve it: another HR Manager; or, where the company chose so and has no second
+        HR Manager, a Construction Director, who gets no other right over payroll."""
+        self.ensure_one()
+        if (not self.env.user.has_group('hr.group_hr_manager') and self.env.user.has_group('jakh_core.group_manager')
+                and self.company_id.sudo().jakh_payroll_director):
+            self.check_access('read')
+            if self._second_hr_managers():
+                raise UserError(self.env._(_lt('This company has another HR Manager, who approves the prepared payroll.')))
+            return self.sudo()
+        self._require_hr()
+        return self
+
+    def _tell_directors(self):
+        for payroll in self.sudo():
+            if payroll.company_id.jakh_payroll_director and not payroll._second_hr_managers():
+                directors = self.env.ref('jakh_core.group_manager').sudo().all_user_ids.filtered(
+                    lambda user, payroll=payroll: user.active and not user.share and payroll.company_id in user.company_ids
+                    and user != payroll.prepared_by_id)
+                payroll.message_notify(partner_ids=directors.partner_id.ids, subject=payroll.name,
+                                       body=self.env._(_lt('This payroll waits for your approval: there is no second HR Manager.')))
+
     def _lock(self):
         self.ensure_one()
         self.check_access('write')
@@ -160,6 +188,7 @@ class Payroll(models.Model):
             # HR-06: the payslip's itemised lines, which add up to its totals (payroll_lines).
             slip._jakh_record_lines(line)
         super().write({'state':'review','prepared_by_id':self.env.uid})
+        self._tell_directors()
         if review.notes:
             heading = self.env._(_lt('Prepared with these notes:'))
             self.message_post(body=Markup('<p>%s</p><ul>%s</ul>') % (heading, Markup('').join(
@@ -187,7 +216,7 @@ class Payroll(models.Model):
                 'name': self.env._(_lt('Payroll settings'))}
 
     def action_approve(self):
-        self._require_hr()
+        self = self._approver()  # noqa: PLW0642
         self._lock()
         if self.state != 'review' or self.prepared_by_id == self.env.user:
             raise UserError(self.env._(_lt('Another HR Manager must approve the prepared payroll.')))

@@ -119,3 +119,5 @@ correspondence_approval_scope,Approval correspondence scope,jakh.correspondence.
 correspondence_decision_staff,Record assigned approval decision,jakh.correspondence.decision,base.group_user,crud,
 correspondence_ack_staff,Read accessible acknowledgements,jakh.transmittal.ack,base.group_user,r,
 correspondence_ack_scope,Acknowledgement correspondence scope,jakh.transmittal.ack,,crud,"[('correspondence_id', 'access', 'read')]"
+correspondence_action_owner,The action owner reads the letter and its replies,jakh.project.correspondence,base.group_user,r,"[('company_id.jakh_action_owner_replies', '=', True), '|', ('responsible_id', '=', user.id), ('reply_to_id.responsible_id', '=', user.id)]"
+correspondence_action_owner_reply,The action owner records the reply,jakh.project.correspondence,base.group_user,cu,"[('company_id.jakh_action_owner_replies', '=', True), ('kind', '=', 'reply'), ('reply_to_id.responsible_id', '=', user.id)]"

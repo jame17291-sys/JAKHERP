@@ -816,3 +816,10 @@ sale_invoice_wizard_finance,Finance invoices a confirmed sales order,sale.advanc
 sale_invoice_wizard_ar_clerk,Receivables clerks invoice a confirmed sales order,sale.advance.payment.inv,jakh_core.group_ar_clerk,cru,
 subcontract_certificate_approver,Approvers a rule names read the supplier certificate,jakh.subcontract.payment.certificate,base.group_user,r,"[('jakh_approval_reader_ids', 'in', [user.id])]"
 subcontract_cash_approver,Approvers a rule names read the supplier advance or release,jakh.subcontract.cash.document,base.group_user,r,"[('jakh_approval_reader_ids', 'in', [user.id])]"
+material_requester_read,People who ask for site material read the requests of their projects,jakh.material.request,jakh_core.group_material_requester,cr,
+material_requester_own,People who ask for site material correct their own request,jakh.material.request,jakh_core.group_material_requester,ud,"[('create_uid', '=', user.id), ('state', '=', 'draft')]"
+material_batch_requester_read,People who ask for site material read the lists of their projects,jakh.material.request.batch,jakh_core.group_material_requester,cr,
+material_batch_requester_own,People who ask for site material correct their own list,jakh.material.request.batch,jakh_core.group_material_requester,u,"[('create_uid', '=', user.id)]"
+material_batch_line_requester_read,People who ask for site material read the listed materials,jakh.material.request.batch.line,jakh_core.group_material_requester,r,
+material_batch_line_requester_own,People who ask for site material list the materials,jakh.material.request.batch.line,jakh_core.group_material_requester,cud,"[('batch_id.create_uid', '=', user.id)]"
+supplier_editor,The procurement officer corrects supplier pages,res.partner,jakh_core.group_supplier_editor,u,"[('partner_share', '=', True), ('user_ids', '=', False), '|', ('supplier_rank', '>', 0), ('parent_id.supplier_rank', '>', 0)]"

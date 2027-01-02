@@ -60,7 +60,7 @@
       <field name="description">Records site quantities, supporting documents and measurements. Project, commercial and finance approvals remain with the designated reviewers. JAKH construction cost fields are hidden; native app visibility follows its own rules.</field>
       <field name="scope_default">assigned</field>
       <field name="finance_scope">all</field>
-      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_technical')])]" />
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_technical'), ref('jakh_core.group_material_requester')])]" />
       <field name="readonly_business" eval="False" />
     </record>
     <record id="access_preset_planner" model="jakh.access.preset">
@@ -78,7 +78,7 @@
       <field name="description">Prepares supplier pricing and purchasing, releases approved requisitions to purchase orders and prepares stores execution. Includes native purchase and stock user rights; requisition and finance approvals remain separate.</field>
       <field name="scope_default">assigned</field>
       <field name="finance_scope">all</field>
-      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_procurement')])]" />
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_procurement'), ref('jakh_core.group_supplier_editor')])]" />
       <field name="readonly_business" eval="False" />
     </record>
     <record id="access_preset_storekeeper" model="jakh.access.preset">
@@ -87,7 +87,7 @@
       <field name="description">Handles native stock receipts and transfers and prepares approved project material issues and returns. Does not grant purchasing or demand approval. JAKH construction cost fields are hidden; native stock and product visibility follows its own rules.</field>
       <field name="scope_default">assigned</field>
       <field name="finance_scope">all</field>
-      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_storekeeper')])]" />
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_storekeeper'), ref('jakh_core.group_material_requester')])]" />
       <field name="readonly_business" eval="False" />
     </record>
     <record id="access_preset_accountant" model="jakh.access.preset">
@@ -225,7 +225,7 @@
       <field name="description">Broader native inventory configuration and valuation visibility than Storekeeper. Manages stock operations and approved material issue and return preparation. Does not grant purchasing, direct accounting posting or Settings administration.</field>
       <field name="scope_default">company</field>
       <field name="finance_scope">all</field>
-      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_storekeeper'), ref('stock.group_stock_manager'), ref('jakh_core.group_product_editor')])]"/>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_storekeeper'), ref('jakh_core.group_material_requester'), ref('stock.group_stock_manager'), ref('jakh_core.group_product_editor')])]"/>
       <field name="readonly_business" eval="False"/>
     </record>
   </data>

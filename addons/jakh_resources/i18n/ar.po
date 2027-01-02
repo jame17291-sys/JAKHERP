@@ -21528,3 +21528,15 @@ msgstr "اقبل الطلب أو ارفضه."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__jakh_approval_reader_ids
 msgid "Named approvers"
 msgstr "المعتمدون المسمّون"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll.py:92
+msgid "This company has another HR Manager, who approves the prepared payroll."
+msgstr "لدى هذه الشركة مدير موارد بشرية آخر، وهو من يعتمد الرواتب المعدّة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll.py:104
+msgid "This payroll waits for your approval: there is no second HR Manager."
+msgstr "تنتظر هذه الرواتب اعتمادك: لا يوجد مدير موارد بشرية ثانٍ."

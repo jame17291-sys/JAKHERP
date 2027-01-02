@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="settings_duties" model="ir.ui.view">
+    <field name="name">res.config.settings.jakh.duties</field><field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//block[@id='user_default_rights']" position="after">
+        <block title="Who decides" name="jakh_duties">
+          <setting help="They hold every role. With this on, they approve a step only when it names them, or when nobody else can."><field name="jakh_owner_named_only"/></setting>
+          <setting help="A revision is not submitted to somebody whose role cannot approve drawings."><field name="jakh_reviewer_can_approve"/></setting>
+          <setting help="They read that letter, and record and register the reply to it."><field name="jakh_action_owner_replies"/></setting>
+          <setting help="A director who did not raise it still closes the recall."><field name="jakh_recall_raiser_decides"/></setting>
+          <setting help="They approve the prepared payroll, unless they prepared it themselves."><field name="jakh_payroll_director"/></setting>
+          <setting help="Only what the bill shows; its payment and journal entries stay as they are. Turn it on once bank statements are matched here."><field name="jakh_bill_waits_for_bank"/></setting>
+          <setting string="Second person for stock counts" help="When a count changes the stock value by more than this, somebody other than the person who counted applies it. 0: no limit.">
+            <field name="jakh_duties_currency_id" invisible="1"/><field name="jakh_count_second_person_value"/>
+          </setting>
+        </block>
+      </xpath>
+    </field>
+  </record>
+</odoo>

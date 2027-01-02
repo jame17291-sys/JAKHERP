@@ -1529,3 +1529,10 @@ msgstr "المخطط أو المستند نفسه. يُقفل مع المراج�
 #, python-format
 msgid "%(code)s rev %(revision)s"
 msgstr "%(code)s مراجعة %(revision)s"
+
+#. module: jakh_assurance
+#. odoo-python
+#: code:addons/jakh_assurance/models/documents.py:188
+#, python-format
+msgid "%s cannot approve drawings and documents. Choose a reviewer whose role can."
+msgstr "لا يستطيع %s اعتماد المخططات والمستندات. اختر مراجعًا يسمح دوره بذلك."

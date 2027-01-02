@@ -21,7 +21,7 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from .procurement import require_role
 
 # Who raises site material requests (the same roles that create single-product material requests).
-REQUESTERS = ['group_manager', 'group_project_manager', 'group_procurement']
+REQUESTERS = ['group_manager', 'group_project_manager', 'group_procurement', 'group_material_requester']
 # Products of these site tracking classes are lent to projects, not issued (plan E5).
 LENT_CLASSES = ('returnable', 'serialised')
 

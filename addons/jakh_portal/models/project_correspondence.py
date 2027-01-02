@@ -89,6 +89,18 @@ class ProjectCorrespondence(models.Model):
             else:
                 record.answered = bool(replies)
 
+    can_answer = fields.Boolean(compute='_compute_can_answer', string='May record and register')
+
+    @api.depends_context('uid')
+    @api.depends('responsible_id', 'reply_to_id.responsible_id', 'company_id', 'kind')
+    def _compute_can_answer(self):
+        """Document control and directors; and, where the company chose it, the action owner of the letter for its reply."""
+        control = self.env.user.has_group('jakh_core.group_manager') or self.env.user.has_group('jakh_core.group_document_controller')
+        for record in self:
+            letter = record.reply_to_id if record.kind == 'reply' else record
+            record.can_answer = control or bool(
+                record.company_id.jakh_action_owner_replies and letter.sudo().responsible_id == self.env.user)
+
     @api.model_create_multi
     def create(self, vals_list):
         defaults = self.default_get(list(self._server_fields))
@@ -239,7 +251,8 @@ class ProjectCorrespondence(models.Model):
         # Serialize decisions against the request and share the attachment lock.
         self._lock()
         if self.reply_to_id:
-            self.env['ir.attachment']._jakh_lock_resource(self.reply_to_id)
+            # The action owner reads the letter but does not change it; the lock only makes two replies wait for each other.
+            self.env['ir.attachment']._jakh_lock_resource(self.reply_to_id.sudo() if self.can_answer else self.reply_to_id)
         if self.state != 'draft':
             raise ValidationError(self.env._('Only a draft can be registered.'))
         self._check_approval_ready()

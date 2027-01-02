@@ -56,7 +56,22 @@ class ReportSchedule(models.Model):
         ('plant_utilisation', 'Plant utilisation'), ('prelims_recovery', 'Preliminaries recovery'),
         ('portfolio', 'Executive portfolio')], ondelete={key: 'cascade' for key in CUSTOM_TYPES})
     recipient_preset_ids = fields.Many2many('jakh.access.preset', string='Recipient designations',
-        help='Each active person with a selected access preset receives their own permission-filtered snapshot in the app. No email is sent.')
+        help='Each active person with a selected access preset receives their own permission-filtered snapshot in the app.')
+    send_email = fields.Boolean(string='Also send it by email', help='The owner gets each run at the email address of their account, and '
+        'each recipient gets their own, permission-filtered copy. Off: the report stays in the app.')
+
+    def _send_report(self, delivery, recipient, body='', attachments=False):
+        """Queue one report for one person who may read it. An account without an email address keeps it in the app only."""
+        if not self.sudo().send_email or not recipient.email:
+            return
+        schedule = self.sudo().with_context(lang=recipient.lang or 'en_US')
+        kind = dict(schedule._fields['report_type']._description_selection(schedule.env)).get(schedule.report_type, '')
+        subject = schedule.env._('%(report)s, %(project)s, %(date)s', report=kind, project=schedule.project_id.name, date=delivery.sudo().run_on)
+        intro = Markup('<p>%s</p>') % schedule.env._('This is the report you receive on a schedule from %s.', schedule.company_id.name)
+        schedule.env['mail.mail'].create({
+            'subject': subject, 'body_html': intro + Markup(body or ''), 'email_to': recipient.email_formatted,
+            'email_from': schedule.company_id.email_formatted or schedule.env.user.email_formatted, 'auto_delete': True,
+            'attachment_ids': [(4, attachment.id) for attachment in (attachments or [])]})
 
     def _snapshot(self, as_of=False):
         if self.report_type not in CUSTOM_TYPES:
@@ -65,7 +80,11 @@ class ReportSchedule(models.Model):
         return payload(self.env, self.report_type, self.project_id, fields.Date.to_date(as_of or fields.Date.context_today(self)))
 
     def _run_once(self, scheduled=False, run_on=False, run_key=False):
+        done = self.sudo().delivery_ids.filtered(lambda row: row.state == 'generated')
         delivery = super()._run_once(scheduled=scheduled, run_on=run_on, run_key=run_key)
+        if delivery and delivery.state == 'generated' and delivery.sudo() not in done:
+            report = delivery.sudo().with_context(lang=self.sudo().owner_id.lang or 'en_US')
+            self._send_report(delivery, report.owner_id, report.report_html if self.report_type in CUSTOM_TYPES else '', report.xlsx_attachment_id)
         if not delivery or delivery.state != 'generated' or self.report_type not in CUSTOM_TYPES:
             return delivery
         # Metadata discovery only. Actual report reads below use recipient permissions.
@@ -83,10 +102,12 @@ class ReportSchedule(models.Model):
                         allowed_company_ids=schedule.company_id.ids, lang=recipient.lang or 'en_US').env
                     project = recipient_env['project.project'].browse(schedule.project_id.id)
                     result = payload(recipient_env, schedule.report_type, project, delivery.run_on)
-                    Inbox._store({'delivery_id': delivery.id, 'recipient_id': recipient.id,
+                    copy = Inbox._store({'delivery_id': delivery.id, 'recipient_id': recipient.id,
                         'project_id': project.id, 'company_id': schedule.company_id.id,
                         'report_type': schedule.report_type, 'generated_at': fields.Datetime.now(),
                         'snapshot': json.dumps(result, default=str, ensure_ascii=False)})
+                    if recipient != schedule.owner_id:
+                        self._send_report(delivery, recipient, copy.with_user(recipient).with_context(lang=recipient.lang or 'en_US').report_html)
             except (AccessError, UserError):
                 # A designation alone never grants data rights. Another recipient can still receive theirs.
                 continue

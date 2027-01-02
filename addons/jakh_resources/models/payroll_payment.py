@@ -294,8 +294,8 @@ class PayrollPayment(models.Model):
     def action_approve(self):
         """The second HR manager's approval, with the share check: a company total below the minimum share needs the
         approver's reason (asked in a dialog, never a block); workers below it are listed on the payroll."""
-        self._require_hr()
         self.ensure_one()
+        self = self._approver()  # noqa: PLW0642
         if self.state != 'review' or self.prepared_by_id == self.env.user:
             raise UserError(self.env._(_lt('Another HR Manager must approve the prepared payroll.')))
         exclusions = self._wps_exclusions()

@@ -12,6 +12,10 @@
       <field name="group_ids" eval="[(6, 0, [ref('hr_attendance.group_hr_attendance_user'), ref('hr_timesheet.group_hr_timesheet_approver')])]"/>
       <field name="required_module" eval="False"/>
     </record>
+    <!-- The site engineer books their own hours to their projects. -->
+    <record id="jakh_core.access_preset_site_engineer" model="jakh.access.preset">
+      <field name="group_ids" eval="[(4, ref('hr_timesheet.group_hr_timesheet_user'))]"/>
+    </record>
     <function model="jakh.access.preset" name="_jakh_reset_translations"
               eval="[[ref('jakh_core.access_preset_hr_manager'), ref('jakh_core.access_preset_timekeeper')], 'description']"/>
     <record id="access_preset_plant_manager" model="jakh.access.preset">

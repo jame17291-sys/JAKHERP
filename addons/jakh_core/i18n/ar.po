@@ -8726,3 +8726,149 @@ msgstr "لا شيء"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__reader_ids
 msgid "Named approvers"
 msgstr "المعتمدون المسمّون"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_company__jakh_action_owner_replies
+#: model:ir.model.fields,field_description:jakh_core.field_res_config_settings__jakh_action_owner_replies
+msgid "The action owner of a letter records the reply"
+msgstr "يسجّل مسؤول الإجراء في الخطاب الردَّ عليه"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_res_company__jakh_action_owner_replies
+#: model:ir.model.fields,help:jakh_core.field_res_config_settings__jakh_action_owner_replies
+msgid "The person named as action owner reads that letter and records and registers the reply to it, as document control does."
+msgstr "يقرأ الشخص المسمّى مسؤولًا عن الإجراء ذلك الخطاب، ويسجّل الرد عليه ويقيّده كما يفعل ضبط المستندات."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_company__jakh_bill_waits_for_bank
+#: model:ir.model.fields,field_description:jakh_core.field_res_config_settings__jakh_bill_waits_for_bank
+msgid "A paid bill shows \"In payment\" until the bank confirms it"
+msgstr "تظهر الفاتورة المدفوعة «قيد الدفع» حتى يؤكدها البنك"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_res_company__jakh_bill_waits_for_bank
+#: model:ir.model.fields,help:jakh_core.field_res_config_settings__jakh_bill_waits_for_bank
+msgid "Only what the bill shows: its payment, the journal entries and the amounts stay as they are. Turn it on once bank statements are matched in JAKH ERP, as nothing else confirms a payment."
+msgstr "يتغير ما تعرضه الفاتورة فقط: تبقى دفعتها والقيود المحاسبية والمبالغ كما هي. فعّل هذا الخيار عندما تُطابَق كشوف البنك في JAKH ERP، إذ لا يؤكد الدفعة شيء آخر."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_config_settings__jakh_duties_currency_id
+msgid "Currency of the limits"
+msgstr "عملة الحدود"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_company__jakh_recall_raiser_decides
+#: model:ir.model.fields,field_description:jakh_core.field_res_config_settings__jakh_recall_raiser_decides
+msgid "The inspector who raised a supplier recall also decides its lots"
+msgstr "يبتّ المفتش الذي أصدر استدعاء المورد في دفعاته أيضًا"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_res_company__jakh_recall_raiser_decides
+#: model:ir.model.fields,help:jakh_core.field_res_config_settings__jakh_recall_raiser_decides
+#: model_terms:ir.ui.view,arch_db:jakh_core.settings_duties
+msgid "A director who did not raise it still closes the recall."
+msgstr "ويبقى إغلاق الاستدعاء لمدير لم يصدره."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_company__jakh_count_second_person_value
+#: model:ir.model.fields,field_description:jakh_core.field_res_config_settings__jakh_count_second_person_value
+msgid "Second person for stock counts above"
+msgstr "شخص ثانٍ للجرد فوق"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_res_company__jakh_count_second_person_value
+#: model:ir.model.fields,help:jakh_core.field_res_config_settings__jakh_count_second_person_value
+msgid "When the difference of a count is worth more than this, somebody other than the person who counted applies it. 0: no limit."
+msgstr "إذا زادت قيمة فرق الجرد على هذا المبلغ فيطبّقه شخص غير الذي أجرى الجرد. 0: بلا حد."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_company__jakh_reviewer_can_approve
+#: model:ir.model.fields,field_description:jakh_core.field_res_config_settings__jakh_reviewer_can_approve
+msgid "The reviewer of a drawing must be able to approve it"
+msgstr "يجب أن يكون مراجع المخطط قادرًا على اعتماده"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_res_company__jakh_reviewer_can_approve
+#: model:ir.model.fields,help:jakh_core.field_res_config_settings__jakh_reviewer_can_approve
+msgid "A revision is not submitted to a reviewer whose role cannot approve drawings."
+msgstr "لا تُقدَّم المراجعة إلى مراجع لا يسمح دوره باعتماد المخططات."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_company__jakh_owner_named_only
+#: model:ir.model.fields,field_description:jakh_core.field_res_config_settings__jakh_owner_named_only
+msgid "The platform owner approves only when a rule names them"
+msgstr "لا يعتمد مالك المنصة إلا إذا سمّته القاعدة"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_res_company__jakh_owner_named_only
+#: model:ir.model.fields,help:jakh_core.field_res_config_settings__jakh_owner_named_only
+msgid "The platform owner holds every role, so they count as an approver of every step given to a role. With this on, they approve a step only when it names them, or when nobody else can."
+msgstr "يحمل مالك المنصة كل الأدوار، فيُعدّ معتمدًا لكل خطوة أُسندت إلى دور. عند التفعيل لا يعتمد خطوة إلا إذا سمّته، أو إذا لم يوجد غيره."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_company__jakh_payroll_director
+#: model:ir.model.fields,field_description:jakh_core.field_res_config_settings__jakh_payroll_director
+msgid "A director approves payroll when there is no second HR Manager"
+msgstr "يعتمد مدير الرواتب إذا لم يوجد مدير موارد بشرية ثانٍ"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_res_company__jakh_payroll_director
+#: model:ir.model.fields,help:jakh_core.field_res_config_settings__jakh_payroll_director
+msgid "A Construction Director then approves the prepared payroll. They never approve one they prepared."
+msgstr "عندها يعتمد مدير الإنشاءات الرواتب المعدّة. ولا يعتمد رواتب أعدّها بنفسه."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.settings_duties
+msgid "They hold every role. With this on, they approve a step only when it names them, or when nobody else can."
+msgstr "يحمل كل الأدوار. عند التفعيل لا يعتمد خطوة إلا إذا سمّته، أو إذا لم يوجد غيره."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.settings_duties
+msgid "A revision is not submitted to somebody whose role cannot approve drawings."
+msgstr "لا تُقدَّم المراجعة إلى شخص لا يسمح دوره باعتماد المخططات."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.settings_duties
+msgid "They read that letter, and record and register the reply to it."
+msgstr "يقرأ ذلك الخطاب ويسجّل الرد عليه ويقيّده."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.settings_duties
+msgid "They approve the prepared payroll, unless they prepared it themselves."
+msgstr "يعتمد الرواتب المعدّة، ما لم يكن هو من أعدّها."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.settings_duties
+msgid "Only what the bill shows; its payment and journal entries stay as they are. Turn it on once bank statements are matched here."
+msgstr "يتغير ما تعرضه الفاتورة فقط؛ وتبقى دفعتها وقيودها كما هي. فعّله عندما تُطابَق كشوف البنك هنا."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.settings_duties
+msgid "Second person for stock counts"
+msgstr "شخص ثانٍ للجرد"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.settings_duties
+msgid "When a count changes the stock value by more than this, somebody other than the person who counted applies it. 0: no limit."
+msgstr "إذا غيّر الجرد قيمة المخزون بأكثر من هذا المبلغ فيطبّقه شخص غير الذي أجرى الجرد. 0: بلا حد."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.settings_duties
+msgid "Who decides"
+msgstr "من يقرر"
+
+#. module: jakh_core
+#: model:res.groups,name:jakh_core.group_supplier_editor
+msgid "Correct supplier pages"
+msgstr "تصحيح صفحات الموردين"
+
+#. module: jakh_core
+#: model:res.groups,name:jakh_core.group_material_requester
+msgid "Ask for site material"
+msgstr "طلب مواد الموقع"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/duties.py:43
+msgid "The limit for stock counts cannot be negative."
+msgstr "لا يمكن أن يكون حد الجرد سالبًا."

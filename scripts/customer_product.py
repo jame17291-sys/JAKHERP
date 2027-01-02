@@ -62,6 +62,11 @@ PROFILE_COMPANY_SETTINGS = {
     'jakh_variation_cost_required': True,
     # Project purchases are charged to a project's WBS; company stock goes through the company-purchase route (finding 15).
     'jakh_require_wbs_on_purchases': True,
+    # Who decides (jakh_core/models/duties.py). The limit for stock counts and the director's payroll approval start off.
+    'jakh_owner_named_only': True,
+    'jakh_reviewer_can_approve': True,
+    'jakh_action_owner_replies': True,
+    'jakh_recall_raiser_decides': True,
 }
 # UAE chart tax names as the user reads them (finding 34, 18 December 2026 demo test): "5% DU" becomes "VAT 5% (Dubai)".
 # The emirate stays in the name because the VAT return reports sales by emirate. Only the template name is replaced,

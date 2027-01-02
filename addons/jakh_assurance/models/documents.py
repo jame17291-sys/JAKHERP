@@ -183,6 +183,9 @@ class DocumentRevision(models.Model):
             raise ValidationError(self.env._('Attach the document before submitting this revision.'))
         if self.reviewer_id == self.env.user:
             raise ValidationError(self.env._('Assign an independent reviewer.'))
+        reviewer = self.sudo().reviewer_id
+        if self.company_id.jakh_reviewer_can_approve and not self.with_user(reviewer).has_access('write'):
+            raise ValidationError(self.env._('%s cannot approve drawings and documents. Choose a reviewer whose role can.', reviewer.name))
         return self._transition(('draft',), 'submitted', {'submitted_at': fields.Datetime.now()})
 
     def _require_reviewer(self):

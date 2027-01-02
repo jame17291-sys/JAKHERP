@@ -9,8 +9,10 @@ from datetime import date, datetime
 from decimal import Decimal
 import json
 
+from lxml import etree
+
 from odoo import Command
-from odoo.exceptions import AccessError, RedirectWarning
+from odoo.exceptions import AccessError, RedirectWarning, UserError
 from odoo.tests import Form, HttpCase, TransactionCase, tagged
 from odoo.tests.common import new_test_user
 from odoo.addons.jakh_core.tests.screen import start_on_screen
@@ -204,6 +206,32 @@ class TestPayrollInputs(PayrollCase):
         payroll.with_user(self.approver).action_approve()
         payroll.with_user(self.finance).action_post()
         self.assertEqual((payroll.state, fined.state, tolled.state), ('posted', 'deducted', 'approved'))
+
+    def test_a_director_approves_when_there_is_no_second_hr_manager(self):
+        director = new_test_user(self.env, login='qa.hr01.director', groups='jakh_core.group_manager',
+                                 company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
+        self.employee('Steady')
+        payroll = self.payroll()
+        payroll.action_prepare()
+        theirs = payroll.with_user(director)
+        with self.assertRaises(AccessError), self.env.cr.savepoint():
+            theirs.action_approve()
+        self.company.jakh_payroll_director = True
+        self.env.invalidate_all()
+        with self.assertRaisesRegex(UserError, 'another HR Manager'), self.env.cr.savepoint():
+            theirs.action_approve()
+        (self.env.ref('hr.group_hr_manager').all_user_ids - self.preparer).write({'active': False})
+        self.env.invalidate_all()
+        form = self.env['jakh.payroll'].with_user(director).get_view(self.env.ref('jakh_resources.payroll_form').id, 'form')
+        names = {node.get('name') for node in etree.fromstring(form['arch']).xpath('//field[not(ancestor::field)]')}
+        theirs.read(sorted(names))
+        self.assertEqual(theirs.line_ids.mapped('net'), payroll.line_ids.mapped('net'))
+        result = theirs.action_approve()
+        if payroll.state == 'review':
+            wizard = self.env[result['res_model']].with_user(director).browse(result['res_id'])
+            wizard.reason = 'Paid in cash before the salary file'
+            wizard.action_approve()
+        self.assertEqual((payroll.state, payroll.approved_by_id), ('approved', director))
 
     def test_rest_days_inside_unpaid_leave_follow_the_settings(self):
         unpaid = self.employee('Rest days')
