@@ -176,7 +176,14 @@ class TrainingAssignment(models.Model):
             super(TrainingAssignment, self.sudo()).write({'answer_id': answer.id})
         if answer.partner_id != self.env.user.partner_id or answer.survey_id != survey:
             raise AccessError(self.env._('The assessment response must belong to this learner and course.'))
-        return survey.action_start_survey(answer=answer)
+        action = survey.action_start_survey(answer=answer)
+        # The page names the learner's language. Without it the browser's last website language decided, and someone who signed
+        # in once from the Arabic page met the buttons of the test in Arabic.
+        offered = self.env['res.lang'].sudo()._get_frontend()
+        mine = offered.get(self.env.user.lang)
+        if mine and len(offered) > 1 and action['url'].startswith('/'):
+            action['url'] = '/%s%s' % (mine.url_code, action['url'])
+        return action
 
     def action_complete(self):
         self.check_access('write'); lock_records(self, touch=True); self._check_scope()

@@ -127,7 +127,7 @@
 
 ### Steps
 
-1. Open Manufacturing > Planning > Planning board. Work centres are on the left and days across the top.
+1. Open Manufacturing → Planning → Planning board. Work centres are on the left and days across the top.
 2. Orders without a time stand above the board. Drag one to a day, or press it, choose the day and press Plan the order. Every operation gets the first free time from that day.
 3. To plan them all at once, press Give them all the first free time. The order that is needed first goes first.
 4. To move one operation, drag it to another day or work centre, or press it and choose. Later operations of the same order move along when they have to.
@@ -162,7 +162,7 @@
 
 ### Steps
 
-1. Open Manufacturing > Planning > Material plan. It is worked out again each time you open it, and it changes nothing by itself.
+1. Open Manufacturing → Planning → Material plan. It is worked out again each time you open it, and it changes nothing by itself.
 2. Read the status. Missing: nobody has asked for it. Comes too late: enough is coming, but after the day it is needed. Asked for: a request waits to be ordered.
 3. Look at Order by. It is the day it runs out, less the days the supplier or the workshop needs.
 4. Open a line to see how it was worked out: each need and each delivery by date, and what is left after it. Press a line there to open its document.

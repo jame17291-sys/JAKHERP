@@ -217,7 +217,7 @@
   <record id="mobilisation_plan_search" model="ir.ui.view"><field name="name">jakh.mobilisation.plan.search</field><field name="model">jakh.mobilisation.plan</field><field name="arch" type="xml">
     <search>
       <field name="name"/><field name="project_id"/>
-      <filter name="open" string="Open" domain="[('state', 'not in', ('mobilised', 'demobilised', 'rejected', 'cancelled'))]"/>
+      <filter name="open" string="Open" domain="[('state', 'not in', ('demobilised', 'rejected', 'cancelled'))]"/>
       <filter name="to_approve" string="Waiting for approval" domain="[('state', '=', 'to_approve')]"/>
       <filter name="mobilising" string="Mobilising" domain="[('state', '=', 'mobilising')]"/>
       <filter name="demobilising" string="Demobilising" domain="[('state', '=', 'demobilising')]"/>

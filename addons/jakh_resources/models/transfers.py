@@ -80,7 +80,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import SQL
 
-from odoo.addons.jakh_core.workflow import has_server_defaults
+from odoo.addons.jakh_core.workflow import has_server_defaults, local_moment
 from odoo.addons.jakh_operations.models.cost_control import TRACKING_CLASSES
 from odoo.addons.jakh_operations.models.procurement import FINANCIAL, lock_records, require_role
 from odoo.addons.jakh_operations.models.resource_workflow import SERVER_BOOKING
@@ -138,10 +138,12 @@ class EquipmentTransfer(models.Model):
                                     help='When they left. Empty when dispatching: now. The releasing bookings end then.')
     received_at = fields.Datetime(string='Received on', tracking=True, copy=False,
                                   help='When they arrived. Empty when receiving: now. The receiving bookings start then.')
-    transport_mode = fields.Selection([('haulier', 'Haulier on a purchase order'), ('supplier', 'The supplier delivers')],
+    transport_mode = fields.Selection([('haulier', 'Haulier on a purchase order'), ('supplier', 'The supplier delivers'),
+                                       ('own', 'Our own truck')],
                                       string='Transport', required=True, default='haulier', tracking=True,
                                       help='Haulier: a purchase order line for the haulage, charged to the paying project. The supplier '
-                                           'delivers: its price includes the move.')
+                                           'delivers: its price includes the move. Our own truck: no order is '
+                                           'needed, and the truck\'s own hours and fuel are charged as usual.')
     transport_charge_to = fields.Selection([('receiving', 'The receiving project'), ('releasing', 'The releasing project')],
                                            string='Transport charged to', compute='_compute_transport_charge_to', store=True,
                                            readonly=False, precompute=True, tracking=True,
@@ -600,7 +602,7 @@ class EquipmentTransfer(models.Model):
                 transfer._jakh_refuse_charged_month(line, source, moment)
                 line.sudo().move_out_id = transfer._jakh_move(line, source, transit, moment)
             transfer._jakh_transition(state='in_transit', dispatched_at=moment, dispatched_by=self.env.user)
-            transfer.message_post(body=_('Dispatched on %s.', fields.Datetime.to_string(moment)))
+            transfer.message_post(body=_('Dispatched on %s.', local_moment(transfer.company_id, moment)))
         return True
 
     def _jakh_refuse_charged_month(self, line, location, moment):
@@ -630,11 +632,11 @@ class EquipmentTransfer(models.Model):
         if self.from_project_id and not outgoing:
             raise UserError(_('No allocated booking of %(project)s holds %(machine)s on %(moment)s: transfer it from where it is.',
                               project=self.from_project_id.display_name, machine=line.equipment_id.display_name,
-                              moment=fields.Datetime.to_string(moment)))
+                              moment=local_moment(self.company_id, moment)))
         if not self.from_project_id and self.env['jakh.resource.assignment'].sudo().search_count([
                 ('resource_id', '=', resource.id), ('state', 'in', HOLDING_STATES), ('start_at', '<=', moment), ('end_at', '>', moment)]):
             raise UserError(_('%(machine)s is booked on a project on %(moment)s, not in the yard: transfer it from that project.',
-                              machine=line.equipment_id.display_name, moment=fields.Datetime.to_string(moment)))
+                              machine=line.equipment_id.display_name, moment=local_moment(self.company_id, moment)))
         for booking in outgoing.with_context(_jakh_server_booking=SERVER_BOOKING):
             if not booking.start_at < moment:
                 raise UserError(_('%(booking)s starts at the dispatch: cancel it on %(project)s instead of transferring it.',
@@ -718,7 +720,7 @@ class EquipmentTransfer(models.Model):
                 if transfer.to_project_id and line.tracking_class == 'quantity_tool':
                     self.env['jakh.resource.charge'].sudo()._jakh_charge_tool_assignment(line, moment)
             transfer._jakh_transition(state='received', received_at=moment, received_by=self.env.user)
-            transfer.message_post(body=_('Received on %s.', fields.Datetime.to_string(moment)))
+            transfer.message_post(body=_('Received on %s.', local_moment(transfer.company_id, moment)))
         return True
 
     def action_cancel(self):

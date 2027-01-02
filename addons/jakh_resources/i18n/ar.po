@@ -21445,3 +21445,79 @@ msgstr "تقييم توطين القوى العاملة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__wps_snapshot
 msgid "Wps Snapshot"
 msgstr "لقطة حماية الأجور"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_time_rule_view_form_jakh_use
+msgid "The kind of time that is created for the extra hours."
+msgstr "نوع الوقت الذي يُنشأ عن الساعات الزائدة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_time_rule_view_form_jakh_use
+msgid "Count the excess as"
+msgstr "احتساب الزيادة على أنها"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_time_rule_view_form_jakh_use
+msgid "The kind of time that is created for the missing hours."
+msgstr "نوع الوقت الذي يُنشأ عن الساعات الناقصة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_time_rule_view_form_jakh_use
+msgid "Count the missing time as"
+msgstr "احتساب النقص على أنه"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer__transport_mode__own
+msgid "Our own truck"
+msgstr "شاحنتنا"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer__transport_mode
+msgid "Haulier: a purchase order line for the haulage, charged to the paying project. The supplier delivers: its price includes the move. Our own truck: no order is needed, and the truck's own hours and fuel are charged as usual."
+msgstr "الناقل: سطر أمر شراء للنقل يُحمّل على المشروع الدافع. المورد يوصل: سعره يشمل النقل. شاحنتنا: لا حاجة إلى أمر شراء، وتُحمّل ساعات الشاحنة ووقودها كالمعتاد."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__other_leave
+msgid "Other unused time off"
+msgstr "إجازات أخرى غير مستخدمة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_final_settlement__other_leave
+msgid "Time off of other types that the employee has left. This settlement does not pay it."
+msgstr "رصيد الموظف المتبقي من أنواع إجازات أخرى. لا تدفعه هذه التسوية."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_form
+msgid "Not paid by this settlement:"
+msgstr "لا تدفعه هذه التسوية:"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_form
+msgid ". Only days kept as UAE annual leave are paid. If these days are annual leave, allocate them under that type first, then calculate again."
+msgstr ". لا تُدفع إلا الأيام المسجلة إجازة سنوية إماراتية. إذا كانت هذه الأيام إجازة سنوية فخصّصها أولًا تحت ذلك النوع ثم أعد الحساب."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid "Stores record the quantity they take back. The workshop lists the parts it needs."
+msgstr "يسجل المخزن الكمية التي يستردها. وتكتب الورشة القطع التي تحتاجها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/final_settlement.py:0
+#, python-format
+msgid "%(type)s: %(days)s days"
+msgstr "%(type)s: %(days)s يوم"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+#, python-format
+msgid "%(name)s asked for %(type)s in this month and nobody decided it yet: these days would be paid in full."
+msgstr "طلب %(name)s إجازة %(type)s في هذا الشهر ولم يُبت فيها بعد: ستُدفع هذه الأيام كاملة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Approve or refuse the request."
+msgstr "اقبل الطلب أو ارفضه."

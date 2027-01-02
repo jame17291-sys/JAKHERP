@@ -1203,6 +1203,7 @@ msgstr "المبنى"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_project_project__jakh_location_ids
+#: model_terms:ir.ui.view,arch_db:jakh_core.project_setup_form
 msgid "Buildings / Floors / Zones"
 msgstr "المباني / الطوابق / المناطق"
 
@@ -3435,6 +3436,7 @@ msgstr "تمت المعاينة"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__record_ids
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_event__record_name
 msgid "Record"
 msgstr "السجل"
 
@@ -4610,6 +4612,18 @@ msgstr ""
 #: code:addons/jakh_core/models/approvals.py:0
 msgid "Reminder: “%(step)s” has waited since %(date)s for %(people)s."
 msgstr "تذكير: الخطوة «%(step)s» بانتظار %(people)s منذ %(date)s."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "The value changed after it was submitted, so it is approved under “%(rule)s” now: %(route)s. Approvals given before the change do not count."
+msgstr "تغيّرت القيمة بعد التقديم، لذلك يُعتمد الآن وفق «%(rule)s»: %(route)s. ولا تُحتسب الاعتمادات التي سبقت التغيير."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "The value changed after it was submitted, and no approval rule covers the new value. Whoever may approve this document can approve it."
+msgstr "تغيّرت القيمة بعد التقديم، ولا توجد قاعدة اعتماد تشمل القيمة الجديدة. يمكن لمن يملك صلاحية اعتماد هذا المستند اعتماده."
 
 #. module: jakh_core
 #. odoo-python
@@ -8556,6 +8570,7 @@ msgstr "؟ يرى مقدّم الطلب السبب الذي تكتبه."
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
 msgid "By"
 msgstr "بواسطة"
 
@@ -8566,11 +8581,13 @@ msgstr "الحدث"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
 msgid "Event code"
 msgstr "رمز الحدث"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
 msgid "Model"
 msgstr "النموذج"
 
@@ -8582,6 +8599,7 @@ msgstr "سبب الرفض"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
 msgid "Record number"
 msgstr "رقم السجل"
 
@@ -8592,6 +8610,7 @@ msgstr "نوع السجل"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
 msgid "When"
 msgstr "الوقت"
 
@@ -8623,3 +8642,81 @@ msgstr "هذا الأسبوع"
 #: code:addons/jakh_core/models/project_language.py:0
 msgid "This Month"
 msgstr "هذا الشهر"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/documentation.py:0
+msgid "This page does not exist."
+msgstr "هذه الصفحة غير موجودة."
+
+#. module: jakh_core
+#: model:res.groups,name:jakh_core.group_product_editor
+msgid "Add and change products"
+msgstr "إضافة المنتجات وتعديلها"
+
+#. module: jakh_core
+#: model:res.groups,name:jakh_core.group_service_recorder
+msgid "Record measured subcontract work"
+msgstr "تسجيل الأعمال المقيسة لمقاولي الباطن"
+
+#. module: board
+#. odoo-javascript
+#: code:addons/board/static/src/board_controller.xml:0
+msgid ""
+"To add your first report into this dashboard, go to any\n"
+"                  menu, switch to list or graph view, and click"
+msgstr "لإضافة أول تقرير إلى لوحة المعلومات هذه، افتح أي قائمة وانتقل إلى عرض القائمة أو الرسم البياني ثم اضغط"
+
+#. module: board
+#. odoo-javascript
+#: code:addons/board/static/src/board_controller.xml:0
+msgid ""
+"You can filter and group data before inserting into the\n"
+"                  dashboard using the search options."
+msgstr "يمكنك تصفية البيانات وتجميعها من خيارات البحث قبل إضافتها إلى لوحة المعلومات."
+
+#. module: board
+#. odoo-javascript
+#: code:addons/board/static/src/board_controller.xml:0
+msgid "Your personal dashboard is empty"
+msgstr "لوحة معلوماتك الشخصية فارغة"
+
+#. module: board
+#. odoo-javascript
+#: code:addons/board/static/src/board_controller.xml:0
+msgid "in the extended search options."
+msgstr "في خيارات البحث الموسعة."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Search by document, project or person"
+msgstr "ابحث بالمستند أو المشروع أو الشخص"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Nothing here matches your search."
+msgstr "لا يوجد هنا ما يطابق بحثك."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_event__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
+msgid "Stored entry"
+msgstr "القيد المخزن"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_event__story
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_audit_form
+msgid "What was recorded"
+msgstr "ما سُجل"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/foundation.py:0
+msgid "nothing"
+msgstr "لا شيء"

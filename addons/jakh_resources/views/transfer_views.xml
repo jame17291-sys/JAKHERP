@@ -79,13 +79,13 @@
                 <field name="sequence" widget="handle" readonly="parent.state != 'draft'"/>
                 <field name="equipment_id" domain="[('jakh_registered', '=', True)]" options="{'no_create': True}" readonly="parent.state != 'draft'"/>
                 <field name="product_id" options="{'no_create': True}" readonly="parent.state != 'draft'"/>
+                <field name="actual_hours_out" invisible="product_id" optional="show" readonly="parent.state not in ('draft', 'approved')"/>
                 <field name="lot_id" invisible="equipment_id" optional="show" options="{'no_create': True}" readonly="parent.state != 'draft'"/>
                 <field name="quantity" invisible="equipment_id" readonly="parent.state != 'draft'"/>
                 <field name="uom_id" invisible="equipment_id" optional="show"/>
                 <field name="tracking_class" optional="hide"/>
                 <field name="booked_until" invisible="product_id" readonly="parent.state != 'draft'"/>
                 <field name="capacity_percent" invisible="product_id" optional="hide" readonly="parent.state != 'draft'"/>
-                <field name="actual_hours_out" invisible="product_id" optional="show" readonly="parent.state not in ('draft', 'approved')"/>
                 <field name="operator_mode" invisible="product_id" optional="show"
                        readonly="parent.state not in ('draft', 'submitted', 'approved', 'in_transit')"/>
                 <field name="operator_employee_id" invisible="product_id or operator_mode != 'own'" optional="show" options="{'no_create': True}"
@@ -162,6 +162,8 @@
 
   <record id="action_returnables_on_site_open" model="ir.actions.server"><field name="name">Returnable items on site</field>
     <field name="model_id" ref="stock.model_stock_quant"/><field name="state">code</field>
+    <!-- Opens a list; without groups Odoo asks for the right to change stock, which most readers of this menu lack. -->
+    <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_plant'), ref('jakh_core.group_manager'), ref('jakh_core.group_project_manager'), ref('jakh_core.group_storekeeper'), ref('jakh_core.group_finance'), ref('jakh_core.group_auditor')])]"/>
     <field name="code">action = model.action_jakh_returnables_on_site()</field></record>
 
   <!-- Returnable items lost or damaged on site (decision 11): the plant team confirms, Finance approves the cost. -->

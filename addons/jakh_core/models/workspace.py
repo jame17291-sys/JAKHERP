@@ -212,13 +212,13 @@ DEFAULT_WORKSPACES = {
                         'jakh_operations.menu_project_contracts',
                         'jakh_operations.menu_variations', 'jakh_operations.menu_change_events', 'jakh_operations.menu_claims',
                         'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_purchase_requests',
-                        'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_use',
-                        'jakh_operations.menu_material_plans',
+                        'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns',
+                        'jakh_operations.menu_material_use', 'jakh_operations.menu_material_plans',
                         'jakh_operations.menu_project_stock', 'jakh_operations.menu_project_stock_releases',
                         'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', 'jakh_operations.menu_actual_feeds',
                         'jakh_resources.menu_labour_charge', WHERE_IS, 'jakh_operations.menu_site_resources', RATE_CARDS,
                         HIRE_CHARGES, DIARY_PLANT_HOURS, TRANSFERS, RETURNABLES_ON_SITE, WRITE_OFFS, EQUIPMENT_REQUESTS, REPAIR_REQUESTS, HIRE_INS,
-                        'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_core.menu_assurance',
+                        'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_portal.menu_applications', 'jakh_core.menu_assurance',
                         PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS, PROCUREMENT_ANALYSIS, STORES_ANALYSIS, PLANT_ANALYSIS,
                         SUBCONTRACTS_ANALYSIS, 'jakh_portal.menu_client_responses', 'jakh_portal.menu_project_parties',
                         NOTICE_CLAUSES) + _CONTRACT_ADMIN + (REPORTS,),
@@ -380,8 +380,70 @@ _ARABIC_MENU_DEFAULTS = {
     'sale.sales_team_config': ('Teams', 'الفرق'),
     'spreadsheet_dashboard.spreadsheet_dashboard_group_menu_configuration_sections': ('Sections', 'الأقسام'),
     'spreadsheet_dashboard.spreadsheet_dashboard_share_menu_configuration_share_links': ('Share links', 'روابط المشاركة'),
+    'stock.menu_valuation': ('Stock by location', 'المخزون حسب المكان'),
+    'stock.stock_picking_batch_menu': ('Batch transfers', 'عمليات النقل المجمّعة'),
+    'stock.menu_stock_jobs': ('Jobs', 'المهام'),
+    'sale.menu_service_material': ('Services & material', 'الخدمات والمواد'),
+    'account.menu_action_rounding_form_view': ('Rounding methods', 'طرق التقريب'),
+    'base.menu_action_res_groups_privilege': ('Scopes', 'النطاقات'),
+    'base.menu_action_user_session': ('User sessions', 'جلسات المستخدمين'),
+    'base.menu_ir_action_report': ('Report actions', 'إجراءات التقارير'),
+    'base.menu_view_base_module_upgrade': ('Apply schedule upgrades', 'تطبيق الترقيات المجدولة'),
+    'hr_recruitment.menu_hr_recruitment_utm_campaigns': ('Campaigns', 'الحملات'),
+    'iap.iap_account_menu': ('In-app purchase accounts', 'حسابات الشراء داخل التطبيق'),
+    'mail.ir_ui_view_menu_usage_mail_post': ('System notifications', 'إشعارات النظام'),
+    'sale.menu_sale_marketplaces': ('Marketplaces', 'منصات البيع'),
+    'spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration_global_filters': ('User-defined dashboard filters', 'مرشحات لوحات المعلومات المحفوظة'),
+    'stock_account.valuation_adjustments_menu': ('Valuation adjustments', 'تعديلات التقييم'),
     'account.menu_finance': ('الفوترة', 'المالية والمحاسبة'),
 }
+
+# The same for the title of a window, which the address line and the search show.
+_ARABIC_WINDOW_DEFAULTS = {
+    'account.action_account_cashflow_analysis': ('Cashflow analysis', 'تحليل التدفقات النقدية'),
+    'account.rounding_list_action': ('Rounding methods', 'طرق التقريب'),
+    'base.action_res_groups_privilege': ('Scopes', 'النطاقات'),
+    'base.action_user_session': ('User sessions', 'جلسات المستخدمين'),
+    'base.action_view_base_module_upgrade': ('Apply schedule upgrades', 'تطبيق الترقيات المجدولة'),
+    'base.ir_action_report': ('Report actions', 'إجراءات التقارير'),
+    'calendar.action_calendar_calendar': ('Calendars', 'التقويمات'),
+    'fleet.fleet_vehicle_contract_types_action': ('Contract types', 'أنواع العقود'),
+    'hr.hr_contract_type_action': ('Employee types', 'أنواع الموظفين'),
+    'hr_expense.hr_expense_product': ('Expense products', 'منتجات المصروفات'),
+    'hr_holidays.action_hr_leave_employee_report': ('Time off per employee analysis', 'تحليل الإجازات حسب الموظف'),
+    'hr_holidays.open_view_public_holiday': ('Company holidays', 'عطلات الشركة'),
+    'hr_holidays.open_view_work_entry_type': ('Time types', 'أنواع الوقت'),
+    'hr_holidays_attendance.hr_leave_attendance_report_action': ('Time off ledger', 'سجل الإجازات'),
+    'hr_recruitment.hr_job_tag_action': ('Job tags', 'وسوم الوظائف'),
+    'hr_skills.hr_resume_lines_training_action': ('Training attendances', 'حضور التدريب'),
+    'hr_skills.hr_resume_type_action': ('Resume sections', 'أقسام السيرة الذاتية'),
+    'hr_work_entry.hr_time_rule_action': ('Time rules', 'قواعد الوقت'),
+    'hr_work_entry.hr_work_entry_type_action': ('Time types', 'أنواع الوقت'),
+    'iap.iap_account_action': ('In-app purchase accounts', 'حسابات الشراء داخل التطبيق'),
+    'mail.discuss_category_settings_action': ('Categories', 'الفئات'),
+    'mail.ir_ui_view_action_usage_mail_post': ('System notifications', 'إشعارات النظام'),
+    'sale.action_service_material': ('Services & material', 'الخدمات والمواد'),
+    'sale_management.sale_order_template_action': ('Templates', 'القوالب'),
+    'sale_margin.action_order_report_projected_margins': ('Forecast margins', 'هوامش الربح المتوقعة'),
+    'sale_project.action_analytic_reporting_inherit_sale_project': ('Margins', 'هوامش الربح'),
+    'spreadsheet_dashboard.actions_spreadsheet_dashboard_favorite_filters_view': ('User-defined dashboard filters', 'مرشحات لوحات المعلومات المحفوظة'),
+    'spreadsheet_dashboard.spreadsheet_dashboard_group_action_configuration_sections': ('Sections', 'الأقسام'),
+    'spreadsheet_dashboard.spreadsheet_dashboard_share_action_configuration_share_links': ('Share links', 'روابط المشاركة'),
+    'stock.stock_picking_batch_action': ('Batch transfers', 'عمليات النقل المجمّعة'),
+    'stock_account.product_value_list_action': ('Valuation adjustments', 'تعديلات التقييم'),
+}
+
+
+class WindowAction(models.Model):
+    _inherit = 'ir.actions.act_window'
+
+    def _get_action_dict(self):
+        result = super()._get_action_dict()
+        if self.env.lang == 'ar_001':
+            default = _ARABIC_WINDOW_DEFAULTS.get(result.get('xml_id'))
+            if default and result.get('name') == default[0]:
+                result['name'] = result['display_name'] = default[1]
+        return result
 
 
 class Menu(models.Model):
@@ -413,6 +475,13 @@ class Menu(models.Model):
             keep = workspace | _menus(self.env, ESSENTIAL_MENUS)
             keep_ids = set(Menu.search([('id', 'child_of', keep.ids)]).ids) | set(Menu.search([('id', 'parent_of', keep.ids)]).ids)
             hidden.update(set(Menu.search([]).ids) - keep_ids)
+        visible = self._visible_menu_ids()
+        for menu in self._jakh_refused_menus():
+            # With it goes each folder that shows nothing else.
+            while menu and menu.id not in hidden:
+                hidden.add(menu.id)
+                folder = menu.parent_id
+                menu = folder if folder and not folder.action and not (set(folder.child_id.ids) & visible) - hidden else folder.browse()
         # An area's landing action is always allowed, so its root would show with no
         # section the user can open. Hide such an area.
         allowed = set(self._visible_menu_ids())
@@ -428,6 +497,18 @@ class Menu(models.Model):
             if self.env['jakh.report.catalogue']._jakh_has_entries(allowed - hidden):
                 hidden.discard(reports.id)
         return sorted(hidden)
+
+    @api.model
+    def _jakh_refused_menus(self):
+        """Menus that open through a server action which refuses this person. The engine shows them to whoever may read the
+        records and refuses on the click: an accountant met "You don't have enough access rights" on Physical inventory and
+        Stock by location (January 2027). The same test as ir.actions.server._can_execute_action_on_records."""
+        menus = self.sudo().with_context({}).browse(self._visible_menu_ids()).filtered(
+            lambda menu: menu.action and menu.action._name == 'ir.actions.server')
+        groups = self.env.user.all_group_ids
+        return menus.filtered(lambda menu: not (
+            menu.action.group_ids & groups if menu.action.group_ids
+            else menu.action.model_name in self.env and self.env[menu.action.model_name].has_access('write')))
 
 
 class EmbeddedActions(models.Model):

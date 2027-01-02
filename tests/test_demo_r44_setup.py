@@ -46,7 +46,7 @@ class SetupChecklistLayout(unittest.TestCase):
 
     def test_stylesheet_is_bundled_mirrors_and_fits_phones(self):
         manifest = ast.literal_eval((ROOT / 'addons/jakh_workflow/__manifest__.py').read_text())
-        self.assertEqual(manifest['version'], '20.0.2.12.5')
+        self.assertEqual(manifest['version'], '20.0.2.12.6')
         self.assertEqual(manifest['assets'], {'web.assets_backend': ['jakh_workflow/static/src/onboarding.scss']})
         style = STYLE.read_text()
         self.assertNotRegex(style, r'(?<![-\w])(margin|padding|border)-(left|right)\b|(?<![-\w])(left|right)\s*:|text-align:\s*(left|right)')

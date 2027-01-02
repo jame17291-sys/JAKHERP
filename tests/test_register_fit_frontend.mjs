@@ -74,6 +74,8 @@ check(() => assert.equal(byName.note.jakhChoosable, undefined, 'the view\'s own 
 check(() => assert.deepEqual([byName.retention.optional, byName.retention.jakhLast], ['show', true], 'money between the first and the last is hidden last'));
 check(() => assert.equal(byName.buttons.optional, undefined));
 check(() => assert.equal(arch[2].optional, undefined, 'the view itself is unchanged'));
+const marked = narrow.choosableColumns([{ type: 'field', name: 'name' }, { type: 'field', name: 'note', optional: 'show', className: 'x jakh-keep-column' }], fields);
+check(() => assert.equal(marked[1].jakhKeep, true, 'a column that the view marks is never hidden by itself'));
 // Folding: the view's own optional columns first, then the others, the rightmost first; kept columns never.
 const shownAll = Object.fromEntries(choosable.filter((c) => c.optional).map((c) => [c.name, true]));
 const order = [];

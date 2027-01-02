@@ -669,7 +669,7 @@
   },
   "steps": {
    "en": [
-    "Open Manufacturing > Planning > Planning board. Work centres are on the left and days across the top.",
+    "Open Manufacturing → Planning → Planning board. Work centres are on the left and days across the top.",
     "Orders without a time stand above the board. Drag one to a day, or press it, choose the day and press Plan the order. Every operation gets the first free time from that day.",
     "To plan them all at once, press Give them all the first free time. The order that is needed first goes first.",
     "To move one operation, drag it to another day or work centre, or press it and choose. Later operations of the same order move along when they have to.",
@@ -677,7 +677,7 @@
     "To take an order off the plan, press one of its operations and then Take the order off the plan. It goes back to the orders without a time."
    ],
    "ar": [
-    "افتح التصنيع > التخطيط > لوحة التخطيط. مراكز العمل في الجانب والأيام في الأعلى.",
+    "افتح التصنيع ← التخطيط ← لوحة التخطيط. مراكز العمل في الجانب والأيام في الأعلى.",
     "تظهر الأوامر التي بلا موعد فوق اللوحة. اسحب أمرًا إلى يوم، أو اضغط عليه واختر اليوم ثم اضغط تخطيط الأمر. تحصل كل عملية على أول وقت متاح ابتداءً من ذلك اليوم.",
     "لتخطيطها جميعًا مرة واحدة، اضغط منحها جميعًا أول وقت متاح. ويأتي أولًا الأمر المطلوب قبل غيره.",
     "لنقل عملية واحدة، اسحبها إلى يوم آخر أو مركز عمل آخر، أو اضغط عليها واختر. وتتحرك معها العمليات اللاحقة في الأمر نفسه عند الحاجة.",
@@ -727,7 +727,7 @@
   },
   "steps": {
    "en": [
-    "Open Manufacturing > Planning > Material plan. It is worked out again each time you open it, and it changes nothing by itself.",
+    "Open Manufacturing → Planning → Material plan. It is worked out again each time you open it, and it changes nothing by itself.",
     "Read the status. Missing: nobody has asked for it. Comes too late: enough is coming, but after the day it is needed. Asked for: a request waits to be ordered.",
     "Look at Order by. It is the day it runs out, less the days the supplier or the workshop needs.",
     "Open a line to see how it was worked out: each need and each delivery by date, and what is left after it. Press a line there to open its document.",
@@ -735,7 +735,7 @@
     "When a part comes too late, agree an earlier day with the supplier or move the work on the planning board."
    ],
    "ar": [
-    "افتح التصنيع > التخطيط > خطة المواد. تُحسب من جديد في كل مرة تفتحها، ولا تغيّر شيئًا بنفسها.",
+    "افتح التصنيع ← التخطيط ← خطة المواد. تُحسب من جديد في كل مرة تفتحها، ولا تغيّر شيئًا بنفسها.",
     "اقرأ الحالة. ناقص: لم يطلبه أحد. يصل متأخرًا: الكمية الكافية في الطريق لكنها تصل بعد يوم الحاجة. مطلوب سابقًا: هناك طلب ينتظر إصدار أمره.",
     "انظر إلى الطلب قبل. وهو يوم نفاد المادة مطروحًا منه الأيام التي يحتاجها المورد أو الورشة.",
     "افتح سطرًا لترى كيف حُسبت الكمية: كل احتياج وكل توريد حسب التاريخ، والمتبقي بعده. واضغط على سطر هناك لفتح مستنده.",

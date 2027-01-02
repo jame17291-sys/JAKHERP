@@ -10083,6 +10083,12 @@ msgstr "%(planned)s من %(open)s ساعة"
 #. module: jakh_manufacturing
 #. odoo-javascript
 #: code:addons/jakh_manufacturing/static/src/board.js:0
+msgid "Closed today"
+msgstr "مغلق اليوم"
+
+#. module: jakh_manufacturing
+#. odoo-javascript
+#: code:addons/jakh_manufacturing/static/src/board.js:0
 msgid "%(planned)s of %(open)s hours today"
 msgstr "%(planned)s من %(open)s ساعة اليوم"
 

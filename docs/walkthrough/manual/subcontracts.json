@@ -1,0 +1,932 @@
+[
+ {
+  "key": "subcontracts-home",
+  "menu": "jakh_operations.menu_area_subcontracts",
+  "article": "workspace",
+  "person": "accountant",
+  "related": [
+   "subcontract-orders",
+   "accepted-work",
+   "subcontract-terms"
+  ],
+  "purpose": [
+   "The front page of the subcontracts area. It shows cards for the screens you may open.",
+   "الصفحة الأولى لقسم عقود الباطن. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  ],
+  "when": [
+   "When you look for a screen about a subcontractor.",
+   "عندما تبحث عن شاشة تخص مقاولًا من الباطن."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find your screen",
+     "اعثر على شاشتك"
+    ],
+    "height": 800,
+    "steps": [
+     [
+      "css:.jakh-area-card .jakh-area-title",
+      "Press the title of a card to open that screen.",
+      "اضغط عنوان البطاقة لفتح شاشتها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The screens follow the way of the money: the order, the accepted work, the certificate and the payment. The accountant of the sample company uses them in this order every month.",
+   "تتبع الشاشات طريق المال: الأمر، ثم العمل المقبول، ثم المستخلص، ثم الدفع. ويستخدمها المحاسب في شركة العينة بهذا الترتيب كل شهر."
+  ],
+  "mistakes": [
+   [
+    [
+     "A screen from this guide is missing",
+     "شاشة من هذا الدليل غير موجودة"
+    ],
+    [
+     "Your designation does not include it. Ask an administrator.",
+     "وظيفتك لا تشملها. اسأل مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "subcontract-orders",
+  "menu": "jakh_operations.menu_subcontract_agreements",
+  "article": "subcontracts",
+  "person": "procurement",
+  "related": [
+   "requisitions",
+   "accepted-work",
+   "subcontract-terms",
+   "order-changes"
+  ],
+  "purpose": [
+   "The orders to your subcontractors, with the price of each kind of work.",
+   "الأوامر إلى مقاولي الباطن مع سعر كل نوع من العمل."
+  ],
+  "when": [
+   "When you want to know what was agreed with a subcontractor.",
+   "عندما تريد معرفة ما اتُّفق عليه مع مقاول من الباطن."
+  ],
+  "setup": [
+   [
+    "An order starts from a project requisition on which the item is marked as subcontract.",
+    "يبدأ الأمر من طلب شراء للمشروع يكون البند فيه معلّمًا كعقد باطن."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the orders",
+     "اعرف الأوامر"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:partner_id",
+      "{} is the subcontractor.",
+      "{} هو المقاول من الباطن."
+     ],
+     [
+      "column:amount_total",
+      "{} is the whole order.",
+      "{} هو مبلغ الأمر كله."
+     ],
+     [
+      "row:0",
+      "Press a row to open the order.",
+      "اضغط سطرًا لفتح الأمر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read the order",
+     "اقرأ الأمر"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "P00013"
+     ]
+    ],
+    "full": true,
+    "width": 1800,
+    "steps": [
+     [
+      "column:order_line.product_qty",
+      "{} is the agreed quantity.",
+      "{} هي الكمية المتفق عليها."
+     ],
+     [
+      "column:order_line.price_unit",
+      "{} is the price for one unit. Accepted work is paid at this price.",
+      "{} هو سعر الوحدة، ويُدفع العمل المقبول به."
+     ],
+     [
+      "column:order_line.qty_received",
+      "{} is what was accepted until now.",
+      "{} هو ما قُبل حتى الآن."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Titan Piling has an order of AED 1,740,000 for Marina Gate. The work is measured each month, and only accepted work is paid.",
+   "لدى تايتن للأوتاد أمر بمبلغ 1,740,000 درهم لمارينا غيت. ويُقاس العمل كل شهر، ولا يُدفع إلا المقبول."
+  ],
+  "after": [
+   "Enter the payment terms in {menu:jakh_operations.menu_subcontract_finance} before the first bill.",
+   "أدخل شروط الدفع في {menu:jakh_operations.menu_subcontract_finance} قبل أول فاتورة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The price or the quantity must change",
+     "يجب تغيير السعر أو الكمية"
+    ],
+    [
+     "Do not edit the order. Use an approved variation and an amendment.",
+     "لا تعدّل الأمر. استخدم أمرًا تغييريًا معتمدًا وتعديلًا."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Subcontractor",
+     "مقاول من الباطن"
+    ],
+    [
+     "A company that does a part of your work with its own people.",
+     "شركة تنفذ جزءًا من عملك بعمالها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "subcontract-applications",
+  "menu": "jakh_portal.menu_applications",
+  "article": "portal",
+  "person": "quantity_surveyor",
+  "related": [
+   "accepted-work",
+   "subcontract-certificates"
+  ],
+  "purpose": [
+   "What subcontractors ask to be paid for, sent from their own page.",
+   "ما يطلب المقاولون دفعه، يرسلونه من صفحتهم."
+  ],
+  "when": [
+   "At the end of each month, when the applications come in.",
+   "في نهاية كل شهر عند وصول الطلبات."
+  ],
+  "setup": [
+   [
+    "The subcontractor needs a login to the portal. An administrator invites them.",
+    "يحتاج المقاول إلى دخول للبوابة، ويدعوه مدير النظام."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Check an application",
+     "راجع طلبًا"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "submitted"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:period_start",
+      "Check that the period is right.",
+      "تأكد من صحة الفترة."
+     ],
+     [
+      "field:line_ids",
+      "Compare the claimed quantity with what you see on site.",
+      "قارن الكمية المطالب بها بما تراه في الموقع."
+     ],
+     [
+      "field:review_note",
+      "When something is wrong, write it in {}. The subcontractor reads it.",
+      "إن كان شيء خاطئًا فاكتبه في {}، ويقرؤه المقاول."
+     ],
+     [
+      "button:action_accept",
+      "{} makes the work records as drafts.",
+      "ينشئ {} سجلات العمل كمسودات."
+     ],
+     [
+      "button:action_reject",
+      "{} sends it back with your note.",
+      "يعيده {} مع ملاحظتك."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Titan Piling asks for 3.5 units of the piling package for December. The surveyor checks the site measurement before accepting.",
+   "تطلب تايتن للأوتاد 3.5 وحدات من حزمة الأوتاد لشهر ديسمبر. ويراجع مهندس الكميات قياس الموقع قبل القبول."
+  ],
+  "after": [
+   "The work records wait in {menu:jakh_operations.menu_ses}. Nothing is paid yet.",
+   "تنتظر سجلات العمل في {menu:jakh_operations.menu_ses}، ولا يُدفع شيء بعد."
+  ],
+  "mistakes": [
+   [
+    [
+     "Only a part of the work is right",
+     "جزء فقط من العمل صحيح"
+    ],
+    [
+     "Reject it with a note, and let the subcontractor send the right quantity.",
+     "ارفضه مع ملاحظة، ودع المقاول يرسل الكمية الصحيحة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "accepted-work",
+  "menu": "jakh_operations.menu_ses",
+  "article": "subcontracts",
+  "person": "project_manager",
+  "related": [
+   "work-corrections",
+   "subcontract-certificates",
+   "subcontract-orders",
+   "accepted-work-analysis"
+  ],
+  "tasks": [
+   "subcontract-work"
+  ],
+  "purpose": [
+   "Records what a subcontractor has done. Approval makes it a cost of the project.",
+   "يسجل ما أنجزه المقاول من الباطن. والاعتماد يجعله تكلفة على المشروع."
+  ],
+  "when": [
+   "Every month, after you measured the work with the subcontractor.",
+   "كل شهر بعد قياس العمل مع المقاول."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Record the work",
+     "سجّل العمل"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Blockwork, villas 1 to 4",
+       "أعمال البلوك للفلل 1 إلى 4"
+      ]
+     ],
+     [
+      "field:quantity",
+      "6"
+     ],
+     [
+      "field:notes",
+      [
+       "Measured on 28 December with the foreman.",
+       "قيس في 28 ديسمبر مع المشرف."
+      ]
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:purchase_line_id",
+      "Choose the line of the order in {}. It brings the price and the project.",
+      "اختر سطر الأمر في {}، فيأتي بالسعر والمشروع."
+     ],
+     [
+      "field:service_date",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:quantity",
+      "Enter what was done in this period, not the total.",
+      "أدخل ما أُنجز في هذه الفترة، لا المجموع."
+     ],
+     [
+      "field:notes",
+      "Say what and where in {}.",
+      "اذكر ماذا وأين في {}."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Approve the work",
+     "اعتمد العمل"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "submitted"
+     ]
+    ],
+    "person": "cfo",
+    "full": true,
+    "steps": [
+     [
+      "field:value_amount",
+      "Check the quantity and its {}.",
+      "راجع الكمية و{}."
+     ],
+     [
+      "button:action_approve",
+      "{} charges the project.",
+      "يحمّل {} المشروع."
+     ],
+     [
+      "button:action_reject",
+      "{} when the measurement is wrong.",
+      "{} عندما يكون القياس خاطئًا."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Go on to the payment",
+     "انتقل إلى الدفع"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "approved"
+     ]
+    ],
+    "order": "id desc",
+    "person": "accountant",
+    "steps": [
+     [
+      "button:action_create_bill",
+      "{} makes the next document. With payment terms it is a certificate, without them a draft bill.",
+      "ينشئ {} المستند التالي: مستخلصًا مع شروط الدفع، أو مسودة فاتورة بدونها."
+     ],
+     [
+      "button:action_prepare_reversal",
+      "{} starts a correction.",
+      "يبدأ {} تصحيحًا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The site team measured twelve piles of Titan Piling with the engineer and entered 4 units of the piling package. The record waits for a director or Finance.",
+   "قاس فريق الموقع اثني عشر وتدًا لتايتن مع المهندس وأدخل 4 وحدات من حزمة الأوتاد. وينتظر السجل المدير العام أو المالية."
+  ],
+  "after": [
+   "The actual cost of the WBS line rises, and the certificate can be made.",
+   "ترتفع التكلفة الفعلية لسطر هيكل العمل، ويمكن عمل المستخلص."
+  ],
+  "mistakes": [
+   [
+    [
+     "Approval is refused because of the quantity",
+     "رُفض الاعتماد بسبب الكمية"
+    ],
+    [
+     "More would be accepted than ordered. The extra work needs a variation first.",
+     "سيُقبل أكثر من المطلوب. والعمل الزائد يحتاج أمرًا تغييريًا أولًا."
+    ]
+   ],
+   [
+    [
+     "The wrong quantity was accepted",
+     "قُبلت كمية خاطئة"
+    ],
+    [
+     "Press the correction button on the record. An accepted record is never edited.",
+     "اضغط زر التصحيح في السجل. ولا يُعدّل السجل المقبول أبدًا."
+    ]
+   ]
+  ],
+  "setup": [
+   [
+    "The project manager, the subcontract manager or a buyer records the work. A director or Finance accepts it.",
+    "يسجل العمل مدير المشروع أو مدير عقود الباطن أو المشتري. ويقبله المدير العام أو المالية."
+   ]
+  ]
+ },
+ {
+  "key": "work-corrections",
+  "menu": "jakh_operations.menu_service_reversals",
+  "article": "subcontracts",
+  "person": "accountant",
+  "related": [
+   "accepted-work",
+   "subcontract-certificates"
+  ],
+  "purpose": [
+   "Takes back work that was accepted by mistake.",
+   "يسترد عملًا قُبل بالخطأ."
+  ],
+  "when": [
+   "When a later measurement shows that less was done, or bad work is removed.",
+   "عندما يظهر قياس لاحق أن المنجز أقل، أو عندما يُزال عمل معيب."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Correct the quantity",
+     "صحح الكمية"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:service_entry_id",
+      "{} is the record that was wrong.",
+      "{} هو السجل الخاطئ."
+     ],
+     [
+      "field:quantity",
+      "Enter only the part to take back in {}.",
+      "أدخل في {} الجزء المسترد فقط."
+     ],
+     [
+      "field:reason",
+      "Write the {}.",
+      "اكتب {}."
+     ],
+     [
+      "button:action_submit",
+      "Press {}. A director or Finance approves it.",
+      "اضغط {}، ويعتمده المدير العام أو المالية."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "For Palm Crest Villas one unit of the installation work is to be taken back. The correction is a draft, so the old quantity still counts.",
+   "في فلل بالم كرست ستُسترد وحدة واحدة من أعمال التركيب. والتصحيح مسودة، فما زالت الكمية القديمة محسوبة."
+  ],
+  "after": [
+   "The cost of the project falls, and the quantity can be accepted again later.",
+   "تنخفض تكلفة المشروع، ويمكن قبول الكمية لاحقًا من جديد."
+  ],
+  "mistakes": [
+   [
+    [
+     "The correction is refused because of a bill",
+     "رُفض التصحيح بسبب فاتورة"
+    ],
+    [
+     "The work is billed already. Finance makes a credit note first.",
+     "فُوتر العمل بالفعل. تصدر المالية إشعارًا دائنًا أولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "order-changes",
+  "menu": "jakh_operations.menu_subcontract_amendments",
+  "article": "changes",
+  "person": "procurement",
+  "related": [
+   "variations",
+   "subcontract-orders"
+  ],
+  "purpose": [
+   "Changes the order of a subcontractor after a variation was approved.",
+   "يغيّر أمر المقاول من الباطن بعد اعتماد أمر تغييري."
+  ],
+  "when": [
+   "When the subcontractor does more or less work than ordered.",
+   "عندما ينفذ المقاول عملًا أكثر أو أقل من المطلوب."
+  ],
+  "setup": [
+   [
+    "Approve the variation first in {menu:jakh_operations.menu_variations}, and start the amendment from there.",
+    "اعتمد الأمر التغييري أولًا في {menu:jakh_operations.menu_variations} وابدأ التعديل من هناك."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Change the order",
+     "غيّر الأمر"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:variation_id",
+      "{} gives quantity, price and reason.",
+      "يعطي {} الكمية والسعر والسبب."
+     ],
+     [
+      "field:purchase_line_id",
+      "Choose the line that changes.",
+      "اختر السطر الذي يتغير."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Extra installation at the entrance of Palm Crest Villas is priced at AED 36,576. The amendment cannot be sent yet, because its variation is still a draft.",
+   "سُعّر التركيب الإضافي عند مدخل فلل بالم كرست بمبلغ 36,576 درهمًا. ولا يمكن إرسال التعديل بعد لأن أمره التغييري ما زال مسودة."
+  ],
+  "after": [
+   "When it is approved, the order and the commitment of the project change together.",
+   "عند اعتماده يتغير الأمر والتزام المشروع معًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "Approval says that budget is missing",
+     "يقول الاعتماد إن الميزانية ناقصة"
+    ],
+    [
+     "Raise the budget of the WBS line first with a budget revision.",
+     "ارفع ميزانية سطر هيكل العمل أولًا بتعديل ميزانية."
+    ]
+   ],
+   [
+    [
+     "Work cannot be left out",
+     "لا يمكن حذف عمل"
+    ],
+    [
+     "It is accepted or billed already. Correct that first.",
+     "قُبل أو فُوتر بالفعل. صحح ذلك أولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "subcontract-terms",
+  "menu": "jakh_operations.menu_subcontract_finance",
+  "article": "subcontracts",
+  "person": "accountant",
+  "related": [
+   "subcontract-certificates",
+   "subcontract-cash",
+   "subcontract-orders"
+  ],
+  "purpose": [
+   "The payment terms of a subcontractor: what is kept back, what is paid early and how it is paid back.",
+   "شروط الدفع للمقاول: ما يُحتجز وما يُدفع مقدمًا وكيف يُسترد."
+  ],
+  "when": [
+   "After the order is placed and before the first bill.",
+   "بعد صدور الأمر وقبل أول فاتورة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Set the terms",
+     "حدد الشروط"
+    ],
+    "domain": [
+     [
+      "partner_id.name",
+      "ilike",
+      "Titan"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:retention_percent",
+      "{} is kept back from each certificate.",
+      "يُحتجز {} من كل مستخلص."
+     ],
+     [
+      "field:retention_cap",
+      "It stops when {} is reached.",
+      "ويتوقف عند بلوغ {}."
+     ],
+     [
+      "field:advance_percent",
+      "{} is the most you may pay early. Zero means nothing.",
+      "{} هي أقصى ما يُدفع مقدمًا، والصفر يعني لا شيء."
+     ],
+     [
+      "field:retention_balance",
+      "{} is what you hold now.",
+      "{} هو ما تحتجزه الآن."
+     ],
+     [
+      "button:action_prepare_retention_release",
+      "{} starts paying it out.",
+      "يبدأ {} صرفه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "From Titan Piling 10% of each certificate is kept back, up to AED 174,000. Until now AED 112,752 is held.",
+   "يُحتجز من تايتن للأوتاد 10% من كل مستخلص حتى 174,000 درهم. والمحتجز حتى الآن 112,752 درهمًا."
+  ],
+  "after": [
+   "Each certificate works out the amounts by itself.",
+   "يحسب كل مستخلص المبالغ وحده."
+  ],
+  "mistakes": [
+   [
+    [
+     "The terms cannot be approved",
+     "لا يمكن اعتماد الشروط"
+    ],
+    [
+     "A first bill exists, or an account is missing. Terms come before the first bill.",
+     "توجد فاتورة أولى أو ينقص حساب. فالشروط تسبق أول فاتورة."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Retention",
+     "المحتجز"
+    ],
+    [
+     "Money kept back until the work has shown that it is good.",
+     "مبلغ يُحتجز حتى تثبت جودة العمل."
+    ]
+   ],
+   [
+    [
+     "Advance recovery",
+     "استرداد الدفعة المقدمة"
+    ],
+    [
+     "Taking back an early payment in small parts.",
+     "استرجاع الدفعة المبكرة على أجزاء صغيرة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "subcontract-certificates",
+  "menu": "jakh_operations.menu_subcontract_payment_certificates",
+  "article": "subcontracts",
+  "person": "accountant",
+  "related": [
+   "accepted-work",
+   "subcontract-terms",
+   "subcontract-cash"
+  ],
+  "tasks": [
+   "subcontract-certificate"
+  ],
+  "purpose": [
+   "Works out what a subcontractor is paid for accepted work, and makes the bill.",
+   "يحسب ما يُدفع للمقاول عن العمل المقبول وينشئ الفاتورة."
+  ],
+  "when": [
+   "After the work is accepted, usually once a month.",
+   "بعد قبول العمل، مرة في الشهر عادة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the certificates",
+     "اعرف المستخلصات"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:gross_amount",
+      "{} is the value of the work.",
+      "{} هي قيمة العمل."
+     ],
+     [
+      "column:retention_amount",
+      "{} is kept back.",
+      "{} يُحتجز."
+     ],
+     [
+      "column:net_before_tax",
+      "{} is paid now.",
+      "{} يُدفع الآن."
+     ],
+     [
+      "column:state",
+      "{} shows the next step.",
+      "يعرض {} الخطوة التالية."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read one certificate",
+     "اقرأ مستخلصًا"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "billed"
+     ]
+    ],
+    "order": "id desc",
+    "full": true,
+    "steps": [
+     [
+      "field:service_entry_id",
+      "{} is the work that is paid.",
+      "{} هو العمل الذي يُدفع."
+     ],
+     [
+      "field:net_before_tax",
+      "{} is the value less the money kept back and the advance.",
+      "{} هو القيمة ناقص المحتجز والدفعة المقدمة."
+     ],
+     [
+      "field:invoice_id",
+      "{} is the bill. Finance checks and posts it.",
+      "{} هي الفاتورة، وتراجعها المالية وترحّلها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Apex Facade did work worth AED 48,461.40 in June. Ten percent, AED 4,846.14, was kept back, so the bill was AED 43,615.26 before tax.",
+   "نفذت أبيكس للواجهات عملًا بقيمة 48,461.40 درهمًا في يونيو. واحتُجز 10% أي 4,846.14 درهمًا، فكانت الفاتورة 43,615.26 درهمًا قبل الضريبة."
+  ],
+  "after": [
+   "When the bill is posted, the payment can be recorded from here.",
+   "بعد ترحيل الفاتورة يمكن تسجيل الدفع من هنا."
+  ],
+  "mistakes": [
+   [
+    [
+     "The bill is posted with a mistake",
+     "رُحّلت الفاتورة وفيها خطأ"
+    ],
+    [
+     "Finance makes a credit note. Then cancel the certificate and make a new one.",
+     "تصدر المالية إشعارًا دائنًا، ثم ألغِ المستخلص وأنشئ واحدًا جديدًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "subcontract-cash",
+  "menu": "jakh_operations.menu_subcontract_cash_documents",
+  "article": "subcontracts",
+  "person": "accountant",
+  "related": [
+   "subcontract-terms",
+   "subcontract-certificates"
+  ],
+  "purpose": [
+   "Pays a subcontractor early, or pays out the money that was kept back.",
+   "يدفع للمقاول مقدمًا أو يصرف له المبلغ المحتجز."
+  ],
+  "when": [
+   "At the start of the work for an advance, and at the end for the kept money.",
+   "في بداية العمل للدفعة المقدمة، وفي نهايته للمحتجز."
+  ],
+  "setup": [
+   [
+    "Start it from the payment terms, where the buttons for both are.",
+    "ابدأ من شروط الدفع حيث يوجد زرا العمليتين."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read one payment",
+     "اقرأ دفعة"
+    ],
+    "domain": [],
+    "full": true,
+    "steps": [
+     [
+      "field:document_type",
+      "{} says whether it is an advance or a release.",
+      "يبيّن {} هل هي دفعة مقدمة أم إفراج."
+     ],
+     [
+      "field:amount",
+      "{} can never be more than the terms allow.",
+      "لا يتجاوز {} أبدًا ما تسمح به الشروط."
+     ],
+     [
+      "field:invoice_id",
+      "{} is the bill that was paid.",
+      "{} هي الفاتورة التي دُفعت."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "When the Oasis Mall work was finished, the AED 65,400 kept back from Apex Facade was paid out in July.",
+   "عند انتهاء عمل أواسيس مول صُرف في يوليو مبلغ 65,400 درهم المحتجز من أبيكس للواجهات."
+  ],
+  "mistakes": [
+   [
+    [
+     "The release is refused",
+     "رُفض الإفراج"
+    ],
+    [
+     "It is more than what is really held, or another release is still open.",
+     "هو أكثر من المحتجز فعلًا، أو يوجد إفراج آخر مفتوح."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "accepted-work-analysis",
+  "menu": "jakh_operations.menu_service_entry_analysis",
+  "article": "reports",
+  "person": "project_manager",
+  "related": [
+   "accepted-work",
+   "labour-plant-analysis"
+  ],
+  "purpose": [
+   "Adds up the accepted work of all subcontractors by project and month.",
+   "يجمع العمل المقبول لكل المقاولين حسب المشروع والشهر."
+  ],
+  "when": [
+   "When you compare the pace of subcontractors.",
+   "عندما تقارن سرعة المقاولين."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare",
+     "قارن"
+    ],
+    "width": 1500,
+    "height": 850,
+    "keep": 240,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "Press the plus sign to open a row further.",
+      "اضغط علامة الزائد لفتح السطر أكثر."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "Press a number to see the records behind it.",
+      "اضغط رقمًا لرؤية السجلات وراءه."
+     ],
+     [
+      "view:graph",
+      "Press {} for a picture.",
+      "اضغط {} لرسم."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Apex Facade was busiest in March and April 2026, with AED 157,418 of accepted work in each month.",
+   "كانت أبيكس للواجهات أكثر نشاطًا في مارس وأبريل 2026، بعمل مقبول قيمته 157,418 درهمًا في كل شهر."
+  ],
+  "mistakes": [
+   [
+    [
+     "The last month is empty",
+     "الشهر الأخير فارغ"
+    ],
+    [
+     "Work that waits for approval has no accepted value yet.",
+     "العمل المنتظر ليست له قيمة مقبولة بعد."
+    ]
+   ]
+  ]
+ }
+]

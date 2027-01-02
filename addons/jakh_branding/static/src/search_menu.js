@@ -121,7 +121,10 @@ export function jakhTwelveMonthsLabel(referenceMoment, offset) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// The panel's "Find" box: opens with the panel, focused (not on touch screens, where it would raise the keyboard).
+// The panel's "Find" box: opens with the panel. Clicking the search box of a list opens the panel too, and the words typed
+// next are a search of the records, so the search box keeps the focus. Until January 2027 "Find" took it: a name or a
+// number typed in the search box of any list found nothing, and Enter opened "Build a filter".
+// Opened any other way, "Find" is focused (not on touch screens, where it would raise the keyboard).
 // ---------------------------------------------------------------------------------------------------------------
 
 export class JakhSearchMenuFind extends Component {
@@ -136,7 +139,7 @@ export class JakhSearchMenuFind extends Component {
     setup() {
         onMounted(() => {
             this.props.onOpened();
-            if (!hasTouch()) {
+            if (!hasTouch() && !document.activeElement?.classList.contains("o_searchview_input")) {
                 this.input()?.focus();
             }
         });
@@ -153,7 +156,7 @@ export class JakhSearchMenuFind extends Component {
             ev.preventDefault();
             ev.stopPropagation();
             const panel = ev.target.closest(".jakh_search_menu");
-            const first = panel?.querySelector(".jakh_sm_columns .o-navigable:not(input):not(select)");
+            const first = panel?.querySelector(".jakh_sm_columns .o-navigable:not(input):not(select):not(.jakh_sm_action):not(.jakh_sm_save)");
             first?.click();
         }
     }

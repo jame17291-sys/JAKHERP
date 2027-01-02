@@ -17,7 +17,7 @@ SOURCES = ROOT / 'docs/walkthrough/tasks'
 LABELS = ROOT / 'docs/walkthrough/task-labels.json'
 PICTURES = ROOT / 'addons/jakh_core/static/documentation/guides'
 DATA = ROOT / 'addons/jakh_core/data/documentation/tasks.json'
-WIDTH = 1200
+WIDTH = 1800
 LANGUAGES = ('en', 'ar')
 AREAS = (
     ('everyone', 'For everyone', 'للجميع'), ('sales', 'Sales and tenders', 'المبيعات والمناقصات'),

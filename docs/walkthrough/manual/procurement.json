@@ -1,0 +1,1418 @@
+[
+ {
+  "key": "procurement-home",
+  "menu": "jakh_core.menu_area_procurement",
+  "article": "workspace",
+  "person": "procurement",
+  "related": [
+   "requisitions",
+   "purchase-orders",
+   "price-requests"
+  ],
+  "purpose": [
+   "The front page of the procurement area. It shows cards for the screens you may open.",
+   "الصفحة الأولى لقسم المشتريات. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  ],
+  "when": [
+   "When you look for a purchasing screen and do not know its place in the menu.",
+   "عندما تبحث عن شاشة للمشتريات ولا تعرف مكانها في القائمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find your screen",
+     "اعثر على شاشتك"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.jakh-area-card .jakh-area-title",
+      "Press the title of a card to open that screen.",
+      "اضغط عنوان البطاقة لفتح شاشتها."
+     ],
+     [
+      "css:.jakh-area-card li button",
+      "Or press one of the names under it.",
+      "أو اضغط أحد الأسماء تحته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The buyer of the sample company opens requisitions, orders and supplier responses from here. A project manager sees only the requisitions.",
+   "يفتح المشتري في شركة العينة من هنا طلبات الشراء والأوامر وردود الموردين. ولا يرى مدير المشروع إلا طلبات الشراء."
+  ],
+  "mistakes": [
+   [
+    [
+     "A screen from this guide is missing",
+     "شاشة من هذا الدليل غير موجودة"
+    ],
+    [
+     "Your designation does not include it. Ask an administrator.",
+     "وظيفتك لا تشملها. اسأل مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "procurement-dashboard",
+  "menu": "jakh_operations.menu_procurement_dashboard",
+  "article": "procurement",
+  "person": "purchase_manager",
+  "related": [
+   "requisitions",
+   "purchase-orders",
+   "requisition-analysis"
+  ],
+  "purpose": [
+   "The state of purchasing on one page: what waits, what is late and how much is ordered.",
+   "حالة المشتريات في صفحة واحدة: ما ينتظر وما تأخر وقيمة ما طُلب."
+  ],
+  "when": [
+   "At the start of the day, before you open single orders.",
+   "في بداية اليوم قبل فتح الأوامر المفردة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the page",
+     "اقرأ الصفحة"
+    ],
+    "height": 1000,
+    "steps": [
+     [
+      "css:.jakh-overview-kpi",
+      "Each box is one figure. Press it to see the records behind it.",
+      "كل مربع رقم واحد. اضغطه لرؤية السجلات وراءه."
+     ],
+     [
+      "css:.jakh-overview-kpi.is-danger",
+      "Red boxes need action today.",
+      "المربعات الحمراء تحتاج تصرفًا اليوم."
+     ],
+     [
+      "css:.jakh-overview-comparison",
+      "Here you compare the suppliers: what was ordered and what is still open.",
+      "هنا تقارن الموردين: ما طُلب وما زال مفتوحًا."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company ordered for AED 19.87 million in twelve months, and 93.4% came on time. Seven deliveries are late and one project has ordered more than its budget. These two red boxes come first.",
+   "طلبت شركة العينة بقيمة 19.87 مليون درهم خلال اثني عشر شهرًا، ووصل 93.4% في الموعد. سبعة تسليمات متأخرة، ومشروع واحد طلب أكثر من ميزانيته. وهذان المربعان الأحمران أولًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "A figure is not what you expect",
+     "رقم ليس كما تتوقع"
+    ],
+    [
+     "Press it and look at the list. Check also which project and dates are chosen at the top.",
+     "اضغطه وانظر إلى القائمة. وراجع المشروع والتواريخ المختارة في الأعلى."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "requisitions",
+  "menu": "jakh_operations.menu_purchase_requests",
+  "article": "procurement",
+  "person": "project_manager",
+  "related": [
+   "purchase-orders",
+   "requisition-analysis",
+   "wbs-budgets",
+   "material-requests"
+  ],
+  "tasks": [
+   "requisition"
+  ],
+  "purpose": [
+   "Asks purchasing to buy something for a project. Approval keeps the money in the budget.",
+   "يطلب من المشتريات شراء شيء لمشروع. والاعتماد يحجز المبلغ في الميزانية."
+  ],
+  "when": [
+   "When the store does not have what the site needs.",
+   "عندما لا يوجد في المخزن ما يحتاجه الموقع."
+  ],
+  "setup": [
+   [
+    "The WBS line must be released and have enough budget left.",
+    "يجب أن يكون سطر هيكل العمل معتمدًا وفيه ميزانية كافية."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Ask for goods",
+     "اطلب بضاعة"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Door frames, ground floor",
+       "إطارات الأبواب للطابق الأرضي"
+      ]
+     ],
+     [
+      "field:project_id",
+      "Palm Crest",
+      true
+     ],
+     [
+      "field:wbs_id",
+      "Internal finishes",
+      true
+     ],
+     [
+      "field:material_plan_reference",
+      [
+       "Door list D-12",
+       "قائمة الأبواب D-12"
+      ]
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:wbs_id",
+      "Choose the part of the project that pays in {}.",
+      "اختر في {} جزء المشروع الذي يتحمل التكلفة."
+     ],
+     [
+      "field:required_date",
+      "Enter the day the site needs it in {}.",
+      "أدخل في {} اليوم الذي يحتاجه فيه الموقع."
+     ],
+     [
+      "field:material_plan_reference",
+      "Name the drawing or list in {}.",
+      "اذكر المخطط أو القائمة في {}."
+     ],
+     [
+      "field:line_ids",
+      "Add a line for each item with its quantity. You need not know the price.",
+      "أضف سطرًا لكل بند مع كميته. ولا يلزم أن تعرف السعر."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "The buyer adds supplier and price",
+     "يضيف المشتري المورد والسعر"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "submitted"
+     ]
+    ],
+    "person": "procurement",
+    "click": [
+     "tab:pricing"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:supplier_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:cost_ids",
+      "Enter the price of each item.",
+      "أدخل سعر كل بند."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Approve it",
+     "اعتمده"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "submitted"
+     ]
+    ],
+    "person": "director",
+    "full": true,
+    "steps": [
+     [
+      "field:line_ids",
+      "Check what is asked and for which part.",
+      "راجع المطلوب والجزء الذي يخصه."
+     ],
+     [
+      "button:action_approve",
+      "{} keeps the money in the budget.",
+      "يحجز {} المبلغ في الميزانية."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Make the order",
+     "أنشئ الأمر"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "released"
+     ]
+    ],
+    "order": "id desc",
+    "person": "procurement",
+    "click": [
+     "tab:pricing"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:reserved_amount",
+      "{} is the money kept for it.",
+      "{} هو المبلغ المحجوز له."
+     ],
+     [
+      "button:action_jakh_process_orders",
+      "When the request is approved, the buyer makes the order here. Later {} opens it.",
+      "عند اعتماد الطلب ينشئ المشتري الأمر هنا. ولاحقًا يفتحه {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The site of Palm Crest Villas asks for 40 packs of blocks for villas 13 to 16. At AED 310 each, approval keeps AED 12,400 of the budget for the concrete frame.",
+   "يطلب موقع فلل بالم كرست 40 حزمة بلوك للفلل من 13 إلى 16. وبسعر 310 دراهم للحزمة يحجز الاعتماد 12,400 درهم من ميزانية الهيكل."
+  ],
+  "after": [
+   "The order is made with the same items and prices. Follow it in {menu:purchase.menu_purchase_form_action}.",
+   "يُنشأ الأمر بالبنود والأسعار نفسها. تابعه في {menu:purchase.menu_purchase_form_action}."
+  ],
+  "mistakes": [
+   [
+    [
+     "Approval is refused because of the budget",
+     "رُفض الاعتماد بسبب الميزانية"
+    ],
+    [
+     "The part has too little money left. Ask for a budget revision or buy less.",
+     "لم يبق في الجزء مال كافٍ. اطلب تعديل الميزانية أو اشترِ أقل."
+    ]
+   ],
+   [
+    [
+     "The price is missing",
+     "السعر ناقص"
+    ],
+    [
+     "The buyer enters it in the pricing tab before approval.",
+     "يدخله المشتري في تبويب الأسعار قبل الاعتماد."
+    ]
+   ],
+   [
+    [
+     "The wrong quantity was approved",
+     "اعتُمدت كمية خاطئة"
+    ],
+    [
+     "Cancel the reservation while there is no order, and make a new request.",
+     "ألغِ الحجز ما دام لا يوجد أمر، وأنشئ طلبًا جديدًا."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Requisition",
+     "طلب شراء"
+    ],
+    [
+     "A request inside the company. The supplier never sees it.",
+     "طلب داخل الشركة، ولا يراه المورد أبدًا."
+    ]
+   ],
+   [
+    [
+     "Budget reservation",
+     "حجز الميزانية"
+    ],
+    [
+     "Money set aside, so that nobody else can spend it.",
+     "مال يُخصص كي لا يصرفه غيرك."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "price-requests",
+  "menu": "purchase.menu_purchase_rfq",
+  "article": "procurement",
+  "person": "procurement",
+  "related": [
+   "purchase-orders",
+   "supplier-responses",
+   "purchase-agreements"
+  ],
+  "tasks": [
+   "ask-quotes"
+  ],
+  "purpose": [
+   "Orders that are not placed yet: you ask suppliers for a price.",
+   "أوامر لم تصدر بعد: تطلب من الموردين سعرًا."
+  ],
+  "when": [
+   "When you do not have a price, or want to compare suppliers.",
+   "عندما لا يكون لديك سعر أو تريد مقارنة الموردين."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the open requests",
+     "اعرف الطلبات المفتوحة"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:partner_id",
+      "{} is who you asked.",
+      "{} هو من سألته."
+     ],
+     [
+      "column:date_order",
+      "{} is the last day to answer.",
+      "{} هو آخر يوم للرد."
+     ],
+     [
+      "new",
+      "Press {} for a new request.",
+      "اضغط {} لطلب جديد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Ask for a price",
+     "اطلب سعرًا"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ],
+     [
+      "partner_id",
+      "!=",
+      false
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:partner_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:order_line",
+      "Add the products and quantities.",
+      "أضف المنتجات والكميات."
+     ],
+     [
+      "field:date_planned",
+      "Say when you need the goods in {}.",
+      "اذكر متى تحتاج البضاعة في {}."
+     ],
+     [
+      "button:action_rfq_send",
+      "{} opens the email. Read it before you send it.",
+      "يفتح {} الرسالة. اقرأها قبل إرسالها."
+     ],
+     [
+      "button:button_confirm",
+      "When price and date are right, {} places the order.",
+      "عندما يصح السعر والموعد يصدر {} الأمر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company asks Gulf Readymix for 10 windows. The supplier offers AED 1,200 each, with six ready now and four in ten days.",
+   "تطلب شركة العينة 10 نوافذ من غلف ريدي مكس. ويعرض المورد 1,200 درهم للنافذة، ست جاهزة الآن وأربع بعد عشرة أيام."
+  ],
+  "mistakes": [
+   [
+    [
+     "The email went to the wrong person",
+     "ذهبت الرسالة إلى الشخص الخطأ"
+    ],
+    [
+     "Correct the email on the vendor and send it again.",
+     "صحح البريد في بيانات المورد وأرسلها مجددًا."
+    ]
+   ],
+   [
+    [
+     "The supplier offers less than you need",
+     "المورد يعرض أقل مما تحتاج"
+    ],
+    [
+     "Lower the quantity here and ask a second supplier for the rest.",
+     "أنقص الكمية هنا واطلب الباقي من مورد ثانٍ."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Request for quotation",
+     "طلب عرض سعر"
+    ],
+    [
+     "A letter that asks a supplier for a price. It is not an order.",
+     "رسالة تسأل المورد عن السعر، وليست أمرًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "purchase-orders",
+  "menu": "purchase.menu_purchase_form_action",
+  "article": "procurement",
+  "person": "procurement",
+  "related": [
+   "price-requests",
+   "receipts",
+   "requisitions",
+   "purchase-report"
+  ],
+  "tasks": [
+   "follow-deliveries",
+   "close-order"
+  ],
+  "purpose": [
+   "Everything you ordered, how much of it has arrived and what the supplier may still bill.",
+   "كل ما طلبته، وكم وصل منه، وما بقي للمورد أن يفوتره."
+  ],
+  "when": [
+   "Every day, to call suppliers who are late.",
+   "كل يوم، للاتصال بالموردين المتأخرين."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find what is late",
+     "اعرف المتأخر"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:date_planned",
+      "Look for past dates in {}.",
+      "ابحث عن التواريخ الماضية في {}."
+     ],
+     [
+      "column:origin",
+      "{} is the requisition behind the order.",
+      "{} هو طلب الشراء وراء الأمر."
+     ],
+     [
+      "column:invoice_status",
+      "{} says whether a bill is still to come.",
+      "يبيّن {} هل بقيت فاتورة."
+     ],
+     [
+      "css:.o_searchview_dropdown_toggler, .o_searchview",
+      "Press the search box to see only orders whose rest is to be closed.",
+      "اضغط مربع البحث لرؤية الأوامر التي يجب إغلاق باقيها فقط."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read one order",
+     "اقرأ أمرًا"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "P00070"
+     ]
+    ],
+    "full": true,
+    "width": 1900,
+    "steps": [
+     [
+      "column:order_line.product_qty",
+      "{} is what you ordered.",
+      "{} هو ما طلبته."
+     ],
+     [
+      "column:order_line.qty_received",
+      "{} is what arrived.",
+      "{} هو ما وصل."
+     ],
+     [
+      "column:order_line.jakh_closed_quantity",
+      "{} is what will not come any more.",
+      "{} هو ما لن يصل بعد الآن."
+     ],
+     [
+      "column:order_line.price_unit",
+      "{} is the agreed price.",
+      "{} هو السعر المتفق عليه."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Close what will not come",
+     "أغلق ما لن يصل"
+    ],
+    "domain": [
+     [
+      "name",
+      "=",
+      "P00071"
+     ]
+    ],
+    "full": true,
+    "width": 1900,
+    "steps": [
+     [
+      "css:.alert-warning",
+      "This notice appears when the store answered that no rest will come.",
+      "يظهر هذا التنبيه عندما يجيب المخزن أن الباقي لن يصل."
+     ],
+     [
+      "button:action_jakh_close_rest",
+      "Press {}, write why and confirm. The money is free for the project again.",
+      "اضغط {} واكتب السبب وأكد، فيعود المبلغ متاحًا للمشروع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Of 1,200 hollow blocks 900 arrived, and the store said that no more will come. Until the buyer closes the rest, AED 900 stay blocked in the budget. For the cement this is done: of 400 bags 340 arrived and 60 were closed.",
+   "من 1,200 بلوك مفرغ وصل 900، وقال المخزن إن الباقي لن يصل. وحتى يغلق المشتري الباقي يبقى 900 درهم محجوزًا في الميزانية. أما الإسمنت فانتهى أمره: وصل 340 كيسًا من 400 وأُغلق 60."
+  ],
+  "after": [
+   "The store receives the goods in {menu:stock.in_picking}. Then the supplier's bill is matched with what arrived.",
+   "يستلم المخزن البضاعة في {menu:stock.in_picking}، ثم تُطابق فاتورة المورد بما وصل."
+  ],
+  "mistakes": [
+   [
+    [
+     "The price changed after the order",
+     "تغيّر السعر بعد الأمر"
+    ],
+    [
+     "Agree it in writing and correct the line before the goods arrive. Above the budget it needs a new approval.",
+     "اتفق كتابة وصحح السطر قبل وصول البضاعة. وفوق الميزانية يلزم اعتماد جديد."
+    ]
+   ],
+   [
+    [
+     "The rest was closed by mistake",
+     "أُغلق الباقي بالخطأ"
+    ],
+    [
+     "It cannot be undone. Order the goods again.",
+     "لا يمكن التراجع. اطلب البضاعة من جديد."
+    ]
+   ],
+   [
+    [
+     "The order cannot be cancelled",
+     "لا يمكن إلغاء الأمر"
+    ],
+    [
+     "Goods have arrived. Return them first, or close only the rest.",
+     "وصلت بضاعة. أعدها أولًا، أو أغلق الباقي فقط."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "purchase-agreements",
+  "menu": "purchase_requisition.menu_purchase_requisition_pro_mgt",
+  "article": "procurement",
+  "person": "purchase_manager",
+  "related": [
+   "purchase-orders",
+   "vendor-prices"
+  ],
+  "purpose": [
+   "Prices agreed with a supplier for some time, so that you need not ask each time.",
+   "أسعار متفق عليها مع مورد لمدة، فلا تسأل كل مرة."
+  ],
+  "when": [
+   "For goods you order again and again, such as tiles or fuel.",
+   "للبضاعة التي تطلبها مرارًا مثل البلاط أو الوقود."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Write the agreement",
+     "اكتب الاتفاق"
+    ],
+    "domain": [],
+    "full": true,
+    "steps": [
+     [
+      "field:vendor_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:requisition_type",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:date_start",
+      "Enter from when to when it is good.",
+      "أدخل مدة صلاحيته."
+     ],
+     [
+      "field:line_ids",
+      "Enter the products with the agreed price.",
+      "أدخل المنتجات بالسعر المتفق عليه."
+     ],
+     [
+      "button:action_confirm",
+      "Press {}. Orders can now use it.",
+      "اضغط {}، فتستطيع الأوامر استخدامه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company prepares an agreement for 100 m² of tiles at AED 42. It is a draft, so orders do not use the price yet.",
+   "تحضّر شركة العينة اتفاقًا على 100 متر مربع من البلاط بسعر 42 درهمًا. وهو مسودة، فلا تستخدم الأوامر سعره بعد."
+  ],
+  "mistakes": [
+   [
+    [
+     "An order has the wrong price",
+     "الأمر بسعر خاطئ"
+    ],
+    [
+     "Choose the agreement on the order. Without it the normal price is used.",
+     "اختر الاتفاق في الأمر. وبدونه يُستخدم السعر العادي."
+    ]
+   ],
+   [
+    [
+     "The agreement is over",
+     "انتهى الاتفاق"
+    ],
+    [
+     "Close it and write a new one. Old orders keep their price.",
+     "أغلقه واكتب واحدًا جديدًا. وتحتفظ الأوامر القديمة بسعرها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "vendors",
+  "menu": "purchase.menu_procurement_management_supplier_name",
+  "article": "procurement",
+  "person": "purchase_manager",
+  "also": [
+   "account.menu_account_supplier"
+  ],
+  "related": [
+   "vendor-prices",
+   "purchase-orders",
+   "supplier-responses"
+  ],
+  "purpose": [
+   "The companies you buy from, with their contacts, tax number and bank account.",
+   "الشركات التي تشتري منها، مع جهات الاتصال والرقم الضريبي والحساب البنكي."
+  ],
+  "when": [
+   "Before the first order to a new supplier.",
+   "قبل أول أمر لمورد جديد."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a vendor",
+     "اعثر على مورد"
+    ],
+    "height": 850,
+    "steps": [
+     [
+      "css:.o_searchview",
+      "Search first. A second entry for the same company splits its history.",
+      "ابحث أولًا. فالإدخال الثاني للشركة نفسها يقسم سجلها."
+     ],
+     [
+      "row:0",
+      "Press a row to open the company.",
+      "اضغط سطرًا لفتح الشركة."
+     ],
+     [
+      "new",
+      "Press {} for a new company.",
+      "اضغط {} لشركة جديدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Enter a new vendor",
+     "أدخل موردًا جديدًا"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "css:.oe_title h1 input, .oe_title h1 textarea, h1 input",
+      [
+       "Example Doors Trading",
+       "شركة المثال للأبواب"
+      ]
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "css:.oe_title h1, h1",
+      "Type the name as it stands on the trade licence.",
+      "اكتب الاسم كما في الرخصة التجارية."
+     ],
+     [
+      "field:email",
+      "Orders are sent to this {}.",
+      "تُرسل الأوامر إلى {} هذا."
+     ],
+     [
+      "field:vat",
+      "Enter the tax number. Without it the tax of the bill cannot be claimed back.",
+      "أدخل الرقم الضريبي. وبدونه لا تُسترد ضريبة الفاتورة."
+     ],
+     [
+      "tab:contact_addresses",
+      "Add the people you talk to in {}.",
+      "أضف من تتواصل معهم في {}."
+     ],
+     [
+      "tab:sales_purchases",
+      "Set when you pay in {}.",
+      "حدد موعد الدفع في {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Amber Dune Building Materials sells cement and blocks to the sample company. Its record shows both orders, the receipts and the bills in one place.",
+   "تبيع أمبر ديون لمواد البناء الإسمنت والبلوك لشركة العينة. ويعرض سجلها الأمرين والاستلامات والفواتير في مكان واحد."
+  ],
+  "mistakes": [
+   [
+    [
+     "The same vendor exists twice",
+     "المورد نفسه موجود مرتين"
+    ],
+    [
+     "Choose both in the list and merge them from the action menu.",
+     "اختر الاثنين في القائمة وادمجهما من قائمة الإجراءات."
+    ]
+   ],
+   [
+    [
+     "A letter asks for payment to a new bank account",
+     "رسالة تطلب الدفع إلى حساب بنكي جديد"
+    ],
+    [
+     "Call the vendor on the number you already know before you change anything.",
+     "اتصل بالمورد على الرقم الذي تعرفه قبل تغيير أي شيء."
+    ]
+   ]
+  ],
+  "setup": [
+   [
+    "A purchase manager or a director adds vendors. A buyer asks them for a new one.",
+    "يضيف الموردين مدير المشتريات أو المدير العام. ويطلب المشتري منهما موردًا جديدًا."
+   ]
+  ]
+ },
+ {
+  "key": "purchase-products",
+  "menu": "purchase.menu_procurement_partner_contact_form",
+  "article": "products",
+  "person": "procurement",
+  "related": [
+   "store-products",
+   "vendor-prices"
+  ],
+  "purpose": [
+   "The products you can buy, with the last cost and the stock.",
+   "المنتجات التي يمكن شراؤها، مع آخر تكلفة والمخزون."
+  ],
+  "when": [
+   "When you need the code, the unit or the supplier of a product.",
+   "عندما تحتاج رمز منتج أو وحدته أو مورده."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find a product",
+     "اعثر على منتج"
+    ],
+    "height": 850,
+    "steps": [
+     [
+      "css:.o_searchview",
+      "Type a part of the name or the code.",
+      "اكتب جزءًا من الاسم أو الرمز."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Each card shows the cost and the stock.",
+      "تعرض كل بطاقة التكلفة والمخزون."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "See who sells it",
+     "اعرف من يبيعه"
+    ],
+    "domain": [
+     [
+      "default_code",
+      "=",
+      "JSD-MAT3"
+     ]
+    ],
+    "click": [
+     "tab:purchase"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:seller_ids",
+      "The suppliers stand here with price and delivery time.",
+      "الموردون هنا مع السعر ومدة التسليم."
+     ],
+     [
+      "field:description_purchase",
+      "{} is printed on every order of this product.",
+      "يُطبع {} في كل أمر لهذا المنتج."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Porcelain tiles come from Al Quoz at AED 42 per m² for 10 m² or more, within five days.",
+   "يأتي البلاط من القوز بسعر 42 درهمًا للمتر المربع لعشرة أمتار أو أكثر خلال خمسة أيام."
+  ],
+  "mistakes": [
+   [
+    [
+     "A product is not in this list",
+     "منتج ليس في هذه القائمة"
+    ],
+    [
+     "It is not marked for purchase. The inventory manager or an administrator turns that on.",
+     "ليس معلّمًا للشراء. يفعّل ذلك مدير المخزون أو مدير النظام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "purchase-report",
+  "menu": "purchase.purchase_report",
+  "article": "reports",
+  "person": "purchase_manager",
+  "related": [
+   "purchase-orders",
+   "requisition-analysis"
+  ],
+  "purpose": [
+   "Adds up what you bought, by supplier, product or month.",
+   "يجمع ما اشتريته حسب المورد أو المنتج أو الشهر."
+  ],
+  "when": [
+   "Before you talk to a supplier about better prices.",
+   "قبل التفاوض مع مورد على أسعار أفضل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare",
+     "قارن"
+    ],
+    "height": 850,
+    "steps": [
+     [
+      "css:.o_graph_renderer",
+      "Each bar or point is a sum of orders.",
+      "كل عمود أو نقطة مجموع أوامر."
+     ],
+     [
+      "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle",
+      "Choose what to count, such as value or days to arrival.",
+      "اختر ما تعدّه، مثل القيمة أو أيام الوصول."
+     ],
+     [
+      "view:pivot",
+      "Press {} to put suppliers in rows.",
+      "اضغط {} لوضع الموردين في أسطر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company bought for AED 7.6 million from Emirates Cement and for AED 7.5 million from Gulf Readymix. These two are the first to ask for a yearly price.",
+   "اشترت شركة العينة بقيمة 7.6 ملايين درهم من إمارات سمنت و7.5 ملايين من غلف ريدي مكس. فهما أول من يُطلب منهما سعر سنوي."
+  ],
+  "mistakes": [
+   [
+    [
+     "The sum is higher than the bills",
+     "المجموع أعلى من الفواتير"
+    ],
+    [
+     "It counts orders, also when the goods or the bill are not there yet.",
+     "يحسب الأوامر، حتى إن لم تصل البضاعة أو الفاتورة بعد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "purchase-settings",
+  "menu": "purchase.menu_purchase_general_settings",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "purchase-orders",
+   "purchase-agreements"
+  ],
+  "purpose": [
+   "Turns optional parts of purchasing on or off for the whole company.",
+   "يفعّل أجزاء اختيارية من المشتريات أو يوقفها للشركة كلها."
+  ],
+  "when": [
+   "Once, before the first order.",
+   "مرة واحدة قبل أول أمر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose how you buy",
+     "اختر طريقة الشراء"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_setting_box",
+      "Each box is one option. Its text says what changes.",
+      "كل مربع خيار، ويشرح نصه ما يتغير."
+     ],
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Press {}. The page reloads.",
+      "اضغط {}، فتُحمّل الصفحة من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company stops orders that are above the budget of their WBS line. Another choice only warns. Everything promised on that line counts: requisitions, subcontracts, direct orders and plant bookings.",
+   "توقف شركة العينة الأوامر التي تتجاوز ميزانية سطر هيكل العمل. ويوجد خيار آخر يكتفي بالتحذير. ويُحسب كل ما التُزم به على هذا السطر: طلبات الشراء وعقود الباطن والأوامر المباشرة وحجوزات المعدات."
+  ],
+  "mistakes": [
+   [
+    [
+     "An option does not work for old orders",
+     "خيار لا يعمل للأوامر القديمة"
+    ],
+    [
+     "Most options count only for new orders.",
+     "تنطبق معظم الخيارات على الأوامر الجديدة فقط."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "vendor-prices",
+  "menu": "purchase.menu_product_pricelist_action2_purchase",
+  "article": "procurement",
+  "person": "purchase_manager",
+  "related": [
+   "vendors",
+   "purchase-agreements",
+   "purchase-products"
+  ],
+  "purpose": [
+   "The price of each supplier for each product, with the smallest quantity and the delivery time.",
+   "سعر كل مورد لكل منتج، مع أقل كمية ومدة التسليم."
+  ],
+  "when": [
+   "When a supplier sends a new price list.",
+   "عندما يرسل مورد قائمة أسعار جديدة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the prices",
+     "اعرف الأسعار"
+    ],
+    "width": 1600,
+    "steps": [
+     [
+      "column:partner_id",
+      "{} sells it.",
+      "يبيعه {}."
+     ],
+     [
+      "column:price",
+      "{} is filled in on new orders.",
+      "يُملأ {} في الأوامر الجديدة."
+     ],
+     [
+      "column:delay",
+      "{} is the days from order to arrival.",
+      "{} هو عدد الأيام من الأمر إلى الوصول."
+     ],
+     [
+      "new",
+      "Press {} to add a price.",
+      "اضغط {} لإضافة سعر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Al Quoz sells tiles for AED 42. If a second supplier offers 40, add a line for them too, and the order takes the better one.",
+   "تبيع القوز البلاط بسعر 42 درهمًا. فإن عرض مورد آخر 40 فأضف له سطرًا أيضًا، فيأخذ الأمر الأفضل."
+  ],
+  "mistakes": [
+   [
+    [
+     "The old price is still used",
+     "ما زال السعر القديم يُستخدم"
+    ],
+    [
+     "The new price starts later or needs a larger quantity. Check the dates and the quantity.",
+     "يبدأ السعر الجديد لاحقًا أو يحتاج كمية أكبر. راجع التواريخ والكمية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "supplier-responses",
+  "menu": "jakh_portal.supplier_submission_menu",
+  "article": "portal",
+  "person": "procurement",
+  "related": [
+   "price-requests",
+   "purchase-orders",
+   "vendors"
+  ],
+  "purpose": [
+   "What suppliers sent through their own page: prices, invoices, dates and messages.",
+   "ما أرسله الموردون من صفحتهم: الأسعار والفواتير والمواعيد والرسائل."
+  ],
+  "when": [
+   "When you receive a notice that a supplier has answered.",
+   "عندما يصلك إشعار بأن موردًا رد."
+  ],
+  "setup": [
+   [
+    "The supplier needs a login to the portal. An administrator invites them.",
+    "يحتاج المورد إلى دخول للبوابة، ويدعوه مدير النظام."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what came in",
+     "اعرف ما وصل"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "column:kind",
+      "{} says what was sent.",
+      "يبيّن {} ما أُرسل."
+     ],
+     [
+      "column:order_id",
+      "{} is the order it belongs to.",
+      "{} هو الأمر الذي يتبعه."
+     ],
+     [
+      "column:state",
+      "Look for answers that are not decided yet.",
+      "ابحث عن الردود التي لم تُقرر بعد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Decide",
+     "اتخذ القرار"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "submitted"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:comment",
+      "Read what the supplier wrote.",
+      "اقرأ ما كتبه المورد."
+     ],
+     [
+      "field:review_note",
+      "Write your answer in {}. The supplier sees it.",
+      "اكتب ردك في {}، ويراه المورد."
+     ],
+     [
+      "button:action_accept",
+      "Press {}.",
+      "اضغط {}."
+     ],
+     [
+      "button:action_reject",
+      "Or press {} when something is missing.",
+      "أو اضغط {} عندما ينقص شيء."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Use an accepted price",
+     "استخدم سعرًا مقبولًا"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "accepted"
+     ],
+     [
+      "kind",
+      "=",
+      "quote"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:line_ids",
+      "These are the prices and the quantity ready now.",
+      "هذه هي الأسعار والكمية الجاهزة الآن."
+     ],
+     [
+      "button:action_apply_quote",
+      "{} puts them on the price request.",
+      "يضعها {} في طلب السعر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Gulf Readymix sent a price without the certificate of the frames. The buyer asked for it, and the second price came with it and was accepted.",
+   "أرسل غلف ريدي مكس سعرًا بلا شهادة الإطارات. طلبها المشتري، فجاء السعر الثاني معها وقُبل."
+  ],
+  "after": [
+   "An accepted invoice becomes a draft bill. Finance checks and posts it.",
+   "تصبح الفاتورة المقبولة مسودة فاتورة، وتراجعها المالية وترحّلها."
+  ],
+  "mistakes": [
+   [
+    [
+     "A supplier sent the wrong file",
+     "أرسل المورد ملفًا خاطئًا"
+    ],
+    [
+     "Ask for a correction. They send a new answer; the old one stays on record.",
+     "اطلب التصحيح، فيرسل ردًا جديدًا ويبقى القديم محفوظًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-landed-costs",
+  "menu": "jakh_operations.menu_landed_costs",
+  "article": "landed",
+  "person": "project_accountant",
+  "related": [
+   "purchase-orders",
+   "landed-costs",
+   "overhead-allocation"
+  ],
+  "purpose": [
+   "Divides freight, customs and handling over the goods of one or more orders, and over their projects.",
+   "يوزع الشحن والجمارك والمناولة على بضاعة أمر أو أكثر وعلى مشاريعها."
+  ],
+  "when": [
+   "When such a cost belongs to goods that were bought for projects.",
+   "عندما تخص هذه التكلفة بضاعة اشتُريت لمشاريع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Enter the cost",
+     "أدخل التكلفة"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:description",
+      [
+       "Sea freight, windows",
+       "شحن بحري للنوافذ"
+      ]
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:description",
+      "Say what it is in {}.",
+      "اذكر ما هي في {}."
+     ],
+     [
+      "field:order_ids",
+      "Choose the orders in {}.",
+      "اختر الأوامر في {}."
+     ],
+     [
+      "field:split_method",
+      "Choose how to divide it in {}.",
+      "اختر طريقة التوزيع في {}."
+     ],
+     [
+      "field:charge_line_ids",
+      "Choose the bill lines of the carrier here.",
+      "اختر هنا أسطر فاتورة الناقل."
+     ],
+     [
+      "button:action_compute",
+      "Press {} and check the shares.",
+      "اضغط {} وراجع الحصص."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one draft for freight and handling. It has no bill yet, so its amount is zero and nothing can be posted.",
+   "لدى شركة العينة مسودة واحدة للشحن والمناولة. وليس لها فاتورة بعد، فمبلغها صفر ولا يمكن ترحيلها."
+  ],
+  "after": [
+   "Goods still in stock become dearer. For goods already used, the project gets the cost.",
+   "تزيد تكلفة البضاعة الباقية في المخزون. أما المستخدمة فيتحمل المشروع تكلفتها."
+  ],
+  "mistakes": [
+   [
+    [
+     "The bill of the carrier is not in the list",
+     "فاتورة الناقل ليست في القائمة"
+    ],
+    [
+     "It is not posted yet, or it was used before. Ask Finance.",
+     "لم تُرحّل بعد أو استُخدمت من قبل. اسأل المالية."
+    ]
+   ],
+   [
+    [
+     "There are two screens for landed cost",
+     "توجد شاشتان للتكلفة الإضافية"
+    ],
+    [
+     "Use this one for goods bought for projects. Use the one in the stores for your general stock.",
+     "استخدم هذه للبضاعة المشتراة للمشاريع، واستخدم شاشة المخازن لمخزونك العام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "requisition-analysis",
+  "menu": "jakh_operations.menu_requisition_analysis",
+  "article": "reports",
+  "person": "purchase_manager",
+  "related": [
+   "requisitions",
+   "purchase-report",
+   "wbs-budgets"
+  ],
+  "purpose": [
+   "Shows how much money each project asked to spend, by month and by stage.",
+   "يبيّن كم طلب كل مشروع أن يصرف حسب الشهر والمرحلة."
+  ],
+  "when": [
+   "Every month, to plan the cash and the work of the buyers.",
+   "كل شهر لتخطيط السيولة وعمل المشترين."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare the projects",
+     "قارن المشاريع"
+    ],
+    "width": 1500,
+    "height": 850,
+    "keep": 240,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "Press the plus sign to open a row further.",
+      "اضغط علامة الزائد لفتح السطر أكثر."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "Press a number to see its requests.",
+      "اضغط رقمًا لرؤية طلباته."
+     ],
+     [
+      "view:graph",
+      "Press {} for a picture of the same figures.",
+      "اضغط {} لرسم بالأرقام نفسها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Almost all 55 requests of the sample company became orders. Only one waits for approval and two are drafts, so the buyers are not behind.",
+   "أصبحت كل طلبات شركة العينة الـ55 تقريبًا أوامر. واحد فقط ينتظر الاعتماد واثنان مسودتان، فالمشترون غير متأخرين."
+  ],
+  "mistakes": [
+   [
+    [
+     "Draft requests show no money",
+     "المسودات بلا مبلغ"
+    ],
+    [
+     "Money is kept only when a request is approved.",
+     "لا يُحجز المبلغ إلا عند اعتماد الطلب."
+    ]
+   ]
+  ]
+ }
+]

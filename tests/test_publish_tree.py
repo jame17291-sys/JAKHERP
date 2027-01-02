@@ -95,7 +95,12 @@ class TestPublicationCandidate(unittest.TestCase):
         for path in allowed:
             self.assertIsNone(publish.path_rejection(path), path)
         self.assertIsNone(publish.path_rejection('website/deploy/runtime', directory=True))
-        rejected = ['website/deploy/runtime/server.conf', 'website/deploy/runtime/sessions/a.json',
+        manual = 'addons/jakh_core/static/documentation/manual/'
+        self.assertIsNone(publish.path_rejection(manual + 'clip-workshop-screen-ar.webm'))
+        self.assertIsNone(publish.path_rejection('addons/jakh_core/data/documentation/manual/workshop.json'))
+        rejected = [manual + 'recording.webm', manual + 'deep/clip-a-en.webm', 'addons/jakh_core/static/clip-a-en.webm',
+                    'addons/jakh_core/data/documentation/manual/export.csv.gz',
+                    'website/deploy/runtime/server.conf', 'website/deploy/runtime/sessions/a.json',
                     'website/.env', 'website/server/.npmrc', 'website/public/data.sql.gz',
                     'website/public/assets/video-customer-20261229.mp4', 'website/public/video-meet-jakh-20261229.mp4',
                     'website/public/assets/dump.gz', 'website/public/assets/nested/app.js.br',

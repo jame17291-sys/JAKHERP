@@ -40,6 +40,7 @@ from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools.float_utils import float_round
 
+from odoo.addons.jakh_core.workflow import local_moment
 from .procurement import FINANCIAL, form_action, lock_records, require_role
 from .execution_controls import _has_server_defaults
 
@@ -477,7 +478,7 @@ class ResourceAssignment(models.Model):
             super(ResourceAssignment, booking).write({'end_at': moment, 'planned_quantity': quantity})
             self.env['jakh.audit.event']._append(row.company_id, 'resource_allocation.closed_early', row, {
                 'end_at': fields.Datetime.to_string(moment), 'reason': reason})
-            booking.message_post(body=_('Ended early on %(moment)s: %(reason)s', moment=fields.Datetime.to_string(moment), reason=reason))
+            booking.message_post(body=_('Ended early on %(moment)s: %(reason)s', moment=local_moment(booking.company_id, moment), reason=reason))
             # The booking keeps at least its minimum, in quantity as in amount.
             booking._jakh_release_unused(booking._jakh_rated_cost(quantity), max(quantity, booking.minimum_quantity))
         return True

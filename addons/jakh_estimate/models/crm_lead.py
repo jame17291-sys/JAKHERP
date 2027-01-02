@@ -14,6 +14,7 @@ class CrmLead(models.Model):
     jakh_source_payload = fields.Json(string='Original CRM fields', readonly=True, copy=False, groups=FINANCIAL)
     jakh_estimate_ids = fields.One2many('jakh.estimate', 'opportunity_id', string='Construction estimates', readonly=True)
     jakh_estimate_count = fields.Integer(string='Estimates', compute='_compute_jakh_estimate_count')
+    jakh_has_estimate = fields.Boolean(string='Has an estimate', compute='_compute_jakh_has_estimate', compute_sudo=True)
     jakh_linked_contract_count = fields.Integer(string='Contracts', compute='_compute_jakh_linked_counts')
     jakh_linked_project_count = fields.Integer(string='Projects', compute='_compute_jakh_linked_counts')
     _unique_jakh_source = models.Constraint('UNIQUE(company_id, jakh_source_system, jakh_source_id)', 'An original CRM reference can be registered only once in the company.')
@@ -22,6 +23,11 @@ class CrmLead(models.Model):
     def _compute_jakh_estimate_count(self):
         for lead in self:
             lead.jakh_estimate_count = len(lead.jakh_estimate_ids)
+
+    @api.depends('jakh_estimate_ids')
+    def _compute_jakh_has_estimate(self):
+        for lead in self:
+            lead.jakh_has_estimate = bool(lead.jakh_estimate_ids)
 
     @api.constrains('jakh_source_amount', 'jakh_source_currency_id')
     def _check_source_currency(self):

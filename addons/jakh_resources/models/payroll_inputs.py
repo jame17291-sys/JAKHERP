@@ -196,6 +196,17 @@ def leave_pay_fractions(env, company_id, employees, start, end, settings):
         ('request_date_from', '<=', end), ('request_date_to', '>=', start),
     ], order='request_date_from, id')
     issues = []
+    # A request nobody decided yet would be paid in full, and the check said that nothing stops the payroll (January 2027).
+    for leave in Leave.search([
+            ('company_id', '=', company_id), ('employee_id', 'in', employees.ids), ('state', 'in', ('confirm', 'validate1')),
+            ('request_date_from', '<=', end), ('request_date_to', '>=', start)], order='request_date_from, id'):
+        kind = leave.work_entry_type_id
+        if kind.unpaid or Decimal(str(kind.amount_rate)) != 1:
+            issues.append(PayrollIssue(
+                leave.employee_id, leave,
+                env._(_lt('%(name)s asked for %(type)s in this month and nobody decided it yet: these days would be paid in full.',
+                          name=leave.employee_id.name, type=kind.name)),
+                env._(_lt('Approve or refuse the request.'))))
     parts = defaultdict(lambda: defaultdict(list))
     for leave in leaves:
         kind = leave.work_entry_type_id

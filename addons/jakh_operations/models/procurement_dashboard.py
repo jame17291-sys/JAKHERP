@@ -219,3 +219,13 @@ class ProcurementDashboard(models.Model):
                              'planned date has passed and not everything is received. On time: received by the planned '
                              'date (target %s%%).', int(ON_TIME_TARGET)),
         }
+
+
+class ResPartner(models.Model):
+    _inherit = 'res.partner'
+
+    def _compute_on_time_rate(self):
+        """More delivered than ordered is not more than all on time."""
+        super()._compute_on_time_rate()
+        for partner in self.filtered(lambda partner: partner.on_time_rate > 100):
+            partner.on_time_rate = 100

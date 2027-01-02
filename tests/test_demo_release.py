@@ -1,6 +1,7 @@
 """The demo release tool: its rules, checked without a server (deploy/release/demo_release.py)."""
 import ast
 import datetime as dt
+import hashlib
 import importlib.util
 from pathlib import Path
 import re
@@ -86,6 +87,26 @@ class SampleRecords(unittest.TestCase):
                         {'accounts': {**accounts, 'companies': [('1', 'c'), ('2', 'c')]}},
                         {'accounts': {**accounts, 'groups': [('1', 'g')]}}):
             self.assertFalse(tool.examples_ok(self.BEFORE, self.after(**changes)), changes)
+
+    def test_the_clean_up_may_archive_the_test_accounts_and_nothing_more(self):
+        """The leftovers of old tests stayed on the demo because no release could archive an account (2 January 2027)."""
+        line = lambda *values: hashlib.sha256('|'.join(values).encode()).hexdigest()
+        archived, asked = line('2', 'jd2@invalid.test', 'x', 'f', '9', '1'), []
+        def query(sql):
+            asked.append(sql)
+            return '2|jd2@invalid.test|x|f|9|1' if 'false' in sql else ''
+        changes = tool.account_changes(query, 'tidy')
+        self.assertEqual(changes, {2: archived})
+        self.assertEqual(tool.account_changes(query, 'people'), {})
+        self.assertIn('user_admin', asked[0])
+        groups = {'companies': [(1, 7), (2, 7)], 'groups': [(1, 5), (2, 5)]}
+        before = {**self.BEFORE, 'accounts': {'users': {1: 'a', 2: 'b'}, **groups}}
+        after = lambda users: self.after(accounts={'users': users, **groups})
+        self.assertTrue(tool.examples_ok(before, after({1: 'a', 2: archived}), changes))
+        self.assertTrue(tool.examples_ok(before, after({1: 'a', 2: 'b'}), changes))
+        self.assertFalse(tool.examples_ok(before, after({1: 'a', 2: archived}), {}), 'another step may not archive it')
+        self.assertFalse(tool.examples_ok(before, after({1: archived, 2: 'b'}), changes))
+        self.assertFalse(tool.examples_ok(before, after({1: 'a', 2: 'another password'}), changes))
 
     def test_the_scripts_compile_and_their_last_line_is_what_the_tool_waits_for(self):
         self.assertEqual(list(tool.EXAMPLES), [name + step for name in tool.SAMPLES for step in ('', '-verify')])
@@ -384,6 +405,11 @@ class Restores(unittest.TestCase):
         text = (RELEASE / 'demo_release.py').read_text()
         self.assertNotIn('--single-transaction', text)
         self.assertEqual(text.count("'pg_restore', '--exit-on-error', '--no-owner'"), 1)
+
+    def test_corrected_arabic_texts_reach_the_running_demo(self):
+        update = [line for line in (RELEASE / 'demo_release.py').read_text(encoding='utf-8').splitlines() if "command += ['-u'" in line]
+        self.assertEqual(len(update), 1)
+        self.assertIn("'--i18n-overwrite'", update[0], 'An update alone keeps every Arabic text that the database already has')
 
     def test_the_rehearsal_restores_the_upgraded_dump_as_the_switch_over_will(self):
         text = (RELEASE / 'demo_release.py').read_text()

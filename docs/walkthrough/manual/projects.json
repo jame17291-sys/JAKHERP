@@ -1,0 +1,4449 @@
+[
+ {
+  "key": "projects-home",
+  "menu": "jakh_core.menu_area_projects",
+  "article": "workspace",
+  "person": "project_manager",
+  "related": [
+   "projects",
+   "project-set-up",
+   "wbs-budgets"
+  ],
+  "purpose": [
+   "The front page of the Projects area. It shows cards for the screens you may open.",
+   "الصفحة الأولى لقسم المشاريع. تعرض بطاقات للشاشات التي يمكنك فتحها."
+  ],
+  "when": [
+   "When you look for a screen of a project and do not know its place in the menu.",
+   "عندما تبحث عن شاشة تخص المشاريع ولا تعرف مكانها في القائمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find your screen",
+     "اعثر على شاشتك"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.jakh-area-card .jakh-area-title",
+      "Press the title of a card to open that screen.",
+      "اضغط عنوان البطاقة لفتح شاشتها."
+     ],
+     [
+      "css:.jakh-area-card li button",
+      "Or press one of the names under it.",
+      "أو اضغط أحد الأسماء تحته."
+     ]
+    ],
+    "tip": [
+     "Hold the handle at the top of a card and drag it, to put the ones you use most first.",
+     "أمسك المقبض أعلى البطاقة واسحبها لتضع الأكثر استخدامًا أولًا."
+    ]
+   }
+  ],
+  "example": [
+   "The project manager of the sample company sees set-up, mobilisation, WBS, schedule and cost screens here. A storekeeper sees far fewer cards, because the page shows only what the person may open.",
+   "يرى مدير المشروع في شركة العينة شاشات الإعداد والتجهيز وهيكل العمل والجدول والتكلفة. ويرى أمين المخزن بطاقات أقل، لأن الصفحة تعرض ما يحق للشخص فتحه فقط."
+  ],
+  "mistakes": [
+   [
+    [
+     "A screen from this guide is missing",
+     "شاشة من هذا الدليل غير موجودة"
+    ],
+    [
+     "Your designation does not include it. Ask an administrator, who can add it.",
+     "وظيفتك لا تشملها. اطلبها من مدير النظام فهو من يضيفها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-set-up",
+  "menu": "jakh_workflow.menu_project_onboarding",
+  "article": "mobilisation",
+  "person": "director",
+  "related": [
+   "projects",
+   "wbs-budgets",
+   "mobilisation-plans"
+  ],
+  "purpose": [
+   "A checklist that takes a new project from a won tender to an open site in six steps.",
+   "قائمة تحقق تنقل المشروع الجديد من مناقصة فائزة إلى موقع مفتوح في ست خطوات."
+  ],
+  "when": [
+   "As soon as a tender is won, or when you start a project without a tender. Come back to it until every step is done.",
+   "فور الفوز بمناقصة، أو عند بدء مشروع بلا مناقصة. وارجع إليها حتى تكتمل كل الخطوات."
+  ],
+  "setup": [
+   [
+    "Each step belongs to somebody: the estimator, the director, Finance and the project manager. The checklist shows the work; each person still does it with their own rights.",
+    "لكل خطوة صاحبها: المُسعّر والمدير العام والمالية ومدير المشروع. القائمة تعرض العمل، وينفذه كل شخص بصلاحيته."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See how far each project is",
+     "اعرف مرحلة كل مشروع"
+    ],
+    "steps": [
+     [
+      "column:project_id",
+      "Each row is one project.",
+      "كل سطر مشروع واحد."
+     ],
+     [
+      "column:progress",
+      "{} shows how much of the set-up is done.",
+      "يعرض {} ما أُنجز من الإعداد."
+     ],
+     [
+      "new",
+      "Press {} to start a new checklist.",
+      "اضغط {} لبدء قائمة جديدة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Start a direct project",
+     "ابدأ مشروعًا مباشرًا"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:new_project_name",
+      [
+       "Warehouse extension",
+       "توسعة المستودع"
+      ]
+     ]
+    ],
+    "steps": [
+     [
+      "field:path",
+      "Choose how the project starts.",
+      "اختر كيف يبدأ المشروع."
+     ],
+     [
+      "field:new_project_name",
+      "Without a tender, type the {}. With a tender, choose the estimate instead.",
+      "بلا مناقصة اكتب {}. ومع مناقصة اختر التسعير بدلًا منه."
+     ],
+     [
+      "field:client_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "button:action_step_project",
+      "Press {}. The project and its cost centre are made.",
+      "اضغط {}، فيُنشأ المشروع ومركز تكلفته."
+     ]
+    ],
+    "click": [
+     "css:.o_field_widget[name=path] .o_radio_item:nth-child(2) label"
+    ]
+   },
+   {
+    "title": [
+     "Work through the steps",
+     "نفّذ الخطوات"
+    ],
+    "domain": [
+     [
+      "path",
+      "=",
+      "tender"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:step_project",
+      "A green mark means that the step is done.",
+      "العلامة الخضراء تعني أن الخطوة منجزة."
+     ],
+     [
+      "button:action_step_budget",
+      "Each step has a button that opens the right screen.",
+      "لكل خطوة زر يفتح الشاشة الصحيحة."
+     ],
+     [
+      "field:team_line_ids",
+      "Choose one project manager and the other people of the team.",
+      "اختر مدير مشروع واحدًا وباقي أشخاص الفريق."
+     ],
+     [
+      "button:action_apply_team",
+      "Press {}. The project manager is set and the team follows the project.",
+      "اضغط {}، فيُعيَّن مدير المشروع ويتابع الفريق المشروع."
+     ],
+     [
+      "field:step_mobilise",
+      "The last step turns green when the mobilisation plan is approved and its first tasks are done.",
+      "تصبح الخطوة الأخيرة خضراء عند اعتماد خطة التعبئة والحشد وإنجاز مهامها الأولى."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Marina Gate Residences came from a won tender and has 5 of 6 steps done. Only mobilisation is open, because its plan waits for approval. The villa renovation in Jumeirah Park was a direct award: only its first step is done, so the BOQ comes next.",
+   "جاء مشروع مارينا غيت من مناقصة فائزة وأُنجزت 5 من 6 خطوات. بقيت التعبئة والحشد فقط لأن خطته تنتظر الاعتماد. أما تجديد فيلا جميرا بارك فكان ترسية مباشرة: أُنجزت خطوته الأولى فقط، والتالي هو جدول الكميات."
+  ],
+  "after": [
+   "When all six steps are done, the site can order, receive and record work. The checklist stays as a record of who was on the team.",
+   "عند اكتمال الخطوات الست يستطيع الموقع الطلب والاستلام وتسجيل العمل. وتبقى القائمة سجلًا لأعضاء الفريق."
+  ],
+  "mistakes": [
+   [
+    [
+     "The team step went back to to do",
+     "عادت خطوة الفريق إلى غير منجزة"
+    ],
+    [
+     "Somebody changed the team. Press the button again to apply the new team.",
+     "غيّر أحدهم الفريق. اضغط الزر مجددًا لتطبيق الفريق الجديد."
+    ]
+   ],
+   [
+    [
+     "A person of the team cannot open the project",
+     "لا يستطيع عضو في الفريق فتح المشروع"
+    ],
+    [
+     "That person is limited to selected projects. The ERP sends the administrator a reminder; they add the project.",
+     "هذا الشخص محصور في مشاريع محددة. يرسل النظام تذكيرًا لمدير النظام ليضيف المشروع."
+    ]
+   ],
+   [
+    [
+     "The budget step does not turn green",
+     "خطوة الميزانية لا تصبح خضراء"
+    ],
+    [
+     "One WBS line is still a draft. The director releases it in {menu:jakh_core.menu_wbs}.",
+     "ما زال أحد أسطر هيكل العمل مسودة. يعتمده المدير العام في {menu:jakh_core.menu_wbs}."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Direct award",
+     "ترسية مباشرة"
+    ],
+    [
+     "Work you received without a tender in this ERP.",
+     "عمل حصلت عليه دون مناقصة في هذا النظام."
+    ]
+   ],
+   [
+    [
+     "BOQ",
+     "جدول الكميات"
+    ],
+    [
+     "The list of work items with quantities and prices that you agreed with the client.",
+     "قائمة بنود العمل بكمياتها وأسعارها المتفق عليها مع العميل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mobilisation-plans",
+  "menu": "jakh_workflow.menu_mobilisation_plans",
+  "article": "mobilisation",
+  "person": "project_manager",
+  "related": [
+   "mobilisation-templates",
+   "mobilisation-status",
+   "mobilisation-assets",
+   "project-set-up"
+  ],
+  "purpose": [
+   "One plan for each project that says what the site needs, who does what, and later how the site is cleared.",
+   "خطة واحدة لكل مشروع تبيّن ما يحتاجه الموقع ومن يفعل ماذا، ثم كيف يُخلى الموقع لاحقًا."
+  ],
+  "when": [
+   "After the contract is active and before anybody moves to site. Use the same plan again when the works end.",
+   "بعد تفعيل العقد وقبل انتقال أي شخص إلى الموقع. واستخدم الخطة نفسها عند انتهاء الأعمال."
+  ],
+  "setup": [
+   [
+    "The project needs at least one released WBS line, because every item is charged to one.",
+    "يحتاج المشروع إلى سطر هيكل عمل معتمد واحد على الأقل، لأن كل بند يُحمّل على سطر."
+   ],
+   [
+    "A ready template saves time. Directors keep them in {menu:jakh_workflow.menu_mobilisation_templates}.",
+    "القالب الجاهز يوفر الوقت. ويحفظه المديرون العامون في {menu:jakh_workflow.menu_mobilisation_templates}."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Start the plan",
+     "ابدأ الخطة"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:project_id",
+      "Silver Palm",
+      true
+     ],
+     [
+      "field:duration_months",
+      "9"
+     ]
+    ],
+    "steps": [
+     [
+      "field:project_id",
+      "Choose the {}. The contract follows.",
+      "اختر {}، ويتبعه العقد."
+     ],
+     [
+      "field:template_id",
+      "Choose a {} that fits the building.",
+      "اختر {} يناسب المبنى."
+     ],
+     [
+      "field:wbs_id",
+      "{} carries the items that have no preliminaries line of their own.",
+      "يحمل {} البنود التي ليس لها سطر أعمال تمهيدية خاص."
+     ],
+     [
+      "field:mobilisation_date",
+      "Enter the day the site opens and how many months it stays.",
+      "أدخل يوم فتح الموقع وعدد أشهر بقائه."
+     ],
+     [
+      "save",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Load the list and give each item a cost",
+     "حمّل القائمة وأعطِ كل بند تكلفة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "order": "id desc",
+    "click": [
+     "tab:items"
+    ],
+    "width": 2000,
+    "steps": [
+     [
+      "button:action_load_template",
+      "{} fills both lists. It replaces what is already there.",
+      "يملأ {} القائمتين، ويستبدل الموجود."
+     ],
+     [
+      "column:item_ids.quantity",
+      "Correct the {}.",
+      "صحّح {}."
+     ],
+     [
+      "column:item_ids.wbs_id",
+      "Every item needs a {}.",
+      "يحتاج كل بند إلى {}."
+     ],
+     [
+      "column:item_ids.unit_cost",
+      "Enter the {}. The approval route depends on the total.",
+      "أدخل {}. يعتمد مسار الاعتماد على المجموع."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Approve the plan",
+     "اعتمد الخطة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "to_approve"
+     ]
+    ],
+    "person": "director",
+    "steps": [
+     [
+      "field:estimated_cost",
+      "Check the {}.",
+      "راجع {}."
+     ],
+     [
+      "button:action_approve",
+      "A director presses {}.",
+      "يضغط المدير العام {}."
+     ],
+     [
+      "button:action_jakh_return",
+      "{} sends it back with your reason.",
+      "يعيدها {} مع السبب."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Follow the work until the site is open",
+     "تابع العمل حتى يُفتح الموقع"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "mobilising"
+     ]
+    ],
+    "click": [
+     "tab:tasks"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "field:progress",
+      "{} counts the tasks before demobilisation.",
+      "يحسب {} المهام التي تسبق الإخلاء."
+     ],
+     [
+      "column:task_ids.check_detail",
+      "Some tasks finish by themselves. {} names the record that proves it.",
+      "تكتمل بعض المهام وحدها. ويسمي {} السجل الذي يثبت ذلك."
+     ],
+     [
+      "button:action_open",
+      "Open any other task, add the file it asks for, and mark it done there.",
+      "افتح أي مهمة أخرى وأضف الملف المطلوب ثم ضع علامة الإنجاز."
+     ],
+     [
+      "tab:requests",
+      "{} shows what was asked for and how far it is.",
+      "يعرض {} ما طُلب ومرحلته."
+     ],
+     [
+      "button:action_mark_mobilised",
+      "Press {} when everything is done.",
+      "اضغط {} عندما ينتهي كل شيء."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Clear the site at the end",
+     "أخلِ الموقع في النهاية"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "demobilising"
+     ]
+    ],
+    "click": [
+     "tab:demobilisation"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:demob_line_ids.name",
+      "The ERP lists what is still on the site.",
+      "يسرد النظام ما بقي في الموقع."
+     ],
+     [
+      "column:demob_line_ids.status_detail",
+      "{} follows the real records. You never tick a line by hand.",
+      "يتبع {} السجلات الفعلية، ولا تضع علامة على السطر يدويًا."
+     ],
+     [
+      "button:action_prepare_return_transfer",
+      "{} makes one transfer back to the yard.",
+      "ينشئ {} نقلًا واحدًا إلى الساحة."
+     ],
+     [
+      "button:action_mark_demobilised",
+      "{} works only when nothing is left.",
+      "لا يعمل {} إلا عندما لا يبقى شيء."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Harbour Logistics Warehouse opens its site in 12 days for 8 months. The template brought 16 tasks and 9 items. After approval one press made an equipment request for seven kinds of machines and a draft requisition for the signboard. Three tasks were already done, because the guarantees and the advance invoice exist.",
+   "يفتح مستودع هاربر موقعه بعد 12 يومًا ولمدة 8 أشهر. جلب القالب 16 مهمة و9 بنود. وبعد الاعتماد أنشأت ضغطة واحدة طلب معدات لسبعة أنواع من الآلات ومسودة طلب شراء للوحة. وكانت ثلاث مهام منجزة، للضمانات وفاتورة الدفعة المقدمة، لوجود سجلاتها."
+  ],
+  "after": [
+   "The plant team and Procurement work on the requests. The project's last set-up step turns green when the first tasks are done.",
+   "يعمل فريق الآليات والمشتريات على الطلبات. وتصبح آخر خطوة في إعداد المشروع خضراء عند إنجاز المهام الأولى."
+  ],
+  "mistakes": [
+   [
+    [
+     "The plan cannot be submitted",
+     "لا يمكن إرسال الخطة"
+    ],
+    [
+     "An item has no cost, no released WBS line or no product to buy. The message names it.",
+     "بند بلا تكلفة أو بلا سطر معتمد أو بلا منتج للشراء. وتذكره الرسالة."
+    ]
+   ],
+   [
+    [
+     "The plan is approved but something must change",
+     "الخطة معتمدة لكن يجب تغيير شيء"
+    ],
+    [
+     "Approved items are fixed. Add the missing thing with a normal equipment request or requisition.",
+     "البنود المعتمدة ثابتة. أضف الناقص بطلب معدات أو طلب شراء عادي."
+    ]
+   ],
+   [
+    [
+     "The site cannot be marked clear",
+     "لا يمكن تأكيد خلو الموقع"
+    ],
+    [
+     "The message lists what is left. Return it, end its hire or charge it to the project.",
+     "تذكر الرسالة ما بقي. أعِده أو أنهِ استئجاره أو حمّله على المشروع."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Mobilisation",
+     "التجهيز"
+    ],
+    [
+     "Everything needed to open a site: papers, people, machines and services.",
+     "كل ما يلزم لفتح الموقع: الأوراق والأشخاص والآلات والخدمات."
+    ]
+   ],
+   [
+    [
+     "Demobilisation",
+     "الإخلاء"
+    ],
+    [
+     "Clearing the site and sending everything back.",
+     "إخلاء الموقع وإعادة كل شيء."
+    ]
+   ],
+   [
+    [
+     "Preliminaries",
+     "الأعمال التمهيدية"
+    ],
+    [
+     "Costs of running the site that belong to no single part of the building.",
+     "تكاليف تشغيل الموقع التي لا تخص جزءًا واحدًا من المبنى."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mobilisation-templates",
+  "menu": "jakh_workflow.menu_mobilisation_templates",
+  "article": "mobilisation",
+  "person": "director",
+  "related": [
+   "mobilisation-plans"
+  ],
+  "purpose": [
+   "Ready lists of tasks and items, so that nobody forgets a permit or a guard hut on a new site.",
+   "قوائم جاهزة من المهام والبنود، كي لا ينسى أحد تصريحًا أو غرفة حارس في موقع جديد."
+  ],
+  "when": [
+   "When your sites always need the same things, or when an authority changes what it asks for. Only directors change templates.",
+   "عندما تحتاج مواقعك الأشياء نفسها دائمًا، أو عندما تغيّر جهة ما متطلباتها. ولا يغير القوالب إلا المديرون العامون."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose or make a template",
+     "اختر قالبًا أو أنشئ واحدًا"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "One {} for each kind of building.",
+      "{} لكل نوع من المباني."
+     ],
+     [
+      "new",
+      "Press {} for a new kind.",
+      "اضغط {} لنوع جديد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "List the tasks",
+     "اسرد المهام"
+    ],
+    "domain": [],
+    "click": [
+     "tab:tasks"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:task_ids.stage",
+      "{} says when the task happens.",
+      "يبيّن {} متى تُنفذ المهمة."
+     ],
+     [
+      "column:task_ids.check_code",
+      "{} says which record finishes the task by itself. The others are marked by hand.",
+      "يبيّن {} السجل الذي يُكمل المهمة وحده. والباقي يُعلَّم يدويًا."
+     ],
+     [
+      "column:task_ids.evidence_required",
+      "Turn {} on when a file must prove it.",
+      "فعّل {} عندما يجب أن يثبتها ملف."
+     ],
+     [
+      "column:task_ids.responsible_group_id",
+      "{} is the team whose job it is.",
+      "{} هو الفريق المسؤول."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "List the items",
+     "اسرد البنود"
+    ],
+    "domain": [],
+    "click": [
+     "tab:items"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:item_ids.equipment_category_id",
+      "For a machine, choose the category. For goods, choose the product instead.",
+      "للآلة اختر الفئة، وللبضاعة اختر المنتج بدلًا منها."
+     ],
+     [
+      "column:item_ids.charge_type",
+      "{} says whether it is paid once, for the time on site or when it leaves.",
+      "يبيّن {} هل يُدفع مرة واحدة أو عن مدة البقاء أو عند الخروج."
+     ],
+     [
+      "column:item_ids.preferred_source",
+      "{} is only a hint for the plant team.",
+      "{} مجرد إشارة لفريق الآليات."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The template for villas and low buildings has 16 tasks, from the performance bond to handing the site back, and 9 items such as the site office, two welfare units, a guard hut and a generator.",
+   "يضم قالب الفلل والمباني المنخفضة 16 مهمة من ضمان الأداء إلى تسليم الموقع، و9 بنود مثل مكتب الموقع ووحدتي مرافق وغرفة حارس ومولد."
+  ],
+  "mistakes": [
+   [
+    [
+     "A change does not show in a running plan",
+     "لا يظهر التغيير في خطة قائمة"
+    ],
+    [
+     "A plan keeps its own copy. Only new plans take the change.",
+     "تحتفظ الخطة بنسختها. ولا يأخذ التغيير إلا الخطط الجديدة."
+    ]
+   ],
+   [
+    [
+     "A permit task is out of date",
+     "مهمة تصريح قديمة"
+    ],
+    [
+     "Tasks marked for checking come from general sources. Confirm the rule with the authority, then correct the template.",
+     "المهام المعلّمة للتحقق جاءت من مصادر عامة. تأكد من الجهة ثم صحح القالب."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mobilisation-status",
+  "menu": "jakh_workflow.menu_mobilisation_status",
+  "article": "mobilisation",
+  "person": "director",
+  "related": [
+   "mobilisation-plans",
+   "mobilisation-assets"
+  ],
+  "purpose": [
+   "One card for each plan, sorted by stage, so that you see at a glance which site is waiting.",
+   "بطاقة لكل خطة مرتبة حسب المرحلة، لترى بنظرة أي موقع ينتظر."
+  ],
+  "when": [
+   "In the weekly meeting, or when you want to know what holds a site back.",
+   "في الاجتماع الأسبوعي، أو عندما تريد معرفة ما يؤخر موقعًا."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the cards",
+     "اقرأ البطاقات"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Each card shows the project, its dates and what is still open.",
+      "تعرض كل بطاقة المشروع وتواريخه وما بقي مفتوحًا."
+     ],
+     [
+      "css:.o_kanban_group:nth-child(2) .o_kanban_header, .o_kanban_header",
+      "Each column is a stage.",
+      "كل عمود مرحلة."
+     ],
+     [
+      "view:list",
+      "Press {} for the same plans in rows.",
+      "اضغط {} لرؤية الخطط نفسها في أسطر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company one plan is a draft, one waits for the director, one site is being opened and one is being cleared. The one to act on today is the plan that waits.",
+   "في شركة العينة خطة مسودة، وأخرى تنتظر المدير العام، وموقع يُفتح وآخر يُخلى. وما يحتاج تصرفًا اليوم هو الخطة المنتظرة."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot drag a card to the next stage",
+     "لا يمكن سحب البطاقة إلى المرحلة التالية"
+    ],
+    [
+     "The stage follows the real work. Open the plan and use its buttons.",
+     "تتبع المرحلة العمل الفعلي. افتح الخطة واستخدم أزرارها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "mobilisation-assets",
+  "menu": "jakh_workflow.menu_mobilisation_assets",
+  "article": "mobilisation",
+  "person": "director",
+  "related": [
+   "mobilisation-plans",
+   "mobilisation-status"
+  ],
+  "purpose": [
+   "Adds up what all sites need, where it comes from and what it costs.",
+   "يجمع ما تحتاجه كل المواقع ومصدره وتكلفته."
+  ],
+  "when": [
+   "When you decide whether to buy, hire or move machines between sites.",
+   "عندما تقرر الشراء أو الاستئجار أو نقل الآلات بين المواقع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare the sources",
+     "قارن المصادر"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "Each row is a project. The columns are the sources. Things that were not asked for yet stand apart.",
+      "كل سطر مشروع، والأعمدة هي المصادر. وما لم يُطلب بعد يظهر منفصلًا."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "The numbers are the quantity and the estimated cost. Press one to see the items behind it.",
+      "الأرقام هي الكمية والتكلفة التقديرية. اضغط رقمًا لرؤية البنود وراءه."
+     ],
+     [
+      "view:list",
+      "Press {} for every item with its dates.",
+      "اضغط {} لرؤية كل بند مع تواريخه."
+     ]
+    ],
+    "keep": 240
+   },
+   {
+    "title": [
+     "Read the items",
+     "اقرأ البنود"
+    ],
+    "click": [
+     "view:list"
+    ],
+    "width": 2000,
+    "steps": [
+     [
+      "column:quantity",
+      "{} is how many the site needs. Press the slider at the right end of the header to show the dates too.",
+      "{} هي العدد الذي يحتاجه الموقع. اضغط زر الأعمدة في آخر صف العناوين لإظهار التواريخ أيضًا."
+     ],
+     [
+      "column:source",
+      "{} says where it really comes from.",
+      "يبيّن {} مصدره الفعلي."
+     ],
+     [
+      "column:estimated_cost",
+      "{} covers all its months.",
+      "يشمل {} كل أشهره."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The machines of the four sample plans are not sourced yet. They are by far the largest part of the cost. If two sites need a generator at different times, one machine can serve both.",
+   "لم يُحدد مصدر آلات خطط العينة الأربع بعد، وهي أكبر جزء من التكلفة. وإذا احتاج موقعان مولدًا في وقتين مختلفين فقد تكفي آلة واحدة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The total looks too low",
+     "المجموع يبدو منخفضًا"
+    ],
+    [
+     "Items without a cost count as zero. Open the draft plan and enter their unit cost.",
+     "البنود بلا تكلفة تُحسب صفرًا. افتح مسودة الخطة وأدخل تكلفة الوحدة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "demobilisation-returns",
+  "menu": "jakh_workflow.menu_demobilisation_returns",
+  "article": "mobilisation",
+  "person": "director",
+  "related": [
+   "mobilisation-plans"
+  ],
+  "purpose": [
+   "Lists everything that left a site: sent back, off hire, lost or damaged.",
+   "يسرد كل ما خرج من موقع: ما أُعيد وما أُوقف استئجاره وما فُقد أو تلف."
+  ],
+  "when": [
+   "When you close a project, or when you want to know what a site lost.",
+   "عند إغلاق مشروع، أو عندما تريد معرفة ما فقده الموقع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what left the site",
+     "اعرف ما خرج من الموقع"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:kind",
+      "{} says what happened to it.",
+      "يبيّن {} ما حدث له."
+     ],
+     [
+      "column:quantity",
+      "{} is how much left.",
+      "{} هي المقدار الذي خرج."
+     ],
+     [
+      "column:destination_project_id",
+      "{} is filled when it went to another site.",
+      "يُملأ {} إذا ذهب إلى موقع آخر."
+     ],
+     [
+      "column:status",
+      "{} tells you whether it is finished.",
+      "يخبرك {} هل انتهى."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A damaged safety barrier of Palm Crest Villas still waits for approval. Until it is approved, the barrier counts as being on the site.",
+   "ما زال حاجز سلامة تالف من فلل بالم كرست ينتظر الاعتماد. وحتى اعتماده يُعد الحاجز موجودًا في الموقع."
+  ],
+  "mistakes": [
+   [
+    [
+     "An item that went back is missing",
+     "بند أُعيد لا يظهر"
+    ],
+    [
+     "Its transfer was not received at the other end. Ask the yard to receive it.",
+     "لم يُستلم نقله في الطرف الآخر. اطلب من الساحة استلامه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "projects",
+  "menu": "project.menu_projects_group_stage",
+  "article": "projects",
+  "person": "project_manager",
+  "related": [
+   "project-set-up",
+   "project-tasks",
+   "wbs-budgets",
+   "project-templates"
+  ],
+  "purpose": [
+   "The register of all projects. Each project card leads to its tasks, its money, its team and its places.",
+   "سجل كل المشاريع. تقود بطاقة كل مشروع إلى مهامه وماله وفريقه وأماكنه."
+  ],
+  "when": [
+   "To open a project, to see which ones are at risk, or to change the team, the dates or the buildings.",
+   "لفتح مشروع، أو لمعرفة المشاريع المعرضة للخطر، أو لتغيير الفريق أو التواريخ أو المباني."
+  ],
+  "setup": [
+   [
+    "New projects start in {menu:jakh_workflow.menu_project_onboarding}, so that the BOQ and the budget come with them.",
+    "تبدأ المشاريع الجديدة من {menu:jakh_workflow.menu_project_onboarding} ليأتي معها جدول الكميات والميزانية."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find the project",
+     "اعثر على المشروع"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Press a card to open its tasks.",
+      "اضغط البطاقة لفتح مهام المشروع."
+     ],
+     [
+      "css:.o_kanban_group .o_kanban_header",
+      "Each column is a stage. Drag a card when the project moves on.",
+      "كل عمود مرحلة. اسحب البطاقة عندما ينتقل المشروع."
+     ],
+     [
+      "view:list",
+      "Press {} to compare dates and people in rows.",
+      "اضغط {} لمقارنة التواريخ والأشخاص في أسطر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Open the project itself",
+     "افتح المشروع نفسه"
+    ],
+    "domain": [
+     [
+      "name",
+      "ilike",
+      "Palm Crest"
+     ]
+    ],
+    "full": true,
+    "width": 1700,
+    "steps": [
+     [
+      "css:.oe_button_box, .o-form-buttonbox",
+      "These buttons open the tasks, the cost and billing page, the updates and the store.",
+      "تفتح هذه الأزرار المهام وصفحة التكلفة والفوترة والتحديثات والمخزن."
+     ],
+     [
+      "field:user_id",
+      "The {} approves and receives reminders.",
+      "يعتمد {} ويستلم التذكيرات."
+     ],
+     [
+      "field:date_start",
+      "Keep the planned dates correct. Late projects are found by them.",
+      "حافظ على صحة التواريخ المخططة، فبها تُعرف المشاريع المتأخرة."
+     ],
+     [
+      "tab:jakh_overview",
+      "{} shows the state of the money and the open points.",
+      "يعرض {} حالة المال والنقاط المفتوحة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Set up the buildings of the site",
+     "أعِد مباني الموقع"
+    ],
+    "domain": [
+     [
+      "name",
+      "ilike",
+      "Palm Crest"
+     ]
+    ],
+    "click": [
+     "tab:jakh_project_setup"
+    ],
+    "width": 1700,
+    "steps": [
+     [
+      "field:jakh_location_ids",
+      "A director adds a line to {} for each building, floor or zone. Orders and inspections can then name the place.",
+      "يضيف المدير العام سطرًا في {} لكل مبنى أو طابق أو منطقة، لتذكر الأوامر والفحوص المكان."
+     ]
+    ],
+    "person": "director"
+   },
+   {
+    "title": [
+     "Say who may open it",
+     "حدد من يفتحه"
+    ],
+    "domain": [
+     [
+      "name",
+      "ilike",
+      "Palm Crest"
+     ]
+    ],
+    "click": [
+     "tab:settings"
+    ],
+    "width": 1700,
+    "full": true,
+    "steps": [
+     [
+      "field:privacy_visibility",
+      "Choose who can see the project.",
+      "اختر من يرى المشروع."
+     ],
+     [
+      "field:allow_timesheets",
+      "Turn {} on so that people can record hours.",
+      "فعّل {} ليسجل الأشخاص ساعاتهم."
+     ],
+     [
+      "field:allow_milestones",
+      "Turn {} on when you follow important dates.",
+      "فعّل {} عندما تتابع مواعيد مهمة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Palm Crest Villas runs from 2 January 2026 to 2 July 2027. Its card shows three tasks. Its five WBS lines together hold a budget of AED 26,201,000.",
+   "يمتد مشروع فلل بالم كرست من 2 يناير 2026 إلى 2 يوليو 2027. وتعرض بطاقته ثلاث مهام. وتحمل أسطر هيكل عمله الخمسة ميزانية مجموعها 26,201,000 درهم."
+  ],
+  "after": [
+   "Everything you order, receive, measure or bill names this project, so its reports fill themselves.",
+   "كل ما تطلبه أو تستلمه أو تقيسه أو تفوتره يذكر هذا المشروع، فتمتلئ تقاريره وحدها."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot find a project",
+     "لا تجد مشروعًا"
+    ],
+    [
+     "Remove the filter in the search box. If it is still missing, you are not on its team; ask the administrator.",
+     "أزل المرشح من مربع البحث. وإن بقي غائبًا فأنت لست في فريقه، فاسأل مدير النظام."
+    ]
+   ],
+   [
+    [
+     "A project was made here and its BOQ is missing",
+     "أُنشئ مشروع هنا وجدول كمياته ناقص"
+    ],
+    [
+     "A project made here is empty. Open its set-up checklist and follow the steps.",
+     "المشروع المنشأ هنا فارغ. افتح قائمة إعداده واتبع الخطوات."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "my-tasks",
+  "menu": "project.menu_project_management_my_tasks",
+  "article": "communication",
+  "person": "project_manager",
+  "related": [
+   "project-tasks",
+   "projects",
+   "my-timesheets"
+  ],
+  "purpose": [
+   "The tasks that are given to you, from every project.",
+   "المهام المسندة إليك من كل المشاريع."
+  ],
+  "when": [
+   "At the start of your day.",
+   "في بداية يومك."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Plan your day",
+     "خطط يومك"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_kanban_group .o_kanban_header",
+      "These columns are yours alone. Nobody else sees where you put a task.",
+      "هذه الأعمدة لك وحدك، ولا يرى غيرك أين تضع المهمة."
+     ],
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Drag a task to the day you plan to do it. Press it to open it.",
+      "اسحب المهمة إلى اليوم الذي تنوي تنفيذها فيه. واضغطها لفتحها."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Do the work and close the task",
+     "نفّذ العمل وأغلق المهمة"
+    ],
+    "domain": [
+     [
+      "name",
+      "ilike",
+      "Superstructure concrete"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:date_deadline",
+      "{} is the day it must be finished.",
+      "{} هو اليوم الذي يجب أن تنتهي فيه."
+     ],
+     [
+      "tab:page_timesheets",
+      "Record your hours in {}.",
+      "سجّل ساعاتك في {}."
+     ],
+     [
+      "field:state",
+      "Press {} and choose the done mark when it is finished.",
+      "اضغط {} واختر علامة الإنجاز عند الانتهاء."
+     ],
+     [
+      "css:.o-mail-Chatter-sendMessage, .o-mail-Chatter button",
+      "Write a message here when you need something from the others.",
+      "اكتب رسالة هنا عندما تحتاج شيئًا من الآخرين."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The project manager of the sample company has tasks of several projects in one list, such as the site work for the concrete frame of Palm Crest Villas, due on 4 January 2027.",
+   "لدى مدير المشروع في شركة العينة مهام من عدة مشاريع في قائمة واحدة، مثل أعمال الهيكل الخرساني لفلل بالم كرست المستحقة في 4 يناير 2027."
+  ],
+  "mistakes": [
+   [
+    [
+     "A task you made has disappeared",
+     "اختفت مهمة أنشأتها"
+    ],
+    [
+     "It has no project or you are not on it. Look in {menu:project.menu_project_management_all_tasks} and add your name.",
+     "ليس لها مشروع أو لست مكلفًا بها. ابحث في {menu:project.menu_project_management_all_tasks} وأضف اسمك."
+    ]
+   ]
+  ],
+  "clip": {
+   "title": [
+    "Move a task to today",
+    "انقل مهمة إلى اليوم"
+   ],
+   "height": 760,
+   "steps": [
+    [
+     [
+      "drag",
+      "css:.o_kanban_group:first-child .o_kanban_record:not(.o_kanban_ghost)",
+      "css:.o_kanban_group:nth-child(2) .o_kanban_header"
+     ]
+    ],
+    [
+     [
+      "wait",
+      "1.200"
+     ]
+    ]
+   ],
+   "captions": [
+    [
+     "Hold the task and drag it to the column Today.",
+     "أمسك المهمة واسحبها إلى عمود اليوم."
+    ],
+    [
+     "It stays there until you move it again. Only you see this.",
+     "تبقى هناك حتى تنقلها مجددًا. ولا يرى ذلك غيرك."
+    ]
+   ]
+  }
+ },
+ {
+  "key": "project-tasks",
+  "menu": "project.menu_project_management_all_tasks",
+  "article": "communication",
+  "person": "project_manager",
+  "related": [
+   "my-tasks",
+   "projects",
+   "task-analysis"
+  ],
+  "purpose": [
+   "Every task of every project you may open, with who does it and when it is due.",
+   "كل مهمة في كل مشروع يحق لك فتحه، مع من ينفذها وموعدها."
+  ],
+  "when": [
+   "To give work to somebody, or to find what is late.",
+   "لإسناد عمل إلى شخص، أو لمعرفة المتأخر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find what is late",
+     "اعرف المتأخر"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:project_id",
+      "{} shows where the task belongs.",
+      "يعرض {} مكان المهمة."
+     ],
+     [
+      "column:user_ids",
+      "{} shows who does it. A task without a name is nobody's job.",
+      "يعرض {} من ينفذها. والمهمة بلا اسم ليست عمل أحد."
+     ],
+     [
+      "css:.o_searchview_dropdown_toggler, .o_searchview",
+      "Press the search box and choose the overdue filter to see what is late.",
+      "اضغط مربع البحث واختر مرشح المتأخر لترى ما فات موعده."
+     ],
+     [
+      "new",
+      "Press {} to add a task.",
+      "اضغط {} لإضافة مهمة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Give a task to somebody",
+     "أسند مهمة إلى شخص"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Order the lift doors",
+       "طلب أبواب المصعد"
+      ]
+     ],
+     [
+      "field:project_id",
+      "Marina",
+      true
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:name",
+      "Say in a few words what must be done.",
+      "اذكر بكلمات قليلة ما يجب عمله."
+     ],
+     [
+      "field:project_id",
+      "Choose the {}. Without one the task is private.",
+      "اختر {}. وبدونه تكون المهمة خاصة."
+     ],
+     [
+      "field:user_ids",
+      "Choose who does it. They get a message.",
+      "اختر من ينفذها، وستصله رسالة."
+     ],
+     [
+      "field:date_deadline",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "tab:description_page",
+      "Explain the work and add photos in {}.",
+      "اشرح العمل وأضف الصور في {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Split a large task",
+     "قسّم المهمة الكبيرة"
+    ],
+    "domain": [
+     [
+      "name",
+      "ilike",
+      "Frame, slabs"
+     ]
+    ],
+    "click": [
+     "tab:sub_tasks_page"
+    ],
+    "steps": [
+     [
+      "field:child_ids",
+      "Add the smaller steps here, each with its own person and date.",
+      "أضف الخطوات الأصغر هنا، ولكل منها شخص وموعد."
+     ]
+    ],
+    "tip": [
+     "When the project uses task dependencies, one more tab names the tasks that must be done first.",
+     "عندما يستخدم المشروع اعتماد المهام يظهر تبويب آخر يذكر المهام التي يجب إنجازها أولًا."
+    ]
+   }
+  ],
+  "example": [
+   "Marina Gate has three open tasks: the material check for the piling, the site work for the frame, and the quality review of the finishes. They are due on 1, 4 and 7 January 2027, one after the other.",
+   "لمشروع مارينا غيت ثلاث مهام مفتوحة: فحص مواد الأوتاد، وأعمال الهيكل، ومراجعة جودة التشطيبات. وتستحق في 1 و4 و7 يناير 2027 واحدة تلو الأخرى."
+  ],
+  "mistakes": [
+   [
+    [
+     "A finished task still shows",
+     "مهمة منتهية ما زالت تظهر"
+    ],
+    [
+     "It was moved to another column but not marked done. Open it and choose the done mark.",
+     "نُقلت إلى عمود آخر دون علامة الإنجاز. افتحها واختر علامة الإنجاز."
+    ]
+   ],
+   [
+    [
+     "Hours cannot be recorded",
+     "لا يمكن تسجيل الساعات"
+    ],
+    [
+     "Timesheets are off for this project. The project manager turns them on in its settings tab.",
+     "سجلات الوقت موقوفة لهذا المشروع. يفعّلها مدير المشروع في تبويب الإعدادات."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Milestone",
+     "مرحلة رئيسية"
+    ],
+    [
+     "An important date of the project, such as handing over the first building.",
+     "موعد مهم في المشروع، مثل تسليم المبنى الأول."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "task-analysis",
+  "menu": "project.menu_project_report_task_analysis",
+  "article": "communication",
+  "person": "project_manager",
+  "related": [
+   "project-tasks",
+   "project-ratings"
+  ],
+  "purpose": [
+   "Counts and compares tasks: how many, how late and how long they take.",
+   "يعدّ المهام ويقارنها: كم هي، وكم تتأخر، وكم تستغرق."
+  ],
+  "when": [
+   "In a monthly review, to see which project or stage is stuck.",
+   "في المراجعة الشهرية لمعرفة المشروع أو المرحلة العالقة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare the projects",
+     "قارن المشاريع"
+    ],
+    "height": 850,
+    "steps": [
+     [
+      "css:.o_graph_renderer",
+      "Each bar is a project, and each colour is a stage.",
+      "كل عمود مشروع، وكل لون مرحلة."
+     ],
+     [
+      "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle",
+      "Choose what to count, such as hours or days to the deadline.",
+      "اختر ما تعدّه، مثل الساعات أو الأيام حتى الموعد."
+     ],
+     [
+      "view:pivot",
+      "Press {} for a table of the same figures.",
+      "اضغط {} لجدول بالأرقام نفسها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In the sample company five running projects have two or three open tasks each. All of them have a task that has not started, so the material checks are the place to look first.",
+   "في شركة العينة لخمسة مشاريع قائمة مهمتان أو ثلاث مفتوحة لكل منها. ولكل مشروع مهمة لم تبدأ، لذلك ابدأ بمراجعة فحوص المواد."
+  ],
+  "mistakes": [
+   [
+    [
+     "Time columns are empty",
+     "أعمدة الوقت فارغة"
+    ],
+    [
+     "They fill only when people record hours on tasks and move them to a closed stage.",
+     "لا تمتلئ إلا عندما يسجل الأشخاص ساعاتهم على المهام وينهونها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-ratings",
+  "menu": "project.rating_rating_menu_project",
+  "article": "communication",
+  "person": "project_manager",
+  "related": [
+   "project-tasks",
+   "task-analysis"
+  ],
+  "purpose": [
+   "What clients answered when they were asked how satisfied they are.",
+   "إجابات العملاء عندما سُئلوا عن رضاهم."
+  ],
+  "when": [
+   "Before a meeting with the client, or when you choose what to improve.",
+   "قبل اجتماع مع العميل، أو عندما تختار ما تحسّنه."
+  ],
+  "setup": [
+   [
+    "A client is asked when a task reaches a stage that has a rating email. Set it on the stage of the project.",
+    "يُسأل العميل عندما تصل المهمة إلى مرحلة لها رسالة تقييم. ويُضبط ذلك على مرحلة المشروع."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the answers",
+     "اقرأ الإجابات"
+    ],
+    "height": 800,
+    "steps": [
+     [
+      "css:.o_kanban_record:not(.o_kanban_ghost)",
+      "Each card shows the face, the words of the client and the person who was rated.",
+      "تعرض كل بطاقة الوجه وكلام العميل والشخص الذي قُيّم."
+     ],
+     [
+      "view:pivot",
+      "Press {} to see the average for each project.",
+      "اضغط {} لرؤية المتوسط لكل مشروع."
+     ]
+    ],
+    "click": [
+     "css:.o_facet_remove"
+    ]
+   }
+  ],
+  "example": [
+   "The sample client gave 4 of 5 for the handover pack. The note says that the pack is clear and that delivery times should be told earlier. This is an example text, not a real client.",
+   "أعطى عميل العينة 4 من 5 لملف التسليم. وتقول الملاحظة إن الملف واضح وإن مواعيد التوصيل يجب أن تُبلَّغ مبكرًا. وهذا نص مثال وليس عميلًا حقيقيًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "No ratings appear",
+     "لا تظهر تقييمات"
+    ],
+    [
+     "No stage sends the question, or the list shows only this month. Change the date in the search box.",
+     "لا توجد مرحلة ترسل السؤال، أو تعرض القائمة هذا الشهر فقط. غيّر التاريخ في مربع البحث."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-margins",
+  "menu": "sale_project.analytic_margins_menu_project",
+  "article": "reports",
+  "person": "director",
+  "related": [
+   "forecast-margins",
+   "wbs-budgets",
+   "all-timesheets"
+  ],
+  "purpose": [
+   "Costs and income that the accounts booked on the cost centre of each project.",
+   "التكاليف والإيرادات التي سجلتها الحسابات على مركز تكلفة كل مشروع."
+  ],
+  "when": [
+   "When you check what the accounts say about a project, beside the cost report of the project itself.",
+   "عندما تراجع ما تقوله الحسابات عن مشروع، بجانب تقرير تكلفة المشروع نفسه."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the table",
+     "اقرأ الجدول"
+    ],
+    "width": 1500,
+    "steps": [
+     [
+      "css:.o_pivot thead .o_pivot_header_cell_closed",
+      "Each column is a project. Press the plus sign to open it further.",
+      "كل عمود مشروع. اضغط علامة الزائد لفتحه أكثر."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "Each row is a kind of cost or income.",
+      "كل سطر نوع من التكلفة أو الإيراد."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "Costs are negative and income is positive. The total is what is left.",
+      "التكاليف سالبة والإيرادات موجبة، والمجموع هو الباقي."
+     ],
+     [
+      "view:list",
+      "Press {} to see every single booking.",
+      "اضغط {} لرؤية كل قيد."
+     ]
+    ],
+    "keep": 240
+   }
+  ],
+  "example": [
+   "Palm Crest Villas shows a cost of AED 14,059,312 for the last year. This is the same actual cost as in {menu:jakh_core.menu_wbs}, so the accounts and the cost control agree. There is no income in the table, because the client invoices of the sample are not booked on the cost centre.",
+   "يعرض مشروع فلل بالم كرست تكلفة 14,059,312 درهمًا للسنة الأخيرة. وهي التكلفة الفعلية نفسها في {menu:jakh_core.menu_wbs}، أي أن الحسابات وضبط التكلفة متطابقان. ولا يوجد إيراد في الجدول لأن فواتير عملاء العينة غير مسجلة على مركز التكلفة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The figures differ from the cost report",
+     "الأرقام تختلف عن تقرير التكلفة"
+    ],
+    [
+     "This page counts the last 365 days only. Remove the date in the search box to count everything.",
+     "تحسب هذه الصفحة آخر 365 يومًا فقط. أزل التاريخ من مربع البحث لحساب كل شيء."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Cost centre",
+     "مركز التكلفة"
+    ],
+    [
+     "A label in the accounts that collects everything that belongs to one project.",
+     "علامة في الحسابات تجمع كل ما يخص مشروعًا واحدًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "forecast-margins",
+  "menu": "sale_project_margin.analytic_projected_margins_menu_project",
+  "article": "reports",
+  "person": "director",
+  "related": [
+   "project-margins"
+  ],
+  "purpose": [
+   "Compares the price of sold work with the cost you expect, for each client and order.",
+   "يقارن سعر العمل المباع بالتكلفة المتوقعة لكل عميل وأمر."
+  ],
+  "when": [
+   "When you want to know which client or product leaves the most, before the work is finished.",
+   "عندما تريد معرفة العميل أو المنتج الأكثر ربحًا قبل انتهاء العمل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the orders",
+     "اقرأ الأوامر"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:price_subtotal",
+      "{} is the price before tax.",
+      "{} هو السعر قبل الضريبة."
+     ],
+     [
+      "column:purchase_price",
+      "{} comes from the product or from the order line.",
+      "تأتي {} من المنتج أو من سطر الأمر."
+     ],
+     [
+      "column:margin",
+      "{} is price less cost.",
+      "{} هو السعر ناقص التكلفة."
+     ],
+     [
+      "column:margin_percent",
+      "{} makes orders of different size comparable.",
+      "تجعل {} الأوامر المختلفة الحجم قابلة للمقارنة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The order of Creek View Landscaping was sold for AED 19,200 and should cost AED 4,342, so AED 14,858 is left. For Crescent Bay the margin is almost as large as the price of AED 31.6 million. That is too good to be true: those orders carry no expected cost yet.",
+   "بيع أمر كريك فيو للمناظر الطبيعية بمبلغ 19,200 درهم ويُتوقع أن يكلف 4,342 درهمًا، فيبقى 14,858 درهمًا. أما كريسنت باي فهامشه يقارب السعر البالغ 31.6 مليون درهم. وهذا أفضل من أن يكون صحيحًا: لا تحمل تلك الأوامر تكلفة متوقعة بعد."
+  ],
+  "mistakes": [
+   [
+    [
+     "The margin is 100%",
+     "الهامش 100%"
+    ],
+    [
+     "The order line has no cost. Enter it on the order, or on the product for the next order.",
+     "سطر الأمر بلا تكلفة. أدخلها في الأمر، أو في المنتج للأمر التالي."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-settings",
+  "menu": "project.project_config_settings_menu_action",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "timesheet-settings",
+   "projects"
+  ],
+  "purpose": [
+   "Turns optional parts of projects on or off for the whole company.",
+   "يفعّل أجزاء اختيارية من المشاريع أو يوقفها للشركة كلها."
+  ],
+  "when": [
+   "Once, before the first project starts.",
+   "مرة واحدة قبل بدء أول مشروع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose what your projects use",
+     "اختر ما تستخدمه مشاريعك"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.app_settings_block .o_setting_box, .o_setting_box",
+      "Each box is one option. Its text says what changes.",
+      "كل مربع خيار، ويشرح نصه ما يتغير."
+     ],
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Press {}. The page reloads.",
+      "اضغط {}، فتُحمّل الصفحة من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company uses timesheets on its projects, because the hours of the crews become labour cost.",
+   "تستخدم شركة العينة سجلات الوقت في مشاريعها لأن ساعات الطواقم تصبح تكلفة عمالة."
+  ],
+  "mistakes": [
+   [
+    [
+     "An option is on but a project does not show it",
+     "خيار مفعّل ولا يظهر في مشروع"
+    ],
+    [
+     "Some options are also set on each project, in its settings tab.",
+     "بعض الخيارات تُضبط أيضًا في كل مشروع، في تبويب إعداداته."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-register-order",
+  "menu": "project.menu_projects_config_group_stage",
+  "article": "projects",
+  "person": "director",
+  "related": [
+   "projects",
+   "project-templates"
+  ],
+  "purpose": [
+   "The same projects as the register, including internal ones, in an order you can change.",
+   "المشاريع نفسها في السجل، ومعها الداخلية، بترتيب يمكنك تغييره."
+  ],
+  "when": [
+   "When you want important projects at the top of every list, or when you look for an internal project.",
+   "عندما تريد المشاريع المهمة أعلى كل قائمة، أو عندما تبحث عن مشروع داخلي."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Put the projects in order",
+     "رتّب المشاريع"
+    ],
+    "steps": [
+     [
+      "css:.o_data_row .o_handle_cell, .o_data_row .o_row_handle",
+      "Drag a row by its handle. Everybody sees the new order.",
+      "اسحب السطر من مقبضه. ويرى الجميع الترتيب الجديد."
+     ],
+     [
+      "column:user_id",
+      "{} is who answers for the project.",
+      "{} هو المسؤول عن المشروع."
+     ],
+     [
+      "button:action_view_tasks",
+      "{} opens the tasks of that project.",
+      "يفتح {} مهام ذلك المشروع."
+     ],
+     [
+      "row:0",
+      "Press a row to open the project.",
+      "اضغط سطرًا لفتح المشروع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The internal project of the sample company appears here but not in the register. It collects hours of head office people.",
+   "يظهر المشروع الداخلي لشركة العينة هنا لا في السجل. وهو يجمع ساعات موظفي المقر."
+  ],
+  "mistakes": [
+   [
+    [
+     "A project was added here by mistake",
+     "أُضيف مشروع هنا بالخطأ"
+    ],
+    [
+     "Archive it from the action menu. A project with costs cannot be deleted.",
+     "أرشفه من قائمة الإجراءات. ولا يمكن حذف مشروع له تكاليف."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-templates",
+  "menu": "project.menu_project_config_project_template",
+  "article": "projects",
+  "person": "director",
+  "related": [
+   "projects",
+   "project-set-up"
+  ],
+  "purpose": [
+   "Projects that serve as a pattern, with their tasks ready.",
+   "مشاريع تُستخدم نموذجًا، ومهامها جاهزة."
+  ],
+  "when": [
+   "When many of your projects need the same tasks in the same order.",
+   "عندما تحتاج مشاريع كثيرة المهام نفسها بالترتيب نفسه."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose a template",
+     "اختر قالبًا"
+    ],
+    "steps": [
+     [
+      "row:0",
+      "Press a row to open the template.",
+      "اضغط سطرًا لفتح القالب."
+     ],
+     [
+      "button:action_view_tasks",
+      "{} opens the tasks that every new project will get.",
+      "يفتح {} المهام التي سيحصل عليها كل مشروع جديد."
+     ],
+     [
+      "new",
+      "Press {} to make another pattern.",
+      "اضغط {} لإنشاء نموذج آخر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample template for a construction package has five tasks: review the specification, approve the material, inspect the delivery, install, and close defects. Two of them wait for the one before.",
+   "يضم قالب العينة لحزمة إنشائية خمس مهام: مراجعة المواصفات، واعتماد المواد، وفحص التوريد، والتركيب، وإغلاق العيوب. وتنتظر اثنتان منها ما قبلها."
+  ],
+  "mistakes": [
+   [
+    [
+     "A change of the template does not reach running projects",
+     "لا يصل تغيير القالب إلى المشاريع القائمة"
+    ],
+    [
+     "A project copies the template when it is made. Change the tasks of running projects by hand.",
+     "ينسخ المشروع القالب عند إنشائه. عدّل مهام المشاريع القائمة يدويًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-roles",
+  "menu": "project.project_menu_config_project_roles",
+  "article": "projects",
+  "person": "director",
+  "related": [
+   "project-tasks",
+   "project-templates"
+  ],
+  "purpose": [
+   "Names of jobs in a project, so that a template can say who is needed before you know the person.",
+   "أسماء الأدوار في المشروع، ليحدد القالب من يلزم قبل معرفة الشخص."
+  ],
+  "when": [
+   "When you prepare templates that different teams will use.",
+   "عندما تعد قوالب تستخدمها فرق مختلفة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Add a role",
+     "أضف دورًا"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {}.",
+      "اضغط {}."
+     ],
+     [
+      "column:name",
+      "Type the {}, such as site coordinator.",
+      "اكتب {}، مثل منسق الموقع."
+     ],
+     [
+      "column:user_ids",
+      "Add the people who can take it.",
+      "أضف الأشخاص القادرين عليه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company has one role, project coordinator, without a person. A new project made from a template then asks who coordinates it.",
+   "لدى شركة العينة دور واحد، منسق مشروع، بلا شخص. وعند إنشاء مشروع من قالب يسأل النظام من سينسقه."
+  ],
+  "mistakes": [
+   [
+    [
+     "A role gives no access",
+     "الدور لا يمنح صلاحية"
+    ],
+    [
+     "It is only a label for tasks. What a person may open comes from their designation.",
+     "هو علامة للمهام فقط. وما يستطيع الشخص فتحه يأتي من وظيفته."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-tags",
+  "menu": "project.menu_project_tags_act",
+  "article": "projects",
+  "person": "director",
+  "related": [
+   "projects",
+   "project-tasks"
+  ],
+  "purpose": [
+   "Short coloured labels for projects and tasks.",
+   "وسوم قصيرة ملونة للمشاريع والمهام."
+  ],
+  "when": [
+   "When you want to group projects in a way the ERP does not know, such as government work.",
+   "عندما تريد تجميع المشاريع بطريقة لا يعرفها النظام، مثل الأعمال الحكومية."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Add a tag",
+     "أضف وسمًا"
+    ],
+    "steps": [
+     [
+      "new",
+      "Press {}.",
+      "اضغط {}."
+     ],
+     [
+      "column:name",
+      "Type a short {}.",
+      "اكتب {} قصيرًا."
+     ],
+     [
+      "column:color",
+      "Choose a {}.",
+      "اختر {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company marks running sites with the tag Active construction.",
+   "تعلّم شركة العينة مواقعها القائمة بوسم إنشاء جارٍ."
+  ],
+  "mistakes": [
+   [
+    [
+     "Two tags mean the same",
+     "وسمان بالمعنى نفسه"
+    ],
+    [
+     "Keep one. Move the projects to it and delete the other.",
+     "احتفظ بواحد. انقل المشاريع إليه واحذف الآخر."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "task-activity-types",
+  "menu": "project.project_menu_config_activity_type",
+  "article": "communication",
+  "person": "director",
+  "related": [
+   "task-activity-plans",
+   "project-tasks"
+  ],
+  "purpose": [
+   "The kinds of reminder you can set on a task, such as a call or a meeting.",
+   "أنواع التذكير التي تضعها على المهمة، مثل مكالمة أو اجتماع."
+  ],
+  "when": [
+   "When you want another kind, or another number of days.",
+   "عندما تريد نوعًا آخر أو عدد أيام آخر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the kinds",
+     "اعرف الأنواع"
+    ],
+    "steps": [
+     [
+      "column:name",
+      "{} is what people choose.",
+      "{} هو ما يختاره الأشخاص."
+     ],
+     [
+      "column:delay_label",
+      "{} says how many days after today it falls due.",
+      "يبيّن {} بعد كم يوم يستحق."
+     ],
+     [
+      "new",
+      "Press {} to add a kind.",
+      "اضغط {} لإضافة نوع."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Describe a new kind",
+     "صِف نوعًا جديدًا"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Site visit",
+       "زيارة موقع"
+      ]
+     ],
+     [
+      "field:summary",
+      [
+       "Visit the site with the client",
+       "زيارة الموقع مع العميل"
+      ]
+     ]
+    ],
+    "steps": [
+     [
+      "field:name",
+      "Type the {}.",
+      "اكتب {}."
+     ],
+     [
+      "field:default_user_id",
+      "Choose who usually gets it.",
+      "اختر من يستلمه عادة."
+     ],
+     [
+      "field:suggested_next_type_id",
+      "Choose what usually follows.",
+      "اختر ما يتبعه عادة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A to-do of the sample company falls due after 5 days and a call after 2 days. An email falls due the same day.",
+   "تستحق المهمة العامة في شركة العينة بعد 5 أيام، والمكالمة بعد يومين، والرسالة في اليوم نفسه."
+  ],
+  "mistakes": [
+   [
+    [
+     "The kind shows on other screens too",
+     "يظهر النوع في شاشات أخرى أيضًا"
+    ],
+    [
+     "Kinds without a chosen document are shared by the whole ERP. Choose the task as the document to keep it here.",
+     "الأنواع بلا مستند محدد مشتركة في النظام كله. اختر المهمة كمستند ليبقى هنا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "task-activity-plans",
+  "menu": "project.mail_activity_plan_menu_config_project",
+  "article": "communication",
+  "person": "director",
+  "related": [
+   "task-activity-types",
+   "project-tasks"
+  ],
+  "purpose": [
+   "A set of reminders that you start with one press.",
+   "مجموعة تذكيرات تبدأها بضغطة واحدة."
+  ],
+  "when": [
+   "When the same follow-ups happen on every project.",
+   "عندما تتكرر المتابعات نفسها في كل مشروع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Open a plan",
+     "افتح خطة"
+    ],
+    "domain": [
+     [
+      "name",
+      "ilike",
+      "handover"
+     ]
+    ],
+    "steps": [
+     [
+      "field:name",
+      "{} is what people choose on the project.",
+      "{} هو ما يختاره الأشخاص في المشروع."
+     ],
+     [
+      "column:template_ids.summary",
+      "{} tells the person what to do.",
+      "يخبر {} الشخص بما يجب فعله."
+     ],
+     [
+      "column:template_ids.responsible_type",
+      "{} says who gets it.",
+      "يبيّن {} من يستلمه."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The plan Construction package handover creates two reminders: confirm the approved quantities, and assign the site and quality leads.",
+   "تنشئ خطة تسليم الحزمة الإنشائية تذكيرين: تأكيد الكميات المعتمدة، وتعيين مسؤولي الموقع والجودة."
+  ],
+  "after": [
+   "Open a project, press the activity button and choose the plan. All its reminders appear at once.",
+   "افتح مشروعًا واضغط زر النشاط واختر الخطة، فتظهر كل تذكيراتها معًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "The plan is not offered on a task",
+     "لا تُعرض الخطة في مهمة"
+    ],
+    [
+     "It was made for projects. Make another one for tasks.",
+     "أُعدت للمشاريع. أنشئ خطة أخرى للمهام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "wbs-budgets",
+  "menu": "jakh_core.menu_wbs",
+  "article": "projects",
+  "person": "director",
+  "related": [
+   "budget-revisions",
+   "budget-cost-types",
+   "cost-forecasts",
+   "project-set-up"
+  ],
+  "tasks": [
+   "budget-line"
+  ],
+  "purpose": [
+   "The parts of each project with their budget and their real cost. Everything you spend is charged to one of these lines.",
+   "أجزاء كل مشروع مع ميزانيتها وتكلفتها الفعلية. وكل ما تصرفه يُحمّل على أحد هذه الأسطر."
+  ],
+  "when": [
+   "When you set up the budget of a project, and later every week to see where money runs away.",
+   "عند إعداد ميزانية المشروع، ثم كل أسبوع لمعرفة أين يذهب المال."
+  ],
+  "setup": [
+   [
+    "A won tender brings its lines and its budget. For a direct project you add them here.",
+    "المناقصة الفائزة تجلب أسطرها وميزانيتها. وللمشروع المباشر تضيفها هنا."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See where the money goes",
+     "اعرف أين يذهب المال"
+    ],
+    "width": 2000,
+    "steps": [
+     [
+      "column:control_budget",
+      "{} is the first budget with all approved changes.",
+      "{} هي الميزانية الأولى مع كل التغييرات المعتمدة."
+     ],
+     [
+      "column:control_committed",
+      "{} is what you promised to suppliers and subcontractors.",
+      "{} هو ما التزمت به للموردين والمقاولين من الباطن."
+     ],
+     [
+      "column:control_actual",
+      "{} is what was really spent.",
+      "{} هي ما صُرف فعلًا."
+     ],
+     [
+      "column:control_variance",
+      "{} is what will be left at the end. A negative number means too much will be spent.",
+      "{} هو ما سيبقى في النهاية. والرقم السالب يعني أن الصرف سيزيد."
+     ],
+     [
+      "new",
+      "Press {} to add a line.",
+      "اضغط {} لإضافة سطر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Add a line with its budget",
+     "أضف سطرًا بميزانيته"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Boundary wall and gates",
+       "السور والبوابات"
+      ]
+     ],
+     [
+      "field:code",
+      "EXT-01"
+     ],
+     [
+      "field:project_id",
+      "Jumeirah",
+      true
+     ],
+     [
+      "field:budget_amount",
+      "85000"
+     ]
+    ],
+    "click": [
+     "tab:budget_breakdown"
+    ],
+    "fillFirst": true,
+    "full": true,
+    "steps": [
+     [
+      "field:code",
+      "Give the line a short {}. It must be unique in the project.",
+      "أعطِ السطر {} قصيرًا، ولا يتكرر في المشروع."
+     ],
+     [
+      "field:project_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:budget_amount",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "tab:budget_breakdown",
+      "Divide it over material, labour and the other cost types in {}.",
+      "وزعها على المواد والعمالة وباقي الأنواع في {}."
+     ],
+     [
+      "button:action_release",
+      "A director presses {}. The budget is locked and costs can be charged.",
+      "يضغط المدير العام {}، فتُقفل الميزانية ويمكن تحميل التكاليف."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Look into one line",
+     "افحص سطرًا واحدًا"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "JSD-SUP-5"
+     ]
+    ],
+    "click": [
+     "tab:cost_control"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:control_remaining",
+      "{} is what you may still order.",
+      "{} هو ما يمكنك طلبه بعد."
+     ],
+     [
+      "field:control_forecast",
+      "{} is what the line will cost in the end.",
+      "{} هي ما سيكلفه السطر في النهاية."
+     ],
+     [
+      "field:cost_breakdown_html",
+      "The table shows the same for each cost type. Overspending is red.",
+      "يعرض الجدول الشيء نفسه لكل نوع تكلفة، ويظهر التجاوز بالأحمر."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The concrete frame of Palm Crest Villas has a budget of AED 9,000,000. Orders for AED 2,528,150 are placed and AED 5,312,257 is spent, which is 59%. The forecast is AED 8,820,000, so AED 180,000 should be left. Still, look at the cost types: machines have cost AED 1,715,130 against a budget of 720,000. Savings on other types cover this today, but the reason should be found.",
+   "لهيكل فلل بالم كرست الخرساني ميزانية 9,000,000 درهم. صدرت أوامر بمبلغ 2,528,150 درهمًا وصُرف 5,312,257 درهمًا، أي 59%. والتوقع 8,820,000 درهم، فيُنتظر أن يبقى 180,000 درهم. لكن انظر إلى أنواع التكلفة: كلفت الآلات 1,715,130 درهمًا مقابل ميزانية 720,000. تغطي وفورات الأنواع الأخرى ذلك اليوم، لكن يجب معرفة السبب."
+  ],
+  "after": [
+   "Orders, store issues, hours, machine time and subcontract certificates find the line by themselves and add their cost to it.",
+   "تجد أوامر الشراء وصرف المخزن والساعات ووقت الآلات ومستخلصات المقاولين السطر وحدها وتضيف تكلفتها إليه."
+  ],
+  "mistakes": [
+   [
+    [
+     "The budget was typed wrong and the line is released",
+     "كُتبت الميزانية خطأ والسطر معتمد"
+    ],
+    [
+     "A released budget cannot be edited. Make a change in {menu:jakh_operations.menu_budget_revisions}.",
+     "لا تُعدّل الميزانية المعتمدة. أنشئ تغييرًا في {menu:jakh_operations.menu_budget_revisions}."
+    ]
+   ],
+   [
+    [
+     "An order is refused because the budget is used up",
+     "رُفض أمر لأن الميزانية استُنفدت"
+    ],
+    [
+     "Check first whether the order is on the right line. If it is, ask for a budget revision.",
+     "تأكد أولًا أن الأمر على السطر الصحيح. وإن كان كذلك فاطلب تعديل الميزانية."
+    ]
+   ],
+   [
+    [
+     "The parts add up to more than the budget",
+     "مجموع الأجزاء أكبر من الميزانية"
+    ],
+    [
+     "The ERP refuses this. Raise the budget of the line or lower a part.",
+     "يرفض النظام ذلك. ارفع ميزانية السطر أو أنقص جزءًا."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "WBS",
+     "هيكل تجزئة العمل"
+    ],
+    [
+     "The project cut into parts that you can plan and cost, such as foundations or finishes.",
+     "تقسيم المشروع إلى أجزاء يمكن تخطيطها وحساب تكلفتها، مثل الأساسات أو التشطيبات."
+    ]
+   ],
+   [
+    [
+     "Commitment",
+     "التزام"
+    ],
+    [
+     "Money you will have to pay because an order is placed, even if no bill has come.",
+     "مال ستدفعه لأن أمرًا صدر، حتى لو لم تصل فاتورة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "budget-revisions",
+  "menu": "jakh_operations.menu_budget_revisions",
+  "article": "projects",
+  "person": "project_manager",
+  "related": [
+   "wbs-budgets",
+   "cost-forecasts"
+  ],
+  "tasks": [
+   "change-budget"
+  ],
+  "purpose": [
+   "Changes the budget of a released WBS line, with a reason and an approval.",
+   "يغيّر ميزانية سطر هيكل عمل معتمد، مع سبب واعتماد."
+  ],
+  "when": [
+   "When the scope really changes or a price was wrong, not to hide an overspend.",
+   "عندما يتغير نطاق العمل فعلًا أو كان السعر خاطئًا، لا لإخفاء تجاوز."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Ask for a new budget",
+     "اطلب ميزانية جديدة"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "Extra waterproofing",
+       "عزل إضافي"
+      ]
+     ],
+     [
+      "field:wbs_id",
+      "Substructure",
+      true
+     ],
+     [
+      "field:proposed_budget",
+      "4260000"
+     ],
+     [
+      "field:reason",
+      [
+       "The consultant asked for a second layer in the basement.",
+       "طلب الاستشاري طبقة ثانية في القبو."
+      ]
+     ]
+    ],
+    "steps": [
+     [
+      "field:wbs_id",
+      "Choose the {} line.",
+      "اختر سطر {}."
+     ],
+     [
+      "field:proposed_budget",
+      "Enter the new total in {}, not the difference.",
+      "أدخل المجموع الجديد في {}، لا الفرق."
+     ],
+     [
+      "field:reason",
+      "Write the {}. Without it the change cannot be sent.",
+      "اكتب {}، فبدونه لا يُرسل التغيير."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Decide",
+     "اتخذ القرار"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "submitted"
+     ]
+    ],
+    "person": "director",
+    "steps": [
+     [
+      "field:reason",
+      "Read the {}.",
+      "اقرأ {}."
+     ],
+     [
+      "button:action_approve",
+      "{} puts the new budget into force.",
+      "يضع {} الميزانية الجديدة موضع التنفيذ."
+     ],
+     [
+      "button:action_reject",
+      "{} leaves the budget as it was.",
+      "يترك {} الميزانية كما كانت."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The finishes of Palm Crest Villas have a budget of AED 6,840,000. A change for the entrance logistics proposes AED 6,852,500. When it is approved, the ERP adds the difference of AED 12,500.",
+   "لتشطيبات فلل بالم كرست ميزانية 6,840,000 درهم. ويقترح تغيير للوجستيات المدخل 6,852,500 درهم. وعند الاعتماد يضيف النظام الفرق وقدره 12,500 درهم."
+  ],
+  "after": [
+   "The revised budget in {menu:jakh_core.menu_wbs} changes at once. The first budget stays visible.",
+   "تتغير الميزانية المعدلة في {menu:jakh_core.menu_wbs} فورًا، وتبقى الميزانية الأولى ظاهرة."
+  ],
+  "mistakes": [
+   [
+    [
+     "You typed only the extra amount",
+     "كتبت الزيادة فقط"
+    ],
+    [
+     "Then the budget would fall. Ask for a rejection and send a new one with the full total.",
+     "بذلك تنخفض الميزانية. اطلب الرفض وأرسل طلبًا جديدًا بالمجموع الكامل."
+    ]
+   ],
+   [
+    [
+     "The approval is refused",
+     "رُفض الاعتماد"
+    ],
+    [
+     "The new budget is below what is already ordered or spent.",
+     "الميزانية الجديدة أقل مما طُلب أو صُرف بالفعل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "budget-cost-types",
+  "menu": "jakh_operations.menu_budget_lines",
+  "article": "projects",
+  "person": "director",
+  "related": [
+   "wbs-budgets",
+   "budget-revisions"
+  ],
+  "purpose": [
+   "Shows how the budget of every project is divided over material, labour, machines and subcontractors.",
+   "يعرض توزيع ميزانية كل مشروع على المواد والعمالة والآلات والمقاولين من الباطن."
+  ],
+  "when": [
+   "When you plan buying or crews, or compare two projects.",
+   "عند تخطيط الشراء أو الطواقم، أو عند مقارنة مشروعين."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Open a project and a type",
+     "افتح مشروعًا ونوعًا"
+    ],
+    "click": [
+     "css:.o_group_header"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "css:.o_group_header",
+      "Press a project to see its cost types, and a type to see its lines.",
+      "اضغط مشروعًا لرؤية أنواع تكلفته، ونوعًا لرؤية أسطره."
+     ],
+     [
+      "column:amount",
+      "{} adds up for each group.",
+      "يُجمع {} لكل مجموعة."
+     ],
+     [
+      "css:.o_search_panel",
+      "Or choose projects and types on this side.",
+      "أو اختر المشاريع والأنواع من هذا الجانب."
+     ],
+     [
+      "view:pivot",
+      "Press {} to put projects and types side by side.",
+      "اضغط {} لوضع المشاريع والأنواع جنبًا إلى جنب."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "All sample projects together hold AED 36.4 million of material, 24.3 million of subcontract work, 15.3 million of labour and 4.3 million of machines. Material is the largest part, so prices of steel and concrete matter most.",
+   "تضم مشاريع العينة معًا 36.4 مليون درهم للمواد و24.3 مليونًا للمقاولين من الباطن و15.3 مليونًا للعمالة و4.3 ملايين للآلات. والمواد هي الأكبر، لذلك تهم أسعار الحديد والخرسانة أكثر من غيرها."
+  ],
+  "mistakes": [
+   [
+    [
+     "A line cannot be changed here",
+     "لا يمكن تغيير سطر هنا"
+    ],
+    [
+     "This list is for reading. Open the WBS line while it is a draft, or use a budget revision.",
+     "هذه القائمة للقراءة. افتح سطر هيكل العمل وهو مسودة، أو استخدم تعديل الميزانية."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "cost-forecasts",
+  "menu": "jakh_operations.menu_forecasts",
+  "article": "forecast",
+  "person": "project_manager",
+  "related": [
+   "wbs-budgets",
+   "forecast-analysis",
+   "project-cash-forecasts"
+  ],
+  "purpose": [
+   "Your estimate of what each WBS line will cost when it is finished.",
+   "تقديرك لما سيكلفه كل سطر هيكل عمل عند انتهائه."
+  ],
+  "when": [
+   "Every month, after the costs of the month are in.",
+   "كل شهر، بعد تسجيل تكاليف الشهر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Work out the final cost",
+     "احسب التكلفة النهائية"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:name",
+      [
+       "December forecast, foundations",
+       "توقع ديسمبر للأساسات"
+      ]
+     ],
+     [
+      "field:wbs_id",
+      "Substructure",
+      true
+     ],
+     [
+      "css:.o_field_widget[name=remaining_uncommitted_cost] input",
+      "2750000"
+     ],
+     [
+      "css:.o_field_widget[name=risk_allowance] input",
+      "40000"
+     ],
+     [
+      "field:basis",
+      [
+       "Site measurement of 28 December and open offers.",
+       "قياس الموقع في 28 ديسمبر والعروض المفتوحة."
+      ]
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:wbs_id",
+      "Choose the {} line.",
+      "اختر سطر {}."
+     ],
+     [
+      "field:current_actual_cost",
+      "The ERP fills in {} and the open orders.",
+      "يملأ النظام {} والأوامر المفتوحة."
+     ],
+     [
+      "field:remaining_committed_cost",
+      "Enter what is still to come on placed orders in {}.",
+      "أدخل في {} ما سيأتي من الأوامر الصادرة."
+     ],
+     [
+      "field:remaining_uncommitted_cost",
+      "Enter the work that is not ordered yet in {}.",
+      "أدخل في {} العمل الذي لم يُطلب بعد."
+     ],
+     [
+      "field:forecast_final_cost",
+      "{} adds itself up.",
+      "تُجمع {} وحدها."
+     ],
+     [
+      "field:basis",
+      "Write how you know it in {}.",
+      "اكتب في {} كيف عرفت ذلك."
+     ],
+     [
+      "button:action_submit",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read an approved forecast",
+     "اقرأ توقعًا معتمدًا"
+    ],
+    "domain": [
+     [
+      "is_current",
+      "=",
+      true
+     ]
+    ],
+    "order": "id",
+    "steps": [
+     [
+      "field:as_of_date",
+      "The figures were true on the date in {}.",
+      "كانت الأرقام صحيحة في التاريخ المذكور في {}."
+     ],
+     [
+      "field:forecast_final_cost",
+      "This is the figure the cost report uses.",
+      "هذا هو الرقم الذي يستخدمه تقرير التكلفة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The foundations of Palm Crest Villas cost AED 1,324,480 so far. With 2,750,000 of work to order and 40,000 for risk, the forecast is AED 4,114,480. The budget is 4,200,000, so about AED 85,500 should be left.",
+   "كلفت أساسات فلل بالم كرست حتى الآن 1,324,480 درهمًا. ومع عمل لم يُطلب بعد بمبلغ 2,750,000 و40,000 للمخاطر يصبح التوقع 4,114,480 درهمًا. والميزانية 4,200,000، فيُنتظر أن يبقى نحو 85,500 درهم."
+  ],
+  "after": [
+   "A director or Finance approves it. Then the variance of the line follows the new forecast.",
+   "يعتمده المدير العام أو المالية، ثم يتبع فرق السطر التوقع الجديد."
+  ],
+  "mistakes": [
+   [
+    [
+     "It cannot be submitted",
+     "لا يمكن إرساله"
+    ],
+    [
+     "The total does not equal its parts, or open orders are higher than your figure. Explain the difference in the reason field.",
+     "المجموع لا يساوي أجزاءه، أو أن الأوامر المفتوحة أعلى من رقمك. اشرح الفرق في حقل السبب."
+    ]
+   ],
+   [
+    [
+     "It cannot be approved",
+     "لا يمكن اعتماده"
+    ],
+    [
+     "New costs arrived after it was sent. Reject it and make a fresh one.",
+     "وصلت تكاليف جديدة بعد إرساله. ارفضه وأعد إعداد واحد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "project-cash-forecasts",
+  "menu": "jakh_operations.menu_cash_forecasts",
+  "article": "cash",
+  "person": "project_accountant",
+  "related": [
+   "cost-forecasts",
+   "wbs-budgets"
+  ],
+  "purpose": [
+   "The money you expect to receive and to pay on a project, with its date.",
+   "المال الذي تتوقع قبضه ودفعه في المشروع، مع تاريخه."
+  ],
+  "when": [
+   "When you know that a client payment or a large supplier payment will come.",
+   "عندما تعرف أن دفعة من العميل أو دفعة كبيرة لمورد قادمة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what is expected",
+     "اعرف المتوقع"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:cash_direction",
+      "{} says whether money comes in or goes out.",
+      "يبيّن {} هل المال داخل أم خارج."
+     ],
+     [
+      "column:expected_date",
+      "{} is the day you expect it.",
+      "{} هو اليوم المتوقع."
+     ],
+     [
+      "new",
+      "Press {} to add one.",
+      "اضغط {} للإضافة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Add an expected payment",
+     "أضف دفعة متوقعة"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:cash_direction",
+      [
+       "Cash in",
+       "النقد الداخل"
+      ],
+      true
+     ],
+     [
+      "field:name",
+      [
+       "January payment of the client",
+       "دفعة العميل لشهر يناير"
+      ]
+     ],
+     [
+      "field:project_id",
+      "Marina",
+      true
+     ],
+     [
+      "field:wbs_id",
+      "Frame, slabs",
+      true
+     ],
+     [
+      "field:amount",
+      "600000"
+     ],
+     [
+      "field:source_reference",
+      [
+       "Certificate 9",
+       "المستخلص 9"
+      ]
+     ],
+     [
+      "field:basis",
+      [
+       "Certified on 20 December, due in 30 days.",
+       "اعتُمد في 20 ديسمبر ويستحق خلال 30 يومًا."
+      ]
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:cash_direction",
+      "Choose the {}. This payment comes in.",
+      "اختر {}. وهذه الدفعة داخلة."
+     ],
+     [
+      "field:expected_date",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:amount",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:source_reference",
+      "Name the document in {}, so that nobody enters it twice.",
+      "اذكر المستند في {} كي لا يُدخل مرتين."
+     ],
+     [
+      "button:action_submit",
+      "Press {}. A director or Finance approves it.",
+      "اضغط {}، ويعتمده المدير العام أو المالية."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Each running project of the sample company expects AED 425,000 from its client on 20 January 2027 and pays AED 185,000 one week earlier. So the company must have the money for seven days.",
+   "يتوقع كل مشروع قائم في شركة العينة 425,000 درهم من عميله في 20 يناير 2027، ويدفع 185,000 درهم قبلها بأسبوع. لذلك يجب أن تتوفر السيولة لسبعة أيام."
+  ],
+  "after": [
+   "Approved lines appear in the cash report of the project.",
+   "تظهر الأسطر المعتمدة في تقرير نقد المشروع."
+  ],
+  "mistakes": [
+   [
+    [
+     "The date has moved",
+     "تغيّر التاريخ"
+    ],
+    [
+     "Do not add a second line. Make a new one that replaces the old one, and have it approved.",
+     "لا تضف سطرًا ثانيًا. أنشئ واحدًا يحل محل القديم واعتمده."
+    ]
+   ],
+   [
+    [
+     "The payment will not come at all",
+     "لن تأتي الدفعة أصلًا"
+    ],
+    [
+     "Write the reason on the approved line and let Finance cancel it.",
+     "اكتب السبب في السطر المعتمد ودع المالية تلغيه."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "schedule-activities",
+  "menu": "jakh_operations.menu_schedule_activities",
+  "article": "schedule",
+  "person": "planner",
+  "related": [
+   "schedule-imports",
+   "schedule-progress"
+  ],
+  "purpose": [
+   "The activities of the project plan, with their dates and how late they are.",
+   "أنشطة خطة المشروع مع تواريخها ومدى تأخرها."
+  ],
+  "when": [
+   "In the weekly site meeting, to see what must start or finish next.",
+   "في اجتماع الموقع الأسبوعي لمعرفة ما يجب أن يبدأ أو ينتهي تاليًا."
+  ],
+  "setup": [
+   [
+    "The activities come from your planning program. Bring them in with {menu:jakh_operations.menu_schedule_imports}.",
+    "تأتي الأنشطة من برنامج التخطيط. أدخلها من {menu:jakh_operations.menu_schedule_imports}."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find what matters this week",
+     "اعرف المهم هذا الأسبوع"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:start",
+      "{} and {column:finish} are the dates as things stand now.",
+      "{} و{column:finish} هما التاريخان حسب الوضع الحالي."
+     ],
+     [
+      "column:finish_variance",
+      "{} shows how many days later than planned it ends.",
+      "يعرض {} كم يومًا يتأخر عن الخطة."
+     ],
+     [
+      "column:total_float",
+      "{} is how many days it may slip. Zero means that every lost day delays the project.",
+      "{} هو عدد الأيام المسموح بتأخيرها. والصفر يعني أن كل يوم ضائع يؤخر المشروع."
+     ],
+     [
+      "css:.o_searchview_dropdown_toggler, .o_searchview",
+      "Press the search box to show only critical or late activities.",
+      "اضغط مربع البحث لعرض الأنشطة الحرجة أو المتأخرة فقط."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read one activity",
+     "اقرأ نشاطًا"
+    ],
+    "domain": [
+     [
+      "code",
+      "=",
+      "A1040"
+     ]
+    ],
+    "steps": [
+     [
+      "field:wbs_id",
+      "The {} connects the plan with the money.",
+      "يربط {} الخطة بالمال."
+     ],
+     [
+      "field:percent_complete",
+      "{} comes from the planning program.",
+      "تأتي {} من برنامج التخطيط."
+     ],
+     [
+      "field:planned_finish",
+      "Compare {} with the current finish.",
+      "قارن {} بالانتهاء الحالي."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The concrete frame of Palm Crest Villas is activity A1040. It runs from 1 October 2026 to 30 March 2027, is 66.39% done, has no delay and may slip two days.",
+   "الهيكل الخرساني لفلل بالم كرست هو النشاط A1040. يمتد من 1 أكتوبر 2026 إلى 30 مارس 2027، وأُنجز 66.39% منه، ولا تأخير فيه، ويمكن أن يتأخر يومين."
+  ],
+  "mistakes": [
+   [
+    [
+     "A date is wrong",
+     "تاريخ خاطئ"
+    ],
+    [
+     "Dates cannot be changed here. Correct the planning program and import the file again.",
+     "لا تتغير التواريخ هنا. صحح برنامج التخطيط واستورد الملف مجددًا."
+    ]
+   ],
+   [
+    [
+     "An activity has no WBS line",
+     "نشاط بلا سطر هيكل عمل"
+    ],
+    [
+     "Its code in the planning program is not one of the project. Use the same codes in both.",
+     "رمزه في برنامج التخطيط ليس من رموز المشروع. استخدم الرموز نفسها في الاثنين."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Critical",
+     "حرج"
+    ],
+    [
+     "An activity without any spare days.",
+     "نشاط بلا أيام احتياطية."
+    ]
+   ],
+   [
+    [
+     "Float",
+     "مهلة"
+    ],
+    [
+     "Spare days of an activity.",
+     "الأيام الاحتياطية للنشاط."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "schedule-imports",
+  "menu": "jakh_operations.menu_schedule_imports",
+  "article": "schedule",
+  "person": "planner",
+  "related": [
+   "schedule-activities",
+   "schedule-progress"
+  ],
+  "purpose": [
+   "Brings in the plan from Primavera P6 or Microsoft Project.",
+   "يجلب الخطة من بريمافيرا P6 أو مايكروسوفت بروجكت."
+  ],
+  "when": [
+   "When the plan is ready, and after every update of it.",
+   "عندما تصبح الخطة جاهزة، وبعد كل تحديث لها."
+  ],
+  "setup": [
+   [
+    "Use the same codes for the parts in the planning program as for the WBS lines here. The project page can save its WBS as a file to start from.",
+    "استخدم في برنامج التخطيط رموز أسطر هيكل العمل نفسها هنا. وتستطيع صفحة المشروع حفظ هيكل عملها كملف للبدء منه."
+   ],
+   [
+    "Save the plan as XER or XML in P6, or as XML in Microsoft Project.",
+    "احفظ الخطة بصيغة XER أو XML من P6، أو XML من مايكروسوفت بروجكت."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose the file",
+     "اختر الملف"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:project_id",
+      "Silver Palm",
+      true
+     ]
+    ],
+    "steps": [
+     [
+      "field:project_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:file",
+      "Press {} and choose the saved plan.",
+      "اضغط {} واختر الخطة المحفوظة."
+     ],
+     [
+      "button:action_check",
+      "Press {}. Nothing is changed yet.",
+      "اضغط {}. ولا يتغير شيء بعد."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Read the check and apply",
+     "اقرأ الفحص ثم طبّق"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "applied"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:data_date",
+      "{} is the day the plan was updated.",
+      "{} هو يوم تحديث الخطة."
+     ],
+     [
+      "field:summary",
+      "{} says which parts match and which do not. When it is right, apply it.",
+      "يبيّن {} ما يطابق وما لا يطابق. وعندما يكون صحيحًا طبّقه."
+     ],
+     [
+      "field:create_progress",
+      "When {} is on, the import also makes a draft progress record for each part.",
+      "عند تفعيل {} ينشئ الاستيراد أيضًا مسودة تقدم لكل جزء."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The file of Palm Crest Villas had four parts and four activities. All four parts matched WBS lines of the project, so nothing had to be added.",
+   "ضم ملف فلل بالم كرست أربعة أجزاء وأربعة أنشطة. وطابقت الأجزاء الأربعة أسطر هيكل العمل في المشروع، فلم تلزم أي إضافة."
+  ],
+  "after": [
+   "The activities are updated. Go to {menu:jakh_operations.menu_schedule_progress} to check the progress.",
+   "تُحدّث الأنشطة. انتقل إلى {menu:jakh_operations.menu_schedule_progress} لمراجعة التقدم."
+  ],
+  "mistakes": [
+   [
+    [
+     "The file is refused",
+     "رُفض الملف"
+    ],
+    [
+     "It is a picture, a PDF or the program's own file. Export it again as XER or XML.",
+     "هو صورة أو PDF أو ملف البرنامج الأصلي. صدّره مجددًا بصيغة XER أو XML."
+    ]
+   ],
+   [
+    [
+     "Parts do not match",
+     "أجزاء لا تطابق"
+    ],
+    [
+     "Correct their codes in the planning program, or let the import add them as draft WBS lines.",
+     "صحح رموزها في برنامج التخطيط، أو دع الاستيراد يضيفها كأسطر مسودة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "schedule-progress",
+  "menu": "jakh_operations.menu_schedule_progress",
+  "article": "schedule",
+  "person": "project_manager",
+  "related": [
+   "schedule-imports",
+   "schedule-activities",
+   "wbs-budgets"
+  ],
+  "purpose": [
+   "How much of each WBS line is done, valued with its budget.",
+   "ما أُنجز من كل سطر هيكل عمل، محسوبًا بميزانيته."
+  ],
+  "when": [
+   "At the end of each month, or after each import of the plan.",
+   "في نهاية كل شهر، أو بعد كل استيراد للخطة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the last updates",
+     "اعرف آخر التحديثات"
+    ],
+    "width": 2100,
+    "steps": [
+     [
+      "column:as_of_date",
+      "{} is the day the progress is true for.",
+      "{} هو اليوم الذي يصح فيه التقدم."
+     ],
+     [
+      "column:planned_value",
+      "{} is what should be done by then.",
+      "{} هي ما كان يجب إنجازه حتى ذلك اليوم."
+     ],
+     [
+      "column:earned_value",
+      "{} is what is really done. Less than planned means late.",
+      "{} هي ما أُنجز فعلًا. والأقل من المخطط يعني التأخر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Accept an update",
+     "اقبل تحديثًا"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "submitted"
+     ]
+    ],
+    "steps": [
+     [
+      "field:progress_percent",
+      "Compare {} with what you see on site.",
+      "قارن {} بما تراه في الموقع."
+     ],
+     [
+      "button:action_accept",
+      "{} puts it into the reports.",
+      "يضعه {} في التقارير."
+     ],
+     [
+      "button:action_reject",
+      "{} when it is wrong. Nothing is counted.",
+      "{} إن كان خاطئًا، فلا يُحسب شيء."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "One update of Palm Crest Villas waits. By the plan the finishes should have done work worth AED 120,000, but only 105,000 is done. So this part is AED 15,000 of work behind.",
+   "ينتظر تحديث واحد لفلل بالم كرست. كان يجب حسب الخطة إنجاز أعمال تشطيب بقيمة 120,000 درهم، وأُنجز 105,000 فقط. أي أن هذا الجزء متأخر بأعمال قيمتها 15,000 درهم."
+  ],
+  "mistakes": [
+   [
+    [
+     "The same period is entered twice",
+     "أُدخلت الفترة نفسها مرتين"
+    ],
+    [
+     "The source number is the same, so the second one is refused. Correct the first with a new update.",
+     "رقم المصدر نفسه فيُرفض الثاني. صحح الأول بتحديث جديد."
+    ]
+   ],
+   [
+    [
+     "An accepted figure is wrong",
+     "رقم مقبول خاطئ"
+    ],
+    [
+     "It cannot be edited. Enter a new update with a later date.",
+     "لا يمكن تعديله. أدخل تحديثًا جديدًا بتاريخ أحدث."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Earned value",
+     "القيمة المكتسبة"
+    ],
+    [
+     "The budget of the work that is really done.",
+     "ميزانية العمل المنجز فعلًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "my-timesheets",
+  "menu": "hr_timesheet.timesheet_menu_activity_mine",
+  "article": "labour",
+  "person": "timekeeper",
+  "related": [
+   "all-timesheets",
+   "charge-labour"
+  ],
+  "tasks": [
+   "timesheet"
+  ],
+  "purpose": [
+   "The hours you worked, with the project and the part of the work.",
+   "الساعات التي عملتها، مع المشروع وجزء العمل."
+  ],
+  "when": [
+   "At the end of every day. It takes a minute.",
+   "في نهاية كل يوم. لا يستغرق ذلك أكثر من دقيقة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Add your hours",
+     "أضف ساعاتك"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "new",
+      "Press {}. An empty row opens.",
+      "اضغط {}، فيُفتح سطر فارغ."
+     ],
+     [
+      "column:project_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "column:jakh_wbs_id",
+      "Choose the {}. Without it the hours cannot be charged to the project.",
+      "اختر {}. وبدونه لا تُحمّل الساعات على المشروع."
+     ],
+     [
+      "column:name",
+      "Say in a few words what you did in {}.",
+      "اذكر بكلمات قليلة ما فعلته في {}."
+     ],
+     [
+      "column:unit_amount",
+      "Type the hours in {}, for example 8 or 7:30.",
+      "اكتب الساعات في {}، مثل 8 أو 7:30."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The rows in the picture are days off. The ERP writes them by itself on the internal project when leave is approved. For a day of work you add the row yourself, with the project and its WBS line.",
+   "الأسطر في الصورة أيام إجازة. يكتبها النظام وحده على المشروع الداخلي عند اعتماد الإجازة. أما يوم العمل فتضيف سطره بنفسك مع المشروع وسطر هيكل عمله."
+  ],
+  "after": [
+   "The project is charged with your hours when Finance runs {menu:jakh_resources.menu_labour_charge}.",
+   "يُحمّل المشروع بساعاتك عندما تشغّل المالية {menu:jakh_resources.menu_labour_charge}."
+  ],
+  "mistakes": [
+   [
+    [
+     "You cannot change an old line",
+     "لا يمكنك تغيير سطر قديم"
+    ],
+    [
+     "It is already charged. Add a new line that corrects it, with a minus sign if hours must go.",
+     "حُمّل بالفعل. أضف سطرًا جديدًا يصححه، بإشارة سالبة إن وجب حذف ساعات."
+    ]
+   ],
+   [
+    [
+     "The project is not in the list",
+     "المشروع ليس في القائمة"
+    ],
+    [
+     "Its timesheets are off, or you are not on its team. Ask the project manager.",
+     "سجلات وقته موقوفة، أو لست في فريقه. اسأل مدير المشروع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "all-timesheets",
+  "menu": "hr_timesheet.timesheet_menu_activity_all",
+  "article": "labour",
+  "person": "timekeeper",
+  "related": [
+   "my-timesheets",
+   "timesheets-by-employee",
+   "charge-labour"
+  ],
+  "purpose": [
+   "The hours of everybody, for the person who checks them.",
+   "ساعات الجميع، لمن يراجعها."
+  ],
+  "when": [
+   "At the end of the week, before the hours are charged.",
+   "في نهاية الأسبوع قبل تحميل الساعات."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Check the week",
+     "راجع الأسبوع"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:employee_id",
+      "{} is who worked.",
+      "{} هو من عمل."
+     ],
+     [
+      "column:jakh_wbs_id",
+      "Look for rows where {} is empty. Those hours stay out of the project cost.",
+      "ابحث عن الأسطر التي فيها {} فارغ، فساعاتها تبقى خارج تكلفة المشروع."
+     ],
+     [
+      "column:unit_amount",
+      "Look for days that are too long or too short in {}.",
+      "ابحث في {} عن أيام طويلة أو قصيرة أكثر من اللازم."
+     ],
+     [
+      "new",
+      "Press {} to add hours for somebody who has no login.",
+      "اضغط {} لإضافة ساعات لمن ليس له دخول."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "In November the crews of Marina Gate worked 1,848 hours. Each line names a WBS line, so all of them could be charged: AED 81,648.",
+   "عملت طواقم مارينا غيت 1,848 ساعة في نوفمبر. ويذكر كل سطر سطر هيكل عمل، فأمكن تحميلها كلها: 81,648 درهمًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "Hours have no cost",
+     "ساعات بلا تكلفة"
+    ],
+    [
+     "The employee has no hourly cost. HR enters it on the employee's page.",
+     "ليس للموظف تكلفة ساعة. تدخلها الموارد البشرية في صفحة الموظف."
+    ]
+   ],
+   [
+    [
+     "One day has 16 hours",
+     "يوم فيه 16 ساعة"
+    ],
+    [
+     "The hours were entered twice. Delete one of the lines before they are charged.",
+     "أُدخلت الساعات مرتين. احذف أحد السطرين قبل التحميل."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "timesheets-by-employee",
+  "menu": "hr_timesheet.menu_hr_activity_analysis",
+  "article": "labour",
+  "person": "hr_manager",
+  "related": [
+   "timesheets-by-project",
+   "timesheets-by-task",
+   "timesheets-attendance"
+  ],
+  "purpose": [
+   "Adds up the hours of each person.",
+   "يجمع ساعات كل شخص."
+  ],
+  "when": [
+   "When you check who has not written hours, or who works too much.",
+   "عندما تراجع من لم يسجل ساعاته أو من يعمل أكثر من اللازم."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the table",
+     "اقرأ الجدول"
+    ],
+    "width": 1500,
+    "height": 850,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "Each row is a person. Press the plus sign to split the hours.",
+      "كل سطر شخص. اضغط علامة الزائد لتقسيم الساعات."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "These are the hours. Press a number to see its days.",
+      "هذه هي الساعات. اضغط رقمًا لرؤية أيامه."
+     ],
+     [
+      "css:.o_searchview_dropdown_toggler, .o_searchview",
+      "Press the search box to choose a month.",
+      "اضغط مربع البحث لاختيار شهر."
+     ]
+    ],
+    "keep": 240
+   }
+  ],
+  "example": [
+   "In the sample company the person with the most hours has 998 since January 2025, days off included. Open the row by month to see whether one month stands out.",
+   "في شركة العينة سجّل صاحب أكثر الساعات 998 ساعة منذ يناير 2025، ومنها أيام الإجازة. افتح السطر حسب الشهر لترى هل يبرز شهر معين."
+  ],
+  "mistakes": [
+   [
+    [
+     "A person is missing",
+     "شخص غير موجود"
+    ],
+    [
+     "They wrote no hours in the chosen time.",
+     "لم يسجل ساعات في الفترة المختارة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "timesheets-by-project",
+  "menu": "hr_timesheet.timesheet_menu_report_timesheet_by_project",
+  "article": "labour",
+  "person": "hr_manager",
+  "related": [
+   "timesheets-by-employee",
+   "timesheets-by-task",
+   "labour-charged"
+  ],
+  "purpose": [
+   "Adds up the hours of each project.",
+   "يجمع ساعات كل مشروع."
+  ],
+  "when": [
+   "When you want to know where the crews spent their time.",
+   "عندما تريد معرفة أين صرفت الطواقم وقتها."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare the projects",
+     "قارن المشاريع"
+    ],
+    "width": 1500,
+    "height": 850,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "Each row is a project.",
+      "كل سطر مشروع."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "These are its hours.",
+      "هذه ساعاته."
+     ],
+     [
+      "css:.o_pivot_buttons .dropdown-toggle, .o_action .btn-primary.dropdown-toggle",
+      "Press here to add the cost of the hours.",
+      "اضغط هنا لإضافة تكلفة الساعات."
+     ]
+    ],
+    "keep": 240
+   }
+  ],
+  "example": [
+   "Marina Gate has the most site hours of the sample company: 5,790. Harbour Logistics has the fewest: 4,236.",
+   "لمارينا غيت أكثر ساعات مواقع في شركة العينة: 5,790. ولمستودع هاربر أقلها: 4,236."
+  ],
+  "mistakes": [
+   [
+    [
+     "Head office hours hide the sites",
+     "ساعات المقر تخفي المواقع"
+    ],
+    [
+     "The internal project collects them. Filter it out in the search box.",
+     "يجمعها المشروع الداخلي. استبعده من مربع البحث."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "timesheets-by-task",
+  "menu": "hr_timesheet.timesheet_menu_report_timesheet_by_task",
+  "article": "labour",
+  "person": "hr_manager",
+  "related": [
+   "timesheets-by-project",
+   "project-tasks"
+  ],
+  "purpose": [
+   "Adds up the hours of each task.",
+   "يجمع ساعات كل مهمة."
+  ],
+  "when": [
+   "When a task took longer than planned and you want to know why.",
+   "عندما تستغرق مهمة أكثر من المخطط وتريد معرفة السبب."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Read the table",
+     "اقرأ الجدول"
+    ],
+    "width": 1500,
+    "height": 850,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "Hours without a task are together in one row.",
+      "الساعات بلا مهمة مجموعة في سطر واحد."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "Press a number to see who worked and when.",
+      "اضغط رقمًا لمعرفة من عمل ومتى."
+     ]
+    ],
+    "keep": 240
+   }
+  ],
+  "example": [
+   "The site crews of the sample company write their hours on the project, not on a task. So almost all hours stand in the row without a task. That is fine as long as the WBS line is filled in.",
+   "تسجل طواقم المواقع في شركة العينة ساعاتها على المشروع لا على مهمة، فتقع معظم الساعات في السطر بلا مهمة. ولا بأس بذلك ما دام سطر هيكل العمل معبأً."
+  ],
+  "mistakes": [
+   [
+    [
+     "A task shows no hours",
+     "مهمة بلا ساعات"
+    ],
+    [
+     "People wrote them on the project only. Ask them to choose the task as well.",
+     "سجلها الأشخاص على المشروع فقط. اطلب منهم اختيار المهمة أيضًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "timesheets-by-billing",
+  "menu": "sale_timesheet.menu_timesheet_billing_analysis",
+  "article": "labour",
+  "person": "hr_manager",
+  "related": [
+   "timesheets-by-project",
+   "project-margins"
+  ],
+  "purpose": [
+   "Splits the hours into those you can bill to a client and those you cannot.",
+   "يقسم الساعات إلى ما يمكن فوترته للعميل وما لا يمكن."
+  ],
+  "when": [
+   "When a client pays by the hour.",
+   "عندما يدفع العميل بالساعة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare the types",
+     "قارن الأنواع"
+    ],
+    "width": 1500,
+    "height": 850,
+    "steps": [
+     [
+      "css:.o_pivot thead .o_pivot_header_cell_closed",
+      "Each column is a way of billing.",
+      "كل عمود طريقة فوترة."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "These are its hours.",
+      "هذه ساعاتها."
+     ]
+    ],
+    "keep": 240
+   }
+  ],
+  "example": [
+   "The sample company bills by BOQ items and not by the hour. So all its hours stand under the type that is not billed.",
+   "تفوتر شركة العينة حسب بنود جدول الكميات لا بالساعة، لذلك تقع كل ساعاتها تحت النوع غير المفوتر."
+  ],
+  "mistakes": [
+   [
+    [
+     "Billable hours are missing",
+     "ساعات قابلة للفوترة لا تظهر"
+    ],
+    [
+     "The project has no sales order with a service. Set it on the project first.",
+     "ليس للمشروع أمر بيع فيه خدمة. اضبطه على المشروع أولًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "timesheets-attendance",
+  "menu": "hr_timesheet_attendance.menu_hr_timesheet_attendance_report",
+  "article": "labour",
+  "person": "admin",
+  "related": [
+   "timesheets-by-employee",
+   "all-timesheets"
+  ],
+  "purpose": [
+   "Compares the hours people wrote with the hours they were present.",
+   "يقارن الساعات التي كتبها الأشخاص بساعات حضورهم."
+  ],
+  "when": [
+   "Before payroll, to find hours that were written but not worked.",
+   "قبل الرواتب، للعثور على ساعات كُتبت ولم تُعمل."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find the differences",
+     "اعثر على الفروق"
+    ],
+    "width": 1500,
+    "height": 850,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "Each row is a month. Press the plus sign to split it by person.",
+      "كل سطر شهر. اضغط علامة الزائد لتقسيمه حسب الشخص."
+     ],
+     [
+      "css:.o_pivot thead .o_pivot_measure_row",
+      "One column holds the attendance, one the timesheets and one the difference.",
+      "في عمود الحضور، وفي آخر سجلات الوقت، وفي ثالث الفرق."
+     ],
+     [
+      "css:.o_searchview_dropdown_toggler, .o_searchview",
+      "Press the search box to choose a month.",
+      "اضغط مربع البحث لاختيار شهر."
+     ]
+    ],
+    "keep": 240
+   }
+  ],
+  "example": [
+   "One person in the sample company wrote 200 hours but was checked in for 80. The difference of 120 hours is not always wrong: people on site may work without checking in. Ask before you act.",
+   "كتب أحد الأشخاص في شركة العينة 200 ساعة وسُجل حضوره 80 ساعة. والفرق البالغ 120 ساعة ليس خطأ دائمًا، فقد يعمل أشخاص في الموقع دون تسجيل حضور. اسأل قبل أن تتصرف."
+  ],
+  "mistakes": [
+   [
+    [
+     "Everybody has a difference",
+     "للجميع فرق"
+    ],
+    [
+     "The company does not use check-in everywhere. Then this report cannot be used for those sites.",
+     "لا تستخدم الشركة تسجيل الحضور في كل مكان، فلا يصلح هذا التقرير لتلك المواقع."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "timesheet-settings",
+  "menu": "hr_timesheet.hr_timesheet_menu_configuration",
+  "article": "settings",
+  "person": "admin",
+  "related": [
+   "project-settings",
+   "my-timesheets"
+  ],
+  "purpose": [
+   "Settings for writing hours, for the whole company.",
+   "إعدادات تسجيل الساعات للشركة كلها."
+  ],
+  "when": [
+   "Once, before people start to write hours.",
+   "مرة واحدة قبل أن يبدأ الأشخاص بتسجيل ساعاتهم."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Choose how hours are written",
+     "اختر طريقة تسجيل الساعات"
+    ],
+    "height": 900,
+    "steps": [
+     [
+      "css:.o_setting_box",
+      "Each box is one option. Its text says what changes.",
+      "كل مربع خيار، ويشرح نصه ما يتغير."
+     ],
+     [
+      "css:.o_form_button_save, .o_form_buttons_edit button[name=execute], button[name=execute]",
+      "Press {}. The page reloads.",
+      "اضغط {}، فتُحمّل الصفحة من جديد."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company writes time in hours, because labour cost is worked out per hour.",
+   "تسجل شركة العينة الوقت بالساعات لأن تكلفة العمالة تُحسب بالساعة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The unit was changed to days",
+     "غُيّرت الوحدة إلى أيام"
+    ],
+    [
+     "Old hours are shown as days as well. Change it back; no hours are lost.",
+     "تظهر الساعات القديمة أيضًا كأيام. أعدها كما كانت، ولا تضيع أي ساعة."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "location-budgets",
+  "menu": "jakh_operations.menu_location_budgets",
+  "article": "projects",
+  "person": "director",
+  "related": [
+   "wbs-budgets",
+   "projects",
+   "fabrication-requests"
+  ],
+  "purpose": [
+   "Divides a BOQ item and its budget over the buildings, floors or zones of the site.",
+   "يوزع بند جدول الكميات وميزانيته على مباني الموقع أو طوابقه أو مناطقه."
+  ],
+  "when": [
+   "When you want to order, measure or make units for one building at a time.",
+   "عندما تريد الطلب أو القياس أو تصنيع الوحدات لكل مبنى على حدة."
+  ],
+  "setup": [
+   [
+    "Add the buildings on the project page first, in {menu:project.menu_projects_group_stage}.",
+    "أضف المباني في صفحة المشروع أولًا من {menu:project.menu_projects_group_stage}."
+   ],
+   [
+    "The client contract must be active and the WBS line released.",
+    "يجب أن يكون عقد العميل نشطًا وسطر هيكل العمل معتمدًا."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what is divided",
+     "اعرف ما وُزّع"
+    ],
+    "width": 1900,
+    "steps": [
+     [
+      "column:contract_line_id",
+      "Each row divides one {}.",
+      "يوزع كل سطر {} واحدًا."
+     ],
+     [
+      "column:allocated_quantity",
+      "{} is how much has a place.",
+      "{} هي ما حُدد مكانه."
+     ],
+     [
+      "new",
+      "Press {} to divide another item.",
+      "اضغط {} لتوزيع بند آخر."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Divide an item",
+     "وزّع بندًا"
+    ],
+    "domain": [
+     [
+      "name",
+      "ilike",
+      "boundary wall panels"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:contract_line_id",
+      "Choose the {}.",
+      "اختر {}."
+     ],
+     [
+      "field:allocation_mode",
+      "{} says whether everything is divided or a rest stays open.",
+      "يبيّن {} هل وُزّع كل شيء أم بقي جزء مفتوح."
+     ],
+     [
+      "field:line_ids",
+      "Add a line for each place, with its quantity and its part of the budget.",
+      "أضف سطرًا لكل مكان مع كميته وحصته من الميزانية."
+     ],
+     [
+      "field:reason",
+      "Write how you divided it in {}.",
+      "اكتب في {} كيف وزعته."
+     ],
+     [
+      "button:action_fabrication_demand",
+      "After approval, {} asks the workshop to make the units.",
+      "بعد الاعتماد يطلب {} من الورشة صنع الوحدات."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Silver Palm has 24 wall panels: 14 for the north boundary with AED 12,600, and 10 for the south boundary with AED 9,000. The workshop can now make them boundary by boundary.",
+   "لمشروع سيلفر بالم 24 لوح سور: 14 للجهة الشمالية بمبلغ 12,600 درهم، و10 للجهة الجنوبية بمبلغ 9,000 درهم. وتستطيع الورشة الآن صنعها جهة بعد جهة."
+  ],
+  "after": [
+   "Site requests, measurements and fabrication can now name the building.",
+   "يمكن الآن لطلبات الموقع والقياسات والتصنيع ذكر المبنى."
+  ],
+  "mistakes": [
+   [
+    [
+     "The approval is refused because of the quantity",
+     "رُفض الاعتماد بسبب الكمية"
+    ],
+    [
+     "A complete division must equal the BOQ quantity. Choose partial when a rest stays open.",
+     "يجب أن يساوي التوزيع الكامل كمية البند. اختر الجزئي عندما يبقى جزء مفتوح."
+    ]
+   ],
+   [
+    [
+     "The division must change",
+     "يجب تغيير التوزيع"
+    ],
+    [
+     "An approved one is fixed. Make a new one that replaces it.",
+     "المعتمد ثابت. أنشئ واحدًا جديدًا يحل محله."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "charge-labour",
+  "menu": "jakh_resources.menu_labour_charge",
+  "article": "labour",
+  "person": "project_accountant",
+  "related": [
+   "all-timesheets",
+   "actual-feeds",
+   "labour-charged"
+  ],
+  "purpose": [
+   "Turns the hours people wrote into labour cost on the projects.",
+   "يحوّل الساعات المكتوبة إلى تكلفة عمالة على المشاريع."
+  ],
+  "when": [
+   "Once a month, after the timesheets of the month are checked.",
+   "مرة في الشهر بعد مراجعة سجلات وقت الشهر."
+  ],
+  "setup": [
+   [
+    "Each employee needs an hourly cost, and each line of hours needs a WBS line.",
+    "يحتاج كل موظف إلى تكلفة ساعة، وكل سطر ساعات إلى سطر هيكل عمل."
+   ],
+   [
+    "Finance chooses the journal and the two accounts the first time. The ERP remembers them.",
+    "تختار المالية دفتر اليومية والحسابين أول مرة، ويتذكرها النظام."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Check and charge",
+     "راجع ثم حمّل"
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:project_ids",
+      "Choose the projects in {}. Leave it empty for all.",
+      "اختر المشاريع في {}، أو اتركه فارغًا للجميع."
+     ],
+     [
+      "field:date_to",
+      "{} is normally the last day of the month before.",
+      "{} هو عادة آخر يوم في الشهر السابق."
+     ],
+     [
+      "field:summary",
+      "Read what is ready and which hours stay out.",
+      "اقرأ ما هو جاهز وما يبقى خارجًا."
+     ],
+     [
+      "button:action_charge",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "At the end of November, 1,320 hours of Harbour Logistics are ready on four WBS lines. Other hours stay out: they have no WBS line, or the person has no hourly cost. The window names the people.",
+   "في نهاية نوفمبر 1,320 ساعة من مستودع هاربر جاهزة على أربعة أسطر. وتبقى ساعات أخرى خارجًا لأنها بلا سطر هيكل عمل أو لأن الشخص بلا تكلفة ساعة. وتذكر النافذة الأسماء."
+  ],
+  "after": [
+   "One cost record is made for each WBS line. Finance accepts them in {menu:jakh_operations.menu_actual_feeds}.",
+   "يُنشأ سجل تكلفة لكل سطر هيكل عمل، وتقبلها المالية في {menu:jakh_operations.menu_actual_feeds}."
+  ],
+  "mistakes": [
+   [
+    [
+     "Nothing is ready to charge",
+     "لا شيء جاهز للتحميل"
+    ],
+    [
+     "The hours lack a WBS line or a cost. Correct them in {menu:hr_timesheet.timesheet_menu_activity_all}, then open this window again.",
+     "تنقص الساعات سطر هيكل عمل أو تكلفة. صححها في {menu:hr_timesheet.timesheet_menu_activity_all} ثم افتح هذه النافذة مجددًا."
+    ]
+   ],
+   [
+    [
+     "The hours were charged with a wrong cost",
+     "حُمّلت الساعات بتكلفة خاطئة"
+    ],
+    [
+     "Reject the cost record while it still waits. The hours become free and you can charge them again.",
+     "ارفض سجل التكلفة وهو ينتظر. تصبح الساعات متاحة ويمكنك تحميلها مجددًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "overhead-allocation",
+  "menu": "jakh_operations.menu_cost_allocations",
+  "article": "landed",
+  "person": "cfo",
+  "related": [
+   "actual-feeds",
+   "wbs-budgets"
+  ],
+  "purpose": [
+   "Shares a head office cost over the projects.",
+   "يوزع تكلفة المقر على المشاريع."
+  ],
+  "when": [
+   "At the end of a month, when rent, salaries of the head office or other shared costs must reach the projects.",
+   "في نهاية الشهر عندما يجب أن تصل الإيجارات ورواتب المقر والتكاليف المشتركة إلى المشاريع."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Start an allocation",
+     "ابدأ توزيعًا"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:description",
+      [
+       "Head office rent, December",
+       "إيجار المقر لشهر ديسمبر"
+      ]
+     ],
+     [
+      "field:amount",
+      "60000"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:description",
+      "Say what you share in {}.",
+      "اذكر ما توزعه في {}."
+     ],
+     [
+      "field:amount",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "field:date_from",
+      "Enter the first and the last day.",
+      "أدخل أول يوم وآخر يوم."
+     ],
+     [
+      "field:basis",
+      "Choose how to share it. Direct cost gives large projects a larger share.",
+      "اختر طريقة التوزيع. التكلفة المباشرة تعطي المشاريع الكبيرة حصة أكبر."
+     ],
+     [
+      "button:action_compute",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Check the shares and post",
+     "راجع الحصص ورحّل"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "draft"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:line_ids",
+      "Each project has its WBS line, its share and its amount.",
+      "لكل مشروع سطر هيكل عمله وحصته ومبلغه."
+     ],
+     [
+      "field:expense_account_id",
+      "Choose the journal and the two accounts.",
+      "اختر دفتر اليومية والحسابين."
+     ],
+     [
+      "button:action_post",
+      "Press {}.",
+      "اضغط {}."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The sample company shares AED 25,000 of head office support equally. Each of the five projects gets 20%, which is AED 5,000.",
+   "توزع شركة العينة 25,000 درهم من دعم المقر بالتساوي. ويحصل كل من المشاريع الخمسة على 20%، أي 5,000 درهم."
+  ],
+  "after": [
+   "Each project shows its share as head office overhead in its cost report, and the accounts get one entry.",
+   "يعرض كل مشروع حصته كمصروفات مقر في تقرير تكلفته، وتستلم الحسابات قيدًا واحدًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "Posting is refused",
+     "رُفض الترحيل"
+    ],
+    [
+     "The shares do not make 100%, or an account is missing. Press calculate again.",
+     "لا تساوي الحصص 100% أو ينقص حساب. اضغط الحساب مجددًا."
+    ]
+   ],
+   [
+    [
+     "A posted allocation is wrong",
+     "توزيع مرحّل خاطئ"
+    ],
+    [
+     "Press reverse and make a new one. It is never edited.",
+     "اضغط العكس وأنشئ واحدًا جديدًا. ولا يُعدّل أبدًا."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "actual-feeds",
+  "menu": "jakh_operations.menu_actual_feeds",
+  "article": "labour",
+  "person": "project_accountant",
+  "related": [
+   "charge-labour",
+   "labour-plant-analysis",
+   "labour-charged"
+  ],
+  "purpose": [
+   "The labour and machine costs that wait to be charged to a project, and those already accepted.",
+   "تكاليف العمالة والآلات التي تنتظر تحميلها على مشروع، وتلك المقبولة."
+  ],
+  "when": [
+   "Every month, to accept what payroll, timesheets, housing and plant have sent.",
+   "كل شهر، لقبول ما أرسلته الرواتب وسجلات الوقت والسكن والآليات."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See what waits",
+     "اعرف ما ينتظر"
+    ],
+    "width": 2400,
+    "steps": [
+     [
+      "column:source_system",
+      "{} says who sent the cost.",
+      "يبيّن {} من أرسل التكلفة."
+     ],
+     [
+      "column:amount",
+      "{} is the cost.",
+      "{} هو التكلفة."
+     ],
+     [
+      "column:state",
+      "Records marked as checked wait for Finance.",
+      "السجلات المفحوصة تنتظر المالية."
+     ],
+     [
+      "css:.o_searchview_dropdown_toggler, .o_searchview",
+      "Press the search box to see only what waits.",
+      "اضغط مربع البحث لعرض المنتظر فقط."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Accept a cost",
+     "اقبل تكلفة"
+    ],
+    "domain": [
+     [
+      "state",
+      "=",
+      "submitted"
+     ],
+     [
+      "source_system",
+      "=",
+      "timesheet"
+     ]
+    ],
+    "person": "cfo",
+    "full": true,
+    "steps": [
+     [
+      "field:wbs_id",
+      "Check the project and the {} line.",
+      "راجع المشروع وسطر {}."
+     ],
+     [
+      "field:quantity",
+      "Compare {} with the amount.",
+      "قارن {} بالمبلغ."
+     ],
+     [
+      "button:action_accept",
+      "{} posts it to the accounts and to the project.",
+      "يرحّلها {} إلى الحسابات والمشروع."
+     ],
+     [
+      "button:action_reject",
+      "{} sends the hours back.",
+      "يعيد {} الساعات."
+     ]
+    ],
+    "tip": [
+     "Lower on the page you see the hours of each person behind the cost.",
+     "أسفل الصفحة ترى ساعات كل شخص وراء التكلفة."
+    ]
+   },
+   {
+    "title": [
+     "Enter a cost by hand",
+     "أدخل تكلفة يدويًا"
+    ],
+    "new": true,
+    "fill": [
+     [
+      "field:source_system",
+      [
+       "Verified manual feed",
+       "بيانات يدوية خضعت للتحقق"
+      ],
+      true
+     ],
+     [
+      "field:name",
+      [
+       "Crew from a partner company, 3 days",
+       "طاقم من شركة شريكة، 3 أيام"
+      ]
+     ],
+     [
+      "field:project_id",
+      "Palm Crest",
+      true
+     ],
+     [
+      "field:wbs_id",
+      "Internal finishes",
+      true
+     ],
+     [
+      "field:quantity",
+      "72"
+     ],
+     [
+      "field:amount",
+      "2880"
+     ]
+    ],
+    "full": true,
+    "steps": [
+     [
+      "field:source_system",
+      "Choose the manual kind in {}.",
+      "اختر النوع اليدوي في {}."
+     ],
+     [
+      "field:external_id",
+      "Type the number of your document in {}. The same number cannot be used twice.",
+      "اكتب رقم مستندك في {}. ولا يُستخدم الرقم نفسه مرتين."
+     ],
+     [
+      "field:resource_reference",
+      "Say who worked in {}.",
+      "اذكر من عمل في {}."
+     ],
+     [
+      "field:amount",
+      "Enter the {}.",
+      "أدخل {}."
+     ],
+     [
+      "button:action_submit",
+      "Press {}. Finance then accepts it.",
+      "اضغط {}، ثم تقبلها المالية."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The hours for the piling of Marina Gate in November came as one record: 528 hours, AED 23,760. Finance opens it, sees the hours of each worker below and accepts it.",
+   "وصلت ساعات أوتاد مارينا غيت لشهر نوفمبر في سجل واحد: 528 ساعة و23,760 درهمًا. تفتحه المالية وترى ساعات كل عامل أسفله ثم تقبله."
+  ],
+  "after": [
+   "The actual cost of the WBS line rises at once.",
+   "ترتفع التكلفة الفعلية لسطر هيكل العمل فورًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "An accepted cost is wrong",
+     "تكلفة مقبولة خاطئة"
+    ],
+    [
+     "It cannot be changed. Make a new record that corrects it and write the reason.",
+     "لا يمكن تغييرها. أنشئ سجلًا جديدًا يصححها واكتب السبب."
+    ]
+   ],
+   [
+    [
+     "The entry cannot be posted",
+     "لا يمكن ترحيل القيد"
+    ],
+    [
+     "The journal or an account is missing, or the period is closed. The message says which.",
+     "ينقص دفتر اليومية أو حساب، أو أن الفترة مغلقة. وتبيّن الرسالة السبب."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "forecast-analysis",
+  "menu": "jakh_operations.menu_forecast_analysis",
+  "article": "forecast",
+  "person": "director",
+  "related": [
+   "cost-forecasts",
+   "wbs-budgets"
+  ],
+  "purpose": [
+   "Adds up the final cost you expect for each project, from the forecasts in use.",
+   "يجمع التكلفة النهائية المتوقعة لكل مشروع من التوقعات المستخدمة."
+  ],
+  "when": [
+   "Before a management meeting.",
+   "قبل اجتماع الإدارة."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare the projects",
+     "قارن المشاريع"
+    ],
+    "width": 1500,
+    "height": 850,
+    "keep": 240,
+    "steps": [
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) th",
+      "Each row is a project. Press the plus sign to see its parts.",
+      "كل سطر مشروع. اضغط علامة الزائد لرؤية أجزائه."
+     ],
+     [
+      "css:.o_pivot table tbody tr:nth-child(2) td",
+      "This is what it will cost in the end.",
+      "هذا ما سيكلفه في النهاية."
+     ],
+     [
+      "view:graph",
+      "Press {} for a picture of the same figures.",
+      "اضغط {} لرسم بالأرقام نفسها."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The four large lines of Palm Crest Villas are expected to cost AED 25,613,280. Their budget is 26,136,000, so the project should end AED 522,720 below it.",
+   "يُتوقع أن تكلف الأسطر الأربعة الكبيرة في فلل بالم كرست 25,613,280 درهمًا. وميزانيتها 26,136,000، فيُنتظر أن ينتهي المشروع أقل منها بمبلغ 522,720 درهمًا."
+  ],
+  "mistakes": [
+   [
+    [
+     "A project is missing",
+     "مشروع غير موجود"
+    ],
+    [
+     "It has no approved forecast yet.",
+     "ليس له توقع معتمد بعد."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "labour-plant-analysis",
+  "menu": "jakh_operations.menu_actual_feed_analysis",
+  "article": "labour",
+  "person": "director",
+  "related": [
+   "actual-feeds",
+   "labour-charged",
+   "wbs-budgets"
+  ],
+  "purpose": [
+   "Compares the accepted cost of labour and machines between projects and months.",
+   "يقارن تكلفة العمالة والآلات المقبولة بين المشاريع والأشهر."
+  ],
+  "when": [
+   "When a project spends more on crews or machines than you expected.",
+   "عندما يصرف مشروع على الطواقم أو الآلات أكثر مما توقعت."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Compare labour and machines",
+     "قارن العمالة والآلات"
+    ],
+    "height": 850,
+    "steps": [
+     [
+      "css:.o_graph_renderer",
+      "Each bar is a month. The colours show labour and machines.",
+      "كل عمود شهر، وتبيّن الألوان العمالة والآلات."
+     ],
+     [
+      "css:.o_graph_view .btn-primary.dropdown-toggle, .o_action .btn-primary.dropdown-toggle",
+      "Choose the cost or the quantity.",
+      "اختر التكلفة أو الكمية."
+     ],
+     [
+      "view:pivot",
+      "Press {} for a table, and split it by project there.",
+      "اضغط {} لجدول، ثم قسّمه حسب المشروع."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Machines cost Palm Crest Villas AED 4,871,390 and labour AED 3,373,813. On every sample project machines cost more than labour, so idle machines are the first thing to look for.",
+   "كلفت الآلات فلل بالم كرست 4,871,390 درهمًا والعمالة 3,373,813 درهمًا. وفي كل مشاريع العينة الكبيرة تكلف الآلات أكثر من العمالة، لذلك ابحث أولًا عن الآلات المتوقفة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The last month is too low",
+     "الشهر الأخير منخفض جدًا"
+    ],
+    [
+     "Records that still wait are not counted. Accept them in {menu:jakh_operations.menu_actual_feeds}.",
+     "لا تُحسب السجلات المنتظرة. اقبلها في {menu:jakh_operations.menu_actual_feeds}."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "labour-charged",
+  "menu": "jakh_resources.menu_labour_charged",
+  "article": "labour",
+  "person": "project_accountant",
+  "related": [
+   "charge-labour",
+   "actual-feeds"
+  ],
+  "purpose": [
+   "Every cost that came from timesheets, with its hours and whether it is accepted.",
+   "كل تكلفة جاءت من سجلات الوقت، مع ساعاتها وحالة قبولها."
+  ],
+  "when": [
+   "After you charged the month, to see that nothing waits.",
+   "بعد تحميل الشهر، للتأكد أن لا شيء ينتظر."
+  ],
+  "shots": [
+   {
+    "title": [
+     "Check the month",
+     "راجع الشهر"
+    ],
+    "width": 1800,
+    "steps": [
+     [
+      "column:quantity",
+      "{} are the hours.",
+      "{} هي الساعات."
+     ],
+     [
+      "column:amount",
+      "{} is their cost.",
+      "{} هو تكلفتها."
+     ],
+     [
+      "column:state",
+      "{} shows whether Finance accepted it.",
+      "يعرض {} هل قبلتها المالية."
+     ],
+     [
+      "row:0",
+      "Press a row to see the hours of each person.",
+      "اضغط سطرًا لرؤية ساعات كل شخص."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "Marina Gate got four records for November, together 1,848 hours and AED 81,648. Finance accepted one so far; three wait.",
+   "حصل مارينا غيت على أربعة سجلات لنوفمبر، مجموعها 1,848 ساعة و81,648 درهمًا. قبلت المالية واحدًا حتى الآن، وتنتظر ثلاثة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The month is not complete",
+     "الشهر غير مكتمل"
+    ],
+    [
+     "Some hours stayed out. Open {menu:jakh_resources.menu_labour_charge} again to see which.",
+     "بقيت ساعات خارجًا. افتح {menu:jakh_resources.menu_labour_charge} مجددًا لمعرفتها."
+    ]
+   ]
+  ]
+ }
+]

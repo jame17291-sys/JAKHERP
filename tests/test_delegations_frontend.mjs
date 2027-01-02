@@ -65,15 +65,17 @@ assert.equal(JakhDelegationListRenderer.components.Field, 'field');
 assert.equal(JakhDelegationListRenderer.components.JakhDelegationGuide, JakhDelegationGuide);
 assert.equal(added['view_widgets:jakh_delegation_guide'].component, JakhDelegationGuide);
 
-// The Documentation page opens the article a screen asks for, and the workspace article otherwise.
+// The Documentation page opens the article a screen asks for, and its start page otherwise.
 const guides = fs.readFileSync(new URL('../addons/jakh_core/static/src/guides.js', import.meta.url), 'utf8')
     .replace(/^import .*;\n/gm, '').replace(/export /g, '');
-for (const [props, expected] of [[{ action: { context: { jakh_article: 'approvals' } } }, 'approvals'], [{}, 'workspace'], [{ action: { context: {} } }, 'workspace']]) {
+for (const [props, expected] of [[{ action: { context: { jakh_article: 'approvals' } } }, ['article', 'approvals']], [{}, ['home', null]], [{ action: { context: {} } }, ['home', null]]]) {
     const docs = vm.createContext({ Component: class {}, proxy: (value) => value, useProps: () => props, standardActionServiceProps: {},
         registry: { category: () => ({ add: () => {} }) }, _t: (value) => value, onWillStart: () => {}, onWillDestroy: () => {},
         useService: () => ({}), getFirstActionMenu: (value) => value });
     vm.runInContext(guides + '\nthis.Doc = JakhGuides;', docs);
-    assert.equal(new docs.Doc().state.article, expected);
+    const page = new docs.Doc();
+    page.useIndex({ screens: [], articles: [{ key: 'approvals', title: 'Approvals', purpose: '' }] });
+    assert.deepEqual([page.state.kind, page.state.key], expected);
 }
 const theme = fs.readFileSync(new URL('../addons/jakh_core/static/src/theme.scss', import.meta.url), 'utf8');
 assert.ok(theme.includes('.o_jakh_delegation_list_view .o_list_renderer .o_view_nocontent { position: static;'),

@@ -13,6 +13,7 @@ from odoo.tools.safe_eval import safe_eval
 
 from odoo.addons.jakh_core.models.dashboard import ROLE_FAMILIES
 from odoo.addons.jakh_core.models.workspace import DEFAULT_WORKSPACES, REPORTS, REPORTS_MOVED_OUT
+from odoo.addons.jakh_operations.models.saved_dashboards import DASHBOARDS
 
 ARABIC = re.compile('[؀-ۿ]')
 # The only set-up screen allowed in Reports (critique 61): what runs when, for the reports there.
@@ -231,6 +232,8 @@ class TestReportsMenu(TransactionCase):
                         self.assertIn(xmlid, visible, 'A report this designation reached in Reports is out of reach')
             if had_reports:
                 for menu in self.Menu.search([('id', 'child_of', reports.id), ('action', '!=', False)]):
+                    if self.xmlid(menu) == DASHBOARDS and not self.env['spreadsheet.dashboard'].with_user(user)._jakh_has_any():
+                        continue  # an empty page: test_saved_dashboards.py
                     if menu.id in allowed:
                         with self.subTest(designation=code, menu=self.xmlid(menu)):
                             self.assertIn(self.xmlid(menu), visible)

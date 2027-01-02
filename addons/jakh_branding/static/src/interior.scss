@@ -100,6 +100,14 @@ body.o_web_client.jakh-sidebar-enabled {
         .o_list_table .o_list_record_remove, .o_list_table .o_list_controller,
         .o_list_table th:empty, .o_list_table tfoot td:empty { min-width: 32px; width: 32px; }
     }
+    // A list that gives its own column widths, so that the first column and the last button fit one screen (stock counts,
+    // replenishment).
+    .jakh-narrow-columns.jakh-narrow-columns .o_list_renderer .o_list_table {
+        th, td.o_data_cell.o_data_cell.o_data_cell.o_data_cell { min-width: 56px; }
+        th[data-name="product_id"] { min-width: 150px; }
+        th.o_list_button, td.o_list_button { min-width: 30px; }
+        th.o_list_record_selector, th.o_list_actions_header { min-width: 0; }
+    }
     .jakh-work-summary { background: #f0f7f4; border: 1px solid #cde0d8; border-radius: 12px; padding: 16px 20px; margin-block: 12px 18px; }
     .jakh-work-summary .o_group { margin-bottom: 8px; }
     .jakh-work-summary .o_field_widget { font-size: 18px; font-weight: 600; }

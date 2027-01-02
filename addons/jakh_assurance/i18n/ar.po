@@ -1512,3 +1512,20 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_assurance.view_revision_form
 msgid "Reject this record?"
 msgstr "رفض هذا السجل؟"
+
+#. module: jakh_assurance
+#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document_revision__upload_ids
+msgid "Revision file"
+msgstr "ملف المراجعة"
+
+#. module: jakh_assurance
+#: model:ir.model.fields,help:jakh_assurance.field_jakh_document_revision__upload_ids
+msgid "The drawing or document itself. It locks with the revision when it is submitted."
+msgstr "المخطط أو المستند نفسه. يُقفل مع المراجعة عند تقديمها."
+
+#. module: jakh_assurance
+#. odoo-python
+#: code:addons/jakh_assurance/models/documents.py:0
+#, python-format
+msgid "%(code)s rev %(revision)s"
+msgstr "%(code)s مراجعة %(revision)s"

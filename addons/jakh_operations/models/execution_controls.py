@@ -44,6 +44,10 @@ def _require_project_scope(record):
     record.project_id._jakh_assert_open()
 
 
+# Who writes down the work measured with a subcontractor; a director or Finance accepts it.
+SERVICE_RECORDERS = ['group_manager', 'group_project_manager', 'group_procurement', 'group_finance', 'group_service_recorder']
+
+
 class PurchaseOrderLine(models.Model):
     _inherit = 'purchase.order.line'
 
@@ -90,14 +94,15 @@ class SubcontractServiceEntry(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_procurement', 'group_finance'])
+        if not self.env.su:  # an accepted payment application writes its entries for the reviewer (jakh_portal)
+            require_role(self.env, SERVICE_RECORDERS)
         if (_has_server_defaults(self.env, self._server_fields)
                 or any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list)):
             raise AccessError(_('Service-entry workflow values are assigned by server actions.'))
         return super().create(values_list)
 
     def write(self, values):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_procurement', 'group_finance'])
+        require_role(self.env, SERVICE_RECORDERS)
         if set(values) & self._server_fields:
             raise AccessError(_('Use the controlled service-entry actions.'))
         if self.filtered(lambda row: row.state != 'draft'):
@@ -142,8 +147,10 @@ class SubcontractServiceEntry(models.Model):
                 raise UserError(_('Submit a draft service entry with documented work performed.'))
             if row.purchase_order_id.state not in ('purchase', 'done'):
                 raise UserError(_('Confirm the subcontract purchase order before submitting a service entry.'))
-            # Server-only marker that makes later supplier invoice matching mandatory.
-            super(PurchaseOrderLine, row.purchase_line_id).write({'jakh_requires_ses': True})
+            # Server-only marker that makes later supplier invoice matching mandatory. The system sets it: a project
+            # manager submits the work they measured but has no right to change purchase orders.
+            row.check_access('write')
+            super(PurchaseOrderLine, row.purchase_line_id.sudo()).write({'jakh_requires_ses': True})
             row._transition(state='submitted')
         return True
 

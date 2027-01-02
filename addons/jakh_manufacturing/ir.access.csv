@@ -28,11 +28,11 @@ replacement_quality,Replacement request,jakh.fabrication.replacement,jakh_core.g
 replacement_manager,Replacement decision,jakh.fabrication.replacement,jakh_core.group_manager,cru,
 replacement_scope,Replacement scope,jakh.fabrication.replacement,,crud,"[('company_id', 'in', company_ids), ('release_id', 'access', 'read')]"
 replacement_readonly,Read-only staff change no replacement,jakh.fabrication.replacement,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
-order_quality,Project production orders for quality,mrp.production,jakh_core.group_quality,r,"[('project_id', 'access', 'read')]"
-order_pm,Project production orders for project managers,mrp.production,jakh_core.group_project_manager,r,"[('project_id', 'access', 'read')]"
-order_finance,Project production orders for finance,mrp.production,jakh_core.group_finance,r,"[('project_id', 'access', 'read')]"
-order_planner,Project production orders for planners,mrp.production,jakh_core.group_planner,r,"[('project_id', 'access', 'read')]"
-order_auditor,Production orders for auditors,mrp.production,jakh_core.group_auditor,r,"[('project_id', 'access', 'read')]"
+order_quality,Project production orders for quality,mrp.production,jakh_core.group_quality,r,"[('project_id', 'any', [('id', 'access', 'read')])]"
+order_pm,Project production orders for project managers,mrp.production,jakh_core.group_project_manager,r,"[('project_id', 'any', [('id', 'access', 'read')])]"
+order_finance,Project production orders for finance,mrp.production,jakh_core.group_finance,r,"[('project_id', 'any', [('id', 'access', 'read')])]"
+order_planner,Project production orders for planners,mrp.production,jakh_core.group_planner,r,"[('project_id', 'any', [('id', 'access', 'read')])]"
+order_auditor,Production orders for auditors,mrp.production,jakh_core.group_auditor,r,"[('project_id', 'any', [('id', 'access', 'read')])]"
 order_link_quality,Linked production orders for quality,mrp.production.group,jakh_core.group_quality,r,
 order_link_pm,Linked production orders for project managers,mrp.production.group,jakh_core.group_project_manager,r,
 order_link_finance,Linked production orders for finance,mrp.production.group,jakh_core.group_finance,r,

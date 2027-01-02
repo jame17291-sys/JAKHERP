@@ -278,6 +278,7 @@ class PaymentCertificate(models.Model):
             for line in cert.variation_line_ids:
                 if line.variation_id.contract_id != cert.contract_id or line.variation_id.state not in ('approved', 'certified'):
                     raise UserError(_('Certificate variation measurements must remain linked to approved owner variations.'))
+            cert._jakh_check_measured_quantities()
             # The amount being approved, for every approver from the first stage. Read as the server, as
             # the person submitting may not see amounts; a measurement approval would refuse still waits
             # for approval to say why, as before.
@@ -292,6 +293,24 @@ class PaymentCertificate(models.Model):
             cert.check_access('write')
             checked._transition(state='submitted', **{key: float(value) for key, value in totals.items() if key != 'other_deductions'})
         return True
+
+    def _jakh_check_measured_quantities(self):
+        """A quantity above the contract never reaches the approvers: until January 2027 only the approval refused it, and
+        the measurement came back days later. The person measuring reads it at once, with the item and its limit."""
+        self.ensure_one()
+        cert, over = self.sudo(), []
+        for line in cert.line_ids:
+            limit = line.contract_line_id._jakh_measurement_limit(cert.date)
+            if line.cumulative_quantity > limit + 1e-6:
+                over.append((line.contract_line_id.display_name, line.cumulative_quantity, limit))
+        for line in cert.variation_line_ids:
+            if line.cumulative_quantity > line.variation_id.quantity + 1e-6:
+                over.append((line.variation_id.display_name, line.cumulative_quantity, line.variation_id.quantity))
+        if over:
+            raise UserError('\n'.join(
+                _('%(item)s: %(measured)s measured to date, %(limit)s in the contract.', item=item,
+                  measured='{:g}'.format(measured), limit='{:g}'.format(limit)) for item, measured, limit in over)
+                + '\n' + _('Correct the quantity, or get the contract quantity or the variation approved first.'))
 
     def _jakh_certificate_totals(self, approved):
         """Gross, retention, recovery and net of this measurement against the approved ones before it.

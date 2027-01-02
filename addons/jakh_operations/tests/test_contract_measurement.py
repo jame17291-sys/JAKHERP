@@ -7,6 +7,7 @@ configuration, confirmed with evidence that is then locked, certified only when 
 reopened while a submitted certificate waits; mobilisation above the contract's cap warns before completion, with its
 figures for financial users only."""
 from datetime import date
+from unittest.mock import patch
 
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -358,9 +359,14 @@ class TestContractMeasurement(TransactionCase):
             if self.env.lang == 'ar_001' else
             'needs a variation'), row.proposal_basis)
         self.assertNotIn('%', row.proposal_basis)
-        # The existing check still refuses more than the contract quantity.
+        # More than the contract quantity is refused when it is sent (January 2027), not only when it is approved.
         row.with_user(self.qs).write({'cumulative_quantity': 1.2})
-        later.with_user(self.qs).action_submit()
+        with self.assertRaises(UserError), self.cr.savepoint():
+            later.with_user(self.qs).action_submit()
+        self.assertEqual(later.state, 'draft')
+        # The approval keeps its own check, for a certificate that was sent before.
+        with patch.object(type(later), '_jakh_check_measured_quantities'):
+            later.with_user(self.qs).action_submit()
         with self.assertRaises(UserError), self.cr.savepoint():
             later.with_user(self.finance).action_approve()
         # A quantity holds six decimals: it is rounded down, so the client is never billed above cost plus markup.

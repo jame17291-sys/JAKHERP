@@ -7,6 +7,7 @@ from markupsafe import Markup
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, RedirectWarning, UserError
 from odoo.tools.translate import LazyTranslate
+from odoo.addons.jakh_core.workflow import has_server_defaults
 
 # Protected modules use an import alias and synthetic filenames. Pin the native
 # translation catalog explicitly rather than inferring it from a Python frame.
@@ -35,7 +36,7 @@ class Payroll(models.Model):
     payable_account_id = fields.Many2one('account.account', required=True, check_company=True)
     deduction_account_id = fields.Many2one('account.account', required=True, check_company=True)
     state = fields.Selection([('draft','Draft'),('review','Awaiting approval'),('approved','Approved'),
-                              ('posted','Posted'),('reversed','Reversed')], string='Status', default='draft', required=True, tracking=True)
+                              ('posted','Posted'),('reversed','Reversed')], string='Status', default='draft', required=True, readonly=True, tracking=True)
     line_ids = fields.One2many('jakh.payroll.slip', 'payroll_id', readonly=True)
     prepared_by_id = fields.Many2one('res.users', readonly=True)
     approved_by_id = fields.Many2one('res.users', readonly=True)
@@ -64,7 +65,7 @@ class Payroll(models.Model):
     def create(self, values):
         self._require_hr()
         allowed = {'company_id','month','journal_id','expense_account_id','payable_account_id','deduction_account_id'}
-        if any(set(v) - allowed for v in values):
+        if has_server_defaults(self.env, set(self._fields) - allowed) or any(set(v) - allowed for v in values):
             raise AccessError(self.env._(_lt('Use payroll actions to change the period.')))
         records = super().create(values)
         records._validate_settings()

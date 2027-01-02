@@ -2892,7 +2892,8 @@
   "topic": "quality",
   "roles": [
    "site_engineer",
-   "quality_hse"
+   "quality_hse",
+   "project_manager"
   ],
   "menu": "jakh_operations.menu_wir",
   "en": {
@@ -2996,7 +2997,8 @@
   "topic": "quality",
   "roles": [
    "quality_hse",
-   "site_engineer"
+   "site_engineer",
+   "project_manager"
   ],
   "menu": "jakh_assurance.menu_ncrs",
   "en": {
@@ -3038,7 +3040,7 @@
      ]
     }
    ],
-   "result": "The person responsible gets a task. The report closes only after the correction is checked.",
+   "result": "Quality accepts the report and the person responsible corrects the work. It closes only after another person has checked the correction.",
    "help": []
   },
   "ar": {
@@ -3080,7 +3082,7 @@
      ]
     }
    ],
-   "result": "تصل مهمة إلى المسؤول، ولا يُغلق التقرير إلا بعد التحقق من التصحيح.",
+   "result": "يقبل فريق الجودة التقرير ويصحح المسؤول العمل. ولا يُغلق إلا بعد أن يتحقق شخص آخر من التصحيح.",
    "help": []
   }
  },
@@ -3090,7 +3092,8 @@
   "topic": "quality",
   "roles": [
    "quality_hse",
-   "site_engineer"
+   "site_engineer",
+   "project_manager"
   ],
   "menu": "jakh_assurance.menu_incidents",
   "en": {
@@ -3194,7 +3197,8 @@
   "topic": "quality",
   "roles": [
    "quality_hse",
-   "site_engineer"
+   "site_engineer",
+   "project_manager"
   ],
   "menu": "jakh_assurance.menu_permits",
   "en": {
@@ -3232,7 +3236,7 @@
      ]
     }
    ],
-   "result": "The approved permit shows on the project and ends by itself at the end time.",
+   "result": "Quality or a director starts the permit inside its hours. Work stops at the end time; the record is then closed by hand.",
    "help": []
   },
   "ar": {
@@ -3270,7 +3274,7 @@
      ]
     }
    ],
-   "result": "يظهر التصريح المعتمد في المشروع وينتهي في وقته.",
+   "result": "يبدأ فريق الجودة أو المدير العام التصريح خلال ساعاته. ويتوقف العمل عند وقت الانتهاء، ثم يُغلق السجل يدويًا.",
    "help": []
   }
  },
@@ -3280,7 +3284,8 @@
   "topic": "quality",
   "roles": [
    "site_engineer",
-   "quality_hse"
+   "quality_hse",
+   "project_manager"
   ],
   "menu": "jakh_assurance.menu_snags",
   "en": {

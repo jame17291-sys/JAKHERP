@@ -285,9 +285,17 @@ class Stoppage(models.Model):
             raise UserError(_('This stoppage has already ended.'))
         now = max(fields.Datetime.now(), fields.Datetime.add(row.started_on, seconds=1))
         super(Stoppage, row).write(dict(ended_on=now, ended_by=self.env.uid))
-        row.timer_id.date_end = now
-        row.leave_id.date_to = now
+        row._close_downtime(now)
         return True
+
+    def _close_downtime(self, end):
+        """Downtime is counted in the hours in which the centre could work. The absence that this stoppage put in the
+        calendar would leave none of them, so it steps aside while its own hours are counted."""
+        self.ensure_one()
+        self.leave_id.date_to = self.started_on
+        self.timer_id.date_end = end
+        self.timer_id.flush_recordset(['duration'])
+        self.leave_id.date_to = end
 
     def action_move(self):
         """Move the work of every batch the caller may change."""

@@ -38,7 +38,7 @@ Menu: **Site, quality & HSE > Site diaries**
 ## Ask for an inspection of the work
 
 When: Before work is covered or the next trade starts.  
-For: Site Engineer, Quality & HSE Officer  
+For: Site Engineer, Quality & HSE Officer, Project Manager  
 Menu: **Site, quality & HSE > Quality control > Work inspection requests (WIR)**
 
 1. Make a new request and write in **Name** what is ready and where.
@@ -60,7 +60,7 @@ Menu: **Site, quality & HSE > Quality control > Work inspection requests (WIR)**
 ## Report work that does not meet the specification
 
 When: When finished work is wrong and must be corrected or accepted.  
-For: Quality & HSE Officer, Site Engineer  
+For: Quality & HSE Officer, Site Engineer, Project Manager  
 Menu: **Site, quality & HSE > Quality control > Non-conformance reports (NCR)**
 
 1. Make a new report and write in **Name** what is wrong and where.
@@ -72,13 +72,13 @@ Menu: **Site, quality & HSE > Quality control > Non-conformance reports (NCR)**
 
 <img src="../../../addons/jakh_core/static/documentation/guides/ncr-1-en.webp" alt="Report work that does not meet the specification" width="900">
 
-**What happens next.** The person responsible gets a task. The report closes only after the correction is checked.
+**What happens next.** Quality accepts the report and the person responsible corrects the work. It closes only after another person has checked the correction.
 
 <a id="incident"></a>
 ## Report an accident or near miss
 
 When: At once, after the injured person has been helped and the area is safe.  
-For: Quality & HSE Officer, Site Engineer  
+For: Quality & HSE Officer, Site Engineer, Project Manager  
 Menu: **Site, quality & HSE > Health, safety & environment (HSE) > HSE incidents**
 
 1. Make a new report. Write in **Name** what happened, without the name of the injured person.
@@ -100,7 +100,7 @@ Menu: **Site, quality & HSE > Health, safety & environment (HSE) > HSE incidents
 ## Get a permit to work
 
 When: Before hot work, lifting, digging, work at height or in a closed space.  
-For: Quality & HSE Officer, Site Engineer  
+For: Quality & HSE Officer, Site Engineer, Project Manager  
 Menu: **Site, quality & HSE > Health, safety & environment (HSE) > Permits to work (PTW)**
 
 1. Make a new permit and write in **Name** the work and the place.
@@ -111,13 +111,13 @@ Menu: **Site, quality & HSE > Health, safety & environment (HSE) > Permits to wo
 
 <img src="../../../addons/jakh_core/static/documentation/guides/permit-1-en.webp" alt="Get a permit to work" width="900">
 
-**What happens next.** The approved permit shows on the project and ends by itself at the end time.
+**What happens next.** Quality or a director starts the permit inside its hours. Work stops at the end time; the record is then closed by hand.
 
 <a id="snag"></a>
 ## Record a snag and close it
 
 When: When you walk through finished rooms before handover.  
-For: Site Engineer, Quality & HSE Officer  
+For: Site Engineer, Quality & HSE Officer, Project Manager  
 Menu: **Site, quality & HSE > Quality control > Snags & defects**
 
 1. Make a new snag and write what is wrong in a few words.

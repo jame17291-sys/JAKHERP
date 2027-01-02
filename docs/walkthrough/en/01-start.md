@@ -15,7 +15,7 @@
 4. Filter a list before exporting it. Combine project, status and date; clear saved favourites when investigating missing records.
 5. My Work contains approvals, activities and the report inbox. Employee learning and requests are in People & HR. A personal page can be empty while colleagues have records.
 6. Use Sales & tenders for opportunities, quotations and estimating; Projects for delivery and timesheets; People & HR for employee services; Productivity for contacts, team discussions, calendar and personal tasks. A menu location never changes its access or approval rules.
-7. Close an activity with Mark done and a short note on the outcome, or reschedule it. Activities, messages, notes and attachments are kept as history: only an administrator can delete them.
+7. Close an activity with Done and a short note on the outcome, or reschedule it. Activities, messages, notes and attachments are kept as history: only an administrator can delete them.
 
 ### Screens
 
@@ -72,7 +72,7 @@
 <a id="approvals"></a>
 ## Approvals, delegation and locked records
 
-**What it is for.** Approval rules select a route by document, company, project and amount. Each step has eligible approvers, optional conditions and due dates. Submission and approval identities are preserved. A delegation lets a named stand-in decide, in My Approvals and between two dates, the steps waiting for someone who is away; it covers only documents routed through approval rules and grants no other permission.
+**What it is for.** Approval rules select a route by document, company, project and amount. When the price of a waiting requisition changes, the route is chosen again for the new amount; if that is another rule, approvals given before no longer count. Each step has eligible approvers, optional conditions and due dates. Submission and approval identities are preserved. A delegation lets a named stand-in decide, in My Approvals and between two dates, the steps waiting for someone who is away; it covers only documents routed through approval rules and grants no other permission.
 
 ### Steps
 

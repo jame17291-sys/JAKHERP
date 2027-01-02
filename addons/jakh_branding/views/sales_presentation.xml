@@ -30,6 +30,20 @@
     </xpath>
     <xpath expr="//th[@name='th_quantity']" position="inside"><span>Quantity</span></xpath>
   </template>
+  <!-- Every printed document: the page names the company that issued it, not the one that the reader has open. The engine fills
+       "company" in beforehand, so its own rule for several companies is never reached. -->
+  <template id="document_issuer" inherit_id="web.external_layout">
+    <xpath expr="//t[@t-if='not company']" position="before">
+      <t t-if="not company_id and o and 'company_id' in o and o.company_id.sudo()" t-set="company" t-value="o.company_id.sudo()"/>
+      <t t-elif="company_id" t-set="company" t-value="company_id"/>
+    </xpath>
+  </template>
+  <template id="internal_document_issuer" inherit_id="web.internal_layout">
+    <xpath expr="//t[@t-if='not company']" position="before">
+      <t t-if="not company_id and o and 'company_id' in o and o.company_id.sudo()" t-set="company" t-value="o.company_id.sudo()"/>
+      <t t-elif="company_id" t-set="company" t-value="company_id"/>
+    </xpath>
+  </template>
   <template id="quotation_demo_address" inherit_id="web.company_address_list">
     <!-- A copied HTML header may still name the second demonstration company.
          Use the issuer's actual contact and the layout's own VAT handling. -->
@@ -46,6 +60,10 @@
     <xpath expr="//t[@t-set='subtitle']" position="replace">
       <t t-if="sale_order.amount_tax"><t t-set="subtitle">Tax Included</t></t>
       <t t-else=""><t t-set="subtitle">No tax charged</t></t>
+    </xpath>
+    <!-- "Down payment: 0.00" stood on every quotation, also when none is asked (January 2027). -->
+    <xpath expr="//div[@t-if=&quot;sale_order.state in ('draft', 'sent') and sale_order.prepayment_percent != 1.0&quot;]" position="attributes">
+      <attribute name="t-if">sale_order.state in ('draft', 'sent') and 0 &lt; sale_order.prepayment_percent &lt; 1.0</attribute>
     </xpath>
   </template>
 </odoo>

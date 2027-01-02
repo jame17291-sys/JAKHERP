@@ -678,7 +678,7 @@ class ConstructionReport(models.TransientModel):
 
     def action_open_detail(self):
         self.ensure_one(); self.action_generate()
-        action = self.env.ref('jakh_operations.action_construction_cost_rows').read()[0]
+        action = self.env['ir.actions.act_window']._for_xml_id('jakh_operations.action_construction_cost_rows')
         action['domain'] = [('report_id', '=', self.id)]
         return action
 

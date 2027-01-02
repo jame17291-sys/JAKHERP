@@ -156,3 +156,22 @@ class TestProjectLanguage(TransactionCase):
         arch = etree.fromstring(self.env.ref('project.view_project_card').get_combined_arch())
         self.assertTrue(arch.xpath("//field[@name='jakh_open_task_text']"))
         self.assertFalse(arch.xpath("//span[field[@name='open_task_count'] and field[@name='label_tasks' and not(@invisible)]]"))
+
+    def test_window_titles_without_arabic_are_shown_in_arabic(self):
+        action = self.env['ir.actions.act_window'].create({'name': 'Job tags', 'res_model': 'res.partner'})
+        self.env['ir.model.data'].create({
+            'module': 'hr_recruitment', 'name': 'hr_job_tag_action_test', 'model': action._name, 'res_id': action.id})
+        from unittest.mock import patch
+        from odoo.addons.jakh_core.models import workspace
+        with patch.dict(workspace._ARABIC_WINDOW_DEFAULTS, {
+                'hr_recruitment.hr_job_tag_action_test': ('Job tags', 'وسوم الوظائف')}):
+            self.assertEqual(action.with_context(lang='ar_001')._get_action_dict()['name'], 'وسوم الوظائف')
+            self.assertEqual(action.with_context(lang='en_US')._get_action_dict()['name'], 'Job tags')
+            action.with_context(lang='ar_001').name = 'تسمية الشركة'
+            self.assertEqual(action.with_context(lang='ar_001')._get_action_dict()['name'], 'تسمية الشركة')
+
+    def test_record_without_a_name_has_a_readable_title(self):
+        model = self.env['jakh.lock.dates']
+        title = self.env['ir.model']._get(model._name).name
+        self.assertEqual(model.new({}).display_name, title)
+        self.assertNotIn('jakh.', title)

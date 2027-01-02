@@ -70,7 +70,7 @@ from odoo.tools import SQL
 from odoo.tools.float_utils import float_compare, float_round
 from odoo.tools.misc import clean_context, format_date
 
-from odoo.addons.jakh_core.workflow import has_server_defaults
+from odoo.addons.jakh_core.workflow import has_server_defaults, local_moment
 from odoo.addons.jakh_operations.models.hire_terms import (ACQUISITIONS, HIRE_FUEL, TIME_BASED, local_days, over_twelve_months,
                                                            unit_digits)
 from odoo.addons.jakh_operations.models.procurement import FINANCIAL, form_action, lock_records, require_role
@@ -622,7 +622,7 @@ class HireOrder(models.Model):
             hire._jakh_register_units(moment)
             super(HireOrder, hire.sudo()).write({'state': 'on_hire', 'on_hire_at': moment, 'on_hire_by': self.env.user.id})
             self.env['jakh.audit.event']._append(hire.company_id, 'hire_order.on_hire', hire, {'at': fields.Datetime.to_string(moment)})
-            hire.message_post(body=_('On hire from %(moment)s, put on hire by %(user)s.', moment=fields.Datetime.to_string(moment),
+            hire.message_post(body=_('On hire from %(moment)s, put on hire by %(user)s.', moment=local_moment(hire.company_id, moment),
                                      user=self.env.user.name))
         return True
 
@@ -659,7 +659,7 @@ class HireOrder(models.Model):
             self.env['jakh.audit.event']._append(hire.company_id, 'hire_order.off_hire_requested', hire, {
                 'at': fields.Datetime.to_string(moment), 'reference': reference})
             hire.message_post(body=_('Off hire from %(moment)s, reference %(reference)s, requested by %(user)s.',
-                                     moment=fields.Datetime.to_string(moment), reference=reference, user=self.env.user.name))
+                                     moment=local_moment(hire.company_id, moment), reference=reference, user=self.env.user.name))
             hire._jakh_sync_received()
             hire._jakh_refresh_bill_check(notify=True)
         return True
@@ -702,7 +702,7 @@ class HireOrder(models.Model):
             resources.write({'active': False})
             super(HireOrder, hire.sudo()).write({'state': 'collected', 'collected_at': moment, 'collected_by': self.env.user.id})
             self.env['jakh.audit.event']._append(hire.company_id, 'hire_order.collected', hire, {'at': fields.Datetime.to_string(moment)})
-            hire.message_post(body=_('Collected on %(moment)s, recorded by %(user)s.', moment=fields.Datetime.to_string(moment),
+            hire.message_post(body=_('Collected on %(moment)s, recorded by %(user)s.', moment=local_moment(hire.company_id, moment),
                                      user=self.env.user.name))
         return True
 
@@ -1072,6 +1072,22 @@ class PurchaseOrderLine(models.Model):
     def _jakh_hire_closed(self):
         self.ensure_one()
         return self.sudo().jakh_hire_order_id.state == 'closed'
+
+    def _prepare_account_move_line(self, move=False):
+        """Once a unit is off hire, a new bill starts from its days on hire not billed yet, not from the whole quantity of
+        the order: 87 days to June were proposed for a machine that had left in April. The supplier's own figure can still
+        be typed, and the hire-in flags what goes beyond the days."""
+        values = super()._prepare_account_move_line(move=move)
+        hire = self.sudo().jakh_hire_order_id
+        off_at = hire and hire._jakh_off_hire()
+        if off_at and not (move and move.move_type == 'in_refund'):
+            row = next((row for row in hire._jakh_term_rows() if row['term'] == self.sudo()), None)
+            billed = sum((-1 if line.move_id.move_type == 'in_refund' else 1) * line.quantity
+                         for line in self.sudo().invoice_lines if line.parent_state != 'cancel')
+            left = float_round((row['quantity'] if row else 0.0) - billed, precision_digits=unit_digits(self.env))
+            if 0 < left < values['quantity']:
+                values['quantity'] = left
+        return values
 
     @api.model_create_multi
     def create(self, values_list):
