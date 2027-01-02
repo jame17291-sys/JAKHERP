@@ -118,6 +118,24 @@ class SampleRecords(unittest.TestCase):
             self.assertEqual(source.count('commit=True'), not step.endswith('-verify'), step)
             self.assertEqual('commit' in source, not step.endswith('-verify'), step)
 
+    def test_a_step_that_a_sample_script_skipped_is_shown(self):
+        said, name = [], 'people'
+
+        def start(_command, input, stdout, **_options):
+            step = name + '-verify' if b'-verify DONE' in input else name
+            stdout.write(b"PEOPLE documents\nJAKH SKIPPED people.letters: UserError in letters: nobody\n" if step == name else b'')
+            stdout.write(('\n' + tool.EXAMPLES_DONE % step + '\n').encode())
+            return mock.Mock(returncode=0)
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(tool, 'log', said.append), \
+                mock.patch.object(tool, 'query_readonly', lambda *_: lambda _sql: '0'), mock.patch.object(tool, 'dc', lambda *_, **__: 'id'), \
+                mock.patch.object(tool, 'table_facts', lambda *_: {'moves': ''}), mock.patch.object(tool, 'account_facts', lambda *_: {}), \
+                mock.patch.object(tool, 'module_states', lambda *_: {}), mock.patch.object(tool, 'account_changes', lambda *_: {}), \
+                mock.patch.object(tool, 'examples_ok', lambda *_: True), \
+                mock.patch.object(tool, 'inspect', lambda *_: {'State': {'ExitCode': 0, 'Running': False}}), \
+                mock.patch.object(tool.subprocess, 'run', start):
+            tool.add_examples('pg', RUN, 'upgrader', 'image', [], 'demo', Path(folder), name)
+        self.assertEqual(said, ['SKIPPED people.letters: UserError in letters: nobody'])
+
     def leave_out_or_keep(self, add):
         """add_or_leave_out on a folder and a list of databases."""
         databases, said = {'demo': ['earlier']}, []

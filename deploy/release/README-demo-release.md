@@ -98,7 +98,9 @@ demonstration company, marks the sample tax number and sets approval rules by am
 accounts, and only in these two ways (`ACCOUNT_CHANGES` in `demo_release.py`). Each runs in a container
 without a network, as the platform owner, and a second container then reads its examples back.
 
-Samples never hold up a release. When a script fails, when an earlier invoice, account, sign-in, company
+Samples never hold up a release. In the scripts for people, corrections and the tidying, a step that cannot run on the data of the
+demonstration is undone and the others stay: the tool says `SKIPPED people.letters` with the reason, and the next release tries that
+step again. When a whole script fails, when an earlier invoice, account, sign-in, company
 or group membership would change, when a new account could sign in, or when a screen has too few examples,
 the copy is put back as it was before that script. The release goes on without those records and says
 `LEFT OUT the people sample records` with the reason. The next release tries again. The switch-over adds

@@ -827,6 +827,8 @@ def add_examples(scratch, run_name, name, image, mounts, database, work, sample)
             reasons = re.findall(r'(?m)^[\w.]*(?:Error|Exception)\b.*', said) or ['no reason given']
             require(not result.returncode and not state['ExitCode'] and EXAMPLES_DONE % step in said,
                     '%s (details in %s, root only)' % (reasons[-1][:400], output.name))
+            for line in re.findall(r'(?m)^JAKH SKIPPED (.*)', said):
+                log('SKIPPED ' + line[:400])
         except subprocess.TimeoutExpired:
             raise Hold('%s took more than 15 minutes' % step) from None
         finally:
