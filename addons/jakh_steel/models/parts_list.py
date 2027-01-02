@@ -522,6 +522,7 @@ class Mark(models.Model):
         """A product and its bill of materials for each assembly, from the parts and their stock material."""
         require(self.env, OFFICE)
         self.check_access('read')
+        self.env['mrp.bom'].check_access('create')
         Section, Bom = self.env['jakh.steel.section'], self.env['mrp.bom']
         unit, made = self.env.ref('uom.product_uom_unit'), Bom
         for mark in self:
@@ -536,15 +537,18 @@ class Mark(models.Model):
                 if not product:
                     raise UserError(_('Choose the stock material of %s first, under Steel sections.', part.profile))
                 lines[product] += part._stock_quantity(product) * part.quantity
-            product = self.env['product.product'].create({
+            like = mark.list_id.steps_bom_id
+            # The production manager makes bills of materials but no products of their own. This one is filled in from the checked list alone.
+            product = self.env['product.product'].sudo().create({
+                **({'categ_id': like.product_tmpl_id.categ_id.id} if like else {}),
                 'name': ' '.join(filter(None, (mark.title, mark.name))), 'default_code': code, 'type': 'consu', 'is_storable': True, 'tracking': 'lot',
-                'uom_id': unit.id, 'weight': mark.weight, 'company_id': mark.company_id.id})
+                'uom_id': unit.id, 'weight': mark.weight, 'company_id': mark.company_id.id}).sudo(False)
             made |= Bom.create({
                 'product_tmpl_id': product.product_tmpl_id.id, 'product_id': product.id, 'code': code, 'uom_id': unit.id, 'product_qty': 1, 'type': 'normal',
                 'company_id': mark.company_id.id,
                 'bom_line_ids': [Command.create({'product_id': part.id, 'product_qty': part.uom_id.round(quantity, rounding_method='UP'), 'uom_id': part.uom_id.id})
                                  for part, quantity in lines.items()],
-                'operation_ids': [Command.create(dict(step, bom_id=False)) for step in mark.list_id.steps_bom_id.operation_ids.copy_data()]})
+                'operation_ids': [Command.create(dict(step, bom_id=False)) for step in like.operation_ids.copy_data()]})
         return {'type': 'ir.actions.act_window', 'name': _('Bills of materials'), 'res_model': 'mrp.bom', 'views': [(False, 'list'), (False, 'form')],
                 'domain': [('id', 'in', made.ids)]}
 

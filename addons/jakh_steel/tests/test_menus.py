@@ -54,6 +54,12 @@ class TestMenus(DesignationCase):
             {'title': 'Frame', 'project_id': self.release.project_id.id, 'source': BinaryBytes(samples.CSV.encode()), 'source_name': 'list.csv'})
         steel.action_read_file()
         steel.with_user(director).action_issue()
+        metre = self.env.ref('uom.product_uom_millimeter')
+        bars = self.env['product.product'].create([{'name': name, 'type': 'consu', 'is_storable': True, 'uom_id': metre.id} for name in ('Column bar', 'Plate')])
+        bars[1].uom_id = self.env.ref('uom.product_uom_kgm').id
+        self.env['jakh.steel.section'].with_user(engineer).create([{'name': 'HEB200', 'product_id': bars[0].id}, {'name': 'PL10*200', 'product_id': bars[1].id}])
+        column = steel.mark_ids.filtered(lambda mark: mark.name == 'C1').with_user(self.staff('production_manager'))
+        self.assertEqual(len(self.env['mrp.bom'].search(column.action_make_bom()['domain']).bom_line_ids), 2)
         screen = self.env['jakh.steel.screen']
         screen.with_user(operator).scan('work', 'B1/1', 'made')
         self.env['jakh.steel.piece'].with_user(quality).search([('name', '=', 'B1/1')]).action_pass()

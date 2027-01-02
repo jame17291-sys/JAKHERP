@@ -130,7 +130,8 @@ class TestPartsList(SteelCase):
         plans.with_user(self.head).filtered(lambda plan: plan.kind == 'bar').action_calculate()
         self.assertEqual(plans.filtered(lambda plan: plan.kind == 'bar').new_count, 2)  # Two beams of 6 m and the saw cut need two bars of 12 m.
         self.assertEqual(self.env['jakh.fabrication.cutting'].search(found.with_user(self.head).action_cutting_plans()['domain']), plans)
-        self.head.group_ids |= self.env.ref('mrp.group_mrp_manager') | self.env.ref('product.group_product_manager')
+        self.refuse(found.mark_ids[:1].with_user(self.head).action_make_bom, AccessError)
+        self.head.group_ids |= self.env.ref('mrp.group_mrp_manager')
         beam = found.mark_ids.filtered(lambda mark: mark.name == 'B1').with_user(self.head)
         bom = self.env['mrp.bom'].search(beam.action_make_bom()['domain'])
         self.assertEqual({line.product_id: round(line.product_qty, 2) for line in bom.bom_line_ids}, {bars: 6000, sheet: 18.84})

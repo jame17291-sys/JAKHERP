@@ -71,7 +71,7 @@
     <field name="name">jakh.steel.mark.form</field><field name="model">jakh.steel.mark</field>
     <field name="arch" type="xml">
       <form create="0" delete="0" duplicate="0">
-        <header><button name="action_make_bom" type="object" string="Make the product and its bill of materials" invisible="state != 'issued'" groups="product.group_product_manager"/><field name="state" widget="statusbar" statusbar_visible="draft,issued"/></header>
+        <header><button name="action_make_bom" type="object" string="Make the product and its bill of materials" invisible="state != 'issued'" groups="mrp.group_mrp_manager"/><field name="state" widget="statusbar" statusbar_visible="draft,issued"/></header>
         <sheet><div class="oe_title"><h1><field name="name"/></h1><field name="title"/></div>
           <group><group><field name="list_id"/><field name="project_id"/><field name="phase"/><field name="release_id" options="{'no_create': True}" readonly="state not in ('draft', 'issued')"/></group><group><field name="quantity"/><field name="weight"/><field name="surface"/></group></group>
           <notebook><page string="Parts of one piece" name="parts"><field name="part_ids" readonly="1"><list><field name="name"/><field name="profile"/><field name="grade"/><field name="length_mm"/><field name="width_mm" optional="show"/><field name="quantity"/><field name="weight"/><field name="total"/></list></field></page>
@@ -82,7 +82,7 @@
   </record>
   <record id="mark_list" model="ir.ui.view">
     <field name="name">jakh.steel.mark.list</field><field name="model">jakh.steel.mark</field>
-    <field name="arch" type="xml"><list create="0" delete="0" multi_edit="1"><header><button name="action_make_bom" type="object" string="Make products and bills of materials" groups="product.group_product_manager"/></header><field name="name" readonly="1"/><field name="title" readonly="1"/><field name="phase" optional="show" readonly="1"/><field name="list_id" readonly="1"/><field name="project_id" readonly="1" optional="hide"/><field name="quantity" readonly="1" sum="Pieces"/><field name="weight"/><field name="release_id" options="{'no_create': True}"/><field name="state" widget="badge"/></list></field>
+    <field name="arch" type="xml"><list create="0" delete="0" multi_edit="1"><header><button name="action_make_bom" type="object" string="Make products and bills of materials" groups="mrp.group_mrp_manager"/></header><field name="name" readonly="1"/><field name="title" readonly="1"/><field name="phase" optional="show" readonly="1"/><field name="list_id" readonly="1"/><field name="project_id" readonly="1" optional="hide"/><field name="quantity" readonly="1" sum="Pieces"/><field name="weight"/><field name="release_id" options="{'no_create': True}"/><field name="state" widget="badge"/></list></field>
   </record>
   <record id="mark_search" model="ir.ui.view">
     <field name="name">jakh.steel.mark.search</field><field name="model">jakh.steel.mark</field>
