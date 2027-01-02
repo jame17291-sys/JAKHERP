@@ -326,6 +326,12 @@
     "Write the cheque number in the memo and use the date the cheque leaves the bank. The ERP does not print cheques or keep a list of post-dated cheques.",
     "الدفع بشيك",
     "اكتب رقم الشيك في المذكرة واستخدم تاريخ خصمه من البنك. لا يطبع النظام الشيكات ولا يحتفظ بسجل للشيكات المؤجلة."
+   ],
+   [
+    "The window says Already paid",
+    "The bill was paid after you opened the window. Nothing was paid again. Close the window and open the bill to see its payment.",
+    "تقول النافذة: سبق دفع",
+    "دُفعت الفاتورة بعد أن فتحت النافذة. ولم يُدفع شيء مرة أخرى. أغلق النافذة وافتح الفاتورة لرؤية دفعتها."
    ]
   ]
  },
@@ -418,6 +424,12 @@
     "In the list of invoices tick them all, then press Pay above the list.",
     "تحويل واحد يسدد عدة فواتير",
     "في قائمة الفواتير حدّدها جميعًا ثم اضغط زر الدفع أعلى القائمة."
+   ],
+   [
+    "The window says Already paid",
+    "Someone recorded this payment after you opened the window. Nothing was recorded again. Close the window and open the invoice to see it.",
+    "تقول النافذة: سبق دفع",
+    "سجّل شخص هذه الدفعة بعد أن فتحت النافذة. ولم يُسجل شيء مرة أخرى. أغلق النافذة وافتح الفاتورة لرؤيتها."
    ]
   ]
  },

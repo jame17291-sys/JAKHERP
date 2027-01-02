@@ -169,6 +169,16 @@
      "Enter it on the page of the client first.",
      "أدخله في صفحة العميل أولًا."
     ]
+   ],
+   [
+    [
+     "The payment window says Already paid",
+     "تقول نافذة الدفع: سبق دفع"
+    ],
+    [
+     "Someone recorded the client's payment after you opened the window. Nothing was recorded again. Close the window and open the invoice to see the payment.",
+     "سجّل شخص دفعة العميل بعد أن فتحت النافذة. ولم يُسجل شيء مرة أخرى. أغلق النافذة وافتح الفاتورة لرؤية الدفعة."
+    ]
    ]
   ],
   "terms": [
@@ -524,6 +534,16 @@
     [
      "The same number was entered before. Compare the two papers.",
      "أُدخل الرقم نفسه من قبل. قارن الورقتين."
+    ]
+   ],
+   [
+    [
+     "The payment window says Already paid",
+     "تقول نافذة الدفع: سبق دفع"
+    ],
+    [
+     "The bill was paid after you opened the window, by you or by someone else. Nothing was paid again. Close the window and open the bill to see its payment. If only a part was paid, press {button:action_register_payment} again: the window then shows what is still open.",
+     "دُفعت الفاتورة بعد أن فتحت النافذة، منك أو من شخص آخر. ولم يُدفع شيء مرة أخرى. أغلق النافذة وافتح الفاتورة لرؤية دفعتها. وإذا دُفع جزء منها فقط فاضغط {button:action_register_payment} مرة أخرى، فتظهر النافذة ما بقي مفتوحًا."
     ]
    ]
   ]
@@ -1376,6 +1396,16 @@
      "No approved rule sorts the movements. See {menu:jakh_operations.menu_cashflow_policies}.",
      "لا توجد قاعدة معتمدة تصنف الحركات. انظر {menu:jakh_operations.menu_cashflow_policies}."
     ]
+   ],
+   [
+    [
+     "The balance sheet has a line without an account",
+     "في الميزانية سطر بلا حساب"
+    ],
+    [
+     "It is right. Result to date, this financial year is the profit or loss that no closing entry has moved to equity yet. A profit has a minus sign. Press the line to see the entries behind it.",
+     "هذا صحيح. سطر النتيجة حتى تاريخه لهذه السنة المالية هو الربح أو الخسارة التي لم ينقلها قيد إقفال إلى حقوق الملكية بعد. ويظهر الربح بإشارة سالبة. اضغط السطر لرؤية القيود وراءه."
+    ]
    ]
   ],
   "terms": [
@@ -1387,6 +1417,16 @@
     [
      "A list of all accounts with their sums. Both sides must be equal.",
      "قائمة بكل الحسابات ومجاميعها. ويجب أن يتساوى الجانبان."
+    ]
+   ],
+   [
+    [
+     "Result not closed",
+     "نتيجة غير مقفلة"
+    ],
+    [
+     "Income less cost that is not in equity yet. The balance sheet shows it on lines of its own: one for this financial year, and one for earlier years if anything of theirs is left. With them all balances add up to zero.",
+     "الإيراد ناقص التكلفة مما لم يدخل حقوق الملكية بعد. تعرضه الميزانية في أسطر مستقلة: سطر لهذه السنة المالية، وسطر للسنوات السابقة إن بقي منها شيء. وبها يكون مجموع كل الأرصدة صفرًا."
     ]
    ]
   ]

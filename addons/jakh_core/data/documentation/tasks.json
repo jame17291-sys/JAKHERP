@@ -5367,6 +5367,10 @@
     {
      "title": "You pay by cheque",
      "text": "Write the cheque number in the memo and use the date the cheque leaves the bank. The ERP does not print cheques or keep a list of post-dated cheques."
+    },
+    {
+     "title": "The window says Already paid",
+     "text": "The bill was paid after you opened the window. Nothing was paid again. Close the window and open the bill to see its payment."
     }
    ]
   },
@@ -5423,6 +5427,10 @@
     {
      "title": "الدفع بشيك",
      "text": "اكتب رقم الشيك في المذكرة واستخدم تاريخ خصمه من البنك. لا يطبع النظام الشيكات ولا يحتفظ بسجل للشيكات المؤجلة."
+    },
+    {
+     "title": "تقول النافذة: سبق دفع",
+     "text": "دُفعت الفاتورة بعد أن فتحت النافذة. ولم يُدفع شيء مرة أخرى. أغلق النافذة وافتح الفاتورة لرؤية دفعتها."
     }
    ]
   }
@@ -5486,6 +5494,10 @@
     {
      "title": "One transfer pays several invoices",
      "text": "In the list of invoices tick them all, then press Pay above the list."
+    },
+    {
+     "title": "The window says Already paid",
+     "text": "Someone recorded this payment after you opened the window. Nothing was recorded again. Close the window and open the invoice to see it."
     }
    ]
   },
@@ -5538,6 +5550,10 @@
     {
      "title": "تحويل واحد يسدد عدة فواتير",
      "text": "في قائمة الفواتير حدّدها جميعًا ثم اضغط زر الدفع أعلى القائمة."
+    },
+    {
+     "title": "تقول النافذة: سبق دفع",
+     "text": "سجّل شخص هذه الدفعة بعد أن فتحت النافذة. ولم يُسجل شيء مرة أخرى. أغلق النافذة وافتح الفاتورة لرؤيتها."
     }
    ]
   }
