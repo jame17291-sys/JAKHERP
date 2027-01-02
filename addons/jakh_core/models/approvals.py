@@ -472,6 +472,7 @@ class ApprovalDelegation(models.Model):
             for user in delegates:
                 theirs = todos.filtered(lambda activity, user=user: activity.user_id == user)
                 if approvers.get(user) and not theirs:
+                    request._add_readers()
                     request._jakh_schedule_todo(user, approvers[user], notify=False)
                 elif user not in approvers and theirs:
                     # Later delegates must not read records that were just removed.
@@ -487,6 +488,8 @@ class ApprovalDelegation(models.Model):
         rows = self.sudo().with_context(active_test=False).search([('date_to', '>=', today - timedelta(days=CLOSE_AFTER_DAYS))])
         rows.filtered(lambda row: row.notice_activity_id and row._status_on(today) == 'ended').notice_activity_id.unlink()
         self._jakh_sync_todos(rows.delegate_id)
+        # Routes that waited before approvers were kept on the request (January 2027).
+        self.env['jakh.approval.request'].sudo().search([('state', '=', 'pending'), ('reader_ids', '=', False)])._add_readers()
 
     # The Delegations screen ------------------------------------------------------------------------------
 
@@ -529,6 +532,9 @@ class ApprovalRequest(models.Model):
     submitted_at = fields.Datetime(required=True, default=fields.Datetime.now)
     decision_ids = fields.One2many('jakh.approval.decision', 'request_id')
     activity_ids = fields.Many2many('mail.activity', string='Approver activities')
+    # Everyone a step of this route has named so far, stand-ins included: they may read the document (security/ir.access.csv of the
+    # modules whose documents a rule can send to people who otherwise can't open them).
+    reader_ids = fields.Many2many('res.users', 'jakh_approval_request_reader_rel', 'request_id', 'user_id', string='Named approvers')
 
     def _record(self):
         self.ensure_one()
@@ -592,6 +598,7 @@ class ApprovalRequest(models.Model):
     def _notify(self):
         """An activity for each approver of the current step; earlier ones are closed."""
         for request in self.sudo():
+            request._add_readers()
             record = request._record()
             if not record or 'activity_ids' not in record._fields:
                 continue
@@ -601,6 +608,11 @@ class ApprovalRequest(models.Model):
                 continue
             for user, away in request._current_approvers().items():
                 request._jakh_schedule_todo(user, away)
+
+    def _add_readers(self):
+        for request in self.sudo():
+            if request.state == 'pending':
+                request.reader_ids |= self.env['res.users'].union(*request._current_approvers())
 
     def _jakh_schedule_todo(self, user, away, notify=True):
         """The approver to-do of ``user`` on the document of this request, at its current step; ``away`` is the
@@ -706,6 +718,9 @@ class ApprovalRequest(models.Model):
         today = fields.Date.context_today(self)
         for request in self.sudo().search([('state', '=', 'pending'), ('step_deadline', '<', today)]):
             record = request._record()
+            if record and record.state not in record._jakh_approval['waiting']:
+                record._jakh_close_left_requests()  # cancelled before cancelling closed its request
+                continue
             if record and hasattr(record, 'message_post'):
                 names = ', '.join(user.name for user in request._current_approvers())
                 record.message_post(body=self.env._('Reminder: “%(step)s” has waited since %(date)s for %(people)s.',
@@ -740,6 +755,21 @@ class ApprovalMixin(models.AbstractModel):
     _name = 'jakh.approval.mixin'
     _description = 'Document approved through JAKH approval rules'
     _jakh_approval = None
+
+    jakh_approval_reader_ids = fields.Many2many('res.users', string='Named approvers', compute='_compute_jakh_approval_reader_ids',
+                                                search='_search_jakh_approval_reader_ids', compute_sudo=True, exportable=False)
+
+    def _compute_jakh_approval_reader_ids(self):
+        requests = self.env['jakh.approval.request'].search([('res_model', '=', self._name), ('res_id', 'in', self.ids)])
+        for record in self:
+            record.jakh_approval_reader_ids = requests.filtered(lambda request: request.res_id == record.id).reader_ids
+
+    @api.model
+    def _search_jakh_approval_reader_ids(self, operator, value):
+        if operator != 'in':
+            return NotImplemented
+        requests = self.env['jakh.approval.request'].sudo()._search([('res_model', '=', self._name), ('reader_ids', 'in', value)])
+        return [('id', 'in', requests.subselect(requests.table['res_id']))]
 
     def _jakh_approval_label(self):
         _ = self.env._
@@ -991,8 +1021,20 @@ class ApprovalMixin(models.AbstractModel):
             raise AttributeError("'%s' has no action_cancel" % self._name)
         before = self._jakh_states()
         result = cancel()
+        self._jakh_close_left_requests()
         self._jakh_history_note(before, 'cancel')
         return result
+
+    def _jakh_close_left_requests(self):
+        """A document that no longer waits for approval leaves My Approvals, with its approvers' to-dos. Until January 2027
+        a cancelled requisition stayed in the list, and nobody could decide it any more."""
+        for record in self.exists():
+            if record.state in record._jakh_approval['waiting']:
+                continue
+            request = record._jakh_pending_request()
+            if request:
+                request.write({'state': 'cancelled', 'step_id': False})
+                request._notify()
 
 
 class ApprovalInbox(models.AbstractModel):

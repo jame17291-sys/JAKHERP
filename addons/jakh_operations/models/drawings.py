@@ -8,16 +8,22 @@ from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 
+# Who reads the contract's BOQ items (security/ir.access.csv). For everyone else the box is left out: a quality officer could not
+# save an inspection plan, as the box asked for items they may not see (full test of 2 January 2027, no. 106).
+BOQ_READERS = ','.join('jakh_core.group_' + name for name in (
+    'financial', 'technical', 'manager', 'finance', 'auditor', 'commercial', 'document_controller')) + ',stock.group_stock_user'
+
+
 class RevisionBoqItems(models.Model):
     _inherit = 'jakh.document.revision'
 
     contract_line_ids = fields.Many2many('jakh.project.contract.line', 'jakh_revision_contract_line_rel', 'revision_id', 'line_id',
-                                         string='BOQ items', check_company=True,
+                                         string='BOQ items', check_company=True, groups=BOQ_READERS,
                                          help='Contract BOQ items this revision details, e.g. the beam detail for item 3.2.')
 
     @api.constrains('contract_line_ids', 'document_id')
     def _check_boq_items(self):
-        for row in self:
+        for row in self.sudo():
             if row.contract_line_ids.filtered(lambda line: line.contract_id.project_id != row.project_id):
                 raise ValidationError(_("Tagged BOQ items must belong to the drawing's project."))
 

@@ -14,18 +14,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/jakh_operations/wizard/financial_report.py:0
 msgid ""
-" Account balances as of cutoff; unclosed earnings are not automatically "
-"moved to equity. Use configured closing entries and the statutory reporting "
-"package for a full balance-sheet statement."
-msgstr ""
-" أرصدة الحسابات في تاريخ القطع؛ لا تُرحّل الأرباح غير المقفلة تلقائياً إلى "
-"حقوق الملكية. استخدم قيود الإقفال المهيأة وحزمة التقارير النظامية لإعداد "
-"قائمة مركز مالي كاملة."
-
-#. module: jakh_operations
-#. odoo-python
-#: code:addons/jakh_operations/wizard/financial_report.py:0
-msgid ""
 " Aging uses invoice due dates; missing dates stay Undated. Partial "
 "settlements after cutoff do not reduce historical balances. Advance control "
 "accounts outside AR/AP are not included."
@@ -32472,3 +32460,76 @@ msgid ""
 msgstr ""
 "اختر القائمة والتواريخ، ثم اضغط «إنشاء من دفتر الأستاذ المرحّل». تأتي الأرقام من "
 "القيود المرحّلة فقط."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_boq_revision__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_cash_document__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_budget_revision__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cash_forecast__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_final_account__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_forecast__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_variation__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_amendment__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_cash_document__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__jakh_approval_reader_ids
+msgid "Named approvers"
+msgstr "المعتمدون المسمّون"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_account_payment_register__jakh_open_then
+msgid "Open when the window was opened"
+msgstr "المفتوح عند فتح النافذة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_financial_report_line__result_of
+msgid "Result of"
+msgstr "نتيجة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_financial_report_line__result_of__current
+msgid "This financial year"
+msgstr "هذه السنة المالية"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_financial_report_line__result_of__earlier
+msgid "Earlier years"
+msgstr "سنوات سابقة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/wizard/financial_report.py:116
+msgid "Result of earlier years, not closed"
+msgstr "نتيجة سنوات سابقة غير مقفلة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/wizard/financial_report.py:116
+msgid "Result to date, this financial year"
+msgstr "النتيجة حتى تاريخه لهذه السنة المالية"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/payment_register.py:64
+#, python-format
+msgid "Already paid: %(bills)s. Nothing was paid again. Close this window and open the bill to see its payment."
+msgstr "سبق دفع: %(bills)s. لم يُدفع شيء مرة أخرى. أغلق هذه النافذة وافتح الفاتورة لرؤية دفعتها."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/payment_register.py:66
+#, python-format
+msgid "A payment was recorded on %(bills)s after this window was opened. Nothing was paid now. Close this window and press Pay again: it then shows what is still open."
+msgstr "سُجّلت دفعة على %(bills)s بعد فتح هذه النافذة. لم يُدفع شيء الآن. أغلق هذه النافذة واضغط دفع مرة أخرى لتظهر المبالغ التي لا تزال مفتوحة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/wizard/financial_report.py:100
+msgid " Account balances as of cutoff. The result that no closing entry has moved to equity yet stands on lines of its own, so the signed balances add up to zero."
+msgstr " أرصدة الحسابات في تاريخ القطع. تظهر النتيجة التي لم يرحّلها قيد إقفال إلى حقوق الملكية بعد في أسطر مستقلة، فيكون مجموع الأرصدة بإشاراتها صفرًا."

@@ -241,6 +241,22 @@ sudo systemctl start jakh-backup@zero.service && sudo python3 /opt/jakh-backup/j
 sudo python3 /opt/jakh-backup/jakh_backup.py --tenant zero verify
 ```
 
+### Putting a backup back
+
+When data was lost or damaged, or a go-live day is taken back. Everything entered after that
+backup is lost, so the customer decides, in writing, which backup. `status` lists them.
+
+```bash
+sudo python3 deploy/release/tenant.py --tenant zero restore --confirm zero                              # the newest
+sudo python3 deploy/release/tenant.py --tenant zero restore --confirm zero --backup 2027-01-31T025000Z  # a chosen one
+sudo python3 deploy/release/tenant.py --tenant zero restore-undo --confirm zero                         # the state from before comes back
+```
+
+The backup is first restored into a throw-away copy. Only when that passes does the ERP stop. Its
+present state is saved on the server, the backup takes its place, the counts are compared and
+the ERP starts. If a step fails, the state from before is put back by itself. A backup of an
+earlier release is refused: directly after a release, `release-rollback` is the way back.
+
 The Brevo key is typed into the file on the server by the owner (never in chat).
 Monitoring → Uptime checks → create: HTTPS, host `zero.jakh.net`, path `/web/login`,
 every 5 minutes, response must contain `jakh-login-shell`; alert by email to the owner
@@ -257,6 +273,8 @@ every 5 minutes, response must contain `jakh-login-shell`; alert by email to the
       websocket 101 through Cloudflare.
 - [ ] Server reboot (`sudo reboot`): database, PDF service, ERP, gateway and tunnel come back
       by themselves; sign-in works.
+- [ ] `restore` puts yesterday's backup into the running system, sign-in works and a record entered
+      since is gone; `restore-undo` brings it back. Write down how long each took.
 - [ ] Backup restore test passed; the uptime alert fires when the ERP is stopped for 10
       minutes (`sudo docker stop jakh-zero-live`, then start it again).
 - [ ] A release with rollback, once jakh.net runs its next release (r7): ship it as in

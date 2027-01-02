@@ -189,6 +189,33 @@ class TestExternalInspections(TestMaterialLifecycle, HttpCase):
         assert_construction_pdf(self, case, 'wir', self.quality, 'Work Inspection Request',
                                 'طلب فحص أعمال', 'Concrete cover at least 25 mm', reference='WIR-0012-R1')
 
+    def test_a_hold_point_stops_an_inspection_without_a_consultant(self):
+        """Full test, no. 131: it closed with a hold point still pending when no portal was used."""
+        case = self.env['jakh.assurance.case'].with_user(self.quality).create({
+            'name': 'WIR-0014', 'project_id': self.project.id, 'wbs_id': self.wbs.id, 'location_id': self.location.id,
+            'due_date': fields.Date.today(), 'work_request': True, 'inspection_activity': 'Blockwork', 'resolution': '<p>Seen.</p>',
+            'description': '<p>Blockwork of the lobby.</p>', 'inspection_appointment': fields.Datetime.now(),
+            'inspection_itp_id': self.revisions['itp'].id,
+            'inspection_checkpoint_ids': [Command.create({'criterion': 'Wall ties fixed', 'hold_point': True}),
+                                          Command.create({'criterion': 'Joints clean'})]})
+        self.env['ir.attachment'].create({'name': 'lobby.pdf', 'raw': PDF, 'mimetype': 'application/pdf',
+                                          'res_model': case._name, 'res_id': case.id})
+        case.action_submit()
+        case.action_start()
+        hold = case.inspection_checkpoint_ids.filtered('hold_point')
+        for result in ('pending', 'fail', 'na'):
+            hold.result = result
+            with self.subTest(result), self.assertRaisesRegex(UserError, 'Wall ties fixed'), self.env.cr.savepoint():
+                case.action_resolve()
+        hold.result = 'pass'
+        case.action_resolve()
+        hold.result = 'fail'  # found bad afterwards: it is open to change until the inspection closes
+        with self.assertRaisesRegex(UserError, 'Wall ties fixed'), self.env.cr.savepoint():
+            case.action_close()
+        hold.result = 'pass'
+        case.action_close()
+        self.assertEqual(case.state, 'closed')
+
     def test_work_inspection_is_written_and_submitted_on_the_screen(self):
         engineer = new_test_user(self.env, login='inspection.site.engineer', groups='jakh_core.group_technical',
                                  company_id=self.company.id, company_ids=[Command.set(self.company.ids)])

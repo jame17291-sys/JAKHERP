@@ -844,7 +844,7 @@ class FinancialReport(models.TransientModel):
         cash_labels = dict(self.env['jakh.financial.report.line']._fields['cashflow_category']._description_selection(self.env))
         rows = []
         for line in self.line_ids:
-            rows.append([line.account_id.display_name, line.partner_id.display_name or '', str(line.date or ''),
+            rows.append([line.account_id.display_name or '', line.partner_id.display_name or '', str(line.date or ''),
                          str(line.due_date or ''), line.label or '', line.opening, line.debit, line.credit,
                          line.balance, bucket_labels.get(line.bucket, ''), cash_labels.get(line.cashflow_category, ''), line.move_id.name or ''])
         metadata = [[self.env._('Report'), self.name], [self.env._('Currency'), self.currency_id.name],

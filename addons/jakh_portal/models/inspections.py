@@ -136,7 +136,21 @@ class Inspection(models.Model):
         super(Inspection, follow).write({'portal_inspection_previous_id': self.id})
         return form_action(follow)
 
+    def _check_hold_points(self):
+        """An inspection that no consultant decides passes only with every hold point passed (full test of 2 January 2027, no. 131).
+        A rejected material or installation closes as rejected, whatever its points say."""
+        for row in self.filtered(lambda case: case.kind == 'inspection' and case.material_result != 'rejected'):
+            waiting = row._uncleared_hold_points()
+            if waiting:
+                raise UserError(_('Every hold point must have passed first: %(points)s.', points=', '.join(waiting.mapped('criterion'))))
+
+    def action_resolve(self):
+        # With a consultant chosen, their decision comes after this step and may be a rejection.
+        self.filtered(lambda row: not row.portal_inspection_party_id and not row.portal_inspection_requested_at)._check_hold_points()
+        return super().action_resolve()
+
     def action_close(self):
+        self.filtered(lambda row: not row.portal_inspection_requested_at)._check_hold_points()
         for row in self.filtered('portal_inspection_requested_at'):
             response = row.portal_inspection_response_id
             result = {'approved': 'accepted', 'rejected': 'rejected'}.get(response.decision)
