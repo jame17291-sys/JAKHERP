@@ -917,7 +917,7 @@
      "Read the picture",
      "اقرأ الصورة"
     ],
-    "height": 1000,
+    "height": 1000, "keep": 340,
     "steps": [
      [
       "css:.jakh-steel-model header label:first-of-type select",

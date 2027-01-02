@@ -73,9 +73,12 @@ const find = ({mark, reveal, manual}) => {
     else if (kind === 'gear') { box = all('.o_cp_action_menus button').slice(0, 1); label = '-'; }
     else if (kind === 'status') box = all(`.o_statusbar_status button[data-value="${value}"]`).slice(0, 1);
     else if (kind === 'field') {
-        const widget = all(`.o_field_widget[name="${value}"]`)[0];
-        const tag = widget && [...root.querySelectorAll('label')].find(node => visible(node) && node.htmlFor
-            && widget.querySelector(`[id="${CSS.escape(node.htmlFor)}"]`)) || all(`label[for^="${value}_"], label[for="${value}"]`)[0];
+        const widgets = all(`.o_field_widget[name="${value}"]`);
+        const tag = widgets[0] && [...root.querySelectorAll('label')].find(node => visible(node) && node.htmlFor
+            && widgets[0].querySelector(`[id="${CSS.escape(node.htmlFor)}"]`)) || all(`label[for^="${value}_"], label[for="${value}"]`)[0];
+        // A field can stand twice on a form, in a warning above it too: the one beside the printed name is meant.
+        const away = node => Math.abs(node.getBoundingClientRect().top - tag.getBoundingClientRect().top);
+        const widget = tag ? widgets.sort((one, other) => away(one) - away(other))[0] : widgets[0];
         box = [tag, widget].filter(Boolean);
         // A field without a printed name, or whose labels are its choices, gets its name from the inventory of the manual.
         label = (manual && widget?.contains(tag) ? '' : text(tag)) || (manual ? '-' : widget?.querySelector('[placeholder]')?.placeholder);
