@@ -59,8 +59,9 @@ The 68 lessons (video, picture, subtitles) are not in Git and not in the image: 
 server's media disk, in `jakh-lessons`, beside the library they replace. `training-media.json` lists
 every file with its size and SHA-256. None of these steps needs a maintenance page.
 
-1. **Before the release that brings the new page:** `bash deploy/release/run_training_media.sh send
-   <package>`, then `check`, which must say `READY`. The live page doesn't read that folder yet.
+1. **Before the release that brings the new page:** `bash deploy/release/run_training_media.sh fetch`
+   gets the encrypted package from the branch `work/training-media-package` and opens it with the key
+   you were given; it prints the `send` command for the next step. Then `check`, which must say `READY`. The live page doesn't read that folder yet.
 2. **Release**, and look at the Training page: a lesson plays and its subtitles can be chosen.
 3. **Then the earlier library:** the new page no longer reads it. `old` lists what it still occupies;
    `remove-old <code>` removes exactly that list for good, after you type REMOVE. It refuses while a
