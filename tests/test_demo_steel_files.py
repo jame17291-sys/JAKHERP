@@ -15,11 +15,11 @@ except ImportError as error:  # Pillow draws the PDF pages
 
 def library(name):
     path = ROOT / 'addons/jakh_steel/lib/__init__.py'
-    if 'jakh_steel_samples' not in sys.modules:
-        spec = importlib.util.spec_from_file_location('jakh_steel_samples', path, submodule_search_locations=[str(path.parent)])
-        sys.modules['jakh_steel_samples'] = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(sys.modules['jakh_steel_samples'])
-    return importlib.import_module('jakh_steel_samples.' + name)
+    if 'jakh_steel_demo_files' not in sys.modules:
+        spec = importlib.util.spec_from_file_location('jakh_steel_demo_files', path, submodule_search_locations=[str(path.parent)])
+        sys.modules['jakh_steel_demo_files'] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sys.modules['jakh_steel_demo_files'])
+    return importlib.import_module('jakh_steel_demo_files.' + name)
 
 
 class DemoSteelFiles(unittest.TestCase):
