@@ -81,9 +81,10 @@ class CustomerProduct(unittest.TestCase):
     def test_workshop_and_quality_records_never_reach_a_customer(self):
         """Every record kind of the workshop examples is on the list of what a new customer database must not hold."""
         for model in ('jakh.quality.gauge', 'jakh.quality.check', 'jakh.quality.rejection', 'jakh.quality.recovery', 'jakh.fabrication.release',
-                      'jakh.fabrication.tool', 'jakh.fabrication.cutting', 'jakh.curing', 'jakh.curing.plan', 'mrp.production'):
+                      'jakh.fabrication.tool', 'jakh.fabrication.cutting', 'jakh.curing', 'jakh.curing.plan', 'mrp.production',
+                      'jakh.steel.list', 'jakh.steel.piece', 'jakh.steel.load', 'jakh.steel.certificate', 'jakh.steel.machine.file', 'jakh.steel.takeoff'):
             self.assertIn(model, product.EMPTY_BUSINESS_MODELS)
-        for script in ('demo_workshop.py', 'demo_people_and_contracts.py', 'demo_order_closing.py', 'demo_planning.py', 'demo_corrections.py'):
+        for script in ('demo_workshop.py', 'demo_people_and_contracts.py', 'demo_order_closing.py', 'demo_planning.py', 'demo_corrections.py', 'demo_steel.py'):
             source = (ROOT/'scripts'/script).read_text()
             key = next(ast.literal_eval(n.value) for n in ast.parse(source).body if isinstance(n, ast.Assign) and n.targets[0].id == 'KEY')
             self.assertIn(key, product.DEMO_PARAMETERS)

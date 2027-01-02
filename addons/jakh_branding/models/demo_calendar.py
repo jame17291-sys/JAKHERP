@@ -83,6 +83,8 @@ OPEN_DATES = (
     ('jakh.curing.test', 'due_at', [('state', '=', 'waiting')]),
     ('jakh.curing.test', 'tested_at', [('curing_id.state', 'in', ['curing', 'failed'])]),
     ('jakh.curing.reading', 'at', [('curing_id.state', 'in', ['curing', 'failed'])]),
+    ('jakh.steel.load', 'planned_on', [('state', 'in', ['draft', 'loading', 'left'])]),
+    ('jakh.steel.load', 'left_on', [('state', '=', 'left')]),
 )
 
 

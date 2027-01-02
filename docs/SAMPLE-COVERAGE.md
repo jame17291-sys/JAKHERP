@@ -100,6 +100,10 @@ accounting rows before and after, and change nothing when they run again:
   empty: employee records of every sample person, hours with a work package and a cost, machines of the plant register with
   their bookings, guarantees with their advance, and wrong places, snags and texts. It looks for what is wrong, so data that
   is already right stays as it is.
+- `scripts/demo_steel.py` (2 January 2027): one small steel job for the steelwork screens: a canopy of 19 pieces with its 3D
+  model, cutting files, mill certificates, three trucks and pieces at every step, a second parts list that waits to be sent
+  to the workshop, and a tender priced from the same steel. Run it after `demo_workshop.py`. The files of the drawing office
+  come from `scripts/demo_steel_files.py`, which writes them itself.
 
 A coverage check lists every menu without an example, so a new screen cannot be forgotten. Every engineering limit,
 rate and permit number is marked as an example. A customer's database receives none of these records, which
