@@ -2,6 +2,6 @@
   <record id="action_scan" model="ir.actions.client"><field name="name">Scan steel</field><field name="tag">jakh_steel_scan</field><field name="path">steel-scan</field></record>
   <record id="action_model" model="ir.actions.client"><field name="name">3D progress</field><field name="tag">jakh_steel_model</field><field name="path">steel-model</field></record>
   <menuitem id="menu_steel" name="Steelwork" parent="mrp.menu_mrp_root" sequence="45" groups="jakh_manufacturing.group_viewer,mrp.group_mrp_user"/>
-  <menuitem id="menu_scan" name="Scan steel" parent="menu_steel" action="action_scan" sequence="5" groups="jakh_manufacturing.group_viewer,mrp.group_mrp_user"/>
+  <menuitem id="menu_scan" name="Scan steel" parent="menu_steel" action="action_scan" sequence="5" groups="mrp.group_mrp_user,jakh_manufacturing.group_production,jakh_core.group_storekeeper,jakh_core.group_project_manager,jakh_core.group_manager"/>
   <menuitem id="menu_model" name="3D progress" parent="menu_steel" action="action_model" sequence="30" groups="jakh_manufacturing.group_viewer,mrp.group_mrp_user"/>
 </odoo>

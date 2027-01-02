@@ -4,7 +4,7 @@
     <field name="arch" type="xml">
       <form duplicate="0">
         <header>
-          <button name="action_scan" type="object" string="Scan pieces" class="btn-primary" invisible="not id or state == 'cancelled' or state == 'arrived' and not problem_count"/>
+          <button name="action_scan" type="object" string="Scan pieces" class="btn-primary" invisible="not id or state == 'cancelled' or state == 'arrived' and not problem_count" groups="jakh_manufacturing.group_production,jakh_core.group_storekeeper,jakh_core.group_project_manager,jakh_core.group_manager"/>
           <button name="action_add_ready" type="object" string="Add pieces that are ready" invisible="not id or state not in ('draft', 'loading')" groups="jakh_core.group_storekeeper,jakh_manufacturing.group_production,jakh_core.group_manager"/>
           <button name="action_leave" type="object" string="The truck leaves" invisible="state != 'loading'" groups="jakh_core.group_storekeeper,jakh_manufacturing.group_production,jakh_core.group_manager"/>
           <button name="%(jakh_steel.print_load)d" type="action" string="Print" invisible="not id or state == 'cancelled'"/>

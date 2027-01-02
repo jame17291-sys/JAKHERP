@@ -7,7 +7,7 @@
           <button name="action_read_file" type="object" string="Read the file" class="btn-primary" invisible="not id or state != 'draft' or not source or mark_count" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>
           <button name="action_issue" type="object" string="Send to the workshop" class="btn-primary" invisible="state != 'draft' or not mark_count" groups="jakh_core.group_technical,jakh_core.group_manager"/>
           <button name="action_read_file" type="object" string="Read the file again" invisible="state != 'draft' or not source or not mark_count" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>
-          <button name="action_scan" type="object" string="Scan steel" class="btn-primary" invisible="state != 'issued'"/>
+          <button name="action_scan" type="object" string="Scan steel" class="btn-primary" invisible="state != 'issued'" groups="mrp.group_mrp_user,jakh_manufacturing.group_production,jakh_core.group_storekeeper,jakh_core.group_project_manager,jakh_core.group_manager"/>
           <button name="action_cutting_plans" type="object" string="Make cutting plans" invisible="state != 'issued'" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>
           <button name="action_take_files" type="object" string="Download machine files" invisible="state != 'issued' or not file_count"/>
           <button name="action_new_revision" type="object" string="New revision" invisible="state != 'issued'" groups="jakh_manufacturing.group_production,jakh_core.group_technical,jakh_core.group_manager"/>

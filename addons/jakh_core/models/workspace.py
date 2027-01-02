@@ -136,6 +136,18 @@ WORKSHOP_MENUS = {code: tuple(_WORKSHOP + name for name in names.split()) for co
     'project_accountant': 'costs losses adjustments reversals transfers scraps',
 }.items()}
 
+# Steelwork (jakh_steel, 2 January 2027): each designation gets the screens of its own step, from the drawing office to the site.
+_STEEL = 'jakh_steel.menu_'
+STEEL_MENUS = {code: tuple(_STEEL + name for name in names.split()) for code, names in {
+    'technical_engineer': 'lists marks pieces machine_files sections model',
+    'quality_hse': 'pieces certificates model',
+    'project_manager': 'scan lists pieces loads model',
+    'site_engineer': 'pieces loads model',
+    'planner': 'lists pieces loads model',
+    'storekeeper': 'scan pieces loads certificates', 'inventory_manager': 'scan pieces loads certificates sections',
+    'procurement': 'certificates', 'purchase_manager': 'certificates',
+}.items()}
+
 WORKSHOP_SECTIONS = tuple(_WORKSHOP + name for name in (
     'orders workshop quality curing_tools scrap cost_section board material_plan capacity designs cuttings relabels').split())
 
@@ -239,7 +251,7 @@ DEFAULT_WORKSPACES = {
 }
 
 
-for _code, _names in WORKSHOP_MENUS.items():
+for _code, _names in (*WORKSHOP_MENUS.items(), *STEEL_MENUS.items()):
     DEFAULT_WORKSPACES[_code] += _names
 
 # Certified dashboards join the default workspaces; customised workspaces keep their owner's selection.
