@@ -5,6 +5,7 @@
     <field name="model">jakh.project.forecast</field>
     <field name="inherit_id" ref="jakh_operations.forecast_form"/>
     <field name="arch" type="xml">
+      <xpath expr="//field[@name='forecast_final_cost']" position="attributes"><attribute name="readonly">state != 'draft' or not final_cost_override</attribute><attribute name="force_save">1</attribute></xpath>
       <xpath expr="//field[@name='basis']/.." position="before">
         <group string="Cost to complete" groups="jakh_core.group_financial">
           <group string="Dated source costs">
@@ -18,8 +19,10 @@
             <field name="remaining_committed_cost" readonly="state != 'draft'"/>
             <field name="remaining_uncommitted_cost" readonly="state != 'draft'"/>
             <field name="risk_allowance" readonly="state != 'draft'"/>
+            <field name="final_cost_override" readonly="state != 'draft'"/>
+            <field name="override_reason" readonly="state != 'draft'" invisible="not final_cost_override" required="final_cost_override"/>
           </group>
-          <div class="alert alert-info" role="status">Final cost must equal actual cost plus remaining committed work, other remaining work and risk. Include each cost once. Reconcile supplier balances separately; total commitments less actual cost is only a minimum exposure comparison.</div>
+          <div class="alert alert-info" role="status">The final cost adds up actual cost, remaining committed work, other remaining work and risk. Include each cost once. To forecast another amount, tick the box and say why. Reconcile supplier balances separately; total commitments less actual cost is only a minimum exposure comparison.</div>
           <group colspan="2"><field name="commitment_adjustment_reason" readonly="state != 'draft'"/></group>
           <div class="alert alert-warning" role="status" invisible="state == 'draft' or breakdown_recorded">Historical forecast: no cost breakdown was recorded. Its approved value is preserved; submit a reconciled revision for the next review.</div>
         </group>

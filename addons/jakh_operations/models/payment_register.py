@@ -66,3 +66,23 @@ class AccountPaymentRegister(models.TransientModel):
             raise UserError(_('A payment was recorded on %(bills)s after this window was opened. Nothing was paid now. Close this window '
                               'and press Pay again: it then shows what is still open.', bills=names))
         return super()._create_payments()
+
+
+class AccountMove(models.Model):
+    _inherit = 'account.move'
+
+    jakh_waits_for_bank = fields.Boolean(compute='_compute_jakh_waits_for_bank', string='Waits for the bank')
+
+    @api.depends('payment_state', 'move_type', 'matched_payment_ids.is_matched', 'company_id.jakh_bill_waits_for_bank')
+    def _compute_jakh_waits_for_bank(self):
+        """A paid supplier bill whose payment no bank statement shows yet. Only for show: payment_state stays paid."""
+        for move in self:
+            move.jakh_waits_for_bank = (
+                move.move_type in ('in_invoice', 'in_refund') and move.payment_state == 'paid'
+                and move.company_id.sudo().jakh_bill_waits_for_bank
+                and bool(move.sudo().matched_payment_ids.filtered(lambda payment: payment.outstanding_account_id and not payment.is_matched)))
+
+    @api.depends('jakh_waits_for_bank')
+    def _compute_status_in_payment(self):
+        super()._compute_status_in_payment()
+        self.filtered('jakh_waits_for_bank').status_in_payment = 'in_payment'

@@ -54,13 +54,12 @@
         <header>
           <field name="approval_state" invisible="1"/>
           <field name="captured_at" invisible="1"/>
-          <button name="action_register" type="object" string="Register now" class="oe_highlight" invisible="state != 'draft' or approval_state in ('pending','rejected')"
-                  groups="jakh_core.group_manager,jakh_core.group_document_controller"/>
+          <field name="can_answer" invisible="1"/>
+          <button name="action_register" type="object" string="Register now" class="oe_highlight" invisible="state != 'draft' or approval_state in ('pending','rejected') or not can_answer"/>
           <button name="action_read_email_evidence" type="object" string="Read Attached Email"
                   invisible="state != 'draft' or channel != 'email' or not id or captured_at or approval_state in ('pending', 'approved')"
                   groups="jakh_core.group_manager,jakh_core.group_document_controller"/>
-          <button name="action_new_reply" type="object" string="Record Reply" invisible="state != 'registered' or kind == 'reply'"
-                  groups="jakh_core.group_manager,jakh_core.group_document_controller"/>
+          <button name="action_new_reply" type="object" string="Record Reply" invisible="state != 'registered' or kind == 'reply' or not can_answer"/>
           <field name="state" widget="statusbar"/>
         </header>
         <sheet>

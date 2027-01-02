@@ -9534,17 +9534,6 @@ msgid "Schedule"
 msgstr "جدولة"
 
 #. module: jakh_operations
-#: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_form
-msgid ""
-"Scheduled runs are saved in-app under the owner's current project "
-"permissions. External delivery is intentionally unavailable until a "
-"customer-approved outbound mail gateway and recipient policy are configured."
-msgstr ""
-"تُحفظ التقارير المجدولة داخل التطبيق وفق صلاحيات المسؤول الحالية على "
-"المشروع. يتطلب إرسالها خارج التطبيق إعداد بوابة بريد صادرة وسياسة مستلمين "
-"معتمدتين من العميل."
-
-#. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/actual_workflow.py:0
 msgid ""
@@ -14740,19 +14729,6 @@ msgstr "تكاليف المصادر حسب التاريخ"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.forecast_reconciliation_form
 msgid "Reviewed remaining costs"
 msgstr "التكاليف المتبقية المراجعة"
-
-#. module: jakh_operations
-#: model_terms:ir.ui.view,arch_db:jakh_operations.forecast_reconciliation_form
-msgid ""
-"Final cost must equal actual cost plus remaining committed work, other "
-"remaining work and risk. Include each cost once. Reconcile supplier balances"
-" separately; total commitments less actual cost is only a minimum exposure "
-"comparison."
-msgstr ""
-"يجب أن تساوي التكلفة النهائية التكلفة الفعلية مضافاً إليها الأعمال المتبقية "
-"المتعاقد عليها وبقية الأعمال والمخاطر. احتسب كل تكلفة مرة واحدة. طابق أرصدة "
-"الموردين بشكل منفصل؛ فإجمالي الالتزامات ناقص التكلفة الفعلية مجرد مقارنة "
-"للحد الأدنى من التعرض."
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.forecast_reconciliation_form
@@ -30107,15 +30083,6 @@ msgid "Done on"
 msgstr "نُفّذ في"
 
 #. module: jakh_operations
-#: model:ir.model.fields,help:jakh_operations.field_jakh_report_schedule__recipient_preset_ids
-msgid ""
-"Each active person with a selected access preset receives their own "
-"permission-filtered snapshot in the app. No email is sent."
-msgstr ""
-"يستلم كل شخص نشط لديه إعداد صلاحيات محدد لقطته داخل النظام وفق صلاحياته. لا "
-"يُرسل أي بريد إلكتروني."
-
-#. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_quality_check__previous_id
 msgid "Earlier check"
 msgstr "فحص سابق"
@@ -32533,3 +32500,86 @@ msgstr "سُجّلت دفعة على %(bills)s بعد فتح هذه النافذ
 #: code:addons/jakh_operations/wizard/financial_report.py:100
 msgid " Account balances as of cutoff. The result that no closing entry has moved to equity yet stands on lines of its own, so the signed balances add up to zero."
 msgstr " أرصدة الحسابات في تاريخ القطع. تظهر النتيجة التي لم يرحّلها قيد إقفال إلى حقوق الملكية بعد في أسطر مستقلة، فيكون مجموع الأرصدة بإشاراتها صفرًا."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_report_schedule__send_email
+msgid "Also send it by email"
+msgstr "أرسله بالبريد الإلكتروني أيضًا"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_report_schedule__send_email
+msgid "The owner gets each run at the email address of their account, and each recipient gets their own, permission-filtered copy. Off: the report stays in the app."
+msgstr "يصل كل تقرير إلى بريد حساب المالك، ويتلقى كل مستلم نسخته الخاصة بحسب صلاحياته. عند الإيقاف يبقى التقرير داخل التطبيق."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_account_bank_statement_line__jakh_waits_for_bank
+#: model:ir.model.fields,field_description:jakh_operations.field_account_move__jakh_waits_for_bank
+msgid "Waits for the bank"
+msgstr "بانتظار البنك"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_report_schedule__recipient_preset_ids
+msgid "Each active person with a selected access preset receives their own permission-filtered snapshot in the app."
+msgstr "يتلقى كل شخص نشط له أحد الأدوار المحددة لقطته الخاصة داخل التطبيق بحسب صلاحياته."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_forecast__final_cost_override
+msgid "Enter the final cost myself"
+msgstr "أُدخل التكلفة النهائية بنفسي"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_forecast__final_cost_override
+msgid "The final cost is actual cost plus the remaining costs and the risk. Tick this only to forecast another amount, and say why."
+msgstr "التكلفة النهائية هي التكلفة الفعلية مع التكاليف المتبقية والمخاطر. اختر هذا فقط لتوقع مبلغ آخر، واذكر السبب."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_forecast__override_reason
+msgid "Why the final cost differs"
+msgstr "سبب اختلاف التكلفة النهائية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_stock_quant__jakh_counted_by_id
+msgid "Counted by"
+msgstr "أجرى الجرد"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_form
+msgid "Scheduled runs are saved in-app under the owner's current project permissions. Nothing is sent by email unless this schedule says so below."
+msgstr "تُحفظ التقارير المجدولة داخل التطبيق بحسب صلاحيات المالك الحالية على المشروع. ولا يُرسل شيء بالبريد الإلكتروني إلا إذا نصّ هذا الجدول على ذلك أدناه."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bill_waits_for_bank
+msgid "In Payment"
+msgstr "قيد الدفع"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.forecast_reconciliation_form
+msgid "The final cost adds up actual cost, remaining committed work, other remaining work and risk. Include each cost once. To forecast another amount, tick the box and say why. Reconcile supplier balances separately; total commitments less actual cost is only a minimum exposure comparison."
+msgstr "تجمع التكلفة النهائية التكلفة الفعلية والأعمال المتعاقد عليها المتبقية والأعمال المتبقية الأخرى والمخاطر. أدرج كل تكلفة مرة واحدة. ولتوقع مبلغ آخر ضع علامة في المربع واذكر السبب. طابق أرصدة الموردين على حدة؛ فإجمالي الالتزامات ناقص التكلفة الفعلية مجرد مقارنة للحد الأدنى من التعرض."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/stock_count.py:38
+#, python-format
+msgid "You counted these lines and their difference is worth %(value)s, more than the limit of %(limit)s. Somebody else who keeps the store applies them."
+msgstr "أنت من جردت هذه الأسطر وقيمة فرقها %(value)s، أي أكثر من الحد %(limit)s. يطبّقها شخص آخر من القائمين على المخزن."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/forecast_reconciliation.py:85
+msgid "Say why the final cost differs from actual cost plus the remaining costs and the risk."
+msgstr "اذكر سبب اختلاف التكلفة النهائية عن التكلفة الفعلية مع التكاليف المتبقية والمخاطر."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/report_distribution.py:69
+#, python-format
+msgid "%(report)s, %(project)s, %(date)s"
+msgstr "%(report)s، %(project)s، %(date)s"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/report_distribution.py:70
+#, python-format
+msgid "This is the report you receive on a schedule from %s."
+msgstr "هذا هو التقرير الذي يصلك وفق جدول من %s."

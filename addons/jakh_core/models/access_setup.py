@@ -32,6 +32,7 @@ _BUSINESS_GROUPS = (
     'jakh_core.group_ar_clerk', 'purchase.group_purchase_manager',
     'stock.group_stock_manager', 'account.group_account_manager',
     'jakh_core.group_product_editor', 'jakh_core.group_service_recorder',
+    'jakh_core.group_material_requester', 'jakh_core.group_supplier_editor',
 )
 
 

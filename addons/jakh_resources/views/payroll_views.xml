@@ -3,7 +3,7 @@
  <record id="payroll_form" model="ir.ui.view"><field name="name">jakh.payroll.form</field><field name="model">jakh.payroll</field><field name="arch" type="xml"><form><header>
  <button name="action_prepare" type="object" string="Prepare payslips" invisible="state != 'draft'" groups="hr.group_hr_manager"/>
  <button name="action_precheck" type="object" string="Check before preparing" invisible="state != 'draft'" groups="hr.group_hr_manager"/>
- <button name="action_approve" type="object" string="Approve payroll" invisible="state != 'review'" groups="hr.group_hr_manager"/>
+ <button name="action_approve" type="object" string="Approve payroll" invisible="state != 'review'" groups="hr.group_hr_manager,jakh_core.group_manager"/>
  <button name="action_post" type="object" string="Post payroll accrual" invisible="state != 'approved'" groups="jakh_core.group_finance"/>
  <button name="action_reverse" type="object" string="Reverse accrual" invisible="state != 'posted'" groups="jakh_core.group_finance"/>
  <button name="action_payroll_settings" type="object" string="Payroll settings" groups="hr.group_hr_manager"/>

@@ -9,6 +9,9 @@ from .project_control import ProjectForecast as OriginalForecast
 from .execution_controls import _has_server_defaults
 
 
+_ADDED_UP = {'remaining_committed_cost', 'remaining_uncommitted_cost', 'risk_allowance', 'as_of_date', 'final_cost_override'}
+
+
 class ProjectForecast(models.Model):
     _inherit = 'jakh.project.forecast'
 
@@ -22,6 +25,9 @@ class ProjectForecast(models.Model):
     actual_cost_snapshot = fields.Monetary(readonly=True, copy=False, groups=FINANCIAL)
     commitments_snapshot = fields.Monetary(readonly=True, copy=False, groups=FINANCIAL)
     breakdown_recorded = fields.Boolean(readonly=True, copy=False)
+    final_cost_override = fields.Boolean(string='Enter the final cost myself', copy=False, tracking=True, groups=FINANCIAL,
+        help='The final cost is actual cost plus the remaining costs and the risk. Tick this only to forecast another amount, and say why.')
+    override_reason = fields.Text(string='Why the final cost differs', copy=False, groups=FINANCIAL)
     current_actual_cost = fields.Monetary(compute='_compute_cost_basis', groups=FINANCIAL)
     current_commitments = fields.Monetary(compute='_compute_cost_basis', groups=FINANCIAL)
 
@@ -33,7 +39,25 @@ class ProjectForecast(models.Model):
     def create(self, values_list):
         if _has_server_defaults(self.env, self._server_fields):
             raise AccessError(_('Forecast snapshots and workflow values cannot be supplied through defaults.'))
-        return super().create(values_list)
+        own_amount = ['forecast_final_cost' in values for values in values_list]
+        rows = super().create([dict({'forecast_final_cost': 0}, **values) for values in values_list])
+        self.browse([row.id for row, given in zip(rows, own_amount) if not given])._add_up()
+        return rows
+
+    def write(self, values):
+        result = super().write(values)
+        if set(values) & _ADDED_UP and 'forecast_final_cost' not in values:
+            self._add_up()
+        return result
+
+    def _added_up(self):
+        self.ensure_one()
+        return self.current_actual_cost + self.remaining_committed_cost + self.remaining_uncommitted_cost + self.risk_allowance
+
+    def _add_up(self):
+        """The final cost of a draft is the sum of its lines, unless the forecaster enters their own amount."""
+        for row in self.sudo().filtered(lambda row: row.state == 'draft' and not row.final_cost_override):
+            super(ProjectForecast, row).write({'forecast_final_cost': max(0, row._added_up())})
 
     @api.depends('wbs_id', 'as_of_date')
     def _compute_cost_basis(self):
@@ -42,12 +66,11 @@ class ProjectForecast(models.Model):
             row.current_actual_cost = float(Entry._sum(row.wbs_id, ['actual_cost'], row.as_of_date)) if row.wbs_id else 0
             row.current_commitments = float(Entry._sum(row.wbs_id, ['commitment'], row.as_of_date)) if row.wbs_id else 0
 
-    @api.onchange('remaining_committed_cost', 'remaining_uncommitted_cost', 'risk_allowance', 'wbs_id', 'as_of_date')
+    @api.onchange('remaining_committed_cost', 'remaining_uncommitted_cost', 'risk_allowance', 'wbs_id', 'as_of_date', 'final_cost_override')
     def _onchange_remaining_costs(self):
         for row in self:
-            if row.state == 'draft' and row.wbs_id:
-                row.forecast_final_cost = (row.current_actual_cost + row.remaining_committed_cost
-                    + row.remaining_uncommitted_cost + row.risk_allowance)
+            if row.state == 'draft' and row.wbs_id and not row.final_cost_override:
+                row.forecast_final_cost = row._added_up()
 
     def _reconciled_cost_basis(self):
         self.ensure_one()
@@ -57,7 +80,10 @@ class ProjectForecast(models.Model):
         components = (self.remaining_committed_cost, self.remaining_uncommitted_cost, self.risk_allowance)
         if not all(math.isfinite(value) and value >= 0 for value in components):
             raise ValidationError(_('Remaining costs and risk allowance must be finite, non-negative amounts.'))
-        if not math.isfinite(self.forecast_final_cost) or self.currency_id.compare_amounts(
+        if self.final_cost_override and math.isfinite(self.forecast_final_cost):
+            if not (self.override_reason or '').strip():
+                raise UserError(_('Say why the final cost differs from actual cost plus the remaining costs and the risk.'))
+        elif not math.isfinite(self.forecast_final_cost) or self.currency_id.compare_amounts(
                 self.forecast_final_cost, actual + sum(components)):
             raise UserError(_('Forecast final cost must equal posted actual cost plus remaining committed cost, remaining uncommitted cost and risk allowance.'))
         minimum_exposure = max(0, committed - max(0, actual))

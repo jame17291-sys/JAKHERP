@@ -34,6 +34,20 @@
     <field name="privilege_id" ref="privilege_construction"/>
     <field name="implied_ids" eval="[(4, ref('group_financial')), (4, ref('project.group_project_user'))]"/>
   </record>
+  <!-- Decided on 2 January 2027: the site engineer and the store ask for material. The project manager or a director still
+       approves each request. -->
+  <record id="group_material_requester" model="res.groups">
+    <field name="name">Ask for site material</field>
+    <field name="privilege_id" ref="privilege_construction"/>
+    <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('project.group_project_user'))]"/>
+  </record>
+  <!-- Decided on 2 January 2027: the procurement officer keeps supplier pages up to date. Bank details, new contacts and
+       deleting stay with the people who had them. -->
+  <record id="group_supplier_editor" model="res.groups">
+    <field name="name">Correct supplier pages</field>
+    <field name="privilege_id" ref="privilege_construction"/>
+    <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+  </record>
   <!-- Keeps the plant register and sees plant bookings across projects; never labour crews or cost accounts. -->
   <record id="group_plant" model="res.groups">
     <field name="name">Plant and equipment coordination</field>

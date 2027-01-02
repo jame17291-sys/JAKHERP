@@ -351,7 +351,7 @@ class NoticeLine(models.Model):
             if not (row.evidence or '').strip():
                 raise UserError(_('Record the test or inspection of lot %s first.', row.lot_id.name))
             if decision == 'clear':
-                if self.env.user == row.notice_id.raised_by:
+                if self.env.user == row.notice_id.raised_by and not row.company_id.jakh_recall_raiser_decides:
                     raise AccessError(_('Another inspector must declare a recalled lot safe.'))
                 if row.release_id:
                     row.release_id._refuse_author()

@@ -30,6 +30,7 @@ from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.fields import Domain
 from odoo.tools import format_date
+from .duties import without_owner
 
 # The approval dates follow the UAE calendar (JAKH is UAE-only): the scheduled job of delegations reads "today"
 # there when it runs without a time zone of its own.
@@ -225,7 +226,8 @@ class ApprovalStep(models.Model):
         else:
             users = record._jakh_approval_project().sudo().user_id
         company = record._jakh_approval_company()
-        return users.filtered(lambda user: user.active and not user.share and company in user.company_ids)
+        users = users.filtered(lambda user: user.active and not user.share and company in user.company_ids)
+        return without_owner(users, company, self.group_id.sudo().user_ids) if self.approver_kind == 'group' else users
 
 
 class ApprovalDelegation(models.Model):
@@ -567,7 +569,7 @@ class ApprovalRequest(models.Model):
         company = self._record()._jakh_approval_company()
         users = self.env.ref('jakh_core.group_manager').sudo().all_user_ids.filtered(
             lambda user: user.active and not user.share and company in user.company_ids) - self._separated()
-        return (users - self._earlier_deciders()) or users
+        return without_owner((users - self._earlier_deciders()) or users, company)
 
     def _step_escalated(self):
         """Whether the current step waits for a Construction Director because nobody it names may decide it."""

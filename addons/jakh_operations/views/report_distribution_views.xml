@@ -1,7 +1,7 @@
 <odoo>
   <record id="schedule_recipients_form" model="ir.ui.view">
     <field name="name">jakh.report.schedule.recipients</field><field name="model">jakh.report.schedule</field><field name="inherit_id" ref="schedule_form"/>
-    <field name="arch" type="xml"><xpath expr="//field[@name='owner_id']" position="after"><field name="recipient_preset_ids" widget="many2many_tags" invisible="report_type not in ('project_pack', 'plant_utilisation', 'prelims_recovery', 'portfolio')"/></xpath></field>
+    <field name="arch" type="xml"><xpath expr="//field[@name='owner_id']" position="after"><field name="recipient_preset_ids" widget="many2many_tags" invisible="report_type not in ('project_pack', 'plant_utilisation', 'prelims_recovery', 'portfolio')"/><field name="send_email"/></xpath></field>
   </record>
   <record id="report_inbox_list" model="ir.ui.view"><field name="name">jakh.report.inbox.list</field><field name="model">jakh.report.inbox</field><field name="arch" type="xml"><list create="0" edit="0" delete="0"><field name="generated_at"/><field name="report_type"/><field name="project_id"/><field name="company_id" groups="base.group_multi_company"/></list></field></record>
   <record id="report_inbox_form" model="ir.ui.view"><field name="name">jakh.report.inbox.form</field><field name="model">jakh.report.inbox</field><field name="arch" type="xml"><form create="0" edit="0" delete="0"><sheet><group><field name="generated_at"/><field name="report_type"/><field name="project_id"/></group><field name="report_html" nolabel="1"/></sheet></form></field></record>

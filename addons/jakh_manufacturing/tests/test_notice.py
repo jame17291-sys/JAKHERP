@@ -85,6 +85,13 @@ class TestNotice(NoticeCase):
         self.refuse(lambda: self.line(notice, first).action_clear())  # No evidence yet.
         self.line(notice, first).evidence = 'LAB-77'
         self.refuse(self.line(notice, first, self.inspector).action_clear, AccessError)  # Who raised the hold does not lift it.
+        with self.env.cr.savepoint() as undone:
+            # Unless the company chose so, as another director closes the recall anyway.
+            notice.sudo().company_id.jakh_recall_raiser_decides = True
+            self.line(notice, first, self.inspector).action_clear()
+            self.assertEqual(self.line(notice, first).decision, 'clear')
+            undone.rollback()
+        self.env.invalidate_all()
         self.judge_lot(notice, first, 'clear')
         self.assertEqual(self.held(self.heat | lots), set((self.heat | second).ids))
         self.checker.action_release()

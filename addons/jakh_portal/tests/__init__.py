@@ -10,3 +10,4 @@ from . import test_external_workflows
 
 from . import test_external_inspections
 from . import test_count_phrases
+from . import test_letter_reply

@@ -337,3 +337,4 @@ employee_review_manager,HR managers keep employee reviews,jakh.employee.review,h
 employee_review_company,Employee reviews company scope,jakh.employee.review,,crud,"[('company_id', 'in', company_ids)]"
 health_insurance_user,HR officers record health insurance,jakh.health.insurance,hr.group_hr_user,crud,
 health_insurance_company,Health insurance company scope,jakh.health.insurance,,crud,"[('company_id', 'in', company_ids)]"
+payroll_shortfall_director,A director gives the reason for a shortfall,jakh.payroll.shortfall,jakh_core.group_manager,ru,"[('create_uid', '=', user.id)]"
