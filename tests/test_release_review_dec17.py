@@ -71,14 +71,6 @@ class ReleaseReview(unittest.TestCase):
         self.assertEqual({x.get('name') for x in tree.findall(".//field[attribute]") if x.find("attribute[@name='sum']") is not None},
                          {'amount_total','amount_untaxed'})
 
-    def test_course_title_depends_on_available_media(self):
-        fn = method(ADDONS/'jakh_branding/controllers/training_library.py','_available_title')
-        fn.__globals__['_course_title'] = lambda s:s
-        course = ('tender-course','Tender to Handover','من المناقصة إلى التسليم',[])
-        self.assertEqual(fn(course,False,['confirm-training-crm-quotation']), 'Tender and sales exercises')
-        self.assertEqual(fn(course,True,['confirm-training-crm-quotation']), 'تمارين المناقصات والمبيعات')
-        self.assertEqual(fn(course,False,['tender-course-complete']),course[1])
-
     def test_source_versions(self):
         for mod,ver in {'core':'20.0.2.36.3','branding':'20.0.1.22.4','resources':'20.0.1.36.5',
                         'estimate':'20.0.2.9.1','operations':'20.0.6.29.7'}.items():

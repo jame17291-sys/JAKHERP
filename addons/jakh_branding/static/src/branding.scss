@@ -185,7 +185,6 @@ body.bg-100:has(.jakh-login-shell) {
   h3 { font-size: 1.12rem; margin: 0; }
   p { margin-block-end: 12px; }
   &[dir="rtl"] h1 { letter-spacing: normal; }
-  &[dir="rtl"] .jakh-learning-arrow { transform: scaleX(-1); }
 }
 .jakh-learning-crumbs { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-block-end: 18px; font-size: .9rem; }
 .jakh-learning-hero {
@@ -196,50 +195,36 @@ body.bg-100:has(.jakh-login-shell) {
   p { color: #deefeb; max-width: 61ch; }
 }
 .jakh-learning-search {
-  display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 22px; max-width: 630px;
-  input { flex: 1 1 200px; min-width: 0; padding: 12px 15px; border: 1px solid transparent; border-radius: 9px; background: #fff; color: #17343a; }
-  button { padding: 12px 21px; border: 1px solid #afe9de; border-radius: 9px; background: #afe9de; color: #103c3a; font-weight: 700; }
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); align-items: end; gap: 12px; margin-block-start: 22px;
+  label { display: grid; gap: 5px; margin: 0; color: #deefeb; font-size: .9rem; }
+  input, select { width: 100%; min-width: 0; min-height: 46px; padding: 10px 13px; border: 1px solid transparent; border-radius: 9px; background: #fff; color: #17343a; font-size: 1rem; }
+  button { min-height: 46px; padding: 10px 21px; border: 1px solid #afe9de; border-radius: 9px; background: #afe9de; color: #103c3a; font-weight: 700; }
   button:hover { background: #d4f5ed; }
 }
-.jakh-learning-featured {
-  display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); align-items: center;
-  gap: clamp(14px, 3.5vw, 40px); border: 1px solid var(--learning-border); background: #f3f8f7;
-  border-radius: 18px; margin-block: 28px; padding: clamp(14px, 3vw, 24px);
-  img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #fff; border: 1px solid var(--learning-border); border-radius: 10px; }
-}
-.jakh-learning-kicker { color: var(--learning-accent); font-weight: 700; }
-.jakh-learning a.jakh-learning-button {
-  display: inline-block; background: #10675e; color: #fff !important; padding: 9px 16px; border-radius: 8px; text-decoration: none;
-  &:hover { background: #0e4e49; }
-}
 .jakh-learning-browse { margin-block-start: 30px; }
-.jakh-learning-paths, .jakh-learning-courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 14px; }
-.jakh-learning a.jakh-learning-path, .jakh-learning a.jakh-learning-course-card {
+.jakh-learning-courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.jakh-learning a.jakh-learning-course-card {
   display: flex; flex-direction: column; position: relative; gap: 8px; background: #fff;
   color: var(--learning-ink); border: 1px solid var(--learning-border); border-radius: 12px; text-decoration: none;
   &:hover { border-color: #50978e; background: #f3f8f7; }
 }
-.jakh-learning-path {
-  min-height: 155px; padding: 18px;
-  p { flex: 1; color: var(--learning-muted); margin: 0; }
-}
-.jakh-learning-path-title, .jakh-learning-results-title, .jakh-learning-playlist-head {
+.jakh-learning-results-title, .jakh-learning-playlist-head {
   display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
 }
-.jakh-learning-arrow { display: inline-block; color: var(--learning-accent); font-size: 1.25rem; }
 .jakh-learning-meta { color: var(--learning-muted); font-size: .88rem; }
 .jakh-learning-course-card {
   overflow: hidden; min-width: 0;
   img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #f3f8f7; border-bottom: 1px solid var(--learning-border); }
-  div { padding: 8px 38px 16px 14px; padding-inline: 14px 38px; }
+  div { padding: 8px 14px 14px; }
   p { margin: 0 0 5px; }
-  .jakh-learning-arrow { position: absolute; inset-inline-end: 14px; inset-block-end: 14px; }
 }
-.jakh-learning-course-head { margin-block: 26px 20px; }
 .jakh-learning-course { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 330px); gap: 20px; align-items: start; }
 .jakh-learning-player, .jakh-learning-playlist { background: #fff; border: 1px solid var(--learning-border); border-radius: 13px; overflow: hidden; }
 .jakh-learning-player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #152f35; }
 .jakh-learning-lesson-info { padding: clamp(14px, 3vw, 24px); }
+.jakh-learning-lesson-info h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.jakh-learning-note { padding: 10px 14px; border-inline-start: 4px solid var(--learning-accent); border-radius: 6px; background: #eef6f4; }
+.jakh-learning-good-for { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .jakh-learning-playlist-head { padding: 14px; background: #f3f8f7; }
 .jakh-learning-playlist-head h2 { font-size: 1.13rem; margin: 0; }
 .jakh-learning-playlist ol { margin: 0; list-style: none; padding: 0; max-height: 595px; overflow-y: auto; }
@@ -252,11 +237,11 @@ body.bg-100:has(.jakh-login-shell) {
 .jakh-learning-pagination { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-block-start: 18px; }
 .jakh-learning-pagination a { border: 1px solid var(--learning-border); border-radius: 7px; padding: 7px 12px; text-decoration: none; }
 @media (max-width: 760px) {
-  .jakh-learning-featured, .jakh-learning-course { grid-template-columns: minmax(0, 1fr); }
+  .jakh-learning-course { grid-template-columns: minmax(0, 1fr); }
   .jakh-learning-playlist ol { max-height: 390px; }
 }
 @media (max-width: 350px) {
-  .jakh-learning-paths, .jakh-learning-courses { grid-template-columns: minmax(0, 1fr); }
+  .jakh-learning-courses { grid-template-columns: minmax(0, 1fr); }
 }
 .jakh-demo { max-width: 960px; }
 .jakh-demo-label { margin-block: 28px 8px; color: #146e65; font-size: 12px; font-weight: 700; letter-spacing: .05em; }

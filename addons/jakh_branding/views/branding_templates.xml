@@ -116,9 +116,9 @@
         <p>Contact your platform owner for access, process configuration, training or support. Do not send passwords or private invitation links.</p>
         <p t-if="res_company and res_company.email">Support: <a t-attf-href="mailto:#{res_company.email}" t-out="res_company.email"/><t t-if="res_company.phone">, <t t-out="res_company.phone"/></t></p>
         <section t-if="training_access" class="jakh-demo-intro" aria-labelledby="training-help-title">
-          <h2 id="training-help-title" t-out="'مكتبة التدريب' if training_ar else 'Training Library'"/>
-          <p t-out="'تعلّم خطوات العمل في جاك من خلال دروس تطبيقية مسجّلة.' if training_ar else 'Learn JAKH ERP workflows through recorded, hands-on lessons.'"/>
-          <a href="/jakh/help/training" class="btn btn-primary" t-out="'افتح مكتبة التدريب' if training_ar else 'Open the Training Library'"/>
+          <h2 id="training-help-title" t-out="'التدريب' if training_ar else 'Training'"/>
+          <p t-out="'دروس قصيرة على الشاشات الحقيقية، مع مسار تعليمي لكل مسمى وظيفي.' if training_ar else 'Short lessons on the real screens, with a learning path for each designation.'"/>
+          <a href="/jakh/help/training" class="btn btn-primary" t-out="'افتح التدريب' if training_ar else 'Open the training'"/>
         </section>
         <section t-if="demo_available" class="jakh-demo-intro" aria-labelledby="demo-help-title">
           <h2 id="demo-help-title">Retained construction demo</h2>
@@ -138,117 +138,131 @@
       </main>
     </t>
   </template>
-  <template id="training_library" name="JAKH ERP Training Library">
-    <t t-call="web.frontend_layout" title="'مكتبة تدريب جاك' if training_ar else 'JAKH ERP Training Library'"
-       no_header="True" no_footer="True">
+  <template id="training_card" name="JAKH ERP Training lesson card">
+    <a class="jakh-learning-course-card" t-att-href="card['url']">
+      <img t-att-src="card['poster']" alt="" loading="lazy" decoding="async" width="640" height="360"/>
+      <div>
+        <p class="jakh-learning-meta"><t t-if="step"><t t-out="step"/> · </t><span dir="ltr" t-out="card['duration']"/></p>
+        <h3 t-out="card['title']"/>
+        <p class="jakh-learning-meta" t-out="card['line']"/>
+      </div>
+    </a>
+  </template>
+  <template id="training_library" name="JAKH ERP Training">
+    <t t-call="web.frontend_layout" title="'تدريب JAKH ERP' if training_ar else 'JAKH ERP Training'" no_header="True" no_footer="True">
       <main class="jakh-learning" t-att-lang="'ar' if training_ar else 'en'" t-att-dir="'rtl' if training_ar else 'ltr'">
         <nav class="jakh-learning-crumbs" t-att-aria-label="'مسار التنقل' if training_ar else 'Breadcrumb'">
           <a href="/jakh/help" t-out="'المساعدة ومعلومات المنتج' if training_ar else 'Help &amp; Product Information'"/>
-          <t t-if="not home">
+          <t t-if="filtered">
             <span aria-hidden="true">/</span>
-            <a href="/jakh/help/training" t-out="'مكتبة التدريب' if training_ar else 'Training Library'"/>
+            <a href="/jakh/help/training" t-out="'التدريب' if training_ar else 'Training'"/>
           </t>
         </nav>
         <header class="jakh-learning-hero">
-          <h1 t-out="selected['title'] if selected else ('مكتبة التدريب' if training_ar else 'Training Library')"/>
-          <p t-if="selected" t-out="selected['description']"/>
-          <p t-elif="home" t-out="'تعلّم إجراءات جاك من خلال حالات عملية، مع شرح صوتي بالعربية وترجمة بالعربية والإنجليزية.' if training_ar else 'Learn JAKH ERP through real workflow examples, with Arabic narration and Arabic and English captions.'"/>
+          <h1 t-out="'التدريب' if training_ar else 'Training'"/>
+          <p t-out="'كل درس يشرح إجراءً واحدًا على الشاشات الحقيقية. الصوت بالإنجليزية مع ترجمة نصية.' if training_ar else 'Each lesson shows one workflow on the real screens, in English, with subtitles.'"/>
           <form class="jakh-learning-search" action="/jakh/help/training" method="get" role="search">
-            <input t-if="selected" type="hidden" name="topic" t-att-value="selected['key']"/>
-            <label for="jakh-learning-search" class="visually-hidden" t-out="'ابحث في الدورات والدروس' if training_ar else 'Search courses and lessons'"/>
-            <input id="jakh-learning-search" type="search" name="q" t-att-value="query" maxlength="100"
-                   t-att-placeholder="'ابحث عن دورة أو درس' if training_ar else 'Search for a course or lesson'"/>
-            <button type="submit" t-out="'بحث' if training_ar else 'Search'"/>
+            <label>
+              <span t-out="'المسمى الوظيفي' if training_ar else 'Designation'"/>
+              <select name="path">
+                <option value="" t-out="'كل المسميات' if training_ar else 'Every designation'"/>
+                <option t-foreach="paths" t-as="item" t-att-value="item['key']" t-att-selected="'selected' if item['key'] == path else None" t-out="item['name']"/>
+              </select>
+            </label>
+            <label>
+              <span t-out="'المجال' if training_ar else 'Area'"/>
+              <select name="area">
+                <option value="" t-out="'كل المجالات' if training_ar else 'Every area'"/>
+                <option t-foreach="areas" t-as="item" t-att-value="item['key']" t-att-selected="'selected' if item['key'] == area else None" t-out="item['name']"/>
+              </select>
+            </label>
+            <label class="jakh-learning-words">
+              <span t-out="'البحث' if training_ar else 'Search'"/>
+              <input type="search" name="q" t-att-value="query" maxlength="100"
+                     t-att-placeholder="'مثال: فاتورة' if training_ar else 'For example: invoice'"/>
+            </label>
+            <button type="submit" t-out="'اعرض الدروس' if training_ar else 'Show lessons'"/>
           </form>
         </header>
-        <t t-if="home">
-          <section t-if="featured" class="jakh-learning-featured" aria-labelledby="learning-featured-title">
-            <img t-att-src="featured['poster']" alt="" decoding="async" width="640" height="360"/>
-            <div>
-              <p class="jakh-learning-kicker" t-out="'ابدأ هنا' if training_ar else 'Start here'"/>
-              <h2 id="learning-featured-title" t-out="featured['title']"/>
-              <p t-out="'تابع مشروعاً واحداً من إعداد المناقصة حتى التسليم والإقفال.' if training_ar else 'Follow one project from tender preparation through handover and closeout.'"/>
-              <a class="jakh-learning-button" t-att-href="featured['url']" t-out="'افتح الدورة' if training_ar else 'Open course'"/>
+        <t t-if="not filtered">
+          <section t-if="start" class="jakh-learning-browse" aria-labelledby="training-start">
+            <div class="jakh-learning-results-title">
+              <h2 id="training-start" t-out="'ابدأ هنا' if training_ar else 'Start here'"/>
+              <span class="jakh-learning-meta" t-out="('للجميع · %s دقيقة' if training_ar else 'For everybody · %s min') % start_minutes"/>
+            </div>
+            <div class="jakh-learning-courses">
+              <t t-foreach="start" t-as="card"><t t-call="jakh_branding.training_card" step="card_index + 1"/></t>
             </div>
           </section>
-          <section class="jakh-learning-browse" aria-labelledby="learning-paths-title">
-            <h2 id="learning-paths-title" t-out="'مسارات التعلّم' if training_ar else 'Learning paths'"/>
-            <div class="jakh-learning-paths">
-              <a t-foreach="topics" t-as="path" t-att-id="path['id']" class="jakh-learning-path" t-att-href="path['url']">
-                <div class="jakh-learning-path-title">
-                  <h3 t-out="path['title']"/>
-                  <span aria-hidden="true" class="jakh-learning-arrow">→</span>
-                </div>
-                <p t-out="path['description']"/>
-                <span class="jakh-learning-meta">
-                  <span t-out="path['total']"/>
-                  <t t-out="'دورة' if training_ar else ('course' if path['total'] == 1 else 'courses')"/>
-                </span>
-              </a>
+          <section t-if="own" class="jakh-learning-browse" aria-labelledby="training-own">
+            <div class="jakh-learning-results-title">
+              <h2 id="training-own" t-out="('مسارك التعليمي: %s' if training_ar else 'Your learning path: %s') % own_title"/>
+              <span class="jakh-learning-meta" t-out="('%s درس · %s دقيقة' if training_ar else '%s lessons · %s min') % (len(own), own_minutes)"/>
+            </div>
+            <div class="jakh-learning-courses">
+              <t t-foreach="own" t-as="card"><t t-call="jakh_branding.training_card" step="card_index + 1"/></t>
             </div>
           </section>
         </t>
-        <section t-else="" class="jakh-learning-browse" aria-labelledby="learning-results-title">
+        <section class="jakh-learning-browse" aria-labelledby="training-lessons">
           <div class="jakh-learning-results-title">
-            <h2 id="learning-results-title" t-out="'نتائج البحث' if query and training_ar else ('Search results' if query else ('الدورات' if training_ar else 'Courses'))"/>
-            <span class="jakh-learning-meta" t-out="total"/>
+            <h2 id="training-lessons" t-out="(('المسار التعليمي: %s' if training_ar else 'Learning path: %s') % path_title) if path else (('الدروس المطابقة' if training_ar else 'Matching lessons') if filtered else ('كل الدروس' if training_ar else 'All lessons'))"/>
+            <span class="jakh-learning-meta" t-out="('%s درس · %s دقيقة' if training_ar else '%s lessons · %s min') % (len(lessons), lessons_minutes)"/>
           </div>
-          <p t-if="not cards" t-out="'لم نجد دورات تطابق هذا البحث.' if training_ar else 'No courses match your search.'"/>
+          <p t-if="not lessons and filtered">
+            <t t-out="'لا يوجد درس مطابق.' if training_ar else 'No lesson matches.'"/>
+            <a href="/jakh/help/training" t-out="'اعرض كل الدروس' if training_ar else 'Show all lessons'"/>
+          </p>
+          <p t-elif="not lessons" t-out="'لم تُضف فيديوهات التدريب إلى هذا النظام بعد.' if training_ar else 'The training videos have not been added to this system yet.'"/>
           <div class="jakh-learning-courses">
-            <a t-foreach="cards" t-as="card" class="jakh-learning-course-card" t-att-href="card['url']">
-              <img t-att-src="card['poster']" alt="" loading="lazy" decoding="async" width="640" height="360"/>
-              <div>
-                <p t-if="not selected" class="jakh-learning-meta" t-out="card['topic']"/>
-                <h3 t-out="card['title']"/>
-                <p t-if="card.get('match')" class="jakh-learning-match" t-out="card['match']"/>
-              </div>
-              <span class="jakh-learning-arrow" aria-hidden="true">→</span>
-            </a>
+            <t t-foreach="lessons" t-as="card"><t t-call="jakh_branding.training_card" step="card_index + 1 if path else ''"/></t>
           </div>
-          <nav t-if="previous_page or next_page" class="jakh-learning-pagination" t-att-aria-label="'صفحات النتائج' if training_ar else 'Results pages'">
-            <a t-if="previous_page" t-att-href="previous_page" t-out="'الصفحة السابقة' if training_ar else 'Previous page'"/>
-            <a t-if="next_page" t-att-href="next_page" t-out="'الصفحة التالية' if training_ar else 'Next page'"/>
-          </nav>
         </section>
       </main>
     </t>
   </template>
-  <template id="training_course" name="JAKH ERP Training Course">
-    <t t-call="web.frontend_layout" title="course_title" no_header="True" no_footer="True">
+  <template id="training_lesson" name="JAKH ERP Training lesson">
+    <t t-call="web.frontend_layout" title="lesson['title']" no_header="True" no_footer="True">
       <main class="jakh-learning" t-att-lang="'ar' if training_ar else 'en'" t-att-dir="'rtl' if training_ar else 'ltr'">
         <nav class="jakh-learning-crumbs" t-att-aria-label="'مسار التنقل' if training_ar else 'Breadcrumb'">
-          <a href="/jakh/help/training" t-out="'مكتبة التدريب' if training_ar else 'Training Library'"/>
+          <a href="/jakh/help/training" t-out="'التدريب' if training_ar else 'Training'"/>
           <span aria-hidden="true">/</span>
-          <a t-att-href="topic['url']" t-out="topic['title']"/>
+          <a t-att-href="list_url" t-out="list_title"/>
         </nav>
-        <header class="jakh-learning-course-head">
-          <h1 t-out="course_title"/>
-          <p class="jakh-learning-meta" t-out="'الشرح بالعربية، والترجمة بالعربية والإنجليزية' if training_ar else 'Arabic narration · Arabic and English captions'"/>
-        </header>
         <div class="jakh-learning-course">
-          <section class="jakh-learning-player" aria-labelledby="learning-lesson-title">
-            <span class="jakh-learning-meta" dir="ltr" t-out="lesson['duration']"/>
-            <video controls="controls" preload="none" playsinline="playsinline" t-att-poster="lesson['media'] + '/poster.jpg'"
-                   aria-labelledby="learning-lesson-title">
-              <source t-att-src="lesson['media'] + '/video.mp4'" type="video/mp4"/>
-              <track kind="captions" srclang="ar" label="العربية" t-att-src="lesson['media'] + '/ar.vtt'"
-                     t-att-default="'default' if training_ar else None"/>
-              <track kind="captions" srclang="en" label="English" t-att-src="lesson['media'] + '/en.vtt'"
-                     t-att-default="None if training_ar else 'default'"/>
+          <section class="jakh-learning-player" aria-labelledby="training-lesson-title">
+            <video controls="controls" preload="none" playsinline="playsinline" t-att-poster="lesson['poster']"
+                   aria-labelledby="training-lesson-title">
+              <source t-att-src="media + '/video.mp4'" type="video/mp4"/>
+              <track t-foreach="subtitles" t-as="track" kind="subtitles" t-att-srclang="track['code']" t-att-label="track['name']"
+                     t-att-src="track['src']" t-att-default="'default' if track['default'] else None"/>
             </video>
             <div class="jakh-learning-lesson-info">
-              <h2 id="learning-lesson-title" t-out="lesson['title']"/>
-              <p t-out="lesson['description']"/>
-              <nav t-if="previous_lesson or next_lesson" class="jakh-learning-pagination" t-att-aria-label="'التنقل بين التسجيلات' if training_ar else 'Lesson navigation'">
-                <a t-if="previous_lesson" t-att-href="previous_lesson['url']" t-out="'السابق' if training_ar else 'Previous'"/>
-                <a t-if="next_lesson" t-att-href="next_lesson['url']" t-out="'التالي' if training_ar else 'Next'"/>
+              <h1 id="training-lesson-title" t-out="lesson['title']"/>
+              <p t-out="lesson['line']"/>
+              <p t-if="note" class="jakh-learning-note">
+                <strong t-out="'تغيّر منذ التسجيل:' if training_ar else 'Changed since this recording:'"/>
+                <t t-out="note"/>
+              </p>
+              <p t-if="len(subtitles) &gt; 1" class="jakh-learning-meta">
+                <t t-out="'لغات الترجمة النصية:' if training_ar else 'Subtitles:'"/>
+                <t t-foreach="subtitles" t-as="track"><bdi t-out="track['name']"/><t t-if="not track_last">, </t></t>.
+                <t t-out="'اختر لغتك من زر الترجمة في المشغّل.' if training_ar else 'Pick yours with the subtitle button of the player.'"/>
+              </p>
+              <p t-if="good_for" class="jakh-learning-meta jakh-learning-good-for">
+                <t t-out="'مناسب لـ:' if training_ar else 'Good for:'"/>
+                <a t-foreach="good_for" t-as="item" t-att-href="item['url']" t-out="item['name']"/>
+              </p>
+              <nav t-if="previous_lesson or next_lesson" class="jakh-learning-pagination" t-att-aria-label="'التنقل بين الدروس' if training_ar else 'Lesson navigation'">
+                <a t-if="previous_lesson" t-att-href="previous_lesson['url']" t-out="('السابق: %s' if training_ar else 'Previous: %s') % previous_lesson['title']"/>
+                <a t-if="next_lesson" t-att-href="next_lesson['url']" t-out="('التالي: %s' if training_ar else 'Next: %s') % next_lesson['title']"/>
               </nav>
             </div>
           </section>
-          <nav class="jakh-learning-playlist" aria-labelledby="learning-course-content">
+          <nav class="jakh-learning-playlist" aria-labelledby="training-list-title">
             <div class="jakh-learning-playlist-head">
-              <h2 id="learning-course-content" t-out="'محتوى الدورة' if training_ar else 'Course content'"/>
-              <span class="jakh-learning-meta" dir="ltr" t-out="'%s / %s' % (lesson_no, len(lessons))"/>
+              <h2 id="training-list-title" t-out="list_title"/>
+              <span class="jakh-learning-meta" dir="ltr" t-out="'%s / %s' % (position, len(lessons))"/>
             </div>
             <ol>
               <li t-foreach="lessons" t-as="item">

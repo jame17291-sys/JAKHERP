@@ -5,8 +5,7 @@ from odoo.addons.web.controllers.webmanifest import WebManifest
 
 from ..brand_assets import icon_png
 from .demo import demo_available
-from .training import MEDIA_TYPES, media_path
-from .training_library import course, library
+from .training_library import BASE, MEDIA_TYPES, learning_paths, lesson_page, library, media_path
 
 
 class JakhBranding(http.Controller):
@@ -28,33 +27,45 @@ class JakhBranding(http.Controller):
         response.headers['Cache-Control'] = 'no-store'
         return response
 
-    @http.route('/jakh/help/training', type='http', auth='user', methods=['GET'], readonly=True)
-    def training_library(self, topic='', q='', page='1', **kwargs):
-        if not request.env.user._is_internal():
+    def _training_context(self):
+        """(learning paths, the reader's own path, Arabic or not); only for the company's own people."""
+        user = request.env.user
+        if not user._is_internal():
             raise request.not_found()
-        arabic = (request.env.user.lang or '').startswith('ar')
-        page = int(page) if isinstance(page, str) and page.isascii() and page.isdigit() and len(page) < 6 else 1
-        context = library(arabic, topic, q.strip()[:100], page)
-        if context is None:
-            raise request.not_found()
-        response = request.render('jakh_branding.training_library', context)
+        arabic = (user.lang or '').startswith('ar')
+        # Only the names and codes of the designations are read: everybody may see every learning path.
+        presets = request.env['jakh.access.preset'].sudo().with_context(lang=user.lang).search([('available', '=', True)])
+        paths = learning_paths([(preset.code, preset.name) for preset in presets], arabic)
+        own = user.sudo().jakh_access_preset_id.code or ''
+        if own not in paths and user.has_group('base.group_system'):
+            own = 'administrator'
+        return paths, own, arabic
+
+    @http.route(BASE, type='http', auth='user', methods=['GET'], readonly=True)
+    def training_library(self, path='', area='', q='', **kwargs):
+        paths, own, arabic = self._training_context()
+        response = request.render('jakh_branding.training_library',
+                                  library(paths, own, arabic, path, area, q.strip()[:100]))
         response.headers['Cache-Control'] = 'private, no-store'
         return response
 
-    @http.route('/jakh/help/training/course/<string:slug>', type='http', auth='user',
-                methods=['GET'], readonly=True)
-    def training_course(self, slug, lesson='', **kwargs):
-        if not request.env.user._is_internal():
-            raise request.not_found()
-        arabic = (request.env.user.lang or '').startswith('ar')
-        context = course(arabic, slug, lesson)
+    @http.route(f'{BASE}/lesson/<string:slug>', type='http', auth='user', methods=['GET'], readonly=True)
+    def training_lesson(self, slug, path='', **kwargs):
+        paths, _own, arabic = self._training_context()
+        accepted = [tag for tag, _quality in request.httprequest.accept_languages]
+        context = lesson_page(paths, arabic, slug, path, accepted)
         if context is None:
             raise request.not_found()
-        response = request.render('jakh_branding.training_course', context)
+        response = request.render('jakh_branding.training_lesson', context)
         response.headers['Cache-Control'] = 'private, no-store'
         return response
 
-    @http.route('/jakh/help/training/media/<string:lesson>/<string:asset>',
+    @http.route(f'{BASE}/course/<string:slug>', type='http', auth='user', methods=['GET'], readonly=True)
+    def training_course(self, slug, **kwargs):
+        """Saved links to the earlier courses open the Training page."""
+        return request.redirect(BASE)
+
+    @http.route(f'{BASE}/media/<string:lesson>/<string:asset>',
                 type='http', auth='user', methods=['GET'], readonly=True)
     def training_media(self, lesson, asset):
         if not request.env.user._is_internal():

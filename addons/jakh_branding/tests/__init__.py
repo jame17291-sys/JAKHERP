@@ -23,3 +23,4 @@ from . import test_settings_page
 from . import test_saved_views
 from . import test_demo_test_fixes_20261218
 from . import test_document_issuer
+from . import test_training
