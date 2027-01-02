@@ -3879,3 +3879,8 @@ msgstr "مراحل المشروع"
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
 msgid "Reject this record?"
 msgstr "رفض هذا السجل؟"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__jakh_approval_reader_ids
+msgid "Named approvers"
+msgstr "المعتمدون المسمّون"

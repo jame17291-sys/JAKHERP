@@ -958,3 +958,15 @@ msgstr "استيراد بيانات علاقات العملاء"
 #: model:ir.actions.act_window,name:jakh_migration.action_crm_import
 msgid "Import CRM data"
 msgstr "استيراد بيانات علاقات العملاء"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Type must be material, labour, equipment, subcontract, preliminaries or other."
+msgstr "يجب أن يكون النوع material أو labour أو equipment أو subcontract أو preliminaries أو other."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Cost codes: Type is material, labour, equipment, subcontract, preliminaries or other. Left empty, a new code becomes material."
+msgstr "رموز التكلفة: النوع هو material أو labour أو equipment أو subcontract أو preliminaries أو other. إذا تُرك فارغًا يصبح الرمز الجديد material."

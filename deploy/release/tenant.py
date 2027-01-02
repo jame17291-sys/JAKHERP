@@ -22,7 +22,9 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           configuration
   init    empty database only: install the base system with English and Arabic; set the
           legal entity name, country and currency; install the release's required modules and the
-          localisation (its chart of accounts follows the company's country); set the
+          localisation (its chart of accounts follows the company's country); apply the
+          product defaults every customer starts with (scripts/customer_product.py: the check at
+          goods receipt, the WBS rule on orders, readable UAE tax names, features); set the
           owner (email login, Platform Owner, initial password from the secrets
           folder), the JAKH support user (no password: it signs in after a reset
           email) and invitation-only sign-up; write the enrolment marker
@@ -97,6 +99,16 @@ runs now is state.json. Nothing about the release is coded per system:
   release-rollback  only before users write to the new release (their writes are lost):
                     restore the final backup and start the previous containers again
 
+Putting a backup back into a served system (data lost or damaged, or a go-live day taken back):
+  restore        --confirm NAME [--backup STAMP, the newest when omitted]: what was entered after
+                 that backup is lost. The backup is first restored into a throw-away copy and must
+                 be of the release this system runs; only then the ERP stops, its present state is
+                 saved on this server, the backup replaces the database and files, the counts are
+                 compared with the throw-away copy and the ERP starts. If any of this fails, the
+                 saved state is put back by itself
+  restore-undo   --confirm NAME: the state saved by the last restore comes back (what was entered
+                 since that restore is lost)
+
 Retiring a system, after the customer confirmed the exit and export in writing
 (deploy/CUSTOMER-ONBOARDING.md):
   retire-export  the address is refused (its gateway entry removed; every other system still
@@ -117,6 +129,7 @@ Backups: deploy/offsite/jakh_backup.py --tenant NAME install.
 """
 import argparse
 import datetime
+import gzip
 import hashlib
 import http.client
 import importlib.util
@@ -439,8 +452,11 @@ print('TENANT_RESULT ' + json.dumps({'company_id': company.id, 'country': countr
 '''
 
 OWNER_SCRIPT = '''
-import json, os, uuid
+import json, os, sys, uuid
+from pathlib import Path
 from jakh_erp import fields
+sys.path.insert(0, '/opt/jakh/scripts')
+from customer_product import apply_fresh_product_defaults
 Command = fields.Command
 owner = env.ref('base.user_admin')
 assert owner.login == 'admin', 'Refusing: the owner is already enrolled'
@@ -448,6 +464,8 @@ company = env.ref('base.main_company')
 chart = os.environ.get('JAKH_CHART') or ''
 if chart and 'chart_template' in company._fields and company.chart_template != chart:
     env['account.chart.template'].try_loading(chart, company)
+# Before the owner is enrolled and after the chart: the defaults refuse an enrolled system and name the chart's taxes.
+inventory = apply_fresh_product_defaults(env, runtime=Path('/opt/jakh-runtime'))
 password = open('/run/control/owner-password').read().strip()
 login = os.environ['JAKH_OWNER_LOGIN']
 owner.write({'login': login, 'email': login, 'name': os.environ['JAKH_COMPANY_NAME'] + ' owner', 'password': password})
@@ -463,7 +481,8 @@ params.set_str('auth_signup.invitation_scope', 'b2b')
 params.set_str('database.uuid', uuid.uuid4().hex)
 env.cr.commit()
 print('TENANT_RESULT ' + json.dumps({'owner_uid': owner.id, 'company_id': company.id, 'chart': company.chart_template
-                                      if 'chart_template' in company._fields else None, 'support_user': bool(support)}))
+                                      if 'chart_template' in company._fields else None, 'support_user': bool(support),
+                                      'product_defaults': inventory['modules']}))
 '''
 
 
@@ -516,6 +535,7 @@ def stage_init(_args):
     finally:
         owner_secret.unlink()
     require(not chart or owner['chart'] == chart, 'The %s chart of accounts was not applied' % chart)
+    require(owner.get('product_defaults'), 'The product defaults were not applied')
     marker = image_run(image, '-B', '-c', "from pathlib import Path; p = Path('/var/lib/jakh-odoo/.owner-enrolled'); "
                                          "assert not p.exists(); p.write_text(%r)" % (RECORD['database'] + '\n'))
     require(marker.returncode == 0, 'The enrolment marker could not be written')
@@ -523,7 +543,7 @@ def stage_init(_args):
     missing = [module for module in modules if states.get(module) != 'installed']
     require(not missing, 'Modules not installed: %s' % ', '.join(missing))
     release.report(receipt('init', {'modules': modules, 'languages': languages, 'company': company, 'owner_uid': owner['owner_uid'],
-                                    'chart': owner['chart'], 'support_user': owner['support_user'], 'image': image}))
+                                    'chart': owner['chart'], 'support_user': owner['support_user'], 'product_defaults': True, 'image': image}))
 
 
 def stage_facts(_args):
@@ -1364,6 +1384,124 @@ def stage_release_rollback(_args):
     require(login, '%s did not answer its login page; see: docker logs %s' % (previous['app'], previous['app']))
 
 
+# ---------------------------------------------------------------- putting a backup back
+
+COUNTS = ('select (select count(*) from res_users), (select count(*) from res_company), '
+          "(select count(*) from ir_module_module where state = 'installed'), (select count(*) from ir_attachment)")
+MODULE_VERSIONS = "select name || '=' || latest_version from ir_module_module where state = 'installed' and name like 'jakh%' order by name"
+
+
+def live_counts():
+    return dict(zip(('users', 'companies', 'installed_modules', 'attachments'), map(int, db_sql(COUNTS).split('|')), strict=True))
+
+
+def replace_data(folder, image):
+    """The database and files of ``folder`` (jakh_prod.dump, data.tar) in place of the live ones. The ERP must be stopped."""
+    run('docker', 'exec', RECORD['db_container'], 'dropdb', '-U', PG_ADMIN, '--if-exists', RECORD['database'])
+    release.restore_into(RECORD['db_container'], RECORD['data_volume'], folder, PG_ADMIN, clear_files=True, image=image)
+
+
+def start_again(current):
+    run('docker', 'update', '--restart', 'unless-stopped', current['app'])
+    run('docker', 'start', current['app'])
+    return login_answers(current['app'])
+
+
+def stop_and_save(current, folder):
+    """Stop the ERP and save its present state in ``folder``; the ERP runs again if that fails."""
+    if release.running(current['app']):
+        restartable, reason = release.restart_check(current['app'], network=release.DB_NET)
+        require(restartable, '%s would refuse to start again (%s); it was NOT stopped' % (current['app'], reason))
+        release.stop_app(current['app'])
+    run('docker', 'update', '--restart', 'no', current['app'])
+    try:
+        return {**live_counts(), **release.backup_into(folder, image=current['image'])}
+    except Exception as error:  # noqa: BLE001 - nothing was changed yet, so the ERP starts again whatever failed
+        start_again(current)
+        raise Stop('The present state could not be saved (%s); nothing was changed and the ERP runs again' % error) from None
+
+
+def swap(current, folder, saved, expected):
+    """Put ``folder`` into the stopped system, compare ``expected`` counts and start it; ``saved`` comes back on any failure."""
+    try:
+        replace_data(folder, current['image'])
+        found = live_counts()
+        require(all(found[key] == value for key, value in expected.items()),
+                'The restored system holds %s, not %s' % (found, expected))
+        require(start_again(current), 'The ERP did not answer its login page')
+    except Exception as error:  # noqa: BLE001 - whatever failed, the customer's present data comes back first
+        try:
+            if release.running(current['app']):
+                release.stop_app(current['app'])
+            replace_data(saved, current['image'])
+            back = start_again(current)
+        except Exception as second:  # noqa: BLE001
+            raise Stop('%s. The saved state could not be put back either (%s): the ERP is stopped and its state is in %s'
+                       % (error, second, saved)) from None
+        raise Stop('%s. The state from before is back%s' % (error, '' if back else ', but the login page does not answer')) from None
+    return found
+
+
+def to_replace(args):
+    """The served system whose data a restore replaces. Its ERP may be stopped: damaged data can keep it from starting."""
+    new_system()
+    require(args.confirm == RECORD['name'], 'This replaces the data of %s; add --confirm %s' % (RECORD['hostname'], RECORD['name']))
+    current = state()
+    require(release.exists(current['app']) and release.inspect(current['app'])['Image'] == current['image'],
+            '%s is not the ERP state.json records; inspect it first' % current['app'])
+    # Two copies of the database and files (the backup and the present state), and the throw-away copy.
+    needed = 3 * (int(db_sql("select pg_database_size('%s')" % RECORD['database'])) + data_bytes(current['image'])) / 1e9 + MIN_FREE_GB
+    free = shutil.disk_usage('/').free / 1e9
+    require(free >= needed, 'Not enough free disk: %.1f GB free, %.1f GB needed' % (free, needed))
+    return current
+
+
+def stage_restore(args):
+    current = to_replace(args)
+    root = ROOT / 'restore'
+    try:
+        config = backup_tool.load_config(RECORD['name'])
+        tested = backup_tool.verify(config, args.backup, MODULE_VERSIONS)   # a throw-away copy: nothing live is touched yet
+    except backup_tool.Failed as error:
+        raise Stop('The backup did not pass its restore test (%s); nothing was changed' % error) from None
+    require(tested['lines'] == db_sql(MODULE_VERSIONS).splitlines(),
+            'The backup of %s is of another release than the one this system runs; nothing was changed. Directly after a release '
+            'use release-rollback' % tested['restored'])
+    expected = {key: tested[key] for key in ('users', 'companies', 'installed_modules', 'attachments')}
+    shutil.rmtree(root, ignore_errors=True)   # the state an earlier restore saved: one is kept
+    root.mkdir(mode=0o700, parents=True)
+    chosen, saved = root / 'chosen', root / 'before'
+    chosen.mkdir(mode=0o700)
+    try:
+        backup_tool.fetch(backup_tool.remote_folder(config, tested['restored']), chosen)
+        with gzip.open(chosen / 'data.tar.gz') as packed, open(chosen / 'data.tar', 'wb') as plain:
+            shutil.copyfileobj(packed, plain)
+        before = stop_and_save(current, saved)
+        receipt('restore-intent', {'backup': tested['restored'], 'before': before, 'folder': str(saved)})
+        swap(current, chosen, saved, expected)
+    except (backup_tool.Failed, EOFError, OSError) as error:
+        raise Stop('The backup could not be prepared (%s); nothing was changed' % error) from None
+    finally:
+        shutil.rmtree(chosen, ignore_errors=True)
+    release.report(receipt('restore', {'restored': tested['restored'], 'counts': expected, 'login': True, 'state_before_kept_in': str(saved)}))
+
+
+def stage_restore_undo(args):
+    current = to_replace(args)
+    read_receipt('restore')
+    intent = read_receipt('restore-intent')
+    saved, before = Path(intent['folder']), intent['before']
+    require((saved / 'jakh_prod.dump').is_file() and (saved / 'data.tar').is_file()
+            and release.file_sha(saved / 'jakh_prod.dump') == before['dump_sha256']
+            and release.file_sha(saved / 'data.tar') == before['data_sha256'], 'The state saved by the restore is missing or changed')
+    undone = saved.with_name('undone')
+    shutil.rmtree(undone, ignore_errors=True)
+    stop_and_save(current, undone)
+    counts = swap(current, saved, undone, {key: before[key] for key in ('users', 'companies', 'installed_modules', 'attachments')})
+    (ROOT / 'restore.receipt.json').unlink(missing_ok=True)
+    release.report(receipt('restore-undo', {'counts': counts, 'login': True, 'undone_state_kept_in': str(undone)}))
+
+
 # ---------------------------------------------------------------- retiring a system
 
 def backup_timers():
@@ -1557,6 +1695,7 @@ STAGES = {'plan': stage_plan, 'create': stage_create, 'init': stage_init, 'facts
           'release-plan': stage_release_plan, 'release-rehearse': stage_release_rehearse, 'release-cutover': stage_release_cutover,
           'release-rollback': stage_release_rollback, 'retire-export': stage_retire_export, 'retire-undo': stage_retire_undo,
           'retire-remove': stage_retire_remove, 'discard': stage_discard, 'mail': stage_mail, 'usage-key': stage_usage_key,
+          'restore': stage_restore, 'restore-undo': stage_restore_undo,
           'website-only': stage_website_only, 'website-only-rollback': stage_website_only_rollback,
           'demo-access-key': stage_demo_access_key}
 
@@ -1565,7 +1704,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('stage', choices=sorted(STAGES))
     parser.add_argument('--tenant', required=True, help='the customer system, deploy/tenants/<name>.json')
-    parser.add_argument('--confirm', help='retire-remove, discard: the system name, typed to confirm an irreversible removal')
+    parser.add_argument('--confirm', help='retire-remove, discard, restore, restore-undo: the system name, typed to confirm')
+    parser.add_argument('--backup', help='restore: the backup to put back, named as in the bucket; the newest when omitted')
     parser.add_argument('--selected-target', type=Path, help='Quarterly target for release-plan, release-rehearse or release-cutover')
     args = parser.parse_args()
     if args.selected_target is not None and args.stage not in ('release-plan', 'release-rehearse', 'release-cutover'):

@@ -191,6 +191,30 @@ class TestSiteEntry(TransactionCase):
         revision.with_user(self.quality).action_approve()
         return revision
 
+    def test_a_quality_officer_writes_an_inspection_plan(self):
+        """Full test, no. 106: saving its first revision asked for the right to read the priced contract items."""
+        from odoo.tests import Form
+        Document = self.env['jakh.document'].with_user(self.quality).with_context(default_kind='itp', default_project_id=self.project.id)
+        with Form(Document) as form:
+            form.name = 'Blockwork plan'
+            form.code = 'ITP-07'
+        document = form.record
+        Revision = self.env['jakh.document.revision'].with_user(self.quality).with_context(default_document_id=document.id)
+        with Form(Revision) as form:
+            self.assertNotIn('contract_line_ids', form._view['fields'], 'they may not read the contract items, so no box asks for them')
+            form.name = '0'
+            form.summary = 'First issue'
+            form.reviewer_id = self.manager
+            form.due_date = fields.Date.today()
+        revision = form.record
+        self.assertEqual((revision.state, revision.document_id), ('draft', document))
+        # The people who do tag items still see the box and what was tagged.
+        revision.with_user(self.manager).contract_line_ids = self.contract.line_ids
+        self.assertEqual(revision.with_user(self.manager).contract_line_ids, self.contract.line_ids)
+        with Form(revision.with_user(self.quality)) as form:
+            form.summary = 'First issue, checked'
+        self.assertEqual(revision.with_user(self.manager).contract_line_ids, self.contract.line_ids)
+
     def test_drawing_revisions_tagged_to_boq_items_show_current_and_superseded(self):
         line = self.contract.line_ids
         document = self.env['jakh.document'].with_user(self.manager).create({

@@ -74,11 +74,11 @@ subcontract_agreement_project,Subcontract agreement project scope,jakh.subcontra
 subcontract_certificate_manager,Manager subcontract certificates,jakh.subcontract.payment.certificate,jakh_core.group_manager,crud,
 subcontract_certificate_finance,Finance subcontract certificates,jakh.subcontract.payment.certificate,jakh_core.group_finance,crud,
 subcontract_certificate_company,Subcontract certificate company scope,jakh.subcontract.payment.certificate,,crud,"[('company_id', 'in', company_ids)]"
-subcontract_certificate_project,Subcontract certificate agreement scope,jakh.subcontract.payment.certificate,,crud,"[('agreement_id', 'access', 'read')]"
+subcontract_certificate_project,Subcontract certificate agreement scope,jakh.subcontract.payment.certificate,,crud,"['|', ('agreement_id', 'access', 'read'), '&', ('jakh_approval_reader_ids', 'in', [user.id]), ('agreement_id.project_id', 'access', 'read')]"
 subcontract_cash_manager,Manager subcontract cash documents,jakh.subcontract.cash.document,jakh_core.group_manager,crud,
 subcontract_cash_finance,Finance subcontract cash documents,jakh.subcontract.cash.document,jakh_core.group_finance,crud,
 subcontract_cash_company,Subcontract cash company scope,jakh.subcontract.cash.document,,crud,"[('company_id', 'in', company_ids)]"
-subcontract_cash_project,Subcontract cash agreement scope,jakh.subcontract.cash.document,,crud,"[('agreement_id', 'access', 'read')]"
+subcontract_cash_project,Subcontract cash agreement scope,jakh.subcontract.cash.document,,crud,"['|', ('agreement_id', 'access', 'read'), '&', ('jakh_approval_reader_ids', 'in', [user.id]), ('agreement_id.project_id', 'access', 'read')]"
 request_financial_read,Financial requisition read,jakh.purchase.request,jakh_core.group_financial,r,
 request_manager,Manager requisitions,jakh.purchase.request,jakh_core.group_manager,crud,
 request_pm,Project manager requisitions,jakh.purchase.request,jakh_core.group_project_manager,cru,
@@ -814,3 +814,5 @@ order_closing_creator,Personal closing scope,jakh.order.closing,,crud,"[('create
 managed_readonly_order_closing,managed readonly order closing,jakh.order.closing,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 sale_invoice_wizard_finance,Finance invoices a confirmed sales order,sale.advance.payment.inv,jakh_core.group_finance,cru,
 sale_invoice_wizard_ar_clerk,Receivables clerks invoice a confirmed sales order,sale.advance.payment.inv,jakh_core.group_ar_clerk,cru,
+subcontract_certificate_approver,Approvers a rule names read the supplier certificate,jakh.subcontract.payment.certificate,base.group_user,r,"[('jakh_approval_reader_ids', 'in', [user.id])]"
+subcontract_cash_approver,Approvers a rule names read the supplier advance or release,jakh.subcontract.cash.document,base.group_user,r,"[('jakh_approval_reader_ids', 'in', [user.id])]"
