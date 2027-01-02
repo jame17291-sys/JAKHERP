@@ -1715,6 +1715,78 @@
   }
  },
  {
+  "key": "steel-takeoffs",
+  "file": "steelwork",
+  "menus": [
+   "jakh_steel.menu_takeoffs"
+  ],
+  "article": "steel-estimating",
+  "who": [
+   "estimator",
+   "commercial_manager",
+   "director",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Steel takeoffs",
+   "path": [
+    "Sales & tenders",
+    "Tender & estimating",
+    "Steel takeoffs"
+   ],
+   "purpose": "Prices the steel of one BOQ line from its sections, lengths and quantities."
+  },
+  "ar": {
+   "title": "حصر الفولاذ",
+   "path": [
+    "المبيعات والمناقصات",
+    "المناقصات والتقدير",
+    "حصر الفولاذ"
+   ],
+   "purpose": "تسعّر فولاذ بند واحد من جدول الكميات من مقاطعه وأطواله وكمياته."
+  }
+ },
+ {
+  "key": "steel-prices",
+  "file": "steelwork",
+  "menus": [
+   "jakh_steel.menu_prices"
+  ],
+  "article": "steel-estimating",
+  "who": [
+   "estimator",
+   "commercial_manager",
+   "director",
+   "auditor",
+   "quantity_surveyor",
+   "cfo",
+   "accountant",
+   "tendering_manager"
+  ],
+  "en": {
+   "title": "Steel prices",
+   "path": [
+    "Sales & tenders",
+    "Tender & estimating",
+    "Steel prices"
+   ],
+   "purpose": "Your company's own prices for steel work: material, waste, hours, paint, transport and erection."
+  },
+  "ar": {
+   "title": "أسعار الفولاذ",
+   "path": [
+    "المبيعات والمناقصات",
+    "المناقصات والتقدير",
+    "أسعار الفولاذ"
+   ],
+   "purpose": "أسعار شركتك لأعمال الفولاذ: المادة والهدر والساعات والطلاء والنقل والتركيب."
+  }
+ },
+ {
   "key": "study-versions",
   "file": "sales",
   "menus": [
@@ -5999,6 +6071,338 @@
     "أرقام دفعات جديدة"
    ],
    "purpose": "تقسّم دفعة إلى عدة دفعات أو تضم عدة دفعات في واحدة، قبل أن تحكم عليها الجودة."
+  }
+ },
+ {
+  "key": "steel-scan",
+  "file": "steelwork",
+  "menus": [
+   "jakh_steel.menu_scan"
+  ],
+  "article": "steel-pieces",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "project_manager",
+   "production_operator"
+  ],
+  "en": {
+   "title": "Scan steel",
+   "path": [
+    "Manufacturing",
+    "Steelwork",
+    "Scan steel"
+   ],
+   "purpose": "Records a step by scanning the label of a piece: at the machines, at the truck and at the site."
+  },
+  "ar": {
+   "title": "مسح الفولاذ",
+   "path": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "مسح الفولاذ"
+   ],
+   "purpose": "تسجل الخطوات بمسح ملصق القطعة: عند الآلات وعند الشاحنة وفي الموقع."
+  }
+ },
+ {
+  "key": "steel-parts-lists",
+  "file": "steelwork",
+  "menus": [
+   "jakh_steel.menu_lists"
+  ],
+  "article": "steel-lists",
+  "who": [
+   "production_manager",
+   "director",
+   "planner",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Parts lists",
+   "path": [
+    "Manufacturing",
+    "Steelwork",
+    "Parts lists"
+   ],
+   "purpose": "Brings every steel piece of a project in from the file of the drawing office, so that nobody types marks, sections and lengths."
+  },
+  "ar": {
+   "title": "قوائم القطع",
+   "path": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "قوائم القطع"
+   ],
+   "purpose": "تُدخل كل قطع الفولاذ في المشروع من ملف مكتب الرسم، فلا يكتب أحد العلامات والمقاطع والأطوال."
+  }
+ },
+ {
+  "key": "steel-assemblies",
+  "file": "steelwork",
+  "menus": [
+   "jakh_steel.menu_marks"
+  ],
+  "article": "steel-lists",
+  "who": [
+   "production_manager",
+   "director",
+   "technical_engineer",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Assemblies",
+   "path": [
+    "Manufacturing",
+    "Steelwork",
+    "Assemblies"
+   ],
+   "purpose": "Shows each kind of finished piece: the parts it is made of, its weight and the batch that makes it."
+  },
+  "ar": {
+   "title": "التجميعات",
+   "path": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "التجميعات"
+   ],
+   "purpose": "تعرض كل نوع من القطع المنتهية: أجزاءها ووزنها والدفعة التي تصنعها."
+  }
+ },
+ {
+  "key": "steel-piece-register",
+  "file": "steelwork",
+  "menus": [
+   "jakh_steel.menu_pieces"
+  ],
+  "article": "steel-pieces",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "planner",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Pieces",
+   "path": [
+    "Manufacturing",
+    "Steelwork",
+    "Pieces"
+   ],
+   "purpose": "One record for each physical piece, from the saw to its place in the building."
+  },
+  "ar": {
+   "title": "القطع",
+   "path": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "القطع"
+   ],
+   "purpose": "سجل واحد لكل قطعة فعلية، من المنشار إلى مكانها في المبنى."
+  }
+ },
+ {
+  "key": "steel-machine-files",
+  "file": "steelwork",
+  "menus": [
+   "jakh_steel.menu_machine_files"
+  ],
+  "article": "steel-lists",
+  "who": [
+   "production_manager",
+   "director",
+   "technical_engineer",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "Machine files",
+   "path": [
+    "Manufacturing",
+    "Steelwork",
+    "Machine files"
+   ],
+   "purpose": "Holds the cutting files of the drawing office and says which of them fit the newest parts list."
+  },
+  "ar": {
+   "title": "ملفات الآلات",
+   "path": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "ملفات الآلات"
+   ],
+   "purpose": "تحفظ ملفات القص الواردة من مكتب الرسم وتبيّن أيها يطابق أحدث قائمة قطع."
+  }
+ },
+ {
+  "key": "steel-trucks",
+  "file": "steelwork",
+  "menus": [
+   "jakh_steel.menu_loads"
+  ],
+  "article": "steel-pieces",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "planner",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Truck loading lists",
+   "path": [
+    "Manufacturing",
+    "Steelwork",
+    "Truck loading lists"
+   ],
+   "purpose": "Says which piece left on which truck, and whether it arrived."
+  },
+  "ar": {
+   "title": "قوائم تحميل الشاحنات",
+   "path": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "قوائم تحميل الشاحنات"
+   ],
+   "purpose": "تبيّن أي قطعة غادرت على أي شاحنة وهل وصلت."
+  }
+ },
+ {
+  "key": "steel-progress",
+  "file": "steelwork",
+  "menus": [
+   "jakh_steel.menu_model"
+  ],
+  "article": "steel-pieces",
+  "who": [
+   "site_engineer",
+   "production_manager",
+   "quality_hse",
+   "director",
+   "planner",
+   "technical_engineer",
+   "project_manager",
+   "auditor",
+   "cfo",
+   "production_operator",
+   "accountant"
+  ],
+  "en": {
+   "title": "3D progress",
+   "path": [
+    "Manufacturing",
+    "Steelwork",
+    "3D progress"
+   ],
+   "purpose": "Shows the steel of a project in 3D, each piece in the colour of its stage."
+  },
+  "ar": {
+   "title": "التقدم ثلاثي الأبعاد",
+   "path": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "التقدم ثلاثي الأبعاد"
+   ],
+   "purpose": "تعرض فولاذ المشروع بثلاثة أبعاد، وكل قطعة بلون مرحلتها."
+  }
+ },
+ {
+  "key": "mill-certificates",
+  "file": "steelwork",
+  "menus": [
+   "jakh_steel.menu_certificates"
+  ],
+  "article": "steel-certificates",
+  "who": [
+   "production_manager",
+   "procurement",
+   "quality_hse",
+   "inventory_manager",
+   "storekeeper",
+   "director",
+   "purchase_manager",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Mill certificates",
+   "path": [
+    "Manufacturing",
+    "Steelwork",
+    "Mill certificates"
+   ],
+   "purpose": "Keeps the steel maker's test record of every heat with the lots of steel it covers."
+  },
+  "ar": {
+   "title": "شهادات المصنع",
+   "path": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "شهادات المصنع"
+   ],
+   "purpose": "تحفظ سجل اختبار صانع الفولاذ لكل صبة مع دفعات الفولاذ التي تغطيها."
+  }
+ },
+ {
+  "key": "steel-sections",
+  "file": "steelwork",
+  "menus": [
+   "jakh_steel.menu_sections"
+  ],
+  "article": "steel-lists",
+  "who": [
+   "production_manager",
+   "inventory_manager",
+   "director",
+   "technical_engineer",
+   "auditor",
+   "cfo",
+   "accountant"
+  ],
+  "en": {
+   "title": "Steel sections",
+   "path": [
+    "Manufacturing",
+    "Steelwork",
+    "Steel sections"
+   ],
+   "purpose": "The sections your company uses, their weight and the bar or plate in the store that each is cut from."
+  },
+  "ar": {
+   "title": "مقاطع الفولاذ",
+   "path": [
+    "التصنيع",
+    "أعمال الفولاذ",
+    "مقاطع الفولاذ"
+   ],
+   "purpose": "المقاطع التي تستخدمها شركتك وأوزانها والقضيب أو اللوح الذي يُقص منه كل مقطع."
   }
  },
  {

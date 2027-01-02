@@ -1668,6 +1668,19 @@
    "css:.o_graph_renderer canvas": "",
    "view:list": "List"
   },
+  "mill-certificates-1": {
+   "new": "New",
+   "search:": "Search...",
+   "column:state": "Status",
+   "row:0": "-"
+  },
+  "mill-certificates-2": {
+   "field:heats": "Heat numbers",
+   "field:lot_ids": "-",
+   "button:action_find_lots": "Find the lots by heat number",
+   "button:action_accept": "Accept",
+   "button:action_refuse": "Refuse"
+  },
   "mobilisation-assets-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
    "css:.o_pivot table tbody tr:nth-child(2) td": "2.00",
@@ -3135,6 +3148,134 @@
   "states-1": {
    "css:.o_searchview_input": "Search...",
    "column:country_id": "Country"
+  },
+  "steel-assemblies-1": {
+   "search:": "Search...",
+   "column:weight": "Weight of one (kg)",
+   "column:release_id": "Fabrication release",
+   "row:0": "-"
+  },
+  "steel-assemblies-2": {
+   "field:release_id": "Fabrication release",
+   "field:quantity": "Pieces",
+   "field:part_ids": "-"
+  },
+  "steel-machine-files-1": {
+   "column:problem": "Why it does not fit",
+   "column:needed": "Needed",
+   "column:taken_on": "Last taken on",
+   "row:0": "-"
+  },
+  "steel-machine-files-2": {
+   "button:action_take": "Download for the machine",
+   "field:length_mm": "Length (mm)"
+  },
+  "steel-parts-lists-1": {
+   "new": "New",
+   "column:progress": "Made (% of weight)",
+   "column:state": "Status",
+   "row:0": "-"
+  },
+  "steel-parts-lists-2": {
+   "field:title": "-",
+   "field:project_id": "Project",
+   "field:replaces_id": "Replaces",
+   "field:source": "File from the drawing office"
+  },
+  "steel-parts-lists-3": {
+   "field:total_weight": "Weight (kg)",
+   "field:assembly_count": "Pieces to deliver",
+   "field:read_by": "Read by",
+   "field:mark_ids": "-"
+  },
+  "steel-parts-lists-4": {
+   "field:misfit_count": "Files that do not fit",
+   "button:action_cutting_plans": "Make cutting plans",
+   "button:action_take_files": "Download machine files",
+   "button:action_new_revision": "New revision"
+  },
+  "steel-piece-register-1": {
+   "search:": "Search...",
+   "column:stage": "Stage",
+   "column:problem": "What is wrong",
+   "row:0": "-"
+  },
+  "steel-piece-register-2": {
+   "button:action_pass": "Quality passed",
+   "button:action_back": "Correct the last step",
+   "button:action_print_labels": "Print the label",
+   "field:step_ids": "-"
+  },
+  "steel-piece-register-3": {
+   "field:problem": "-",
+   "button:action_return": "Back in the workshop"
+  },
+  "steel-prices-1": {
+   "new": "New",
+   "column:profile": "Sections",
+   "column:steel_price": "Steel, for one tonne",
+   "row:0": "-"
+  },
+  "steel-prices-2": {
+   "field:profile": "Sections",
+   "field:steel_price": "Steel, for one tonne",
+   "field:waste_percent": "Waste (%)",
+   "field:hours": "Workshop hours for one tonne",
+   "field:erection_price": "Erection, for one tonne"
+  },
+  "steel-progress-1": {
+   "css:.jakh-steel-model header label:first-of-type select": "Creekside Storage Canopy",
+   "css:.jakh-steel-view canvas": "The steel of the project in 3D. Arrow keys turn it, plus and minus change the distance. The table beside it holds the same facts.",
+   "css:.jakh-steel-tools button:first-child": "Show all",
+   "css:.jakh-steel-legend tbody tr:first-child label": "To make",
+   "css:.jakh-steel-legend tbody button": "2"
+  },
+  "steel-scan-1": {
+   "css:.jakh-workshop-choices button.active": "Load a truck",
+   "css:.jakh-workshop-card select": "Choose, or scan its label TLL/2027/0003 · Creekside Storage Canopy · DXB 41872",
+   "css:.jakh-workshop-scan input": "Scan the label, or type B12/3"
+  },
+  "steel-scan-2": {
+   "css:.jakh-workshop-card .jakh-workshop-choices button.active": "Cut",
+   "css:.jakh-workshop-scan input": "Scan the label, or type B12/3"
+  },
+  "steel-sections-1": {
+   "new": "New",
+   "column:name": "Section",
+   "column:metre_weight": "Weight (kg/m)",
+   "column:product_id": "Stock material",
+   "column:stock_length_mm": "Bar or sheet length (mm)"
+  },
+  "steel-takeoffs-1": {
+   "new": "New",
+   "column:weight": "Weight (kg)",
+   "column:tonne_cost": "For one tonne",
+   "row:0": "-"
+  },
+  "steel-takeoffs-2": {
+   "field:line_id": "BOQ line",
+   "field:source": "File (Excel, CSV or IFC)",
+   "button:action_read_file": "Read the file",
+   "field:allowance_percent": "Connections and small parts (%)",
+   "field:cost": "Direct cost",
+   "button:action_price": "Put the cost into the BOQ line"
+  },
+  "steel-trucks-1": {
+   "new": "New",
+   "column:problem_count": "Missing or damaged",
+   "column:state": "Status",
+   "row:0": "-"
+  },
+  "steel-trucks-2": {
+   "field:planned_on": "Planned for",
+   "field:limit_kg": "The truck may carry (kg)",
+   "button:action_add_ready": "Add pieces that are ready",
+   "button:action_scan": "Scan pieces"
+  },
+  "steel-trucks-3": {
+   "field:arrived_count": "Received",
+   "field:problem_count": "-",
+   "field:line_ids": "-"
   },
   "stock-by-location-1": {
    "column:location_id": "Location",
@@ -5548,6 +5689,19 @@
    "css:.o_graph_renderer canvas": "",
    "view:list": "القائمة"
   },
+  "mill-certificates-1": {
+   "new": "جديد",
+   "search:": "بحث...",
+   "column:state": "الحالة",
+   "row:0": "-"
+  },
+  "mill-certificates-2": {
+   "field:heats": "أرقام الصبات",
+   "field:lot_ids": "-",
+   "button:action_find_lots": "البحث عن الدفعات برقم الصبة",
+   "button:action_accept": "قبول",
+   "button:action_refuse": "رفض"
+  },
   "mobilisation-assets-1": {
    "css:.o_pivot table tbody tr:nth-child(2) th": "Al Qudra School Fit-out",
    "css:.o_pivot table tbody tr:nth-child(2) td": "2.00",
@@ -7015,6 +7169,134 @@
   "states-1": {
    "css:.o_searchview_input": "بحث...",
    "column:country_id": "الدولة"
+  },
+  "steel-assemblies-1": {
+   "search:": "بحث...",
+   "column:weight": "وزن الواحدة (كغ)",
+   "column:release_id": "إذن التصنيع",
+   "row:0": "-"
+  },
+  "steel-assemblies-2": {
+   "field:release_id": "إذن التصنيع",
+   "field:quantity": "القطع",
+   "field:part_ids": "-"
+  },
+  "steel-machine-files-1": {
+   "column:problem": "سبب عدم المطابقة",
+   "column:needed": "المطلوب",
+   "column:taken_on": "تاريخ آخر أخذ",
+   "row:0": "-"
+  },
+  "steel-machine-files-2": {
+   "button:action_take": "تنزيل للآلة",
+   "field:length_mm": "الطول (مم)"
+  },
+  "steel-parts-lists-1": {
+   "new": "جديد",
+   "column:progress": "المصنوع (% من الوزن)",
+   "column:state": "الحالة",
+   "row:0": "-"
+  },
+  "steel-parts-lists-2": {
+   "field:title": "-",
+   "field:project_id": "المشروع",
+   "field:replaces_id": "تحل محل",
+   "field:source": "الملف من مكتب الرسم"
+  },
+  "steel-parts-lists-3": {
+   "field:total_weight": "الوزن (كغ)",
+   "field:assembly_count": "القطع المطلوب تسليمها",
+   "field:read_by": "قرأ الملف",
+   "field:mark_ids": "-"
+  },
+  "steel-parts-lists-4": {
+   "field:misfit_count": "الملفات غير المطابقة",
+   "button:action_cutting_plans": "إنشاء خطط القص",
+   "button:action_take_files": "تنزيل ملفات الآلات",
+   "button:action_new_revision": "مراجعة جديدة"
+  },
+  "steel-piece-register-1": {
+   "search:": "بحث...",
+   "column:stage": "المرحلة",
+   "column:problem": "ما المشكلة",
+   "row:0": "-"
+  },
+  "steel-piece-register-2": {
+   "button:action_pass": "اجتازت الجودة",
+   "button:action_back": "تصحيح الخطوة الأخيرة",
+   "button:action_print_labels": "طباعة الملصق",
+   "field:step_ids": "-"
+  },
+  "steel-piece-register-3": {
+   "field:problem": "-",
+   "button:action_return": "عادت إلى الورشة"
+  },
+  "steel-prices-1": {
+   "new": "جديد",
+   "column:profile": "المقاطع",
+   "column:steel_price": "الفولاذ للطن الواحد",
+   "row:0": "-"
+  },
+  "steel-prices-2": {
+   "field:profile": "المقاطع",
+   "field:steel_price": "الفولاذ للطن الواحد",
+   "field:waste_percent": "الهدر (%)",
+   "field:hours": "ساعات الورشة للطن الواحد",
+   "field:erection_price": "التركيب للطن الواحد"
+  },
+  "steel-progress-1": {
+   "css:.jakh-steel-model header label:first-of-type select": "Creekside Storage Canopy",
+   "css:.jakh-steel-view canvas": "فولاذ المشروع بأبعاد ثلاثية. تدوّره مفاتيح الأسهم، ويغيّر زائد وناقص المسافة. يعرض الجدول المجاور المعلومات نفسها.",
+   "css:.jakh-steel-tools button:first-child": "عرض الكل",
+   "css:.jakh-steel-legend tbody tr:first-child label": "مطلوب صنعها",
+   "css:.jakh-steel-legend tbody button": "2"
+  },
+  "steel-scan-1": {
+   "css:.jakh-workshop-choices button.active": "تحميل شاحنة",
+   "css:.jakh-workshop-card select": "اختر أو امسح ملصقها TLL/2027/0003 · Creekside Storage Canopy · DXB 41872",
+   "css:.jakh-workshop-scan input": "امسح الملصق أو اكتب B12/3"
+  },
+  "steel-scan-2": {
+   "css:.jakh-workshop-card .jakh-workshop-choices button.active": "تم القص",
+   "css:.jakh-workshop-scan input": "امسح الملصق أو اكتب B12/3"
+  },
+  "steel-sections-1": {
+   "new": "جديد",
+   "column:name": "المقطع",
+   "column:metre_weight": "الوزن (كغ/م)",
+   "column:product_id": "مادة المخزون",
+   "column:stock_length_mm": "طول القضيب أو اللوح (مم)"
+  },
+  "steel-takeoffs-1": {
+   "new": "جديد",
+   "column:weight": "الوزن (كغ)",
+   "column:tonne_cost": "تكلفة الطن",
+   "row:0": "-"
+  },
+  "steel-takeoffs-2": {
+   "field:line_id": "بند جدول الكميات",
+   "field:source": "الملف (Excel أو CSV أو IFC)",
+   "button:action_read_file": "قراءة الملف",
+   "field:allowance_percent": "الوصلات والقطع الصغيرة (%)",
+   "field:cost": "التكلفة المباشرة",
+   "button:action_price": "وضع التكلفة في بند جدول الكميات"
+  },
+  "steel-trucks-1": {
+   "new": "جديد",
+   "column:problem_count": "مفقودة أو تالفة",
+   "column:state": "الحالة",
+   "row:0": "-"
+  },
+  "steel-trucks-2": {
+   "field:planned_on": "موعد الشاحنة",
+   "field:limit_kg": "الوزن المسموح للشاحنة (كغ)",
+   "button:action_add_ready": "إضافة القطع الجاهزة",
+   "button:action_scan": "مسح القطع"
+  },
+  "steel-trucks-3": {
+   "field:arrived_count": "مستلمة",
+   "field:problem_count": "-",
+   "field:line_ids": "-"
   },
   "stock-by-location-1": {
    "column:location_id": "الموقع",
