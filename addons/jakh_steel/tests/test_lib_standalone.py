@@ -110,10 +110,20 @@ class TestTables(unittest.TestCase):
         head = 'Assembly;Part;No.;Profile;Length\n'
         for text, reason, row in (('a;b\n1;2\n', 'heading', 0), (head + 'B1;p1;1;IPE300;abc\n', 'number', 2), (head + 'B1;p1;1.5;IPE300;100\n', 'quantity', 2),
                                   (head + 'B1;p1;1;;100\n', 'profile', 2), (head + 'B1;p1;1;IPE300;\n', 'length', 2), (head + 'B1;;1;;\n;p1;1;IPE300;9\nB1;;1;;\n', 'twice', 4),
-                                  (head + 'B1;;1;;\n;;1;IPE300;9\n', 'mark', 3), (head, 'nothing', 0)):
+                                  (head + 'B1;;1;;\n;;1;IPE300;9\n', 'mark', 3), (head, 'nothing', 0),
+                                  (head + 'B1;;0;;\n;p1;1;IPE300;9\n', 'zero', 2), (head + 'B1;;1;;\n;p1;0;IPE300;9\n', 'zero', 3), (head + 'B1;p1;0;IPE300;9\n', 'zero', 2),
+                                  ('Assembly;Part;Qty;Assembly qty;Profile;Length\nB1;p1;1;0;IPE300;9\n', 'zero', 2), ('Mark;Qty;Profile;Length\nB1;0;IPE300;9\n', 'zero', 2),
+                                  ('Part;Qty;Profile;Length\np1;-1;IPE300;9\n', 'quantity', 2)):
             with self.assertRaises(table.Problem) as caught:
                 self.read(text)
             self.assertEqual(caught.exception.args[:2], (reason, row), text)
+
+    def test_an_empty_quantity_counts_as_one_and_is_named(self):
+        head = 'Assembly;Part;No.;Profile;Length\n'
+        for text, blank in ((head + 'B1;;;;\n;p1;;IPE300;9\n;p2;2;IPE300;9\n', [2, 3]), (head + 'B1;;1;;\n;p1;1;IPE300;9\n', []),
+                            ('Mark;Qty;Profile;Length\nB1;;IPE300;9\n', [2]), ('Mark;Profile;Length\nB1;IPE300;9\n', []),
+                            ('Assembly;Part;Qty;Assembly qty;Profile;Length\nB1;p1;1;3;IPE300;9\nB1;p2;1;;IPE300;9\n', [])):
+            self.assertEqual(self.read(text)['B1']['blank'], blank, text)
 
 
 class TestModels(unittest.TestCase):

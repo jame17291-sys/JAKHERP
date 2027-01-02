@@ -151,7 +151,7 @@ class Takeoff(models.Model):
         self.estimate_id._ensure_mutable()
         if not self.source:
             raise UserError(_('Choose the file from the drawing office first.'))
-        found = self.env['jakh.steel.list']._read_source(self.source.content, marks=False)[0]
+        found, _shapes, notes = self.env['jakh.steel.list']._read_source(self.source.content, marks=False)
         Section = self.env['jakh.steel.section']
         book, groups = Section._book(self.company_id), defaultdict(lambda: [0, 0.0])
         for assembly in found.values():
@@ -163,6 +163,9 @@ class Takeoff(models.Model):
         self.write({'row_ids': [Command.clear()] + [
             Command.create({'profile': profile, 'grade': grade, 'length_mm': length, 'width_mm': width, 'quantity': count, 'own_weight': own})
             for (profile, grade, length, width), (count, own) in sorted(groups.items())]})
+        if notes:
+            return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
+                'type': 'warning', 'sticky': True, 'message': '\n'.join(notes), 'next': {'type': 'ir.actions.act_window_close'}}}
         return True
 
     def _resources(self):

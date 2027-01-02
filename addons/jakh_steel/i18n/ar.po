@@ -1899,6 +1899,12 @@ msgid "Row %(row)s: the quantity \"%(value)s\" is not a whole number."
 msgstr "السطر %(row)s: الكمية \"%(value)s\" ليست عدداً صحيحاً."
 
 #. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "Row %(row)s: the quantity of %(value)s is 0. Enter the right quantity, or delete the row."
+msgstr "الصف %(row)s: كمية %(value)s هي 0. أدخل الكمية الصحيحة أو احذف الصف."
+
+#. module: jakh_steel
 #: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_certificate__message_has_sms_error model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_list__message_has_sms_error model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسائل النصية"
@@ -2435,6 +2441,12 @@ msgstr "لا توجد بعد شهادة مصنع مقبولة لهذه الصب�
 #: code:addons/jakh_steel/models/parts_list.py:0
 msgid "These marks are already in another list of this project: %s. Choose the list that this one replaces."
 msgstr "هذه العلامات موجودة بالفعل في قائمة أخرى من هذا المشروع: %s. اختر القائمة التي تحل هذه محلها."
+
+#. module: jakh_steel
+#. odoo-python
+#: code:addons/jakh_steel/models/parts_list.py:0
+msgid "These rows have no quantity, so each counts as one: %s"
+msgstr "هذه الصفوف بلا كمية، لذلك يُحسب كل منها قطعة واحدة: %s"
 
 #. module: jakh_steel
 #: model:ir.model.constraint,message:jakh_steel.constraint_jakh_steel_takeoff_once

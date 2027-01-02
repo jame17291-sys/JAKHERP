@@ -153,6 +153,7 @@ class PartsList(models.Model):
             'mark': _('Row %(row)s has a part but no mark.'),
             'number': _('Row %(row)s: "%(value)s" is not a number.'),
             'quantity': _('Row %(row)s: the quantity "%(value)s" is not a whole number.'),
+            'zero': _('Row %(row)s: the quantity of %(value)s is 0. Enter the right quantity, or delete the row.'),
             'profile': _('Row %(row)s: part %(value)s has no profile.'),
             'length': _('Row %(row)s: part %(value)s has no length.'),
             'twice': _('Row %(row)s: mark %(value)s is in the list twice.'),
@@ -200,6 +201,9 @@ class PartsList(models.Model):
             raise UserError(self._reasons()[reason] % {'row': row, 'value': value}) from None
         except ifc.NotReadable as problem:
             raise UserError(self._reasons().get(problem.args[0], self._reasons()['text'])) from None
+        blank = sorted({place for row in found.values() for place in row.get('blank', ())})
+        if blank:
+            notes.append(_('These rows have no quantity, so each counts as one: %s', ', '.join(map(str, blank[:30])) + (' …' if len(blank) > 30 else '')))
         return found, shapes, notes
 
     def _from_model(self, model, notes, marks=True):

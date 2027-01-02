@@ -30,6 +30,12 @@ class TestPartsList(SteelCase):
         self.refuse(lambda: pieces.with_user(self.head).write({'stage': 'passed'}), AccessError)
         self.refuse(found.with_user(self.head).unlink, UserError)
 
+    def test_a_quantity_is_never_guessed_in_silence(self):
+        with self.assertRaisesRegex(UserError, 'Row 4.*p1 is 0'), self.cr.savepoint():
+            self.read_list(self.project, samples.CSV.replace(';p1;1;', ';p1;0;').encode())
+        found = self.read_list(self.project, samples.CSV.replace(';p1;1;', ';p1;;').encode())
+        self.assertIn('no quantity, so each counts as one: 4', found.notes)
+
     def test_a_model_holds_the_list_and_the_shapes(self):
         found = self.read_list(self.project, samples.model(), 'frame.ifc')
         table = self.read_list(self.project)

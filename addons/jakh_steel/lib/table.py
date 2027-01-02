@@ -102,7 +102,8 @@ def heading_row(rows):
 def read(rows, marks=True):
     """{assembly mark: {quantity, name, phase, parts: [{mark, profile, grade, length, width, quantity, weight, row}]}}
 
-    Quantities of parts are for one assembly. A list without assemblies gives every part an assembly of its own name."""
+    Quantities of parts are for one assembly. A list without assemblies gives every part an assembly of its own name.
+    An empty quantity counts as one, and its row is named in 'blank' so that nobody misses it. A zero is never guessed at."""
     start, columns = heading_row(rows)
     if start is None:
         raise Problem('heading', 0, '')
@@ -119,6 +120,17 @@ def read(rows, marks=True):
             value = int(value)
         return re.sub(r'\s+', ' ', str(value if value is not None else '')).strip()
 
+    def count(row, key, place, mark):
+        """(whole number, [this row when its cell is empty])"""
+        value = number(text(row, key), place) if text(row, key) else None
+        if value is None:
+            return 1, [place] if key in columns else []
+        if value != int(value) or value < 0:
+            raise Problem('quantity', place, text(row, key))
+        if not value:
+            raise Problem('zero', place, mark)
+        return int(value), []
+
     found, current = {}, None
     for place, row in enumerate(rows[start + 1:], start + 2):
         assembly, part, profile = (text(row, key) for key in ('assembly', 'part', 'profile'))
@@ -126,29 +138,29 @@ def read(rows, marks=True):
             if not (assembly or part) and profile and current:
                 raise Problem('mark', place, profile)
             continue
-        quantity = number(cell(row, 'quantity'), place)
-        if quantity != int(quantity) or quantity < 0:
-            raise Problem('quantity', place, text(row, 'quantity'))
-        quantity = int(quantity) or 1
-        several = int(number(cell(row, 'assembly_quantity'), place)) or 1
         if assembly and not part and 'part' in columns and not (profile and number(cell(row, 'length'), place)):
             # The heading of an assembly. Its parts follow.
             if assembly in found:
                 raise Problem('twice', place, assembly)
-            current = found[assembly] = dict(quantity=several if 'assembly_quantity' in columns else quantity, name=text(row, 'name') or profile,
-                                             phase=text(row, 'phase'), parts=[])
+            several, blank = count(row, 'assembly_quantity' if 'assembly_quantity' in columns else 'quantity', place, assembly)
+            current = found[assembly] = dict(quantity=several, name=text(row, 'name') or profile, phase=text(row, 'phase'), parts=[], blank=blank)
             continue
+        quantity, blank = count(row, 'quantity', place, part or assembly)
         if assembly:
             fresh = assembly not in found
-            current = found.setdefault(assembly, dict(quantity=several, name=text(row, 'name'), phase=text(row, 'phase'), parts=[],
-                                                      uncounted='part' in columns and 'assembly_quantity' not in columns))
+            if fresh:
+                several, unsaid = count(row, 'assembly_quantity', place, assembly)
+                blank = sorted({*blank, *unsaid})
+                found[assembly] = dict(quantity=several, name=text(row, 'name'), phase=text(row, 'phase'), parts=[], blank=[],
+                                       uncounted='part' in columns and 'assembly_quantity' not in columns)
+            current = found[assembly]
             if fresh and 'part' not in columns:
                 # A list of single members: the quantity counts members, and each is one part.
                 current['quantity'], quantity = quantity, 1
             elif not fresh and 'part' not in columns:
                 raise Problem('twice', place, assembly)
         elif current is None or 'assembly' not in columns:
-            current = found.setdefault(part, dict(quantity=0, name='', phase=text(row, 'phase'), parts=[]))
+            current = found.setdefault(part, dict(quantity=0, name='', phase=text(row, 'phase'), parts=[], blank=[]))
             if current['parts']:
                 raise Problem('twice', place, part)
             current['quantity'], quantity = quantity, 1
@@ -163,6 +175,7 @@ def read(rows, marks=True):
         if not line['width']:
             line['width'] = sections.plate_sizes(profile)[1]
         current['parts'].append(line)
+        current['blank'] += blank
         if current is not None and not assembly and 'assembly' not in columns:
             current = None
     found = {mark: row for mark, row in found.items() if row['parts'] or row['name']}

@@ -42,6 +42,11 @@ class TestTakeoff(SteelCase):
         self.takeoff.action_price()
         self.assertEqual(len(self.line.resource_ids), count)
 
+    def test_a_row_without_a_quantity_is_named(self):
+        self.takeoff.source = BinaryBytes(samples.CSV.replace(';p1;1;', ';p1;;').encode())
+        self.assertIn(': 4', self.takeoff.action_read_file()['params']['message'])
+        self.assertEqual(len(self.takeoff.row_ids), 3)
+
     def test_a_tender_model_needs_no_marks(self):
         self.takeoff.source = BinaryBytes(samples.model(marks=False))
         self.takeoff.action_read_file()
