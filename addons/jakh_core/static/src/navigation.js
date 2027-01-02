@@ -82,6 +82,15 @@ export const MENU_ICONS = Object.freeze({
     "jakh_portal.menu_client_responses": "inbox",
     "jakh_portal.menu_project_parties": "group",
     "jakh_workflow.menu_project_onboarding": "rocket_launch",
+    "mrp.menu_mrp_root": "factory",
+    "mrp.mrp_planning_menu_root": "view_timeline",
+    "mrp.menu_mrp_bom": "design_services",
+    "jakh_manufacturing.menu_orders": "list_alt",
+    "jakh_manufacturing.menu_workshop": "manufacturing",
+    "jakh_manufacturing.menu_quality": "verified",
+    "jakh_manufacturing.menu_curing_tools": "timer",
+    "jakh_manufacturing.menu_scrap": "recycling",
+    "jakh_manufacturing.menu_cost_section": "payments",
 });
 const PREFIX_ICONS = [
     ["crm.", "handshake"], ["sale.", "sell"], ["project.", "assignment"], ["purchase.", "shopping_cart"],

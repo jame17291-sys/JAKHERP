@@ -107,6 +107,7 @@ class QualityCheck(models.Model):
     pass_rate = fields.Float(string='Accepted (%)', readonly=True, copy=False, aggregator='avg')
     line_ids = fields.One2many('jakh.quality.check.line', 'check_id', string='Questions')
     failed = fields.Boolean(string='An answer is outside the limits', compute='_compute_failed')
+    may_decide = fields.Boolean(string='This person may decide', compute='_compute_may_decide')
     cause = fields.Selection(CAUSES, string='Reason for rejection', tracking=True)
     note = fields.Text(string='What was found')
     evidence_ids = fields.Many2many('ir.attachment', 'jakh_quality_check_file_rel', 'check_id', 'attachment_id', string='Photos and certificates')
@@ -171,8 +172,17 @@ class QualityCheck(models.Model):
     def unlink(self):
         raise UserError(_('Quality checks are kept as evidence.'))
 
+    @api.depends_context('uid')
+    def _compute_may_decide(self):
+        for row in self:
+            row.may_decide = row._is_inspector()
+
+    def _is_inspector(self):
+        return any(self.env.user.has_group('jakh_core.' + name) for name in INSPECTORS)
+
     def _require_inspector(self):
-        require_role(self.env, INSPECTORS)
+        if not self._is_inspector():
+            require_role(self.env, INSPECTORS)
 
     def _set(self, **values):
         super(QualityCheck, self.sudo()).write(values)

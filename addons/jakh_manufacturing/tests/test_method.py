@@ -1,5 +1,7 @@
 """Make to order, make to stock, and one design for one project."""
-from odoo import Command
+from datetime import timedelta
+
+from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import Form, tagged
 from .test_quality import QualityCase
@@ -94,7 +96,9 @@ class TestMethods(QualityCase):
         demand = self.env_manager['jakh.material.request'].create({
             'name': 'Kerbs', 'project_id': self.project.id, 'wbs_id': self.boq.wbs_id.id, 'contract_line_id': self.boq.id,
             'location_id': self.locations[0].id, 'product_id': self.kerb.id, 'quantity': quantity, 'source_location_id': self.stock.id,
-            'consumption_location_id': self.site.id, 'reason': 'Entrance'})
+            'consumption_location_id': self.site.id, 'reason': 'Entrance',
+            # Not today: an order started in the last hour of a day ends on the next one.
+            'required_date': fields.Date.today() + timedelta(days=3)})
         demand.action_submit()
         demand.action_approve()
         return demand

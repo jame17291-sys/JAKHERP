@@ -1,5 +1,374 @@
 [
  {
+  "key": "manufacturing-home",
+  "menu": "mrp.menu_mrp_root",
+  "article": "manufacturing",
+  "person": "production_manager",
+  "related": [
+   "planning-board",
+   "material-plan",
+   "releases",
+   "workshop-screen"
+  ],
+  "purpose": [
+   "The front page of Manufacturing. It shows what the workshop does now, what waits for a decision, and a card for every screen.",
+   "الصفحة الأولى للتصنيع. تعرض ما تقوم به الورشة الآن وما ينتظر قرارًا وبطاقة لكل شاشة."
+  ],
+  "when": [
+   "At the start of the day, to see what runs and what waits for you.",
+   "في بداية اليوم، لمعرفة ما يجري العمل عليه وما ينتظرك."
+  ],
+  "shots": [
+   {
+    "title": [
+     "See the day at a glance",
+     "اطّلع على اليوم بنظرة واحدة"
+    ],
+    "height": 1000,
+    "steps": [
+     [
+      "css:.jakh-shop-figures button",
+      "Each number opens the records behind it.",
+      "كل رقم يفتح السجلات التي يعدّها."
+     ],
+     [
+      "css:.jakh-shop-centres li:first-child",
+      "See what each work centre runs now, what comes next and how full its day is.",
+      "اطّلع على ما يعمل عليه كل مركز الآن وما يليه ومدى امتلاء يومه."
+     ],
+     [
+      "css:.jakh-shop-waiting li:first-child button",
+      "Press a line to open what waits for a decision.",
+      "اضغط سطرًا لفتح ما ينتظر قرارًا."
+     ],
+     [
+      "css:.jakh-shop-panel header .btn-primary",
+      "Press {} to change the plan.",
+      "اضغط {} لتغيير الخطة."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Find your screen",
+     "اعثر على شاشتك"
+    ],
+    "height": 1400,
+    "steps": [
+     [
+      "css:.jakh-area-card .jakh-area-title",
+      "Press the title of a card to open that screen.",
+      "اضغط عنوان البطاقة لفتح شاشتها."
+     ],
+     [
+      "css:.jakh-area-card li button",
+      "Or press one of the names under it.",
+      "أو اضغط أحد الأسماء تحته."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The production manager of the sample company starts on the planning board, looks at the material plan for missing bollard tubes, and then opens the releases that wait for a decision.",
+   "يبدأ مدير الإنتاج في شركة العينة بلوحة التخطيط، ثم ينظر في خطة المواد إلى أنابيب الأعمدة الناقصة، ثم يفتح أذونات التصنيع التي تنتظر قرارًا."
+  ],
+  "after": [
+   "Work that is planned appears on the workshop screen of the operators.",
+   "يظهر العمل المخطط على شاشة الورشة لدى العمال."
+  ],
+  "mistakes": [
+   [
+    [
+     "A card from this guide is missing",
+     "بطاقة من هذا الدليل غير موجودة"
+    ],
+    [
+     "Your designation does not include that screen. Ask an administrator, who can add it.",
+     "وظيفتك لا تشمل تلك الشاشة. اطلبها من مدير النظام فهو من يضيفها."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "planning-board",
+  "menu": "jakh_manufacturing.menu_board",
+  "article": "planning-board",
+  "person": "production_manager",
+  "tasks": [
+   "plan-week"
+  ],
+  "related": [
+   "workshop-capacity",
+   "material-plan",
+   "stoppages",
+   "mrp-orders"
+  ],
+  "purpose": [
+   "Shows which order each work centre works on, day by day, and lets you move the work.",
+   "تعرض الأمر الذي يعمل عليه كل مركز عمل يومًا بيوم، وتتيح لك نقل العمل."
+  ],
+  "when": [
+   "Every week when you plan, and again when a machine stops or an order changes.",
+   "كل أسبوع عند التخطيط، ومرة أخرى عند توقف آلة أو تغيّر أمر."
+  ],
+  "setup": [
+   [
+    "Each work centre needs its working hours. See {menu:mrp.menu_view_resource_search_mrp}.",
+    "يحتاج كل مركز عمل إلى ساعات عمله. انظر {menu:mrp.menu_view_resource_search_mrp}."
+   ],
+   [
+    "The bill of materials of the product needs its operations. See {menu:mrp.menu_mrp_bom_form_action}.",
+    "تحتاج قائمة مواد المنتج إلى عملياتها. انظر {menu:mrp.menu_mrp_bom_form_action}."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Give the waiting orders a time",
+     "امنح الأوامر المنتظرة وقتًا"
+    ],
+    "steps": [
+     [
+      "css:.jakh-plan-waiting",
+      "Orders without a time stand here. The card shows the day each one is needed.",
+      "تظهر هنا الأوامر التي لا وقت لها. وتبيّن البطاقة يوم الحاجة إلى كل أمر."
+     ],
+     [
+      "css:.jakh-plan-waiting header button",
+      "Press {} to plan them all. The order that is needed first goes first.",
+      "اضغط {} لتخطيطها كلها. ويأتي أولًا الأمر المطلوب قبل غيره."
+     ],
+     [
+      "css:.jakh-plan-table tbody tr:first-child",
+      "Each row is a work centre and each column a day. The bar shows how many hours are used.",
+      "كل صف مركز عمل وكل عمود يوم. ويبيّن الشريط عدد الساعات المستخدمة."
+     ],
+     [
+      "css:.jakh-plan-tools input",
+      "Type an order, product or project to find its work.",
+      "اكتب أمرًا أو منتجًا أو مشروعًا للعثور على عمله."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Move one operation",
+     "انقل عملية واحدة"
+    ],
+    "stay": true,
+    "click": [
+     "css:.jakh-plan-table .jakh-plan-job[draggable=true]"
+    ],
+    "steps": [
+     [
+      "css:.jakh-plan-form input[type=date]",
+      "Drag an operation to another day, or press it and choose the day here.",
+      "اسحب عملية إلى يوم آخر، أو اضغط عليها واختر اليوم هنا."
+     ],
+     [
+      "css:.jakh-plan-form select",
+      "Choose another work centre if this one is full or stopped.",
+      "اختر مركز عمل آخر إذا كان هذا ممتلئًا أو متوقفًا."
+     ],
+     [
+      "css:.modal-footer .btn-primary",
+      "Press {}. The later operations of the order move along when they have to.",
+      "اضغط {}. وتتحرك معها العمليات التالية للأمر عند الحاجة."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "A gate needs cutting, welding and painting. When the production manager moves the welding to the next day, the painting moves along, because it cannot start before the welding ends.",
+   "تحتاج البوابة إلى القص واللحام والطلاء. عندما ينقل مدير الإنتاج اللحام إلى اليوم التالي يتحرك الطلاء معه، لأنه لا يبدأ قبل انتهاء اللحام."
+  ],
+  "after": [
+   "The workshop screen shows the work in the new order. Orders that end after the day they are needed are marked as late.",
+   "تعرض شاشة الورشة العمل بالترتيب الجديد. وتُعلَّم الأوامر التي تنتهي بعد يوم الحاجة إليها بأنها متأخرة."
+  ],
+  "mistakes": [
+   [
+    [
+     "The operation cannot be moved",
+     "لا يمكن نقل العملية"
+    ],
+    [
+     "Work that has started stays where it is until the workshop finishes it.",
+     "العمل الذي بدأ يبقى في مكانه حتى تنهيه الورشة."
+    ]
+   ],
+   [
+    [
+     "Operations lost their time",
+     "فقدت عمليات وقتها"
+    ],
+    [
+     "A stoppage took their hours. Press the button in the yellow line to give them a new time.",
+     "أخذ توقفٌ ساعاتها. اضغط الزر في السطر الأصفر لمنحها وقتًا جديدًا."
+    ]
+   ],
+   [
+    [
+     "Nothing can be dragged",
+     "لا يمكن سحب أي شيء"
+    ],
+    [
+     "You may read the plan. Production managers and directors change it.",
+     "يحق لك الاطلاع على الخطة. ويغيّرها مدير الإنتاج والمدير."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Work centre",
+     "مركز العمل"
+    ],
+    [
+     "A machine, a bench or a team with its own working hours.",
+     "آلة أو طاولة عمل أو فريق له ساعات عمله."
+    ]
+   ],
+   [
+    [
+     "Operation",
+     "العملية"
+    ],
+    [
+     "One step of an order, such as cutting or welding.",
+     "خطوة واحدة من الأمر، مثل القص أو اللحام."
+    ]
+   ]
+  ]
+ },
+ {
+  "key": "material-plan",
+  "menu": "jakh_manufacturing.menu_material_plan",
+  "article": "material-plan",
+  "person": "procurement",
+  "tasks": [
+   "order-missing-material"
+  ],
+  "related": [
+   "planning-board",
+   "mrp-boms",
+   "releases"
+  ],
+  "purpose": [
+   "Shows which material will be missing, from which day, and by when you must order it.",
+   "تعرض المواد التي ستنقص، ومن أي يوم، وآخر موعد لطلبها."
+  ],
+  "when": [
+   "After the week is planned, and whenever a delivery is late.",
+   "بعد تخطيط الأسبوع، وكلما تأخر توريد."
+  ],
+  "setup": [
+   [
+    "Each bought product needs a supplier with the days a delivery takes, on the product itself.",
+    "يحتاج كل منتج مشترى إلى مورّد مع أيام التوريد، على المنتج نفسه."
+   ]
+  ],
+  "shots": [
+   {
+    "title": [
+     "Find what is missing",
+     "اعثر على الناقص"
+    ],
+    "steps": [
+     [
+      "column:state",
+      "{} says what is wrong: missing, coming too late, or already asked for.",
+      "تبيّن {} المشكلة: ناقص أو يصل متأخرًا أو مطلوب سابقًا."
+     ],
+     [
+      "column:to_order",
+      "{} is the quantity nobody has ordered yet.",
+      "{} هي الكمية التي لم يطلبها أحد بعد."
+     ],
+     [
+      "column:short_on",
+      "{} is the day the store runs out.",
+      "{} هو يوم نفاد المخزون."
+     ],
+     [
+      "column:order_by",
+      "{} is the last day to order it in time.",
+      "{} هو آخر يوم لطلبه في الوقت المناسب."
+     ],
+     [
+      "row:0",
+      "Press a row to see how it was worked out.",
+      "اضغط سطرًا لترى كيف حُسب."
+     ]
+    ]
+   },
+   {
+    "title": [
+     "Order it",
+     "اطلبه"
+    ],
+    "stay": true,
+    "click": [
+     "row:0"
+    ],
+    "steps": [
+     [
+      "field:line_ids",
+      "Every need and every delivery by date, and what is left after each.",
+      "كل احتياج وكل توريد حسب التاريخ، والمتبقي بعد كل منها."
+     ],
+     [
+      "button:action_buy",
+      "Press {}. A request for quotation opens with the supplier, the quantity and the day filled in.",
+      "اضغط {}. يُفتح طلب عرض سعر وفيه المورّد والكمية واليوم."
+     ]
+    ]
+   }
+  ],
+  "example": [
+   "The bollards of the sample company need 72 galvanised tubes. 30 have arrived and wait for their quality check, so 42 are missing. The supplier needs 6 days, so the order must go out 6 days before the workshop starts.",
+   "تحتاج أعمدة الحماية في شركة العينة إلى 72 أنبوبًا مجلفنًا. وصل 30 وهي بانتظار فحص الجودة، فينقص 42. ويحتاج المورّد إلى 6 أيام، لذلك يجب إرسال الطلب قبل بدء الورشة بستة أيام."
+  ],
+  "after": [
+   "The product leaves the list of missing material once the order is confirmed.",
+   "يخرج المنتج من قائمة المواد الناقصة بعد تأكيد الأمر."
+  ],
+  "mistakes": [
+   [
+    [
+     "The button opens a project document instead",
+     "يفتح الزر مستند مشروع بدلًا من ذلك"
+    ],
+    [
+     "The material is for one project. Ask for it there, so that the budget of the project is checked first.",
+     "المادة مطلوبة لمشروع واحد. اطلبها من هناك لتُراجع ميزانية المشروع أولًا."
+    ]
+   ],
+   [
+    [
+     "A product is not in the list",
+     "منتج غير موجود في القائمة"
+    ],
+    [
+     "Nothing needs it, or its quantity is not kept in the store. Only products with stock are compared.",
+     "لا يحتاجه شيء، أو أن كميته لا تُحفظ في المخزن. تُقارن فقط المنتجات التي لها مخزون."
+    ]
+   ]
+  ],
+  "terms": [
+   [
+    [
+     "Comes too late",
+     "يصل متأخرًا"
+    ],
+    [
+     "Enough is on its way, but it arrives after the day it is needed.",
+     "الكمية الكافية في الطريق، لكنها تصل بعد يوم الحاجة إليها."
+    ]
+   ]
+  ]
+ },
+ {
   "key": "cutting-plans",
   "menu": "jakh_manufacturing.menu_cuttings",
   "article": "workshop-cutting",

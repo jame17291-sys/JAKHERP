@@ -185,14 +185,14 @@
      [
       "field:step_mobilise",
       "The last step turns green when the mobilisation plan is approved and its first tasks are done.",
-      "تصبح الخطوة الأخيرة خضراء عند اعتماد خطة التجهيز وإنجاز مهامها الأولى."
+      "تصبح الخطوة الأخيرة خضراء عند اعتماد خطة التعبئة والحشد وإنجاز مهامها الأولى."
      ]
     ]
    }
   ],
   "example": [
    "Marina Gate Residences came from a won tender and has 5 of 6 steps done. Only mobilisation is open, because its plan waits for approval. The villa renovation in Jumeirah Park was a direct award: only its first step is done, so the BOQ comes next.",
-   "جاء مشروع مارينا غيت من مناقصة فائزة وأُنجزت 5 من 6 خطوات. بقي التجهيز فقط لأن خطته تنتظر الاعتماد. أما تجديد فيلا جميرا بارك فكان ترسية مباشرة: أُنجزت خطوته الأولى فقط، والتالي هو جدول الكميات."
+   "جاء مشروع مارينا غيت من مناقصة فائزة وأُنجزت 5 من 6 خطوات. بقيت التعبئة والحشد فقط لأن خطته تنتظر الاعتماد. أما تجديد فيلا جميرا بارك فكان ترسية مباشرة: أُنجزت خطوته الأولى فقط، والتالي هو جدول الكميات."
   ],
   "after": [
    "When all six steps are done, the site can order, receive and record work. The checklist stays as a record of who was on the team.",

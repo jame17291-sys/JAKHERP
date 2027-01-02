@@ -49,7 +49,7 @@ The few habits that matter for each role, and the screens where the work happens
 |---|---|---|
 | What failed goods and repairs cost, by month and cause. | Site, quality & HSE > Analysis > Cost of poor quality | [Quality check when goods arrive](05-purchasing.md#receiving-quality) |
 | A request to use stock of another project, with its reason and approval. | Stores & inventory > Releases of project stock | [Stock kept for one project](05-purchasing.md#project-stock) |
-| A unit accepted as it is, with the reason of the engineer. | Projects > Workshop > Units accepted as they are | [When a unit fails in the workshop](06-workshop.md#workshop-quality) |
+| A unit accepted as it is, with the reason of the engineer. | Manufacturing > Quality > Units accepted as they are | [When a unit fails in the workshop](06-workshop.md#workshop-quality) |
 | The dashboard: what needs attention today and your own to-do list. | My work > Dashboard | [Workspace, navigation and personal work](01-start.md#workspace) |
 | The documentation library inside the application. | My work > Documentation | [Reading any screen, tab, field or report](01-start.md#reference) |
 | Everything that waits for your decision, in one list. | My work > My approvals | [Approvals, delegation and locked records](01-start.md#approvals) |
@@ -68,10 +68,10 @@ The few habits that matter for each role, and the screens where the work happens
 
 | What you see | Menu | Steps |
 |---|---|---|
-| A production order that was reversed, with the stock and the cost. | Projects > Workshop > Reversed production | [Rework, reversal, scrap and waste](06-workshop.md#fabrication-losses) |
-| Losses that wait for Finance to say who pays. | Projects > Workshop > Repair and reversal losses | [Rework, reversal, scrap and waste](06-workshop.md#fabrication-losses) |
-| Planned and actual cost of each batch. | Projects > Workshop > Fabrication cost check | [Fabrication cost check](06-workshop.md#fabrication-cost) |
-| A cost correction that Finance prepared. | Projects > Workshop > Cost corrections | [Fabrication cost check](06-workshop.md#fabrication-cost) |
+| A production order that was reversed, with the stock and the cost. | Manufacturing > Workshop > Reversed production | [Rework, reversal, scrap and waste](06-workshop.md#fabrication-losses) |
+| Losses that wait for Finance to say who pays. | Manufacturing > Costs > Repair and reversal losses | [Rework, reversal, scrap and waste](06-workshop.md#fabrication-losses) |
+| Planned and actual cost of each batch. | Manufacturing > Costs > Fabrication cost check | [Fabrication cost check](06-workshop.md#fabrication-cost) |
+| A cost correction that Finance prepared. | Manufacturing > Costs > Cost corrections | [Fabrication cost check](06-workshop.md#fabrication-cost) |
 | Budget, cost and forecast of every project. | Reports > Project cost & forecast > Portfolio health | [Projects, WBS and budget control](03-projects.md#projects) |
 | A trial balance made from posted entries. | Finance & accounting > Reporting > Financial statements | [Invoices, bills, journals, payments and reconciliation](09-finance.md#accounting) |
 | Budget, commitment and actual cost by type. | Reports > Project cost & forecast > Budget vs committed vs actual by cost type | [Reports, dashboards, WIP and month-end packs](09-finance.md#reports) |
@@ -154,12 +154,12 @@ The few habits that matter for each role, and the screens where the work happens
 | Measuring tools with their calibration dates. | Site, quality & HSE > Quality control > Measuring tools | [Quality check when goods arrive](05-purchasing.md#receiving-quality) |
 | How much each supplier delivered and how much was rejected. | Site, quality & HSE > Analysis > Quality of suppliers | [Quality check when goods arrive](05-purchasing.md#receiving-quality) |
 | Material that comes back from scrap and dismantled units. | Stores & inventory > Recovered material | [Quality check when goods arrive](05-purchasing.md#receiving-quality) |
-| A lot that received a new number, with the reason. | Projects > Workshop > New lot numbers | [Lot numbers, sharing, recalls and subcontractors](06-workshop.md#fabrication-lots) |
-| A supplier recall and every unit that contains the material. | Projects > Workshop > Supplier recalls | [Lot numbers, sharing, recalls and subcontractors](06-workshop.md#fabrication-lots) |
-| A scrap record with its cause, photos and approval. | Projects > Scrap and waste > Scrap records | [Rework, reversal, scrap and waste](06-workshop.md#fabrication-losses) |
-| Waste that left the workshop. | Projects > Scrap and waste > Waste transfers | [Rework, reversal, scrap and waste](06-workshop.md#fabrication-losses) |
-| All checks of the workshop, open and finished. | Projects > Workshop > Workshop checks | [When a unit fails in the workshop](06-workshop.md#workshop-quality) |
-| How many units pass at the first check. | Projects > Workshop > First-time pass rate | [When a unit fails in the workshop](06-workshop.md#workshop-quality) |
+| A lot that received a new number, with the reason. | Manufacturing > Designs and materials > New lot numbers | [Lot numbers, sharing, recalls and subcontractors](06-workshop.md#fabrication-lots) |
+| A supplier recall and every unit that contains the material. | Manufacturing > Quality > Supplier recalls | [Lot numbers, sharing, recalls and subcontractors](06-workshop.md#fabrication-lots) |
+| A scrap record with its cause, photos and approval. | Manufacturing > Scrap and waste > Scrap records | [Rework, reversal, scrap and waste](06-workshop.md#fabrication-losses) |
+| Waste that left the workshop. | Manufacturing > Scrap and waste > Waste transfers | [Rework, reversal, scrap and waste](06-workshop.md#fabrication-losses) |
+| All checks of the workshop, open and finished. | Manufacturing > Quality > Workshop checks | [When a unit fails in the workshop](06-workshop.md#workshop-quality) |
+| How many units pass at the first check. | Manufacturing > Quality > First-time pass rate | [When a unit fails in the workshop](06-workshop.md#workshop-quality) |
 | Quality and safety actions with their owner and due date. | Site, quality & HSE > All quality & HSE actions | [Document control, site diaries, quality and HSE](07-site.md#quality) |
 | Permits to work. | Site, quality & HSE > Health, safety & environment (HSE) > Permits to work (PTW) | [Document control, site diaries, quality and HSE](07-site.md#quality) |
 | Incidents and near misses. | Site, quality & HSE > Health, safety & environment (HSE) > HSE incidents | [Document control, site diaries, quality and HSE](07-site.md#quality) |
@@ -168,26 +168,30 @@ The few habits that matter for each role, and the screens where the work happens
 ## Production Manager
 
 1. Read the new fabrication requests and create the releases.
-2. Check moulds, tools and capacity before you start a batch.
-3. Follow curing and the strength tests. Record each result.
-4. Create the cutting plan and send it to the workshop.
-5. Explain every stoppage and every failed unit.
+2. Plan the week on the planning board, and order what the material plan shows as missing.
+3. Check moulds and tools before you start a batch.
+4. Follow curing and the strength tests. Record each result.
+5. Create the cutting plan and send it to the workshop.
+6. Explain every stoppage and every failed unit.
 
 | What you see | Menu | Steps |
 |---|---|---|
-| Requests from sales and sites that wait for production. | Projects > Fabrication requests | [Fabrication, from request to site](06-workshop.md#fabrication) |
-| Fabrication releases of every project with their progress. | Projects > Fabrication releases | [Fabrication, from request to site](06-workshop.md#fabrication) |
-| The revisions of each design and which one may be produced. | Projects > Revision history | [Fabrication, from request to site](06-workshop.md#fabrication) |
-| Parts that are made first and then built into the unit. | Projects > Workshop > Sub-assemblies | [Fabrication, from request to site](06-workshop.md#fabrication) |
-| A unit that moved from one project to another. | Projects > Workshop > Shared stock | [Lot numbers, sharing, recalls and subcontractors](06-workshop.md#fabrication-lots) |
-| Why and how long each work centre stopped. | Projects > Workshop > Work centre stoppages | [Workshop capacity and stoppages](06-workshop.md#fabrication-capacity) |
-| Standard designs, with how each product is made. | Projects > Workshop > Standard designs | [Three ways to produce](06-workshop.md#workshop-methods) |
-| A repair, its materials and the new check. | Projects > Workshop > Rework orders | [When a unit fails in the workshop](06-workshop.md#workshop-quality) |
-| Moulds and tools with the uses that are left. | Projects > Workshop > Moulds and tools | [Moulds, tools and their services](06-workshop.md#workshop-tools) |
-| Schedules that the engineer entered. The numbers are examples. | Projects > Workshop > Curing schedules | [Curing and strength tests](06-workshop.md#workshop-curing) |
-| Units that are curing today and what comes next. | Projects > Workshop > Curing | [Curing and strength tests](06-workshop.md#workshop-curing) |
-| Tests that are due, late and finished. | Projects > Workshop > Strength tests | [Curing and strength tests](06-workshop.md#workshop-curing) |
-| Cutting plans and how much material each one uses. | Projects > Workshop > Cutting plans | [Cutting plans](06-workshop.md#workshop-cutting) |
+| The first page: what runs, what waits for somebody, and every section. | Manufacturing | [Manufacturing: the first page and its sections](06-workshop.md#manufacturing) |
+| Orders without a time on top, and the week at each work centre below. | Manufacturing > Planning > Planning board | [Planning board](06-workshop.md#planning-board) |
+| What is missing, what comes too late, and the last day to order it. | Manufacturing > Planning > Material plan | [Material plan: what is missing and when to order it](06-workshop.md#material-plan) |
+| Requests from sales and sites that wait for production. | Manufacturing > Requests and releases > Fabrication requests | [Fabrication, from request to site](06-workshop.md#fabrication) |
+| Fabrication releases of every project with their progress. | Manufacturing > Requests and releases > Fabrication releases | [Fabrication, from request to site](06-workshop.md#fabrication) |
+| The revisions of each design and which one may be produced. | Manufacturing > Requests and releases > Revision history | [Fabrication, from request to site](06-workshop.md#fabrication) |
+| Parts that are made first and then built into the unit. | Manufacturing > Workshop > Sub-assemblies | [Fabrication, from request to site](06-workshop.md#fabrication) |
+| A unit that moved from one project to another. | Manufacturing > Requests and releases > Shared stock | [Lot numbers, sharing, recalls and subcontractors](06-workshop.md#fabrication-lots) |
+| Why and how long each work centre stopped. | Manufacturing > Workshop > Work centre stoppages | [Workshop capacity and stoppages](06-workshop.md#fabrication-capacity) |
+| Standard designs, with how each product is made. | Manufacturing > Designs and materials > Standard designs | [Three ways to produce](06-workshop.md#workshop-methods) |
+| A repair, its materials and the new check. | Manufacturing > Workshop > Rework orders | [When a unit fails in the workshop](06-workshop.md#workshop-quality) |
+| Moulds and tools with the uses that are left. | Manufacturing > Curing and tools > Moulds and tools | [Moulds, tools and their services](06-workshop.md#workshop-tools) |
+| Schedules that the engineer entered. The numbers are examples. | Manufacturing > Curing and tools > Curing schedules | [Curing and strength tests](06-workshop.md#workshop-curing) |
+| Units that are curing today and what comes next. | Manufacturing > Curing and tools > Curing | [Curing and strength tests](06-workshop.md#workshop-curing) |
+| Tests that are due, late and finished. | Manufacturing > Curing and tools > Strength tests | [Curing and strength tests](06-workshop.md#workshop-curing) |
+| Cutting plans and how much material each one uses. | Manufacturing > Designs and materials > Cutting plans | [Cutting plans](06-workshop.md#workshop-cutting) |
 
 <a id="production_operator"></a>
 ## Production Operator
@@ -199,7 +203,7 @@ The few habits that matter for each role, and the screens where the work happens
 
 | What you see | Menu | Steps |
 |---|---|---|
-| The workshop screen on a tablet. | Projects > Workshop > Workshop screen | [Workshop screen and printed labels](06-workshop.md#workshop-screen) |
+| The workshop screen on a tablet. | Manufacturing > Workshop > Workshop screen | [Workshop screen and printed labels](06-workshop.md#workshop-screen) |
 
 <a id="storekeeper"></a>
 ## Storekeeper
@@ -213,7 +217,7 @@ The few habits that matter for each role, and the screens where the work happens
 |---|---|---|
 | The storekeeper sees the same list and knows what may not be used yet. | Stores & inventory > Goods waiting for a check | [Quality check when goods arrive](05-purchasing.md#receiving-quality) |
 | Stock that each project holds, by place. | Stores & inventory > Stock kept for projects | [Stock kept for one project](05-purchasing.md#project-stock) |
-| Units at a subcontractor for galvanising or painting. | Projects > Workshop > Work at subcontractors | [Lot numbers, sharing, recalls and subcontractors](06-workshop.md#fabrication-lots) |
+| Units at a subcontractor for galvanising or painting. | Manufacturing > Requests and releases > Work at subcontractors | [Lot numbers, sharing, recalls and subcontractors](06-workshop.md#fabrication-lots) |
 | Deliveries received on site. | Stores & inventory > Site receipts | [Stores, receipts, issues and material returns](05-purchasing.md#stores) |
 | Material asked for and issued to the work. | Stores & inventory > Site materials & issues | [Stores, receipts, issues and material returns](05-purchasing.md#stores) |
 

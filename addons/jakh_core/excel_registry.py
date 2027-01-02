@@ -24,7 +24,7 @@ GROUPS = {
                        'note': 'boq_intake'},
     'contracts': {'title': ('Contracts and contract BOQ', 'العقود وجداول كميات العقود'),
                   'sheets': ('jakh.project.contract', 'jakh.project.contract.line')},
-    'wbs': {'title': ('WBS and budgets', 'هيكل تجزئة العمل والموازنات'), 'sheets': ('jakh.wbs', 'jakh.wbs.budget.line')},
+    'wbs': {'title': ('WBS and budgets', 'هيكل تجزئة العمل والميزانيات'), 'sheets': ('jakh.wbs', 'jakh.wbs.budget.line')},
     'cost_codes': {'title': ('Cost codes', 'رموز التكلفة'), 'sheets': ('jakh.cost.code',)},
     'locations': {'title': ('Buildings, floors and zones', 'المباني والطوابق والمناطق'), 'sheets': ('jakh.project.location',)},
     'disciplines': {'title': ('Construction disciplines', 'التخصصات الإنشائية'), 'sheets': ('jakh.discipline',)},
@@ -97,7 +97,7 @@ SHEETS = {
             ('sequence', {'label': ('Sequence', 'الترتيب')}),
             ('parent_id', {'match': ('code',), 'within': ('project_id', 'project_id'), 'label': ('Parent code', 'رمز الأب')}),
             ('cost_code_id', {'match': ('code',), 'label': ('Cost code', 'رمز التكلفة')}),
-            ('budget_amount', {'label': ('Budget', 'الموازنة')}),
+            ('budget_amount', {'label': ('Budget', 'الميزانية')}),
         ),
         'editable': [('state', '=', 'draft')],
     },
@@ -160,7 +160,7 @@ SHEETS = {
         'editable': [('request_id.state', '=', 'draft')],
     },
     'jakh.wbs.budget.line': {
-        'title': ('WBS budget lines', 'بنود موازنة هيكل تجزئة العمل'),
+        'title': ('WBS budget lines', 'بنود ميزانية هيكل تجزئة العمل'),
         'parent': 'wbs_id',
         'columns': (
             ('wbs_id', {'match': ('code',), 'key': True, 'label': ('WBS code', 'رمز هيكل تجزئة العمل')}),

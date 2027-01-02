@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Suppliers without a tax registration number (2 January 2027). -->
+  <record id="partner_form_vat_registration" model="ir.ui.view">
+    <field name="name">res.partner.form.jakh.vat.registration</field><field name="model">res.partner</field>
+    <field name="inherit_id" ref="account.view_partner_property_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='property_account_position_id']" position="after">
+        <field name="jakh_not_vat_registered" invisible="country_code not in (False, 'AE')" readonly="parent_id"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="account_move_trn_missing" model="ir.ui.view">
+    <field name="name">account.move.form.jakh.trn.missing</field><field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_move_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="before">
+        <field name="jakh_trn_missing" invisible="1"/>
+        <div class="alert alert-warning mb-0" role="alert" invisible="not jakh_trn_missing">
+          <p class="mb-0">This bill claims VAT back, but the supplier has no tax registration number (TRN). Take the number from their tax invoice and enter it on the supplier. If they are not registered for VAT, tick "Not registered for VAT" on the supplier and take the VAT off this bill.</p>
+        </div>
+      </xpath>
+    </field>
+  </record>
+</odoo>

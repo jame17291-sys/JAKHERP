@@ -145,6 +145,7 @@ body.o_web_client > .o_action_manager > .jakh-dashboard.o_action,
     gap: 16px;
     max-width: 1100px;
     margin: 0 auto;
+    align-items: start; // a card is as tall as what it holds
 }
 .jakh-area-card {
     padding: 16px 18px;

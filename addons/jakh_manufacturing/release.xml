@@ -318,15 +318,15 @@
     <field name="view_mode">list,form,graph,pivot</field>
     <field name="search_view_id" ref="release_search"/>
   </record>
-  <menuitem id="menu_releases" name="Fabrication releases" parent="jakh_core.menu_area_projects"
-            action="releases" sequence="27" groups="jakh_manufacturing.group_viewer"/>
+  <menuitem id="menu_releases" name="Fabrication releases" parent="menu_orders"
+            action="releases" sequence="20" groups="jakh_manufacturing.group_viewer"/>
   <record id="engineering_button" model="ir.ui.view">
     <field name="name">jakh.fabrication.demand.engineering</field>
     <field name="model">jakh.fabrication.demand</field>
     <field name="inherit_id" ref="demand_form"/>
     <field name="arch" type="xml">
       <xpath expr="//sheet" position="before">
-        <header><button name="action_engineering" type="object" string="Open engineering" class="btn-primary"/>
+        <header><button name="action_engineering" type="object" string="Open engineering" class="btn-primary" groups="jakh_core.group_manager,jakh_manufacturing.group_production"/>
           <button name="action_plan_remaining" type="object" string="Plan remaining quantity" groups="jakh_core.group_manager,jakh_manufacturing.group_production" invisible="not batch_ids or remaining &lt;= 0"/></header>
       </xpath>
     </field>

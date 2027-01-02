@@ -86,9 +86,14 @@ class TestExternalInspections(TestMaterialLifecycle, HttpCase):
         self._respond(case, 'conditional', 'Provide the missing test certificate and resubmit.')
         self.assertEqual(case.portal_inspection_response_id.decision, 'conditional')
         self.assertIn('Response recorded', self.url_open('/my/jakh/inspections').text)
+        # Only the button that works is shown (docs/FAULTS.md, no. 26).
+        self.assertFalse(case.portal_inspection_final)
+        self.assertTrue(case.portal_inspection_resubmit)
         with self.assertRaises(UserError):
             case.action_apply_portal_inspection()
         action = case.action_resubmit_portal_inspection()
+        case.invalidate_recordset(['portal_inspection_resubmit'])
+        self.assertFalse(case.portal_inspection_resubmit)
         follow = self.env['jakh.assurance.case'].with_user(self.quality).browse(action['res_id'])
         self.assertEqual(follow.portal_inspection_previous_id, case)
         self.assertFalse(follow.portal_inspection_file_ids)

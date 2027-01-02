@@ -5351,7 +5351,7 @@ msgid ""
 " suppliers quote and invoice; subcontractors apply for payment"
 msgstr ""
 "يتابع الملاك مشاريعهم ويردون على المستخلصات والتغييرات؛ ويجيب الاستشاري عن "
-"الاستفسارات ويراجع التقديمات ويفحص الاستلام والتركيب؛ ويقدم الموردون عروض "
+"طلبات الاستيضاح ويراجع التقديمات ويفحص الاستلام والتركيب؛ ويقدم الموردون عروض "
 "الأسعار والفواتير؛ ويطلب المقاولون من الباطن الدفعات."
 
 #. module: jakh_portal
@@ -6514,7 +6514,7 @@ msgstr "مشترك مع أطراف خارجية"
 #. module: jakh_portal
 #: model:ir.ui.menu,name:jakh_portal.menu_rfis
 msgid "Requests for information (RFI)"
-msgstr "طلبات الاستفسار (RFI)"
+msgstr "طلبات الاستيضاح (RFI)"
 
 #. module: jakh_portal
 #: model:ir.actions.act_window,name:jakh_portal.action_mar
@@ -6757,7 +6757,7 @@ msgstr "إرجاع للتعديل"
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__rfi_id
 msgid "Rfi"
-msgstr "طلب المعلومات"
+msgstr "طلب استيضاح"
 
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__round

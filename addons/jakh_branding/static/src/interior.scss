@@ -78,6 +78,8 @@ body.o_web_client.jakh-sidebar-enabled {
         .o_list_table td.o_data_cell.o_list_many2one,
         .o_list_table td.o_data_cell.o_list_text { min-width: 220px; }
         .o_list_table td.o_data_cell:has(.o-checkbox, .o_field_boolean) { min-width: 90px; }
+        // A unit or a currency is one short word; the room belongs to the figures beside it.
+        .o_list_table td.o_data_cell:is([name="uom_id"], [name="product_uom_id"], [name="currency_id"]) { min-width: 90px; }
         .o_list_table td.o_data_cell.o_list_text,
         .o_list_table td.o_data_cell .o_field_text { white-space: pre-wrap !important; }
         // A total or money amount must never be replaced by an ellipsis.

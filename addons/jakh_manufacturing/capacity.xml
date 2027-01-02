@@ -101,9 +101,8 @@
     <field name="code">action = model.action_open()</field>
     <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_manager'), ref('jakh_core.group_planner'), ref('group_production')])]"/>
   </record>
-  <menuitem id="menu_workshop" name="Workshop" parent="jakh_core.menu_area_projects" sequence="28" groups="group_viewer,mrp.group_mrp_user"/>
-  <menuitem id="menu_parts" name="Sub-assemblies" parent="menu_workshop" action="action_parts" sequence="10" groups="group_viewer"/>
-  <menuitem id="menu_reworks" name="Rework orders" parent="menu_workshop" action="action_reworks" sequence="20" groups="group_viewer"/>
-  <menuitem id="menu_capacity" name="Workshop capacity" parent="menu_workshop" action="action_capacity" sequence="30" groups="jakh_core.group_manager,jakh_core.group_planner,group_production"/>
+  <menuitem id="menu_parts" name="Sub-assemblies" parent="menu_workshop" action="action_parts" sequence="20" groups="group_viewer"/>
+  <menuitem id="menu_reworks" name="Rework orders" parent="menu_workshop" action="action_reworks" sequence="30" groups="group_viewer"/>
+  <menuitem id="menu_capacity" name="Workshop capacity" parent="mrp.mrp_planning_menu_root" action="action_capacity" sequence="30" groups="jakh_core.group_manager,jakh_core.group_planner,group_production"/>
   <menuitem id="menu_stoppages" name="Work centre stoppages" parent="menu_workshop" action="action_stoppages" sequence="40" groups="group_viewer,mrp.group_mrp_user"/>
 </odoo>

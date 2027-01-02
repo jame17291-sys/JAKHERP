@@ -392,9 +392,8 @@
     <field name="res_model">jakh.assistant.job.version</field>
     <field name="view_mode">list,form</field>
     <field name="help" type="html">
-      <p>Each job type's model, effort, system prompt, tools and playbook are kept in git. Each new combination
-        becomes a version here the first time it is needed. New jobs go to the newest version that passed its
-        evaluation cases; a job already running stays on the version it started on.</p>
+      <p>Each version of a job is listed here, with its test result. New jobs use the newest version that passed its
+        test. A job that has started stays on its version. The first version appears when a job runs for the first time.</p>
     </field>
   </record>
   <menuitem id="menu_job_versions" name="Job versions" parent="menu_trust" action="action_job_versions" sequence="5"/>

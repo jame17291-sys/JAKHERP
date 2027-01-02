@@ -41,7 +41,7 @@ async function shoot(page, screen, language) {
             if (screen.search) {
                 await page.locator('.o_searchview_input').fill(screen.search);
                 await page.keyboard.press('Enter');
-                await page.waitForTimeout(500);
+                await page.waitForTimeout(1500);
             }
             const row = page.locator('.o_data_row, .o_kanban_record:not(.o_kanban_ghost)').filter({hasText: screen.open === true ? '' : screen.open}).first();
             await row.locator('td.o_data_cell:not(.o_handle_cell)').first().or(row).first().click();

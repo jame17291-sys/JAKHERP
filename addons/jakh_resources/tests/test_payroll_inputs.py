@@ -10,9 +10,10 @@ from decimal import Decimal
 import json
 
 from odoo import Command
-from odoo.exceptions import RedirectWarning
-from odoo.tests import TransactionCase, tagged
+from odoo.exceptions import AccessError, RedirectWarning
+from odoo.tests import Form, HttpCase, TransactionCase, tagged
 from odoo.tests.common import new_test_user
+from odoo.addons.jakh_core.tests.screen import start_on_screen
 
 from ..models.payroll_inputs import payroll_review
 
@@ -142,6 +143,25 @@ class PayrollCase(TransactionCase):
 
 @tagged('post_install', '-at_install', 'jakh')
 class TestPayrollInputs(PayrollCase):
+    def test_hr_opens_a_payroll_month_on_its_screen_but_never_sets_its_status(self):
+        """The screen sent the Draft status along with a new month, and the program refused it (1 January 2027)."""
+        Payroll = self.env['jakh.payroll'].with_user(self.preparer)
+        with Form(Payroll, view='jakh_resources.payroll_form') as form:
+            form.month = MONTH
+            form.journal_id = self.journal
+            form.expense_account_id, form.payable_account_id, form.deduction_account_id = self.accounts
+        payroll = form.record
+        self.assertEqual((payroll.state, payroll.company_id), ('draft', self.company))
+        values = {'month': date(YEAR, 12, 1), 'journal_id': self.journal.id, **dict(zip(
+            ('expense_account_id', 'payable_account_id', 'deduction_account_id'), (account.id for account in self.accounts)))}
+        for refused in (lambda: payroll.write({'state': 'approved'}),
+                        lambda: Payroll.create({**values, 'state': 'approved'}),
+                        lambda: Payroll.with_context(default_state='approved').create(values),
+                        lambda: Payroll.with_context(default_approved_by_id=self.preparer.id).create(values)):
+            with self.assertRaises(AccessError):
+                refused()
+        self.assertEqual(payroll.state, 'draft')
+
     def test_common_cases_prepare_approve_and_post(self):
         """Unpaid leave, Hajj leave, a half day of half-pay sick leave, a consented paid traffic fine and a toll."""
         unpaid = self.employee('Unpaid')
@@ -257,3 +277,12 @@ class TestPayrollInputs(PayrollCase):
         pays = {line.employee: line.pay for line in self.review().pays}
         self.assertEqual([item.applied for item in pays[worker].deductions], [Decimal('3600.00'), Decimal('0.00')])
         self.assertEqual(pays[driver].deducted, Decimal('1200.00'))
+
+
+@tagged('post_install', '-at_install', 'jakh')
+class TestPayrollScreen(PayrollCase, HttpCase):
+    def test_hr_starts_a_month_in_the_browser(self):
+        payroll = start_on_screen(self, self.preparer, 'jakh_resources.payroll_action', [
+            ('journal_id', self.journal.name), ('expense_account_id', self.accounts[0].name),
+            ('payable_account_id', self.accounts[1].name), ('deduction_account_id', self.accounts[2].name)], month=str(MONTH))
+        self.assertEqual((payroll.state, payroll.month, payroll.company_id), ('draft', MONTH, self.company))

@@ -53,6 +53,7 @@
         <div><h1 t-out="this.area.name"/><p class="jakh-area-intro">Choose what you need to do next.</p></div>
       </header>
       <p t-if="!this.area or !this.sections.length" class="text-muted">Nothing in this area is open to you yet. Your administrator decides what each job title sees.</p>
+      <t t-if="this.overview and this.sections.length" t-component="this.overview"/>
       <div class="jakh-reorder-bar"><div class="visually-hidden" role="status" aria-live="polite" t-out="this.ordering.state.announcement"/><button t-if="this.ordering.custom" type="button" class="btn btn-light btn-sm" title="Put the boxes back in their standard order." t-on-click="() => this.ordering.reset()">Reset layout</button></div>
       <div t-att-class="'jakh-area-grid jakh-reorder-group' + (this.ordering.state.dragging ? ' jakh-reorder-active' : '')">
         <section t-foreach="this.sections" t-as="entry" t-key="entry.section.id" t-att-data-reorder-key="entry.key"

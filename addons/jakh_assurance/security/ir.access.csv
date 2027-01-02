@@ -2,6 +2,7 @@ id,name,model_id,group_id/id,operation,domain
 case_reader,Assurance readers,jakh.assurance.case,base.group_user,r,
 case_quality,Quality action editors,jakh.assurance.case,jakh_core.group_quality,cru,
 case_technical,Technical action editors,jakh.assurance.case,jakh_core.group_technical,cru,
+case_project_manager,Project managers record quality and safety records,jakh.assurance.case,jakh_core.group_project_manager,cru,
 case_manager,Assurance manager,jakh.assurance.case,jakh_core.group_manager,crud,
 case_company,Assurance company scope,jakh.assurance.case,,crud,"[('company_id', 'in', company_ids)]"
 case_project,Assurance project visibility,jakh.assurance.case,,crud,"[('project_id', 'access', 'read')]"

@@ -72,7 +72,7 @@
     <field name="context">{'search_default_out': 1}</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nothing is at a subcontractor</p><p>Open a batch and choose Send to a subcontractor.</p></field>
   </record>
-  <menuitem id="menu_custodies" name="Work at subcontractors" parent="menu_workshop" action="action_custodies" sequence="29" groups="group_viewer"/>
+  <menuitem id="menu_custodies" name="Work at subcontractors" parent="menu_orders" action="action_custodies" sequence="40" groups="group_viewer"/>
 
   <record id="scrap_form_custody" model="ir.ui.view">
     <field name="name">jakh.fabrication.scrap.form.custody</field>

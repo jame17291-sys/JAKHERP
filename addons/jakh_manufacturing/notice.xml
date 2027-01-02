@@ -116,7 +116,7 @@
     <field name="search_view_id" ref="notice_search"/>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No supplier recalled a lot</p><p>Enter the supplier's notice and its lots. Every unit made from them is found and held.</p></field>
   </record>
-  <menuitem id="menu_notices" name="Supplier recalls" parent="menu_workshop" action="action_notices" sequence="28" groups="group_viewer"/>
+  <menuitem id="menu_notices" name="Supplier recalls" parent="menu_quality" action="action_notices" sequence="30" groups="group_viewer"/>
 
   <record id="release_form_notice" model="ir.ui.view">
     <field name="name">jakh.fabrication.release.form.notice</field>

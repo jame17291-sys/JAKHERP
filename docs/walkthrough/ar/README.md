@@ -46,7 +46,7 @@
 - [نظرة المشروع وتفسير التوقعات ومسار الفوترة](03-projects.md#project-overview)
 - [الجداول الزمنية والتقدم والقيمة المكتسبة](03-projects.md#schedule)
 - [توقعات التكلفة والحدود والاستثناءات](03-projects.md#forecast)
-- [إعداد المشروع والتجهيز والإخلاء](03-projects.md#mobilisation)
+- [إعداد المشروع والتعبئة والحشد والإخلاء](03-projects.md#mobilisation)
 - [سياسات المالية للأعمال تحت التنفيذ ومسودات التعديل](03-projects.md#wip-adjustments)
 
 ## 4. [العقود والتغييرات والمراسلات](04-contracts.md)
@@ -64,12 +64,16 @@
 - [المخزون المحفوظ لمشروع واحد](05-purchasing.md#project-stock)
 - [الشحن والتكلفة الإضافية وتوزيع المصاريف](05-purchasing.md#landed)
 - [خدمات المقاولين والمستخلصات والتصحيحات](05-purchasing.md#subcontracts)
-- [أساس موازنة المواد وتتبع الأرقام التسلسلية والتركيب](05-purchasing.md#material-traceability)
+- [أساس ميزانية المواد وتتبع الأرقام التسلسلية والتركيب](05-purchasing.md#material-traceability)
 
 ## 6. [التصنيع والورشة](06-workshop.md)
 
+- [التصنيع: الصفحة الأولى وأقسامها](06-workshop.md#manufacturing)
 - [ثلاث طرق للتصنيع](06-workshop.md#workshop-methods)
 - [التصنيع من الطلب حتى الموقع](06-workshop.md#fabrication)
+- [لوحة التخطيط](06-workshop.md#planning-board)
+- [خطة المواد: ما الناقص ومتى يُطلب](06-workshop.md#material-plan)
+- [طاقة الورشة والتوقفات](06-workshop.md#fabrication-capacity)
 - [شاشة الورشة والملصقات المطبوعة](06-workshop.md#workshop-screen)
 - [خطط القص](06-workshop.md#workshop-cutting)
 - [القوالب والأدوات وصيانتها](06-workshop.md#workshop-tools)
@@ -78,7 +82,6 @@
 - [أرقام الدفعات والمشاركة والاستدعاء ومقاولو الباطن](06-workshop.md#fabrication-lots)
 - [إعادة العمل والعكس والإتلاف والمخلفات](06-workshop.md#fabrication-losses)
 - [فحص تكلفة التصنيع](06-workshop.md#fabrication-cost)
-- [طاقة الورشة والتوقفات](06-workshop.md#fabrication-capacity)
 
 ## 7. [الموقع والجودة والمعدات](07-site.md)
 

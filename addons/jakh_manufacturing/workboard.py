@@ -13,6 +13,23 @@ from .access import PRODUCTION
 
 M = 'jakh_manufacturing.'
 RELEASE, OPEN = 'jakh.fabrication.release', [('state', 'in', ('work', 'released')), ('accepted_by', '=', False)]
+# What each desk decides or does next. Its own dashboard and the first page of Manufacturing both use it.
+DESKS = {
+    'quality': ('components', 'to_inspect', 'receiving', 'to_rework', 'operation_checks', 'tests', 'curing_failed', 'notices', 'recalled'),
+    'stores': ('scrap', 'away', 'waste', 'notices'),
+    'finance': ('scrap', 'reversal', 'loss', 'costs'),
+    'audit': ('costs', 'notices'),
+    'projects': ('review', 'change', 'designs', 'concessions', 'rework', 'sharing', 'site', 'late'),
+    'procurement': ('notices', 'away'),
+    'engineer': ('designs', 'concessions', 'curing_failed'),
+    'planner': ('unreleased', 'late'),
+    'operator': ('operation_checks', 'tools'),
+}
+DESK_OF_GROUP = {
+    'jakh_core.group_quality': 'quality', 'jakh_core.group_storekeeper': 'stores', 'jakh_core.group_finance': 'finance', 'jakh_core.group_auditor': 'audit',
+    'jakh_core.group_project_manager': 'projects', 'jakh_core.group_procurement': 'procurement', 'jakh_core.group_technical': 'engineer',
+    'jakh_core.group_planner': 'planner', 'mrp.group_mrp_user': 'operator',
+}
 
 
 class Dashboard(models.AbstractModel):
@@ -25,6 +42,12 @@ class Dashboard(models.AbstractModel):
             return [[] for _check in checks]
         batches = self.env[RELEASE].search(OPEN + self._jakh_scope()).sudo()
         return [batches.filtered(check).ids for check in checks]
+
+    @api.model
+    def _released_demands(self):
+        """Requests that a fabrication release already covers."""
+        releases = self.env[RELEASE].sudo().search(self._jakh_scope())
+        return (releases.demand_id | releases.extra_demand_ids).ids
 
     @api.model
     def _fabrication_rows(self, *keys):
@@ -40,6 +63,7 @@ class Dashboard(models.AbstractModel):
             found = dict(zip(wanted, self._fabrication_batches(*(ids[key] for key in wanted)), strict=True))
         batch = M + 'releases'
         labels = {
+            'unreleased': _('Fabrication requests without a release'),
             'making': _('Batches in production'),
             'review': _('Fabrication batches to approve'),
             'change': _('Engineering changes to approve'),
@@ -71,6 +95,7 @@ class Dashboard(models.AbstractModel):
             'operation_checks': _('Workshop checks waiting'),
         }
         rows = {
+            'unreleased': ('jakh.fabrication.demand', [('id', 'not in', self._released_demands() if 'unreleased' in keys else [])], M + 'action_demands'),
             'making': (RELEASE, [('state', '=', 'work')], batch),
             'review': (RELEASE, [('state', '=', 'review')], batch),
             'change': (RELEASE, [('state', '=', 'change')], batch),
@@ -116,28 +141,27 @@ class Dashboard(models.AbstractModel):
 
     @api.model
     def _jakh_role_centre_quality_docs(self, period):
-        return self._with_fabrication(super()._jakh_role_centre_quality_docs(period), 'components', 'to_inspect', 'receiving', 'to_rework',
-                                      'operation_checks', 'tests', 'curing_failed', 'notices', 'recalled')
+        return self._with_fabrication(super()._jakh_role_centre_quality_docs(period), *DESKS['quality'])
 
     @api.model
     def _jakh_role_centre_stores(self, period):
-        return self._with_fabrication(super()._jakh_role_centre_stores(period), 'scrap', 'away', 'waste', 'notices')
+        return self._with_fabrication(super()._jakh_role_centre_stores(period), *DESKS['stores'])
 
     @api.model
     def _jakh_role_centre_accounting(self, period):
-        return self._with_fabrication(super()._jakh_role_centre_accounting(period), 'scrap', 'reversal', 'loss', 'costs')
+        return self._with_fabrication(super()._jakh_role_centre_accounting(period), *DESKS['finance'])
 
     @api.model
     def _jakh_role_centre_finance_exec(self, period):
-        return self._with_fabrication(super()._jakh_role_centre_finance_exec(period), 'scrap', 'reversal', 'loss', 'costs')
+        return self._with_fabrication(super()._jakh_role_centre_finance_exec(period), *DESKS['finance'])
 
     @api.model
     def _jakh_role_centre_audit(self, period):
-        return self._with_fabrication(super()._jakh_role_centre_audit(period), 'costs', 'notices')
+        return self._with_fabrication(super()._jakh_role_centre_audit(period), *DESKS['audit'])
 
     @api.model
     def _jakh_role_centre_projects(self, period):
-        return self._with_fabrication(super()._jakh_role_centre_projects(period), 'review', 'change', 'designs', 'concessions', 'rework', 'sharing', 'site', 'late')
+        return self._with_fabrication(super()._jakh_role_centre_projects(period), *DESKS['projects'])
 
     @api.model
     def _jakh_role_centre_leadership(self, period):
@@ -145,11 +169,11 @@ class Dashboard(models.AbstractModel):
 
     @api.model
     def _jakh_role_centre_procurement(self, period):
-        return self._with_fabrication(super()._jakh_role_centre_procurement(period), 'notices', 'away')
+        return self._with_fabrication(super()._jakh_role_centre_procurement(period), *DESKS['procurement'])
 
     @api.model
     def _jakh_role_centre_site(self, period):
-        engineer = ('designs', 'concessions', 'curing_failed') if self.env.user.has_group('jakh_core.group_technical') else ()
+        engineer = DESKS['engineer'] if self.env.user.has_group('jakh_core.group_technical') else ()
         return self._with_fabrication(super()._jakh_role_centre_site(period), *engineer, 'site')
 
     @api.model
@@ -192,6 +216,7 @@ class Dashboard(models.AbstractModel):
             'kpis': [kpi for kpi in kpis if kpi], 'gauges': gauges, 'chart': chart,
             'reminders': self._jakh_reminders(self._fabrication_rows(*keys), scope),
             'reports': self._jakh_reports([
+                (_('Planning board'), M + 'action_board'), (_('Material plan'), M + 'action_material_plan'),
                 (_('Fabrication releases'), M + 'releases'), (_('Workshop capacity'), M + 'action_capacity'),
                 (_('Sub-assemblies'), M + 'action_parts'), (_('Rework orders'), M + 'action_reworks'),
                 (_('Scrap records'), M + 'action_scraps'), (_('Work centre stoppages'), M + 'action_stoppages')] if manager else [
@@ -230,6 +255,8 @@ class Documentation(models.AbstractModel):
 
     def _topic(self, model, menu, menus):
         for row in guide():
-            if model in row['models']:
+            if model in row['models'] or menu.get('xmlid') in row.get('menus', ()):
                 return row['key']
-        return super()._topic(model, menu, menus)
+        topic = super()._topic(model, menu, menus)
+        area = menus.get(menu.get('app_id'), menu).get('xmlid')
+        return 'manufacturing' if topic == 'reference' and area == 'mrp.menu_mrp_root' else topic

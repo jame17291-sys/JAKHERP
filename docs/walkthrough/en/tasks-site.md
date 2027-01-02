@@ -38,7 +38,7 @@ Menu: **Site, quality & HSE > Site diaries**
 ## Ask for an inspection of the work
 
 When: Before work is covered or the next trade starts.  
-For: Site Engineer, Quality & HSE Officer  
+For: Site Engineer, Quality & HSE Officer, Project Manager  
 Menu: **Site, quality & HSE > Quality control > Work inspection requests (WIR)**
 
 1. Make a new request and write in **Name** what is ready and where.
@@ -60,7 +60,7 @@ Menu: **Site, quality & HSE > Quality control > Work inspection requests (WIR)**
 ## Report work that does not meet the specification
 
 When: When finished work is wrong and must be corrected or accepted.  
-For: Quality & HSE Officer, Site Engineer  
+For: Quality & HSE Officer, Site Engineer, Project Manager  
 Menu: **Site, quality & HSE > Quality control > Non-conformance reports (NCR)**
 
 1. Make a new report and write in **Name** what is wrong and where.
@@ -78,7 +78,7 @@ Menu: **Site, quality & HSE > Quality control > Non-conformance reports (NCR)**
 ## Report an accident or near miss
 
 When: At once, after the injured person has been helped and the area is safe.  
-For: Quality & HSE Officer, Site Engineer  
+For: Quality & HSE Officer, Site Engineer, Project Manager  
 Menu: **Site, quality & HSE > Health, safety & environment (HSE) > HSE incidents**
 
 1. Make a new report. Write in **Name** what happened, without the name of the injured person.
@@ -100,7 +100,7 @@ Menu: **Site, quality & HSE > Health, safety & environment (HSE) > HSE incidents
 ## Get a permit to work
 
 When: Before hot work, lifting, digging, work at height or in a closed space.  
-For: Quality & HSE Officer, Site Engineer  
+For: Quality & HSE Officer, Site Engineer, Project Manager  
 Menu: **Site, quality & HSE > Health, safety & environment (HSE) > Permits to work (PTW)**
 
 1. Make a new permit and write in **Name** the work and the place.
@@ -117,7 +117,7 @@ Menu: **Site, quality & HSE > Health, safety & environment (HSE) > Permits to wo
 ## Record a snag and close it
 
 When: When you walk through finished rooms before handover.  
-For: Site Engineer, Quality & HSE Officer  
+For: Site Engineer, Quality & HSE Officer, Project Manager  
 Menu: **Site, quality & HSE > Quality control > Snags & defects**
 
 1. Make a new snag and write what is wrong in a few words.

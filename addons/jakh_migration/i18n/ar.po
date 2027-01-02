@@ -286,7 +286,7 @@ msgstr "يستورد مدير الإنشاءات بيانات التطبيق إ�
 #. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Budget"
-msgstr "الموازنة"
+msgstr "الميزانية"
 
 #. module: jakh_migration
 #: model_terms:ir.ui.view,arch_db:jakh_migration.implementation_import_list
@@ -459,7 +459,7 @@ msgid ""
 "receivables, payables and ledger balances are not imported."
 msgstr ""
 "ورقة لكل مجموعة بيانات: المستخدمون والشركاء ورموز التكلفة والمنتجات "
-"والمشاريع وهيكل تجزئة العمل والموازنات وجدول كميات العقد والموظفون والمعدات "
+"والمشاريع وهيكل تجزئة العمل والميزانيات وجدول كميات العقد والموظفون والمعدات "
 "والمخزون الافتتاحي. الرموز هي المفاتيح: استيراد الرمز نفسه مرة أخرى يحدّث "
 "السجل. لا تُستورد الأرصدة الافتتاحية للذمم ودفتر الأستاذ."
 
@@ -487,7 +487,7 @@ msgid ""
 "budgets, contract BOQ, employees, equipment, opening stock."
 msgstr ""
 "ترتيب الاستيراد: المستخدمون، الشركاء، رموز التكلفة، المنتجات، المشاريع، هيكل"
-" تجزئة العمل والموازنات، جدول كميات العقد، الموظفون، المعدات، المخزون "
+" تجزئة العمل والميزانيات، جدول كميات العقد، الموظفون، المعدات، المخزون "
 "الافتتاحي."
 
 #. module: jakh_migration
@@ -629,7 +629,7 @@ msgstr "لا يحتوي الملف على صفوف للاستيراد."
 #. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "This WBS is released; change its budget with a budget revision."
-msgstr "هذا البند في هيكل تجزئة العمل معتمد؛ عدّل موازنته بمراجعة موازنة."
+msgstr "هذا البند في هيكل تجزئة العمل معتمد؛ عدّل ميزانيته بمراجعة ميزانية."
 
 #. module: jakh_migration
 #. odoo-python
@@ -724,8 +724,8 @@ msgid ""
 "WBS & budgets: a released WBS keeps its budget; change it later with a "
 "budget revision. Release = yes releases a draft WBS."
 msgstr ""
-"هيكل تجزئة العمل والموازنات: يحتفظ البند المعتمد بموازنته؛ عدّلها لاحقًا "
-"بمراجعة موازنة. Release = yes يعتمد البند المسودة."
+"هيكل تجزئة العمل والميزانيات: يحتفظ البند المعتمد بميزانيته؛ عدّلها لاحقًا "
+"بمراجعة ميزانية. Release = yes يعتمد البند المسودة."
 
 #. module: jakh_migration
 #: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__all
@@ -894,13 +894,13 @@ msgid ""
 "Users, partners, products, projects, budgets, people, equipment and counted "
 "opening stock. Choose one dataset or the complete setup workbook."
 msgstr ""
-"المستخدمون والشركاء والمنتجات والمشاريع والموازنات والموظفون والمعدات وكميات"
+"المستخدمون والشركاء والمنتجات والمشاريع والميزانيات والموظفون والمعدات وكميات"
 " جرد المخزون الافتتاحي. اختر مجموعة بيانات واحدة أو ملف التأسيس الكامل."
 
 #. module: jakh_migration
 #: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__wbs
 msgid "WBS & budgets"
-msgstr "هيكل تجزئة العمل والموازنات"
+msgstr "هيكل تجزئة العمل والميزانيات"
 
 #. module: jakh_migration
 #. odoo-python

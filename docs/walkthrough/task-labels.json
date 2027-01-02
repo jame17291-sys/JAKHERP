@@ -332,6 +332,15 @@
     "field:severity": "درجة الخطورة",
     "field:wbs_id": "هيكل تجزئة العمل"
    },
+   "order-missing-material-1": {
+    "column:order_by": "الطلب قبل",
+    "column:to_order": "المتبقي للطلب",
+    "css:.o_data_row td[name=product_id]": "[WS-BTUBE] Galvanised bollard tube 114 mm, 1.2 m"
+   },
+   "order-missing-material-2": {
+    "button:action_buy": "طلب سعر من مورد",
+    "field:line_ids": "التاريخ النوع المستند المشروع وارد أو صادر المتبقي بعدها ١ يناير بانتظار فحص الجودة 30.00 30.00 ٤ يناير لأمر تصنيع JSD/MO/00019 -12.00 18.00 فتح ٤ يناير لأمر تصنيع JSD/MO/00022 -16.00 2.00 فتح ٧ يناير لأمر تصنيع JSD/MO/00025 -24.00 -22.00 فتح ٩ يناير لأمر تصنيع JSD/MO/00027 -20.00 -42.00 فتح"
+   },
    "pay-supplier-1": {
     "button:action_register_payment": "الدفع",
     "field:invoice_date_due": "تاريخ الاستحقاق"
@@ -350,6 +359,16 @@
     "field:permit_end": "نهاية التصريح",
     "field:permit_start": "بداية التصريح",
     "field:project_id": "المشروع"
+   },
+   "plan-week-1": {
+    "css:.jakh-plan-table tbody tr:first-child": "Casting bed لم تبق ساعات اليوم مغلق مغلق 8 من 8 ساعة Cast the kerbs [WP-KERB] Precast kerb 900 mm JSD/MO/00018 متأخر: مطلوب في 28 ديسمبر Cast the panel [WP-PANEL] Precast boundary wall panel 3.0 × 2.0 m JSD/MO/00002 · WP-A Cast the bollards [WP-BOLLARD] Precast bollard 1.0 m JSD/MO/00019 Cast the kerbs [WP-KERB] Precast kerb 900 mm JSD/MO/00021 Cast the bollards [WP-BOLLARD] Precast bollard 1.0 m JSD/MO/00022 5.7 من 8 ساعة Cast the bollards يستمر حتى الثلاثاء 5 يناير, 10:42 Cast the kerbs [WP-KERB] Precast kerb 900 mm JSD/MO/00024 0 من 8 ساعة 6 من 8 ساعة Cast the bollards [WP-BOLLARD] Precast bollard 1.0 m JSD/MO/00025",
+    "css:.jakh-plan-waiting": "أوامر بلا موعد 5 منحها جميعًا أول وقت متاح [WP-BOLLARD] Precast bollard 1.0 m JSD/MO/00027 العمليات: 2 · الساعات: 8.3 مطلوب 13 يناير [WP-KERB] Precast kerb 900 mm JSD/MO/00028 العمليات: 1 · الساعات: 4 مطلوب 13 يناير [WP-COPING] Precast wall coping 1.0 m JSD/MO/00011 · Silver Palm Boundary Walls and Gates العمليات: 1 · الساعات: 0.3 [WP-FRAME] Steel gate frame for project JSD/MO/00013 · Silver Palm Boundary Walls and Gates العمليات: 2 · الساعات: 6.3 [WP-POST] Welded gate post with hinges JSD/MO/00014 · Silver Palm Boundary Walls and Gates العمليات: 1 · الساعات: 1.7",
+    "css:.jakh-plan-waiting header button": "منحها جميعًا أول وقت متاح"
+   },
+   "plan-week-2": {
+    "css:.jakh-plan-form input[type=date]": "",
+    "css:.jakh-plan-form select": "Casting bed",
+    "css:.modal-footer .btn-primary": "نقل"
    },
    "quotation-1": {
     "add:order_line": "إضافة بند",
@@ -622,12 +641,12 @@
    },
    "workshop-work-1": {
     "css:.jakh-workshop-centre select": "Casting bed Finishing and crane Saw Welding bay",
-    "css:.jakh-workshop-row": "Cast the panel جاهز [WP-PANEL] Precast boundary wall panel 3.0 × 2.0 m · 2 الوحدات JSD/MO/00002 · Silver Palm Boundary Walls and Gates"
+    "css:.jakh-workshop-row": "Cast the kerbs جاهز [WP-KERB] Precast kerb 900 mm · 4 الوحدات JSD/MO/00018 · Silver Palm Boundary Walls and Gates · 4 يناير, 08:00"
    },
    "workshop-work-2": {
     "css:.jakh-workshop-buttons .btn-primary": "إنهاء",
     "css:.jakh-workshop-buttons .btn-success, .jakh-workshop-buttons .btn-warning": "ابدأ",
-    "css:.jakh-workshop-tool select": "لا يوجد [M-01] Wall panel steel mould 3.0 × 2.0 m · يحمل وحدة قيد المعالجة [M-03] Wall panel steel mould 3.0 × 2.0 m, second"
+    "css:.jakh-workshop-tool select": "لا يوجد [M-02] Kerb battery mould, 10 units · الصيانة مستحقة"
    }
   },
   "menus": {
@@ -735,18 +754,18 @@
     "الفواتير"
    ],
    "cure-unit": [
-    "المشاريع",
-    "الورشة",
+    "التصنيع",
+    "المعالجة والأدوات",
     "المعالجة"
    ],
    "cutting-plan": [
-    "المشاريع",
-    "الورشة",
+    "التصنيع",
+    "التصاميم والمواد",
     "خطط القص"
    ],
    "failed-unit": [
-    "المشاريع",
-    "الورشة",
+    "التصنيع",
+    "الجودة",
     "الوحدات المقبولة كما هي"
    ],
    "final-settlement": [
@@ -784,12 +803,13 @@
     "حوادث الصحة والسلامة والبيئة"
    ],
    "inspect-batch": [
-    "المشاريع",
-    "الورشة",
+    "التصنيع",
+    "الجودة",
     "فحوص الورشة"
    ],
    "install-unit": [
-    "المشاريع",
+    "التصنيع",
+    "الطلبات وأذونات التصنيع",
     "أذونات التصنيع"
    ],
    "invoice-certificate": [
@@ -832,6 +852,11 @@
     "ضبط الجودة",
     "تقارير عدم المطابقة (NCR)"
    ],
+   "order-missing-material": [
+    "التصنيع",
+    "التخطيط",
+    "خطة المواد"
+   ],
    "pay-supplier": [
     "المالية والمحاسبة",
     "الموردين",
@@ -841,6 +866,11 @@
     "الموقع والجودة والسلامة",
     "الصحة والسلامة والبيئة (HSE)",
     "تصاريح العمل (PTW)"
+   ],
+   "plan-week": [
+    "التصنيع",
+    "التخطيط",
+    "لوحة التخطيط"
    ],
    "quotation": [
     "المبيعات والمناقصات",
@@ -866,7 +896,8 @@
     "البضاعة المرفوضة"
    ],
    "release-batch": [
-    "المشاريع",
+    "التصنيع",
+    "الطلبات وأذونات التصنيع",
     "أذونات التصنيع"
    ],
    "renew-document": [
@@ -908,7 +939,7 @@
    ],
    "rfi": [
     "إدارة العقود",
-    "طلبات الاستفسار (RFI)"
+    "طلبات الاستيضاح (RFI)"
    ],
    "run-payroll": [
     "الأفراد والموارد البشرية",
@@ -926,8 +957,8 @@
     "مخلفات التصنيع"
    ],
    "send-out-work": [
-    "المشاريع",
-    "الورشة",
+    "التصنيع",
+    "الطلبات وأذونات التصنيع",
     "أعمال لدى مقاولي الباطن"
    ],
    "site-diary": [
@@ -958,8 +989,8 @@
     "الفواتير"
    ],
    "supplier-recall": [
-    "المشاريع",
-    "الورشة",
+    "التصنيع",
+    "الجودة",
     "استدعاءات الموردين"
    ],
    "timesheet": [
@@ -969,8 +1000,8 @@
     "جداولي الزمنية"
    ],
    "tool-service": [
-    "المشاريع",
-    "الورشة",
+    "التصنيع",
+    "المعالجة والأدوات",
     "القوالب والأدوات"
    ],
    "trace-lot": [
@@ -989,12 +1020,12 @@
     "ملخص ضريبة القيمة المضافة حسب خانة الإقرار"
    ],
    "waste-transfer": [
-    "المشاريع",
+    "التصنيع",
     "الإتلاف والمخلفات",
     "عمليات نقل المخلفات"
    ],
    "workshop-work": [
-    "المشاريع",
+    "التصنيع",
     "الورشة",
     "شاشة الورشة"
    ]
@@ -1333,6 +1364,15 @@
     "field:severity": "Severity",
     "field:wbs_id": "WBS"
    },
+   "order-missing-material-1": {
+    "column:order_by": "Order by",
+    "column:to_order": "Still to order",
+    "css:.o_data_row td[name=product_id]": "[WS-BTUBE] Galvanised bollard tube 114 mm, 1.2 m"
+   },
+   "order-missing-material-2": {
+    "button:action_buy": "Ask a supplier for a price",
+    "field:line_ids": "Date What Document Project In or out Left after it 1 Jan Waiting for its quality check 30.00 30.00 4 Jan For a manufacturing order JSD/MO/00019 -12.00 18.00 Open 4 Jan For a manufacturing order JSD/MO/00022 -16.00 2.00 Open 7 Jan For a manufacturing order JSD/MO/00025 -24.00 -22.00 Open 9 Jan For a manufacturing order JSD/MO/00027 -20.00 -42.00 Open"
+   },
    "pay-supplier-1": {
     "button:action_register_payment": "Pay",
     "field:invoice_date_due": "Due Date"
@@ -1351,6 +1391,16 @@
     "field:permit_end": "Permit End",
     "field:permit_start": "Permit Start",
     "field:project_id": "Project"
+   },
+   "plan-week-1": {
+    "css:.jakh-plan-table tbody tr:first-child": "Casting bed No hours left today Closed Closed 8 of 8 h Cast the kerbs [WP-KERB] Precast kerb 900 mm JSD/MO/00018 Late: needed 28 Dec Cast the panel [WP-PANEL] Precast boundary wall panel 3.0 × 2.0 m JSD/MO/00002 · WP-A Cast the bollards [WP-BOLLARD] Precast bollard 1.0 m JSD/MO/00019 Cast the kerbs [WP-KERB] Precast kerb 900 mm JSD/MO/00021 Cast the bollards [WP-BOLLARD] Precast bollard 1.0 m JSD/MO/00022 5.7 of 8 h Cast the bollards continues until Tue 5 Jan, 10:42 Cast the kerbs [WP-KERB] Precast kerb 900 mm JSD/MO/00024 0 of 8 h 6 of 8 h Cast the bollards [WP-BOLLARD] Precast bollard 1.0 m JSD/MO/00025",
+    "css:.jakh-plan-waiting": "Orders without a time 5 Give them all the first free time [WP-BOLLARD] Precast bollard 1.0 m JSD/MO/00027 Operations: 2 · Hours: 8.3 Needed 13 Jan [WP-KERB] Precast kerb 900 mm JSD/MO/00028 Operations: 1 · Hours: 4 Needed 13 Jan [WP-COPING] Precast wall coping 1.0 m JSD/MO/00011 · Silver Palm Boundary Walls and Gates Operations: 1 · Hours: 0.3 [WP-FRAME] Steel gate frame for project JSD/MO/00013 · Silver Palm Boundary Walls and Gates Operations: 2 · Hours: 6.3 [WP-POST] Welded gate post with hinges JSD/MO/00014 · Silver Palm Boundary Walls and Gates Operations: 1 · Hours: 1.7",
+    "css:.jakh-plan-waiting header button": "Give them all the first free time"
+   },
+   "plan-week-2": {
+    "css:.jakh-plan-form input[type=date]": "",
+    "css:.jakh-plan-form select": "Casting bed",
+    "css:.modal-footer .btn-primary": "Move"
    },
    "quotation-1": {
     "add:order_line": "Add Line",
@@ -1623,12 +1673,12 @@
    },
    "workshop-work-1": {
     "css:.jakh-workshop-centre select": "Casting bed Finishing and crane Saw Welding bay",
-    "css:.jakh-workshop-row": "Cast the panel Ready [WP-PANEL] Precast boundary wall panel 3.0 × 2.0 m · 2 Units JSD/MO/00002 · Silver Palm Boundary Walls and Gates"
+    "css:.jakh-workshop-row": "Cast the kerbs Ready [WP-KERB] Precast kerb 900 mm · 4 Units JSD/MO/00018 · Silver Palm Boundary Walls and Gates · 4 Jan, 08:00"
    },
    "workshop-work-2": {
     "css:.jakh-workshop-buttons .btn-primary": "Finish",
     "css:.jakh-workshop-buttons .btn-success, .jakh-workshop-buttons .btn-warning": "Start",
-    "css:.jakh-workshop-tool select": "None [M-01] Wall panel steel mould 3.0 × 2.0 m · Holds a unit that cures [M-03] Wall panel steel mould 3.0 × 2.0 m, second"
+    "css:.jakh-workshop-tool select": "None [M-02] Kerb battery mould, 10 units · Service is due"
    }
   },
   "menus": {
@@ -1736,18 +1786,18 @@
     "Bills"
    ],
    "cure-unit": [
-    "Projects",
-    "Workshop",
+    "Manufacturing",
+    "Curing and tools",
     "Curing"
    ],
    "cutting-plan": [
-    "Projects",
-    "Workshop",
+    "Manufacturing",
+    "Designs and materials",
     "Cutting plans"
    ],
    "failed-unit": [
-    "Projects",
-    "Workshop",
+    "Manufacturing",
+    "Quality",
     "Units accepted as they are"
    ],
    "final-settlement": [
@@ -1785,12 +1835,13 @@
     "HSE incidents"
    ],
    "inspect-batch": [
-    "Projects",
-    "Workshop",
+    "Manufacturing",
+    "Quality",
     "Workshop checks"
    ],
    "install-unit": [
-    "Projects",
+    "Manufacturing",
+    "Requests and releases",
     "Fabrication releases"
    ],
    "invoice-certificate": [
@@ -1833,6 +1884,11 @@
     "Quality control",
     "Non-conformance reports (NCR)"
    ],
+   "order-missing-material": [
+    "Manufacturing",
+    "Planning",
+    "Material plan"
+   ],
    "pay-supplier": [
     "Finance & accounting",
     "Vendors",
@@ -1842,6 +1898,11 @@
     "Site, quality & HSE",
     "Health, safety & environment (HSE)",
     "Permits to work (PTW)"
+   ],
+   "plan-week": [
+    "Manufacturing",
+    "Planning",
+    "Planning board"
    ],
    "quotation": [
     "Sales & tenders",
@@ -1867,7 +1928,8 @@
     "Rejected goods"
    ],
    "release-batch": [
-    "Projects",
+    "Manufacturing",
+    "Requests and releases",
     "Fabrication releases"
    ],
    "renew-document": [
@@ -1927,8 +1989,8 @@
     "Scrap"
    ],
    "send-out-work": [
-    "Projects",
-    "Workshop",
+    "Manufacturing",
+    "Requests and releases",
     "Work at subcontractors"
    ],
    "site-diary": [
@@ -1959,8 +2021,8 @@
     "Bills"
    ],
    "supplier-recall": [
-    "Projects",
-    "Workshop",
+    "Manufacturing",
+    "Quality",
     "Supplier recalls"
    ],
    "timesheet": [
@@ -1970,8 +2032,8 @@
     "My timesheets"
    ],
    "tool-service": [
-    "Projects",
-    "Workshop",
+    "Manufacturing",
+    "Curing and tools",
     "Moulds and tools"
    ],
    "trace-lot": [
@@ -1990,12 +2052,12 @@
     "VAT summary by return box"
    ],
    "waste-transfer": [
-    "Projects",
+    "Manufacturing",
     "Scrap and waste",
     "Waste transfers"
    ],
    "workshop-work": [
-    "Projects",
+    "Manufacturing",
     "Workshop",
     "Workshop screen"
    ]

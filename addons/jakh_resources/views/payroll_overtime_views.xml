@@ -38,6 +38,14 @@
     <field name="model">hr.time.rule</field>
     <field name="inherit_id" ref="hr_work_entry.hr_time_rule_view_form"/>
     <field name="arch" type="xml">
+      <!-- hr_holidays finds the supplied labels by their English words, so those cannot be translated (the form would
+           not open in Arabic). Labels of our own take their place. -->
+      <xpath expr="//field[@name='work_entry_type_id']/../preceding-sibling::span[2]" position="replace">
+        <div class="o_form_label" invisible="threshold_operator == 'less_than'" data-tooltip="The kind of time that is created for the extra hours.">Count the excess as</div>
+      </xpath>
+      <xpath expr="//field[@name='work_entry_type_id']/../preceding-sibling::span[1]" position="replace">
+        <div class="o_form_label" invisible="threshold_operator != 'less_than'" data-tooltip="The kind of time that is created for the missing hours.">Count the missing time as</div>
+      </xpath>
       <field name="work_entry_type_id" position="after">
         <field name="jakh_overtime_use"/>
       </field>

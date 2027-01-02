@@ -52,6 +52,7 @@ from . import month_end
 from . import contract_measurement
 from . import site_closeout
 from . import advance_recovery
+from . import retention_vat
 from . import prelims_recovery
 
 from . import report_distribution
@@ -71,5 +72,6 @@ from . import tax_invoice
 from . import linked_counts
 from . import bill_matching
 from . import order_closing
+from . import saved_dashboards
 from . import home_vat
 from . import stock_count

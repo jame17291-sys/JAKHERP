@@ -103,7 +103,7 @@ class TestImplementationWorkbook(TransactionCase):
         self.assertEqual(self.env['res.partner'].search_count([('ref', '=', 'IMP-CL1')]), 1, 'codes update, never duplicate')
         changed = self.importer(self.workbook(self.data(budget=1200)))
         changed.action_preview()
-        self.assertIn(('مراجعة موازنة' if self.env.lang == 'ar_001' else 'budget revision'), changed.result, 'a released WBS budget changes only through a revision')
+        self.assertIn(('مراجعة ميزانية' if self.env.lang == 'ar_001' else 'budget revision'), changed.result, 'a released WBS budget changes only through a revision')
 
     def test_row_errors_formulas_and_permissions(self):
         data = self.data()

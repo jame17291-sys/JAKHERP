@@ -250,7 +250,6 @@
     <field name="group_ids" eval="[(4, ref('group_viewer'))]"/>
     <field name="code">action = model.action_offcuts()</field>
   </record>
-  <menuitem id="menu_scrap" name="Scrap and waste" parent="jakh_core.menu_area_projects" sequence="28" groups="group_viewer"/>
   <menuitem id="menu_scraps" name="Scrap records" parent="menu_scrap" action="action_scraps" sequence="10"/>
   <menuitem id="menu_offcuts" name="Reusable offcuts" parent="menu_scrap" action="action_offcuts" sequence="20" groups="stock.group_stock_user,jakh_core.group_quality,jakh_core.group_project_manager,jakh_core.group_planner"/>
   <menuitem id="menu_waste" name="Waste transfers" parent="menu_scrap" action="action_waste" sequence="30"/>

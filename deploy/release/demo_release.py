@@ -128,9 +128,10 @@ company = json.loads(env['ir.config_parameter'].sudo().get_str('jakh.sales_demo.
 owners = env.ref('jakh_core.group_platform_owner').sudo().user_ids.filtered(
     lambda user: user.active and company in user.company_ids.ids).sorted('id')
 owner = env(user=owners[0].id, su=False, context=dict(env.context, allowed_company_ids=[company]))
-import demo_workshop, demo_people_and_contracts, demo_order_closing
+import demo_workshop, demo_people_and_contracts, demo_order_closing, demo_planning, demo_corrections, demo_test_fixes_20261218
 '''
-SAMPLES = {'workshop': 'demo_workshop', 'people': 'demo_people_and_contracts', 'orders': 'demo_order_closing'}
+SAMPLES = {'workshop': 'demo_workshop', 'people': 'demo_people_and_contracts', 'orders': 'demo_order_closing',
+           'planning': 'demo_planning', 'corrections': 'demo_corrections', 'tidy': 'demo_test_fixes_20261218'}
 # Adding and reading back are processes of their own: a script refuses a database with any other connection,
 # and the one before leaves a spare connection open.
 EXAMPLES = {name + step: EXAMPLES_START + '%s.%s\nprint(\'JAKH EXAMPLES\' + \' %s DONE\')\n' % (script, call, name + step)
@@ -233,14 +234,34 @@ def accounts_ok(before, after, new_users, new_groups):
     return old_groups <= groups and all(uid in new_users or gid in new_groups for uid, gid in groups - old_groups)
 
 
-def examples_ok(before, after):
+# What the clean-up of the demonstration (sample 'tidy') may do to an account, and nothing else may: archive the test and
+# training accounts, and open the administrator in the demonstration company. The owner decided both on 18 December 2026.
+ADMINISTRATOR = "(SELECT res_id FROM ir_model_data WHERE module='base' AND name='user_admin' AND model='res.users')"
+TEST_ACCOUNTS = ("u.id<>1 AND u.id<>" + ADMINISTRATOR + " AND (u.login LIKE '%invalid.test' OR p.name LIKE 'DEMO ONLY [JD2]%' "
+                 "OR p.name LIKE 'Sandstone Training%' OR p.name='Fictional glazing training reviewer')")
+ACCOUNT_CHANGES = {'tidy': (('u.id,u.login,u.password,false,u.partner_id,u.company_id', TEST_ACCOUNTS),
+                            ("u.id,u.login,u.password,u.active,u.partner_id,(SELECT (value::jsonb->>'company_id')::int FROM ir_config_parameter "
+                             "WHERE key='jakh.sales_demo.manifest')", "u.id=" + ADMINISTRATOR))}
+
+
+def account_changes(query, sample):
+    """{account: what account_facts would say of it after the one change that this sample may make}"""
+    return {int(line.split('|', 1)[0]): hashlib.sha256(line.encode()).hexdigest()
+            for columns, which in ACCOUNT_CHANGES.get(sample, ())
+            for line in query('SELECT %s FROM res_users u JOIN res_partner p ON p.id=u.partner_id WHERE %s' % (columns, which)).splitlines()}
+
+
+def examples_ok(before, after, changes=None):
     """The sample records only add: earlier invoices are the same and no table is smaller. Earlier accounts
-    keep their sign-in, companies and memberships. Accounts that were added are checked by the caller."""
+    keep their sign-in, companies and memberships, except for ``changes`` (account_changes). Accounts that were
+    added are checked by the caller."""
+    changes = changes or {}
     known = set(before['accounts']['users'])
     earlier = lambda name: [pair for pair in after['accounts'][name] if pair[0] in known]
     return (after['earlier_moves'] == before['tables']['moves']
             and all(new >= old for old, new in zip(before['tables']['business'], after['tables']['business'], strict=True))
-            and {ident: value for ident, value in after['accounts']['users'].items() if ident in known} == before['accounts']['users']
+            and known <= set(after['accounts']['users'])
+            and all(after['accounts']['users'][ident] in (value, changes.get(ident)) for ident, value in before['accounts']['users'].items())
             and earlier('companies') == before['accounts']['companies']
             and earlier('groups') == before['accounts']['groups'])
 
@@ -784,7 +805,7 @@ def add_examples(scratch, run_name, name, image, mounts, database, work, sample)
     query = query_readonly(scratch, 'postgres', database)
     before = {'tables': table_facts(query), 'accounts': account_facts(query), 'modules': module_states(query)}
     last_move, last_user = (int(query('SELECT coalesce(max(id),0) FROM %s' % table)) for table in ('account_move', 'res_users'))
-    scripts = HERE.parents[1] / 'scripts'
+    scripts, changes = HERE.parents[1] / 'scripts', account_changes(query, sample)
     for step in (sample, sample + '-verify'):
         runner = dc('create', '-i', '--pull=never', '--name', '%s-%s' % (name, step), '--label', 'jakh.release=' + run_name,
                     '--network', 'none', '--read-only', '--user', '101:101', '--cap-drop', 'ALL',
@@ -810,7 +831,7 @@ def add_examples(scratch, run_name, name, image, mounts, database, work, sample)
                 dc('stop', '-t', '12', runner, timeout=25)
     after = {'tables': table_facts(query), 'accounts': account_facts(query),
              'earlier_moves': table_facts(query, last_move)['moves']}
-    require(examples_ok(before, after) and module_states(query) == before['modules'],
+    require(examples_ok(before, after, changes) and module_states(query) == before['modules'],
             'they changed earlier invoices, accounts, memberships or modules')
     require(query("SELECT count(*) FROM res_users WHERE id>%d AND (login NOT LIKE 'view-as.%%' OR coalesce(password,'')<>'')"
                   % last_user) == '0', 'they added an account that somebody can sign in with')
@@ -895,7 +916,8 @@ def upgrade_copy(ctx, pair, work, image, plan, addons, run_name, suffix='', befo
                        % (RUNTIME, RUNTIME, owner, database, password, secrets.token_urlsafe(48))).encode(), 0o400, 101)
         command = []
         if plan['upgrades']:
-            command += ['-u', ','.join(sorted(plan['upgrades']))]
+            # Without the second option an update keeps every Arabic text that the database already has, also one corrected since.
+            command += ['-u', ','.join(sorted(plan['upgrades'])), '--i18n-overwrite']
         if plan['installs']:
             command += ['-i', ','.join(plan['installs'])]
         runner = dc('create', '--pull=never', '--name', upgrader_name, '--label', 'jakh.release=' + run_name,

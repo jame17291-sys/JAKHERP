@@ -2,6 +2,34 @@
 
 [All chapters](README.md)
 
+<a id="manufacturing"></a>
+## Manufacturing: the first page and its sections
+
+**What it is for.** See in one place what the workshop makes now, what waits for somebody, and where each screen is.
+
+### Steps
+
+1. Open Manufacturing. The first page shows batches in production, operations ready to start, operations running, late batches and stopped work centres.
+2. Press a figure to open the records behind it.
+3. Read "Waiting for a decision or a step". Each line is work that stops until somebody acts, such as a batch to approve or a part that is missing.
+4. Look at "Work centres now" to see what runs at each work centre, what comes next and how full today is. Press Planning board to change the plan.
+5. Use the sections on the left in the order of the work: Requests and releases, Workshop, Planning, Designs and materials, Quality, Curing and tools, Scrap and waste, Costs, Reporting.
+
+### Screens
+
+<img src="../../../addons/jakh_core/static/documentation/manufacturing-start-en.webp" alt="The first page: what runs, what waits for somebody, and every section." width="900">
+
+*The first page: what runs, what waits for somebody, and every section.*<br>Menu: **Manufacturing**. Shown for: Production Manager.
+
+### Check this
+
+- You see only the sections, figures and projects that your role may open. Costs stay with Finance and audit.
+
+### Words used
+
+- Work centre = a place or machine where operations are done, such as the casting bed or the saw.
+- Operation = one step of an order at one work centre.
+
 <a id="workshop-methods"></a>
 ## Three ways to produce
 
@@ -20,7 +48,7 @@
 
 <img src="../../../addons/jakh_core/static/documentation/designs-en.webp" alt="Standard designs, with how each product is made." width="900">
 
-*Standard designs, with how each product is made.*<br>Menu: **Projects > Workshop > Standard designs**. Shown for: Production Manager.
+*Standard designs, with how each product is made.*<br>Menu: **Manufacturing > Designs and materials > Standard designs**. Shown for: Production Manager.
 
 ### Check this
 
@@ -50,35 +78,35 @@
 
 <img src="../../../addons/jakh_core/static/documentation/requests-en.webp" alt="Requests from sales and sites that wait for production." width="900">
 
-*Requests from sales and sites that wait for production.*<br>Menu: **Projects > Fabrication requests**. Shown for: Production Manager.
+*Requests from sales and sites that wait for production.*<br>Menu: **Manufacturing > Requests and releases > Fabrication requests**. Shown for: Production Manager.
 
 <img src="../../../addons/jakh_core/static/documentation/releases-en.webp" alt="Fabrication releases of every project with their progress." width="900">
 
-*Fabrication releases of every project with their progress.*<br>Menu: **Projects > Fabrication releases**. Shown for: Production Manager.
+*Fabrication releases of every project with their progress.*<br>Menu: **Manufacturing > Requests and releases > Fabrication releases**. Shown for: Production Manager.
 
 <img src="../../../addons/jakh_core/static/documentation/release-wp-a-en.webp" alt="A finished batch, from the drawing to the delivered lots." width="900">
 
-*A finished batch, from the drawing to the delivered lots.*<br>Menu: **Projects > Fabrication releases**. Shown for: Production Manager.
+*A finished batch, from the drawing to the delivered lots.*<br>Menu: **Manufacturing > Requests and releases > Fabrication releases**. Shown for: Production Manager.
 
 <img src="../../../addons/jakh_core/static/documentation/release-wp-d-en.webp" alt="A batch that needed a repair before it was accepted." width="900">
 
-*A batch that needed a repair before it was accepted.*<br>Menu: **Projects > Fabrication releases**. Shown for: Production Manager.
+*A batch that needed a repair before it was accepted.*<br>Menu: **Manufacturing > Requests and releases > Fabrication releases**. Shown for: Production Manager.
 
 <img src="../../../addons/jakh_core/static/documentation/release-cp-a-en.webp" alt="A batch in work, with the next step for each person." width="900">
 
-*A batch in work, with the next step for each person.*<br>Menu: **Projects > Fabrication releases**. Shown for: Production Manager.
+*A batch in work, with the next step for each person.*<br>Menu: **Manufacturing > Requests and releases > Fabrication releases**. Shown for: Production Manager.
 
 <img src="../../../addons/jakh_core/static/documentation/release-gf-a-en.webp" alt="A steel batch made from bars and plates." width="900">
 
-*A steel batch made from bars and plates.*<br>Menu: **Projects > Fabrication releases**. Shown for: Production Manager.
+*A steel batch made from bars and plates.*<br>Menu: **Manufacturing > Requests and releases > Fabrication releases**. Shown for: Production Manager.
 
 <img src="../../../addons/jakh_core/static/documentation/revisions-en.webp" alt="The revisions of each design and which one may be produced." width="900">
 
-*The revisions of each design and which one may be produced.*<br>Menu: **Projects > Revision history**. Shown for: Production Manager.
+*The revisions of each design and which one may be produced.*<br>Menu: **Manufacturing > Requests and releases > Revision history**. Shown for: Production Manager.
 
 <img src="../../../addons/jakh_core/static/documentation/parts-en.webp" alt="Parts that are made first and then built into the unit." width="900">
 
-*Parts that are made first and then built into the unit.*<br>Menu: **Projects > Workshop > Sub-assemblies**. Shown for: Production Manager.
+*Parts that are made first and then built into the unit.*<br>Menu: **Manufacturing > Workshop > Sub-assemblies**. Shown for: Production Manager.
 
 ### Check this
 
@@ -91,6 +119,102 @@
 - Batch: the units of one fabrication release.
 - Lot: units that share one number and one decision.
 - Released units: passed by quality, less those scrapped later.
+
+<a id="planning-board"></a>
+## Planning board
+
+**What it is for.** Give every order a day and a work centre, and move work when something changes.
+
+### Steps
+
+1. Open Manufacturing → Planning → Planning board. Work centres are on the left and days across the top.
+2. Orders without a time stand above the board. Drag one to a day, or press it, choose the day and press Plan the order. Every operation gets the first free time from that day.
+3. To plan them all at once, press Give them all the first free time. The order that is needed first goes first.
+4. To move one operation, drag it to another day or work centre, or press it and choose. Later operations of the same order move along when they have to.
+5. When a machine stopped, planned work can lose its time. Press Find a new time for them in the yellow line.
+6. To take an order off the plan, press one of its operations and then Take the order off the plan. It goes back to the orders without a time.
+
+### Screens
+
+<img src="../../../addons/jakh_core/static/documentation/planning-board-en.webp" alt="Orders without a time on top, and the week at each work centre below." width="900">
+
+*Orders without a time on top, and the week at each work centre below.*<br>Menu: **Manufacturing > Planning > Planning board**. Shown for: Production Manager.
+
+<img src="../../../addons/jakh_core/static/documentation/planning-board-move-en.webp" alt="The same step without dragging: press an order, choose the day and plan it." width="900">
+
+*The same step without dragging: press an order, choose the day and plan it.*<br>Menu: **Manufacturing > Planning > Planning board**. Shown for: Production Manager.
+
+### Check this
+
+- The bar in each cell shows planned hours against open hours. A red bar is too full.
+- Red text "Late: needed" means that the operation ends after the day the order is needed.
+- Running operations keep their place. Finished hours stay recorded.
+
+### Words used
+
+- Open hours = the working hours of the work centre, less its stoppages.
+- Production managers and directors change the plan. Planners read it.
+
+<a id="material-plan"></a>
+## Material plan: what is missing and when to order it
+
+**What it is for.** Compare what every order, site and customer needs with what is in the store and on its way, and order in time.
+
+### Steps
+
+1. Open Manufacturing → Planning → Material plan. It is worked out again each time you open it, and it changes nothing by itself.
+2. Read the status. Missing: nobody has asked for it. Comes too late: enough is coming, but after the day it is needed. Asked for: a request waits to be ordered.
+3. Look at Order by. It is the day it runs out, less the days the supplier or the workshop needs.
+4. Open a line to see how it was worked out: each need and each delivery by date, and what is left after it. Press a line there to open its document.
+5. Press the blue button. Make what is missing starts an order for the workshop, Ask a supplier for a price starts a request for quotation, and Ask for it on the project document opens the project document that needs it.
+6. When a part comes too late, agree an earlier day with the supplier or move the work on the planning board.
+
+### Screens
+
+<img src="../../../addons/jakh_core/static/documentation/material-plan-en.webp" alt="What is missing, what comes too late, and the last day to order it." width="900">
+
+*What is missing, what comes too late, and the last day to order it.*<br>Menu: **Manufacturing > Planning > Material plan**. Shown for: Production Manager.
+
+<img src="../../../addons/jakh_core/static/documentation/material-need-en.webp" alt="How it was worked out: every need and delivery by date, and the step that solves it." width="900">
+
+*How it was worked out: every need and delivery by date, and the step that solves it.*<br>Menu: **Manufacturing > Planning > Material plan**. Shown for: Production Manager.
+
+### Check this
+
+- Goods that wait for their quality check count as coming in, not as stock.
+- Material kept for a project is asked for on that project's document, so its budget is checked.
+- Needs that still wait for approval are shown apart, in the column Needed after approval. They are not part of what is missing.
+
+### Words used
+
+- Lowest level to keep = the stock you never want to go below. It is set on the product.
+
+<a id="fabrication-capacity"></a>
+## Workshop capacity and stoppages
+
+**What it is for.** Compare planned hours with the hours each work centre has, and record a stopped machine so plans move with it.
+
+### Steps
+
+1. Check the working hours of each work centre. They decide how many hours are free in a week.
+2. Plan the operations of a batch, then open workshop capacity to see overloaded weeks.
+3. When a week is overloaded, plan some operations again or agree a later date with the project.
+4. Record a stoppage when a machine stops, and end it when the machine works again.
+5. Open the batches affected by the stoppage and plan their operations again. Hours already worked stay recorded.
+
+### Screens
+
+<img src="../../../addons/jakh_core/static/documentation/stoppages-en.webp" alt="Why and how long each work centre stopped." width="900">
+
+*Why and how long each work centre stopped.*<br>Menu: **Manufacturing > Workshop > Work centre stoppages**. Shown for: Production Manager.
+
+### Check this
+
+- Operations planned during a stoppage are listed on their batch. Plan them again.
+
+### Words used
+
+- Load = planned hours divided by available hours.
 
 <a id="workshop-screen"></a>
 ## Workshop screen and printed labels
@@ -110,11 +234,11 @@
 
 <img src="../../../addons/jakh_core/static/documentation/workshop-screen-en.webp" alt="The workshop screen on a tablet." width="900">
 
-*The workshop screen on a tablet.*<br>Menu: **Projects > Workshop > Workshop screen**. Shown for: Production Operator.
+*The workshop screen on a tablet.*<br>Menu: **Manufacturing > Workshop > Workshop screen**. Shown for: Production Operator.
 
 <img src="../../../addons/jakh_core/static/documentation/workshop-screen-phone-en.webp" alt="The same screen on a phone." width="280">
 
-*The same screen on a phone.*<br>Menu: **Projects > Workshop > Workshop screen**. Shown for: Production Operator.
+*The same screen on a phone.*<br>Menu: **Manufacturing > Workshop > Workshop screen**. Shown for: Production Operator.
 
 ### Check this
 
@@ -144,11 +268,11 @@
 
 <img src="../../../addons/jakh_core/static/documentation/cutting-plans-en.webp" alt="Cutting plans and how much material each one uses." width="900">
 
-*Cutting plans and how much material each one uses.*<br>Menu: **Projects > Workshop > Cutting plans**. Shown for: Production Manager.
+*Cutting plans and how much material each one uses.*<br>Menu: **Manufacturing > Designs and materials > Cutting plans**. Shown for: Production Manager.
 
 <img src="../../../addons/jakh_core/static/documentation/cutting-plan-en.webp" alt="The cuts of each bar and the offcuts that are kept." width="900">
 
-*The cuts of each bar and the offcuts that are kept.*<br>Menu: **Projects > Workshop > Cutting plans**. Shown for: Production Manager.
+*The cuts of each bar and the offcuts that are kept.*<br>Menu: **Manufacturing > Designs and materials > Cutting plans**. Shown for: Production Manager.
 
 ### Check this
 
@@ -178,11 +302,11 @@
 
 <img src="../../../addons/jakh_core/static/documentation/tools-en.webp" alt="Moulds and tools with the uses that are left." width="900">
 
-*Moulds and tools with the uses that are left.*<br>Menu: **Projects > Workshop > Moulds and tools**. Shown for: Production Manager.
+*Moulds and tools with the uses that are left.*<br>Menu: **Manufacturing > Curing and tools > Moulds and tools**. Shown for: Production Manager.
 
 <img src="../../../addons/jakh_core/static/documentation/tool-en.webp" alt="One mould: its products, its uses and its services." width="900">
 
-*One mould: its products, its uses and its services.*<br>Menu: **Projects > Workshop > Moulds and tools**. Shown for: Production Manager.
+*One mould: its products, its uses and its services.*<br>Menu: **Manufacturing > Curing and tools > Moulds and tools**. Shown for: Production Manager.
 
 ### Check this
 
@@ -211,19 +335,19 @@
 
 <img src="../../../addons/jakh_core/static/documentation/curing-plans-en.webp" alt="Schedules that the engineer entered. The numbers are examples." width="900">
 
-*Schedules that the engineer entered. The numbers are examples.*<br>Menu: **Projects > Workshop > Curing schedules**. Shown for: Production Manager.
+*Schedules that the engineer entered. The numbers are examples.*<br>Menu: **Manufacturing > Curing and tools > Curing schedules**. Shown for: Production Manager.
 
 <img src="../../../addons/jakh_core/static/documentation/curings-en.webp" alt="Units that are curing today and what comes next." width="900">
 
-*Units that are curing today and what comes next.*<br>Menu: **Projects > Workshop > Curing**. Shown for: Production Manager.
+*Units that are curing today and what comes next.*<br>Menu: **Manufacturing > Curing and tools > Curing**. Shown for: Production Manager.
 
 <img src="../../../addons/jakh_core/static/documentation/curing-en.webp" alt="One unit from casting to the end of curing." width="900">
 
-*One unit from casting to the end of curing.*<br>Menu: **Projects > Workshop > Curing**. Shown for: Production Manager.
+*One unit from casting to the end of curing.*<br>Menu: **Manufacturing > Curing and tools > Curing**. Shown for: Production Manager.
 
 <img src="../../../addons/jakh_core/static/documentation/strength-tests-en.webp" alt="Tests that are due, late and finished." width="900">
 
-*Tests that are due, late and finished.*<br>Menu: **Projects > Workshop > Strength tests**. Shown for: Production Manager.
+*Tests that are due, late and finished.*<br>Menu: **Manufacturing > Curing and tools > Strength tests**. Shown for: Production Manager.
 
 ### Check this
 
@@ -254,19 +378,19 @@
 
 <img src="../../../addons/jakh_core/static/documentation/workshop-checks-en.webp" alt="All checks of the workshop, open and finished." width="900">
 
-*All checks of the workshop, open and finished.*<br>Menu: **Projects > Workshop > Workshop checks**. Shown for: Quality & HSE Officer.
+*All checks of the workshop, open and finished.*<br>Menu: **Manufacturing > Quality > Workshop checks**. Shown for: Quality & HSE Officer.
 
 <img src="../../../addons/jakh_core/static/documentation/rework-en.webp" alt="A repair, its materials and the new check." width="900">
 
-*A repair, its materials and the new check.*<br>Menu: **Projects > Workshop > Rework orders**. Shown for: Production Manager.
+*A repair, its materials and the new check.*<br>Menu: **Manufacturing > Workshop > Rework orders**. Shown for: Production Manager.
 
 <img src="../../../addons/jakh_core/static/documentation/concession-en.webp" alt="A unit accepted as it is, with the reason of the engineer." width="900">
 
-*A unit accepted as it is, with the reason of the engineer.*<br>Menu: **Projects > Workshop > Units accepted as they are**. Shown for: Construction Director.
+*A unit accepted as it is, with the reason of the engineer.*<br>Menu: **Manufacturing > Quality > Units accepted as they are**. Shown for: Construction Director.
 
 <img src="../../../addons/jakh_core/static/documentation/first-pass-en.webp" alt="How many units pass at the first check." width="900">
 
-*How many units pass at the first check.*<br>Menu: **Projects > Workshop > First-time pass rate**. Shown for: Quality & HSE Officer.
+*How many units pass at the first check.*<br>Menu: **Manufacturing > Quality > First-time pass rate**. Shown for: Quality & HSE Officer.
 
 ### Check this
 
@@ -295,19 +419,19 @@
 
 <img src="../../../addons/jakh_core/static/documentation/relabel-en.webp" alt="A lot that received a new number, with the reason." width="900">
 
-*A lot that received a new number, with the reason.*<br>Menu: **Projects > Workshop > New lot numbers**. Shown for: Quality & HSE Officer.
+*A lot that received a new number, with the reason.*<br>Menu: **Manufacturing > Designs and materials > New lot numbers**. Shown for: Quality & HSE Officer.
 
 <img src="../../../addons/jakh_core/static/documentation/custody-en.webp" alt="Units at a subcontractor for galvanising or painting." width="900">
 
-*Units at a subcontractor for galvanising or painting.*<br>Menu: **Projects > Workshop > Work at subcontractors**. Shown for: Storekeeper.
+*Units at a subcontractor for galvanising or painting.*<br>Menu: **Manufacturing > Requests and releases > Work at subcontractors**. Shown for: Storekeeper.
 
 <img src="../../../addons/jakh_core/static/documentation/recall-en.webp" alt="A supplier recall and every unit that contains the material." width="900">
 
-*A supplier recall and every unit that contains the material.*<br>Menu: **Projects > Workshop > Supplier recalls**. Shown for: Quality & HSE Officer.
+*A supplier recall and every unit that contains the material.*<br>Menu: **Manufacturing > Quality > Supplier recalls**. Shown for: Quality & HSE Officer.
 
 <img src="../../../addons/jakh_core/static/documentation/transfer-en.webp" alt="A unit that moved from one project to another." width="900">
 
-*A unit that moved from one project to another.*<br>Menu: **Projects > Workshop > Shared stock**. Shown for: Production Manager.
+*A unit that moved from one project to another.*<br>Menu: **Manufacturing > Requests and releases > Shared stock**. Shown for: Production Manager.
 
 ### Check this
 
@@ -337,23 +461,23 @@
 
 <img src="../../../addons/jakh_core/static/documentation/reversal-en.webp" alt="A production order that was reversed, with the stock and the cost." width="900">
 
-*A production order that was reversed, with the stock and the cost.*<br>Menu: **Projects > Workshop > Reversed production**. Shown for: Chief Financial Officer (CFO).
+*A production order that was reversed, with the stock and the cost.*<br>Menu: **Manufacturing > Workshop > Reversed production**. Shown for: Chief Financial Officer (CFO).
 
 <img src="../../../addons/jakh_core/static/documentation/losses-en.webp" alt="Losses that wait for Finance to say who pays." width="900">
 
-*Losses that wait for Finance to say who pays.*<br>Menu: **Projects > Workshop > Repair and reversal losses**. Shown for: Chief Financial Officer (CFO).
+*Losses that wait for Finance to say who pays.*<br>Menu: **Manufacturing > Costs > Repair and reversal losses**. Shown for: Chief Financial Officer (CFO).
 
 <img src="../../../addons/jakh_core/static/documentation/scrap-en.webp" alt="A scrap record with its cause, photos and approval." width="900">
 
-*A scrap record with its cause, photos and approval.*<br>Menu: **Projects > Scrap and waste > Scrap records**. Shown for: Quality & HSE Officer.
+*A scrap record with its cause, photos and approval.*<br>Menu: **Manufacturing > Scrap and waste > Scrap records**. Shown for: Quality & HSE Officer.
 
 <img src="../../../addons/jakh_core/static/documentation/waste-en.webp" alt="Waste that left the workshop." width="900">
 
-*Waste that left the workshop.*<br>Menu: **Projects > Scrap and waste > Waste transfers**. Shown for: Quality & HSE Officer.
+*Waste that left the workshop.*<br>Menu: **Manufacturing > Scrap and waste > Waste transfers**. Shown for: Quality & HSE Officer.
 
 <img src="../../../addons/jakh_core/static/documentation/waste-transfer-en.webp" alt="One transfer: the carrier, the permit and the weight ticket." width="900">
 
-*One transfer: the carrier, the permit and the weight ticket.*<br>Menu: **Projects > Scrap and waste > Waste transfers**. Shown for: Quality & HSE Officer.
+*One transfer: the carrier, the permit and the weight ticket.*<br>Menu: **Manufacturing > Scrap and waste > Waste transfers**. Shown for: Quality & HSE Officer.
 
 ### Check this
 
@@ -381,11 +505,11 @@
 
 <img src="../../../addons/jakh_core/static/documentation/cost-check-en.webp" alt="Planned and actual cost of each batch." width="900">
 
-*Planned and actual cost of each batch.*<br>Menu: **Projects > Workshop > Fabrication cost check**. Shown for: Chief Financial Officer (CFO).
+*Planned and actual cost of each batch.*<br>Menu: **Manufacturing > Costs > Fabrication cost check**. Shown for: Chief Financial Officer (CFO).
 
 <img src="../../../addons/jakh_core/static/documentation/cost-correction-en.webp" alt="A cost correction that Finance prepared." width="900">
 
-*A cost correction that Finance prepared.*<br>Menu: **Projects > Workshop > Cost corrections**. Shown for: Chief Financial Officer (CFO).
+*A cost correction that Finance prepared.*<br>Menu: **Manufacturing > Costs > Cost corrections**. Shown for: Chief Financial Officer (CFO).
 
 ### Check this
 
@@ -395,30 +519,3 @@
 ### Words used
 
 - Unit cost = materials used + workshop hours at their rate + overhead.
-
-<a id="fabrication-capacity"></a>
-## Workshop capacity and stoppages
-
-**What it is for.** Compare planned hours with the hours each work centre has, and record a stopped machine so plans move with it.
-
-### Steps
-
-1. Check the working hours of each work centre. They decide how many hours are free in a week.
-2. Plan the operations of a batch, then open workshop capacity to see overloaded weeks.
-3. When a week is overloaded, plan some operations again or agree a later date with the project.
-4. Record a stoppage when a machine stops, and end it when the machine works again.
-5. Open the batches affected by the stoppage and plan their operations again. Hours already worked stay recorded.
-
-### Screens
-
-<img src="../../../addons/jakh_core/static/documentation/stoppages-en.webp" alt="Why and how long each work centre stopped." width="900">
-
-*Why and how long each work centre stopped.*<br>Menu: **Projects > Workshop > Work centre stoppages**. Shown for: Production Manager.
-
-### Check this
-
-- Operations planned during a stoppage are listed on their batch. Plan them again.
-
-### Words used
-
-- Load = planned hours divided by available hours.

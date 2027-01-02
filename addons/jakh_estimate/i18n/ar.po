@@ -3135,7 +3135,7 @@ msgstr "التكلفة غير المباشرة الموزّعة"
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_list
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_estimate_form
 msgid "Budget Total"
-msgstr "إجمالي موازنة التكلفة"
+msgstr "إجمالي ميزانية التكلفة"
 
 #. module: jakh_estimate
 #. odoo-python
@@ -3224,7 +3224,7 @@ msgid ""
 "Combined BOQ: direct cost %(direct)s · cost budget %(budget)s · selling "
 "value %(selling)s"
 msgstr ""
-"إجمالي جدول الكميات: التكلفة المباشرة %(direct)s · موازنة التكلفة %(budget)s"
+"إجمالي جدول الكميات: التكلفة المباشرة %(direct)s · ميزانية التكلفة %(budget)s"
 " · قيمة البيع %(selling)s"
 
 #. module: jakh_estimate

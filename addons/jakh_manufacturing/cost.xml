@@ -104,8 +104,8 @@
     <field name="search_view_id" ref="adjustment_search"/>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No cost corrections yet</p><p>When a supplier's bill changes the cost of units already made, post the difference here.</p></field>
   </record>
-  <menuitem id="menu_costs" name="Fabrication cost check" parent="menu_workshop" action="action_costs" sequence="50" groups="jakh_core.group_finance,jakh_core.group_auditor"/>
-  <menuitem id="menu_adjustments" name="Cost corrections" parent="menu_workshop" action="action_adjustments" sequence="60" groups="jakh_core.group_finance,jakh_core.group_auditor"/>
+  <menuitem id="menu_costs" name="Fabrication cost check" parent="menu_cost_section" action="action_costs" sequence="10" groups="jakh_core.group_finance,jakh_core.group_auditor"/>
+  <menuitem id="menu_adjustments" name="Cost corrections" parent="menu_cost_section" action="action_adjustments" sequence="30" groups="jakh_core.group_finance,jakh_core.group_auditor"/>
 
   <record id="forecast_fabrication" model="ir.ui.view">
     <field name="name">jakh.project.forecast.fabrication</field>

@@ -3,23 +3,19 @@
 The owner saw English refusals on Arabic screens ("Uh-oh! Looks like you have stumbled upon some top-secret records",
 "Sorry, you are not allowed to access this document", the multi-company notes). The engine's own catalogue has no Arabic
 for them, and the engine reads only its own catalogue (R44's field-access fix in language.py follows the same rule), so
-JAKH words each of the engine's sentences from its own catalogue for other languages. The checks are the engine's,
-unchanged: only the message is reworded, and in English the engine's text stays as it is, except the one note that
-names the vendor ("in Odoo, not in real life!"), which no user may see.
+JAKH words each of the engine's sentences from its own catalogue. The checks are the engine's, unchanged: only the
+message is reworded. In English the sentences that joked ("top-secret records", "freshly baked cookies") or named the
+vendor say plainly what is refused and whom to ask (1 January 2027); the other sentences stay as they are.
 """
 import re
 
 from odoo import api, models
 from odoo.exceptions import AccessError
 
-# The engine's note naming the vendor, and the same note without it (English screens).
-VENDOR_NOTE = "Note: this might be a multi-company issue. Switching company may help - in Odoo, not in real life!"
-NEUTRAL_NOTE = "Note: this might be a multi-company issue. Switching company may help."
-
 
 def engine_wording(env):
-    """{the engine's sentence, word for word: the same sentence from JAKH's catalogue}. Literal calls, so the native
-    extractor and the catalogue checks see every one."""
+    """{the engine's sentence, word for word: what JAKH says instead}. Literal calls, so the native extractor and the
+    catalogue checks see every one."""
     _ = env._
     return {
         # ir.access: no permission at all on the model
@@ -38,16 +34,17 @@ def engine_wording(env):
             _("Contact your administrator to request access if necessary."),
         # ir.access: a record rule refuses these records
         "Uh-oh! Looks like you have stumbled upon some top-secret records.\n\nSorry, %(user)s doesn't have '%(operation)s' access to:":
-            _("Uh-oh! Looks like you have stumbled upon some top-secret records.\n\nSorry, %(user)s doesn't have '%(operation)s' access to:"),
+            _("You do not have access to this.\n\n%(user)s has no '%(operation)s' right for:"),
         "- %(description)s (%(model)s)": _("- %(description)s (%(model)s)"),
         "If you really, really need access, perhaps you can win over your friendly administrator with a batch of freshly baked cookies.":
-            _("If you really, really need access, perhaps you can win over your friendly administrator with a batch of freshly baked cookies."),
-        VENDOR_NOTE: _("Note: this might be a multi-company issue. Switching company may help."),
+            _("If your work needs it, ask the administrator who set up your access. Say what you wanted to do, and send a picture of this message."),
+        "Note: this might be a multi-company issue. Switching company may help - in Odoo, not in real life!":
+            _("It may belong to another of your companies. Try again after you choose that company at the top of the screen."),
         "This seems to be a multi-company issue, you might be able to access the record by switching to the company: %s.":
-            _("This seems to be a multi-company issue, you might be able to access the record by switching to the company: %s."),
+            _("It belongs to another of your companies. Choose this company at the top of the screen and try again: %s."),
         "This seems to be a multi-company issue, but you do not have access to the proper company to access the record anyhow.":
-            _("This seems to be a multi-company issue, but you do not have access to the proper company to access the record anyhow."),
-        "Blame the following accesses:\n%s": _("Blame the following accesses:\n%s"),
+            _("It belongs to a company that you do not work for in this system."),
+        "Blame the following accesses:\n%s": _("Access rules that refused it, for the administrator:\n%s"),
         # ir.attachment
         "Sorry, you are not allowed to access this document. Please contact your system administrator.\n\n(Operation: %(operation)s)\n\nRecords: %(records)s, User: %(user)s":
             _("Sorry, you are not allowed to access this document. Please contact your system administrator.\n\n(Operation: %(operation)s)\n\nRecords: %(records)s, User: %(user)s"),
@@ -76,12 +73,9 @@ def _pattern(english):
 
 
 def reword_engine_message(env, message):
-    """The engine's message with each of its sentences in the reader's language; English keeps the engine's text
-    without the vendor's name."""
+    """The engine's message with each of its sentences in plain words and in the reader's language."""
     if not isinstance(message, str):
         return message
-    if (env.lang or 'en_US') == 'en_US':
-        return message.replace(VENDOR_NOTE, NEUTRAL_NOTE)
     wording = engine_wording(env)
     # Longest sentences first, so a short one never rewrites part of a longer one; operation names only as whole quoted
     # or bracketed words, never inside other text.
@@ -107,7 +101,7 @@ def reword_engine_message(env, message):
 
 
 def _reworded(env, error):
-    """The same AccessError (with its context, such as the suggested company) in the reader's language."""
+    """The same AccessError (with its context, such as the suggested company) in JAKH's words."""
     message = error.args[0] if error.args else ''
     reworded = reword_engine_message(env, message)
     if reworded == message:

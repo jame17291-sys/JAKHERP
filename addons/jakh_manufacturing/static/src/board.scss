@@ -1,0 +1,96 @@
+// The planning board and the first page of Manufacturing.
+.jakh-plan {
+    padding: 20px clamp(12px, 2vw, 32px) 60px;
+    background: #f4f7f6;
+    color: #20333b;
+    h1 { font-size: 26px; font-weight: 650; margin: 0 0 4px; }
+    h2 { font-size: 17px; font-weight: 650; margin: 0 0 10px; small { color: #5c7076; margin-inline-start: 6px; } }
+}
+.jakh-plan-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px 24px;
+    margin-bottom: 16px;
+    p { margin: 0; color: #5c7076; max-width: 70ch; }
+}
+.jakh-plan-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; .form-control { width: 250px; background: #fff; border: 1px solid #b9cac7; padding-inline: 12px; } }
+.jakh-plan-lost { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.jakh-plan-waiting {
+    background: #fff;
+    border: 1px solid #d5e0de;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; overflow-x: auto; }
+    li { flex: 0 0 220px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; h2 { margin: 0; } }
+}
+.jakh-plan-frame { background: #fff; border: 1px solid #d5e0de; border-radius: 12px; }
+.jakh-plan-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    th, td { border: 1px solid #e3ebe9; vertical-align: top; padding: 8px; }
+    thead th { background: #eef5f3; font-size: 13px; font-weight: 650; }
+    th:first-child { width: 150px; }
+    tbody th { font-size: 14px; font-weight: 650; overflow-wrap: anywhere; small { display: block; margin-top: 4px; } }
+    &.jakh-plan-days-14 { min-width: 1900px; }
+}
+.jakh-plan-today { box-shadow: inset 0 3px #146e65; small { color: #146e65; } }
+.jakh-plan-past { background: #f4f7f6; }
+.jakh-plan-closed { background: repeating-linear-gradient(45deg, #f4f7f6, #f4f7f6 6px, #fff 6px, #fff 12px); }
+.jakh-plan-over { outline: 3px solid #146e65; outline-offset: -3px; background: #eef5f3; }
+.jakh-plan-stopped { color: #a3372b; font-weight: 600; }
+.jakh-plan-load {
+    display: block;
+    margin-bottom: 8px;
+    small { display: block; color: #5c7076; font-size: 12px; }
+    > span { display: block; height: 5px; border-radius: 3px; background: #e3ebe9; overflow: hidden; margin-top: 3px; }
+    i { display: block; height: 100%; background: #146e65; }
+    &.jakh-plan-full { small { color: #a3372b; font-weight: 600; } i { background: #a3372b; } }
+}
+.jakh-plan-job {
+    display: grid;
+    gap: 2px;
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 8px;
+    text-align: start;
+    font-size: 13px;
+    color: inherit;
+    background: #fff;
+    border: 1px solid #b9cac7;
+    border-inline-start: 5px solid #146e65;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+    &[draggable="true"] { cursor: grab; }
+    &:focus-visible { outline: 3px solid #146e65; outline-offset: 1px; }
+    em { font-style: normal; font-weight: 600; font-size: 12px; }
+    .jakh-plan-number { white-space: nowrap; font-size: 12px; letter-spacing: -.01em; }
+}
+.jakh-plan-running { border-inline-start-color: #2e7d4f; background: #eff7f2; }
+.jakh-plan-other { border-inline-start-color: #b9cac7; background: #f4f7f6; color: #5c7076; }
+.jakh-plan-clash { border-color: #a3372b; }
+.jakh-plan-now { color: #2e7d4f; }
+.jakh-plan-late { color: #a3372b; }
+.jakh-plan-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 18px; dt { color: #5c7076; font-weight: 500; font-size: 13px; } dd { margin: 0; overflow-wrap: anywhere; } }
+.jakh-plan-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; label { font-weight: 600; } p { grid-column: 1 / -1; margin: 0; } .form-control, .form-select { margin-top: 4px; border: 1px solid #b9cac7; padding-inline: 10px; } }
+
+.jakh-shop {
+    max-width: 1100px;
+    margin: 0 auto 8px;
+    h2 { font-size: 17px; font-weight: 650; margin: 0; }
+}
+.jakh-shop-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px;
+    button { display: grid; gap: 4px; text-align: start; padding: 14px 16px; background: #fff; color: inherit; border: 1px solid #e0e7e6; border-radius: 12px; }
+    strong { font-size: 27px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    span { font-size: 13px; }
+}
+.jakh-shop-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 380px)"}, 1fr)); gap: 16px; align-items: start; }
+.jakh-shop-panel { background: #fff; border: 1px solid #e0e7e6; border-radius: 12px; padding: 16px 18px; header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; } ul { list-style: none; margin: 0; padding: 0; } }
+.jakh-shop-centres li { display: grid; gap: 3px; padding: 10px 0; border-top: 1px solid #e3ebe9; overflow-wrap: anywhere; .jakh-plan-load { margin: 2px 0 0; } }
+.jakh-shop-waiting button { display: flex; gap: 12px; width: 100%; padding: 8px 4px; text-align: start; color: inherit; background: none; border: 0; border-top: 1px solid #e3ebe9; strong { min-width: 26px; color: #146e65; } &:hover { background: #eef5f3; } }
+.jakh-shop-figures button, .jakh-shop-waiting button { &:focus-visible { outline: 3px solid #146e65; outline-offset: 2px; } }
+.jakh-area .jakh-shop-more { margin: 24px 0 10px; }

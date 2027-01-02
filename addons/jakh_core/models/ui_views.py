@@ -1,4 +1,8 @@
 """Empty business views must represent actual records, not generated examples."""
+import re
+
+from lxml import etree
+
 from odoo import api, models
 
 
@@ -112,3 +116,61 @@ class BusinessViews(models.AbstractModel):
             if node.tag in ('kanban', 'list', 'graph', 'pivot', 'cohort') and 'sample' in node.attrib:
                 node.set('sample', '0')
         return arch, view
+
+    @api.model
+    def get_view(self, view_id=None, view_type='form', **options):
+        """A list of records, or a button to a list, that the reader may not open is left out. Otherwise the whole screen stops with a refusal."""
+        result = super().get_view(view_id, view_type, **options)
+        if self.env.su or view_type not in ('form', 'list', 'kanban'):
+            return result
+        arch = etree.fromstring(result['arch'])
+        hidden = self._jakh_hide_unreadable(arch)
+        if hidden:
+            for page in arch.iter('page'):
+                inside = [node for node in page.iter('field') if next(node.iterancestors('field', 'page')) is page]
+                if inside and all(node.get('invisible') in ('1', 'True') for node in inside):
+                    page.set('invisible', 'True')
+            result['arch'] = etree.tostring(arch, encoding='unicode')
+        return result
+
+    def _jakh_hide_unreadable(self, parent):
+        hidden = 0
+        for node in parent:
+            field = self._fields.get(node.get('name')) if node.tag == 'field' else None
+            if field is not None and field.type in ('one2many', 'many2many'):
+                lines = self.env[field.comodel_name]
+                if lines.has_access('read'):
+                    hidden += lines._jakh_hide_unreadable(node)
+                else:
+                    # The engine reads no lines of a field that is never shown, and conditions may still name it.
+                    node.set('column_invisible' if parent.tag == 'list' else 'invisible', 'True')
+                    hidden += 1
+                continue
+            if node.tag == 'button' and node.get('type') == 'action' and (node.get('name') or '').isdigit():
+                action = self.env['ir.actions.act_window'].sudo().browse(int(node.get('name'))).exists()
+                target = self.env.get(action.res_model) if action else None
+                if target is not None and not target._transient and not target.has_access('read'):
+                    node.set('column_invisible' if parent.tag == 'list' else 'invisible', 'True')
+                    hidden += 1
+            hidden += self._jakh_hide_unreadable(node)
+        return hidden
+
+
+class WindowAction(models.Model):
+    _inherit = 'ir.actions.act_window'
+
+    @api.model
+    def _jakh_drop_missing_filters(self):
+        """Some supplied screens name an opening filter that their search no longer has. The engine skips it without a word; here it goes."""
+        for menu in self.env['ir.ui.menu'].sudo().with_context(active_test=False).search([]):
+            action = menu.action
+            if not action or action._name != self._name or action.res_model not in self.env:
+                continue
+            named = re.findall(r'search_default_(\w+)', action.context or '')
+            missing = named and set(named) - action._jakh_filter_names()
+            if missing:
+                action.context = re.sub(r"""['"]search_default_(?:%s)['"]\s*:\s*[^,}]+,?\s*""" % '|'.join(sorted(missing)), '', action.context)
+
+    def _jakh_filter_names(self):
+        arch = self.env[self.res_model].get_view(self.search_view_id.id, 'search')['arch']
+        return {node.get('name') for node in etree.fromstring(arch).iter('filter', 'field')}

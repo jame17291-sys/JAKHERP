@@ -16,6 +16,9 @@ SICK_TYPES = {'jakh_resources.uae_leave_sick_full': 'full', 'jakh_resources.uae_
               'jakh_resources.uae_leave_sick_unpaid': 'unpaid'}
 # Article 31(3): (stage, days) in order; 90 days a year in all.
 SICK_STAGES = (('full', 15), ('half', 30), ('unpaid', 45))
+# The engine's general kinds for the same absences, in the Emirates; the law's own kinds replace them.
+REPLACED_TYPES = ('hr_work_entry.uae_work_entry_type_legal_leave', 'hr_work_entry.uae_work_entry_type_sick_leave',
+                  'hr_work_entry.uae_work_entry_type_unpaid_leave')
 COUNTED = ('confirm', 'validate1', 'validate')
 
 
@@ -38,6 +41,20 @@ def service_year_start(first_day, on):
     if not first_day or first_day > on:
         return date(on.year, 1, 1)
     return first_day + relativedelta(years=relativedelta(on, first_day).years)
+
+
+class LeaveKind(models.Model):
+    _inherit = 'hr.work.entry.type'
+
+    @api.model
+    def _jakh_hide_replaced_kinds(self):
+        """Two kinds for one absence confuse everybody who asks for leave. A general kind that nobody has used yet
+        leaves the choices; one with records stays, and the administrator decides."""
+        kinds = self.browse([kind.id for name in REPLACED_TYPES if (kind := self.env.ref(name, raise_if_not_found=False))])
+        for kind in kinds.filtered('time_off_selectable'):
+            if not any(self.env[model].with_context(active_test=False).search_count([('work_entry_type_id', '=', kind.id)], limit=1)
+                       for model in ('hr.leave', 'hr.leave.allocation', 'hr.leave.accrual.plan')):
+                kind.time_off_selectable = False
 
 
 class HrLeave(models.Model):

@@ -102,7 +102,7 @@ msgid ""
 "Award direct cost, cost budget and BOQ identity must match the frozen "
 "approved study."
 msgstr ""
-"يجب أن تطابق التكلفة المباشرة وموازنة التكلفة وهوية البند عند الترسية "
+"يجب أن تطابق التكلفة المباشرة وميزانية التكلفة وهوية البند عند الترسية "
 "الدراسة المعتمدة الثابتة."
 
 #. module: jakh_workflow
@@ -255,7 +255,7 @@ msgstr "2. جدول الكميات"
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__step_budget
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
 msgid "3. Budget"
-msgstr "3. الموازنة"
+msgstr "3. الميزانية"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__step_team
@@ -332,7 +332,7 @@ msgstr "عدد المرفقات"
 #. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "Budgets are released."
-msgstr "تم اعتماد الموازنات."
+msgstr "تم اعتماد الميزانيات."
 
 #. module: jakh_workflow
 #. odoo-python
@@ -628,7 +628,7 @@ msgstr "الإعداد"
 #. module: jakh_workflow
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
 msgid "Open WBS & budgets"
-msgstr "فتح هيكل تجزئة العمل والموازنات"
+msgstr "فتح هيكل تجزئة العمل والميزانيات"
 
 #. module: jakh_workflow
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
@@ -783,7 +783,7 @@ msgstr "ملاحظة خطوة جدول الكميات"
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__step_budget_note
 msgid "Step Budget Note"
-msgstr "ملاحظة خطوة الموازنة"
+msgstr "ملاحظة خطوة الميزانية"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__step_project_note
@@ -840,7 +840,7 @@ msgstr "يعتمد المدير التقدير ويسلّمه؛ وينشئ ذل�
 #. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "The director checks each WBS budget and releases it."
-msgstr "يراجع المدير موازنة كل بند في هيكل تجزئة العمل ويعتمدها."
+msgstr "يراجع المدير ميزانية كل بند في هيكل تجزئة العمل ويعتمدها."
 
 #. module: jakh_workflow
 #. odoo-python
@@ -984,12 +984,12 @@ msgstr "%s قيود تكلفة"
 #: model:ir.actions.act_window,name:jakh_workflow.action_mobilisation_status
 #: model:ir.ui.menu,name:jakh_workflow.menu_mobilisation_status
 msgid "Mobilisation status"
-msgstr "حالة التجهيز"
+msgstr "حالة التعبئة والحشد"
 
 #. module: jakh_workflow
 #: model:jakh.report.catalogue,purpose:jakh_workflow.report_m01
 msgid "Where each project's mobilisation plan stands."
-msgstr "موقف خطة التجهيز لكل مشروع."
+msgstr "موقف خطة التعبئة والحشد لكل مشروع."
 
 #. module: jakh_workflow
 #: model:jakh.report.catalogue,audience:jakh_workflow.report_m01
@@ -1003,12 +1003,12 @@ msgstr "مديرو المشاريع، مدير الإنشاءات"
 #: model:ir.ui.menu,name:jakh_workflow.menu_mobilisation_assets
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_pivot
 msgid "Mobilisation assets by source and cost"
-msgstr "أصول التجهيز حسب المصدر والتكلفة"
+msgstr "أصول التعبئة والحشد حسب المصدر والتكلفة"
 
 #. module: jakh_workflow
 #: model:jakh.report.catalogue,purpose:jakh_workflow.report_m02
 msgid "What each mobilisation brings to site, where from and at what cost."
-msgstr "ما يجلبه كل تجهيز إلى الموقع ومن أين وبأي تكلفة."
+msgstr "ما تجلبه كل تعبئة وحشد إلى الموقع ومن أين وبأي تكلفة."
 
 #. module: jakh_workflow
 #: model:jakh.report.catalogue,audience:jakh_workflow.report_m02
@@ -1036,7 +1036,7 @@ msgstr "مهندسو حصر الكميات، مديرو المشاريع، مد�
 #: model:ir.model,name:jakh_workflow.model_jakh_demobilisation_return
 #: model:ir.ui.menu,name:jakh_workflow.menu_demobilisation_returns
 msgid "Demobilisation returns, off-hire and write-offs"
-msgstr "مرتجعات فك التجهيز وإنهاء الاستئجار والشطب"
+msgstr "مرتجعات إخلاء الموقع وإنهاء الاستئجار والشطب"
 
 #. module: jakh_workflow
 #: model:jakh.report.catalogue,purpose:jakh_workflow.report_m04
@@ -2281,7 +2281,7 @@ msgstr "تعيين فريق المشروع"
 #. module: jakh_workflow
 #: model_terms:ir.actions.act_window,help:jakh_workflow.action_project_onboarding
 msgid "Project, BOQ, budget, team, review and activate, then mobilise. Each step shows who does it and opens the right screen."
-msgstr "المشروع وجدول الكميات والموازنة والفريق والمراجعة والتفعيل، ثم التعبئة والحشد. تُظهر كل خطوة من يتولاها وتفتح الشاشة المناسبة."
+msgstr "المشروع وجدول الكميات والميزانية والفريق والمراجعة والتفعيل، ثم التعبئة والحشد. تُظهر كل خطوة من يتولاها وتفتح الشاشة المناسبة."
 
 #. module: jakh_workflow
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__chosen_source__purchase
@@ -3838,7 +3838,7 @@ msgstr "جدول الكميات"
 #. module: jakh_workflow
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
 msgid "Budget"
-msgstr "الموازنة"
+msgstr "الميزانية"
 
 #. module: jakh_workflow
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form

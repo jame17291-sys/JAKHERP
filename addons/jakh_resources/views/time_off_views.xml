@@ -36,4 +36,6 @@
         </xpath>
     </field>
   </record>
+  <!-- The supplied filter compares world time: 1 January in Dubai begins in the old year and was missing. -->
+  <record id="hr_holidays.open_view_public_holiday" model="ir.actions.act_window"><field name="context">{}</field></record>
 </odoo>

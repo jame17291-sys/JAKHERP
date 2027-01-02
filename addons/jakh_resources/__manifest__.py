@@ -1,6 +1,6 @@
 {
     'name': 'JAKH People, Plant and Time',
-    'version': '20.0.1.55.0',
+    'version': '20.0.1.55.1',
     'category': 'Construction',
     'summary': 'Employees, time off, attendance, WBS timesheets, plant, fleet and purchase agreements in JAKH navigation',
     'author': 'JAKH',
@@ -47,6 +47,7 @@
                                # Employee 360 (R45): the employee record's Overview tab.
                                'jakh_resources/static/src/employee_360.js', 'jakh_resources/static/src/employee_360.xml',
                                'jakh_resources/static/src/employee_360.scss']},
+    'post_init_hook': 'post_init_hook',
     'uninstall_hook': 'uninstall_hook',
     'application': False,
     'installable': True,

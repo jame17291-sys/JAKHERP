@@ -46,6 +46,19 @@ The one-time scripts of the R19–R45 demo releases, their server clean-ups and 
 copies) were removed on 29 December 2026 at the owner's request: each had already run or been replaced by
 `deploy/release/run_demo_release.sh`. Older notes still name them; Git history keeps them. Never run them again.
 
+# 1 January 2027 — Demo ERP from `main` at `213bae50`: LIVE
+
+Owner-run from Cloud Shell with `deploy/release/run_demo_release.sh` (owner-pasted output); `COMMITTED` at about
+14:55 UTC. Run `261230-213bae5-r1`, app `jakh-demo-261230-213bae5-r1-live`, golden copy for the nightly reset
+`2027-01-01T143153Z`.
+
+- New on the demo: the Documentation app with its step-by-step guides, and the fabrication, quality and contract work
+  merged up to that commit. The examples for people records were left out: they did not fit the demo's own data
+  (corrected afterwards in PR #90, for the next release).
+- Public check by the agent after the switch (signed out): sign-in page 200, `/web/health` 200.
+- Not checked: opening the Documentation app as a signed-in person on the public address.
+- The earlier release stays on the server as the way back until the clean-up (`leftovers`, then `clean <code>`).
+
 # 30 December 2026 — JAKH CRM (ops.jakh.net): Documents page LIVE
 
 Owner-run CRM update from `59dbd37ccf8d27dcbd7583ad275afaa759390abe` (PR #82), live between 10:57 and 11:00 UTC.

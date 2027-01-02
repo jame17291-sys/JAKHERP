@@ -25,7 +25,7 @@ msgstr "%(total)s فحصًا: %(hit)s تحتاج إلى انتباه، %(clear)s
 #. odoo-python
 #: code:addons/jakh_ai/lib/registry.py:0
 msgid "A WBS cost line: revised budget, commitments, actual cost, forecast and progress."
-msgstr "بند تكلفة في هيكل تجزئة العمل: الموازنة المعدّلة والالتزامات والتكلفة الفعلية والتوقع ونسبة الإنجاز."
+msgstr "بند تكلفة في هيكل تجزئة العمل: الميزانية المعدّلة والالتزامات والتكلفة الفعلية والتوقع ونسبة الإنجاز."
 
 #. module: jakh_ai
 #. odoo-python
@@ -49,7 +49,7 @@ msgstr "شهادة الدفع المرحلية للعميل تقيّم الأع�
 #. odoo-python
 #: code:addons/jakh_ai/lib/registry.py:0
 msgid "A construction project or its cost value reconciliation: budget, cost, forecast, margin, CPI and SPI."
-msgstr "مشروع إنشائي أو مطابقة التكلفة والقيمة له: الموازنة والتكلفة والتوقع والهامش ومؤشرا أداء التكلفة والجدول الزمني."
+msgstr "مشروع إنشائي أو مطابقة التكلفة والقيمة له: الميزانية والتكلفة والتوقع والهامش ومؤشرا أداء التكلفة والجدول الزمني."
 
 #. module: jakh_ai
 #. odoo-python
@@ -378,7 +378,7 @@ msgstr "اعتمادات تنتظر منذ مدة طويلة"
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
 msgid "Approve a forecast, revise the budget or stop further commitments on this line."
-msgstr "اعتمد توقعًا أو عدّل الموازنة أو أوقف أي التزامات أخرى على هذا البند."
+msgstr "اعتمد توقعًا أو عدّل الميزانية أو أوقف أي التزامات أخرى على هذا البند."
 
 #. module: jakh_ai
 #. odoo-python
@@ -492,13 +492,13 @@ msgstr "المفوتر"
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
 msgid "Budget line over budget"
-msgstr "بند موازنة تجاوز الموازنة"
+msgstr "بند ميزانية تجاوز الميزانية"
 
 #. module: jakh_ai
 #. odoo-python
 #: code:addons/jakh_ai/models/collect.py:0
 msgid "Budget lines"
-msgstr "بنود الموازنة"
+msgstr "بنود الميزانية"
 
 #. module: jakh_ai
 #. odoo-python
@@ -716,7 +716,7 @@ msgstr "الالتزامات"
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
 msgid "Commitments above the revised budget"
-msgstr "التزامات تتجاوز الموازنة المعدّلة"
+msgstr "التزامات تتجاوز الميزانية المعدّلة"
 
 #. module: jakh_ai
 #: model:ir.model,name:jakh_ai.model_res_company model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_feedback__company_id model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__company_id
@@ -1088,7 +1088,7 @@ msgstr "هامش الربح المتوقع دون الحد"
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0 code:addons/jakh_ai/models/collect.py:0
 msgid "Forecasts on budget fallback"
-msgstr "توقعات قائمة على الموازنة بدلًا من توقع معتمد"
+msgstr "توقعات قائمة على الميزانية بدلًا من توقع معتمد"
 
 #. module: jakh_ai
 #. odoo-python
@@ -1547,7 +1547,7 @@ msgstr "بند أمر دون بند في هيكل تجزئة العمل"
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
 msgid "Order lines against the remaining WBS budget"
-msgstr "بنود الأمر مقابل الموازنة المتبقية في هيكل تجزئة العمل"
+msgstr "بنود الأمر مقابل الميزانية المتبقية في هيكل تجزئة العمل"
 
 #. module: jakh_ai
 #. odoo-python
@@ -1756,13 +1756,13 @@ msgstr "خفّض الكمية التراكمية إلى كمية العقد نا
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
 msgid "Reduce the requisition, or revise the WBS budget before approval."
-msgstr "خفّض طلب الشراء، أو عدّل موازنة هيكل تجزئة العمل قبل الاعتماد."
+msgstr "خفّض طلب الشراء، أو عدّل ميزانية هيكل تجزئة العمل قبل الاعتماد."
 
 #. module: jakh_ai
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
 msgid "Release the WBS budget line before the requisition is approved."
-msgstr "اعتمد بند موازنة هيكل تجزئة العمل قبل اعتماد طلب الشراء."
+msgstr "اعتمد بند ميزانية هيكل تجزئة العمل قبل اعتماد طلب الشراء."
 
 #. module: jakh_ai
 #. odoo-python
@@ -1813,7 +1813,7 @@ msgstr "انقضى التاريخ المطلوب ولم يُطلب شيء"
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
 msgid "Requisition against the remaining WBS budget"
-msgstr "طلب الشراء مقابل الموازنة المتبقية في هيكل تجزئة العمل"
+msgstr "طلب الشراء مقابل الميزانية المتبقية في هيكل تجزئة العمل"
 
 #. module: jakh_ai
 #. odoo-python
@@ -1853,7 +1853,7 @@ msgstr "المراجعة"
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
 msgid "Review the budget line and its material use."
-msgstr "راجع بند الموازنة واستخدام المواد عليه."
+msgstr "راجع بند الميزانية واستخدام المواد عليه."
 
 #. module: jakh_ai
 #. odoo-python
@@ -1906,19 +1906,19 @@ msgstr "المراجعات بالذكاء الاصطناعي لكل شخص يو�
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
 msgid "Revise the WBS budget or reduce the order before it is confirmed."
-msgstr "عدّل موازنة هيكل تجزئة العمل أو خفّض الأمر قبل تأكيده."
+msgstr "عدّل ميزانية هيكل تجزئة العمل أو خفّض الأمر قبل تأكيده."
 
 #. module: jakh_ai
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
 msgid "Revise the budget or stop further commitments."
-msgstr "عدّل الموازنة أو أوقف أي التزامات أخرى."
+msgstr "عدّل الميزانية أو أوقف أي التزامات أخرى."
 
 #. module: jakh_ai
 #. odoo-python
 #: code:addons/jakh_ai/models/collect.py:0
 msgid "Revised budget"
-msgstr "الموازنة المعدّلة"
+msgstr "الميزانية المعدّلة"
 
 #. module: jakh_ai
 #. odoo-python
@@ -2380,13 +2380,13 @@ msgstr "التصويت"
 #. odoo-python
 #: code:addons/jakh_ai/models/collect.py:0
 msgid "WBS budget remaining without this requisition"
-msgstr "موازنة هيكل تجزئة العمل المتبقية دون طلب الشراء هذا"
+msgstr "ميزانية هيكل تجزئة العمل المتبقية دون طلب الشراء هذا"
 
 #. module: jakh_ai
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
 msgid "WBS line over budget or over-committed"
-msgstr "بند هيكل تجزئة العمل متجاوز للموازنة أو للالتزامات"
+msgstr "بند هيكل تجزئة العمل متجاوز للميزانية أو للالتزامات"
 
 #. module: jakh_ai
 #. odoo-python
@@ -2431,7 +2431,7 @@ msgstr "مكان تشغيل Claude"
 #. odoo-python
 #: code:addons/jakh_ai/lib/registry.py:0
 msgid "Where the project stands against budget and programme, and which controls need action."
-msgstr "موقف المشروع مقابل الموازنة والبرنامج الزمني، وأي الضوابط تحتاج إلى إجراء."
+msgstr "موقف المشروع مقابل الميزانية والبرنامج الزمني، وأي الضوابط تحتاج إلى إجراء."
 
 #. module: jakh_ai
 #. odoo-python
@@ -2461,13 +2461,13 @@ msgstr "ما إذا كانت اليومية مكتملة وما إذا كانت 
 #. odoo-python
 #: code:addons/jakh_ai/lib/registry.py:0
 msgid "Whether the line is within budget, over-committed or forecast to overrun, and what to correct."
-msgstr "ما إذا كان البند ضمن الموازنة أو متجاوزًا للالتزامات أو يُتوقع تجاوزه، وما الذي يجب تصحيحه."
+msgstr "ما إذا كان البند ضمن الميزانية أو متجاوزًا للالتزامات أو يُتوقع تجاوزه، وما الذي يجب تصحيحه."
 
 #. module: jakh_ai
 #. odoo-python
 #: code:addons/jakh_ai/lib/registry.py:0
 msgid "Whether the requisition can be approved within the released budget and ordered in time."
-msgstr "ما إذا كان يمكن اعتماد طلب الشراء ضمن الموازنة المعتمدة وطلبه في الوقت المناسب."
+msgstr "ما إذا كان يمكن اعتماد طلب الشراء ضمن الميزانية المعتمدة وطلبه في الوقت المناسب."
 
 #. module: jakh_ai
 #. odoo-python

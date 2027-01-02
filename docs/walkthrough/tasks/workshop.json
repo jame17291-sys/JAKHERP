@@ -100,6 +100,163 @@
   ]
  },
  {
+  "key": "plan-week",
+  "area": "workshop",
+  "topic": "planning-board",
+  "roles": [
+   "production_manager",
+   "director"
+  ],
+  "menu": "jakh_manufacturing.menu_board",
+  "title": [
+   "Plan the week of the workshop",
+   "تخطيط أسبوع الورشة"
+  ],
+  "when": [
+   "Every week, and again when a machine stops or an order changes.",
+   "كل أسبوع، ومرة أخرى عند توقف آلة أو تغيّر أمر."
+  ],
+  "shots": [
+   {
+    "person": "production_manager",
+    "action": "jakh_manufacturing.action_board",
+    "steps": [
+     [
+      "css:.jakh-plan-waiting",
+      "Start with the orders without a time. The date each one is needed is on its card.",
+      "ابدأ بالأوامر التي لا وقت لها. يظهر على كل بطاقة تاريخ الحاجة إليها."
+     ],
+     [
+      "css:.jakh-plan-waiting header button",
+      "Press {} to plan them all, or press one card to plan only that order.",
+      "اضغط {} لتخطيطها كلها، أو اضغط بطاقة واحدة لتخطيط ذلك الأمر فقط."
+     ],
+     [
+      "css:.jakh-plan-table tbody tr:first-child",
+      "Each row is a work centre and each column a day. The bar shows how many of its hours are used.",
+      "كل صف مركز عمل وكل عمود يوم. يبيّن الشريط كم ساعة استُخدمت منه."
+     ]
+    ]
+   },
+   {
+    "person": "production_manager",
+    "stay": true,
+    "click": [
+     "css:.jakh-plan-table .jakh-plan-job[draggable=true]"
+    ],
+    "steps": [
+     [
+      "css:.jakh-plan-form input[type=date]",
+      "Drag an operation to another day, or press it and choose the day here.",
+      "اسحب عملية إلى يوم آخر، أو اضغط عليها واختر اليوم هنا."
+     ],
+     [
+      "css:.jakh-plan-form select",
+      "Choose another work centre if this one is full or stopped.",
+      "اختر مركز عمل آخر إذا كان هذا ممتلئًا أو متوقفًا."
+     ],
+     [
+      "css:.modal-footer .btn-primary",
+      "Press {}. The later operations of the order move along when they have to.",
+      "اضغط {}. تتحرك العمليات التالية للأمر معها عند الحاجة."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The workshop screen shows the work in the new order. Orders that end after the day they are needed are marked as late.",
+   "تعرض شاشة الورشة العمل بالترتيب الجديد. وتُعلَّم الأوامر التي تنتهي بعد يوم الحاجة إليها بأنها متأخرة."
+  ],
+  "help": [
+   [
+    "A work centre broke down",
+    "Enter the stoppage on the work centre. The board then says which operations lost their time and offers a new time for them.",
+    "تعطّل مركز عمل",
+    "سجّل التوقف على مركز العمل. عندها تبيّن اللوحة العمليات التي فقدت وقتها وتقترح لها وقتًا جديدًا."
+   ],
+   [
+    "The operation cannot be moved",
+    "Work that has started stays where it is until the workshop finishes it.",
+    "لا يمكن نقل العملية",
+    "العمل الذي بدأ يبقى في مكانه حتى تنهيه الورشة."
+   ]
+  ]
+ },
+ {
+  "key": "order-missing-material",
+  "area": "workshop",
+  "topic": "material-plan",
+  "roles": [
+   "production_manager",
+   "procurement",
+   "storekeeper"
+  ],
+  "menu": "jakh_manufacturing.menu_material_plan",
+  "title": [
+   "Order the material the workshop will miss",
+   "طلب المواد التي ستنقص الورشة"
+  ],
+  "when": [
+   "After you plan the week, and whenever a delivery is late.",
+   "بعد تخطيط الأسبوع، وكلما تأخر توريد."
+  ],
+  "shots": [
+   {
+    "person": "procurement",
+    "action": "jakh_manufacturing.action_material_plan",
+    "steps": [
+     [
+      "css:.o_data_row td[name=product_id]",
+      "Open a product that is missing. Red is missing and orange comes too late.",
+      "افتح منتجًا ناقصًا. الأحمر ناقص والبرتقالي يصل متأخرًا."
+     ],
+     [
+      "column:to_order",
+      "{} is the quantity nobody has ordered yet. {column:order_by} is the last day to order it.",
+      "{} هي الكمية التي لم يطلبها أحد بعد. و{column:order_by} هو آخر يوم لطلبها."
+     ]
+    ]
+   },
+   {
+    "person": "procurement",
+    "stay": true,
+    "click": [
+     "row:0"
+    ],
+    "steps": [
+     [
+      "field:line_ids",
+      "Check how it was worked out: every need and every delivery by date, and what is left after each.",
+      "راجع كيف حُسبت: كل احتياج وكل توريد حسب التاريخ، والمتبقي بعد كل منها."
+     ],
+     [
+      "button:action_buy",
+      "Press {}. A request for quotation opens with the supplier, the quantity and the day filled in.",
+      "اضغط {}. يُفتح طلب عرض سعر وفيه المورّد والكمية واليوم."
+     ]
+    ]
+   }
+  ],
+  "result": [
+   "The product leaves the list of missing material once the order is confirmed.",
+   "يخرج المنتج من قائمة المواد الناقصة بعد تأكيد الأمر."
+  ],
+  "help": [
+   [
+    "The material is for one project",
+    "The button opens the document of that project. Ask for the material there, so the budget of the project is checked first.",
+    "المادة مطلوبة لمشروع واحد",
+    "يفتح الزر مستند ذلك المشروع. اطلب المادة منه لتُراجع ميزانية المشروع أولًا."
+   ],
+   [
+    "The workshop makes it itself",
+    "The production manager sees a button that starts a manufacturing order for the missing quantity.",
+    "الورشة تصنعها بنفسها",
+    "يرى مدير الإنتاج زرًا يبدأ أمر تصنيع بالكمية الناقصة."
+   ]
+  ]
+ },
+ {
   "key": "workshop-work",
   "area": "workshop",
   "topic": "workshop-screen",

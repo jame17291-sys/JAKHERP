@@ -54,6 +54,24 @@ class TestJakhAssurance(TransactionCase):
         with self.assertRaises(AccessError):
             revision.write({'state': 'draft'})
 
+    def test_project_manager_records_but_does_not_decide(self):
+        """Owner decision of 1 January 2027: accepting, verifying and closing stay with quality staff and directors."""
+        manager = new_test_user(self.env, login='jakh.case.manager', groups='jakh_core.group_project_manager')
+        start = fields.Datetime.now() + timedelta(days=1)
+        for kind in ('inspection', 'ncr', 'permit', 'incident', 'snag'):
+            case = self.env['jakh.assurance.case'].with_user(manager).create({
+                'name': 'Synthetic ' + kind, 'kind': kind, 'project_id': self.project.id, 'due_date': fields.Date.today(),
+                'description': '<p>QA finding</p>', 'permit_start': kind == 'permit' and start,
+                'permit_end': kind == 'permit' and start + timedelta(hours=8)})
+            case.write({'name': case.name + ', corrected'})
+            case.action_submit()
+            for decision in ('action_start', 'action_close', 'action_cancel'):
+                with self.assertRaises(AccessError):
+                    getattr(case, decision)()
+            self.assertEqual(case.state, 'submitted')
+        with self.assertRaises(AccessError):
+            self.document.with_user(manager).write({'name': 'Project managers do not register documents'})
+
     def test_quality_action_independent_verification(self):
         case = self.env['jakh.assurance.case'].with_user(self.author).create({
             'name': 'Synthetic NCR', 'kind': 'ncr', 'project_id': self.project.id,
