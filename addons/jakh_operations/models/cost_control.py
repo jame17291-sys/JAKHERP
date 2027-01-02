@@ -294,7 +294,7 @@ class PurchaseOrder(models.Model):
                 missing = order.order_line.filtered(lambda line: not line.display_type and not line.jakh_wbs_id)
                 if missing:
                     raise UserError(_('Charge every line of %(order)s to a WBS line before confirming it: %(lines)s.',
-                                      order=order.name, lines=', '.join(missing.mapped('name'))))
+                                      order=order.name, lines=', '.join(line.name or line.product_id.display_name for line in missing)))
         result = super().button_confirm()
         self.order_line._jakh_sync_direct_commitment()
         return result

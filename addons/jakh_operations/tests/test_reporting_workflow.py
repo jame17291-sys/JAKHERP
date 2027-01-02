@@ -454,6 +454,26 @@ class TestReportingWorkflow(TransactionCase):
         with self.assertRaises(AccessError):
             report.write({'cash_report_complete': True})
 
+    def test_the_balance_sheet_shows_the_result_that_is_not_closed_yet(self):
+        """Full test, no. 109: assets and debts differed by the result, and no line said so."""
+        def sheet(date_to):
+            report = self.env['jakh.financial.report'].with_user(self.manager).create({
+                'company_id': self.env.company.id, 'report_type': 'balance_sheet', 'date_from': '2026-01-01', 'date_to': date_to})
+            report.action_generate()
+            return report
+        before = {line.label: line.balance for line in sheet('2026-02-28').line_ids.filtered(lambda row: not row.account_id)}
+        self._journal('2025-06-10', [(self.bank, 300), (self.income, -300)])
+        self._journal('2026-01-10', [(self.expense, 100), (self.accrual, -100)])
+        report = sheet('2026-02-28')
+        self.assertTrue(self.env.company.currency_id.is_zero(sum(report.line_ids.mapped('balance'))), 'both sides are equal')
+        result = report.line_ids.filtered(lambda row: not row.account_id)
+        grown = [line.balance - before.get(line.label, 0) for line in result]
+        self.assertEqual(sorted(grown), [-300, 100], 'the profit of earlier years, and the loss of this one')
+        items = self.env['account.move.line'].search(result[-1].action_drill()['domain'])
+        self.assertAlmostEqual(sum(items.mapped('balance')), result[-1].balance)
+        self.assertIn(self.expense, items.account_id)
+        self.assertEqual(report.action_export_xlsx()['type'], 'ir.actions.act_url')
+
     def test_financial_exports_cover_posted_statements_and_regenerate_current_scope(self):
         self._journal('2026-01-10', [(self.expense, 100), (self.accrual, -100)])
         for kind in ('trial_balance', 'general_ledger', 'profit_loss', 'balance_sheet', 'receivable_aging', 'payable_aging'):

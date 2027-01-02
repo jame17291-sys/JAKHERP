@@ -121,6 +121,13 @@ class CustomerProduct(unittest.TestCase):
                 result=product.verify_release_inventory(env,runtime)
                 self.assertEqual(result['modules'],1+len(product.REQUIRED_ADDONS))
                 self.assertEqual(len(result['runtime_manifest_sha256']),64)
+                with patch('build_framework_fork.verify_runtime',return_value=({'includedModules':['base','l10n_ae','l10n_sa',*product.REQUIRED_ADDONS]},None)):
+                    modules.mapped.return_value=['base','l10n_ae',*product.REQUIRED_ADDONS]
+                    self.assertEqual(product.verify_release_inventory(env,runtime)['modules'],3+len(product.REQUIRED_ADDONS),
+                                     "a customer system installs its own country's localisation only")
+                    modules.mapped.return_value=['base','l10n_ae','another_app',*product.REQUIRED_ADDONS]
+                    with self.assertRaisesRegex(ValueError,'installed-module inventory'):
+                        product.verify_release_inventory(env,runtime)
                 modules.mapped.return_value=['base']
                 with self.assertRaisesRegex(ValueError,'installed-module inventory'):
                     product.verify_release_inventory(env,runtime)

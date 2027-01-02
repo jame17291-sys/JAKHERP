@@ -7,6 +7,9 @@ Run as root on the VM (systemd timers installed by `install`):
                              new dated folder in the bucket (never overwrites)
     jakh_backup.py verify    download the newest backup, check hashes, restore it
                              into a throwaway PostgreSQL (no network) and count rows
+                             (--backup STAMP: that one instead of the newest). Putting a
+                             backup back into a running customer system is
+                             deploy/release/tenant.py restore
     jakh_backup.py status    print the newest local and remote backups
 With --tenant NAME (deploy/tenants/NAME.json, plan step 2) every command works on that
 customer system instead: its own configuration, local copies, bucket folder
@@ -181,9 +184,29 @@ def newest_remote(config):
     return sorted(folders)[-1]
 
 
-def verify(config):
-    """Restore the newest remote backup into a disposable, network-less PostgreSQL."""
-    folder = newest_remote(config)
+def remote_folder(config, stamp=None):
+    """The bucket folder of one backup, the newest without a stamp."""
+    if not stamp:
+        return newest_remote(config)
+    if not STAMP.fullmatch(stamp):
+        raise Failed('A backup is named like 2027-01-31T025000Z')
+    return '%s/daily/%s/' % (remote_root(config), stamp)
+
+
+def fetch(folder, work):
+    """Download one backup into ``work`` and check it against its recorded hashes. Returns its manifest."""
+    gcloud('cp', folder + '*', work)
+    manifest = json.loads((work / 'manifest.json').read_text())
+    for file_name, details in manifest['files'].items():
+        if file_sha(work / file_name) != details['sha256']:
+            raise Failed('Downloaded %s does not match its recorded hash' % file_name)
+    return manifest
+
+
+def verify(config, stamp=None, query=None):
+    """Restore the newest remote backup, or the one named, into a disposable, network-less PostgreSQL. The answer to ``query``
+    there, one string a line, comes back as 'lines'."""
+    folder = remote_folder(config, stamp)
     work = local_dir(config) / 'verify'
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(mode=0o700, parents=True)
@@ -191,11 +214,7 @@ def verify(config):
     user, image = db_user_and_image(config)
     run('docker', 'rm', '-f', name, check=False)
     try:
-        gcloud('cp', folder + '*', work)
-        manifest = json.loads((work / 'manifest.json').read_text())
-        for file_name, details in manifest['files'].items():
-            if file_sha(work / file_name) != details['sha256']:
-                raise Failed('Downloaded %s does not match its recorded hash' % file_name)
+        fetch(folder, work)
         run('docker', 'run', '-d', '--name', name, '--network', 'none', '--tmpfs', '/var/lib/postgresql/data',
             '-e', 'POSTGRES_USER=' + user, '-e', 'POSTGRES_PASSWORD=' + secrets.token_urlsafe(24),
             '-e', 'POSTGRES_DB=' + config['database'], '-v', '%s:/backup:ro' % work, image)
@@ -217,12 +236,13 @@ def verify(config):
                      "(select count(*) from ir_module_module where state = 'installed'), "
                      "(select count(*) from ir_attachment)")
         users, companies, modules, attachments = (int(value) for value in counts.split('|'))
+        lines = {'lines': out('docker', 'exec', name, 'psql', '-U', user, '-d', config['database'], '-Atc', query).splitlines()} if query else {}
         files = int(out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/backup:ro' % work, '--entrypoint', 'sh',
                         image, '-c', 'tar -tzf /backup/data.tar.gz | wc -l'))
         if users < 2 or companies < 1 or modules < 50 or files < 2:
             raise Failed('The restored copy looks incomplete')
         return {'restored': folder.rstrip('/').rsplit('/', 1)[-1], 'users': users, 'companies': companies,
-                'installed_modules': modules, 'attachments': attachments, 'filestore_entries': files}
+                'installed_modules': modules, 'attachments': attachments, 'filestore_entries': files, **lines}
     finally:
         run('docker', 'rm', '-f', name, check=False)
         shutil.rmtree(work, ignore_errors=True)
@@ -327,6 +347,7 @@ def main():
     parser.add_argument('command', choices=('install', 'run', 'verify', 'status'))
     parser.add_argument('--bucket')
     parser.add_argument('--tenant', help='a customer system (deploy/tenants/NAME.json); omit for the original jakh.net install')
+    parser.add_argument('--backup', help='verify: the backup to test, named as in the bucket; the newest when omitted')
     parser.add_argument('--alert-key-file', help='install --tenant on a host without the JAKH website: the Brevo key file')
     args = parser.parse_args()
     if os.geteuid() != 0:
@@ -338,11 +359,11 @@ def main():
                       else install(args.bucket or ''))
         else:
             config = load_config(args.tenant)
-            result = {'run': backup, 'verify': verify, 'status': status}[args.command](config)
+            result = verify(config, args.backup) if args.command == 'verify' else {'run': backup, 'status': status}[args.command](config)
         print(json.dumps({'ok': True, 'command': args.command, **result}, indent=1, sort_keys=True))
         if args.command == 'verify':
             alert(config, 'JAKH backup restore test passed',
-                  'The newest off-VM backup (%(restored)s) restored cleanly: %(users)s users, %(companies)s companies, '
+                  'The off-VM backup of %(restored)s restored cleanly: %(users)s users, %(companies)s companies, '
                   '%(installed_modules)s installed modules, %(filestore_entries)s filestore entries.' % result)
     except Exception as error:  # noqa: BLE001 - report every failure, then exit non-zero
         message = str(error) if isinstance(error, Failed) else type(error).__name__

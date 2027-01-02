@@ -34,8 +34,8 @@ def form_action(record):
 
 
 def lock_records(records, budget=False, touch=False):
-    records.check_access('read' if budget else 'write')
-    if records:
+    if records:  # with nothing to lock, no right is needed: a requisition without an order was refused its Cancel
+        records.check_access('read' if budget else 'write')
         records.flush_recordset()
         # Only authorized IDs are locked. No financial values bypass ORM access.
         records.env.cr.execute('SELECT id FROM "%s" WHERE id = ANY(%%s) ORDER BY id FOR UPDATE' % records._table, [records.ids])
@@ -367,6 +367,9 @@ class PurchaseOrder(models.Model):
 
     def _create_jakh(self, values):
         require_role(self.env, ['group_manager', 'group_procurement'])
+        # The terms agreed with the supplier, as on an order typed by hand: without them its bill was due the day it was dated.
+        supplier = self.env['res.partner'].browse(values.get('partner_id')).with_company(values.get('company_id') or self.env.company)
+        values = {'payment_term_id': supplier.property_supplier_payment_term_id.id, **values}
         return super().create(values)
 
     def write(self, values):

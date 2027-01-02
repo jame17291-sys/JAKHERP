@@ -40,7 +40,7 @@ SHEETS = [
         ('city', 'City', 'المدينة', False),
     ], 'res.partner'),
     ('cost_codes', 'Cost codes', 'رموز التكلفة', [
-        ('code', 'Code', 'الرمز', True), ('name', 'Name', 'الاسم', True),
+        ('code', 'Code', 'الرمز', True), ('name', 'Name', 'الاسم', True), ('kind', 'Type', 'النوع', False),
     ], 'jakh.cost.code'),
     ('products', 'Products', 'المنتجات', [
         ('code', 'Code', 'الرمز', True), ('name', 'Name', 'الاسم', True), ('kind', 'Type', 'النوع', True),
@@ -76,6 +76,7 @@ SHEETS = [
 ]
 CHOICES = {
     ('partners', 'kind'): ('client', 'supplier', 'subcontractor'),
+    ('cost_codes', 'kind'): ('material', 'labour', 'equipment', 'subcontract', 'preliminaries', 'other'),
     ('products', 'kind'): ('material', 'service'),
     ('users', 'lang'): ('en_US', 'ar_001'),
     ('users', 'scope'): ('company', 'assigned'),
@@ -87,7 +88,7 @@ CHOICES = {
 # stock columns, but leaves these rows empty so they need an explicit choice.
 SETUP_EXAMPLES = {
     'partners': {'code': 'EXAMPLE-CLIENT', 'name': 'Example Crescent Properties', 'kind': 'client'},
-    'cost_codes': {'code': 'EXAMPLE-MAT', 'name': 'Façade materials'},
+    'cost_codes': {'code': 'EXAMPLE-MAT', 'name': 'Façade materials', 'kind': 'material'},
     'products': {'code': 'EXAMPLE-BRACKET', 'name': 'Galvanized support bracket',
                  'kind': 'material', 'unit': 'Units', 'cost': 35},
     'projects': {'name': 'EXAMPLE Crescent Tower', 'client': 'EXAMPLE-CLIENT'},
@@ -254,6 +255,7 @@ class ImplementationImport(models.Model):
             _('Use the codes as keys: importing the same code again updates the record instead of creating a duplicate.'),
             _('Order of import: users, partners, cost codes, products, projects, WBS & budgets, contract BOQ, employees, equipment, opening stock.'),
             _('Partners: Type is client, supplier or subcontractor. Products: Type is material or service; Unit must be an existing unit.'),
+            _('Cost codes: Type is material, labour, equipment, subcontract, preliminaries or other. Left empty, a new code becomes material.'),
             _('WBS & budgets: a released WBS keeps its budget; change it later with a budget revision. Release = yes releases a draft WBS.'),
             _('Contract BOQ: lines go to the project\'s draft contract (created for the project\'s client when missing).'),
             _('Opening stock: counted quantities for the main warehouse; stores review and apply them in Inventory.'),
@@ -275,7 +277,7 @@ class ImplementationImport(models.Model):
                      'vat': p.vat or '', 'city': p.city or ''}
                     for p in self.env['res.partner'].search([('ref', '!=', False), ('company_id', 'in', [False, company.id])], limit=MAX_ROWS)]
         if key == 'cost_codes':
-            return [{'code': c.code, 'name': c.name} for c in self.env['jakh.cost.code'].search([('company_id', '=', company.id)])]
+            return [{'code': c.code, 'name': c.name, 'kind': c.resource_type} for c in self.env['jakh.cost.code'].search([('company_id', '=', company.id)])]
         if key == 'products':
             return [{'code': p.default_code, 'name': p.name, 'kind': 'service' if p.type == 'service' else 'material',
                      'unit': p.uom_id.with_context(lang='en_US').name, 'cost': p.standard_price}
@@ -459,12 +461,17 @@ class ImplementationImport(models.Model):
         return 'created'
 
     def _apply_cost_codes(self, values):
-        code = _text(values.get('code'))
+        code, kind = _text(values.get('code')), _text(values.get('kind')).lower()
+        if kind and kind not in CHOICES[('cost_codes', 'kind')]:
+            raise RowError(_('Type must be material, labour, equipment, subcontract, preliminaries or other.'))
+        vals = {'name': _text(values.get('name'))}
+        if kind:
+            vals['resource_type'] = kind
         record = self.env['jakh.cost.code'].search([('code', '=', code), ('company_id', '=', self.company_id.id)], limit=1)
         if record:
-            record.write({'name': _text(values.get('name'))})
+            record.write(vals)  # an empty Type keeps the type the code has
             return 'updated'
-        self.env['jakh.cost.code'].create({'code': code, 'name': _text(values.get('name')), 'company_id': self.company_id.id})
+        self.env['jakh.cost.code'].create({**vals, 'code': code, 'company_id': self.company_id.id})
         return 'created'
 
     def _unit(self, value):
