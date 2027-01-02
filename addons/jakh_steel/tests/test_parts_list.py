@@ -35,6 +35,8 @@ class TestPartsList(SteelCase):
             self.read_list(self.project, samples.CSV.replace(';p1;1;', ';p1;0;').encode())
         found = self.read_list(self.project, samples.CSV.replace(';p1;1;', ';p1;;').encode())
         self.assertIn('no quantity, so each counts as one: 4', found.notes)
+        self.env['res.lang']._activate_lang('ar_001')
+        self.assertRegex(found.with_context(lang='ar_001').notes, '^هذه الصفوف بلا كمية.*: 4$')
 
     def test_a_model_holds_the_list_and_the_shapes(self):
         found = self.read_list(self.project, samples.model(), 'frame.ifc')
@@ -164,7 +166,11 @@ class TestMachineFiles(SteelCase):
         files = self.add(found, self.pack(p1_nc1=samples.dstv(), p3_nc1=samples.dstv('p3', 'HEB200', length=3990), x9_nc1=samples.dstv('x9'), bad_nc1=b'junk', read_txt=b'hi'), 'nc.zip')
         good, short, stray = (files.filtered(lambda row, name=name: row.name == name) for name in ('p1', 'p3', 'x9'))
         self.assertEqual((good.fits, good.needed, good.holes), (True, 2, 2))
-        self.assertIn('3990', short.problem)
+        self.assertEqual(short.problem, 'Length 3990 mm, in the list 4000 mm')
+        self.env['res.lang']._activate_lang('ar_001')
+        arabic = short.with_context(lang='ar_001').problem  # Each person reads it in their own language.
+        self.assertIn('3990', arabic)
+        self.assertNotIn('Length', arabic)
         self.assertFalse(stray.fits)
         self.assertEqual((found.file_count, found.misfit_count, found.without_file), (3, 2, 1))
         self.refuse(good.with_user(self.cutter).action_take, UserError)  # The list is not in the workshop yet.

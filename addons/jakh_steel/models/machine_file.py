@@ -9,6 +9,7 @@ from odoo.tools import BinaryBytes
 
 from ..lib import nc, sections
 from .access import OFFICE, flow, in_flow, require
+from .said import told
 
 MOST_FILES, MOST_UNPACKED = 5000, 100 * 1024 * 1024
 
@@ -31,10 +32,23 @@ class MachineFile(models.Model):
     holes = fields.Integer(string='Holes', readonly=True)
     needed = fields.Integer(string='Needed', readonly=True)
     fits = fields.Boolean(string='Fits the list', readonly=True)
-    problem = fields.Char(string='Why it does not fit', readonly=True)
+    found = fields.Json(readonly=True)
+    problem = fields.Char(compute='_compute_problem', string='Why it does not fit')
     taken_by = fields.Many2one('res.users', string='Last taken by', readonly=True)
     taken_on = fields.Datetime(string='Last taken on', readonly=True)
     _once = models.Constraint('UNIQUE(list_id, name)', 'This part has a machine file already.')
+
+    @api.depends('found')
+    @api.depends_context('lang')
+    def _compute_problem(self):
+        sentences = {
+            'absent': _('This mark is not in the parts list'),
+            'length': _('Length %(file)s mm, in the list %(list)s mm'),
+            'section': _('Section %(file)s, in the list %(list)s'),
+            'grade': _('Grade %(file)s, in the list %(list)s'),
+        }
+        for row in self:
+            row.problem = ' · '.join(told(sentences, row.found)) or False
 
     def _allowed(self):
         if not in_flow(self):
@@ -64,16 +78,16 @@ class MachineFile(models.Model):
                 same = parts.get(row.name, [])
                 problems = []
                 if not same:
-                    problems.append(_('This mark is not in the parts list'))
+                    problems.append(['absent', {}])
                 else:
                     part = same[0]
                     if abs(part.length_mm - row.length_mm) > 1:
-                        problems.append(_('Length %(file)s mm, in the list %(list)s mm', file='%g' % row.length_mm, list='%g' % part.length_mm))
+                        problems.append(['length', {'file': '%g' % row.length_mm, 'list': '%g' % part.length_mm}])
                     if sections.kind(part.profile) == 'bar' and sections.normalise(row.profile) != part.profile:
-                        problems.append(_('Section %(file)s, in the list %(list)s', file=row.profile, list=part.profile))
+                        problems.append(['section', {'file': row.profile, 'list': part.profile}])
                     if part.grade and row.grade and part.grade.replace(' ', '') != row.grade.upper().replace(' ', ''):
-                        problems.append(_('Grade %(file)s, in the list %(list)s', file=row.grade, list=part.grade))
-                row.write({'needed': sum(part.total for part in same), 'fits': not problems, 'problem': ' · '.join(problems) or False})
+                        problems.append(['grade', {'file': row.grade, 'list': part.grade}])
+                row.write({'needed': sum(part.total for part in same), 'fits': not problems, 'found': problems or False})
 
     def _pack(self):
         """The files as they came from the drawing office, in one zip. Each name holds its part mark once."""

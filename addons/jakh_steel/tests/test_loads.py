@@ -51,6 +51,9 @@ class TestLoads(SteelCase):
         self.load.with_user(self.site_manager).action_arrived()
         self.assertEqual((self.load.state, self.load.problem_count), ('arrived', 3))
         self.assertEqual((self.beam.state, self.beam.problem, self.second.state), ('hold', 'Bent flange', 'hold'))
+        self.assertEqual(self.second.problem, 'Missing from %s' % self.load.name)
+        self.env['res.lang']._activate_lang('ar_001')
+        self.assertEqual(self.second.with_context(lang='ar_001').problem, 'مفقودة من %s' % self.load.name)
         self.refuse(self.beam.with_user(self.site_manager).action_erected, UserError)
         self.scan_in(self.second)  # It turned up later.
         self.assertEqual((self.second.state, self.second.stage), ('live', 'site'))

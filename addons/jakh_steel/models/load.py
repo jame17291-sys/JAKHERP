@@ -182,9 +182,9 @@ class Load(models.Model):
         work = flow(piece)
         work.with_user(self.env.user)._move('site', self.name)
         if condition == 'damaged':
-            work.write({'state': 'hold', 'problem': note.strip()})
+            work.write({'state': 'hold', 'found': [['typed', {'text': note.strip()}]]})
         elif late:
-            work.write({'state': 'live', 'problem': False})
+            work.write({'state': 'live', 'found': False})
         if self.state == 'left' and all(row.received_on for row in self.sudo().line_ids):
             self._finish()
         return line
@@ -194,7 +194,7 @@ class Load(models.Model):
         self._step(('left',), SITE)
         missing = flow(self).line_ids.filtered(lambda line: not line.received_on)
         missing.write({'condition': 'missing'})
-        missing.piece_id.write({'state': 'hold', 'problem': _('Missing from %s', self.name)})
+        missing.piece_id.write({'state': 'hold', 'found': [['missing', {'truck': self.name}]]})
         self._finish()
         if missing:
             self._message_log(body=_('Missing at the site: %s', ', '.join(missing.piece_id.mapped('name'))))

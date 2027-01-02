@@ -10,6 +10,7 @@ from odoo.addons.jakh_manufacturing.labels import KINDS
 
 from .access import APPROVERS, DISPATCH, OFFICE, flow, in_flow, require
 from .parts_list import STAGES
+from .said import told
 
 KINDS['steel'] = 'jakh.steel.piece'
 ORDER = [key for key, _label in STAGES]
@@ -36,7 +37,8 @@ class Piece(models.Model):
     stage_on = fields.Datetime(string='Since', readonly=True)
     state = fields.Selection([('live', 'Current'), ('changed', 'Changed after work began'), ('hold', 'Damaged or missing'), ('cancelled', 'Cancelled')],
                              default='live', required=True, readonly=True, index=True, string='Status')
-    problem = fields.Char(string='What is wrong', readonly=True)
+    found = fields.Json(readonly=True)
+    problem = fields.Char(compute='_compute_problem', string='What is wrong')
     release_id = fields.Many2one(related='mark_id.release_id', store=True, string='Fabrication release')
     lot_id = fields.Many2one('stock.lot', string='Finished lot', check_company=True, ondelete='restrict', index='btree_not_null',
                              help='The lot number of the production order that made this piece. Its mill certificates follow from it.')
@@ -49,6 +51,13 @@ class Piece(models.Model):
     def _compute_name(self):
         for row in self:
             row.name = '%s/%s' % (row.mark_id.name, row.number)
+
+    @api.depends('found')
+    @api.depends_context('lang')
+    def _compute_problem(self):
+        sentences = {'missing': _('Missing from %(truck)s')}
+        for row in self:
+            row.problem = ' · '.join(told(sentences, row.found)) or False
 
     @api.depends('release_id')
     def _compute_lot_choices(self):
@@ -189,7 +198,7 @@ class Piece(models.Model):
             if row.stage not in ('loaded', 'site') or row.state not in ('live', 'hold') or row._open_line():
                 raise UserError(_('%s is not back from a truck or a site.', row.name))
         self._move('cut', _('Back in the workshop'))
-        flow(self).write({'state': 'live', 'problem': False})
+        flow(self).write({'state': 'live', 'found': False})
         return True
 
     def action_keep(self):
@@ -210,7 +219,7 @@ class Piece(models.Model):
         for row in work:
             if state == 'live' and row.list_id.state != 'issued':
                 raise UserError(_('The assembly of %s is not in the new list. It can only be dropped.', row.name))
-        work.write({'state': state, 'problem': False})
+        work.write({'state': state, 'found': False})
         for row in work:
             row.env['jakh.steel.step'].create({'piece_id': row.id, 'before': row.stage, 'stage': row.stage, 'user_id': self.env.uid, 'done_on': fields.Datetime.now(),
                                                'note': _('Kept after a check') if state == 'live' else _('Dropped')})

@@ -165,7 +165,7 @@ class Takeoff(models.Model):
             for (profile, grade, length, width), (count, own) in sorted(groups.items())]})
         if notes:
             return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': {
-                'type': 'warning', 'sticky': True, 'message': '\n'.join(notes), 'next': {'type': 'ir.actions.act_window_close'}}}
+                'type': 'warning', 'sticky': True, 'message': self.env['jakh.steel.list']._tell(notes), 'next': {'type': 'ir.actions.act_window_close'}}}
         return True
 
     def _resources(self):

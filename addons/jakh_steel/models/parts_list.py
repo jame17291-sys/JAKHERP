@@ -17,6 +17,7 @@ from odoo.addons.jakh_operations.models.procurement import lock_records
 
 from ..lib import ifc, sections, table
 from .access import APPROVERS, OFFICE, flow, in_flow, require
+from .said import told
 
 MOST_PIECES = 20000
 STAGES = [('planned', 'To make'), ('cut', 'Cut'), ('made', 'Assembled and welded'), ('finished', 'Painted or galvanised'), ('passed', 'Quality passed'),
@@ -53,7 +54,8 @@ class PartsList(models.Model):
     machine_file_ids = fields.One2many('jakh.steel.machine.file', 'list_id', string='Machine files', copy=False)
     state = fields.Selection([('draft', 'Draft'), ('issued', 'In the workshop'), ('replaced', 'Replaced'), ('cancelled', 'Cancelled')],
                              default='draft', required=True, readonly=True, copy=False, tracking=True, string='Status')
-    notes = fields.Text(string='To check', readonly=True, copy=False)
+    found = fields.Json(readonly=True, copy=False)
+    notes = fields.Text(compute='_compute_notes', string='To check')
     read_by = fields.Many2one('res.users', string='Read by', readonly=True, copy=False)
     issued_by = fields.Many2one('res.users', string='Issued by', readonly=True, copy=False)
     issued_on = fields.Datetime(string='Issued on', readonly=True, copy=False)
@@ -67,6 +69,24 @@ class PartsList(models.Model):
     _inputs = {'title', 'company_id', 'project_id', 'revision', 'replaces_id', 'source', 'source_name', 'model_file', 'model_name', 'machine_upload', 'machine_upload_name',
                'steps_bom_id'}
     _jakh_audit_fields = ('title', 'revision', 'state', 'replaces_id')
+
+    @api.model
+    def _tell(self, notes):
+        """The notes of a reading, in the language of whoever reads them now."""
+        return '\n'.join(told({
+            'blank': _('These rows have no quantity, so each counts as one: %(rows)s'),
+            'parts': _('Mark %(mark)s: the pieces with this mark do not all have the same parts. Number the model again.'),
+            'shape': _('%(count)s parts have a shape that cannot be shown here. They are in the list, but not in the 3D picture.'),
+            'weight': _('The weight in the file differs from the section table for these parts: %(parts)s'),
+            'uncounted': _('This file does not say how many pieces each assembly has, so each counts as one. If its quantities are for the whole project, add a column "Assembly quantity" with quantities for one assembly, or read an IFC file.'),
+            'section': _('No weight is known for these sections. Enter it under Steel sections, then read the file again: %(sections)s'),
+        }, notes))
+
+    @api.depends('found')
+    @api.depends_context('lang')
+    def _compute_notes(self):
+        for row in self:
+            row.notes = self._tell(row.found) or False
 
     @api.depends('name', 'title', 'revision')
     def _compute_display_name(self):
@@ -173,13 +193,13 @@ class PartsList(models.Model):
             raise UserError(_('Choose the file from the drawing office first.'))
         found, shapes, notes = self._read_source(self.source.content)
         self._fill(found, notes)
-        flow(self).write({'shapes': shapes, 'has_model': bool(shapes), 'notes': '\n'.join(notes) or False, 'read_by': self.env.uid})
+        flow(self).write({'shapes': shapes, 'has_model': bool(shapes), 'found': notes or False, 'read_by': self.env.uid})
         self._message_log(body=_('The file was read: %(marks)s assemblies, %(weight)s kg.', marks=self.mark_count, weight=round(self.total_weight)))
         return True
 
     @api.model
     def _read_source(self, raw, marks=True):
-        """({mark: assembly}, packed shapes or None, [notes]) of an Excel, CSV or IFC file. Before a tender is won, its model has no marks yet."""
+        """({mark: assembly}, packed shapes or None, [coded notes]) of an Excel, CSV or IFC file. Before a tender is won, its model has no marks yet."""
         if len(raw) > ifc.MOST_BYTES:
             raise UserError(self._reasons()['big'])
         notes, shapes = [], None
@@ -203,7 +223,7 @@ class PartsList(models.Model):
             raise UserError(self._reasons().get(problem.args[0], self._reasons()['text'])) from None
         blank = sorted({place for row in found.values() for place in row.get('blank', ())})
         if blank:
-            notes.append(_('These rows have no quantity, so each counts as one: %s', ', '.join(map(str, blank[:30])) + (' …' if len(blank) > 30 else '')))
+            notes.append(['blank', {'rows': ', '.join(map(str, blank[:30])) + (' …' if len(blank) > 30 else '')}])
         return found, shapes, notes
 
     def _from_model(self, model, notes, marks=True):
@@ -225,10 +245,10 @@ class PartsList(models.Model):
                 line = parts.setdefault(key, dict(part, quantity=0, row=0))
                 line['quantity'] += 1
             if len({tuple(sorted((part['profile'], part['grade']) for part in piece['parts'])) for piece in group}) > 1:
-                notes.append(_('Mark %s: the pieces with this mark do not all have the same parts. Number the model again.', mark))
+                notes.append(['parts', {'mark': mark}])
             found[mark] = dict(quantity=len(group), name=first['name'], phase=first['phase'], parts=list(parts.values()))
         if model['unread']:
-            notes.append(_('%s parts have a shape that cannot be shown here. They are in the list, but not in the 3D picture.', model['unread']))
+            notes.append(['shape', {'count': model['unread']}])
         return found, self._pack(model)
 
     @api.model
@@ -266,12 +286,12 @@ class PartsList(models.Model):
             values.append({'list_id': self.id, 'name': mark, 'title': row['name'], 'phase': row['phase'], 'quantity': row['quantity'], 'part_ids': lines})
         work.env['jakh.steel.mark'].create(values)
         if differs:
-            notes.append(_('The weight in the file differs from the section table for these parts: %s', ', '.join(differs[:20])))
+            notes.append(['weight', {'parts': ', '.join(differs[:20])}])
         if any(row.get('uncounted') for row in found.values()):
-            notes.append(_('This file does not say how many pieces each assembly has, so each counts as one. If its quantities are for the whole project, add a column "Assembly quantity" with quantities for one assembly, or read an IFC file.'))
+            notes.append(['uncounted', {}])
         unknown = sorted({part.profile for part in work.part_ids if not part.weight})
         if unknown:
-            notes.append(_('No weight is known for these sections. Enter it under Steel sections, then read the file again: %s', ', '.join(unknown)))
+            notes.append(['section', {'sections': ', '.join(unknown)}])
 
     def action_read_model(self):
         """Take the 3D picture from a separate model file. The list itself stays as it is."""

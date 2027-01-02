@@ -119,8 +119,8 @@ msgstr "%s كغ"
 #. module: jakh_steel
 #. odoo-python
 #: code:addons/jakh_steel/models/parts_list.py:0
-msgid "%s parts have a shape that cannot be shown here. They are in the list, but not in the 3D picture."
-msgstr "%s من القطع لها شكل لا يمكن عرضه هنا. هي موجودة في القائمة ولكنها لا تظهر في الصورة ثلاثية الأبعاد."
+msgid "%(count)s parts have a shape that cannot be shown here. They are in the list, but not in the 3D picture."
+msgstr "%(count)s من القطع لها شكل لا يمكن عرضه هنا. هي موجودة في القائمة ولكنها لا تظهر في الصورة ثلاثية الأبعاد."
 
 #. module: jakh_steel
 #. odoo-python
@@ -1219,8 +1219,8 @@ msgstr "إنشاء المنتج وقائمة مواده"
 #. module: jakh_steel
 #. odoo-python
 #: code:addons/jakh_steel/models/parts_list.py:0
-msgid "Mark %s: the pieces with this mark do not all have the same parts. Number the model again."
-msgstr "العلامة %s: القطع التي تحمل هذه العلامة ليست لها كلها الأجزاء نفسها. رقّم النموذج من جديد."
+msgid "Mark %(mark)s: the pieces with this mark do not all have the same parts. Number the model again."
+msgstr "العلامة %(mark)s: القطع التي تحمل هذه العلامة ليست لها كلها الأجزاء نفسها. رقّم النموذج من جديد."
 
 #. module: jakh_steel
 #: model_terms:ir.ui.view,arch_db:jakh_steel.certificate_cover
@@ -1278,8 +1278,8 @@ msgstr "مفقودة في الموقع: %s"
 #. module: jakh_steel
 #. odoo-python
 #: code:addons/jakh_steel/models/load.py:0
-msgid "Missing from %s"
-msgstr "مفقودة من %s"
+msgid "Missing from %(truck)s"
+msgstr "مفقودة من %(truck)s"
 
 #. module: jakh_steel
 #: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_load__problem_count model_terms:ir.ui.view,arch_db:jakh_steel.load_search
@@ -1430,8 +1430,8 @@ msgstr "لا توجد قوائم تحميل بعد"
 #. module: jakh_steel
 #. odoo-python
 #: code:addons/jakh_steel/models/parts_list.py:0
-msgid "No weight is known for these sections. Enter it under Steel sections, then read the file again: %s"
-msgstr "لا يُعرف وزن هذه المقاطع. أدخله في مقاطع الفولاذ ثم اقرأ الملف مرة أخرى: %s"
+msgid "No weight is known for these sections. Enter it under Steel sections, then read the file again: %(sections)s"
+msgstr "لا يُعرف وزن هذه المقاطع. أدخله في مقاطع الفولاذ ثم اقرأ الملف مرة أخرى: %(sections)s"
 
 #. module: jakh_steel
 #: model:ir.model.fields,field_description:jakh_steel.field_jakh_steel_piece__number model_terms:ir.ui.view,arch_db:jakh_steel.load_sheet
@@ -2415,8 +2415,8 @@ msgstr "للمقاطع الأوروبية والبريطانية المعتاد�
 #. module: jakh_steel
 #. odoo-python
 #: code:addons/jakh_steel/models/parts_list.py:0
-msgid "The weight in the file differs from the section table for these parts: %s"
-msgstr "يختلف الوزن في الملف عن جدول المقاطع لهذه القطع: %s"
+msgid "The weight in the file differs from the section table for these parts: %(parts)s"
+msgstr "يختلف الوزن في الملف عن جدول المقاطع لهذه القطع: %(parts)s"
 
 #. module: jakh_steel
 #. odoo-python
@@ -2445,8 +2445,8 @@ msgstr "هذه العلامات موجودة بالفعل في قائمة أخر
 #. module: jakh_steel
 #. odoo-python
 #: code:addons/jakh_steel/models/parts_list.py:0
-msgid "These rows have no quantity, so each counts as one: %s"
-msgstr "هذه الصفوف بلا كمية، لذلك يُحسب كل منها قطعة واحدة: %s"
+msgid "These rows have no quantity, so each counts as one: %(rows)s"
+msgstr "هذه الصفوف بلا كمية، لذلك يُحسب كل منها قطعة واحدة: %(rows)s"
 
 #. module: jakh_steel
 #: model:ir.model.constraint,message:jakh_steel.constraint_jakh_steel_takeoff_once

@@ -8710,3 +8710,33 @@ msgstr "أُزيل اسم الشركة المطوّرة من البيانات ا
 #: code:addons/jakh_branding/static/src/filter_builder.xml:0
 msgid "of the following rules:"
 msgstr "من القواعد التالية:"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/binary/binary_field.xml:0
+msgid "Upload your file"
+msgstr "ارفع ملفك"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/binary/binary_field.xml:0
+msgid "Replace current file"
+msgstr "استبدال الملف الحالي"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/contact_image/contact_image_field.xml:0
+msgid "Add Photo"
+msgstr "إضافة صورة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/datetime/datetime_field.js:0
+msgid "This date is in the past"
+msgstr "هذا التاريخ في الماضي"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/reference/reference_field.js:0
+msgid "Search a record..."
+msgstr "ابحث عن سجل..."
