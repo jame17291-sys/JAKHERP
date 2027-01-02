@@ -393,8 +393,8 @@
      "لا يمكن إغلاقه"
     ],
     [
-     "Choose the result and attach a picture or a certificate to the record first.",
-     "اختر النتيجة أولًا وأرفق صورة أو شهادة بالسجل."
+     "Choose the result and attach a picture or a certificate to the record first. Without a consultant on the portal, every hold point in the checklist must have passed too, unless the result is rejected.",
+     "اختر النتيجة أولًا وأرفق صورة أو شهادة بالسجل. وإذا لم يكن هناك استشاري على البوابة فيجب أن تنجح أيضًا كل نقاط التوقف في قائمة الفحص، إلا إذا كانت النتيجة مرفوضة."
     ]
    ]
   ],
@@ -604,6 +604,16 @@
     [
      "The work is not accepted yet. Correct it and press Resubmit inspection.",
      "العمل غير مقبول بعد. صححه واضغط إعادة تقديم الفحص."
+    ]
+   ],
+   [
+    [
+     "It cannot be resolved or closed",
+     "لا يمكن إتمام معالجته أو إغلاقه"
+    ],
+    [
+     "A hold point has not passed yet, and the message names it. Correct the work, inspect it again and set the result of that point to pass in {field:inspection_checkpoint_ids}. Pending, fail and not applicable all stop the request. When the Engineer inspects through the portal, you can press {button:action_resolve} first, but an accepted inspection with an open hold point must be corrected and sent again.",
+     "لم تنجح نقطة توقف بعد، والرسالة تسميها. صحح العمل وافحصه من جديد واجعل نتيجة تلك النقطة ناجحة في {field:inspection_checkpoint_ids}. فالمعلقة والراسبة والتي لا تنطبق كلها توقف الطلب. وعندما يفحص المهندس الاستشاري عبر البوابة يمكنك ضغط {button:action_resolve} أولًا، لكن الفحص المقبول مع نقطة توقف مفتوحة يجب تصحيحه وإعادة تقديمه."
     ]
    ]
   ],

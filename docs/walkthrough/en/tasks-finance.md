@@ -103,6 +103,7 @@ Menu: **Finance & accounting > Vendors > Bills**
 ### If something is different
 
 - **You pay by cheque.** Write the cheque number in the memo and use the date the cheque leaves the bank. The ERP does not print cheques or keep a list of post-dated cheques.
+- **The window says Already paid.** The bill was paid after you opened the window. Nothing was paid again. Close the window and open the bill to see its payment.
 
 <a id="receive-payment"></a>
 ## Record money received from a client
@@ -128,6 +129,7 @@ Menu: **Finance & accounting > Customers > Invoices**
 ### If something is different
 
 - **One transfer pays several invoices.** In the list of invoices tick them all, then press Pay above the list.
+- **The window says Already paid.** Someone recorded this payment after you opened the window. Nothing was recorded again. Close the window and open the invoice to see it.
 
 <a id="credit-note"></a>
 ## Correct a posted bill or invoice with a credit note
