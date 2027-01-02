@@ -10,6 +10,9 @@ deploy/release/run_demo_release.sh ships there (never from Git directly):
     demo_release.py rehearse --run R --image ID --commit SHA    the current golden copy, upgraded
                                                                 on a networkless copy; nothing
                                                                 live changes
+    demo_release.py start-rehearsal  (the same options)         rehearse as a systemd unit, and show
+                                                                its lines; given again, it follows
+                                                                the one that runs
     demo_release.py start    --run R --deadline-utc T --approval "I authorize demo release R"
                                                                 the switch-over, as a systemd unit
     demo_release.py decide   --run R                            your verdict on stdin: FAIL, or
@@ -161,7 +164,7 @@ def names(run):
             'new_db': 'jakh_next_%s' % flat, 'scratch_pg': 'jakh-demo-release-pg-%s' % run,
             'upgrader': 'jakh-demo-release-upgrade-%s' % run, 'maint': 'jakh-demo-release-maintenance-%s' % run,
             'kept_store': 'jakh_release_%s_before' % flat, 'staged_store': 'jakh_release_%s_next' % flat,
-            'unit': 'jakh-demo-release-%s' % run}
+            'unit': 'jakh-demo-release-%s' % run, 'rehearsal_unit': 'jakh-demo-rehearsal-%s' % run}
 
 
 def quiet(moment):
@@ -824,6 +827,8 @@ def add_examples(scratch, run_name, name, image, mounts, database, work, sample)
             reasons = re.findall(r'(?m)^[\w.]*(?:Error|Exception)\b.*', said) or ['no reason given']
             require(not result.returncode and not state['ExitCode'] and EXAMPLES_DONE % step in said,
                     '%s (details in %s, root only)' % (reasons[-1][:400], output.name))
+            for line in re.findall(r'(?m)^JAKH SKIPPED (.*)', said):
+                log('SKIPPED ' + line[:400])
         except subprocess.TimeoutExpired:
             raise Hold('%s took more than 15 minutes' % step) from None
         finally:
@@ -984,8 +989,8 @@ def upgrade_copy(ctx, pair, work, image, plan, addons, run_name, suffix='', befo
 def rehearse(args):
     """The current golden copy upgraded on a copy: proves the upgrade and makes the new golden
     copy the nightly reset will use. Changes nothing live."""
-    ctx, plan, found, _backup = readiness(args)
     n = names(args.run)
+    ctx, plan, found, _backup = readiness(args, n['rehearsal_unit'])
     work = n['work']
     require(not os.path.lexists(work), 'This run already has a folder: choose the next run number')
     ROOT.mkdir(mode=0o700, exist_ok=True)
@@ -1015,6 +1020,40 @@ def rehearse(args):
     persist(work / 'rehearsal.json', json_bytes(receipt))
     shutil.rmtree(rehearsal / 'clone')
     log('REHEARSED ' + json.dumps({k: receipt[k] for k in ('run', 'commit', 'plan', 'samples', 'golden_source')}, sort_keys=True))
+
+
+def own_service(unit, *arguments):
+    """This tool as its own systemd unit, so a dropped Cloud Shell does not stop it halfway."""
+    run('systemd-run', '--unit', unit, '--collect', '--property=KillMode=mixed', '--property=TimeoutStopSec=900',
+        sys.executable, '-IB', Path(__file__).resolve(), *arguments)
+
+
+def start_rehearsal(args):
+    """Start the rehearsal as its own unit, or find the one that runs, and show its lines until it ends."""
+    n = names(args.run)
+    unit, done = n['rehearsal_unit'], n['work'] / 'rehearsal.json'
+
+    def running():
+        return subprocess.run(['systemctl', 'is-active', unit], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+                              timeout=20).stdout.strip() in ('active', 'activating', 'deactivating', 'reloading')
+    if done.is_file():
+        log('PASS this run is rehearsed already')
+        return
+    if running():
+        log('It is still running; following it')
+    else:
+        require(not os.path.lexists(n['work']), 'This run already has a folder: choose the next run number')
+        own_service(unit, 'rehearse', '--run', args.run, '--image', args.image, '--commit', args.commit)
+        log('STARTED %s on the server. If this screen closes, give the same command again' % unit)
+    lines = subprocess.Popen(['journalctl', '-u', unit, '-o', 'cat', '-n', '200', '-f'])
+    try:
+        while running():
+            time.sleep(2)
+        time.sleep(1)
+    finally:
+        lines.terminate()
+        lines.wait(timeout=10)
+    require(done.is_file(), 'The rehearsal did not finish: the lines above say why')
 
 
 # ---- the switch-over -------------------------------------------------------------------------
@@ -1456,15 +1495,13 @@ def check(args):
 
 
 def start(args):
-    """The switch-over as its own systemd unit, so a dropped Cloud Shell does not stop it halfway."""
+    """The switch-over as its own unit."""
     n = names(args.run)
     require(args.approval == APPROVAL % args.run, 'The exact approval sentence is required')
     deadline = dt.datetime.fromisoformat(args.deadline_utc.removesuffix('Z')).replace(tzinfo=dt.timezone.utc)
     check_window(now(), deadline)
     require((n['work'] / 'rehearsal.json').is_file(), 'Rehearse this run first')
-    run('systemd-run', '--unit', n['unit'], '--collect', '--property=KillMode=mixed', '--property=TimeoutStopSec=900',
-        sys.executable, '-IB', Path(__file__).resolve(), 'cutover', '--run', args.run,
-        '--deadline-utc', args.deadline_utc, '--approval', args.approval)
+    own_service(n['unit'], 'cutover', '--run', args.run, '--deadline-utc', args.deadline_utc, '--approval', args.approval)
     log('STARTED %s; follow it with status' % n['unit'])
 
 
@@ -1518,7 +1555,7 @@ def private_ready(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = parser.add_subparsers(dest='command', required=True)
-    for name in ('check', 'rehearse'):
+    for name in ('check', 'rehearse', 'start-rehearsal'):
         p = sub.add_parser(name)
         p.add_argument('--run', required=True)
         p.add_argument('--image', required=True)
@@ -1531,7 +1568,7 @@ def main(argv=None):
     for name in ('decide', 'status', 'private-ready'):
         sub.add_parser(name).add_argument('--run', required=True)
     args = parser.parse_args(argv)
-    handlers = {'check': check, 'rehearse': rehearse, 'start': start, 'cutover': cutover, 'decide': decide,
+    handlers = {'check': check, 'rehearse': rehearse, 'start-rehearsal': start_rehearsal, 'start': start, 'cutover': cutover, 'decide': decide,
                 'status': status, 'private-ready': private_ready}
     lock = None
     try:

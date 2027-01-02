@@ -51,7 +51,8 @@ class AttendanceTimesheet(models.Model):
         """An attendance typed by hand starts from the person's site work package, as one from the clock does. The form sent
         its empty box along, so those hours had no package and were left out of the booking in silence (January 2027)."""
         for attendance in self:
-            attendance.jakh_wbs_id = attendance.employee_id.jakh_site_wbs_id
+            # As superuser: a timekeeper outside HR reads people by their public profile, which has no such field.
+            attendance.jakh_wbs_id = attendance.employee_id.sudo().jakh_site_wbs_id
 
     @api.model_create_multi
     def create(self, vals_list):

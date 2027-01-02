@@ -3,6 +3,7 @@ import ast
 import datetime as dt
 import hashlib
 import importlib.util
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -116,6 +117,24 @@ class SampleRecords(unittest.TestCase):
             # Every script refuses a database with another connection, and the one before leaves one open: a process each.
             self.assertEqual(source.count('commit=True'), not step.endswith('-verify'), step)
             self.assertEqual('commit' in source, not step.endswith('-verify'), step)
+
+    def test_a_step_that_a_sample_script_skipped_is_shown(self):
+        said, name = [], 'people'
+
+        def start(_command, input, stdout, **_options):
+            step = name + '-verify' if b'-verify DONE' in input else name
+            stdout.write(b"PEOPLE documents\nJAKH SKIPPED people.letters: UserError in letters: nobody\n" if step == name else b'')
+            stdout.write(('\n' + tool.EXAMPLES_DONE % step + '\n').encode())
+            return mock.Mock(returncode=0)
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(tool, 'log', said.append), \
+                mock.patch.object(tool, 'query_readonly', lambda *_: lambda _sql: '0'), mock.patch.object(tool, 'dc', lambda *_, **__: 'id'), \
+                mock.patch.object(tool, 'table_facts', lambda *_: {'moves': ''}), mock.patch.object(tool, 'account_facts', lambda *_: {}), \
+                mock.patch.object(tool, 'module_states', lambda *_: {}), mock.patch.object(tool, 'account_changes', lambda *_: {}), \
+                mock.patch.object(tool, 'examples_ok', lambda *_: True), \
+                mock.patch.object(tool, 'inspect', lambda *_: {'State': {'ExitCode': 0, 'Running': False}}), \
+                mock.patch.object(tool.subprocess, 'run', start):
+            tool.add_examples('pg', RUN, 'upgrader', 'image', [], 'demo', Path(folder), name)
+        self.assertEqual(said, ['SKIPPED people.letters: UserError in letters: nobody'])
 
     def leave_out_or_keep(self, add):
         """add_or_leave_out on a folder and a list of databases."""
@@ -354,16 +373,106 @@ class Files(unittest.TestCase):
         self.assertIn('I authorize demo release $run', text)
         self.assertEqual(tool.APPROVAL % RUN, 'I authorize demo release ' + RUN)
 
-    def test_ship_moves_the_image_through_the_bucket_and_can_run_again(self):
-        text = (RELEASE / 'run_demo_release.sh').read_text()
-        ship = text[text.index('  ship)\n'):text.index('  check|rehearse)\n')]
-        self.assertNotIn('| remote', ship.split('Sending the source')[1].split('server_image=')[1])
-        self.assertIn('gcloud storage cp --quiet "$tarball" "$object"', ship)
-        self.assertIn('/release-images/$commit.tar', ship)
-        self.assertIn('sha256sum -c --quiet', ship)
-        self.assertIn('diff -r -q', ship)
-        self.assertIn('{{json .RootFS.Layers}}', ship)
-        self.assertIn('printf \'%s\\n\' "$server_image" > "$state/$commit.image"', ship)
+    def test_ship_moves_source_and_image_through_the_bucket_and_can_run_again(self):
+        """The real script, with stand-ins for the cloud, Docker and the server on this machine."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            home, server, bucket, commands = (root / name for name in ('home', 'server', 'bucket', 'bin'))
+            for folder in (home / '.jakh-demo-release', server, bucket, commands, root / 'repo/deploy/release'):
+                folder.mkdir(parents=True)
+            (home / '.jakh-demo-release/server.env').write_text('JAKH_DEMO_VM=v JAKH_DEMO_ZONE=z JAKH_DEMO_PROJECT=p\n')
+            text = (RELEASE / 'run_demo_release.sh').read_text()
+            (root / 'repo/deploy/release/run_demo_release.sh').write_text(
+                text.replace('/opt/jakh-demo-release', str(server / 'opt')).replace('/var/tmp', str(server)).replace(' -o root -g root', ''))
+            git = ['git', '-C', str(root / 'repo'), '-c', 'user.name=t', '-c', 'user.email=t@example.com']
+            for command in (['init', '-q'], ['add', '-A'], ['commit', '-qm', 'x']):
+                subprocess.run(git + command, check=True)
+            commit = subprocess.run(git + ['rev-parse', 'HEAD'], check=True, capture_output=True, text=True).stdout.strip()
+            image = 'sha256:' + 'a' * 64
+            stand_ins = {
+                'ssh': 'case " $* " in *" -O "*) exit 0;; esac; eval "${!#}"',
+                'sudo': 'shift; if [ "$1" = python3 ]; then echo gs://bucket; else exec "$@"; fi',
+                'gcloud': 'echo "$2" >> "$LOG"; a="${4/gs:\\/\\//$BUCKETS/}"; b="${5/gs:\\/\\//$BUCKETS/}"\n'
+                          'case "$2" in rm) rm "$a";; cp) mkdir -p "$(dirname "$b")"; cp "$a" "$b"; if [ -n "$SPOIL" ]; then echo x >> "$b"; fi;; esac',
+                'docker': 'echo "docker $1" >> "$LOG"; case "$1" in save) echo layers > "$4";; load) grep -q layers "$3"; echo "Loaded image ID: %s";;\n'
+                          '  image) case "$*" in *RootFS*) echo same;; *revision*) echo "%s %s amd64";; esac;; esac' % (image, image, commit)}
+            for name, body in stand_ins.items():
+                (commands / name).write_text('#!/bin/bash\n' + body + '\n')
+                (commands / name).chmod(0o755)
+
+            def ship(spoil=''):
+                log = root / 'log'
+                log.write_text('')
+                result = subprocess.run(['bash', str(root / 'repo/deploy/release/run_demo_release.sh'), 'ship', image], capture_output=True, text=True,
+                                        env={**os.environ, 'PATH': '%s:%s' % (commands, os.environ['PATH']), 'HOME': str(home),
+                                             'TMPDIR': temporary, 'LOG': str(log), 'BUCKETS': str(bucket), 'SPOIL': spoil})
+                left = [path for path in [*bucket.rglob('*'), *server.glob('jakh-ship.*'), *(server / 'opt').glob('.incoming.*'),
+                                          *root.glob('jakh-ship.*')] if not path.is_dir() or path.name.startswith('.incoming')]
+                self.assertEqual(left, [], result.stderr)
+                return result, log.read_text().split('\n')
+            result, _log = ship(spoil='yes')
+            self.assertNotEqual(result.returncode, 0, 'A file changed on its way is refused')
+            self.assertFalse((server / 'opt' / commit).exists())
+            result, log = ship()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('SHIPPED %s and %s' % (commit, image), result.stdout)
+            self.assertEqual((log.count('cp'), log.count('docker load')), (4, 1), 'Source and image, up and down')
+            self.assertTrue((server / 'opt' / commit / 'deploy/release/run_demo_release.sh').is_file())
+            self.assertEqual((home / '.jakh-demo-release' / (commit + '.image')).read_text().strip(), image)
+            result, log = ship()
+            self.assertEqual((result.returncode, log.count('docker load')), (0, 0), 'The image that is there stays')
+            (server / 'opt' / commit / 'deploy/release/run_demo_release.sh').write_text('changed')
+            result, _log = ship()
+            self.assertIn('A different source is already at', result.stderr)
+            self.assertNotEqual(result.returncode, 0)
+
+    def test_a_rehearsal_outlives_the_connection_and_is_found_again(self):
+        self.assertIn('"${mode/rehearse/start-rehearsal}"', (RELEASE / 'run_demo_release.sh').read_text())
+        unit = 'jakh-demo-rehearsal-' + RUN
+        arguments = ['start-rehearsal', '--run', RUN, '--image', 'sha256:' + 'a' * 64, '--commit', 'b' * 40]
+
+        def begin(root, states, finishes=True):
+            """The states that systemd reports one after the other; the unit leaves its receipt when it finishes."""
+            states, started, said = list(states), [], []
+
+            def is_active(command, **_options):
+                self.assertEqual(command, ['systemctl', 'is-active', unit])
+                state = states.pop(0)
+                if not states and finishes:
+                    (root / RUN).mkdir(exist_ok=True)
+                    (root / RUN / 'rehearsal.json').write_text('{}')
+                return mock.Mock(stdout=state + '\n')
+            with mock.patch.object(tool, 'ROOT', root), mock.patch.object(tool, 'run', lambda *args, **_: started.append([str(a) for a in args])), \
+                    mock.patch.object(tool.subprocess, 'run', is_active), mock.patch.object(tool.subprocess, 'Popen') as follow, \
+                    mock.patch.object(tool.time, 'sleep'), mock.patch.object(tool, 'log', said.append):
+                try:
+                    tool.main(arguments)
+                    code = 0
+                except SystemExit as error:
+                    code = error.code
+            self.assertEqual(follow.return_value.terminate.call_count, follow.call_count, 'Nothing keeps following')
+            return code, started, ' '.join(said)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            code, started, _said = begin(root, ['inactive', 'activating', 'active', 'inactive'])
+            self.assertEqual((code, len(started)), (0, 1))
+            self.assertEqual(started[0][:3], ['systemd-run', '--unit', unit])
+            self.assertEqual(started[0][started[0].index('rehearse'):], ['rehearse', *arguments[1:]])
+            code, started, said = begin(root, [])
+            self.assertEqual((code, started), (0, []))
+            self.assertIn('rehearsed already', said)
+        with tempfile.TemporaryDirectory() as temporary:
+            code, started, said = begin(Path(temporary), ['active', 'active', 'inactive'])
+            self.assertEqual((code, started), (0, []))
+            self.assertIn('still running', said)
+        with tempfile.TemporaryDirectory() as temporary:
+            code, started, said = begin(Path(temporary), ['inactive', 'active', 'inactive'], finishes=False)
+            self.assertEqual((code, len(started)), (1, 1))
+            self.assertIn('did not finish', said)
+            (Path(temporary) / RUN).mkdir()
+            code, started, said = begin(Path(temporary), ['inactive'], finishes=False)
+            self.assertEqual((code, started), (1, []))
+            self.assertIn('choose the next run number', said)
 
 
 class SharedFolders(unittest.TestCase):

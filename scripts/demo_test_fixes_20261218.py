@@ -33,7 +33,7 @@ modules; this phase changes the demonstration data, with what the owner decided 
 
 As the platform owner (never superuser), demonstration database and sales-demo company only, offline, no
 mail. Accounting facts are compared before and after: only the due dates of open invoices and bills may
-change. deploy/release/demo_release.py runs it last, and refuses any change to an account but its ACCOUNT_CHANGES. Default rolls back. Recorded in jakh.sales_demo.demo_test_fixes_20261218.v1; a replay changes nothing.
+change. A step that cannot run is undone and named, and the next release tries it again. deploy/release/demo_release.py runs it last, and refuses any change to an account but its ACCOUNT_CHANGES. Default rolls back. Recorded in jakh.sales_demo.demo_test_fixes_20261218.v1; a replay changes nothing.
 """
 import datetime
 import json
@@ -44,6 +44,7 @@ from odoo import Command, fields
 from odoo.exceptions import UserError
 from odoo.tools import SQL
 from customer_product import rename_uae_taxes
+from demo_steps import run_steps, to_do
 from expand_sales_demo import financial_baseline
 from extend_demo_readiness import require_demo
 from seed_construction_demo import offline_only
@@ -126,18 +127,23 @@ def company_settings(env, company):
 
 def archive_leftovers(env):
     """Archive, never delete; the people running the demo and the administrator are never touched."""
-    keep = env.user | env.ref('base.user_admin') | env.ref('base.user_root')
     archived = {}
-    for model, domain in LEFTOVERS:
-        if model not in env or 'active' not in env[model]._fields:
-            continue
-        records = env[model].sudo().search(domain)
-        if model == 'res.users':
-            records -= keep
-        if records:
-            records.write({'active': False})
-            archived.setdefault(model, []).extend(records.ids)
+    for records in leftovers(env):
+        records.write({'active': False})
+        archived.setdefault(records._name, []).extend(records.ids)
     return archived
+
+
+def leftovers(env):
+    """The leftovers that are still active, by kind."""
+    keep = env.user | env.ref('base.user_admin') | env.ref('base.user_root')
+    for model, domain in LEFTOVERS:
+        if model in env and 'active' in env[model]._fields:
+            records = env[model].sudo().search(domain)
+            if model == 'res.users':
+                records -= keep
+            if records:
+                yield records
 
 
 def journals(env, company):
@@ -155,7 +161,13 @@ def recovery_taxes(env, company):
     contracts = env['jakh.project.contract'].sudo().search([('company_id', '=', company.id), ('recovery_percent', '>', 0)])
     missing = contracts.filtered(lambda contract: contract.tax_ids and not contract.recovery_tax_ids)
     for contract in missing:
-        contract.recovery_tax_ids = contract.tax_ids
+        if contract.state == 'draft':
+            contract.recovery_tax_ids = contract.tax_ids
+            continue
+        # The product keeps the finance terms of an active contract. This sample was entered without them, so they are added below it.
+        for tax in contract.tax_ids:
+            env.cr.execute('INSERT INTO jakh_contract_recovery_tax_rel (jakh_project_contract_id, account_tax_id) VALUES (%s, %s)', [contract.id, tax.id])
+        contract.invalidate_recordset(['recovery_tax_ids'])
     return missing.ids
 
 
@@ -292,36 +304,37 @@ def facts_changed(before, after):
 
 def run(env, *, commit=False, today=None):
     params, manifest = require_demo(env)
-    prior = params.get_str(KEY)
-    if prior:
-        return dict(json.loads(prior), already_present=True)
+    prior = json.loads(params.get_str(KEY) or '{}')
+    if prior and not prior.get('skipped'):
+        return dict(prior, already_present=True)
     company = env['res.company'].browse(manifest['company_id'])
     env['jakh.demo.calendar'].sudo()._keep_current()  # the dates written below count from the calendar's own day
     env.flush_all()
     before = financial_baseline(env)
     mail_before = set(env['mail.mail'].sudo().search([]).ids)
-    with offline_only(), env.cr.savepoint(), patch.object(type(env['mail.thread']), '_notify_thread', return_value={}):
-        result = {'stage': 'demo-test-fixes-20261218',
-                  'company_settings': company_settings(env, company),
-                  'uae_taxes_renamed': rename_uae_taxes(env),
-                  'recovery_taxes': recovery_taxes(env, company),
-                  'approval_rules': approval_rules(env, company),
-                  'leftovers_archived': archive_leftovers(env),
-                  'journals_renamed': journals(env, company),
-                  'people': people(env, company),
-                  'due_dates': due_dates(env, company, today),
-                  'site_receipts': site_receipts(env, company),
-                  'services': services(env, company, today),
-                  'case_owners': owners_of_cases(env, company),
-                  'contact_details': contact_details(env, company),
-                  'welcome_cards': welcome_cards(env)}
-        env.flush_all()
+    done = {name: value for name, value in prior.items() if name != 'skipped'}
+
+    def part(function, *arguments):
+        def step():
+            done[function.__name__] = function(env, *arguments)
+        step.__name__ = function.__name__
+        return step
+
+    def check():
         changed = facts_changed(before, financial_baseline(env))
         if changed:
-            raise UserError('Accounting or project-control facts changed (%s); the transaction is refused.' % changed)
+            raise UserError('Accounting or project-control facts changed: %s.' % changed)
         if set(env['mail.mail'].sudo().search([]).ids) != mail_before:
-            raise UserError('The demo test fixes queued mail; the transaction is refused.')
-        result.update({'accounting_facts_unchanged_but_due_dates': True, 'mail_queued': False, 'records_deleted': 0})
+            raise UserError('The demo test fixes queued mail.')
+    groups = [(part(function, *arguments),) for function, *arguments in (
+        (company_settings, company), (rename_uae_taxes,), (recovery_taxes, company), (approval_rules, company), (archive_leftovers,),
+        (journals, company), (people, company), (due_dates, company, today), (site_receipts, company), (services, company, today),
+        (owners_of_cases, company), (contact_details, company), (welcome_cards,))]
+    with offline_only(), env.cr.savepoint(), patch.object(type(env['mail.thread']), '_notify_thread', return_value={}):
+        skipped = run_steps(env, 'tidy', to_do(prior, groups), done, check)
+        check()
+        result = dict(done, stage='demo-test-fixes-20261218', skipped=skipped, accounting_facts_unchanged_but_due_dates=True,
+                      mail_queued=False, records_deleted=0)
         params.set_str(KEY, json.dumps(result, sort_keys=True, default=str))
     if commit:
         env.cr.commit()
@@ -336,6 +349,9 @@ def verify(env):
     params, manifest = require_demo(env)
     if not params.get_str(KEY):
         raise UserError('The demo test fixes have not been applied; verification never applies them.')
+    skipped = json.loads(params.get_str(KEY)).get('skipped')
+    if skipped:
+        return {'stage': 'demo-test-fixes-20261218-verification', 'skipped': skipped, 'read_only_transaction': True}
     company = env['res.company'].browse(manifest['company_id'])
     wrong = [name for name, value in COMPANY_SETTINGS.items() if name in company._fields and company[name] != value]
     if wrong or not company.vat:
@@ -344,10 +360,9 @@ def verify(env):
     for document in RULE_DOCUMENTS:
         if document in env and Rule.search_count([('document_model', '=', document), ('company_id', '=', company.id)]) != 3:
             raise UserError('%s does not have its three amount bands.' % document)
-    left = {model: env[model].sudo().search_count(domain) for model, domain in LEFTOVERS
-            if model in env and 'active' in env[model]._fields}
-    if any(left.values()):
-        raise UserError('Test or training leftovers are still active: %s' % {k: v for k, v in left.items() if v})
+    left = {records._name: len(records) for records in leftovers(env)}
+    if left:
+        raise UserError('Test or training leftovers are still active: %s' % left)
     replay = run(env)
     if replay.get('already_present') is not True:
         raise UserError('The demo test fixes replay must change nothing.')

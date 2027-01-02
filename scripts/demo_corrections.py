@@ -3,14 +3,16 @@
 - Every sample person who signs in has an employee record, so each of them can claim an expense (5).
 - Batches and site demands of the boundary wall project are charged to the general consumption place, not to another tower's (8).
 - Site hours have a WBS line, and each person an hourly cost from their contract, so Charge timesheet labour has work to do (15).
-- The first company works in dirhams too, so a product without a company shows one currency (18). Its country has a chart of accounts and stays.
+- The first company works in dirhams too, so a product without a company shows one currency (18). Its country has a chart of accounts and stays,
+  and so does its currency once it has entries in its books.
 - A dollar is 3.6725 dirhams, not one (35).
 - The application of the piling subcontractor is about piling (20); each advance guarantee names its advance (21);
   the warehouse has snags of a warehouse (25); every machine on a project is in the plant register (30); each open tender has a chance (34).
 
 New sample companies are made right by the scripts themselves; this one corrects a demonstration that already has them. It looks for what is
 wrong, so a record that is already right stays as it is. As the platform owner, demonstration database and company only, offline, no mail.
-Accounting and project-control rows are compared and must be unchanged. Default rolls back. verify() is read-only.
+Accounting and project-control rows are compared and must be unchanged. A step that cannot run is undone and named, and the next
+release tries again. Default rolls back. verify() is read-only.
 """
 import json
 from datetime import datetime, time, timedelta
@@ -19,6 +21,7 @@ from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tools import SQL
 from demo_people_and_contracts import Examples, quiet
+from demo_steps import SKIPPED, run_steps
 from demo_workshop import PROJECT, Workshop
 from expand_sales_demo import financial_baseline
 from extend_demo_readiness import require_demo
@@ -112,7 +115,7 @@ class Corrections(Workshop):
         main = self.env.ref('base.main_company').sudo().with_context(allowed_company_ids=[self.company.id, self.env.ref('base.main_company').id])
         if main != self.company and main.currency_id != self.company.currency_id:
             if self.env['account.move.line'].sudo().search_count([('company_id', '=', main.id)]):
-                fail('the first company has accounting, so its currency stays.')
+                return  # A company with entries in its books keeps its currency.
             main.currency_id = self.company.currency_id
             self.env['product.pricelist'].sudo().search([('company_id', '=', main.id)]).write({'currency_id': self.company.currency_id.id})
             self.keep('first_company', main)
@@ -213,12 +216,10 @@ class Corrections(Workshop):
             self.env['jakh.demo.calendar']._register_records(made, ['start_at', 'end_at'])
             self.keep('bookings', made)
 
-    def run(self):
-        for step in (self.employees, self.hours, self.consumption, self.first_company, self.dollar_rate, self.piling, self.guarantees, self.snags, self.pipeline, self.plant, self.bookings):
-            step()
-            self.env.flush_all()
-            print('CORRECTIONS', step.__name__, flush=True)
-        return self.records
+    def steps(self):
+        """Groups of steps: the hours need the people's wages, and the bookings need the machines."""
+        return ((self.employees, self.hours), (self.consumption,), (self.first_company,), (self.dollar_rate,), (self.piling,), (self.guarantees,),
+                (self.snags,), (self.pipeline,), (self.plant, self.bookings))
 
 
 def wrong(env, company):
@@ -240,25 +241,29 @@ def wrong(env, company):
 
 def run(env, *, commit=False):
     params, manifest = require_demo(env)
-    prior = params.get_str(KEY)
-    if prior:
-        return dict(json.loads(prior), already_present=True)
+    prior = json.loads(params.get_str(KEY) or '{}')
+    if prior and not prior.get('skipped') and not prior.get('left'):
+        return dict(prior, already_present=True)
     env.flush_all()
     before, mail_before = financial_baseline(env), env['mail.mail'].sudo().search_count([])
-    with quiet(env):
-        records = Corrections(env, manifest).run()
-        env.flush_all()
+
+    def check():
         after = financial_baseline(env)
         changed = [(table, ident) for table, rows in before.items() for ident, row in rows.items() if after[table].get(ident) != row]
         added = [row for table, rows in after.items() for ident, row in rows.items() if ident not in before[table]]
         if changed or any(row.get('source_model') != 'jakh.resource.assignment' or row['amount'] for row in added):
-            fail('accounting or project-control rows changed (%s); the transaction is refused.' % (changed or added)[:3])
+            fail('accounting or project-control rows changed (%s).' % (changed or added)[:3])
         if env['mail.mail'].sudo().search_count([]) != mail_before:
-            fail('mail was queued; the transaction is refused.')
-        left = wrong(env, env['res.company'].browse(manifest['company_id']))
+            fail('mail was queued.')
+    with quiet(env):
+        corrections = Corrections(env, manifest)
+        corrections.records.update(prior.get('records', {}))
+        skipped = run_steps(env, 'corrections', corrections.steps(), corrections.records, check)
+        check()
+        left = wrong(env, corrections.company)
         if left:
-            fail('this is still wrong: %s' % left)
-        result = {'stage': 'corrections', 'records': records, 'earlier_accounting_and_project_rows_unchanged': True, 'mail_queued': False}
+            print(SKIPPED % ('corrections', 'still wrong: %s' % left), flush=True)
+        result = {'stage': 'corrections', 'records': corrections.records, 'skipped': skipped, 'left': left, 'earlier_accounting_and_project_rows_unchanged': True, 'mail_queued': False}
         params.set_str(KEY, json.dumps(result, sort_keys=True))
     if commit:
         env.cr.commit()
@@ -272,7 +277,7 @@ def verify(env):
     params, manifest = require_demo(env)
     if not params.get_str(KEY):
         fail('they have not been applied; verification never applies them.')
-    applied, left = run(env), wrong(env, env['res.company'].browse(manifest['company_id']))
-    if applied.get('already_present') is not True or left:
-        fail('this is still wrong: %s' % left)
+    applied, left = json.loads(params.get_str(KEY)), wrong(env, env['res.company'].browse(manifest['company_id']))
+    if left != applied.get('left', {}):
+        fail('this is wrong: %s; when they were applied it was: %s' % (left, applied.get('left')))
     return {'stage': 'corrections-verification', 'examples': len(applied['records']), 'read_only_transaction': True}

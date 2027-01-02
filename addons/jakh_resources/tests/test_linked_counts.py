@@ -1,6 +1,6 @@
 """Forms open for readers who may not open what the form counts."""
 from odoo import Command
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
 from odoo.addons.jakh_core.tests.forms import open_form
@@ -15,6 +15,15 @@ class TestLinkedCounts(TransactionCase):
         leave = self.env['hr.leave'].create({'employee_id': person.id, 'work_entry_type_id': kind.id,
             'request_date_from': '2027-01-11', 'request_date_to': '2027-01-12'})
         self.assertEqual(open_form(leave, timekeeper)['work_entry_type_id']['id'], kind.id)
+
+    def test_a_timekeeper_enters_attendance(self):
+        """The form proposes the worker's site work package to a timekeeper, who reads people by their public profile."""
+        timekeeper = new_test_user(self.env, login='counts.clock', groups='hr_attendance.group_hr_attendance_user')
+        worker = self.env['hr.employee'].create({'name': 'Counts worker'})
+        form = Form(self.env['hr.attendance'].with_user(timekeeper))
+        form.employee_id = worker
+        form.check_in, form.check_out = '2027-01-11 04:00:00', '2027-01-11 12:00:00'
+        self.assertEqual(form.save().employee_id, worker)
 
     def test_hr_opens_a_vehicle_without_its_logs(self):
         officer = new_test_user(self.env, login='counts.hr', groups='hr.group_hr_user')

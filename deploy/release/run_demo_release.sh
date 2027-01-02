@@ -45,6 +45,21 @@ connect() {
   ssh -S "$ctl" -O check "$alias_name" 2>/dev/null
 }
 remote() { ssh -S "$ctl" -o BatchMode=yes -T "$alias_name" "$(printf '%q ' "$@")"; }
+# Carry $tarball to the server as $1, check it there, run the commands $2 on it as root (it is "$f") and remove $1.
+through_bucket() {
+  local sum code=0
+  sum=$(sha256sum "$tarball" | cut -d' ' -f1)
+  gcloud storage cp --quiet "$tarball" "$1" --project "$JAKH_DEMO_PROJECT" >&2 || return 1
+  rm -f "$tarball"
+  remote sudo -n sh -c "set -e
+        f=\$(mktemp /var/tmp/jakh-ship.XXXXXXXX)
+        trap 'rm -f \"\$f\"' EXIT
+        gcloud storage cp --quiet $1 \"\$f\" >&2
+        echo '$sum  '\"\$f\" | sha256sum -c --quiet >&2
+        $2" || code=$?
+  gcloud storage rm --quiet "$1" --project "$JAKH_DEMO_PROJECT" >&2 || echo "Could not remove $1: remove it later." >&2
+  return "$code"
+}
 on_server() { remote sudo -n python3 -IB "$tool" "$@"; }
 need_run() { [[ "${1:-}" =~ $run_re && "${1:7:7}" == "${commit:0:7}" ]] || { echo "Give the run name rehearse printed (it must match this checkout's commit)." >&2; exit 2; }; }
 current_image() {
@@ -64,16 +79,24 @@ case "$mode" in
     same_build='{{json .RootFS.Layers}} {{json .Config.Labels}} {{json .Config.Entrypoint}} {{json .Config.Cmd}} {{json .Config.Env}} {{.Config.User}} {{.Architecture}} {{.Os}}'
     want=$(docker image inspect --format "$same_build" "$image")
     connect
+    # Source and image go through the backup bucket's release-images/ folder (backups use only daily/):
+    # SSH from Cloud Shell carried about 160 KB/s, Cloud Storage is far faster on both sides.
+    bucket=$(remote sudo -n python3 -IBc 'import json; print(json.load(open("/etc/jakh-backup/config.json"))["bucket"])')
+    [[ "$bucket" =~ ^gs://[a-z0-9][a-z0-9._-]{1,220}$ ]] || { echo 'No backup bucket in the server settings.' >&2; exit 1; }
+    tarball=$(mktemp -p "${TMPDIR:-/tmp}" jakh-ship.XXXXXXXX)
+    trap 'rm -f "$tarball"' EXIT
     src=/opt/jakh-demo-release/$commit
     echo "Sending the source of $commit ..."
+    git -C "$checkout" archive --format=tar "$commit" > "$tarball"
     # Unpacked beside the target first: a folder already there must be byte-identical, so ship can be run again.
-    git -C "$checkout" archive --format=tar "$commit" | remote sudo -n sh -c "set -e
+    through_bucket "$bucket/release-images/$commit.source.tar" "
       install -d -m 0755 -o root -g root /opt/jakh-demo-release
       t=\$(mktemp -d /opt/jakh-demo-release/.incoming.XXXXXX)
-      tar -x --no-same-owner -C \"\$t\"
+      trap 'rm -rf \"\$f\" \"\$t\"' EXIT
+      tar -x --no-same-owner -C \"\$t\" -f \"\$f\"
       chmod 0755 \"\$t\"
       if test -d $src; then
-        if diff -r -q \"\$t\" $src >/dev/null; then rm -rf \"\$t\"; else rm -rf \"\$t\"; echo 'A different source is already at $src' >&2; exit 1; fi
+        diff -r -q \"\$t\" $src >/dev/null || { echo 'A different source is already at $src' >&2; exit 1; }
       else
         mv \"\$t\" $src
       fi"
@@ -83,27 +106,10 @@ case "$mode" in
       [[ "$(remote sudo -n docker image inspect --format "$same_build" "$server_image" 2>/dev/null)" == "$want" ]] || server_image=''
     fi
     if [[ -z "$server_image" ]]; then
-      # The image goes through the backup bucket's release-images/ folder (backups use only daily/):
-      # SSH from Cloud Shell carried about 160 KB/s, Cloud Storage is far faster on both sides.
-      bucket=$(remote sudo -n python3 -IBc 'import json; print(json.load(open("/etc/jakh-backup/config.json"))["bucket"])')
-      [[ "$bucket" =~ ^gs://[a-z0-9][a-z0-9._-]{1,220}$ ]] || { echo 'No backup bucket in the server settings.' >&2; exit 1; }
-      object="$bucket/release-images/$commit.tar"
-      tarball=$(mktemp -p "${TMPDIR:-/tmp}" jakh-image.XXXXXXXX)
-      trap 'rm -f "$tarball"' EXIT
       echo "Saving the image ..."
       docker save "$image" -o "$tarball"
-      sum=$(sha256sum "$tarball" | cut -d' ' -f1)
-      echo "Uploading $(du -h "$tarball" | cut -f1) to the bucket ..."
-      gcloud storage cp --quiet "$tarball" "$object" --project "$JAKH_DEMO_PROJECT"
-      rm -f "$tarball"
-      echo "Loading it on the server ..."
-      loaded=$(remote sudo -n sh -c "set -e
-        f=\$(mktemp /var/tmp/jakh-image.XXXXXXXX)
-        trap 'rm -f \"\$f\"' EXIT
-        gcloud storage cp --quiet $object \"\$f\" >&2
-        echo '$sum  '\"\$f\" | sha256sum -c --quiet >&2
-        docker load -i \"\$f\"")
-      gcloud storage rm --quiet "$object" --project "$JAKH_DEMO_PROJECT" || echo "Could not remove $object: remove it later." >&2
+      echo "Sending the image ($(du -h "$tarball" | cut -f1)) and loading it on the server ..."
+      loaded=$(through_bucket "$bucket/release-images/$commit.tar" 'docker load -i "$f"')
       if remote sudo -n docker image inspect "$image" >/dev/null 2>&1; then
         server_image=$image
       else
@@ -120,7 +126,8 @@ case "$mode" in
   check|rehearse)
     run=$(run_for "${2:-}")
     connect
-    on_server "$mode" --run "$run" --image "$(current_image)" --commit "$commit"
+    # The rehearsal runs on the server by itself: after a lost connection the same command finds it again.
+    on_server "${mode/rehearse/start-rehearsal}" --run "$run" --image "$(current_image)" --commit "$commit"
     if [[ "$mode" == rehearse ]]; then echo "Rehearsed run $run. When you are ready: start $run"; fi
     ;;
   leftovers|clean)

@@ -6,6 +6,7 @@ from pathlib import Path, PurePosixPath
 import tarfile
 
 PACKAGE = Path(__file__).resolve().parents[1]
+CORRECTIONS = PACKAGE / 'deploy/engine-corrections'
 
 
 def sha256(path):
@@ -37,6 +38,20 @@ def validate_members(members, archive_root):
         raise ValueError('Archive is unexpectedly large')
 
 
+def apply_corrections(root, spec):
+    """Put the reviewed official corrections over the extracted source; both the old and the new file are pinned."""
+    for entry in spec.get('corrections', []):
+        path = PurePosixPath(entry['path'])
+        if path.is_absolute() or '..' in path.parts:
+            raise ValueError(f'Unsafe correction path: {path}')
+        target, corrected = Path(root) / path, CORRECTIONS / path
+        if sha256(target) != entry['replaces']:
+            raise ValueError(f'The vendor file is not the one this correction replaces: {path}')
+        if sha256(corrected) != entry['sha256']:
+            raise ValueError(f'The correction does not match the reviewed lock file: {path}')
+        target.write_bytes(corrected.read_bytes())
+
+
 def extract_verified(archive, destination, spec):
     archive = Path(archive)
     if archive.is_symlink() or not archive.is_file():
@@ -53,6 +68,7 @@ def extract_verified(archive, destination, spec):
         validate_members(members, spec['archiveRoot'])
         destination.mkdir(mode=0o700)
         source.extractall(destination, members=members, filter='data')
+    apply_corrections(destination / spec['archiveRoot'], spec)
     return destination / spec['archiveRoot']
 
 

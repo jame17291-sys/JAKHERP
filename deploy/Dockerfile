@@ -22,6 +22,7 @@ COPY LICENSE COPYRIGHT ./
 COPY scripts ./scripts
 COPY addons ./addons
 COPY deploy/runtime-modules.json ./deploy/runtime-modules.json
+COPY deploy/engine-corrections ./deploy/engine-corrections
 COPY deploy/requirements-jakh.lock.txt ./deploy/requirements-jakh.lock.txt
 COPY deploy/rtlcss/package.json deploy/rtlcss/package-lock.json /opt/jakh-rtlcss/
 COPY deploy/rtlcss/vendor /opt/jakh-rtlcss/vendor

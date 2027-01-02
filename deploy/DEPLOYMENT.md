@@ -9,7 +9,9 @@ fresh install or the current unshipped source changes.
 The supplied Odoo archive was verified against the exact official HTTPS artifact before
 execution: 421,913,080 bytes, SHA256
 `53b2b33a58b9e0f743d2076b01b5a955a867c044de232aed109d838e45018961`.
-The reviewed versions and source references are in `../vendor.lock.json`.
+The reviewed versions and source references are in `../vendor.lock.json`. Its `corrections` name the official files
+in `engine-corrections/` that replace a file of that archive, each with the checksum of the old and the new file.
+Every build and test goes through `scripts/prepare_source.py`, which puts them in place and refuses any other file.
 
 ## Historical original-host staging
 

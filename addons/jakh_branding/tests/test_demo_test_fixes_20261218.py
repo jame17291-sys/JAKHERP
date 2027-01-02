@@ -11,6 +11,7 @@ import sys
 
 from odoo import Command, fields
 from odoo.tests import TransactionCase, new_test_user, tagged
+from odoo.tools import mute_logger
 
 SCRIPTS = Path(os.environ.get('JAKH_SOURCE_SCRIPTS') or Path(__file__).resolve().parents[3] / 'scripts')
 
@@ -69,6 +70,42 @@ class TestDemoTestFixes20261218(TransactionCase):
         self.assertFalse(trainee.active or jd2.active or project.active)
         self.assertTrue(colleague.active and self.env.ref('base.user_admin').active)
         self.assertIn(project.id, archived['project.project'])
+
+    def test_one_sample_step_that_cannot_run_leaves_the_others(self):
+        """On 2 January 2027 one record of the live demonstration took all the steps of three sample scripts away."""
+        fixes()
+        steps = importlib.import_module('demo_steps')
+        Partner, records, broken = self.env['res.partner'], {'earlier': 1}, [True]
+
+        def first():
+            records['first'] = Partner.create({'name': 'Sample step one'}).id
+
+        def second():
+            records['second'] = Partner.create({'name': 'Sample step two'}).id
+
+        def third():
+            if broken:
+                self.env.cr.execute('SELECT missing_column FROM res_partner')
+            records['third'] = Partner.create({'name': 'Sample step three'}).id
+        groups = [(second, third), (first,)]
+        with mute_logger('odoo.sql_db', 'jakh_erp.sql_db'):
+            skipped = steps.run_steps(self.env, 'test', groups, records)
+        self.assertEqual(list(skipped), ['second'], 'named after the first step of its group')
+        self.assertIn('in third', skipped['second'])
+        self.assertEqual(set(records), {'earlier', 'first'})
+        self.assertEqual(Partner.search([('name', '=like', 'Sample step%')]).mapped('name'), ['Sample step one'])
+        # The next release tries only what is missing.
+        again = steps.to_do({'skipped': skipped}, groups)
+        self.assertEqual(again, [(second, third)])
+        self.assertEqual((steps.to_do({}, groups), steps.to_do({'skipped': {}}, groups)), (groups, []))
+        broken.clear()
+        self.assertFalse(steps.run_steps(self.env, 'test', again, records))
+        self.assertEqual(set(records), {'earlier', 'first', 'second', 'third'})
+
+        def refuse():
+            raise ValueError('changed what it may not')
+        self.assertEqual(list(steps.run_steps(self.env, 'test', [(first,)], records, refuse)), ['first'])
+        self.assertEqual(Partner.search_count([('name', '=', 'Sample step one')]), 1)
 
     def test_fictional_journals_get_plain_names(self):
         journal = self.env['account.journal'].create({'name': 'Fictional WIP policy review', 'code': 'SHWIP', 'type': 'general',

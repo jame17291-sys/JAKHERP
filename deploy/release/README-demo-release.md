@@ -30,9 +30,9 @@ EOF
 2. **Build (Cloud Shell, no server change).** In a clean checkout of the commit:
    `python3 deploy/release/customer_image.py build`. It prints the image ID.
 3. **Ship (no change to the demo).** `bash deploy/release/run_demo_release.sh ship <image ID>`:
-   the source to `/opt/jakh-demo-release/<commit>/` and the image into Docker on the server. The
-   image (about 2 GB) goes through the backup bucket's `release-images/` folder, checked by
-   SHA-256 and removed afterwards; straight over SSH it ran at about 160 KB/s. If the server's
+   the source to `/opt/jakh-demo-release/<commit>/` and the image into Docker on the server. Both
+   (about 230 MB and 2 GB) go through the backup bucket's `release-images/` folder, checked by
+   SHA-256 and removed afterwards; straight over SSH they ran at about 160 KB/s. If the server's
    Docker gives the image another ID, ship checks that its layers and configuration are the
    build's and the next steps use the server's ID. Ship can be run again: an identical source
    folder or an image already loaded is kept.
@@ -40,7 +40,8 @@ EOF
    the module plan (upgrades and new installs), or `HOLD` and the reason.
 5. **Rehearse (no change to the demo).** `bash deploy/release/run_demo_release.sh rehearse 1`
    upgrades the current golden copy on a copy with no network and keeps the result as the next
-   golden copy. It prints the run name, e.g. `261222-0123abc-r1`.
+   golden copy. It prints the run name, e.g. `261222-0123abc-r1`. It runs on the server by itself:
+   after a lost connection, give the same command again and it follows the one that runs.
 6. **Switch over (a 55-minute window, never 00:00–03:00 Dubai).**
    `bash deploy/release/run_demo_release.sh start <run>`; follow with `status <run>`. When it
    prints `PRIVATE READY`, run `preview <run>` in a second Cloud Shell tab and keep it open; open
@@ -97,10 +98,11 @@ demonstration company, marks the sample tax number and sets approval rules by am
 accounts, and only in these two ways (`ACCOUNT_CHANGES` in `demo_release.py`). Each runs in a container
 without a network, as the platform owner, and a second container then reads its examples back.
 
-Samples never hold up a release. When a script fails, when an earlier invoice, account, sign-in, company
-or group membership would change, when a new account could sign in, or when a screen has too few examples,
-the copy is put back as it was before that script. The release goes on without those records and says
-`LEFT OUT the people sample records` with the reason. The next release tries again. The switch-over adds
+Samples never hold up a release. In the scripts for people, for corrections and for the tidying, a step that cannot run on the
+data of the demonstration is undone and the others stay: the tool says `SKIPPED people.letters` with the reason, and the next
+release tries that step again. When a whole script fails, when an earlier invoice, account, sign-in, company or group membership
+would change, or when a new account could sign in, the copy is put back as it was before that script. The release goes on without
+those records and says `LEFT OUT the people sample records` with the reason. The next release tries again. The switch-over adds
 only the records that the rehearsal could add. Running a release again finds the records there and adds nothing.
 
 To see which menus have no example at all, run `scripts/check_demo_coverage.py` on a private copy;

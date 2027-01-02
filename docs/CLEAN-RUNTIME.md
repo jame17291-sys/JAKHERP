@@ -12,7 +12,7 @@ python3.12 -B scripts/build_clean_runtime.py \
   --destination work/jakh-clean-runtime
 ```
 
-The archive must match `vendor.lock.json`; the destination must not exist. The builder verifies the archive, computes the complete installed dependency closure, enforces the exclusion policy, keeps Arabic/English resources, creates the canonical engine with legacy compatibility, verifies every output file and removes its own intermediate extraction. It never changes an existing installation, database, filestore, private configuration or archive.
+The archive must match `vendor.lock.json`; the destination must not exist. The builder verifies the archive, puts the official corrections named in that file in place, computes the complete installed dependency closure, enforces the exclusion policy, keeps Arabic/English resources, creates the canonical engine with legacy compatibility, verifies every output file and removes its own intermediate extraction. It never changes an existing installation, database, filestore, private configuration or archive.
 
 The resulting source has:
 

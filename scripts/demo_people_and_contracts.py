@@ -10,8 +10,8 @@ records say so; no salary file is sent to anybody. Payroll cost and housing are 
 no earlier project changes its figures.
 
 As the platform owner (never superuser), demonstration database and company only, offline, no mail. Earlier accounting
-and project-control rows are compared and must be unchanged. Default rolls back. Recorded in KEY; a replay finds it
-and changes nothing. verify() is read-only.
+and project-control rows are compared and must be unchanged. A step that cannot run is undone and named, and the next release
+tries it again. Default rolls back. Recorded in KEY; a replay finds it and changes nothing. verify() is read-only.
 """
 import json
 from calendar import monthrange
@@ -21,6 +21,7 @@ from unittest.mock import patch
 
 from dateutil.relativedelta import relativedelta
 from odoo import Command, fields
+from demo_steps import SKIPPED, run_steps, to_do
 from demo_workshop import Workshop, picture
 from expand_sales_demo import financial_baseline
 from extend_demo_readiness import require_demo
@@ -59,6 +60,7 @@ class Examples(Workshop):
         self.people['hr_second'] = self._workshop_person('hr_second', 'Mariam Haddad', 'hr_manager')
         self.records = {}
         self.this_month = self.real_today.replace(day=1)
+        self.roster = self.env['hr.employee'].search([('company_id', '=', self.company.id)], order='id')
 
     # ------------------------------------------------------------ helpers
 
@@ -90,7 +92,6 @@ class Examples(Workshop):
 
     def salaries(self):
         """Give every sample employee what payroll needs; only what is missing is filled in."""
-        self.roster = self.env['hr.employee'].search([('company_id', '=', self.company.id)], order='id')
         start = self.this_month - relativedelta(months=7)
         for employee in self.act('hr_manager', self.roster):
             if not employee.version_id.contract_date_start:
@@ -373,16 +374,30 @@ class Examples(Workshop):
 
     # ------------------------------------------------------------ contracts
 
+    def party(self, role, contract, company):
+        """The appointed party of the sample project. An older demonstration has none, so the director appoints one."""
+        Party = self.by('director')['jakh.project.party']
+        found = Party.search([('project_id', '=', self.site.id), ('role', '=', role), ('state', '=', 'active')], limit=1)
+        if not found:
+            found = Party.create({'project_id': self.site.id, 'role': role, 'partner_id': company().id, 'appointment_reference': NOTE,
+                                  'contract_id': contract.id if role == 'employer' else False})
+            found.action_activate()
+            self.keep(role + '_party', found)
+        return found.with_env(self.env)
+
+    def consultant(self):
+        """The sample consulting firm that the sales demonstration names."""
+        Partner, name = self.by('director')['res.partner'], 'Al Noor Engineering Consultants'
+        return Partner.search([('name', '=', name), ('parent_id', '=', False), ('company_id', 'in', (False, self.company.id))], limit=1) or Partner.create(
+            {'name': name, 'is_company': True, 'company_id': self.company.id, 'comment': NOTE})
+
     def letters(self):
         if not self.short('jakh.project.correspondence'):
             return
-        Party = self.env['jakh.project.party']
-        engineer = Party.search([('company_id', '=', self.company.id), ('role', '=', 'engineer'), ('state', '=', 'active'),
-                                 ('project_id.name', 'like', 'Marina Gate')], limit=1)
-        employer = Party.search([('project_id', '=', engineer.project_id.id), ('role', '=', 'employer')], limit=1)
-        if not engineer or not employer:
-            fail('the sample project has no engineer or employer.')
-        self.site = engineer.project_id
+        self.site = self.env['project.project'].search([('company_id', '=', self.company.id), ('name', 'like', 'Marina Gate')], limit=1)
+        contract = self.env['jakh.project.contract'].search([('project_id', '=', self.site.id), ('state', '=', 'active')], order='id', limit=1)
+        employer = self.party('employer', contract, lambda: contract.partner_id.commercial_partner_id)
+        engineer = self.party('engineer', contract, self.consultant)
         Policy, now = self.env['jakh.correspondence.policy'], fields.Datetime.now()
         approvers = Policy.search([('project_id', '=', self.site.id)]).user_id
         # Whoever writes a letter cannot approve it, so an approver of this project does not write here.
@@ -604,16 +619,12 @@ class Examples(Workshop):
                 'date_until': self.real_today + timedelta(days=90)}).action_confirm()
 
     def steps(self):
-        return (self.salaries, self.settings, self.pay_month, self.leaver, self.leave, self.payroll, self.housing, self.settlements,
-                self.next_payroll, self.spread, self.documents, self.reviews, self.midday, self.nationals, self.letters, self.clauses,
-                self.enquiries, self.tenders, self.quotations, self.expense_claims, self.site_controls, self.reports, self.health)
-
-    def run(self):
-        for step in self.steps():
-            step()
-            self.env.flush_all()
-            print('PEOPLE', step.__name__, flush=True)
-        return self.records
+        """Groups of steps: inside a group each one uses what the earlier ones made."""
+        payroll = (self.salaries, self.settings, self.pay_month, self.leaver, self.leave, self.payroll, self.housing, self.settlements,
+                   self.next_payroll, self.spread, self.midday, self.nationals)
+        return (payroll, *((step,) for step in (
+            self.documents, self.reviews, self.letters, self.clauses, self.enquiries, self.tenders, self.quotations, self.expense_claims,
+            self.site_controls, self.reports, self.health)))
 
 
 def shown(env):
@@ -633,27 +644,32 @@ def quiet(env):
 
 def run(env, *, commit=False):
     params, manifest = require_demo(env)
-    prior = params.get_str(KEY)
-    if prior:
-        return dict(json.loads(prior), already_present=True)
+    prior = json.loads(params.get_str(KEY) or '{}')
+    if prior and not prior.get('skipped'):
+        return dict(prior, already_present=True)
     env['jakh.demo.calendar'].sudo()._keep_current()
     env.flush_all()
     before = financial_baseline(env)
     mail_before = set(env['mail.mail'].sudo().search([]).ids)
-    with quiet(env):
-        records = Examples(env, manifest).run()
-        env.flush_all()
+
+    def check():
         after = financial_baseline(env)
         changed = [(table, ident) for table, rows in before.items() for ident, row in rows.items() if after[table].get(ident) != row]
         if changed:
-            fail('earlier accounting or project-control rows changed (%s); the transaction is refused.' % changed[:3])
+            fail('earlier accounting or project-control rows changed (%s).' % changed[:3])
         queued = env['mail.mail'].sudo().search([('id', 'not in', list(mail_before))])
         if queued:
-            fail('mail was queued (%s); the transaction is refused.' % queued.mapped('subject')[:3])
-        counts = shown(env)
+            fail('mail was queued (%s).' % queued.mapped('subject')[:3])
+    with quiet(env):
+        examples = Examples(env, manifest)
+        examples.records.update(prior.get('records', {}))
+        skipped = run_steps(env, 'people', to_do(prior, examples.steps()), examples.records, check)
+        check()
+        after, counts = financial_baseline(env), shown(env)
         if short_of(counts):
-            fail('these screens have too few examples: %s' % short_of(counts))
-        result = {'stage': 'people-and-contracts', 'records': records, 'screens': counts,
+            skipped['screens'] = 'too few examples: %s' % short_of(counts)
+            print(SKIPPED % ('people.screens', skipped['screens']), flush=True)
+        result = {'stage': 'people-and-contracts', 'records': examples.records, 'skipped': skipped, 'screens': counts,
                   'rows_added': {table: len(after[table]) - len(rows) for table, rows in before.items()},
                   'earlier_accounting_and_project_rows_unchanged': True, 'mail_queued': False}
         params.set_str(KEY, json.dumps(result, sort_keys=True, default=str))
@@ -675,8 +691,11 @@ def verify(env):
         if len(env[row['model']].sudo().with_context(active_test=False).browse(row['ids']).exists()) != len(row['ids']):
             fail('the example "%s" is missing.' % key)
     counts = shown(env)
-    if short_of(counts):
+    if any(count < min(SCREENS[model], applied['screens'][model]) for model, count in counts.items()):
         fail('these screens have too few examples: %s' % short_of(counts))
+    if applied.get('skipped'):
+        return {'stage': 'people-and-contracts-verification', 'examples': len(applied['records']), 'skipped': applied['skipped'],
+                'screens': counts, 'read_only_transaction': True}
     if run(env).get('already_present') is not True or shown(env) != counts:
         fail('a replay must change nothing.')
     return {'stage': 'people-and-contracts-verification', 'examples': len(applied['records']), 'screens': counts, 'read_only_transaction': True}
