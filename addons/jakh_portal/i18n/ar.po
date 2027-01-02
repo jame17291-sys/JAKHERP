@@ -6844,3 +6844,10 @@ msgstr "قُبل الطلب"
 #, python-format
 msgid "Draft service entries made: %s. The project manager checks and submits them."
 msgstr "أُنشئت إدخالات خدمة كمسودات: %s. يراجعها مدير المشروع ويقدّمها."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:145
+#, python-format
+msgid "Every hold point must have passed first: %(points)s."
+msgstr "يجب أن تجتاز كل نقاط التوقف أولًا: %(points)s."

@@ -8720,3 +8720,9 @@ msgstr "ما سُجل"
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "nothing"
 msgstr "لا شيء"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_mixin__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__reader_ids
+msgid "Named approvers"
+msgstr "المعتمدون المسمّون"

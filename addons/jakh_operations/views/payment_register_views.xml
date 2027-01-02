@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- The payment window sends back what was open when it was opened, so a bill is not paid twice. -->
+  <record id="payment_register_open_then" model="ir.ui.view">
+    <field name="name">account.payment.register.form.jakh.open</field><field name="model">account.payment.register</field>
+    <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='line_ids']" position="after"><field name="jakh_open_then" invisible="1"/></xpath>
+    </field>
+  </record>
+</odoo>

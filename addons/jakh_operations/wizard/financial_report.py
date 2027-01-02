@@ -7,6 +7,9 @@ from ..models.procurement import require_role, form_action
 from ..services import aging_bucket
 
 
+RESULT_TYPES = ('income', 'income_other', 'expense', 'expense_depreciation', 'expense_direct_cost')
+
+
 class FinancialReport(models.TransientModel):
     _name = 'jakh.financial.report'
     _description = 'Posted ledger reporting'
@@ -50,9 +53,9 @@ class FinancialReport(models.TransientModel):
             raise UserError(_('Choose a period start for this report.'))
         domain = [('company_id', '=', self.company_id.id), ('parent_state', '=', 'posted'), ('date', '<=', self.date_to)]
         if self.report_type == 'profit_loss':
-            domain += [('date', '>=', self.date_from), ('account_id.account_type', 'in', ['income', 'income_other', 'expense', 'expense_depreciation', 'expense_direct_cost'])]
+            domain += [('date', '>=', self.date_from), ('account_id.account_type', 'in', RESULT_TYPES)]
         elif self.report_type == 'balance_sheet':
-            domain += [('account_id.account_type', 'not in', ['income', 'income_other', 'expense', 'expense_depreciation', 'expense_direct_cost', 'off_balance'])]
+            domain += [('account_id.account_type', 'not in', [*RESULT_TYPES, 'off_balance'])]
         elif self.report_type in ('receivable_aging', 'payable_aging'):
             domain += [('account_id.account_type', '=', 'asset_receivable' if self.report_type == 'receivable_aging' else 'liability_payable')]
         items = self.env['account.move.line'].search(domain, order='date,id')
@@ -93,7 +96,8 @@ class FinancialReport(models.TransientModel):
                     'opening': float(row['opening']), 'debit': float(row['debit']), 'credit': float(row['credit']),
                     'balance': float(row['opening'] + row['debit'] - row['credit'])})
             if self.report_type == 'balance_sheet':
-                note += _(' Account balances as of cutoff; unclosed earnings are not automatically moved to equity. Use configured closing entries and the statutory reporting package for a full balance-sheet statement.')
+                values += self._result_not_closed()
+                note += _(' Account balances as of cutoff. The result that no closing entry has moved to equity yet stands on lines of its own, so the signed balances add up to zero.')
             elif self.report_type == 'profit_loss':
                 note += _(' Income and expense account movements for the selected period; income credits appear negative.')
             else:
@@ -103,6 +107,23 @@ class FinancialReport(models.TransientModel):
         super().write({'scope_note': note})
         self.env['jakh.audit.event']._append(self.company_id, 'ledger.report_generated', self, {'report_type': self.report_type, 'date_to': str(self.date_to), 'rows': len(values)})
         return {'type': 'ir.actions.act_window', 'res_model': 'jakh.financial.report', 'res_id': self.id, 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'current'}
+
+    def _result_not_closed(self):
+        """Lines of the balance sheet for income less cost not closed to equity: this financial year, and earlier years if any of
+        theirs is left. Without them the two sides differed by the result (full test of 2 January 2027, no. 109)."""
+        start = self.company_id.compute_fiscalyear_dates(self.date_to)['date_from']
+        rows = []
+        for earlier, label in ((True, _('Result of earlier years, not closed')), (False, _('Result to date, this financial year'))):
+            debit, credit = (Decimal(str(value or 0)) for value in self.env['account.move.line']._read_group(
+                self._result_domain(start, earlier), aggregates=['debit:sum', 'credit:sum'])[0])
+            if not earlier or not self.currency_id.is_zero(float(debit - credit)):
+                rows.append({'account_id': False, 'result_of': 'earlier' if earlier else 'current', 'label': label,
+                             'debit': float(debit), 'credit': float(credit), 'balance': float(debit - credit)})
+        return rows
+
+    def _result_domain(self, start, earlier):
+        return [('company_id', '=', self.company_id.id), ('parent_state', '=', 'posted'), ('date', '<=', self.date_to),
+                ('account_id.account_type', 'in', RESULT_TYPES), ('date', '<' if earlier else '>=', start)]
 
     def action_pivot(self):
         self.ensure_one(); self.check_access('read')
@@ -116,7 +137,9 @@ class FinancialReportLine(models.TransientModel):
     wizard_id = fields.Many2one('jakh.financial.report', required=True, ondelete='cascade')
     company_id = fields.Many2one(related='wizard_id.company_id')
     currency_id = fields.Many2one(related='company_id.currency_id')
-    account_id = fields.Many2one('account.account', required=True)
+    # Empty on the lines of the balance sheet for the result that is not closed yet.
+    account_id = fields.Many2one('account.account')
+    result_of = fields.Selection([('current', 'This financial year'), ('earlier', 'Earlier years')], string='Result of')
     partner_id = fields.Many2one('res.partner')
     move_id = fields.Many2one('account.move')
     move_line_id = fields.Many2one('account.move.line')
@@ -156,6 +179,9 @@ class FinancialReportLine(models.TransientModel):
         if self.move_id:
             return form_action(self.move_id)
         domain = [('company_id', '=', self.company_id.id), ('parent_state', '=', 'posted'), ('account_id', '=', self.account_id.id), ('date', '<=', self.wizard_id.date_to)]
+        if self.result_of:
+            start = self.company_id.compute_fiscalyear_dates(self.wizard_id.date_to)['date_from']
+            domain = self.wizard_id._result_domain(start, self.result_of == 'earlier')
         if self.wizard_id.report_type == 'profit_loss':
             domain.append(('date', '>=', self.wizard_id.date_from))
         return {'type': 'ir.actions.act_window', 'name': _('Posted journal items'), 'res_model': 'account.move.line', 'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')], 'domain': domain}

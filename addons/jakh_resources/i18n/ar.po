@@ -21521,3 +21521,10 @@ msgstr "طلب %(name)s إجازة %(type)s في هذا الشهر ولم يُب
 #: code:addons/jakh_resources/models/payroll_inputs.py:0
 msgid "Approve or refuse the request."
 msgstr "اقبل الطلب أو ارفضه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__jakh_approval_reader_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__jakh_approval_reader_ids
+msgid "Named approvers"
+msgstr "المعتمدون المسمّون"

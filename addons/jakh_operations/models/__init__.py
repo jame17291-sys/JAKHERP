@@ -75,3 +75,4 @@ from . import order_closing
 from . import saved_dashboards
 from . import home_vat
 from . import stock_count
+from . import payment_register

@@ -2,7 +2,7 @@ from lxml import etree
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
 from odoo.tests.common import new_test_user
 from odoo.tools.safe_eval import safe_eval
 
@@ -121,6 +121,133 @@ class TestSubcontractCashWorkflow(TransactionCase):
         # Approval, billing and payment stay with finance.
         with self.assertRaises(AccessError):
             advance.with_user(reviewer).action_approve()
+
+    def _register(self, invoice, **values):
+        return self.env['account.payment.register'].with_user(self.manager).with_context(
+            active_model='account.move', active_ids=invoice.ids).create({
+                'journal_id': self.bank_journal.id, 'payment_date': fields.Date.today(),
+                'payment_method_line_id': self.bank_journal.outbound_payment_method_line_ids[:1].id, **values})
+
+    def _plain_bill(self, amount=840):
+        bill = self.env['account.move'].with_user(self.manager).create({
+            'move_type': 'in_invoice', 'partner_id': self.vendor.id, 'journal_id': self.journal.id, 'invoice_date': fields.Date.today(),
+            'invoice_line_ids': [Command.create({'name': 'Site fuel', 'quantity': 1, 'price_unit': amount,
+                                                 'account_id': self.expense.id, 'tax_ids': [Command.clear()]})]})
+        bill.action_post()
+        return bill
+
+    def test_a_bill_is_not_paid_twice_from_two_open_windows(self):
+        """Full test, no. 123: 840 left the bank twice, from two windows or from one Pay sent again."""
+        bill = self._plain_bill()
+        first, second = self._register(bill), self._register(bill)
+        self.env.flush_all()
+        first.action_create_payments()
+        for window in (second, first):
+            with self.assertRaises(UserError), self.env.cr.savepoint():
+                window.action_create_payments()
+        payments = self.env['account.payment'].search([('partner_id', '=', self.vendor.id)])
+        self.assertEqual((len(payments), sum(payments.mapped('amount'))), (1, 840))
+        # Part payments go on: each from a window opened after the one before.
+        bill = self._plain_bill(1000)
+        early, late = self._register(bill, amount=400), self._register(bill)
+        early.action_create_payments()
+        with self.assertRaises(UserError), self.env.cr.savepoint():
+            late.action_create_payments()
+        self._register(bill).action_create_payments()
+        self.assertTrue(bill.currency_id.is_zero(bill.amount_residual))
+
+    def test_two_windows_of_the_browser_pay_a_bill_once(self):
+        """The browser makes the record only when Pay is pressed, so the window itself carries what was open when it was opened."""
+        bill = self._plain_bill()
+        window = self.env['account.payment.register'].with_user(self.manager).with_context(
+            active_model='account.move', active_ids=bill.ids, default_journal_id=self.bank_journal.id)
+        first, second = Form(window), Form(window)
+        first.save().action_create_payments()
+        with self.assertRaisesRegex(UserError, 'Already paid|nothing left to pay'), self.env.cr.savepoint():
+            second.save().action_create_payments()
+        self.assertEqual(self.env['account.payment'].search_count([('partner_id', '=', self.vendor.id)]), 1)
+        # After part of it is paid, the other window would still pay the whole.
+        bill = self._plain_bill()
+        window = window.with_context(active_ids=bill.ids)
+        first, second = Form(window), Form(window)
+        first.amount = 100
+        first.save().action_create_payments()
+        with self.assertRaisesRegex(UserError, 'after this window was opened'), self.env.cr.savepoint():
+            second.save().action_create_payments()
+        self.assertEqual(self.env['account.payment'].search_count([('partner_id', '=', self.vendor.id)]), 2)
+
+    def test_one_window_pays_several_bills_once(self):
+        bills = self._plain_bill(100) | self._plain_bill(250)
+        together, alone = self._register(bills, group_payment=True), self._register(bills[1])
+        together.action_create_payments()
+        self.assertEqual(bills.mapped('amount_residual'), [0, 0])
+        with self.assertRaises(UserError), self.env.cr.savepoint():
+            alone.action_create_payments()
+
+    def _routed_certificate(self):
+        """A certificate whose first step names the project's own manager, as the demo's rule up to AED 50,000 does."""
+        planner = new_test_user(self.env, login='subcontract.cash.planner', groups='jakh_core.group_project_manager',
+                                company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
+        finance = new_test_user(self.env, login='subcontract.cash.finance', groups='jakh_core.group_finance',
+                                company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
+        agreement = self._agreement(self._order())
+        self.project.user_id = planner
+        self.env['jakh.approval.rule'].create({
+            'name': 'Supplier certificates', 'document_model': 'jakh.subcontract.payment.certificate', 'step_ids': [
+                Command.create({'name': 'Project manager approval', 'sequence': 1, 'approver_kind': 'project_manager'}),
+                Command.create({'name': 'Finance sign-off', 'sequence': 2, 'approver_kind': 'group',
+                                'group_id': self.env.ref('jakh_core.group_finance').id})]})
+        ses = self._ses(agreement.purchase_order_id.order_line, 10)
+        ses.action_approve()
+        certificate = self.env['jakh.subcontract.payment.certificate'].with_user(self.manager).browse(ses.action_create_bill()['res_id'])
+        return planner, finance, certificate
+
+    def test_the_approver_a_rule_names_can_read_and_approve_the_certificate(self):
+        """Full test, no. 138: the project manager saw nothing and was refused, so the certificate was stuck."""
+        planner, finance, certificate = self._routed_certificate()
+        own = certificate.with_user(planner)
+        self.assertFalse(own.has_access('read'), 'a draft is nothing of theirs')
+        certificate.action_submit()
+        self.env.invalidate_all()
+        listed = self.env['jakh.approval.inbox'].with_user(planner).get_inbox()['waiting']
+        self.assertIn(certificate.id, [row['id'] for row in listed if row['model'] == certificate._name])
+        form = self.env[certificate._name].with_user(planner).get_view(view_type='form')
+        names = {node.get('name') for node in etree.fromstring(form['arch']).xpath("//field[not(ancestor::field)]")}
+        self.assertEqual(own.read(sorted(names))[0]['net_before_tax'], certificate.net_before_tax)
+        shown = own.web_read({name: {'fields': {'display_name': {}}} if own._fields[name].type == 'many2one' else {} for name in names})
+        self.assertEqual(shown[0]['agreement_id']['display_name'], certificate.agreement_id.display_name)
+        for refused in (lambda: own.write({'name': 'Changed'}), lambda: own.unlink(),
+                        lambda: own.env['jakh.subcontract.finance.agreement'].search([])):
+            with self.assertRaises(AccessError), self.env.cr.savepoint():
+                refused()
+        own.action_approve()
+        self.assertEqual(certificate.state, 'submitted')
+        self.env.invalidate_all()
+        self.assertTrue(own.has_access('read'), 'what they decided stays readable')
+        certificate.with_user(finance).action_approve()
+        self.assertEqual(certificate.state, 'approved')
+
+    def test_only_the_named_approver_reads_the_certificate(self):
+        planner, _finance, certificate = self._routed_certificate()
+        certificate.action_submit()
+        other = new_test_user(self.env, login='subcontract.cash.other', groups='jakh_core.group_project_manager',
+                              company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
+        self.env.invalidate_all()
+        Certificate = self.env['jakh.subcontract.payment.certificate']
+        self.assertEqual(Certificate.with_user(planner).search([]), certificate)
+        for user in (other, new_test_user(self.env, login='subcontract.cash.site', groups='base.group_user')):
+            self.assertFalse(Certificate.with_user(user).search([]))
+            # Posting a journal entry looks for agreements as the person who posts, so those who may not see them must still be stopped.
+            self.assertFalse(self.env['jakh.subcontract.finance.agreement'].with_user(user).has_access('read'))
+
+    def test_an_order_without_a_wbs_line_names_what_to_charge(self):
+        """Full test, no. 139: the message ended with ": ." when the line repeats the product's name."""
+        self.company.jakh_require_wbs_on_purchases = True
+        order = self.env['purchase.order'].with_user(self.manager).create({
+            'partner_id': self.vendor.id, 'order_line': [Command.create({'product_id': self.service.id, 'product_qty': 1, 'price_unit': 5})]})
+        order.order_line.name = False
+        with self.assertRaisesRegex(UserError, self.service.name):
+            order.button_confirm()
 
     def test_measured_work_offers_only_confirmed_subcontract_lines(self):
         view = self.env['jakh.subcontract.service.entry'].get_view(view_type='form')
