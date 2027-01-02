@@ -126,7 +126,8 @@ case "$mode" in
   check|rehearse)
     run=$(run_for "${2:-}")
     connect
-    on_server "$mode" --run "$run" --image "$(current_image)" --commit "$commit"
+    # The rehearsal runs on the server by itself: after a lost connection the same command finds it again.
+    on_server "${mode/rehearse/start-rehearsal}" --run "$run" --image "$(current_image)" --commit "$commit"
     if [[ "$mode" == rehearse ]]; then echo "Rehearsed run $run. When you are ready: start $run"; fi
     ;;
   leftovers|clean)
